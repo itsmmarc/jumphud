@@ -1,4 +1,5 @@
 #base speedo.res
+#base regentimer.res
 
 "Resource/UI/HudPlayerClass_Base.res"
 {

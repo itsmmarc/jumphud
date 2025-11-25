@@ -1,0 +1,29 @@
+//===========================================================================================================================
+// DEMO PIPE TIMER
+//===========================================================================================================================
+event RegenTimerStart
+{
+    StopEvent RegenTimerMain         0.0001
+    StopEvent RegenTimerFlash        0.0001
+    StopEvent RegenTimerEnd          0.0001
+
+    Animate	RegenTimerBar		Wide    "0"             Linear	0.0		0.1
+    Animate	RegenTimerBarFlash  Wide   "0"             Linear	0.0		0.1
+    Animate RegenTimerBarFlash  Alpha  "0"             Linear	0.0		0.1
+
+    RunEvent RegenTimerMain			0.1
+}
+
+event RegenTimerMain
+{
+    // idk where these wide values come from
+    Animate	RegenTimerBar		    Wide	"140"       Linear	0.0		2.9
+    Animate	RegenTimerBarFlash      Wide	"140"       Linear	0.0		2.9
+
+    RunEvent RegenTimerLoop			    2.9
+}
+
+event RegenTimerLoop
+{
+    RunEvent RegenTimerStart			    0.0001
+}
