@@ -9,6 +9,7 @@
 "+right"        "Turn Right"
 "viewmodeltoggle"    "Draw Viewmodel (Toggle)"
 "noclip;sm_noclip"    "Noclip"
+"jh_regentimer_restart" "Restart Regen Timer Animation"
 "blank"			"=========================="
 "blank"			"JUMP SERVER"
 "blank"			"=========================="
