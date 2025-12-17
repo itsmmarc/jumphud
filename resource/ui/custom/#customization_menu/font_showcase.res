@@ -125,7 +125,7 @@
 		{
 			"1"
 			{
-				"name"										"Eternal UI Regular"
+				"name"										"Eternal UI"
 				"Tall"										"24"
 				"antialias"									"1"
 			}
@@ -152,7 +152,7 @@
 		{
 			"1"
 			{
-				"name"										"Surface-Medium"
+				"name"										"Surface"
 				"Tall"										"24"
 				"antialias"									"1"
 			}

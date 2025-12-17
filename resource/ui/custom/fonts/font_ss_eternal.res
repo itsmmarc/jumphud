@@ -6,7 +6,7 @@
 		{
 			"1"
 			{
-				"name"		"Eternal UI Regular"
+				"name"		"Eternal UI"
 				"tall"		"18"
 				"weight"	"200"
 			}
@@ -17,8 +17,8 @@
     {
 		"3"    // main hud font
         {
-            "Font"      "resource/scheme/fonts/optional/EternalUiRegular.ttf"
-            "name"      "Eternal UI Regular"
+            "Font"      "resource/scheme/fonts/optional/eternaluiregular.ttf"
+            "name"      "Eternal UI"
         }
     }
 }

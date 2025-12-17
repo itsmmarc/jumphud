@@ -54,22 +54,22 @@ Scheme
         // OPTIONAL FONTS
         "20"
 		{
-			"Font"		"resource/scheme/fonts/optional/BAHNSCHRIFT.TTF"
+			"Font"		"resource/scheme/fonts/optional/bahnschrift.ttf"
 			"name"		"Bahnschrift"
 		}
         "21"
 		{
-			"Font"		"resource/scheme/fonts/optional/Montserrat.ttf"
+			"Font"		"resource/scheme/fonts/optional/montserrat.ttf"
 			"name"		"Montserrat"
 		}
         "22"
 		{
-			"Font"		"resource/scheme/fonts/optional/EternalUiRegular.ttf"
-			"name"		"Eternal UI Regular"
+			"Font"		"resource/scheme/fonts/optional/eternaluiregular.ttf"
+			"name"		"Eternal UI"
 		}
         "23"
 		{
-			"Font"		"resource/scheme/fonts/optional/Roboto-Black.ttf"
+			"Font"		"resource/scheme/fonts/optional/roboto-black.ttf"
 			"name"		"Roboto Black"
 		}
         "24"    // Quake Font
@@ -80,7 +80,7 @@ Scheme
         "25"    // m0rehud font
         {
             "Font"      "resource/scheme/fonts/optional/surface_medium.otf"
-            "name"      "Surface-Medium"
+            "name"      "Surface"
         }
         //icon fonts
         "101"
