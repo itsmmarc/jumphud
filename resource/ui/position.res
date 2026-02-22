@@ -7,8 +7,8 @@
         "enabled"               "1"
         "wide"                  "70"
         "tall"                  "24"
-        "xpos"                  "r70"
-        "ypos"                  "r24"
+        "xpos"                  "rs1-5"
+        "ypos"                  "30"
         "pos_digits_x"
         {
             "controlName"           "EditablePanel"
