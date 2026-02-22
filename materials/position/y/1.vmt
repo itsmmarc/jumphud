@@ -1,0 +1,57 @@
+"UnlitGeneric"
+{
+        "$basetexture"                  "position/digits"
+        "$translucent"                  "1"
+        "$vertexcolor"                  "1"
+        "$no_fullbright"                "1"
+        "$ignorez"                      "1"
+        "$org"                          "[0 0 0]"
+        "$pos"                          ".0"
+        "$zero"                         "0"
+        "$ten"                          "10"
+        "$digit"                        "0"
+        "$factor"                       "10"
+        "$factor2"                      "1"
+        "Proxies"
+        {
+                "PlayerPosition"
+                {
+                        "scale"                         "1"
+                        "resultVar"                     "$org"
+                }
+                "Clamp"
+                {
+                        "srcVar1"                       "$zero"
+                        "min"                           "$org[1]"
+                        "max"                           "$org[1]"
+                        "resultVar"                     "$pos"
+                }
+                "Abs"
+                {
+                        "srcVar1"                       "$pos"
+                        "resultVar"                     "$pos"
+                }
+                "Divide"
+                {
+                        "srcVar1"                       "$pos"
+                        "srcVar2"                       "$factor"
+                        "resultVar"                     "$digit"
+                }
+                "Frac"
+                {
+                        "srcVar1"                       "$digit"
+                        "resultVar"                     "$digit"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$digit"
+                        "srcVar2"                       "$ten"
+                        "resultVar"                     "$digit"
+                }
+                "Int"
+                {
+                        "srcVar1"                       "$digit"
+                        "resultVar"                     "$frame"
+                }
+        }
+}

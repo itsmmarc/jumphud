@@ -1,0 +1,74 @@
+"UnlitGeneric"
+{
+        "$basetexture"                  "position/digits"
+        "$translucent"                  "1"
+        "$vertexcolor"                  "1"
+        "$no_fullbright"                "1"
+        "$ignorez"                      "1"
+        "$org"                          "[0 0 0]"
+        "$pos"                          ".0"
+        "$opos"                         ".0"
+        "$zero"                         "0"
+        "$ten"                          "10"
+        "$digit"                        "0"
+        "$factor"                       "100000"
+        "$factor2"                      "1000"
+        "Proxies"
+        {
+                "PlayerPosition"
+                {
+                        "scale"                         "1"
+                        "resultVar"                     "$org"
+                }
+                "Clamp"
+                {
+                        "srcVar1"                       "$zero"
+                        "min"                           "$org[2]"
+                        "max"                           "$org[2]"
+                        "resultVar"                     "$pos"
+                }
+                "Frac"
+                {
+                        "srcVar1"                       "$pos"
+                        "resultVar"                     "$pos"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$pos"
+                        "srcVar2"                       "$factor"
+                        "resultVar"                     "$pos"
+                }
+                "Equals"
+                {
+                        "srcVar1"                       "$pos"
+                        "resultVar"                     "$opos"
+                }
+                "Abs"
+                {
+                        "srcVar1"                       "$pos"
+                        "resultVar"                     "$pos"
+                }
+                "Divide"
+                {
+                        "srcVar1"                       "$pos"
+                        "srcVar2"                       "$factor2"
+                        "resultVar"                     "$digit"
+                }
+                "Frac"
+                {
+                        "srcVar1"                       "$digit"
+                        "resultVar"                     "$digit"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$digit"
+                        "srcVar2"                       "$ten"
+                        "resultVar"                     "$digit"
+                }
+                "Int"
+                {
+                        "srcVar1"                       "$digit"
+                        "resultVar"                     "$frame"
+                }
+        }
+}

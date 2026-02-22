@@ -1,0 +1,148 @@
+"UnlitGeneric"
+{
+        "$basetexture"                  "position/digits"
+        "$translucent"                  "1"
+        "$vertexcolor"                  "1"
+        "$no_fullbright"                "1"
+        "$ignorez"                      "1"
+        "$org"                          "[0 0 0]"
+        "$pos"                          ".0"
+        "$opos"                         ".0"
+        "$zero"                         "0"
+        "$one"                          "1"
+        "$two"                          "2"
+        "$ten"                          "10"
+        "$eleven"                       "11"
+        "$digit"                        "0"
+        "$tmp"                          "0"
+        "$empty"                        "0"
+        "$neg"                          "0"
+        "$last"                         "0"
+        "$factor"                       "100000"
+        "$factor2"                      "10000"
+        "$factor3"                      "1000"
+        "Proxies"
+        {
+                "PlayerPosition"
+                {
+                        "scale"                         "1"
+                        "resultVar"                     "$org"
+                }
+                "Clamp"
+                {
+                        "srcVar1"                       "$zero"
+                        "min"                           "$org[2]"
+                        "max"                           "$org[2]"
+                        "resultVar"                     "$pos"
+                }
+                "Equals"
+                {
+                        "srcVar1"                       "$pos"
+                        "resultVar"                     "$opos"
+                }
+                "Abs"
+                {
+                        "srcVar1"                       "$pos"
+                        "resultVar"                     "$pos"
+                }
+                "Divide"
+                {
+                        "srcVar1"                       "$pos"
+                        "srcVar2"                       "$factor"
+                        "resultVar"                     "$digit"
+                }
+                "Frac"
+                {
+                        "srcVar1"                       "$digit"
+                        "resultVar"                     "$digit"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$digit"
+                        "srcVar2"                       "$ten"
+                        "resultVar"                     "$digit"
+                }
+                "Divide"
+                {
+                        "srcVar1"                       "$pos"
+                        "srcVar2"                       "$factor2"
+                        "resultVar"                     "$tmp"
+                }
+                "Int"
+                {
+                        "srcVar1"                       "$tmp"
+                        "resultVar"                     "$tmp"
+                }
+                "LessOrEqual"
+                {
+                        "lessEqualVar"                  "$ten"
+                        "greaterVar"                    "$digit"
+                        "srcVar1"                       "$tmp"
+                        "srcVar2"                       "$zero"
+                        "resultVar"                     "$digit"
+                }
+                "Divide"
+                {
+                        "srcVar1"                       "$digit"
+                        "srcVar2"                       "$ten"
+                        "resultVar"                     "$empty"
+                }
+                "Int"
+                {
+                        "srcVar1"                       "$empty"
+                        "resultVar"                     "$empty"
+                }
+                "LessOrEqual"
+                {
+                        "lessEqualVar"                  "$one"
+                        "greaterVar"                    "$zero"
+                        "srcVar1"                       "$opos"
+                        "srcVar2"                       "$zero"
+                        "resultVar"                     "$neg"
+                }
+                "Divide"
+                {
+                        "srcVar1"                       "$pos"
+                        "srcVar2"                       "$factor3"
+                        "resultVar"                     "$tmp"
+                }
+                "Int"
+                {
+                        "srcVar1"                       "$tmp"
+                        "resultVar"                     "$tmp"
+                }
+                "LessOrEqual"
+                {
+                        "lessEqualVar"                  "$zero"
+                        "greaterVar"                    "$one"
+                        "srcVar1"                       "$tmp"
+                        "srcVar2"                       "$zero"
+                        "resultVar"                     "$last"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$empty"
+                        "srcVar2"                       "$neg"
+                        "resultVar"                     "$tmp"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$tmp"
+                        "srcVar2"                       "$last"
+                        "resultVar"                     "$tmp"
+                }
+                "LessOrEqual"
+                {
+                        "lessEqualVar"                  "$digit"
+                        "greaterVar"                    "$eleven"
+                        "srcVar1"                       "$tmp"
+                        "srcVar2"                       "$two"
+                        "resultVar"                     "$digit"
+                }
+                "Int"
+                {
+                        "srcVar1"                       "$digit"
+                        "resultVar"                     "$frame"
+                }
+        }
+}
