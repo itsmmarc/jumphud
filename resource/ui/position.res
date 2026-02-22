@@ -116,45 +116,11 @@
             }
             "digits_x_d3"
             {
-                "controlName"                   "CTFImagePanel"
-                "xpos"                          "-5"
-                "wide"                          "10"
-                "tall"                          "10"
-                "image"                         "../position/x/d3"
-                "pin_to_sibling"                "digits_x_d4"
-                "pin_corner_to_sibling"         "5"
-                "pin_to_sibling_corner"         "7"
-            }
-            "digits_x_d4"
-            {
-                "controlName"                   "CTFImagePanel"
-                "xpos"                          "-5"
-                "wide"                          "10"
-                "tall"                          "10"
-                "image"                         "../position/x/d4"
-                "pin_to_sibling"                "digits_x_d5"
-                "pin_corner_to_sibling"         "5"
-                "pin_to_sibling_corner"         "7"
-            }
-            "digits_x_d5"
-            {
-                "controlName"                   "CTFImagePanel"
-                "xpos"                          "-5"
-                "wide"                          "10"
-                "tall"                          "10"
-                "image"                         "../position/x/d5"
-                "pin_to_sibling"                "digits_x_d6"
-                "pin_corner_to_sibling"         "5"
-                "pin_to_sibling_corner"         "7"
-            }
-            "digits_x_d6"
-            {
                 "controlName"           "CTFImagePanel"
                 "xpos"                  "59"
-                "ypos"                  "0"
                 "wide"                  "10"
                 "tall"                  "10"
-                "image"                 "../position/x/d6"
+                "image"                 "../position/x/d3"
             }
         }
         "pos_digits_y"
@@ -264,45 +230,11 @@
             }
             "digits_y_d3"
             {
-                "controlName"                   "CTFImagePanel"
-                "xpos"                          "-5"
-                "wide"                          "10"
-                "tall"                          "10"
-                "image"                         "../position/y/d3"
-                "pin_to_sibling"                "digits_y_d4"
-                "pin_corner_to_sibling"         "5"
-                "pin_to_sibling_corner"         "7"
-            }
-            "digits_y_d4"
-            {
-                "controlName"                   "CTFImagePanel"
-                "xpos"                          "-5"
-                "wide"                          "10"
-                "tall"                          "10"
-                "image"                         "../position/y/d4"
-                "pin_to_sibling"                "digits_y_d5"
-                "pin_corner_to_sibling"         "5"
-                "pin_to_sibling_corner"         "7"
-            }
-            "digits_y_d5"
-            {
-                "controlName"                   "CTFImagePanel"
-                "xpos"                          "-5"
-                "wide"                          "10"
-                "tall"                          "10"
-                "image"                         "../position/y/d5"
-                "pin_to_sibling"                "digits_y_d6"
-                "pin_corner_to_sibling"         "5"
-                "pin_to_sibling_corner"         "7"
-            }
-            "digits_y_d6"
-            {
                 "controlName"           "CTFImagePanel"
                 "xpos"                  "59"
-                "ypos"                  "0"
                 "wide"                  "10"
                 "tall"                  "10"
-                "image"                 "../position/y/d6"
+                "image"                 "../position/y/d3"
             }
         }
         "pos_digits_z"
@@ -412,45 +344,11 @@
             }
             "digits_z_d3"
             {
-                "controlName"                   "CTFImagePanel"
-                "xpos"                          "-5"
-                "wide"                          "10"
-                "tall"                          "10"
-                "image"                         "../position/z/d3"
-                "pin_to_sibling"                "digits_z_d4"
-                "pin_corner_to_sibling"         "5"
-                "pin_to_sibling_corner"         "7"
-            }
-            "digits_z_d4"
-            {
-                "controlName"                   "CTFImagePanel"
-                "xpos"                          "-5"
-                "wide"                          "10"
-                "tall"                          "10"
-                "image"                         "../position/z/d4"
-                "pin_to_sibling"                "digits_z_d5"
-                "pin_corner_to_sibling"         "5"
-                "pin_to_sibling_corner"         "7"
-            }
-            "digits_z_d5"
-            {
-                "controlName"                   "CTFImagePanel"
-                "xpos"                          "-5"
-                "wide"                          "10"
-                "tall"                          "10"
-                "image"                         "../position/z/d5"
-                "pin_to_sibling"                "digits_z_d6"
-                "pin_corner_to_sibling"         "5"
-                "pin_to_sibling_corner"         "7"
-            }
-            "digits_z_d6"
-            {
                 "controlName"           "CTFImagePanel"
                 "xpos"                  "59"
-                "ypos"                  "0"
                 "wide"                  "10"
                 "tall"                  "10"
-                "image"                 "../position/z/d6"
+                "image"                 "../position/z/d3"
             }
         }
     }
