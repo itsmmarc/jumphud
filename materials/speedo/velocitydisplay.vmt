@@ -1,0 +1,71 @@
+"screenspace_general"
+{
+        "$pixshader"                            "velocitydisplay_ps20"
+        "$texture1"                             "vgui/replay/thumbnails/s/fonts/digit_atlas"
+        "$texture1_clampS"                      "1"
+        "$texture1_clampT"                      "1"
+        "$linearread_texture1"                  "1"
+        "$x360appchooser"                       "1"
+        "$ignorez"                              "1"
+        "$translucent"                          "0"
+        "$alpha_blend"                          "1"
+        "$copyalpha"                            "0"
+        "$pos"                                  "[0 0 0]"
+        "$zero"                                 "0"
+        "$curTime"                              "0"
+        "Proxies"
+        {
+                // Copy previous frame's c0 into c1
+                "Equals"
+                {
+                        "srcVar1"                       "$c0_x"
+                        "resultVar"                     "$c1_x"
+                }
+                "Equals"
+                {
+                        "srcVar1"                       "$c0_y"
+                        "resultVar"                     "$c1_y"
+                }
+                "Equals"
+                {
+                        "srcVar1"                       "$c0_z"
+                        "resultVar"                     "$c1_z"
+                }
+                // Get current pos
+                "PlayerPosition"
+                {
+                        "scale"                         "1.0"
+                        "resultVar"                     "$pos"
+                }
+                // Put X and Y into c0
+                "Clamp"
+                {
+                        "srcVar1"                       "$zero"
+                        "min"                           "$pos[0]"
+                        "max"                           "$pos[0]"
+                        "resultVar"                     "$c0_x"
+                }
+                "Clamp"
+                {
+                        "srcVar1"                       "$zero"
+                        "min"                           "$pos[1]"
+                        "max"                           "$pos[1]"
+                        "resultVar"                     "$c0_y"
+                }
+                // Current time into c0_z
+                "LinearRamp"
+                {
+                        "rate"                          "1"
+                        "resultVar"                     "$curTime"
+                }
+                "Equals"
+                {
+                        "srcVar1"                       "$curTime"
+                        "resultVar"                     "$c0_z"
+                }
+        }
+        "<dx90"
+        {
+                "$no_draw"                      "1"
+        }
+}
