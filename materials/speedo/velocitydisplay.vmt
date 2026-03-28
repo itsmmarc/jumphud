@@ -12,55 +12,127 @@
         "$copyalpha"                            "0"
         "$pos"                                  "[0 0 0]"
         "$zero"                                 "0"
-        "$curTime"                              "0"
+        "$curX"                                 "0"
+        "$curY"                                 "0"
+        // Buffered XY samples for horizontal speed
+        "$sampleX"                              "0"
+        "$prevSampleX"                          "0"
+        "$sampleY"                              "0"
+        "$prevSampleY"                          "0"
+        "$dx"                                   "0"
+        "$dy"                                   "0"
+        // Timer
+        "$ramp"                                 "0"
+        "$rampcorr"                             "0"
+        "$nextTrigger"                          "0"
+        "$samplerate"                           "0.05"
+        "$invSampleRate"                        "20"
         "Proxies"
         {
-                // Copy previous frame's c0 into c1
-                "Equals"
-                {
-                        "srcVar1"                       "$c0_x"
-                        "resultVar"                     "$c1_x"
-                }
-                "Equals"
-                {
-                        "srcVar1"                       "$c0_y"
-                        "resultVar"                     "$c1_y"
-                }
-                "Equals"
-                {
-                        "srcVar1"                       "$c0_z"
-                        "resultVar"                     "$c1_z"
-                }
-                // Get current pos
+                // Get XY position for horizontal speed
                 "PlayerPosition"
                 {
                         "scale"                         "1.0"
                         "resultVar"                     "$pos"
                 }
-                // Put X and Y into c0
                 "Clamp"
                 {
                         "srcVar1"                       "$zero"
                         "min"                           "$pos[0]"
                         "max"                           "$pos[0]"
-                        "resultVar"                     "$c0_x"
+                        "resultVar"                     "$curX"
                 }
                 "Clamp"
                 {
                         "srcVar1"                       "$zero"
                         "min"                           "$pos[1]"
                         "max"                           "$pos[1]"
-                        "resultVar"                     "$c0_y"
+                        "resultVar"                     "$curY"
                 }
-                // Current time into c0_z
+                // Timer: compare ramp against threshold directly to avoid
+                // subtracting two large floats (this might make things a little wonky)
                 "LinearRamp"
                 {
                         "rate"                          "1"
-                        "resultVar"                     "$curTime"
+                        "resultVar"                     "$ramp"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$rampcorr"
+                        "srcVar2"                       "$samplerate"
+                        "resultVar"                     "$nextTrigger"
+                }
+                // On tick: double-buffer XY samples
+                // Step 1: prev = sample (before sample is overwritten)
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$ramp"
+                        "srcVar2"                       "$nextTrigger"
+                        "resultVar"                     "$prevSampleX"
+                        "greaterVar"                    "$sampleX"
+                        "LessEqualVar"                  "$prevSampleX"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$ramp"
+                        "srcVar2"                       "$nextTrigger"
+                        "resultVar"                     "$prevSampleY"
+                        "greaterVar"                    "$sampleY"
+                        "LessEqualVar"                  "$prevSampleY"
+                }
+                // Step 2: sample = cur
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$ramp"
+                        "srcVar2"                       "$nextTrigger"
+                        "resultVar"                     "$sampleX"
+                        "greaterVar"                    "$curX"
+                        "LessEqualVar"                  "$sampleX"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$ramp"
+                        "srcVar2"                       "$nextTrigger"
+                        "resultVar"                     "$sampleY"
+                        "greaterVar"                    "$curY"
+                        "LessEqualVar"                  "$sampleY"
+                }
+                // Step 3: Reset timer
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$ramp"
+                        "srcVar2"                       "$nextTrigger"
+                        "resultVar"                     "$rampcorr"
+                        "greaterVar"                    "$ramp"
+                        "LessEqualVar"                  "$rampcorr"
+                }
+                // dx, dy per sample interval
+                "Subtract"
+                {
+                        "srcVar1"                       "$sampleX"
+                        "srcVar2"                       "$prevSampleX"
+                        "resultVar"                     "$dx"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$sampleY"
+                        "srcVar2"                       "$prevSampleY"
+                        "resultVar"                     "$dy"
+                }
+                // Pass dx, dy and invSampleRate to shader
+                "Equals"
+                {
+                        "srcVar1"                       "$dx"
+                        "resultVar"                     "$c0_x"
                 }
                 "Equals"
                 {
-                        "srcVar1"                       "$curTime"
+                        "srcVar1"                       "$dy"
+                        "resultVar"                     "$c0_y"
+                }
+                "Equals"
+                {
+                        "srcVar1"                       "$invSampleRate"
                         "resultVar"                     "$c0_z"
                 }
         }
