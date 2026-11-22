@@ -5,7 +5,7 @@
     // ====================================================================================================================================================
     "Version"
     {
-        "label"             "jumphud - tournament edition"
+        "label"             "jumphud - ce tournament edition"
         "Command"           "engine showconsole; exec jumphudversioninfo"
         "OnlyAtMenu"        "1"
     }
