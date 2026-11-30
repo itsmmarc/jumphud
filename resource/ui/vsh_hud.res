@@ -150,7 +150,7 @@
 				"Enabled"							"1"
 				"ProportionalToParent"				"1"
 				"ScaleImage"						"0"
-				"Image"								"replay/thumbnails/boss/vsh_bar"
+				"Image"								"logos/jh/boss/vsh_bar"
 			}
 		}
 		"BlueScoreValueContainer"

@@ -211,7 +211,7 @@
                                     "wide"                          "f0"
                                     "tall"                          "f0"
                                     "proportionaltoparent"          "1"
-                                    "image"                         "replay/thumbnails/custom/speedos/hspeedo_demo_jh/d_l"
+                                    "image"                         "logos/jh/custom/speedos/hspeedo_demo_jh/d_l"
                                 }
                                 "d_r"
                                 {
@@ -219,7 +219,7 @@
                                     "wide"                          "f0"
                                     "tall"                          "f0"
                                     "proportionaltoparent"          "1"
-                                    "image"                         "replay/thumbnails/custom/speedos/hspeedo_demo_jh/d_r"
+                                    "image"                         "logos/jh/custom/speedos/hspeedo_demo_jh/d_r"
                                 }
                             }
                             "Shadows_Container"
@@ -239,7 +239,7 @@
                                     "wide"                          "f0"
                                     "tall"                          "f0"
                                     "proportionaltoparent"          "1"
-                                    "image"                         "replay/thumbnails/custom/speedos/hspeedo_demo_jh/d_l"
+                                    "image"                         "logos/jh/custom/speedos/hspeedo_demo_jh/d_l"
                                     "drawcolor"                     "Main_Shadow"
                                 }
                                 "d_r"
@@ -248,7 +248,7 @@
                                     "wide"                          "f0"
                                     "tall"                          "f0"
                                     "proportionaltoparent"          "1"
-                                    "image"                         "replay/thumbnails/custom/speedos/hspeedo_demo_jh/d_r"
+                                    "image"                         "logos/jh/custom/speedos/hspeedo_demo_jh/d_r"
                                     "drawcolor"                     "Main_Shadow"
                                 }
                             }
@@ -279,7 +279,7 @@
                                     "wide"                          "f0"
                                     "tall"                          "f0"
                                     "proportionaltoparent"          "1"
-                                    "image"                         "replay/thumbnails/custom/speedos/vspeedo_demo_jh/d_l"
+                                    "image"                         "logos/jh/custom/speedos/vspeedo_demo_jh/d_l"
                                 }
                                 "d_r"
                                 {
@@ -287,7 +287,7 @@
                                     "wide"                          "f0"
                                     "tall"                          "f0"
                                     "proportionaltoparent"          "1"
-                                    "image"                         "replay/thumbnails/custom/speedos/vspeedo_demo_jh/d_r"
+                                    "image"                         "logos/jh/custom/speedos/vspeedo_demo_jh/d_r"
                                 }
                             }
                             "Shadows_Container"
@@ -307,7 +307,7 @@
                                     "wide"                          "f0"
                                     "tall"                          "f0"
                                     "proportionaltoparent"          "1"
-                                    "image"                         "replay/thumbnails/custom/speedos/vspeedo_demo_jh/d_l"
+                                    "image"                         "logos/jh/custom/speedos/vspeedo_demo_jh/d_l"
                                     "drawcolor"                     "Main_Shadow"
                                 }
                                 "d_r"
@@ -316,7 +316,7 @@
                                     "wide"                          "f0"
                                     "tall"                          "f0"
                                     "proportionaltoparent"          "1"
-                                    "image"                         "replay/thumbnails/custom/speedos/vspeedo_demo_jh/d_r"
+                                    "image"                         "logos/jh/custom/speedos/vspeedo_demo_jh/d_r"
                                     "drawcolor"                     "Main_Shadow"
                                 }
                             }
@@ -1747,7 +1747,7 @@
                                     "wide"                          "f0"
                                     "tall"                          "f0"
                                     "proportionaltoparent"          "1"
-                                    "image"                         "replay/thumbnails/custom/speedos/round_always/d_l"
+                                    "image"                         "logos/jh/custom/speedos/round_always/d_l"
                                 }
                                 "d_r"
                                 {
@@ -1755,7 +1755,7 @@
                                     "wide"                          "f0"
                                     "tall"                          "f0"
                                     "proportionaltoparent"          "1"
-                                    "image"                         "replay/thumbnails/custom/speedos/round_always/d_r"
+                                    "image"                         "logos/jh/custom/speedos/round_always/d_r"
                                 }
                             }
                             "Shadows_Container"
@@ -1775,7 +1775,7 @@
                                     "wide"                          "f0"
                                     "tall"                          "f0"
                                     "proportionaltoparent"          "1"
-                                    "image"                         "replay/thumbnails/custom/speedos/round_always/d_l"
+                                    "image"                         "logos/jh/custom/speedos/round_always/d_l"
                                     "drawcolor"                     "Main_Shadow"
                                 }
                                 "d_r"
@@ -1784,7 +1784,7 @@
                                     "wide"                          "f0"
                                     "tall"                          "f0"
                                     "proportionaltoparent"          "1"
-                                    "image"                         "replay/thumbnails/custom/speedos/round_always/d_r"
+                                    "image"                         "logos/jh/custom/speedos/round_always/d_r"
                                     "drawcolor"                     "Main_Shadow"
                                 }
                             }
@@ -1877,7 +1877,7 @@
                                     "wide"                          "f0"
                                     "tall"                          "f0"
                                     "proportionaltoparent"          "1"
-                                    "image"                         "replay/thumbnails/custom/speedos/round_never/d_l"
+                                    "image"                         "logos/jh/custom/speedos/round_never/d_l"
                                 }
                                 "d_r"
                                 {
@@ -1885,7 +1885,7 @@
                                     "wide"                          "f0"
                                     "tall"                          "f0"
                                     "proportionaltoparent"          "1"
-                                    "image"                         "replay/thumbnails/custom/speedos/round_never/d_r"
+                                    "image"                         "logos/jh/custom/speedos/round_never/d_r"
                                 }
                             }
                             "Shadows_Container"
@@ -1905,7 +1905,7 @@
                                     "wide"                          "f0"
                                     "tall"                          "f0"
                                     "proportionaltoparent"          "1"
-                                    "image"                         "replay/thumbnails/custom/speedos/round_never/d_l"
+                                    "image"                         "logos/jh/custom/speedos/round_never/d_l"
                                     "drawcolor"                     "Main_Shadow"
                                 }
                                 "d_r"
@@ -1914,7 +1914,7 @@
                                     "wide"                          "f0"
                                     "tall"                          "f0"
                                     "proportionaltoparent"          "1"
-                                    "image"                         "replay/thumbnails/custom/speedos/round_never/d_r"
+                                    "image"                         "logos/jh/custom/speedos/round_never/d_r"
                                     "drawcolor"                     "Main_Shadow"
                                 }
                             }
@@ -2563,7 +2563,7 @@
                         "Enabled"                       "1"
                         "MouseInputEnabled"             "0"
                         "ProportionalToParent"          "1"
-                        "Image"                         "replay/thumbnails/custom/general/disabled_cross"
+                        "Image"                         "logos/jh/custom/general/disabled_cross"
                         "ScaleImage"                    "1"
                         "Drawcolor"                     "Red"
                         "Alpha"                         "200"
@@ -4508,7 +4508,7 @@
                         "Enabled"                       "1"
                         "MouseInputEnabled"             "0"
                         "ProportionalToParent"          "1"
-                        "Image"                         "replay/thumbnails/custom/general/disabled_cross"
+                        "Image"                         "logos/jh/custom/general/disabled_cross"
                         "ScaleImage"                    "1"
                         "Drawcolor"                     "Red"
                         "Alpha"                         "200"
@@ -4593,7 +4593,7 @@
                                     "wide"                          "f0"
                                     "tall"                          "f0"
                                     "proportionaltoparent"          "1"
-                                    "image"                         "replay/thumbnails/custom/speedos/hspeedo_demo/d_l"
+                                    "image"                         "logos/jh/custom/speedos/hspeedo_demo/d_l"
                                 }
                                 "d_r"
                                 {
@@ -4601,7 +4601,7 @@
                                     "wide"                          "f0"
                                     "tall"                          "f0"
                                     "proportionaltoparent"          "1"
-                                    "image"                         "replay/thumbnails/custom/speedos/hspeedo_demo/d_r"
+                                    "image"                         "logos/jh/custom/speedos/hspeedo_demo/d_r"
                                 }
                             }
                             "Shadows_Container"
@@ -4621,7 +4621,7 @@
                                     "wide"                          "f0"
                                     "tall"                          "f0"
                                     "proportionaltoparent"          "1"
-                                    "image"                         "replay/thumbnails/custom/speedos/hspeedo_demo/d_l"
+                                    "image"                         "logos/jh/custom/speedos/hspeedo_demo/d_l"
                                     "drawcolor"                     "Main_Shadow"
                                 }
                                 "d_r"
@@ -4630,7 +4630,7 @@
                                     "wide"                          "f0"
                                     "tall"                          "f0"
                                     "proportionaltoparent"          "1"
-                                    "image"                         "replay/thumbnails/custom/speedos/hspeedo_demo/d_r"
+                                    "image"                         "logos/jh/custom/speedos/hspeedo_demo/d_r"
                                     "drawcolor"                     "Main_Shadow"
                                 }
                             }
@@ -5357,7 +5357,7 @@
                         "Enabled"                       "1"
                         "MouseInputEnabled"             "0"
                         "ProportionalToParent"          "1"
-                        "Image"                         "replay/thumbnails/custom/general/disabled_cross"
+                        "Image"                         "logos/jh/custom/general/disabled_cross"
                         "ScaleImage"                    "1"
                         "Drawcolor"                     "Red"
                         "Alpha"                         "200"
@@ -5442,7 +5442,7 @@
                                     "wide"                          "f0"
                                     "tall"                          "f0"
                                     "proportionaltoparent"          "1"
-                                    "image"                         "replay/thumbnails/custom/speedos/vspeedo_demo/d_l"
+                                    "image"                         "logos/jh/custom/speedos/vspeedo_demo/d_l"
                                 }
                                 "d_r"
                                 {
@@ -5450,7 +5450,7 @@
                                     "wide"                          "f0"
                                     "tall"                          "f0"
                                     "proportionaltoparent"          "1"
-                                    "image"                         "replay/thumbnails/custom/speedos/vspeedo_demo/d_r"
+                                    "image"                         "logos/jh/custom/speedos/vspeedo_demo/d_r"
                                 }
                             }
                             "Shadows_Container"
@@ -5470,7 +5470,7 @@
                                     "wide"                          "f0"
                                     "tall"                          "f0"
                                     "proportionaltoparent"          "1"
-                                    "image"                         "replay/thumbnails/custom/speedos/vspeedo_demo/d_l"
+                                    "image"                         "logos/jh/custom/speedos/vspeedo_demo/d_l"
                                     "drawcolor"                     "Main_Shadow"
                                 }
                                 "d_r"
@@ -5479,7 +5479,7 @@
                                     "wide"                          "f0"
                                     "tall"                          "f0"
                                     "proportionaltoparent"          "1"
-                                    "image"                         "replay/thumbnails/custom/speedos/vspeedo_demo/d_r"
+                                    "image"                         "logos/jh/custom/speedos/vspeedo_demo/d_r"
                                     "drawcolor"                     "Main_Shadow"
                                 }
                             }
@@ -6206,7 +6206,7 @@
                         "Enabled"                       "1"
                         "MouseInputEnabled"             "0"
                         "ProportionalToParent"          "1"
-                        "Image"                         "replay/thumbnails/custom/general/disabled_cross"
+                        "Image"                         "logos/jh/custom/general/disabled_cross"
                         "ScaleImage"                    "1"
                         "Drawcolor"                     "Red"
                         "Alpha"                         "200"
@@ -6291,7 +6291,7 @@
                                     "wide"                          "f0"
                                     "tall"                          "f0"
                                     "proportionaltoparent"          "1"
-                                    "image"                         "replay/thumbnails/custom/speedos/aspeedo_demo/d_l"
+                                    "image"                         "logos/jh/custom/speedos/aspeedo_demo/d_l"
                                 }
                                 "d_r"
                                 {
@@ -6299,7 +6299,7 @@
                                     "wide"                          "f0"
                                     "tall"                          "f0"
                                     "proportionaltoparent"          "1"
-                                    "image"                         "replay/thumbnails/custom/speedos/aspeedo_demo/d_r"
+                                    "image"                         "logos/jh/custom/speedos/aspeedo_demo/d_r"
                                 }
                             }
                             "Shadows_Container"
@@ -6319,7 +6319,7 @@
                                     "wide"                          "f0"
                                     "tall"                          "f0"
                                     "proportionaltoparent"          "1"
-                                    "image"                         "replay/thumbnails/custom/speedos/aspeedo_demo/d_l"
+                                    "image"                         "logos/jh/custom/speedos/aspeedo_demo/d_l"
                                     "drawcolor"                     "Main_Shadow"
                                 }
                                 "d_r"
@@ -6328,7 +6328,7 @@
                                     "wide"                          "f0"
                                     "tall"                          "f0"
                                     "proportionaltoparent"          "1"
-                                    "image"                         "replay/thumbnails/custom/speedos/aspeedo_demo/d_r"
+                                    "image"                         "logos/jh/custom/speedos/aspeedo_demo/d_r"
                                     "drawcolor"                     "Main_Shadow"
                                 }
                             }

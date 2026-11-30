@@ -298,7 +298,7 @@
 			"Enabled"								"1"
 			"ProportionalToParent"					"1"
 			"LabelText"								""
-			"Image"									"replay/thumbnails/cart_icons/cart_arrow_left"
+			"Image"									"logos/jh/cart_icons/cart_arrow_left"
 			"ScaleImage"							"1"
 
 			"if_multiple_trains_top"
@@ -322,7 +322,7 @@
 			"Visible"								"0"
 			"Enabled"								"1"
 			"ProportionalToParent"					"1"
-			"Image"									"replay/thumbnails/cart_icons/cart_blocked"
+			"Image"									"logos/jh/cart_icons/cart_blocked"
 			"ScaleImage"							"1"
 
 			"if_multiple_trains_top"

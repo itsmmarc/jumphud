@@ -199,7 +199,7 @@
 							"MouseInputEnabled"			"0"
 							"ScaleImage"				"1"
 							"ProportionalToParent"		"1"
-							"Image"						"replay/thumbnails/custom/barspeedos/barspeedo_preset_jumphud_preview"
+							"Image"						"logos/jh/custom/barspeedos/barspeedo_preset_jumphud_preview"
 						}
 						"Jumphud_Preset_Label"
 						{
@@ -276,7 +276,7 @@
 						"Enabled"					"1"
 						"MouseInputEnabled"			"0"
 						"ProportionalToParent"		"1"
-						"Image"						"replay/thumbnails/custom/general/disabled_cross"
+						"Image"						"logos/jh/custom/general/disabled_cross"
 						"ScaleImage"				"1"
 						"Drawcolor"					"Red"
 						"Alpha"						"200"
@@ -349,7 +349,7 @@
 							"MouseInputEnabled"			"0"
 							"ScaleImage"				"1"
 							"ProportionalToParent"		"1"
-							"Image"						"replay/thumbnails/custom/barspeedos/barspeedo_transparent_preview"
+							"Image"						"logos/jh/custom/barspeedos/barspeedo_transparent_preview"
 						}
 						"Transparency_Label"
 						{
@@ -427,7 +427,7 @@
 							"MouseInputEnabled"			"0"
 							"ScaleImage"				"1"
 							"ProportionalToParent"		"1"
-							"Image"						"replay/thumbnails/custom/barspeedos/barspeedo_overlay_minimal_preview"
+							"Image"						"logos/jh/custom/barspeedos/barspeedo_overlay_minimal_preview"
 						}
 						"Transparency_Label"
 						{
@@ -558,7 +558,7 @@
 							"MouseInputEnabled"			"0"
 							"ScaleImage"				"1"
 							"ProportionalToParent"		"1"
-							"Image"						"replay/thumbnails/custom/barspeedos/barspeedo_overlay_none_preview"
+							"Image"						"logos/jh/custom/barspeedos/barspeedo_overlay_none_preview"
 						}
 						"Overlay_Label"
 						{
@@ -636,7 +636,7 @@
 							"MouseInputEnabled"			"0"
 							"ScaleImage"				"1"
 							"ProportionalToParent"		"1"
-							"Image"						"replay/thumbnails/custom/barspeedos/barspeedo_overlay_minimal_preview"
+							"Image"						"logos/jh/custom/barspeedos/barspeedo_overlay_minimal_preview"
 						}
 						"Overlay_Label"
 						{
@@ -714,7 +714,7 @@
 							"MouseInputEnabled"			"0"
 							"ScaleImage"				"1"
 							"ProportionalToParent"		"1"
-							"Image"						"replay/thumbnails/custom/barspeedos/barspeedo_overlay_outline_preview"
+							"Image"						"logos/jh/custom/barspeedos/barspeedo_overlay_outline_preview"
 						}
 						"Overlay_Label"
 						{
@@ -881,7 +881,7 @@
 							"MouseInputEnabled"			"0"
 							"ScaleImage"				"1"
 							"ProportionalToParent"		"1"
-							"Image"						"replay/thumbnails/custom/barspeedos/barspeedo_overlay_minimal_preview"
+							"Image"						"logos/jh/custom/barspeedos/barspeedo_overlay_minimal_preview"
 						}
 						"Sweetspot_Label"
 						{
@@ -959,7 +959,7 @@
 							"MouseInputEnabled"			"0"
 							"ScaleImage"				"1"
 							"ProportionalToParent"		"1"
-							"Image"						"replay/thumbnails/custom/barspeedos/barspeedo_nosweetspots_preview"
+							"Image"						"logos/jh/custom/barspeedos/barspeedo_nosweetspots_preview"
 						}
 						"Sweetspot_Label"
 						{
@@ -1036,7 +1036,7 @@
 						"Enabled"					"1"
 						"MouseInputEnabled"			"0"
 						"ProportionalToParent"		"1"
-						"Image"						"replay/thumbnails/custom/general/disabled_cross"
+						"Image"						"logos/jh/custom/general/disabled_cross"
 						"ScaleImage"				"1"
 						"Drawcolor"					"Red"
 						"Alpha"						"200"
@@ -3035,7 +3035,7 @@
 							"MouseInputEnabled"			"0"
 							"ScaleImage"				"1"
 							"ProportionalToParent"		"1"
-							"Image"						"replay/thumbnails/custom/barspeedos/barspeedo_overlay_minimal_preview"
+							"Image"						"logos/jh/custom/barspeedos/barspeedo_overlay_minimal_preview"
 						}
 						"Speedo_Label"
 						{
@@ -3113,7 +3113,7 @@
 							"MouseInputEnabled"			"0"
 							"ScaleImage"				"1"
 							"ProportionalToParent"		"1"
-							"Image"						"replay/thumbnails/custom/barspeedos/barspeedo_overlay_minimal_preview"
+							"Image"						"logos/jh/custom/barspeedos/barspeedo_overlay_minimal_preview"
 						}
 						"Speedo_Disabled"
 						{
@@ -3128,7 +3128,7 @@
 							"Enabled"					"1"
 							"MouseInputEnabled"			"0"
 							"ProportionalToParent"		"1"
-							"Image"						"replay/thumbnails/custom/general/disabled_cross"
+							"Image"						"logos/jh/custom/general/disabled_cross"
 							"ScaleImage"				"1"
 							"Drawcolor"					"Red"
 							"Alpha"						"200"
@@ -3206,7 +3206,7 @@
 						"Enabled"					"1"
 						"MouseInputEnabled"			"0"
 						"ProportionalToParent"		"1"
-						"Image"						"replay/thumbnails/custom/general/disabled_cross"
+						"Image"						"logos/jh/custom/general/disabled_cross"
 						"ScaleImage"				"1"
 						"Drawcolor"					"Red"
 						"Alpha"						"200"
@@ -3284,7 +3284,7 @@
 								"zpos"						"-1"
 								"wide"						"f0"
 								"proportionaltoparent"		"1"
-								"image"						"replay/thumbnails/custom/barspeedos/hspeedo_bar_preview"
+								"image"						"logos/jh/custom/barspeedos/hspeedo_bar_preview"
 							}
 							"hspeedo_overlay"
 							{
@@ -4154,7 +4154,7 @@
 							"MouseInputEnabled"			"0"
 							"ScaleImage"				"1"
 							"ProportionalToParent"		"1"
-							"Image"						"replay/thumbnails/custom/barspeedos/barspeedo_vertical_h_preview"
+							"Image"						"logos/jh/custom/barspeedos/barspeedo_vertical_h_preview"
 						}
 						"Speedo_Label"
 						{
@@ -4232,7 +4232,7 @@
 							"MouseInputEnabled"			"0"
 							"ScaleImage"				"1"
 							"ProportionalToParent"		"1"
-							"Image"						"replay/thumbnails/custom/barspeedos/barspeedo_vertical_h_preview"
+							"Image"						"logos/jh/custom/barspeedos/barspeedo_vertical_h_preview"
 						}
 						"Speedo_Disabled"
 						{
@@ -4247,7 +4247,7 @@
 							"Enabled"					"1"
 							"MouseInputEnabled"			"0"
 							"ProportionalToParent"		"1"
-							"Image"						"replay/thumbnails/custom/general/disabled_cross"
+							"Image"						"logos/jh/custom/general/disabled_cross"
 							"ScaleImage"				"1"
 							"Drawcolor"					"Red"
 							"Alpha"						"200"
@@ -4325,7 +4325,7 @@
 						"Enabled"					"1"
 						"MouseInputEnabled"			"0"
 						"ProportionalToParent"		"1"
-						"Image"						"replay/thumbnails/custom/general/disabled_cross"
+						"Image"						"logos/jh/custom/general/disabled_cross"
 						"ScaleImage"				"1"
 						"Drawcolor"					"Red"
 						"Alpha"						"200"
@@ -4403,7 +4403,7 @@
 								"zpos"						"-1"
 								"wide"						"f0"
 								"proportionaltoparent"		"1"
-								"image"						"replay/thumbnails/custom/barspeedos/vspeedo_bar_preview"
+								"image"						"logos/jh/custom/barspeedos/vspeedo_bar_preview"
 							}
 							"hspeedo_overlay"
 							{

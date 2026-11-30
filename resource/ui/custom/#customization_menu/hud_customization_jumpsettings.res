@@ -236,7 +236,7 @@
                                 "Enabled"                       "1"
                                 "MouseInputEnabled"             "0"
                                 "ProportionalToParent"          "1"
-                                "Image"                         "replay/thumbnails/custom/general/disabled_cross"
+                                "Image"                         "logos/jh/custom/general/disabled_cross"
                                 "ScaleImage"                    "1"
                                 "Drawcolor"                     "Red"
                                 "Alpha"                         "200"
@@ -642,7 +642,7 @@
                                 "Enabled"                       "1"
                                 "MouseInputEnabled"             "0"
                                 "ProportionalToParent"          "1"
-                                "Image"                         "replay/thumbnails/custom/general/disabled_cross"
+                                "Image"                         "logos/jh/custom/general/disabled_cross"
                                 "ScaleImage"                    "1"
                                 "Drawcolor"                     "Red"
                                 "Alpha"                         "200"
@@ -942,7 +942,7 @@
                                 "MouseInputEnabled"             "0"
                                 "ScaleImage"                    "1"
                                 "ProportionalToParent"          "1"
-                                "Image"                         "replay/thumbnails/custom/stickycharge/markers_off"
+                                "Image"                         "logos/jh/custom/stickycharge/markers_off"
                             }
                             "StickyCharge_Label"
                             {
@@ -1020,7 +1020,7 @@
                                 "MouseInputEnabled"             "0"
                                 "ScaleImage"                    "1"
                                 "ProportionalToParent"          "1"
-                                "Image"                         "replay/thumbnails/custom/stickycharge/markers_on"
+                                "Image"                         "logos/jh/custom/stickycharge/markers_on"
                             }
                             "StickyCharge_Label"
                             {
@@ -1100,7 +1100,7 @@
                         "Enabled"                       "1"
                         "MouseInputEnabled"             "0"
                         "ProportionalToParent"          "1"
-                        "Image"                         "replay/thumbnails/custom/general/disabled_cross"
+                        "Image"                         "logos/jh/custom/general/disabled_cross"
                         "ScaleImage"                    "1"
                         "Drawcolor"                     "Red"
                         "Alpha"                         "200"
@@ -2033,7 +2033,7 @@
                         "Enabled"                       "1"
                         "MouseInputEnabled"             "0"
                         "ProportionalToParent"          "1"
-                        "Image"                         "replay/thumbnails/custom/general/disabled_cross"
+                        "Image"                         "logos/jh/custom/general/disabled_cross"
                         "ScaleImage"                    "1"
                         "Drawcolor"                     "Red"
                         "Alpha"                         "200"
@@ -2186,7 +2186,7 @@
                                 "MouseInputEnabled"             "0"
                                 "ScaleImage"                    "1"
                                 "ProportionalToParent"          "1"
-                                "Image"                         "replay/thumbnails/custom/triggers/triggers_default"
+                                "Image"                         "logos/jh/custom/triggers/triggers_default"
                             }
                             "Triggers_Label"
                             {
@@ -2264,7 +2264,7 @@
                                 "MouseInputEnabled"             "0"
                                 "ScaleImage"                    "1"
                                 "ProportionalToParent"          "1"
-                                "Image"                         "replay/thumbnails/custom/triggers/triggers_hex"
+                                "Image"                         "logos/jh/custom/triggers/triggers_hex"
                             }
                             "Triggers_Label"
                             {
@@ -2344,7 +2344,7 @@
                         "Enabled"                       "1"
                         "MouseInputEnabled"             "0"
                         "ProportionalToParent"          "1"
-                        "Image"                         "replay/thumbnails/custom/general/disabled_cross"
+                        "Image"                         "logos/jh/custom/general/disabled_cross"
                         "ScaleImage"                    "1"
                         "Drawcolor"                     "Red"
                         "Alpha"                         "200"
@@ -3277,7 +3277,7 @@
                         "Enabled"                       "1"
                         "MouseInputEnabled"             "0"
                         "ProportionalToParent"          "1"
-                        "Image"                         "replay/thumbnails/custom/general/disabled_cross"
+                        "Image"                         "logos/jh/custom/general/disabled_cross"
                         "ScaleImage"                    "1"
                         "Drawcolor"                     "Red"
                         "Alpha"                         "200"
@@ -3612,7 +3612,7 @@
                                 "Enabled"                       "1"
                                 "MouseInputEnabled"             "0"
                                 "ProportionalToParent"          "1"
-                                "Image"                         "replay/thumbnails/custom/general/disabled_cross"
+                                "Image"                         "logos/jh/custom/general/disabled_cross"
                                 "ScaleImage"                    "1"
                                 "Drawcolor"                     "Red"
                                 "Alpha"                         "200"
@@ -4328,7 +4328,7 @@
                         "Enabled"                       "1"
                         "MouseInputEnabled"             "0"
                         "ProportionalToParent"          "1"
-                        "Image"                         "replay/thumbnails/custom/general/disabled_cross"
+                        "Image"                         "logos/jh/custom/general/disabled_cross"
                         "ScaleImage"                    "1"
                         "Drawcolor"                     "Red"
                         "Alpha"                         "200"
@@ -4481,7 +4481,7 @@
                                 "MouseInputEnabled"             "0"
                                 "ScaleImage"                    "1"
                                 "ProportionalToParent"          "1"
-                                "Image"                         "replay/thumbnails/custom/tools/toolsblackwhite_default"
+                                "Image"                         "logos/jh/custom/tools/toolsblackwhite_default"
                             }
                             "Tools_Label"
                             {
@@ -4559,7 +4559,7 @@
                                 "MouseInputEnabled"             "0"
                                 "ScaleImage"                    "1"
                                 "ProportionalToParent"          "1"
-                                "Image"                         "replay/thumbnails/custom/tools/toolsblackwhite_tile"
+                                "Image"                         "logos/jh/custom/tools/toolsblackwhite_tile"
                             }
                             "Tools_Label"
                             {
@@ -4639,7 +4639,7 @@
                         "Enabled"                       "1"
                         "MouseInputEnabled"             "0"
                         "ProportionalToParent"          "1"
-                        "Image"                         "replay/thumbnails/custom/general/disabled_cross"
+                        "Image"                         "logos/jh/custom/general/disabled_cross"
                         "ScaleImage"                    "1"
                         "Drawcolor"                     "Red"
                         "Alpha"                         "200"
@@ -4792,7 +4792,7 @@
                                 "MouseInputEnabled"             "0"
                                 "ScaleImage"                    "1"
                                 "ProportionalToParent"          "1"
-                                "Image"                         "replay/thumbnails/custom/luxels/debugluxels_default"
+                                "Image"                         "logos/jh/custom/luxels/debugluxels_default"
                             }
                             "Luxels_Label"
                             {
@@ -4870,7 +4870,7 @@
                                 "MouseInputEnabled"             "0"
                                 "ScaleImage"                    "1"
                                 "ProportionalToParent"          "1"
-                                "Image"                         "replay/thumbnails/custom/luxels/debugluxels_glass"
+                                "Image"                         "logos/jh/custom/luxels/debugluxels_glass"
                             }
                             "Luxels_Label"
                             {
@@ -4948,7 +4948,7 @@
                                 "MouseInputEnabled"             "0"
                                 "ScaleImage"                    "1"
                                 "ProportionalToParent"          "1"
-                                "Image"                         "replay/thumbnails/custom/luxels/debugluxels_glassclear"
+                                "Image"                         "logos/jh/custom/luxels/debugluxels_glassclear"
                             }
                             "Luxels_Label"
                             {
@@ -5108,7 +5108,7 @@
                             "Enabled"                       "1"
                             "MouseInputEnabled"             "0"
                             "ProportionalToParent"          "1"
-                            "Image"                         "replay/thumbnails/custom/general/disabled_cross"
+                            "Image"                         "logos/jh/custom/general/disabled_cross"
                             "ScaleImage"                    "1"
                             "Drawcolor"                     "Red"
                             "Alpha"                         "200"
@@ -5192,7 +5192,7 @@
                             "MouseInputEnabled"             "0"
                             "ScaleImage"                    "1"
                             "ProportionalToParent"          "1"
-                            "Image"                         "replay/thumbnails/custom/sprays/spraypaint_preview"
+                            "Image"                         "logos/jh/custom/sprays/spraypaint_preview"
                             "Pin_To_Sibling"                "Spraypaint_Size_Small_Button"
                         }
                         "TransparentBackground_1"
@@ -5259,7 +5259,7 @@
                             "MouseInputEnabled"             "0"
                             "ScaleImage"                    "1"
                             "ProportionalToParent"          "1"
-                            "Image"                         "replay/thumbnails/custom/sprays/spraypaint_preview"
+                            "Image"                         "logos/jh/custom/sprays/spraypaint_preview"
                             "Pin_To_Sibling"                "Spraypaint_Size_Medium_Button"
                         }
                         "TransparentBackground_2"
@@ -5326,7 +5326,7 @@
                             "MouseInputEnabled"             "0"
                             "ScaleImage"                    "1"
                             "ProportionalToParent"          "1"
-                            "Image"                         "replay/thumbnails/custom/sprays/spraypaint_preview"
+                            "Image"                         "logos/jh/custom/sprays/spraypaint_preview"
                             "Pin_To_Sibling"                "Spraypaint_Size_Large_Button"
                         }
                         "TransparentBackground_3"
@@ -6835,7 +6835,7 @@
                                 "Enabled"                       "1"
                                 "MouseInputEnabled"             "0"
                                 "ProportionalToParent"          "1"
-                                "Image"                         "replay/thumbnails/custom/general/disabled_cross"
+                                "Image"                         "logos/jh/custom/general/disabled_cross"
                                 "ScaleImage"                    "1"
                                 "Drawcolor"                     "Red"
                                 "Alpha"                         "200"
@@ -6954,7 +6954,7 @@
                                 "Enabled"                       "1"
                                 "MouseInputEnabled"             "0"
                                 "ProportionalToParent"          "1"
-                                "Image"                         "replay/thumbnails/custom/general/disabled_cross"
+                                "Image"                         "logos/jh/custom/general/disabled_cross"
                                 "ScaleImage"                    "1"
                                 "Drawcolor"                     "Red"
                                 "Alpha"                         "200"
@@ -7310,7 +7310,7 @@
                                 "MouseInputEnabled"             "0"
                                 "ScaleImage"                    "1"
                                 "ProportionalToParent"          "1"
-                                "Image"                         "replay/thumbnails/custom/skeys/skeys_preview"
+                                "Image"                         "logos/jh/custom/skeys/skeys_preview"
                             }
                             "Size_Label"
                             {
@@ -7388,7 +7388,7 @@
                                 "MouseInputEnabled"             "0"
                                 "ScaleImage"                    "1"
                                 "ProportionalToParent"          "1"
-                                "Image"                         "replay/thumbnails/custom/skeys/skeys_preview"
+                                "Image"                         "logos/jh/custom/skeys/skeys_preview"
                             }
                             "Size_Label"
                             {
@@ -7466,7 +7466,7 @@
                                 "MouseInputEnabled"             "0"
                                 "ScaleImage"                    "1"
                                 "ProportionalToParent"          "1"
-                                "Image"                         "replay/thumbnails/custom/skeys/skeys_preview"
+                                "Image"                         "logos/jh/custom/skeys/skeys_preview"
                             }
                             "Size_Label"
                             {
@@ -8663,7 +8663,7 @@
                                 "MouseInputEnabled"             "0"
                                 "ScaleImage"                    "1"
                                 "ProportionalToParent"          "1"
-                                "Image"                         "replay/thumbnails/custom/pipetimer/pipetimer_off"
+                                "Image"                         "logos/jh/custom/pipetimer/pipetimer_off"
                             }
                             "Type_Label"
                             {
@@ -8741,7 +8741,7 @@
                                 "MouseInputEnabled"             "0"
                                 "ScaleImage"                    "1"
                                 "ProportionalToParent"          "1"
-                                "Image"                         "replay/thumbnails/custom/pipetimer/pipetimer_charge"
+                                "Image"                         "logos/jh/custom/pipetimer/pipetimer_charge"
                             }
                             "Type_Label"
                             {
@@ -8819,7 +8819,7 @@
                                 "MouseInputEnabled"             "0"
                                 "ScaleImage"                    "1"
                                 "ProportionalToParent"          "1"
-                                "Image"                         "replay/thumbnails/custom/pipetimer/pipetimer_seperate"
+                                "Image"                         "logos/jh/custom/pipetimer/pipetimer_seperate"
                             }
                             "Type_Label"
                             {
@@ -10772,7 +10772,7 @@
                                 "MouseInputEnabled"             "0"
                                 "ScaleImage"                    "1"
                                 "ProportionalToParent"          "1"
-                                "Image"                         "replay/thumbnails/custom/tempusbg/tempusbg_off"
+                                "Image"                         "logos/jh/custom/tempusbg/tempusbg_off"
                             }
                             "TempusBG_Label"
                             {
@@ -10850,7 +10850,7 @@
                                 "MouseInputEnabled"             "0"
                                 "ScaleImage"                    "1"
                                 "ProportionalToParent"          "1"
-                                "Image"                         "replay/thumbnails/custom/tempusbg/tempusbg_on"
+                                "Image"                         "logos/jh/custom/tempusbg/tempusbg_on"
                             }
                             "TempusBG_Label"
                             {
@@ -10978,7 +10978,7 @@
                                 "MouseInputEnabled"             "0"
                                 "ScaleImage"                    "1"
                                 "ProportionalToParent"          "1"
-                                "Image"                         "replay/thumbnails/custom/tempusbg/speedobg_off"
+                                "Image"                         "logos/jh/custom/tempusbg/speedobg_off"
                             }
                             "BG_Label"
                             {
@@ -11056,7 +11056,7 @@
                                 "MouseInputEnabled"             "0"
                                 "ScaleImage"                    "1"
                                 "ProportionalToParent"          "1"
-                                "Image"                         "replay/thumbnails/custom/tempusbg/speedobg_on"
+                                "Image"                         "logos/jh/custom/tempusbg/speedobg_on"
                             }
                             "BG_Label"
                             {

@@ -82,7 +82,7 @@
 			"Tall"									"0"
 			"Visible"								"0"
 			"Enabled"								"0"
-			"Image"									"replay/thumbnails/panels/blank"
+			"Image"									"logos/jh/panels/blank"
 			"ScaleImage"							"1"
 			"Alpha"									"0"
 		}

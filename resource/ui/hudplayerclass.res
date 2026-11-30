@@ -41,7 +41,7 @@
         "Tall"                  "27"
         "Visible"               "0"
         "Enabled"               "1"
-        "Image"                 "replay/thumbnails/panels/blank"
+        "Image"                 "logos/jh/panels/blank"
         "ScaleImage"            "1"
     }
     "ClassModelPanel"

@@ -9,7 +9,7 @@
         "wide"                  "f0"
         "tall"                  "480"
         "scaleimage"            "1"
-        "image"                 "replay/thumbnails/shaders/flipy"
+        "image"                 "logos/jh/shaders/flipy"
         "visible"               "1"
         "enabled"               "1"
     }

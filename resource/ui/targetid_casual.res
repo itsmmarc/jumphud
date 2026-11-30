@@ -17,8 +17,8 @@
 		"scaleImage"		"1"
         "alpha"										"175"
 		"teambg_1"		"../hud/color_panel_clear"
-		"teambg_2"		"replay/thumbnails/panels/target_red"
-		"teambg_3"		"replay/thumbnails/panels/target_blue"
+		"teambg_2"		"logos/jh/panels/target_red"
+		"teambg_3"		"logos/jh/panels/target_blue"
 	}
 	"TargetIDBG_Spec_Blue"
 	{
@@ -34,7 +34,7 @@
 		"ScaleImage"								"1"
 		"alpha"										"175"
 
-		"Image"										"replay/thumbnails/panels/target_blue"
+		"Image"										"logos/jh/panels/target_blue"
 		"src_corner_height"							"0"
 		"src_corner_width"							"0"
 		"draw_corner_width"							"0"
@@ -54,7 +54,7 @@
 		"ScaleImage"								"1"
 		"alpha"										"175"
 
-		"Image"										"replay/thumbnails/panels/target_red"
+		"Image"										"logos/jh/panels/target_red"
 		"src_corner_height"							"0"
 		"src_corner_width"							"0"
 		"draw_corner_width"							"0"

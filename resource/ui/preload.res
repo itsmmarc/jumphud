@@ -377,7 +377,7 @@
                 "xpos"                  "9999"
                 "visible"               "1"
                 "enabled"               "1"
-                "Image"                 "replay/thumbnails/skeys/arrow_up"
+                "Image"                 "logos/jh/skeys/arrow_up"
             }
             "Down"
             {
@@ -386,7 +386,7 @@
                 "xpos"                  "9999"
                 "visible"               "1"
                 "enabled"               "1"
-                "Image"                 "replay/thumbnails/skeys/arrow_down"
+                "Image"                 "logos/jh/skeys/arrow_down"
             }
             "Left"
             {
@@ -395,7 +395,7 @@
                 "xpos"                  "9999"
                 "visible"               "1"
                 "enabled"               "1"
-                "Image"                 "replay/thumbnails/skeys/arrow_left"
+                "Image"                 "logos/jh/skeys/arrow_left"
             }
             "Right"
             {
@@ -404,7 +404,7 @@
                 "xpos"                  "9999"
                 "visible"               "1"
                 "enabled"               "1"
-                "Image"                 "replay/thumbnails/skeys/arrow_right"
+                "Image"                 "logos/jh/skeys/arrow_right"
             }
         }
 
@@ -435,7 +435,7 @@
                 "xpos"                  "9999"
                 "visible"               "1"
                 "enabled"               "1"
-                "image"                 "replay/thumbnails/custom/sprays/spraypaint_preview"
+                "image"                 "logos/jh/custom/sprays/spraypaint_preview"
             }
             "VSpeedoBarPL"
             {
@@ -444,7 +444,7 @@
                 "xpos"                  "9999"
                 "visible"               "1"
                 "enabled"               "1"
-                "image"			    	"replay/thumbnails/custom/barspeedos/vspeedo_bar_preview"
+                "image"			    	"logos/jh/custom/barspeedos/vspeedo_bar_preview"
             }
         }
     }

@@ -55,7 +55,7 @@
 			"Tall"									"8"
 			"Visible"								"1"
 			"Enabled"								"1"
-			"Image"									"replay/thumbnails/boss/boss_bar"
+			"Image"									"logos/jh/boss/boss_bar"
 			"ScaleImage"							"1"
 		}
 	}

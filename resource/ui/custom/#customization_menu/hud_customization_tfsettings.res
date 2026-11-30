@@ -191,7 +191,7 @@
                             "MouseInputEnabled"             "0"
                             "ScaleImage"                    "1"
                             "ProportionalToParent"          "1"
-                            "Image"                         "replay/thumbnails/custom/transparent_viewmodels/transparent_viewmodels_off"
+                            "Image"                         "logos/jh/custom/transparent_viewmodels/transparent_viewmodels_off"
                         }
                         "Style_Button"
                         {
@@ -269,7 +269,7 @@
                             "MouseInputEnabled"             "0"
                             "ScaleImage"                    "1"
                             "ProportionalToParent"          "1"
-                            "Image"                         "replay/thumbnails/custom/transparent_viewmodels/transparent_viewmodels_on"
+                            "Image"                         "logos/jh/custom/transparent_viewmodels/transparent_viewmodels_on"
                         }
                         "Style_Button"
                         {
@@ -1046,7 +1046,7 @@
                             "MouseInputEnabled"             "0"
                             "ScaleImage"                    "1"
                             "ProportionalToParent"          "1"
-                            "Image"                         "replay/thumbnails/custom/scoreboard/scoreboard_simple"
+                            "Image"                         "logos/jh/custom/scoreboard/scoreboard_simple"
                         }
                         "Scoreboard_Label"
                         {
@@ -1124,7 +1124,7 @@
                             "MouseInputEnabled"             "0"
                             "ScaleImage"                    "1"
                             "ProportionalToParent"          "1"
-                            "Image"                         "replay/thumbnails/custom/scoreboard/scoreboard_detailed"
+                            "Image"                         "logos/jh/custom/scoreboard/scoreboard_detailed"
                         }
                         "Scoreboard_Label"
                         {
@@ -1725,7 +1725,7 @@
                             "MouseInputEnabled"             "0"
                             "ScaleImage"                    "1"
                             "ProportionalToParent"          "1"
-                            "Image"                         "replay/thumbnails/custom/teamstatus/teamstatus_large"
+                            "Image"                         "logos/jh/custom/teamstatus/teamstatus_large"
                         }
                         "TeamStatus_Label"
                         {
@@ -1803,7 +1803,7 @@
                             "MouseInputEnabled"             "0"
                             "ScaleImage"                    "1"
                             "ProportionalToParent"          "1"
-                            "Image"                         "replay/thumbnails/custom/teamstatus/teamstatus_small"
+                            "Image"                         "logos/jh/custom/teamstatus/teamstatus_small"
                         }
                         "TeamStatus_Label"
                         {
@@ -2003,7 +2003,7 @@
                             "MouseInputEnabled"             "0"
                             "ScaleImage"                    "1"
                             "ProportionalToParent"          "1"
-                            "Image"                         "replay/thumbnails/custom/disguisestatus/disguisestatus_corner"
+                            "Image"                         "logos/jh/custom/disguisestatus/disguisestatus_corner"
                         }
                         "DisguiseStatus_Label"
                         {
@@ -2081,7 +2081,7 @@
                             "MouseInputEnabled"             "0"
                             "ScaleImage"                    "1"
                             "ProportionalToParent"          "1"
-                            "Image"                         "replay/thumbnails/custom/disguisestatus/disguisestatus_center"
+                            "Image"                         "logos/jh/custom/disguisestatus/disguisestatus_center"
                         }
                         "DisguiseStatus_Label"
                         {

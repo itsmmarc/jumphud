@@ -112,7 +112,7 @@
 		"Visible"									"0"
 		"Enabled"									"1"
 		"ScaleImage"								"1"
-		"Image"										"replay/thumbnails/health/fullscreen_overheal"
+		"Image"										"logos/jh/health/fullscreen_overheal"
 		"Alpha"										"0"
 		"DrawColor"									"Health_Buff"
 	}
@@ -128,7 +128,7 @@
 		"Visible"									"0"
 		"Enabled"									"1"
 		"ScaleImage"								"1"
-		"Image"										"replay/thumbnails/health/fullscreen_low"
+		"Image"										"logos/jh/health/fullscreen_low"
 		"Alpha"										"0"
 		"DrawColor"									"Health_Hurt"
 	}

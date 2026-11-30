@@ -75,9 +75,9 @@
 		"Tall"										"205"
 		"Visible"									"1"
 		"Enabled"									"1"
-		"Image"										"replay/thumbnails/panels/flat_blue"
+		"Image"										"logos/jh/panels/flat_blue"
 		"ScaleImage"								"1"
-		"teambg_2"									"replay/thumbnails/panels/flat_blue"
-		"teambg_3"									"replay/thumbnails/panels/flat_blue"
+		"teambg_2"									"logos/jh/panels/flat_blue"
+		"teambg_3"									"logos/jh/panels/flat_blue"
 	}
 }

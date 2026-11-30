@@ -275,7 +275,7 @@
 							"Enabled"					"1"
 							"MouseInputEnabled"			"0"
 							"ProportionalToParent"		"1"
-							"Image"						"replay/thumbnails/custom/general/disabled_cross"
+							"Image"						"logos/jh/custom/general/disabled_cross"
 							"ScaleImage"				"1"
 							"Drawcolor"					"Red"
 							"Alpha"						"200"
@@ -413,7 +413,7 @@
 							"Enabled"					"1"
 							"ProportionalToParent"		"1"
 							"ScaleImage"				"1"
-							"Image"						"replay/thumbnails/custom/colors/hudcrosshair"
+							"Image"						"logos/jh/custom/colors/hudcrosshair"
 						}
 						"Element_Name"
 						{
@@ -1106,7 +1106,7 @@
 							"Enabled"					"1"
 							"ProportionalToParent"		"1"
 							"ScaleImage"				"1"
-							"Image"						"replay/thumbnails/custom/colors/hudcrosshair_flash"
+							"Image"						"logos/jh/custom/colors/hudcrosshair_flash"
 						}
 						"Element_Name"
 						{
@@ -1799,7 +1799,7 @@
 							"Enabled"					"1"
 							"ProportionalToParent"		"1"
 							"ScaleImage"				"1"
-							"Image"						"replay/thumbnails/custom/colors/hitmarker"
+							"Image"						"logos/jh/custom/colors/hitmarker"
 						}
 						"Element_Name"
 						{
@@ -6672,7 +6672,7 @@
 							"MouseInputEnabled"			"0"
 							"ScaleImage"				"1"
 							"ProportionalToParent"		"1"
-							"Image"						"replay/thumbnails/custom/crosshairs/crosshair_pulse"
+							"Image"						"logos/jh/custom/crosshairs/crosshair_pulse"
 						}
 						"Flash_Label"
 						{
@@ -6946,7 +6946,7 @@
 							"MouseInputEnabled"			"0"
 							"ScaleImage"				"1"
 							"ProportionalToParent"		"1"
-							"Image"						"replay/thumbnails/custom/crosshairs/hitmarker_pulse"
+							"Image"						"logos/jh/custom/crosshairs/hitmarker_pulse"
 						}
 						"XHair_Label"
 						{
@@ -7045,7 +7045,7 @@
 							"Enabled"					"1"
 							"MouseInputEnabled"			"0"
 							"ProportionalToParent"		"1"
-							"Image"						"replay/thumbnails/custom/general/disabled_cross"
+							"Image"						"logos/jh/custom/general/disabled_cross"
 							"ScaleImage"				"1"
 							"Drawcolor"					"Red"
 							"Alpha"						"200"

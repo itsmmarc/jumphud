@@ -9,7 +9,7 @@ Shader.res
         "wide"          "f0"
         "tall"          "480"
         "scaleimage"    "1"
-        "image"         "replay/thumbnails/shaders/kitsune"
+        "image"         "logos/jh/shaders/kitsune"
         "visible"       "0"
         "enabled"       "1"
     }

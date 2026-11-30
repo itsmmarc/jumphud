@@ -68,7 +68,7 @@
                 "Visible"                       "1"
                 "Enabled"                       "1"
                 "ProportionalToParent"          "1"
-                "Image"                         "replay/thumbnails/skeys/arrow_up"
+                "Image"                         "logos/jh/skeys/arrow_up"
                 "scaleimage"                    "1"
                 "DrawColor"                     "Black"
             }
@@ -130,7 +130,7 @@
                 "Visible"                       "1"
                 "Enabled"                       "1"
                 "ProportionalToParent"          "1"
-                "Image"                         "replay/thumbnails/skeys/arrow_left"
+                "Image"                         "logos/jh/skeys/arrow_left"
                 "scaleimage"                    "1"
                 "DrawColor"                     "Black"
             }
@@ -192,7 +192,7 @@
                 "Visible"                       "1"
                 "Enabled"                       "1"
                 "ProportionalToParent"          "1"
-                "Image"                         "replay/thumbnails/skeys/arrow_down"
+                "Image"                         "logos/jh/skeys/arrow_down"
                 "scaleimage"                    "1"
                 "DrawColor"                     "Black"
             }
@@ -254,7 +254,7 @@
                 "Visible"                       "1"
                 "Enabled"                       "1"
                 "ProportionalToParent"          "1"
-                "Image"                         "replay/thumbnails/skeys/arrow_right"
+                "Image"                         "logos/jh/skeys/arrow_right"
                 "scaleimage"                    "1"
                 "DrawColor"                     "Black"
             }

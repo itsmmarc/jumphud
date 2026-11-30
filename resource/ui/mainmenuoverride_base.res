@@ -22,7 +22,7 @@
             "wide"                  "f0"
             "tall"                  "480"
             "scaleimage"            "1"
-            "image"                 "replay/thumbnails/shaders/flipy"
+            "image"                 "logos/jh/shaders/flipy"
             "visible"               "0"
             "enabled"               "1"
         }
@@ -320,7 +320,7 @@
                 "ProportionalToParent"          "1"
                 "visible"                       "1"
                 "enabled"                       "1"
-                "image"                         "replay/thumbnails/jumphudlogo"
+                "image"                         "logos/jh/jumphudlogo"
                 "scaleImage"                    "1"
             }
         }
