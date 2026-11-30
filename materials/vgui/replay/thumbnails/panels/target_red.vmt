@@ -1,6 +1,6 @@
 "UnlitGeneric"
 {
-	"$baseTexture"				"vgui/replay/thumbnails/panels/target_red"
+	"$baseTexture"				"vgui/logos/jh/panels/target_red"
 	"$vertexalpha"				"1"
 	"$alpha"					"1"
 	"$translucent"				"1"

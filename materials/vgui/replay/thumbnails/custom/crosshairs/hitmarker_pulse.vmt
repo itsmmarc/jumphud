@@ -1,6 +1,6 @@
 "UnlitGeneric"
 {
-	"$baseTexture"									"vgui/replay/thumbnails/custom/crosshairs/hitmarker_pulse"
+	"$baseTexture"									"vgui/logos/jh/custom/crosshairs/hitmarker_pulse"
 	"$vertexcolor"									"1"
 	"$vertexalpha"									"1"
 	"$nolod"										"1"

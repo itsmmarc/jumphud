@@ -1,6 +1,6 @@
 "UnlitGeneric"
 {
-	"$baseTexture"			"vgui/replay/thumbnails/custom/general/disabled_cross"
+	"$baseTexture"			"vgui/logos/jh/custom/general/disabled_cross"
 	"$vertexalpha"			"1"
 	"$alpha"				"1"
 	"$translucent"			"1"

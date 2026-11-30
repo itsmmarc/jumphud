@@ -1,6 +1,6 @@
 "UnlitGeneric"
 {
-	"$baseTexture" "vgui/replay/thumbnails/custom/disguisestatus/disguisestatus_corner"
+	"$baseTexture" "vgui/logos/jh/custom/disguisestatus/disguisestatus_corner"
     "$vertexalpha"			"1"
 	"$alpha"				"1"
 	"$translucent"			"1"

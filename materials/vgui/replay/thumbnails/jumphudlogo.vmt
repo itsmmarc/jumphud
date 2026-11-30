@@ -1,6 +1,6 @@
 "UnlitGeneric"
 {
-	"$basetexture" "vgui/replay/thumbnails/jumphudlogo"
+	"$basetexture" "vgui/logos/jh/jumphudlogo"
 	"$vertexcolor" 1
 	"$no_fullbright" 1
 	"$ignorez" 1

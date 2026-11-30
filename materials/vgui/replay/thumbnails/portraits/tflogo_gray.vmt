@@ -1,6 +1,6 @@
 "UnlitGeneric"
 {
-	"$basetexture"				"vgui/replay/thumbnails/portraits/tflogo"
+	"$basetexture"				"vgui/logos/jh/portraits/tflogo"
 	"$vertexalpha"				"1"
 	"$alpha"					"1"
 	"$translucent"				"1"

@@ -1,6 +1,6 @@
 "UnlitGeneric"
 {
-	"$basetexture" "vgui/replay/thumbnails/TF2_Class_Icons_V3_Soldier"
+	"$basetexture" "vgui/logos/jh/TF2_Class_Icons_V3_Soldier"
 	"$vertexcolor" 1
 	"$no_fullbright" 1
 	"$ignorez" 1

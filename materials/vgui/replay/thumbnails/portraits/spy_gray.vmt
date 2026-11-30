@@ -1,6 +1,6 @@
 "UnlitGeneric"
 {
-	"$basetexture"				"vgui/replay/thumbnails/portraits/spy"
+	"$basetexture"				"vgui/logos/jh/portraits/spy"
 	"$vertexalpha"				"1"
 	"$alpha"					"1"
 	"$translucent"				"1"

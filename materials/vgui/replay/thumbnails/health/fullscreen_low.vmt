@@ -1,6 +1,6 @@
 "UnlitGeneric"
 {
-	"$baseTexture"			"vgui/replay/thumbnails/health/fullscreen_low.vtf"
+	"$baseTexture"			"vgui/logos/jh/health/fullscreen_low.vtf"
 	"$vertexalpha"			"1"
 	"$alpha"				"1"
 	"$translucent"			"1"

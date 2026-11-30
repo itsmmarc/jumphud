@@ -1,6 +1,6 @@
 "UnlitGeneric"
 {
-	"$baseTexture"			"vgui/replay/thumbnails/custom/transparent_viewmodels/transparent_viewmodels_off"
+	"$baseTexture"			"vgui/logos/jh/custom/transparent_viewmodels/transparent_viewmodels_off"
 	"$vertexalpha"			"1"
 	"$alpha"				"1"
 	"$translucent"			"1"

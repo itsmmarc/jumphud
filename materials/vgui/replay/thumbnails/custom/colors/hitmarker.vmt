@@ -1,6 +1,6 @@
 "UnlitGeneric"
 {
-	"$baseTexture"			"vgui/replay/thumbnails/custom/colors/hitmarker"
+	"$baseTexture"			"vgui/logos/jh/custom/colors/hitmarker"
 	"$vertexalpha"			"1"
 	"$alpha"				"1"
 	"$translucent"			"1"

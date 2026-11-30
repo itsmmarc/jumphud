@@ -1,6 +1,6 @@
 "UnlitGeneric"
 {
-	"$baseTexture" "vgui/replay/thumbnails/custom/triggers/triggers_default.vtf"
+	"$baseTexture" "vgui/logos/jh/custom/triggers/triggers_default.vtf"
     "$vertexalpha"			"1"
 	"$alpha"				"1"
 	"$translucent"			"1"

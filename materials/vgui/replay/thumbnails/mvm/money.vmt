@@ -1,6 +1,6 @@
 "UnlitGeneric"
 {
-	"$baseTexture"				"vgui/replay/thumbnails/mvm/money"
+	"$baseTexture"				"vgui/logos/jh/mvm/money"
 	"$vertexalpha"				"1"
 	"$alpha"					"1"
 	"$translucent"				"1"

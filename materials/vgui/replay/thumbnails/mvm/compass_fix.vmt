@@ -1,6 +1,6 @@
 "UnlitGeneric"
 {
-	"$baseTexture"				"vgui/replay/thumbnails/mvm/compass_fix"
+	"$baseTexture"				"vgui/logos/jh/mvm/compass_fix"
 	"$vertexalpha"				"1"
 	"$alpha"					"1"
 	"$translucent"				"1"
