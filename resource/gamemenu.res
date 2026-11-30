@@ -185,154 +185,154 @@
     "Save_0"
     {
         "label"             "0"
-        "Command"           "engine jh_Save_0"
+        "Command"           "engine jh_Save_0; jh_reload_keepmenu"
         "tooltip"           "Select Save 0"
         "OnlyInGame"        "1"
     }
     "Save_1"
     {
         "label"             "1"
-        "Command"           "engine jh_Save_1"
+        "Command"           "engine jh_Save_1; jh_reload_keepmenu"
         "tooltip"           "Select Save 1"
         "OnlyInGame"        "1"
     }
     "Save_2"
     {
         "label"             "2"
-        "Command"           "engine jh_Save_2"
+        "Command"           "engine jh_Save_2; jh_reload_keepmenu"
         "tooltip"           "Select Save 2"
         "OnlyInGame"        "1"
     }
     "Save_3"
     {
         "label"             "3"
-        "Command"           "engine jh_Save_3"
+        "Command"           "engine jh_Save_3; jh_reload_keepmenu"
         "tooltip"           "Select Save 3"
         "OnlyInGame"        "1"
     }
     "Save_4"
     {
         "label"             "4"
-        "Command"           "engine jh_Save_4"
+        "Command"           "engine jh_Save_4; jh_reload_keepmenu"
         "tooltip"           "Select Save 4"
         "OnlyInGame"        "1"
     }
     "Save_5"
     {
         "label"             "5"
-        "Command"           "engine jh_Save_5"
+        "Command"           "engine jh_Save_5; jh_reload_keepmenu"
         "tooltip"           "Select Save 5"
         "OnlyInGame"        "1"
     }
     "Save_6"
     {
         "label"             "6"
-        "Command"           "engine jh_Save_6"
+        "Command"           "engine jh_Save_6; jh_reload_keepmenu"
         "tooltip"           "Select Save 6"
         "OnlyInGame"        "1"
     }
     "Save_7"
     {
         "label"             "7"
-        "Command"           "engine jh_Save_7"
+        "Command"           "engine jh_Save_7; jh_reload_keepmenu"
         "tooltip"           "Select Save 7"
         "OnlyInGame"        "1"
     }
     "Save_8"
     {
         "label"             "8"
-        "Command"           "engine jh_Save_8"
+        "Command"           "engine jh_Save_8; jh_reload_keepmenu"
         "tooltip"           "Select Save 8"
         "OnlyInGame"        "1"
     }
     "Save_9"
     {
         "label"             "9"
-        "Command"           "engine jh_Save_9"
+        "Command"           "engine jh_Save_9; jh_reload_keepmenu"
         "tooltip"           "Select Save 9"
         "OnlyInGame"        "1"
     }
     "Save_10"
     {
         "label"             "10"
-        "Command"           "engine jh_Save_10"
+        "Command"           "engine jh_Save_10; jh_reload_keepmenu"
         "tooltip"           "Select Save 10"
         "OnlyInGame"        "1"
     }
     "Load_0"
     {
         "label"             "0"
-        "Command"           "engine jh_Tele_0"
+        "Command"           "engine jh_Tele_0; jh_reload_keepmenu"
         "tooltip"           "Select Tele 0"
         "OnlyInGame"        "1"
     }
     "Load_1"
     {
         "label"             "1"
-        "Command"           "engine jh_Tele_1"
+        "Command"           "engine jh_Tele_1; jh_reload_keepmenu"
         "tooltip"           "Select Tele 1"
         "OnlyInGame"        "1"
     }
     "Load_2"
     {
         "label"             "2"
-        "Command"           "engine jh_Tele_2"
+        "Command"           "engine jh_Tele_2; jh_reload_keepmenu"
         "tooltip"           "Select Tele 2"
         "OnlyInGame"        "1"
     }
     "Load_3"
     {
         "label"             "3"
-        "Command"           "engine jh_Tele_3"
+        "Command"           "engine jh_Tele_3; jh_reload_keepmenu"
         "tooltip"           "Select Tele 3"
         "OnlyInGame"        "1"
     }
     "Load_4"
     {
         "label"             "4"
-        "Command"           "engine jh_Tele_4"
+        "Command"           "engine jh_Tele_4; jh_reload_keepmenu"
         "tooltip"           "Select Tele 4"
         "OnlyInGame"        "1"
     }
     "Load_5"
     {
         "label"             "5"
-        "Command"           "engine jh_Tele_5"
+        "Command"           "engine jh_Tele_5; jh_reload_keepmenu"
         "tooltip"           "Select Tele 5"
         "OnlyInGame"        "1"
     }
     "Load_6"
     {
         "label"             "6"
-        "Command"           "engine jh_Tele_6"
+        "Command"           "engine jh_Tele_6; jh_reload_keepmenu"
         "tooltip"           "Select Tele 6"
         "OnlyInGame"        "1"
     }
     "Load_7"
     {
         "label"             "7"
-        "Command"           "engine jh_Tele_7"
+        "Command"           "engine jh_Tele_7; jh_reload_keepmenu"
         "tooltip"           "Select Tele 7"
         "OnlyInGame"        "1"
     }
     "Load_8"
     {
         "label"             "8"
-        "Command"           "engine jh_Tele_8"
+        "Command"           "engine jh_Tele_8; jh_reload_keepmenu"
         "tooltip"           "Select Tele 8"
         "OnlyInGame"        "1"
     }
     "Load_9"
     {
         "label"             "9"
-        "Command"           "engine jh_Tele_9"
+        "Command"           "engine jh_Tele_9; jh_reload_keepmenu"
         "tooltip"           "Select Tele 9"
         "OnlyInGame"        "1"
     }
     "Load_10"
     {
         "label"             "10"
-        "Command"           "engine jh_Tele_10"
+        "Command"           "engine jh_Tele_10; jh_reload_keepmenu"
         "tooltip"           "Select Tele 10"
         "OnlyInGame"        "1"
     }

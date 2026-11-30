@@ -19,6 +19,8 @@
 "#base"         "../../../cfg/jumphud/jh_shader_mirrorworld_menu.txt"
 "#base"         "../../../cfg/jumphud/jh_font_prim_selected.txt"
 "#base"         "../../../cfg/jumphud/jh_font_mono_selected.txt"
+"#base"         "../../../cfg/jumphud/jh_saveloc_selected.txt"
+"#base"         "../../../cfg/jumphud/jh_teleloc_selected.txt"
 "#base"         "../../../cfg/jumphud/jh_customization_submenu.txt"
 "#base"         "../../../cfg/jumphud/jh_customization_menu.txt"
 "#base"         "layouts/hudlayout_customization.res"

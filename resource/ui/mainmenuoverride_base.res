@@ -2049,6 +2049,76 @@
                 "DepressedFGColor_Override"         "Menu_Accent"
             }
         }
+        "Selected_Save"
+        {
+            "ControlName"                   "EditablePanel"
+            "FieldName"                     "Selected_Save"
+            "XPos"                          "0"
+            "YPos"                          "0"
+            "ZPos"                          "14"
+            "Wide"                          "p0.0833"
+            "Tall"                          "17"
+            "proportionaltoparent"          "1"
+            "Visible"                       "1"
+            "MouseInputEnabled"             "0"
+            "PaintBackground"               "1"
+            "PaintBackgroundType"           "0"
+            "BGColor_Override"              "Background_Bright"
+            "Pin_To_Sibling"                "Save_0"	// selected save slot, set in hudlayout_customization.res
+            "Pin_Corner_To_Sibling"         "PIN_TOPLEFT"	// set in hudlayout_customization.res
+            "Pin_To_Sibling_Corner"         "PIN_TOPLEFT"	// set in hudlayout_customization.res
+            "Selected_Bar"
+            {
+                "ControlName"                   "EditablePanel"
+                "FieldName"                     "Selected_Bar"
+                "XPos"                          "0"
+                "YPos"                          "rs1"
+                "ZPos"                          "1"
+                "Wide"                          "f0"
+                "Tall"                          "2"
+                "Visible"                       "1"
+                "proportionaltoparent"          "1"
+                "MouseInputEnabled"             "0"
+                "PaintBackground"               "1"
+                "PaintBackgroundType"           "0"
+                "BGColor_Override"              "Menu_Accent"
+            }
+        }
+        "Selected_Load"
+        {
+            "ControlName"                   "EditablePanel"
+            "FieldName"                     "Selected_Load"
+            "XPos"                          "0"
+            "YPos"                          "0"
+            "ZPos"                          "14"
+            "Wide"                          "p0.0833"
+            "Tall"                          "17"
+            "proportionaltoparent"          "1"
+            "Visible"                       "1"
+            "MouseInputEnabled"             "0"
+            "PaintBackground"               "1"
+            "PaintBackgroundType"           "0"
+            "BGColor_Override"              "Background_Bright"
+            "Pin_To_Sibling"                "Load_0"	// selected tele slot, set in hudlayout_customization.res
+            "Pin_Corner_To_Sibling"         "PIN_TOPLEFT"	// set in hudlayout_customization.res
+            "Pin_To_Sibling_Corner"         "PIN_TOPLEFT"	// set in hudlayout_customization.res
+            "Selected_Bar"
+            {
+                "ControlName"                   "EditablePanel"
+                "FieldName"                     "Selected_Bar"
+                "XPos"                          "0"
+                "YPos"                          "rs1"
+                "ZPos"                          "1"
+                "Wide"                          "f0"
+                "Tall"                          "2"
+                "Visible"                       "1"
+                "proportionaltoparent"          "1"
+                "MouseInputEnabled"             "0"
+                "PaintBackground"               "1"
+                "PaintBackgroundType"           "0"
+                "BGColor_Override"              "Menu_Accent"
+            }
+        }
     }
     "UtilityContainer"
     {
