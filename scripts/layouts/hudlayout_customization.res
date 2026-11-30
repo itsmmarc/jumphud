@@ -373,6 +373,18 @@
                 "HUD_Font_Primary_Selection"
                 {
                     "Visible"           "0"
+                    "Font_Picker"
+                    {
+                        "Selected"
+                        {
+                            "XPos"                          "0"
+                            "YPos"                          "0"
+                            "MouseInputEnabled"             "0"
+                            "Pin_To_Sibling"                "Default"
+                            "Pin_Corner_To_Sibling"         "PIN_TOPLEFT"
+                            "Pin_To_Sibling_Corner"         "PIN_TOPLEFT"
+                        }
+                    }
                 }
                 "HUD_Font_Secondary_Selection"
                 {
@@ -381,6 +393,18 @@
                 "HUD_Font_Mono_Selection"
                 {
                     "Visible"           "0"
+                    "Font_Picker"
+                    {
+                        "Selected"
+                        {
+                            "XPos"                          "0"
+                            "YPos"                          "0"
+                            "MouseInputEnabled"             "0"
+                            "Pin_To_Sibling"                "NK57"
+                            "Pin_Corner_To_Sibling"         "PIN_TOPLEFT"
+                            "Pin_To_Sibling_Corner"         "PIN_TOPLEFT"
+                        }
+                    }
                 }
                 "HUD_JumpSettings_Selection"
                 {
