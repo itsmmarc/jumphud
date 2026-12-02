@@ -9,6 +9,62 @@
 			"Top"		{ "1" { "color" "Blank" } }
 			"Bottom"	{ "1" { "color" "Blank" } }
 		}
+        "JH_UtGridRound"   // Utilities: rounds the tile grid's outer corners by 2, like the mockup (the approach of the-finals-hud's RoundedCorners_*).
+        {                  // The colors are in the image, so it's tinted white.
+            "bordertype"                "scalable_image"
+            "color"                     "255 255 255 255"
+            "image"                     "logos/jh/cvt/grid_round"
+            "src_corner_width"          "64"    // pixels in the image
+            "src_corner_height"         "64"
+            "draw_corner_width"         "4"     // on screen, proportional
+            "draw_corner_height"        "4"
+        }
+        "JH_CvtEdge"       // cvar toggle test: Dev Keys' dark grid edge, 1 px all round, drawn above every layer
+        {
+            "Left"      { "1" { "color" "17 18 14 255" "offset" "0 0" } }
+            "Right"     { "1" { "color" "17 18 14 255" "offset" "0 0" } }
+            "Top"       { "1" { "color" "17 18 14 255" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "17 18 14 255" "offset" "0 0" } }
+        }
+        "JH_CvtBevel"      // cvar toggle test: the key's 1 px top highlight, just inside the edge. CVT_Cover hides it while on.
+        {
+            "Top"
+            {
+                "1" { "color" "Blank" "offset" "0 0" }
+                "2" { "color" "102 104 94 255" "offset" "0 0" }   // opaque: the mockup's highlight over the key, since TF2 blends in linear light
+            }
+            "Left"      { "1" { "color" "Blank" } }
+            "Right"     { "1" { "color" "Blank" } }
+            "Bottom"    { "1" { "color" "Blank" } }
+        }
+        "JH_CvtHover"      // Utilities: the hover lamp, a 2-unit green band along the bottom. A scalable_image, so it scales with the resolution:
+        {                  // only the image's bottom row of pieces is lamp, and draw_corner_height sets the band's height.
+            "bordertype"                "scalable_image"
+            "color"                     "255 255 255 255"
+            "image"                     "logos/jh/cvt/hover_lamp"
+            "src_corner_width"          "32"    // pixels in the image
+            "src_corner_height"         "32"
+            "draw_corner_width"         "2"     // proportional
+            "draw_corner_height"        "2"
+        }
+        "JH_CvtPress"      // cvar toggle test: shown while the button is held
+        {
+            "Top"
+            {
+                "1" { "color" "0 0 0 200" "offset" "0 0" }
+                "2" { "color" "0 0 0 150" "offset" "0 0" }
+                "3" { "color" "0 0 0 100" "offset" "0 0" }
+                "4" { "color" "0 0 0 60"  "offset" "0 0" }
+                "5" { "color" "0 0 0 30"  "offset" "0 0" }
+            }
+            "Left"
+            {
+                "1" { "color" "0 0 0 120" "offset" "0 0" }
+                "2" { "color" "0 0 0 60"  "offset" "0 0" }
+            }
+            "Right"     { "1" { "color" "Blank" } }
+            "Bottom"    { "1" { "color" "Blank" } }
+        }
         "TransparentWhiteBorder"
 		{
 			"Left"		{ "1" { "color" "TransparentWhite" } }

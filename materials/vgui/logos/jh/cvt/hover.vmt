@@ -1,0 +1,10 @@
+// Utilities: Dev Keys' hover gradient, shown by the click button while hovered (image_armed). The hover lamp is JH_CvtHover.
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/cvt/hover"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

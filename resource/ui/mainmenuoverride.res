@@ -7,5 +7,6 @@
 // ==============================================================
 "#base"         "../../../../custom/jumphud/resource/ui/hud_folder_set.res"
 "#base"         "hud_folder.res"
+"#base"         "custom/ut/ut.res"     // the new Utilities section, which hides the old accordions
 "#base"         "mainmenuoverride_base.res"
 "#base"         "custom/#customization_menu/hud_customization.res"

@@ -1655,6 +1655,72 @@
                 "range"         "0x0000 0x007F"
             }
         }
+        "JH_UtIconM24"     // Utilities: tile icons from m0rehud_icons, each a tile (30) wide with its ink centered (same size as Symbols24)
+        {
+            "1"
+            {
+                "name"          "JH Tile Icons M"
+                "tall"          "24"
+                "antialias"     "1"
+            }
+        }
+        "JH_UtIconJ24"     // Utilities: tile icons from jumphud_icons, each a tile wide and centered. Its metrics are fixed, so tall 24 = em 24.
+        {
+            "1"
+            {
+                "name"          "JH Tile Icons J"
+                "tall"          "24"
+                "antialias"     "1"
+            }
+        }
+        "JH_UtHeading"     // Utilities: the section heading. Bahnschrift (loaded in font_paths.res) stands in for the mockups' IBM Plex Sans Condensed.
+        {
+            "1"
+            {
+                "name"          "Bahnschrift"
+                "Tall"          "11"
+                "weight"        "500"
+                "antialias"     "1"
+            }
+        }
+        "JH_CvtFill"       // cvar toggle test: Marlett "g" is a filled square (0.75 em, so 33 at 44), used as a background
+        {
+            "1"
+            {
+                "name"          "Marlett"
+                "Tall"          "44"
+                "weight"        "0"
+                "symbol"        "1"
+                "range"         "0x0000 0x007F"
+                "antialias"     "1"
+            }
+        }
+        "JH_CvtShine"      // cvar toggle test: a big, very blurred square, for the key's gradient (square 75 at 100)
+        {
+            "1"
+            {
+                "name"          "Marlett"
+                "Tall"          "100"
+                "weight"        "0"
+                "symbol"        "1"
+                "range"         "0x0000 0x007F"
+                "blur"          "30"
+                "antialias"     "1"
+            }
+        }
+        "JH_CvtShadow"     // cvar toggle test: Marlett "g" is a filled square, blurred into a soft shadow
+        {
+            "1"
+            {
+                "name"          "Marlett"
+                "Tall"          "56"
+                "weight"        "0"
+                "symbol"        "1"
+                "range"         "0x0000 0x007F"
+                "blur"          "12"
+                "antialias"     "1"
+            }
+        }
         "MarlettSmall"
         {
             "1"

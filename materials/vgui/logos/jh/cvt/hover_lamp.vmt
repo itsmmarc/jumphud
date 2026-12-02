@@ -1,0 +1,9 @@
+// Utilities: the hover lamp, a scalable_image border (JH_CvtHover). Only the bottom 32 rows (the bottom corners and edge) are lamp,
+// so at draw_corner 2 it's a 2-unit band at any resolution.
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/cvt/hover_lamp"
+	"$translucent" 1
+	"$ignorez" 1
+	"$vertexcolor" 1
+}

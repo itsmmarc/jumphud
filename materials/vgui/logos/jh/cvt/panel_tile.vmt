@@ -1,0 +1,10 @@
+// Utilities: the panel's background, tiled (ImagePanel tileImage). 108 px = 36 units at 1440p, like the mockups' Dev Keys frame.
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/cvt/panel_tile"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

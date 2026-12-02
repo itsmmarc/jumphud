@@ -146,6 +146,16 @@
             "Font"          "resource/scheme/fonts/jumphud_icons.otf"
             "Name"          "JumpHUDIcons"
         }
+        "106"   // Utilities: m0rehud_icons with each tile icon a tile wide and centered
+        {
+            "Font"          "resource/scheme/fonts/jh_tile_icons_m.ttf"
+            "Name"          "JH Tile Icons M"
+        }
+        "107"   // Utilities: jumphud_icons with each tile icon a tile wide and centered, and fixed vertical metrics
+        {
+            "Font"          "resource/scheme/fonts/jh_tile_icons_j.otf"
+            "Name"          "JH Tile Icons J"
+        }
         "105"
         {
             "Font"          "resource/scheme/fonts/surface_uber_icons.ttf"
