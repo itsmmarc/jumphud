@@ -156,6 +156,16 @@
             "Font"          "resource/scheme/fonts/jh_tile_icons_j.otf"
             "Name"          "JH Tile Icons J"
         }
+        "108"   // Main menu hotbar: tf2_class_icons with the speedo icons (N, R) a tile wide and centered
+        {
+            "Font"          "resource/scheme/fonts/jh_tile_icons_c.ttf"
+            "Name"          "JH Tile Icons C"
+        }
+        "109"   // Main menu hotbar: hypnotize_icons with the save and teleport icons (a, e) a tile wide and centered
+        {
+            "Font"          "resource/scheme/fonts/jh_tile_icons_h.ttf"
+            "Name"          "JH Tile Icons H"
+        }
         "105"
         {
             "Font"          "resource/scheme/fonts/surface_uber_icons.ttf"

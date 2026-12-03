@@ -414,6 +414,91 @@
         "tooltip"           "Clear Sprays"
         "OnlyInGame"        "1"
     }
+    // Main menu hotbar: speedos and saves
+    "Soldier_Click"
+    {
+        "label"             "N"
+        "Command"           "engine jh_speedo_s_toggle; jh_reload_keepmenu"
+        "tooltip"           "Toggle Soldier Speedos"
+        "OnlyInGame"        "1"
+    }
+    "Demo_Click"
+    {
+        "label"             "R"
+        "Command"           "engine jh_speedo_d_toggle; jh_reload_keepmenu"
+        "tooltip"           "Toggle Demo Speedos"
+        "OnlyInGame"        "1"
+    }
+    "Bars_Click"
+    {
+        "label"             "F"
+        "Command"           "engine jh_bspeedos_toggle; jh_reload_keepmenu"
+        "tooltip"           "Toggle Bar Speedos"
+        "OnlyInGame"        "1"
+    }
+    "HudOff_Click"
+    {
+        "label"             "2"
+        "Command"           "engine jh_speedos_off; jh_reload_keepmenu"
+        "tooltip"           "Disable HUD Speedos"
+        "OnlyInGame"        "1"
+    }
+    "HSpeedo_Click"
+    {
+        "label"             "H"
+        "Command"           "engine toggle_tempus_hspeedo"
+        "tooltip"           "Toggle Horizontal Speedo"
+        "OnlyInGame"        "1"
+    }
+    "VSpeedo_Click"
+    {
+        "label"             "V"
+        "Command"           "engine toggle_tempus_vspeedo"
+        "tooltip"           "Toggle Vertical Speedo"
+        "OnlyInGame"        "1"
+    }
+    "ASpeedo_Click"
+    {
+        "label"             "A"
+        "Command"           "engine toggle_tempus_aspeedo"
+        "tooltip"           "Toggle Absolute Speedo"
+        "OnlyInGame"        "1"
+    }
+    "TempusOff_Click"
+    {
+        "label"             "2"
+        "Command"           "engine sm_speedo off"
+        "tooltip"           "Disable Tempus Speedos"
+        "OnlyInGame"        "1"
+    }
+    "Save_Click"
+    {
+        "label"             "a"
+        "Command"           "engine jh_saveloc"
+        "tooltip"           "Save Current Location"
+        "OnlyInGame"        "1"
+    }
+    "Tele_Click"
+    {
+        "label"             "e"
+        "Command"           "engine jh_tele"
+        "tooltip"           "Teleport to Saved Location"
+        "OnlyInGame"        "1"
+    }
+    "SaveSlot_Click"
+    {
+        "label"             ""
+        "Command"           "engine jh_hotbar_savemenu; jh_reload_keepmenu"
+        "tooltip"           "Select Save Slot"
+        "OnlyInGame"        "1"
+    }
+    "TeleSlot_Click"
+    {
+        "label"             ""
+        "Command"           "engine jh_hotbar_telemenu; jh_reload_keepmenu"
+        "tooltip"           "Select Teleport Slot"
+        "OnlyInGame"        "1"
+    }
     // Speedos
     "SpeedoContainer"
     {

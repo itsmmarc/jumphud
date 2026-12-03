@@ -47,6 +47,17 @@
             "draw_corner_width"         "2"     // proportional
             "draw_corner_height"        "2"
         }
+        "Button_List_Hover"          // a dropdown list item's hover lamp: 2 lines on the left, like the mockups' list items
+        {
+            "Left"
+            {
+                "1" { "color" "Button_List_Lamp" "offset" "0 0" }
+                "2" { "color" "Button_List_Lamp" "offset" "0 0" }
+            }
+            "Right"     { "1" { "color" "Blank" } }
+            "Top"       { "1" { "color" "Blank" } }
+            "Bottom"    { "1" { "color" "Blank" } }
+        }
         "Button_Press"               // shown while the button is held
         {
             "Top"

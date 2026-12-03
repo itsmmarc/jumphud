@@ -1673,6 +1673,76 @@
                 "antialias"     "1"
             }
         }
+        "Button_Icon_C24"            // tile icons from tf2_class_icons (the speedo keys), each a tile wide with its ink centered
+        {
+            "1"
+            {
+                "name"          "JH Tile Icons C"
+                "tall"          "24"
+                "antialias"     "1"
+            }
+        }
+        "Button_Icon_H24"            // tile icons from hypnotize_icons (save and teleport), each a tile wide with its ink centered
+        {
+            "1"
+            {
+                "name"          "JH Tile Icons H"
+                "tall"          "24"
+                "antialias"     "1"
+            }
+        }
+        "Button_Letter"              // letter icons on a key (the Tempus speedos), like the mockups' bold heading letters
+        {
+            "1"
+            {
+                "name"          "Bahnschrift"
+                "tall"          "19"
+                "weight"        "700"
+                "antialias"     "1"
+            }
+        }
+        "Button_Dropdown"            // a dropdown's value
+        {
+            "1"
+            {
+                "name"          "Bahnschrift"
+                "tall"          "14"
+                "weight"        "700"
+                "antialias"     "1"
+            }
+        }
+        "Button_Dropdown_Arrow"      // Marlett "6" is a down arrow
+        {
+            "1"
+            {
+                "name"          "Marlett"
+                "tall"          "10"
+                "weight"        "0"
+                "symbol"        "1"
+                "range"         "0x0000 0x007F"
+                "antialias"     "1"
+            }
+        }
+        "Button_List_Item"           // an item in a dropdown's list
+        {
+            "1"
+            {
+                "name"          "Bahnschrift"
+                "tall"          "13"
+                "weight"        "500"
+                "antialias"     "1"
+            }
+        }
+        "Button_List_Item_Selected"  // the selected item in a dropdown's list
+        {
+            "1"
+            {
+                "name"          "Bahnschrift"
+                "tall"          "13"
+                "weight"        "700"
+                "antialias"     "1"
+            }
+        }
         "Button_Panel_Heading"       // the section heading. Bahnschrift (loaded in font_paths.res) stands in for the mockups' IBM Plex Sans Condensed.
         {
             "1"

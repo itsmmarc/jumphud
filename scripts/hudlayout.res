@@ -21,12 +21,15 @@
 "#base"         "../../../cfg/jumphud/jh_font_mono_selected.txt"
 "#base"         "../../../cfg/jumphud/jh_saveloc_selected.txt"
 "#base"         "../../../cfg/jumphud/jh_teleloc_selected.txt"
-"#base"         "../../../cfg/jumphud/jh_hotbar_maptext.txt"     // Main menu hotbar: which logged toggles show as on
+"#base"         "../../../cfg/jumphud/jh_hotbar_soldier.txt"     // Main menu hotbar: which logged toggles show as on
+"#base"         "../../../cfg/jumphud/jh_hotbar_demo.txt"
+"#base"         "../../../cfg/jumphud/jh_hotbar_bars.txt"
+"#base"         "../../../cfg/jumphud/jh_hotbar_maptext.txt"
 "#base"         "../../../cfg/jumphud/jh_hotbar_inputs.txt"
 "#base"         "../../../cfg/jumphud/jh_hotbar_maptime.txt"
-"#base"         "../resource/ui/mainmenu_hotbar_reload.res"
 "#base"         "../../../cfg/jumphud/jh_customization_submenu.txt"
 "#base"         "../../../cfg/jumphud/jh_customization_menu.txt"
+"#base"         "../resource/ui/mainmenu_hotbar_reload.res"     // the hotbar defaults: after jh_customization_submenu.txt, so an open slot list wins
 "#base"         "layouts/hudlayout_customization.res"
 // =========================================================
 // CUSTOMIZATIONS

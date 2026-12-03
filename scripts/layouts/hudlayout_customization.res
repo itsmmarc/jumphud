@@ -34,27 +34,6 @@
                 "enabled"               "1"
             }
         }
-        "SavelocContainer"
-        {
-            "Selected_Save"
-            {
-                "XPos"                          "0"
-                "YPos"                          "0"
-                "MouseInputEnabled"             "0"
-                "Pin_To_Sibling"                "Save_0"
-                "Pin_Corner_To_Sibling"         "PIN_TOPLEFT"
-                "Pin_To_Sibling_Corner"         "PIN_TOPLEFT"
-            }
-            "Selected_Load"
-            {
-                "XPos"                          "0"
-                "YPos"                          "0"
-                "MouseInputEnabled"             "0"
-                "Pin_To_Sibling"                "Load_0"
-                "Pin_Corner_To_Sibling"         "PIN_TOPLEFT"
-                "Pin_To_Sibling_Corner"         "PIN_TOPLEFT"
-            }
-        }
         "SafeMode"
         {
             // 2 = leave visibility unchanged on hud_reloadscheme, cl_mainmenu_safemode controls it
