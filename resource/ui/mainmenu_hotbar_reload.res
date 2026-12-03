@@ -1,31 +1,31 @@
 // ==================================================================================================================================================
-// UTILITIES: defaults for hud_reloadscheme. The logged files (cfg/jumphud/jh_ut_*.txt) load before this, so they win.
+// MAIN MENU HOTBAR: defaults for hud_reloadscheme. The logged files (cfg/jumphud/jh_hotbar_*.txt) load before this, so they win.
 // ==================================================================================================================================================
 "Scripts/HudLayout.res"
 {
     "MainMenuOverride"
     {
-        "UT_Panel"
+        "Hotbar"
         {
-            "UT_Grid"
+            "Grid"
             {
-                "UT_MapText"
+                "MapText"
                 {
-                    "UT_MapText_On"
+                    "MapText_On"
                     {
                         "Visible"   "1"
                     }
                 }
-                "UT_Inputs"
+                "Inputs"
                 {
-                    "UT_Inputs_On"
+                    "Inputs_On"
                     {
                         "Visible"   "0"
                     }
                 }
-                "UT_MapTime"
+                "MapTime"
                 {
-                    "UT_MapTime_On"
+                    "MapTime_On"
                     {
                         "Visible"   "1"
                     }

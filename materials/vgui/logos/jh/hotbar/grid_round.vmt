@@ -1,8 +1,8 @@
-// Utilities: rounds the tile grid's outer corners (JH_UtGridRound, a scalable_image border, like the-finals-hud's round_inner_256x).
+// Main menu hotbar: rounds the tile grid's outer corners (Toggle_Button_Grid_Round, a scalable_image border, like the-finals-hud's round_inner_256x).
 // Each corner is a quadrant: the panel's color outside the arc (darker at the bottom, under the panel's shade) and the grid edge along it.
 "UnlitGeneric"
 {
-	"$basetexture" "vgui/logos/jh/cvt/grid_round"
+	"$basetexture" "vgui/logos/jh/hotbar/grid_round"
 	"$translucent" 1
 	"$ignorez" 1
 	"$vertexcolor" 1

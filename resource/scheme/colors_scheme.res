@@ -8,6 +8,22 @@
         "Highlight_Color_Dark"                          "58 130 131 255"
         "ScrollBar"                                     "255 255 255 50"
         "CustomizationOptionBG"                         "104 101 100 255"
+        // Tile buttons and toggle buttons (the mockups' Dev Keys theme; first used by the main menu hotbar)
+        "Button_Panel_Background"                       "31 32 27 255"      // panel behind a button grid, under the tile texture
+        "Button_Panel_Heading"                          "181 183 165 255"
+        "Button_Icon"                                   "230 229 215 255"   // icon on a button with no on/off state
+        "Button_Hover_Text"                             "236 235 221 255"   // click button text while hovered or pressed
+        "Button_Press_Background"                       "0 0 0 120"         // click button background while pressed
+        "Toggle_Button_Edge"                            "17 18 14 255"      // grid edges between and around the buttons
+        "Toggle_Button_Off"                             "56 58 48 255"      // button face, off
+        "Toggle_Button_On"                              "35 36 30 255"      // button face, on (pressed in)
+        "Toggle_Button_Bevel"                           "102 104 94 255"    // top highlight, opaque since TF2 blends in linear light
+        "Toggle_Button_Shine"                           "255 255 255 7"     // soft glow on an off button
+        "Toggle_Button_Shadow"                          "0 0 0 230"         // inner shadow on an on button
+        "Toggle_Button_Lamp_Off"                        "39 41 34 255"
+        "Toggle_Button_Lamp_On"                         "143 195 31 255"
+        "Toggle_Button_Icon_Off"                        "230 229 215 102"
+        "Toggle_Button_Icon_On"                         "179 217 95 255"
         // ==================================================================================
         // COLOR CUSTOMIZATION
         // ==================================================================================

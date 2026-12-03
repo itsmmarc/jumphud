@@ -21,10 +21,10 @@
 "#base"         "../../../cfg/jumphud/jh_font_mono_selected.txt"
 "#base"         "../../../cfg/jumphud/jh_saveloc_selected.txt"
 "#base"         "../../../cfg/jumphud/jh_teleloc_selected.txt"
-"#base"         "../../../cfg/jumphud/jh_ut_maptext.txt"     // Utilities: which logged toggles show as on
-"#base"         "../../../cfg/jumphud/jh_ut_inputs.txt"
-"#base"         "../../../cfg/jumphud/jh_ut_maptime.txt"
-"#base"         "../resource/ui/custom/ut/ut_reload.res"
+"#base"         "../../../cfg/jumphud/jh_hotbar_maptext.txt"     // Main menu hotbar: which logged toggles show as on
+"#base"         "../../../cfg/jumphud/jh_hotbar_inputs.txt"
+"#base"         "../../../cfg/jumphud/jh_hotbar_maptime.txt"
+"#base"         "../resource/ui/mainmenu_hotbar_reload.res"
 "#base"         "../../../cfg/jumphud/jh_customization_submenu.txt"
 "#base"         "../../../cfg/jumphud/jh_customization_menu.txt"
 "#base"         "layouts/hudlayout_customization.res"

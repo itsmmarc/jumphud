@@ -1655,7 +1655,7 @@
                 "range"         "0x0000 0x007F"
             }
         }
-        "JH_UtIconM24"     // Utilities: tile icons from m0rehud_icons, each a tile (30) wide with its ink centered (same size as Symbols24)
+        "Button_Icon_M24"            // tile icons from m0rehud_icons, each a tile (30) wide with its ink centered (same size as Symbols24)
         {
             "1"
             {
@@ -1664,7 +1664,7 @@
                 "antialias"     "1"
             }
         }
-        "JH_UtIconJ24"     // Utilities: tile icons from jumphud_icons, each a tile wide and centered. Its metrics are fixed, so tall 24 = em 24.
+        "Button_Icon_J24"            // tile icons from jumphud_icons, each a tile wide and centered. Its metrics are fixed, so tall 24 = em 24.
         {
             "1"
             {
@@ -1673,7 +1673,7 @@
                 "antialias"     "1"
             }
         }
-        "JH_UtHeading"     // Utilities: the section heading. Bahnschrift (loaded in font_paths.res) stands in for the mockups' IBM Plex Sans Condensed.
+        "Button_Panel_Heading"       // the section heading. Bahnschrift (loaded in font_paths.res) stands in for the mockups' IBM Plex Sans Condensed.
         {
             "1"
             {
@@ -1683,7 +1683,7 @@
                 "antialias"     "1"
             }
         }
-        "JH_CvtFill"       // cvar toggle test: Marlett "g" is a filled square (0.75 em, so 33 at 44), used as a background
+        "Toggle_Button_Fill"         // Marlett "g" is a filled square (0.75 em, so 33 at 44), used as a background
         {
             "1"
             {
@@ -1695,7 +1695,7 @@
                 "antialias"     "1"
             }
         }
-        "JH_CvtShine"      // cvar toggle test: a big, very blurred square, for the key's gradient (square 75 at 100)
+        "Toggle_Button_Shine"        // a big, very blurred square, for the key's gradient (square 75 at 100)
         {
             "1"
             {
@@ -1708,7 +1708,7 @@
                 "antialias"     "1"
             }
         }
-        "JH_CvtShadow"     // cvar toggle test: Marlett "g" is a filled square, blurred into a soft shadow
+        "Toggle_Button_Shadow"       // Marlett "g" is a filled square, blurred into a soft shadow
         {
             "1"
             {

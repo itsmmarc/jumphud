@@ -336,78 +336,78 @@
         "tooltip"           "Select Tele 10"
         "OnlyInGame"        "1"
     }
-    // Utilities (resource/ui/custom/ut/)
-    "UT_Panel"
+    // Main menu hotbar (resource/ui/mainmenu_hotbar.res)
+    "Hotbar"
     {
         "label"             ""
         "Command"           "engine"
         "tooltip"           ""
         "OnlyInGame"        "1"
     }
-    "UT_TempusHud_Click"
+    "TempusHud_Click"
     {
         "label"             "'"
         "Command"           "engine sm_hud; jh_reload_keepmenu"
         "tooltip"           "Toggle Tempus HUD"
         "OnlyInGame"        "1"
     }
-    "UT_MapText_Click"
+    "MapText_Click"
     {
         "label"             "E"
         "Command"           "engine jh_hudmessage_toggle; jh_reload_keepmenu"
         "tooltip"           "Toggle Map Text Pop-Ups"
         "OnlyInGame"        "1"
     }
-    "UT_Health_Click"
+    "Health_Click"
     {
         "label"             "g"
         "Command"           "engine gameui_preventescape; toggle cl_hud_minmode; wait 10; gameui_allowescape"
         "tooltip"           "Toggle Health Value"
         "OnlyInGame"        "1"
     }
-    "UT_Inputs_Click"
+    "Inputs_Click"
     {
         "label"             "0"
         "Command"           "engine jh_skeys_toggle; jh_reload_keepmenu"
         "tooltip"           "Toggle Input Display"
         "OnlyInGame"        "1"
     }
-    "UT_MapTime_Click"
+    "MapTime_Click"
     {
         "label"             "-"
         "Command"           "engine jh_ctime_toggle; jh_reload_keepmenu"
         "tooltip"           "Toggle Server Map Time"
         "OnlyInGame"        "1"
     }
-    "UT_Luxels_Click"
+    "Luxels_Click"
     {
         "label"             "L"
         "Command"           "engine gameui_preventescape; toggle mat_luxels; jh_reload_keepmenu"
         "tooltip"           "Toggle Luxels"
         "OnlyInGame"        "1"
     }
-    "UT_Triggers_Click"
+    "Triggers_Click"
     {
         "label"             "@"
         "Command"           "engine jh_showtriggers; jh_reload_keepmenu"
         "tooltip"           "Toggle Show Triggers"
         "OnlyInGame"        "1"
     }
-    "UT_Clips_Click"
+    "Clips_Click"
     {
         "label"             "B"
         "Command"           "engine gameui_preventescape; toggle r_drawclipbrushes 0 2; jh_reload_keepmenu"
         "tooltip"           "Toggle Clip Brushes"
         "OnlyInGame"        "1"
     }
-    "UT_Fullbright_Click"
+    "Fullbright_Click"
     {
         "label"             "F"
         "Command"           "engine gameui_preventescape; toggle mat_fullbright; jh_reload_keepmenu"
         "tooltip"           "Toggle Full Bright"
         "OnlyInGame"        "1"
     }
-    "UT_Sprays_Click"
+    "Sprays_Click"
     {
         "label"             "E"
         "Command"           "engine r_cleardecals permanent; jh_reload_keepmenu"

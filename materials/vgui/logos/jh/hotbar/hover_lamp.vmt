@@ -1,0 +1,9 @@
+// Main menu hotbar: the hover lamp, a scalable_image border (Button_Hover_Lamp). Only the bottom 32 rows (the bottom corners and edge) are lamp,
+// so at draw_corner 2 it's a 2-unit band at any resolution.
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/hotbar/hover_lamp"
+	"$translucent" 1
+	"$ignorez" 1
+	"$vertexcolor" 1
+}
