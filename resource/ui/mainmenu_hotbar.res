@@ -7772,20 +7772,5 @@
                 }
             }
         }
-        "SavelocContainer"
-        {
-            "XPos"      "99999"
-            "Visible"   "0"
-        }
-        "SpeedoContainer"
-        {
-            "XPos"      "99999"
-            "Visible"   "0"
-        }
-        "UtilityContainer"
-        {
-            "XPos"      "99999"
-            "Visible"   "0"
-        }
     }
 }
