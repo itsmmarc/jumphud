@@ -369,6 +369,266 @@
                 {
                     "Visible"           "0"
                 }
+                "HUD_WeaponXhair_Selection"
+                {
+                    "Visible"           "0"
+                    "XH_Catch"
+                    {
+                        "Visible"           "0"
+                    }
+                    "XH_Popover"
+                    {
+                        "Visible"           "0"
+                        "M_sc_p"
+                        {
+                            "Visible"           "0"
+                            "XPos"              "3"
+                            "YPos"              "17"
+                            "Wide"              "240"
+                            "Tall"              "2"
+                        }
+                        "M_sc_s"
+                        {
+                            "Visible"           "0"
+                            "XPos"              "3"
+                            "YPos"              "17"
+                            "Wide"              "240"
+                            "Tall"              "2"
+                        }
+                        "M_sc_m"
+                        {
+                            "Visible"           "0"
+                            "XPos"              "3"
+                            "YPos"              "17"
+                            "Wide"              "240"
+                            "Tall"              "2"
+                        }
+                        "M_so_p"
+                        {
+                            "Visible"           "0"
+                            "XPos"              "3"
+                            "YPos"              "17"
+                            "Wide"              "240"
+                            "Tall"              "2"
+                        }
+                        "M_so_s"
+                        {
+                            "Visible"           "0"
+                            "XPos"              "3"
+                            "YPos"              "17"
+                            "Wide"              "240"
+                            "Tall"              "2"
+                        }
+                        "M_so_m"
+                        {
+                            "Visible"           "0"
+                            "XPos"              "3"
+                            "YPos"              "17"
+                            "Wide"              "240"
+                            "Tall"              "2"
+                        }
+                        "M_py_p"
+                        {
+                            "Visible"           "0"
+                            "XPos"              "3"
+                            "YPos"              "17"
+                            "Wide"              "240"
+                            "Tall"              "2"
+                        }
+                        "M_py_s"
+                        {
+                            "Visible"           "0"
+                            "XPos"              "3"
+                            "YPos"              "17"
+                            "Wide"              "240"
+                            "Tall"              "2"
+                        }
+                        "M_py_m"
+                        {
+                            "Visible"           "0"
+                            "XPos"              "3"
+                            "YPos"              "17"
+                            "Wide"              "240"
+                            "Tall"              "2"
+                        }
+                        "M_de_p"
+                        {
+                            "Visible"           "0"
+                            "XPos"              "3"
+                            "YPos"              "17"
+                            "Wide"              "240"
+                            "Tall"              "2"
+                        }
+                        "M_de_s"
+                        {
+                            "Visible"           "0"
+                            "XPos"              "3"
+                            "YPos"              "17"
+                            "Wide"              "240"
+                            "Tall"              "2"
+                        }
+                        "M_de_m"
+                        {
+                            "Visible"           "0"
+                            "XPos"              "3"
+                            "YPos"              "17"
+                            "Wide"              "240"
+                            "Tall"              "2"
+                        }
+                        "M_he_p"
+                        {
+                            "Visible"           "0"
+                            "XPos"              "3"
+                            "YPos"              "17"
+                            "Wide"              "240"
+                            "Tall"              "2"
+                        }
+                        "M_he_s"
+                        {
+                            "Visible"           "0"
+                            "XPos"              "3"
+                            "YPos"              "17"
+                            "Wide"              "240"
+                            "Tall"              "2"
+                        }
+                        "M_he_m"
+                        {
+                            "Visible"           "0"
+                            "XPos"              "3"
+                            "YPos"              "17"
+                            "Wide"              "240"
+                            "Tall"              "2"
+                        }
+                        "M_en_p"
+                        {
+                            "Visible"           "0"
+                            "XPos"              "3"
+                            "YPos"              "17"
+                            "Wide"              "240"
+                            "Tall"              "2"
+                        }
+                        "M_en_s"
+                        {
+                            "Visible"           "0"
+                            "XPos"              "3"
+                            "YPos"              "17"
+                            "Wide"              "240"
+                            "Tall"              "2"
+                        }
+                        "M_en_m"
+                        {
+                            "Visible"           "0"
+                            "XPos"              "3"
+                            "YPos"              "17"
+                            "Wide"              "240"
+                            "Tall"              "2"
+                        }
+                        "M_en_d"
+                        {
+                            "Visible"           "0"
+                            "XPos"              "3"
+                            "YPos"              "17"
+                            "Wide"              "240"
+                            "Tall"              "2"
+                        }
+                        "M_me_p"
+                        {
+                            "Visible"           "0"
+                            "XPos"              "3"
+                            "YPos"              "17"
+                            "Wide"              "240"
+                            "Tall"              "2"
+                        }
+                        "M_me_s"
+                        {
+                            "Visible"           "0"
+                            "XPos"              "3"
+                            "YPos"              "17"
+                            "Wide"              "240"
+                            "Tall"              "2"
+                        }
+                        "M_me_m"
+                        {
+                            "Visible"           "0"
+                            "XPos"              "3"
+                            "YPos"              "17"
+                            "Wide"              "240"
+                            "Tall"              "2"
+                        }
+                        "M_sn_p"
+                        {
+                            "Visible"           "0"
+                            "XPos"              "3"
+                            "YPos"              "17"
+                            "Wide"              "240"
+                            "Tall"              "2"
+                        }
+                        "M_sn_s"
+                        {
+                            "Visible"           "0"
+                            "XPos"              "3"
+                            "YPos"              "17"
+                            "Wide"              "240"
+                            "Tall"              "2"
+                        }
+                        "M_sn_m"
+                        {
+                            "Visible"           "0"
+                            "XPos"              "3"
+                            "YPos"              "17"
+                            "Wide"              "240"
+                            "Tall"              "2"
+                        }
+                        "M_sp_r"
+                        {
+                            "Visible"           "0"
+                            "XPos"              "3"
+                            "YPos"              "17"
+                            "Wide"              "240"
+                            "Tall"              "2"
+                        }
+                        "M_sp_b"
+                        {
+                            "Visible"           "0"
+                            "XPos"              "3"
+                            "YPos"              "17"
+                            "Wide"              "240"
+                            "Tall"              "2"
+                        }
+                        "M_sp_k"
+                        {
+                            "Visible"           "0"
+                            "XPos"              "3"
+                            "YPos"              "17"
+                            "Wide"              "240"
+                            "Tall"              "2"
+                        }
+                        "M_sp_d"
+                        {
+                            "Visible"           "0"
+                            "XPos"              "3"
+                            "YPos"              "17"
+                            "Wide"              "240"
+                            "Tall"              "2"
+                        }
+                        "M_sh_k"
+                        {
+                            "Visible"           "0"
+                            "XPos"              "3"
+                            "YPos"              "17"
+                            "Wide"              "240"
+                            "Tall"              "2"
+                        }
+                        "M_sh_o"
+                        {
+                            "Visible"           "0"
+                            "XPos"              "3"
+                            "YPos"              "17"
+                            "Wide"              "240"
+                            "Tall"              "2"
+                        }
+                    }
+                }
                 "HUD_Resolution_Selection"
                 {
                     "Visible"           "0"
