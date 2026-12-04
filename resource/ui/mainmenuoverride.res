@@ -7,6 +7,14 @@
 // ==============================================================
 "#base"         "../../../../custom/jumphud/resource/ui/hud_folder_set.res"
 "#base"         "hud_folder.res"
-"#base"         "mainmenu_hotbar.res"     // the hotbar (Utilities section), which hides the old accordions
+"#base"         "../../../../cfg/jumphud/jh_hotbar_soldier.txt"     // the hotbar's logged state, before the hotbar (scripts/hudlayout.res loads the same files)
+"#base"         "../../../../cfg/jumphud/jh_hotbar_demo.txt"
+"#base"         "../../../../cfg/jumphud/jh_hotbar_bars.txt"
+"#base"         "../../../../cfg/jumphud/jh_hotbar_maptext.txt"
+"#base"         "../../../../cfg/jumphud/jh_hotbar_inputs.txt"
+"#base"         "../../../../cfg/jumphud/jh_hotbar_maptime.txt"
+"#base"         "../../../../cfg/jumphud/jh_saveloc_selected.txt"
+"#base"         "../../../../cfg/jumphud/jh_teleloc_selected.txt"
+"#base"         "mainmenu_hotbar.res"     // the hotbar, which hides the old accordions
 "#base"         "mainmenuoverride_base.res"
 "#base"         "custom/#customization_menu/hud_customization.res"

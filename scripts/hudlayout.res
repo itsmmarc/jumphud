@@ -29,7 +29,7 @@
 "#base"         "../../../cfg/jumphud/jh_hotbar_maptime.txt"
 "#base"         "../../../cfg/jumphud/jh_customization_submenu.txt"
 "#base"         "../../../cfg/jumphud/jh_customization_menu.txt"
-"#base"         "../resource/ui/mainmenu_hotbar_reload.res"     // the hotbar defaults: after jh_customization_submenu.txt, so an open slot list wins
+"#base"         "../resource/ui/mainmenu_hotbar.res"     // the complete hotbar, after its logged files and jh_customization_submenu.txt so they win
 "#base"         "layouts/hudlayout_customization.res"
 // =========================================================
 // CUSTOMIZATIONS

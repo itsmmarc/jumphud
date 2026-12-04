@@ -14,8 +14,6 @@
         "Button_Icon"                                   "230 229 215 255"   // icon on a button with no on/off state
         "Button_Hover_Text"                             "236 235 221 255"   // click button text while hovered or pressed
         "Button_Press_Background"                       "0 0 0 120"         // click button background while pressed
-        "Button_Hover_Background"                       "76 86 55 255"      // list item background while hovered
-        "Button_List_Lamp"                              "143 195 31 153"    // list item's hover lamp, on the left
         "Button_Panel_Divider"                          "69 71 60 255"      // line between a panel's groups
         "Button_Popover_Background"                     "42 43 36 255"      // behind a dropdown's list
         "Toggle_Button_Edge"                            "17 18 14 255"      // grid edges between and around the buttons

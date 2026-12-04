@@ -125,6 +125,21 @@
             "Font"          "resource/scheme/fonts/optional/Comic_Sans_MS.ttf"
             "name"          "Comic Sans MS"
         }
+        "34"
+        {
+            "Font"          "resource/scheme/fonts/IBMPlexSansCondensed-Regular.ttf"
+            "name"          "IBM Plex Sans Condensed Regular"
+        }
+        "35"
+        {
+            "Font"          "resource/scheme/fonts/IBMPlexSansCondensed-Medium.ttf"
+            "name"          "IBM Plex Sans Condensed Medium"
+        }
+        "36"
+        {
+            "Font"          "resource/scheme/fonts/IBMPlexSansCondensed-Bold.ttf"
+            "name"          "IBM Plex Sans Condensed Bold"
+        }
         // icon fonts
         "101"
         {

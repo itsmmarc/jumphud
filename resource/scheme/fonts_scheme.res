@@ -1695,7 +1695,7 @@
         {
             "1"
             {
-                "name"          "Bahnschrift"
+                "name"          "IBM Plex Sans Condensed Bold"
                 "tall"          "19"
                 "weight"        "700"
                 "antialias"     "1"
@@ -1705,7 +1705,7 @@
         {
             "1"
             {
-                "name"          "Bahnschrift"
+                "name"          "IBM Plex Sans Condensed Bold"
                 "tall"          "14"
                 "weight"        "700"
                 "antialias"     "1"
@@ -1716,7 +1716,7 @@
             "1"
             {
                 "name"          "Marlett"
-                "tall"          "10"
+                "tall"          "16"
                 "weight"        "0"
                 "symbol"        "1"
                 "range"         "0x0000 0x007F"
@@ -1727,7 +1727,7 @@
         {
             "1"
             {
-                "name"          "Bahnschrift"
+                "name"          "IBM Plex Sans Condensed Medium"
                 "tall"          "13"
                 "weight"        "500"
                 "antialias"     "1"
@@ -1737,17 +1737,17 @@
         {
             "1"
             {
-                "name"          "Bahnschrift"
+                "name"          "IBM Plex Sans Condensed Bold"
                 "tall"          "13"
                 "weight"        "700"
                 "antialias"     "1"
             }
         }
-        "Button_Panel_Heading"       // the section heading. Bahnschrift (loaded in font_paths.res) stands in for the mockups' IBM Plex Sans Condensed.
+        "Button_Panel_Heading"       // the section heading.
         {
             "1"
             {
-                "name"          "Bahnschrift"
+                "name"          "IBM Plex Sans Condensed Medium"
                 "Tall"          "11"
                 "weight"        "500"
                 "antialias"     "1"

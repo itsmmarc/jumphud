@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/hotbar/hover_lamp_left"
+	"$translucent" 1
+	"$ignorez" 1
+	"$vertexcolor" 1
+}
