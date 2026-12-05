@@ -15,6 +15,8 @@
 "#base"         "../../../../cfg/jumphud/jh_hotbar_maptime.txt"
 "#base"         "../../../../cfg/jumphud/jh_saveloc_selected.txt"
 "#base"         "../../../../cfg/jumphud/jh_teleloc_selected.txt"
+"#base"         "mainmenu_settings_test_state.res"     // HUD Settings control test bed (temporary): its logged files, then its panels
+"#base"         "mainmenu_settings_test.res"
 "#base"         "mainmenu_hotbar.res"     // the hotbar, which hides the old accordions
 "#base"         "mainmenuoverride_base.res"
 "#base"         "custom/#customization_menu/hud_customization.res"

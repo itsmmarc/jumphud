@@ -1791,6 +1791,134 @@
                 "antialias"     "1"
             }
         }
+        "Menu_Title"                 // a menu's title. Tall is 1.3 x the mockup's size (24), like the hotbar's fonts
+        {
+            "1"
+            {
+                "name"          "IBM Plex Sans Condensed Bold"
+                "tall"          "31"
+                "weight"        "700"
+                "antialias"     "1"
+            }
+        }
+        "Menu_Tab"                   // a page tab (13)
+        {
+            "1"
+            {
+                "name"          "IBM Plex Sans Condensed Medium"
+                "tall"          "17"
+                "weight"        "500"
+                "antialias"     "1"
+            }
+        }
+        "Menu_Section"               // a section's header (18)
+        {
+            "1"
+            {
+                "name"          "IBM Plex Sans Condensed Bold"
+                "tall"          "23"
+                "weight"        "700"
+                "antialias"     "1"
+            }
+        }
+        "Menu_Group"                 // a group's heading inside a section (14)
+        {
+            "1"
+            {
+                "name"          "IBM Plex Sans Condensed Bold"
+                "tall"          "18"
+                "weight"        "700"
+                "antialias"     "1"
+            }
+        }
+        "Menu_Label"                 // a setting's label (11)
+        {
+            "1"
+            {
+                "name"          "IBM Plex Sans Condensed Regular"
+                "tall"          "14"
+                "weight"        "400"
+                "antialias"     "1"
+            }
+        }
+        "Menu_Option"                // text on a key, a list item, a tile's label (10)
+        {
+            "1"
+            {
+                "name"          "IBM Plex Sans Condensed Medium"
+                "tall"          "13"
+                "weight"        "500"
+                "antialias"     "1"
+            }
+        }
+        "Menu_Option_Small"          // a colour tile's name (9)
+        {
+            "1"
+            {
+                "name"          "IBM Plex Sans Condensed Medium"
+                "tall"          "12"
+                "weight"        "500"
+                "antialias"     "1"
+            }
+        }
+        "Menu_Tag"                   // a tag such as Restart (8)
+        {
+            "1"
+            {
+                "name"          "IBM Plex Sans Condensed Medium"
+                "tall"          "10"
+                "weight"        "500"
+                "antialias"     "1"
+            }
+        }
+        "Menu_Check"                 // Marlett "a" is a tick, for a ticked checkbox
+        {
+            "1"
+            {
+                "name"          "Marlett"
+                "tall"          "14"
+                "weight"        "0"
+                "symbol"        "1"
+                "range"         "0x0000 0x007F"
+                "antialias"     "1"
+            }
+        }
+        "Menu_Arrow"                 // Marlett "6" is a down arrow, for a dropdown
+        {
+            "1"
+            {
+                "name"          "Marlett"
+                "tall"          "10"
+                "weight"        "0"
+                "symbol"        "1"
+                "range"         "0x0000 0x007F"
+                "antialias"     "1"
+            }
+        }
+        "Menu_Check_Box"             // Marlett "g" is a filled square (0.75 em, so 14 at 19): a cvar checkbox's outline, drawn by a CvarToggleCheckButton
+        {
+            "1"
+            {
+                "name"          "Marlett"
+                "tall"          "19"
+                "weight"        "0"
+                "symbol"        "1"
+                "range"         "0x0000 0x007F"
+                "antialias"     "1"
+            }
+        }
+        "Menu_Check_Inner"           // the same, 12 at 16: inside a cvar checkbox
+        {
+            "1"
+            {
+                "name"          "Marlett"
+                "tall"          "16"
+                "weight"        "0"
+                "symbol"        "1"
+                "range"         "0x0000 0x007F"
+                "antialias"     "1"
+            }
+        }
         "MarlettSmall"
         {
             "1"

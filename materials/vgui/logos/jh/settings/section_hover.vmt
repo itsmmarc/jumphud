@@ -1,0 +1,10 @@
+// HUD Settings menu: a section's header while hovered. A vertical gradient, scaled.
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/settings/section_hover"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

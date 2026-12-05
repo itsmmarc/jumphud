@@ -29,6 +29,8 @@
 "#base"         "../../../cfg/jumphud/jh_hotbar_maptime.txt"
 "#base"         "../../../cfg/jumphud/jh_customization_submenu.txt"
 "#base"         "../../../cfg/jumphud/jh_customization_menu.txt"
+"#base"         "../resource/ui/mainmenu_settings_test_state.res"     // HUD Settings control test bed (temporary): its logged files, then its panels
+"#base"         "../resource/ui/mainmenu_settings_test.res"
 "#base"         "../resource/ui/mainmenu_hotbar.res"     // the complete hotbar, after its logged files and jh_customization_submenu.txt so they win
 "#base"         "layouts/hudlayout_customization.res"
 // =========================================================

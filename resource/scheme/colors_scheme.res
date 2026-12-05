@@ -26,6 +26,15 @@
         "Toggle_Button_Lamp_On"                         "143 195 31 255"
         "Toggle_Button_Icon_Off"                        "230 229 215 102"
         "Toggle_Button_Icon_On"                         "179 217 95 255"
+        // Settings menus in the same style (first used by the HUD Settings menu). They also use the colours above:
+        // Button_Panel_Background (menu), Button_Popover_Background (popover), Button_Panel_Divider (line), Button_Icon (text),
+        // Button_Panel_Heading (label), Toggle_Button_Edge (edge), Toggle_Button_Lamp_On (lamp), Toggle_Button_Icon_On (selected text)
+        "Menu_Section_Background"                       "40 41 34 255"      // an open section, behind its settings
+        "Menu_Control"                                  "140 143 125 255"   // an unticked checkbox's outline, a tag's outline
+        "Menu_Check_Off"                                "22 23 18 255"      // inside an unticked checkbox
+        "Menu_Hover_Text"                               "233 247 196 255"   // a key's text while hovered
+        "Menu_Lit_Text"                                 "23 26 13 255"      // text and ticks on a lit key
+        "Menu_Danger"                                   "224 112 95 255"    // the Linux stripe, and the lamp on Reset and Close while hovered
         // ==================================================================================
         // COLOR CUSTOMIZATION
         // ==================================================================================
