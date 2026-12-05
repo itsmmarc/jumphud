@@ -21,7 +21,7 @@ ROW = 24                 # a setting's row
 TILE = 72                # the background panels' size. Keys are a number of tiles wide, minus 2 on each side.
 LABEL_X = 14             # a setting's label, from the left of the list
 RIGHT = 6                # a control, from the right of the list
-LAMP = 2                 # a selected key's lamp
+LAMP = 2                 # a selected list item's lamp, on its left (keys' lamps are 1.5: lamp_bar)
 CHECK = 14               # a checkbox
 CHECK_TEXT_START = 29    # where a CvarToggleCheckButton's text starts, after its own check box (estimated from the hotbar's
                          # Health tile; tune in-game). The cvar checkbox's layers are shifted left by this, to hide that box.
@@ -50,19 +50,11 @@ C_SELECTED = "Toggle_Button_Icon_On"
 C_SECTION = "Menu_Section_Background"
 C_CONTROL = "Menu_Control"
 C_CHECK_OFF = "Menu_Check_Off"
-C_HOVER_TEXT = "Menu_Hover_Text"
 C_LIT_TEXT = "Menu_Lit_Text"
 C_DANGER = "Menu_Danger"
-C_KEY_HOVER = "Menu_Key_Hover"
-C_ROW_HOVER = "Menu_Row_Hover"
-C_SECTION_HOVER = "Menu_Section_Hover"
-C_DANGER_HOVER = "Menu_Danger_Hover"
 B_EDGE = "Toggle_Button_Edge"
 B_BEVEL = "Toggle_Button_Bevel"
 B_SUNKEN = "Button_Press"
-B_LAMP = "Button_Hover_Lamp"
-B_LAMP_LEFT = "Menu_Hover_Lamp_Left"
-B_LAMP_DANGER = "Menu_Danger_Lamp"
 B_TILE_HOVER = "Menu_Tile_Hover"
 B_TILE_ON = "Menu_Tile_Selected"
 COLORS = ["White", "Tan", "Grey", "Black", "Maroon", "Red", "Salmon", "Orange", "Yellow", "Olive",
@@ -156,38 +148,99 @@ def vgui_text(text):
     return str(text).replace("&", "&&")
 
 
-def click(name, x, y, w, h, z, command, text="", font="Menu_Option", align="center", inset=0, hover_bg=C_KEY_HOVER,
-          lamp=B_LAMP, hover_text=C_HOVER_TEXT, reload=True, visible=True, **kw):
-    """The click area on top of a control: a CExButton that's see-through until hovered. While hovered it paints hover_bg
-    (flat), the lamp border and its own copy of the text in hover_text, in that order, so all three show. (A
-    CExImageButton draws its hover image over its text and border, which hid both in-game.)"""
+# Hover images with their lamp drawn in, made for each size that's used (written by write_hover_textures). A click
+# button's hover image covers its own text and border, so the lamp is in the image and the text is a label above.
+_hover_textures = {}
+
+
+def hover_image(kind, size):
+    """kind: "key" (bottom lamp, 1.5 units, for a key size units tall), "danger" (the same in red), or "list" (left lamp,
+    2 units, for a list item size units wide, like the hotbar's list_hover)."""
+    name = f"{kind}_{size}"
+    _hover_textures[name] = (kind, size)
+    return f"{IMG}hover/{name}"
+
+
+def write_hover_textures():
+    import shutil
+    from vtf import MATERIALS, lerp, texture
+    folder = MATERIALS / "logos/jh/settings/hover"
+    shutil.rmtree(folder, ignore_errors=True)  # only the sizes still used
+    lamp_dim = (116, 151, 40, 255)      # the hover lamp over the hover face, like list_hover
+    danger_lamp = (224, 112, 95, 255)
+    for name, (kind, size) in sorted(_hover_textures.items()):
+        top, bottom = ((90, 67, 57, 255), (103, 51, 42, 255)) if kind == "danger" else ((80, 84, 68, 255), (71, 87, 42, 255))
+        if kind == "list":
+            w, h = 512, 16
+            lamp_px = round(2 / size * w)
+            rows = [[lamp_dim if x < lamp_px else lerp(top, bottom, y / (h - 1)) for x in range(w)] for y in range(h)]
+            what = f"a list item {size} units wide: the hover face with a 2-unit lamp on the left"
+        else:
+            w, h = 4, 64
+            lamp_px = round(1.5 / size * h)
+            lamp = danger_lamp if kind == "danger" else lamp_dim
+            rows = [[lamp] * w if y >= h - lamp_px else [lerp(top, bottom, y / (h - 1 - lamp_px))] * w for y in range(h)]
+            what = f"a key {size} units tall: the hover face with a 1.5-unit lamp along the bottom"
+        texture(name, w, h, rows, f"HUD Settings menu (made by tools/menu_kit.py): {what}. Scaled.",
+                folder="logos/jh/settings/hover")
+
+
+def click(name, x, y, w, h, z, command, image=None, lamp=None, reload=True, visible=True, pressed=True, **kw):
+    """The click area on top of a control, see-through until hovered. With an image (a hover_image, its lamp drawn in)
+    it's an image button like the hotbar's; it has no text, so labels go above it with mouse input off. Without one
+    it's a plain button whose hover look is the lamp border, for outlines (tiles, swatches). pressed=False keeps it
+    see-through and silent while held, for a full-screen Catch."""
     cmd = f"engine {command}; {RELOAD}" if command and reload else (f"engine {command}" if command else "")
-    return Panel(name, "CExButton", x, y, w, h, z, visible,
-                 Font=font, LabelText=vgui_text(text), TextAlignment=align, Use_Proportional_Insets=1, TextInsetX=inset,
-                 TextInsetY=0, Command=cmd, ActionSignalLevel="AUTO", Sound_Depressed="UI/buttonclick.wav",
-                 PaintBackground=1, PaintBorder=1,
-                 FGColor="Blank", DefaultFGColor_Override="Blank", ArmedFGColor_Override=hover_text,
-                 DepressedFGColor_Override=hover_text, SelectedFGColor_Override=hover_text,
-                 DefaultBGColor_Override="Blank", ArmedBGColor_Override=hover_bg or "Blank",
-                 DepressedBGColor_Override="Button_Press_Background", SelectedBGColor_Override="Button_Press_Background",
-                 border_default="NoBorder", border_armed=lamp or "NoBorder", border_selected=B_SUNKEN, **kw)
+    held = "Button_Press_Background" if pressed else "Blank"
+    p = Panel(name, "CExImageButton" if image else "CExButton", x, y, w, h, z, visible,
+              Font="Menu_Option", LabelText="", Command=cmd, ActionSignalLevel="AUTO",
+              Sound_Depressed="UI/buttonclick.wav" if pressed else "", PaintBackground=1, PaintBorder=1,
+              FGColor="Blank", DefaultFGColor_Override="Blank", ArmedFGColor_Override="Blank",
+              DepressedFGColor_Override="Blank", SelectedFGColor_Override="Blank",
+              DefaultBGColor_Override="Blank", ArmedBGColor_Override="Blank",
+              DepressedBGColor_Override=held, SelectedBGColor_Override=held,
+              border_default="NoBorder", border_armed=lamp or "NoBorder",
+              border_selected=B_SUNKEN if pressed else "NoBorder", **kw)
+    if image:
+        p.keys.update(image_drawcolor="255 255 255 255", image_armedcolor="255 255 255 255",
+                      image_default=BLANK, image_armed=image, image_selected=BLANK)
+        p.add(Panel("SubImage", "ImagePanel", 0, 0, "f0", "f0", -1, MouseInputEnabled=0, ScaleImage=1,
+                    ProportionalToParent=1))
+    return p
 
 
-def key(name, x, y, w, h, z, text, command, font="Menu_Option", selected=False, lamp_side="bottom", align="center",
-        inset=0, danger=False):
-    """A raised key with a label. Its _On layer is the selected look: sunk in, with a lit lamp and the selected text colour.
-    The _On layer takes the mouse, so a selected key doesn't light up on hover."""
+def lamp_bar(name, w, h, z, x=0, y=0):
+    """A selected key's lamp along the bottom of the w x h area at (x, y): 1.5 units (a 2-unit image with its top quarter
+    clear)."""
+    return image(name, x, y + h - 2, w, 2, z, IMG + "lamp_on")
+
+
+def key(name, x, y, w, h, z, text, command, font="Menu_Option", selected=False, align="center", inset=0, danger=False,
+        flat=False):
+    """A raised key with a label (flat: no face until hovered, like the mockup's glyph cells). Its On layer is the selected
+    look: sunk in, with a lit lamp and the selected text colour. The On layer takes the mouse, so a selected key doesn't
+    light up on hover."""
     k = box(name, x, y, w, h, z)
-    k.add(image("Face", 0, 0, w, h, 1, IMG + "key"),
-          bordered("Bevel", 0, 0, w, h, 2, B_BEVEL),
-          label("Text", 0, 0, w, h, 3, text, font, C_TEXT, align, inset),
-          click("Click", 0, 0, w, h, 10, command, text, font, align, inset,
-                hover_bg=C_DANGER_HOVER if danger else C_KEY_HOVER,
-                lamp=B_LAMP_DANGER if danger else (B_LAMP_LEFT if lamp_side == "left" else B_LAMP)))
+    if not flat:
+        k.add(image("Face", 0, 0, w, h, 1, IMG + "key"), bordered("Bevel", 0, 0, w, h, 2, B_BEVEL))
+    k.add(click("Click", 0, 0, w, h, 10, command, hover_image("danger" if danger else "key", h)),
+          label("Text", 0, 0, w, h, 11, text, font, C_TEXT, align, inset))
     on = box("On", 0, 0, w, h, 12, visible=selected)
-    lamp = fill("Lamp", 0, h - LAMP, w, LAMP, 2, C_LAMP) if lamp_side == "bottom" else fill("Lamp", 0, 0, LAMP, h, 2, C_LAMP)
-    on.add(image("Face", 0, 0, w, h, 1, IMG + "key_down"), lamp, bordered("Shadow", 0, 0, w, h, 3, B_SUNKEN),
-           label("Text", 0, 0, w, h, 4, text, font, C_SELECTED, align, inset))
+    on.add(image("Face", 0, 0, w, h, 1, IMG + "key_down"), lamp_bar("Lamp", w, h, 2),
+           bordered("Shadow", 0, 0, w, h, 3, B_SUNKEN), label("Text", 0, 0, w, h, 4, text, font, C_SELECTED, align, inset))
+    return k.add(on)
+
+
+def list_item(name, x, y, w, h, z, text, command, selected=False, inset=6):
+    """An item in a popover's list, like the hotbar's save and teleport lists: flat on the list's darker colour, the hover
+    face with a left lamp while hovered, and while selected a flat pressed face with a 2-unit lamp and bold text."""
+    k = box(name, x, y, w, h, z)
+    c = click("Click", 0, 0, w, h, 1, command, hover_image("list", w))
+    c.keys.update(DefaultBGColor_Override=C_MENU, ArmedBGColor_Override=C_MENU, DepressedBGColor_Override="Toggle_Button_On")
+    k.add(c, label("Text", 0, 0, w, h, 2, text, "Menu_Option", C_TEXT, "west", inset))
+    on = box("On", 0, 0, w, h, 3, visible=selected, MouseInputEnabled=0, PaintBackground=1, BGColor_Override="Toggle_Button_On")
+    on.add(fill("Lamp", 0, 0, LAMP, h, 2, C_LAMP),
+           label("Text", 0, 0, w, h, 1, text, "Button_List_Item_Selected", C_SELECTED, "west", inset))
     return k.add(on)
 
 

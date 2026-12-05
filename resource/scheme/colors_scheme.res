@@ -32,15 +32,8 @@
         "Menu_Section_Background"                       "40 41 34 255"      // an open section, behind its settings
         "Menu_Control"                                  "140 143 125 255"   // an unticked checkbox's outline, a tag's outline
         "Menu_Check_Off"                                "22 23 18 255"      // inside an unticked checkbox
-        "Menu_Hover_Text"                               "233 247 196 255"   // a key's text while hovered
         "Menu_Lit_Text"                                 "23 26 13 255"      // text and ticks on a lit key
-        "Menu_Danger"                                   "224 112 95 255"    // the Linux stripe, and the lamp on Reset and Close while hovered
-        // Hover colours, painted by a click button while hovered. Flat: a hover image would cover the button's text and lamp.
-        // Each is the middle of the mockup's hover gradient.
-        "Menu_Key_Hover"                                "76 86 55 255"      // a key
-        "Menu_Row_Hover"                                "143 195 31 20"     // a toggle row
-        "Menu_Section_Hover"                            "59 67 44 255"      // a section's header
-        "Menu_Danger_Hover"                             "97 59 50 255"      // Reset and Close
+        "Menu_Danger"                                   "224 112 95 255"    // the Linux stripe
         // ==================================================================================
         // COLOR CUSTOMIZATION
         // ==================================================================================

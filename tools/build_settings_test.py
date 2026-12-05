@@ -12,7 +12,7 @@
 # menu_kit.py's constants or this file, so they aren't lost.
 from menu_controls import (Menu, color, cvar_toggle, dropdown, glyphs, grid, linux_stripe, reset_button, segments, slider,
                            tags_row, tiles, toggle)
-from menu_kit import (key, B_EDGE, C_LABEL, C_LINE, C_MENU, C_SECTION, C_TEXT, HUD, IMG, LogFile, aliases, box, click, fill,
+from menu_kit import (key, write_hover_textures, B_EDGE, C_LABEL, C_LINE, C_MENU, C_SECTION, C_TEXT, HUD, IMG, LogFile, aliases, box, click, fill,
                       image, label, write_cfg, write_res, write_state)
 
 W, H = 584, 432
@@ -36,7 +36,7 @@ header.add(image("Face", 0, 0, W, HEADER, 1, IMG + "header"),
            label("Title", 10, 0, 400, HEADER, 2, "Control test bed", "Menu_Group", C_TEXT),
            label("Note", 150, 0, 330, HEADER, 2, "Test files only, except the cvar rows. jh_settest_reset clears them.",
                  "Menu_Option_Small", C_LABEL),
-           key("Close", W - 24, 2, 20, 20, 3, "r", "jh_settest_hide; jh_settest_pop_clear", font="Menu_Check", danger=True))
+           key("Close", W - 24, 2, 20, 20, 3, "r", "jh_settest_hide; jh_settest_pop_clear", font="Menu_Close", danger=True))
 frame.add(header)
 
 
@@ -52,17 +52,15 @@ def column(name, x, w, title, is_open):
                BGColor_Override=C_SECTION)
     parts = {
         "Body": body,
-        "Opener": click("Opener", 0, 0, w, SECTION, 3, None, title, "Menu_Section", "west", 6,
-                        hover_bg="Menu_Section_Hover", lamp=None, hover_text=C_TEXT, visible=not is_open),
-        "Closer": click("Closer", 0, 0, w, SECTION, 3, None, title, "Menu_Section", "west", 6,
-                        hover_bg="Menu_Section_Hover", lamp=None, hover_text=C_TEXT, visible=is_open),
+        "Opener": click("Opener", 0, 0, w, SECTION, 2, None, IMG + "section_hover", visible=not is_open),
+        "Closer": click("Closer", 0, 0, w, SECTION, 2, None, IMG + "section_hover", visible=is_open),
         "ArrowOpen": label("ArrowOpen", w - 20, 0, 14, SECTION, 4, "6", "Menu_Arrow", "Toggle_Button_Lamp_On", "center",
                            visible=is_open),
         "ArrowClosed": label("ArrowClosed", w - 20, 0, 14, SECTION, 4, "4", "Menu_Arrow", C_LABEL, "center",
                              visible=not is_open),
     }
     col.add(image("Head", 0, 0, w, SECTION, 1, IMG + "section"),
-            label("Title", 6, 0, w - 30, SECTION, 2, title, "Menu_Section", C_TEXT), *parts.values())
+            label("Title", 6, 0, w - 30, SECTION, 3, title, "Menu_Section", C_TEXT), *parts.values())
     frame.add(col)
     return col, parts
 
@@ -168,4 +166,5 @@ write_cfg(HUD / "cfg/jh_settings_test.cfg", [
     "Not run at startup. In the console: exec jh_settings_test; jh_settest_show",
     "=" * 100,
 ], body)
+write_hover_textures()
 print(f"{len(LogFile.all)} logged files, columns end at {HEADER + end_a} and {HEADER + end_b} of {H}")

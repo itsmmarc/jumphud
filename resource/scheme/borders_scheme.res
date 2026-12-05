@@ -65,26 +65,6 @@
             "Right"     { "1" { "color" "Blank" } }
             "Bottom"    { "1" { "color" "Blank" } }
         }
-        "Menu_Hover_Lamp_Left"       // a list item's hover lamp, a 2-unit green band on the left (like Button_Hover_Lamp, turned)
-        {
-            "bordertype"                "scalable_image"
-            "color"                     "White"
-            "image"                     "logos/jh/settings/lamp_left"
-            "src_corner_width"          "32"    // pixels in the image
-            "src_corner_height"         "32"
-            "draw_corner_width"         "2"     // proportional
-            "draw_corner_height"        "2"
-        }
-        "Menu_Danger_Lamp"           // a Reset or Close key's hover lamp, a 2-unit red band along the bottom
-        {
-            "bordertype"                "scalable_image"
-            "color"                     "White"
-            "image"                     "logos/jh/settings/lamp_danger"
-            "src_corner_width"          "32"
-            "src_corner_height"         "32"
-            "draw_corner_width"         "2"
-            "draw_corner_height"        "2"
-        }
         "Menu_Tag"                   // a tag's outline, such as Jump only
         {
             "Left"      { "1" { "color" "Menu_Control" "offset" "0 0" } }
@@ -99,15 +79,15 @@
             "Top"       { "1" { "color" "Button_Icon" "offset" "0 0" } }
             "Bottom"    { "1" { "color" "Button_Icon" "offset" "0 0" } }
         }
-        "Menu_Tile_Hover"            // a radio tile's hover outline: 2 units of dim lamp green on the top and sides. The bottom keeps its edge.
+        "Menu_Tile_Hover"            // a radio tile's hover outline: 1 unit of dim lamp green on the top and sides (the mockup's 2 px). The bottom keeps its edge.
         {
             "bordertype"                "scalable_image"
             "color"                     "White"
             "image"                     "logos/jh/settings/frame_hover"
             "src_corner_width"          "32"
             "src_corner_height"         "32"
-            "draw_corner_width"         "2"
-            "draw_corner_height"        "2"
+            "draw_corner_width"         "1"
+            "draw_corner_height"        "1"
         }
         "Menu_Tile_Selected"         // the selected radio tile's outline, in full lamp green
         {
@@ -116,8 +96,8 @@
             "image"                     "logos/jh/settings/frame_on"
             "src_corner_width"          "32"
             "src_corner_height"         "32"
-            "draw_corner_width"         "2"
-            "draw_corner_height"        "2"
+            "draw_corner_width"         "1"
+            "draw_corner_height"        "1"
         }
         "TransparentWhiteBorder"
 		{

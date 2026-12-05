@@ -1871,27 +1871,33 @@
                 "antialias"     "1"
             }
         }
-        "Menu_Check"                 // Marlett "a" is a tick, for a ticked checkbox
+        "Menu_Check"                 // a tick ("a"), for a ticked checkbox. JH Menu Glyphs: tall is the em size
         {
             "1"
             {
-                "name"          "Marlett"
+                "name"          "JH Menu Glyphs"
                 "tall"          "14"
                 "weight"        "0"
-                "symbol"        "1"
-                "range"         "0x0000 0x007F"
                 "antialias"     "1"
             }
         }
-        "Menu_Arrow"                 // Marlett "6" is a down arrow, for a dropdown
+        "Menu_Arrow"                 // a section's or dropdown's arrow: "6" down, "4" right
         {
             "1"
             {
-                "name"          "Marlett"
+                "name"          "JH Menu Glyphs"
                 "tall"          "10"
                 "weight"        "0"
-                "symbol"        "1"
-                "range"         "0x0000 0x007F"
+                "antialias"     "1"
+            }
+        }
+        "Menu_Close"                 // a close cross ("r")
+        {
+            "1"
+            {
+                "name"          "JH Menu Glyphs"
+                "tall"          "12"
+                "weight"        "0"
                 "antialias"     "1"
             }
         }

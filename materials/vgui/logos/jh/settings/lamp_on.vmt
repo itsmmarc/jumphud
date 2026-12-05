@@ -1,0 +1,10 @@
+// HUD Settings menu: a selected key's lamp. In a 2-unit-tall ImagePanel it's 1.5 units, like the mockup's.
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/settings/lamp_on"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

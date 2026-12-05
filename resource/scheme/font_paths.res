@@ -181,6 +181,11 @@
             "Font"          "resource/scheme/fonts/jh_tile_icons_h.ttf"
             "Name"          "JH Tile Icons H"
         }
+        "110"   // Settings menus: the mockup's thin tick, cross and arrows on Marlett's letters (a, r, 6, 4). Made by tools/make_menu_font.py
+        {
+            "Font"          "resource/scheme/fonts/jh_menu_glyphs.ttf"
+            "Name"          "JH Menu Glyphs"
+        }
         "105"
         {
             "Font"          "resource/scheme/fonts/surface_uber_icons.ttf"
