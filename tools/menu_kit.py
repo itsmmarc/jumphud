@@ -53,6 +53,10 @@ C_CHECK_OFF = "Menu_Check_Off"
 C_HOVER_TEXT = "Menu_Hover_Text"
 C_LIT_TEXT = "Menu_Lit_Text"
 C_DANGER = "Menu_Danger"
+C_KEY_HOVER = "Menu_Key_Hover"
+C_ROW_HOVER = "Menu_Row_Hover"
+C_SECTION_HOVER = "Menu_Section_Hover"
+C_DANGER_HOVER = "Menu_Danger_Hover"
 B_EDGE = "Toggle_Button_Edge"
 B_BEVEL = "Toggle_Button_Bevel"
 B_SUNKEN = "Button_Press"
@@ -89,6 +93,8 @@ class Panel:
             if p is None:
                 continue
             assert all(c.name != p.name for c in self.children), f"two panels named {p.name} in {self.name}"
+            # in-game, a panel named like its parent got the child's settings (the test bed's Slider row, 2026-12-05)
+            assert p.name not in self.path(), f"{p.name} is inside a panel with the same name: {'/'.join(self.path())}"
             p.parent = self
             self.children.append(p)
         return self
@@ -104,6 +110,15 @@ class Panel:
     def signal_level(self):
         """The number of parents up to MainMenuOverride: a button's ActionSignalLevel."""
         return len(self.path()) - 1
+
+
+def text_width(text, weight, tall):
+    """A text's width in units, in IBM Plex Sans Condensed (Regular, Medium or Bold) at a scheme font's tall. In TF2, tall
+    is the font's cell height (ascent + descent), 1.31 em for this font."""
+    from PIL import ImageFont
+    font = ImageFont.truetype(str(HUD / f"resource/scheme/fonts/IBMPlexSansCondensed-{weight}.ttf"), 100)
+    ascent, descent = font.getmetrics()
+    return round(font.getlength(text) / 100 * tall * 100 / (ascent + descent))
 
 
 def child(panel, name):
@@ -129,35 +144,37 @@ def image(name, x, y, w, h, z, img, **kw):
 
 
 def label(name, x, y, w, h, z, text, font, color, align="west", inset=0, **kw):
-    keys = dict(MouseInputEnabled=0, Font=font, LabelText=text, TextAlignment=align, FGColor=color)
+    keys = dict(MouseInputEnabled=0, Font=font, LabelText=vgui_text(text), TextAlignment=align, FGColor=color)
     if inset:
         keys.update(Use_Proportional_Insets=1, TextInsetX=inset)
     keys.update(kw)
     return Panel(name, "CExLabel", x, y, w, h, z, **keys)
 
 
-def click(name, x, y, w, h, z, command, text="", font="Menu_Option", align="center", inset=0, hover_image=IMG + "key_hover",
+def vgui_text(text):
+    """VGUI treats & as a hotkey marker and hides it, so a literal & is written &&."""
+    return str(text).replace("&", "&&")
+
+
+def click(name, x, y, w, h, z, command, text="", font="Menu_Option", align="center", inset=0, hover_bg=C_KEY_HOVER,
           lamp=B_LAMP, hover_text=C_HOVER_TEXT, reload=True, visible=True, **kw):
-    """The click area on top of a control. While hovered it shows hover_image and the lamp border, and redraws text in
-    hover_text (it's Blank otherwise, so the label below shows). Like the hotbar's click buttons."""
+    """The click area on top of a control: a CExButton that's see-through until hovered. While hovered it paints hover_bg
+    (flat), the lamp border and its own copy of the text in hover_text, in that order, so all three show. (A
+    CExImageButton draws its hover image over its text and border, which hid both in-game.)"""
     cmd = f"engine {command}; {RELOAD}" if command and reload else (f"engine {command}" if command else "")
-    p = Panel(name, "CExImageButton", x, y, w, h, z, visible,
-              Font=font, LabelText=text, TextAlignment=align, Use_Proportional_Insets=1, TextInsetX=inset, TextInsetY=0,
-              Command=cmd, ActionSignalLevel="AUTO", Sound_Depressed="UI/buttonclick.wav",
-              PaintBackground=1, PaintBorder=1,
-              FGColor="Blank", DefaultFGColor_Override="Blank", ArmedFGColor_Override=hover_text,
-              DepressedFGColor_Override=hover_text, SelectedFGColor_Override=hover_text,
-              DefaultBGColor_Override="Blank", ArmedBGColor_Override="Blank",
-              DepressedBGColor_Override="Button_Press_Background", SelectedBGColor_Override="Button_Press_Background",
-              border_default="NoBorder", border_armed=lamp or "NoBorder", border_selected=B_SUNKEN,
-              image_drawcolor="255 255 255 255", image_armedcolor="255 255 255 255",
-              image_default=BLANK, image_armed=hover_image or BLANK, image_selected=BLANK, **kw)
-    p.add(Panel("SubImage", "ImagePanel", 0, 0, "f0", "f0", -1, MouseInputEnabled=0, ScaleImage=1, ProportionalToParent=1))
-    return p
+    return Panel(name, "CExButton", x, y, w, h, z, visible,
+                 Font=font, LabelText=vgui_text(text), TextAlignment=align, Use_Proportional_Insets=1, TextInsetX=inset,
+                 TextInsetY=0, Command=cmd, ActionSignalLevel="AUTO", Sound_Depressed="UI/buttonclick.wav",
+                 PaintBackground=1, PaintBorder=1,
+                 FGColor="Blank", DefaultFGColor_Override="Blank", ArmedFGColor_Override=hover_text,
+                 DepressedFGColor_Override=hover_text, SelectedFGColor_Override=hover_text,
+                 DefaultBGColor_Override="Blank", ArmedBGColor_Override=hover_bg or "Blank",
+                 DepressedBGColor_Override="Button_Press_Background", SelectedBGColor_Override="Button_Press_Background",
+                 border_default="NoBorder", border_armed=lamp or "NoBorder", border_selected=B_SUNKEN, **kw)
 
 
 def key(name, x, y, w, h, z, text, command, font="Menu_Option", selected=False, lamp_side="bottom", align="center",
-        inset=0, hover_image=IMG + "key_hover", danger=False):
+        inset=0, danger=False):
     """A raised key with a label. Its _On layer is the selected look: sunk in, with a lit lamp and the selected text colour.
     The _On layer takes the mouse, so a selected key doesn't light up on hover."""
     k = box(name, x, y, w, h, z)
@@ -165,7 +182,7 @@ def key(name, x, y, w, h, z, text, command, font="Menu_Option", selected=False, 
           bordered("Bevel", 0, 0, w, h, 2, B_BEVEL),
           label("Text", 0, 0, w, h, 3, text, font, C_TEXT, align, inset),
           click("Click", 0, 0, w, h, 10, command, text, font, align, inset,
-                hover_image=IMG + "key_danger" if danger else hover_image,
+                hover_bg=C_DANGER_HOVER if danger else C_KEY_HOVER,
                 lamp=B_LAMP_DANGER if danger else (B_LAMP_LEFT if lamp_side == "left" else B_LAMP)))
     on = box("On", 0, 0, w, h, 12, visible=selected)
     lamp = fill("Lamp", 0, h - LAMP, w, LAMP, 2, C_LAMP) if lamp_side == "bottom" else fill("Lamp", 0, 0, LAMP, h, 2, C_LAMP)

@@ -1,7 +1,7 @@
 # The settings rows of a menu, one function per control type in the jumphud-svelte mockup (SettingRow.svelte and
 # friends). Each returns a row Panel and its height, adds its popover to the menu, and records the aliases that log it.
 # Used by build_settings_test.py (and later the HUD Settings menu); it has no command line of its own.
-from menu_kit import (child, B_EDGE, B_LAMP, B_SUNKEN, B_TILE_HOVER, B_TILE_ON, BLANK, C_CHECK_OFF, C_CONTROL, C_DANGER, C_EDGE,
+from menu_kit import (child, text_width, C_ROW_HOVER, C_DANGER_HOVER, vgui_text, B_EDGE, B_LAMP, B_SUNKEN, B_TILE_HOVER, B_TILE_ON, BLANK, C_CHECK_OFF, C_CONTROL, C_DANGER, C_EDGE,
                       C_LABEL, C_LAMP, C_LINE, C_LIT_TEXT, C_MENU, C_POPOVER, C_SELECTED, C_TEXT, CHECK, CHECK_TEXT_START,
                       COLOR_BAR_H, COLOR_SWATCH_H, COLOR_TILE_W, COLORS, DROPDOWN_W, GLYPH_CELL, IMG, ITEM, LABEL_X, LAMP,
                       RIGHT, ROW, SWATCH_W, TAG_PAD, TILE, B_BEVEL, LogFile, Panel, bordered, box, click, fill, image, key,
@@ -24,7 +24,7 @@ class Menu:
         """A popover's Box at (x, y) in the frame, over a full-size Catch that closes it. opens: the control's _Open layer.
         Returns (Box, open alias)."""
         pop = box(f"Pop_{name}", 0, 0, "f0", "f0", 50, visible=False, ProportionalToParent=1)
-        pop.add(click("Catch", 0, 0, "f0", "f0", 0, f"{self.popup.name}_clear", hover_image=None, lamp=None,
+        pop.add(click("Catch", 0, 0, "f0", "f0", 0, f"{self.popup.name}_clear", hover_bg="Blank", lamp=None,
                       ProportionalToParent=1))
         b = box("Box", x, y, w, h, 1, PaintBackground=1, BGColor_Override=C_POPOVER, PaintBorder=1, border=B_EDGE)
         pop.add(b)
@@ -56,9 +56,9 @@ def toggle(menu, name, text, w, y, default=False, log=None):
     x = w - RIGHT - CHECK
     check_on = _check_on(x, 5)
     turn_on = click("Click_On", 0, 0, w, ROW, 10, None, text, "Menu_Label", "west", LABEL_X,
-                    hover_image=IMG + "row_hover", lamp=None, hover_text=C_TEXT, visible=not default)
+                    hover_bg=C_ROW_HOVER, lamp=None, hover_text=C_TEXT, visible=not default)
     turn_off = click("Click_Off", 0, 0, w, ROW, 10, None, text, "Menu_Label", "west", LABEL_X,
-                     hover_image=IMG + "row_hover", lamp=None, hover_text=C_TEXT, visible=default)
+                     hover_bg=C_ROW_HOVER, lamp=None, hover_text=C_TEXT, visible=default)
     row.add(_label(text, w), fill("Box", x, 5, CHECK, CHECK, 2, C_CONTROL), fill("Inner", x + 1, 6, CHECK - 2, CHECK - 2, 3, C_CHECK_OFF),
             bordered("Shadow", x + 1, 6, CHECK - 2, CHECK - 2, 4, B_SUNKEN), check_on, turn_on, turn_off)
     on = [(check_on, "Visible", 1), (turn_on, "Visible", 0), (turn_off, "Visible", 1)]
@@ -73,25 +73,26 @@ def toggle(menu, name, text, w, y, default=False, log=None):
 
 def cvar_toggle(menu, name, text, w, y, cvar):
     """A cvar toggle. Its checkbox is stacked CvarToggleCheckButtons (like the hotbar's Health tile): each draws one layer
-    as text, coloured by whether the cvar is on, so it always shows the real value. They're shifted left to hide their
-    own check box. The row's click just toggles the cvar, so it doesn't need a reload."""
+    as text, coloured by whether the cvar is on, so it always shows the real value. They're shifted left inside a
+    checkbox-sized panel, which clips off their own check boxes. The row's click just toggles the cvar, so it doesn't
+    need a reload."""
     row = box(name, 0, y, w, ROW, 1)
-    x = w - RIGHT - CHECK
+    clip = box("Check", w - RIGHT - CHECK, 5, CHECK, CHECK, 2, MouseInputEnabled=0)
 
     def layer(lname, z, glyph, font, tall, size, off, on):
         # Marlett's filled square is 0.75 em, centred in a 1 em cell
         shift = CHECK_TEXT_START + round(tall * 0.125)
-        return Panel(lname, "CvarToggleCheckButton", x - shift + (CHECK - size) // 2, 5 - (tall - CHECK) // 2,
+        return Panel(lname, "CvarToggleCheckButton", -shift + (CHECK - size) // 2, -((tall - CHECK) // 2),
                      shift + tall, tall, z, MouseInputEnabled=0, cvar_name=cvar, Font=font, LabelText=glyph,
                      PaintBackground=0, FGColor=off, defaultFgColor_override=off, armedFgColor_override=off,
                      selectedFgColor_override=on, depressedFgColor_override=on)
 
-    row.add(_label(text, w),
-            layer("Box", 2, "g", "Menu_Check_Box", 19, 14, C_CONTROL, C_EDGE),
-            layer("Inner", 3, "g", "Menu_Check_Inner", 16, 12, C_CHECK_OFF, C_LAMP),
-            layer("Tick", 4, "a", "Menu_Check", 14, 14, "Blank", C_LIT_TEXT),
+    clip.add(layer("Box", 1, "g", "Menu_Check_Box", 19, 14, C_CONTROL, C_EDGE),
+             layer("Inner", 2, "g", "Menu_Check_Inner", 16, 12, C_CHECK_OFF, C_LAMP),
+             layer("Tick", 3, "a", "Menu_Check", 14, 14, "Blank", C_LIT_TEXT))
+    row.add(_label(text, w), clip,
             click("Click", 0, 0, w, ROW, 10, f"toggle {cvar}", text, "Menu_Label", "west", LABEL_X,
-                  hover_image=IMG + "row_hover", lamp=None, hover_text=C_TEXT, reload=False))
+                  hover_bg=C_ROW_HOVER, lamp=None, hover_text=C_TEXT, reload=False))
     return row, ROW
 
 
@@ -159,7 +160,7 @@ def tiles(menu, name, text, w, y, options, default, images):
         x = w - 4 - columns * TILE + (i % columns) * TILE + 2
         ty = ROW + (i // columns) * TILE + 2
         tile = box(f"Opt{i}", x, ty, t, t, 2)
-        c = click("Click", 0, 0, t, t, 10, None, hover_image=None, lamp=B_TILE_HOVER)
+        c = click("Click", 0, 0, t, t, 10, None, hover_bg="Blank", lamp=B_TILE_HOVER)
         on = box("On", 0, 0, t, t, 12, visible=option == default)
         on.add(bordered("Frame", 0, 0, t, t, 1, B_TILE_ON),
                image("Bar", 2, 2 + image_h, t - 4, bar_h, 2, IMG + "key_down"),
@@ -184,17 +185,18 @@ def slider(menu, name, text, w, y, cvar, low, high):
     """A cvar slider. TF2 draws it; the mockup's number beside it isn't possible, since the menu can't read cvars."""
     row = box(name, 0, y, w, ROW, 1)
     row.add(_label(text, w),
-            Panel("Slider", "CCvarSlider", w - RIGHT - 112 - 28, 0, 112 + 28, ROW, 2, minvalue=low, maxvalue=high,
+            Panel("CvarSlider", "CCvarSlider", w - RIGHT - 112 - 28, 0, 112 + 28, ROW, 2, minvalue=low, maxvalue=high,
                   cvar_name=cvar))
     return row, ROW
 
 
-def _control_key(menu, name, x, y, w, h, sinks=True):
+def _control_key(menu, name, x, y, w, h, sinks=True, open_z=3):
     """A control's raised key with an _Open layer while its popover is open: sunk in, or for a swatch (sinks=False) only
     shaded, so its colour still shows."""
     k = box(name, x, y, w, h, 2)
     k.add(image("Face", 0, 0, w, h, 1, IMG + "key"), bordered("Bevel", 0, 0, w, h, 2, B_BEVEL))
-    opened = box("Open", 0, 0, w, h, 8, visible=False, MouseInputEnabled=0)
+    # under the control's text (z 4), or over a swatch's colour (open_z 8)
+    opened = box("Open", 0, 0, w, h, open_z, visible=False, MouseInputEnabled=0)
     opened.add(image("Face", 0, 0, w, h, 1, IMG + "key_down") if sinks else None,
                bordered("Shadow", 0, 0, w, h, 2, B_SUNKEN))
     return k, opened
@@ -212,7 +214,7 @@ def _color_grid(menu, b, name, top, selected, picks):
               fill("Swatch", 2, 2, COLOR_TILE_W - 4, COLOR_SWATCH_H, 2, f"m0re{colour}"),
               image("Bar", 2, 2 + COLOR_SWATCH_H, COLOR_TILE_W - 4, COLOR_BAR_H, 2, IMG + "key"),
               label("Name", 2, 2 + COLOR_SWATCH_H, COLOR_TILE_W - 4, COLOR_BAR_H, 3, colour, "Menu_Option_Small", C_TEXT, "center"),
-              click("Click", 0, 0, COLOR_TILE_W, th, 10, picks(colour), hover_image=None, lamp=B_TILE_HOVER))
+              click("Click", 0, 0, COLOR_TILE_W, th, 10, picks(colour), hover_bg="Blank", lamp=B_TILE_HOVER))
         tiles_.append(t)
         b.add(t)
     sel = box("Selected", 0, 0, COLOR_TILE_W, th, 5, visible=selected is not None, MouseInputEnabled=1,
@@ -234,7 +236,7 @@ def color(menu, name, text, w, y, default="White", extras=(), default_look="m0re
     log = LogFile(menu.alias(name))
     x = w - RIGHT - SWATCH_W
     row = box(name, 0, y, w, ROW, 1)
-    ctl, opened = _control_key(menu, "Control", x, 2, SWATCH_W, 20, sinks=False)
+    ctl, opened = _control_key(menu, "Control", x, 2, SWATCH_W, 20, sinks=False, open_z=8)
     words = [e for e in extras if e in ("Default", "Disabled")]
     colour = fill("Colour", 1, 1, SWATCH_W - 2, 18, 3, f"m0re{default}" if default in COLORS else "m0reWhite",
                   visible=default in COLORS)
@@ -260,7 +262,7 @@ def color(menu, name, text, w, y, default="White", extras=(), default_look="m0re
     bh = grid_top + 4 * th + 3 * 2 + 3
     ox, oy = menu.origin
     b, open_alias = menu.popover(name, ox + x + SWATCH_W - bw, oy + y + 22, bw, bh, opened)
-    ctl.add(click("Click", 0, 0, SWATCH_W, 20, 10, open_alias, hover_image=None, lamp=B_TILE_HOVER))
+    ctl.add(click("Click", 0, 0, SWATCH_W, 20, 10, open_alias, hover_bg="Blank", lamp=B_TILE_HOVER))
 
     def pick_alias(value):
         return menu.alias(name, value[:3].lower())
@@ -316,9 +318,9 @@ def dropdown(menu, name, text, w, y, options, default):
     x = w - RIGHT - DROPDOWN_W
     row = box(name, 0, y, w, ROW, 1)
     ctl, opened = _control_key(menu, "Control", x, 2, DROPDOWN_W, 20)
-    values = [label(f"Value{i}", 0, 0, DROPDOWN_W - 16, 20, 3, o, "Menu_Option", C_TEXT, inset=5, visible=o == default)
+    values = [label(f"Value{i}", 0, 0, DROPDOWN_W - 16, 20, 4, o, "Menu_Option", C_TEXT, inset=5, visible=o == default)
               for i, o in enumerate(options)]
-    ctl.add(*values, label("Arrow", DROPDOWN_W - 16, 0, 14, 20, 3, "6", "Menu_Arrow", C_LABEL, "center"), opened)
+    ctl.add(*values, label("Arrow", DROPDOWN_W - 16, 0, 14, 20, 4, "6", "Menu_Arrow", C_LABEL, "center"), opened)
     row.add(_label(text, w), ctl)
     ox, oy = menu.origin
     b, open_alias = menu.popover(name, ox + x, oy + y + 22, DROPDOWN_W, len(options) * ITEM + 2, opened)
@@ -343,8 +345,8 @@ def glyphs(menu, name, text, w, y, options, default, font="Crosshair_Size_18", c
     x = w - RIGHT - SWATCH_W
     row = box(name, 0, y, w, ROW, 1)
     ctl, opened = _control_key(menu, "Control", x, 2, SWATCH_W, 20)
-    value = label("Value", 5, 0, SWATCH_W - 21, 20, 3, default, font, C_TEXT)
-    ctl.add(value, label("Arrow", SWATCH_W - 16, 0, 14, 20, 3, "6", "Menu_Arrow", C_LABEL, "center"), opened)
+    value = label("Value", 5, 0, SWATCH_W - 21, 20, 4, default, font, C_TEXT)
+    ctl.add(value, label("Arrow", SWATCH_W - 16, 0, 14, 20, 4, "6", "Menu_Arrow", C_LABEL, "center"), opened)
     row.add(_label(text, w), ctl)
     rows = -(-len(options) // columns)
     bw, bh = 6 + columns * GLYPH_CELL + (columns - 1), 6 + rows * GLYPH_CELL + (rows - 1)
@@ -371,18 +373,19 @@ def glyphs(menu, name, text, w, y, options, default, font="Crosshair_Size_18", c
 
 
 def tags_row(menu, name, text, w, y, tags):
-    """A label followed by its tags (Tags.svelte). Restart is solid, because the player has to do something. The label and
-    tags size to their text (auto_wide_tocontents), and each tag is pinned to the right of the one before."""
+    """A label followed by its tags (Tags.svelte). Restart is solid, because the player has to do something. Widths are
+    measured from the font files, since auto_wide_tocontents and pinning misplaced them in-game."""
     row = box(name, 0, y, w, ROW, 1)
-    row.add(label("Label", LABEL_X, 0, 10, ROW, 1, text, "Menu_Label", C_LABEL, auto_wide_tocontents=1))
-    previous = "Label"
+    x = LABEL_X + text_width(text, "Regular", 14)
+    row.add(label("Label", LABEL_X, 0, x - LABEL_X + 2, ROW, 1, text, "Menu_Label", C_LABEL))
     for i, tag in enumerate(tags):
         solid = tag == "Restart"
-        row.add(label(f"Tag{i}", 6, 6, 10, 12, 2, tag, "Menu_Tag", C_MENU if solid else C_LABEL, "center", TAG_PAD,
-                      auto_wide_tocontents=1, PaintBackground=int(solid), BGColor_Override=C_TEXT if solid else "Blank",
-                      PaintBorder=1, border="Menu_Tag_Solid" if solid else "Menu_Tag",
-                      Pin_To_Sibling=previous, Pin_Corner_To_Sibling="PIN_TOPLEFT", Pin_To_Sibling_Corner="PIN_TOPRIGHT"))
-        previous = f"Tag{i}"
+        tw = text_width(tag, "Medium", 10) + 2 * TAG_PAD + 2
+        x += 6
+        row.add(label(f"Tag{i}", x, 6, tw, 12, 2, tag, "Menu_Tag", C_MENU if solid else C_LABEL, "center",
+                      PaintBackground=int(solid), BGColor_Override=C_TEXT if solid else "Blank",
+                      PaintBorder=1, border="Menu_Tag_Solid" if solid else "Menu_Tag"))
+        x += tw
     return row, ROW
 
 
@@ -399,19 +402,19 @@ def reset_button(menu, name, text, w, y, title, message, reset_command):
     bw = 48
     x = w - RIGHT - bw
     ctl, opened = _control_key(menu, "Control", x, 2, bw, 20)
-    ctl.add(label("Text", 0, 0, bw, 20, 3, "Reset", "Menu_Option", C_TEXT, "center"), opened)
+    ctl.add(label("Text", 0, 0, bw, 20, 4, "Reset", "Menu_Option", C_TEXT, "center"), opened)
     row.add(_label(text, w), ctl)
     dw, dh = 200, 86
     ox, oy = menu.origin
     b, open_alias = menu.popover(name, ox + x + bw - dw, oy + y + 22, dw, dh, opened)
-    ctl.add(click("Click", 0, 0, bw, 20, 10, open_alias, "Reset", hover_image=IMG + "key_danger", lamp="Menu_Danger_Lamp"))
+    ctl.add(click("Click", 0, 0, bw, 20, 10, open_alias, "Reset", hover_bg=C_DANGER_HOVER, lamp="Menu_Danger_Lamp"))
     b.add(label("Title", 8, 6, dw - 16, 20, 1, title, "Menu_Group", C_TEXT),
           label("Message", 8, 26, dw - 16, 30, 1, message, "Menu_Option_Small", C_LABEL, "north-west", wrap=1),
           key("Cancel", 8, dh - 8 - 24, (dw - 20) // 2, 24, 1, "Cancel", f"{menu.popup.name}_clear"))
     confirm = box("Confirm", 8 + (dw - 20) // 2 + 4, dh - 8 - 24, (dw - 20) // 2, 24, 1)
     confirm.add(image("Face", 0, 0, (dw - 20) // 2, 24, 1, IMG + "lit"), bordered("Edge", 0, 0, (dw - 20) // 2, 24, 2, B_EDGE),
                 label("Text", 0, 0, (dw - 20) // 2, 24, 3, "Reset", "Menu_Option", C_LIT_TEXT, "center"),
-                click("Click", 0, 0, (dw - 20) // 2, 24, 10, menu.pick(reset_command), "Reset", hover_image=None,
+                click("Click", 0, 0, (dw - 20) // 2, 24, 10, menu.pick(reset_command), "Reset", hover_bg="Blank",
                       lamp=None, hover_text=C_LIT_TEXT))
     b.add(confirm)
     return row, ROW

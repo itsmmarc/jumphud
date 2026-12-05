@@ -12,7 +12,7 @@
 # menu_kit.py's constants or this file, so they aren't lost.
 from menu_controls import (Menu, color, cvar_toggle, dropdown, glyphs, grid, linux_stripe, reset_button, segments, slider,
                            tags_row, tiles, toggle)
-from menu_kit import (B_EDGE, C_LABEL, C_LINE, C_MENU, C_SECTION, C_TEXT, HUD, IMG, LogFile, aliases, box, click, fill,
+from menu_kit import (key, B_EDGE, C_LABEL, C_LINE, C_MENU, C_SECTION, C_TEXT, HUD, IMG, LogFile, aliases, box, click, fill,
                       image, label, write_cfg, write_res, write_state)
 
 W, H = 584, 432
@@ -36,35 +36,50 @@ header.add(image("Face", 0, 0, W, HEADER, 1, IMG + "header"),
            label("Title", 10, 0, 400, HEADER, 2, "Control test bed", "Menu_Group", C_TEXT),
            label("Note", 150, 0, 330, HEADER, 2, "Test files only, except the cvar rows. jh_settest_reset clears them.",
                  "Menu_Option_Small", C_LABEL),
-           label("CloseX", W - 24, 2, 20, 20, 2, "r", "Marlett", C_LABEL, "center"),
-           click("Close", W - 24, 2, 20, 20, 3, "jh_settest_hide; jh_settest_pop_clear", "r", "Marlett",
-                 hover_image=IMG + "key_danger", lamp="Menu_Danger_Lamp"))
+           key("Close", W - 24, 2, 20, 20, 3, "r", "jh_settest_hide; jh_settest_pop_clear", font="Menu_Check", danger=True))
 frame.add(header)
 
 
-def column(name, x, w, title):
-    col = box(name, x, HEADER, w, H - HEADER, 2, PaintBackground=1, BGColor_Override=C_SECTION)
+sections = LogFile("jh_settest_sec")
+
+
+def column(name, x, w, title, is_open):
+    """A section: a header that opens and closes it, and a Body holding its rows. One section is open at a time, logged
+    in jh_settest_sec (empty: Keys open). The header has two click areas, one shown while the section is closed (opens it)
+    and one while it's open (closes it), like the mockup's SectionAccordion."""
+    col = box(name, x, HEADER, w, H - HEADER, 2)
+    body = box("Body", 0, SECTION, w, H - HEADER - SECTION, 1, visible=is_open, PaintBackground=1,
+               BGColor_Override=C_SECTION)
+    parts = {
+        "Body": body,
+        "Opener": click("Opener", 0, 0, w, SECTION, 3, None, title, "Menu_Section", "west", 6,
+                        hover_bg="Menu_Section_Hover", lamp=None, hover_text=C_TEXT, visible=not is_open),
+        "Closer": click("Closer", 0, 0, w, SECTION, 3, None, title, "Menu_Section", "west", 6,
+                        hover_bg="Menu_Section_Hover", lamp=None, hover_text=C_TEXT, visible=is_open),
+        "ArrowOpen": label("ArrowOpen", w - 20, 0, 14, SECTION, 4, "6", "Menu_Arrow", "Toggle_Button_Lamp_On", "center",
+                           visible=is_open),
+        "ArrowClosed": label("ArrowClosed", w - 20, 0, 14, SECTION, 4, "4", "Menu_Arrow", C_LABEL, "center",
+                             visible=not is_open),
+    }
     col.add(image("Head", 0, 0, w, SECTION, 1, IMG + "section"),
-            label("Title", 6, 0, w - 30, SECTION, 2, title, "Menu_Section", C_TEXT),
-            label("Arrow", w - 20, 0, 14, SECTION, 2, "6", "Menu_Arrow", "Toggle_Button_Lamp_On", "center"),  # open
-            click("Hover", 0, 0, w, SECTION, 3, None, hover_image=IMG + "section_hover", lamp=None, reload=False))
+            label("Title", 6, 0, w - 30, SECTION, 2, title, "Menu_Section", C_TEXT), *parts.values())
     frame.add(col)
-    return col
+    return col, parts
 
 
-def rows(col, x, w, builders):
-    """Stacks rows down a column. Each builder takes (menu, w, y) and returns (row, height)."""
-    menu.origin = (x, HEADER)
-    y = SECTION + 4
+def rows(body, x, w, builders):
+    """Stacks rows down a section's body. Each builder takes (menu, w, y) and returns (row, height)."""
+    menu.origin = (x, HEADER + SECTION)
+    y = 4
     for build in builders:
         row, h = build(menu, w, y)
-        col.add(row)
+        body.add(row)
         y += h
-    return y
+    return SECTION + y
 
 
-col_a = column("ColumnA", 0, COL_A, "Keys")
-end_a = rows(col_a, 0, COL_A, [
+col_a, sec_a = column("ColumnA", 0, COL_A, "Keys", True)
+end_a = rows(sec_a["Body"], 0, COL_A, [
     lambda m, w, y: toggle(m, "Toggle", "Logged Toggle", w, y),
     lambda m, w, y: cvar_toggle(m, "CvarToggle", "Cvar Toggle (Show Ping As Text)", w, y, "tf_scoreboard_ping_as_text"),
     lambda m, w, y: segments(m, "Segments", "Size", w, y, ["Small", "Medium", "Large"], "Medium"),
@@ -77,7 +92,7 @@ end_a = rows(col_a, 0, COL_A, [
     lambda m, w, y: tags_row(m, "Tags", "Tags", w, y, ["Restart", "Jump only", "Casual only"]),
 ])
 
-col_b = column("ColumnB", COL_A, COL_B, "Pickers")
+col_b, sec_b = column("ColumnB", COL_A, COL_B, "Pickers", False)
 col_b.add(fill("Divider", 0, 0, 1, H - HEADER, 9, "Toggle_Button_Edge"))
 
 
@@ -87,7 +102,7 @@ def linux_row(m, w, y):
 
 
 luxels = "logos/jh/custom/luxels/debugluxels_"
-end_b = rows(col_b, COL_A, COL_B, [
+end_b = rows(sec_b["Body"], COL_A, COL_B, [
     lambda m, w, y: tiles(m, "Tiles", "Luxels", w, y, ["Default", "Glass", "Clear"], "Default",
                           [luxels + "default", luxels + "glass", luxels + "glassclear"]),
     lambda m, w, y: color(m, "Color", "Color", w, y, "White"),
@@ -104,6 +119,25 @@ end_b = rows(col_b, COL_A, COL_B, [
                                  "jh_settest_reset"),
 ])
 
+
+
+def section_state(open_parts, closed_parts):
+    """The changes that show one set of sections open and the other closed, against the defaults."""
+    changes = []
+    for parts, is_open in [(p, True) for p in open_parts] + [(p, False) for p in closed_parts]:
+        for part, visible in (("Body", is_open), ("Closer", is_open), ("ArrowOpen", is_open), ("Opener", not is_open),
+                              ("ArrowClosed", not is_open)):
+            changes.append((parts[part], "Visible", int(visible)))
+    return changes
+
+
+open_keys = sections.value("jh_settest_sec_keys", [])
+open_pickers = sections.value("jh_settest_sec_pickers", section_state([sec_b], [sec_a]))
+close_all = sections.value("jh_settest_sec_none", section_state([], [sec_a, sec_b]))
+for parts, opens in ((sec_a, open_keys), (sec_b, open_pickers)):
+    parts["Opener"].keys["Command"] = f"engine {opens}; jh_settest_pop_clear; jh_reload_keepmenu"
+    parts["Closer"].keys["Command"] = f"engine {close_all}; jh_settest_pop_clear; jh_reload_keepmenu"
+
 # checks: rows and popovers fit in the frame, which clips them
 for name, end in (("ColumnA", end_a), ("ColumnB", end_b)):
     assert HEADER + end <= H, f"{name} ends at {HEADER + end}, past the frame ({H})"
@@ -113,7 +147,7 @@ for pop in [c for c in frame.children if c.name.startswith("Pop_")]:
     if bottom > H:
         print(f"warning: {pop.name} ends at {bottom}, past the frame ({H}), so it's cut off")
 
-settings_logs = [log for log in LogFile.all if log not in (show, popup)]
+settings_logs = [log for log in LogFile.all if log not in (show, popup, sections)]
 reset_line = 'alias jh_settest_reset "' + "; ".join(f"{log.name}_clear" for log in settings_logs) + '"'
 assert len(reset_line) < 500
 

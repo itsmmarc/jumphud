@@ -2,7 +2,8 @@
 # from the jumphud-svelte mockup (src/lib/mockups/themes.css, [data-theme="dev-keys"]).
 # Usage, from the HUD root: python tools/make_menu_textures.py
 #
-# Gradients are drawn by ImagePanels with scaleImage, so they stretch to any size. The lamp and frame textures are
+# Hover looks are flat scheme colours (Menu_*_Hover), not images: a click button draws its hover image over its own text
+# and lamp. Gradients are drawn by ImagePanels with scaleImage, so they stretch to any size. The lamp and frame textures are
 # scalable_image borders (resource/scheme/borders_scheme.res): only their 32 px edge pieces are drawn, at the border's
 # draw_corner size, so a band stays the same number of units thick at any panel size.
 from vtf import hex_rgba, lerp, texture
@@ -33,13 +34,10 @@ def pieces(color, lit):
 GRADIENTS = {
     # name: (top, bottom, what it's for)
     "key": ("#494b3f", "#383a30", "a key's face (--key)"),
-    "key_hover": ("#505444", "#47572a", "a key's face while hovered (--key-hover), shown by the click button's image_armed"),
     "key_down": ("#161712", "#23241e", "a selected key's face, sunk in (--key-down)"),
     "lit": ("#a3cb4c", "#7fa82c", "a lit key: a ticked checkbox, Apply Changes with changes, a confirm button (--lit)"),
     "section": ("#35372d", "#2c2d26", "a section's header"),
-    "section_hover": ("#3c4033", "#3a4726", "a section's header while hovered"),
     "header": ("#383a30", "#2b2c25", "the menu's header bar"),
-    "key_danger": ("#5a4339", "#67332a", "a Reset or Close key's face while hovered (--danger)"),
 }
 DANGER = (224, 112, 95, 255)  # --danger-edge
 
@@ -51,11 +49,6 @@ def main():
     # The current tab: darker at the top, lit green at the bottom, over the header
     texture("tab_on", 4, 64, vertical((0, 0, 0, 64), (*LAMP, 51)),
             "HUD Settings menu: the current tab's glow, shining up from its lamp. Scaled over the header.")
-    texture("tab_hover", 4, 64, vertical((*LAMP, 0), (*LAMP, 36)),
-            "HUD Settings menu: a tab's glow while hovered. Scaled over the header.")
-    # A row's hover: see-through, brighter towards the checkbox on the right
-    texture("row_hover", 64, 4, horizontal([(*LAMP, 0), (*LAMP, 41)], 64),
-            "HUD Settings menu: a toggle row's hover, brighter on the right near its checkbox. A horizontal gradient, scaled.")
     texture("rainbow", 128, 4, horizontal([hex_rgba(c) for c in ("#ff0000", "#ffff00", "#00ff00", "#00ffff", "#0000ff", "#ff00ff")]),
             "HUD Settings menu: the Rainbow swatch. A horizontal gradient, scaled.")
 

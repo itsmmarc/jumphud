@@ -1,5 +1,6 @@
 "#base"         "../../../../cfg/jumphud/jh_settest_show.txt"
 "#base"         "../../../../cfg/jumphud/jh_settest_pop.txt"
+"#base"         "../../../../cfg/jumphud/jh_settest_sec.txt"
 "#base"         "../../../../cfg/jumphud/jh_settest_toggle.txt"
 "#base"         "../../../../cfg/jumphud/jh_settest_segments.txt"
 "#base"         "../../../../cfg/jumphud/jh_settest_stacked.txt"
