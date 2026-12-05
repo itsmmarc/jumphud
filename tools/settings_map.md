@@ -1,0 +1,115 @@
+# HUD Settings map
+
+Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte.ts`, as of commit `9aa6c41`) to the HUD alias that sets it and the file it logs to in `tf/cfg/jumphud/`. Used to build the new HUD Settings menu.
+
+`alias_families.py` in this folder lists every alias family in `cfg/customization/` and the file it logs to, which helps when updating this map. Run it from the HUD root: `python tools/alias_families.py cfg/customization/*.cfg`.
+
+`{a|b}` lists one alias per option, and `<color>` stands for the 20 standard colours. **Cvar** means a `CvarToggleCheckButton` or `CvarSlider` with no alias. Tags in the Notes column:
+
+- **NEW**: the mockup has the option but the HUD doesn't. Gets a menu row, alias and log file, but nothing reads the log file yet.
+- **GAP**: the feature exists but needs a small new alias.
+- **Linux**: marked `brokenOnLinux` in the mockup, so it gets the Linux stripe.
+
+## HUD page
+
+| Mockup id | Options | Alias | Log file | Notes |
+| --- | --- | --- | --- | --- |
+| mainFont | 21 fonts + 6 new | `jh_font_prim_{default\|cool_rgbold\|roboto\|...}` | `jh_font_primary.txt` (+ speedo, width, sourcescheme files) | Restart. Coolvetica Italic → `default` (the mockup merges `default` and `cool_italic`). HandelGothic → `quake`, TF2 → `tf`, Comic Sans → `comic`. **NEW**: IBM Plex Mono, Bebas Neue, IBM Plex Sans Condensed, Inter Tight, Roboto Condensed, Sofia Sans Semi Condensed. |
+| monoFont | same, NK57 first | `jh_font_mono_*` | `jh_font_mono_cs.txt`, `jh_font_mono_ss.txt` | Restart. Same 6 **NEW** fonts. |
+| ammoStyle | Disabled, Clip Only, Clip & Reserve | `jh_ammo_{disable\|minimal\|full}` | `jh_ammo_style.txt`, `jh_ammo_cm_disable.txt` | |
+| stickyCount | toggle | `jh_pipes_{enable\|disable}` | `jh_pipes_disable.txt` | |
+| chargeMarkers | toggle | `jh_sticky_markers_{on\|off}` | `jh_stickycharge_markers.txt` | |
+| inputSize | Small, Medium, Large | `jh_skeys_size_{small\|med\|large}` | `jh_skeys_size.txt` | |
+| inputPosition | 4 corners | `jh_skeys_position_{tl\|tr\|bl\|br}` | `jh_skeys_position.txt` | |
+| inputColor | colours | `jh_color_skeys_<color>` | `jh_color_skeys.txt` | |
+| pipeStyle | Disabled, Charge Bar, Separate Bar | `jh_pipetimer_type_{off\|charge\|center}` | `jh_pipetimer_type.txt` | Separate Bar = `center` (`pipetimer_center.res`). An empty file means Disabled, but the default is Charge Bar, which first run and the preset set. |
+| pipeColor / pipeFlash | colours | `jh_color_pipetimer_{main\|flsh}_<color>` | `jh_color_pipetimer_{main\|flash}.txt` | |
+| damageColor | Default, Rainbow, Disabled, colours | `jh_damage_i_{default\|rainbow\|none\|<color>}` | `jh_damageindicator_clr.txt` | Linux |
+| spraySize | Small, Medium, Large | `jh_sprayp_size_{small\|default\|large}` | `jh_spraypaint_size.txt` | Medium → `default` (clears the file). Linux |
+| sprayColor | colours | `jh_color_sprayp_<color>` | `jh_color_spraypaint.txt` | |
+| tempusPosition | 6 positions | `jh_tempus_sidepanel_{tl\|tr\|ml\|mr\|bl\|br}` | `jh_tempus_sidepanel_position.txt` | Middle Right is the default (`def`). |
+| tempusBackground | toggle | `jh_tempusbg_{enable\|disable}` | `jh_tempusbg_scheme.txt`, `jh_tempusbg_panel.txt` | Restart |
+| tempusSpeedoBg | toggle | `jh_tempusspeedobg_{on\|off}` | `jh_tempusspeedobg.txt` | |
+| chatPosition | Top, Bottom | `jh_chat_position_{top\|bot}` | `jh_chat_position.txt` | |
+| teamStyle | Large, Small | `jh_teamstatus_{large\|small}` | `jh_teamstatus.txt` | |
+| scoreboardStyle | Simple, Detailed | `jh_scoreboard_detailed_{off\|on}` | `jh_scoreboard_detailed.txt` | |
+| scoreboardMouse | toggle | Cvar `tf_scoreboard_mouse_mode` | | |
+| scoreboardPing | toggle | Cvar `tf_scoreboard_ping_as_text` | | |
+| disguisePosition | Corner, Center | `jh_disguisestatus_{corner\|center}` | `jh_disguisestatus.txt` | |
+| closedCaptions | toggle | Cvar `closecaption` | | |
+| playerModel | toggle | Cvar `cl_hud_playerclass_use_playermodel` | | |
+| inventoryResolution | 2160p … 600p | `jh_resolution_{2160\|...\|600}` | `jh_resolution.txt` | Restart |
+
+## World page
+
+| Mockup id | Options | Alias | Log file | Notes |
+| --- | --- | --- | --- | --- |
+| mirrorWorld | toggle | `jh_mirrorworld_{on\|off}` | `jh_shader_mirrorworld*.txt`, `jh_mirrorworld_state.txt` | |
+| shader | None + 9 | `jh_shader_{celshade\|...\|redtint}`; None → `jh_shader_vis_toggleoff` | `jh_shader.txt`, `jh_shader_visiblity.txt` | **GAP**: the mockup has no separate visibility toggle, so picking a shader has to turn visibility on (it already does) and None has to turn it off. |
+| luxels | Default, Glass, Clear | `jh_luxels_{default\|glass\|glassclear}` | `jh_luxels.txt` | Linux |
+| triggers | Default, Hex | `jh_triggers_{default\|hex}` | `jh_triggers.txt` | Linux |
+| tools | Default, Tile | `jh_toolsblack_*` + `jh_toolswhite_*` | `jh_toolsblack.txt`, `jh_toolswhite.txt` | Linux. **GAP**: needs one alias that sets both. |
+| rocketColor | Default, Rainbow, colours | `jh_rocket_fire_{default\|rainbow\|<color>}` | `jh_rocketfiretrails.txt` | Linux (whole section) |
+| rocketTrails | toggle | `jh_rocket_trails_{on\|off}` | `jh_rocketrails.txt` | Linux |
+| stickyColor | Default, Rainbow, colours | `jh_stickybomb_*` | `jh_stickybombs.txt` | Linux. The aliases exist; only the menu row is new. |
+| stickyTrailColor | Default, Rainbow, colours | `jh_stickytrail_*` | `jh_stickytrails.txt` | Linux. Same as above. |
+| drawWater | toggle | Cvar `mat_drawwater` | | |
+| drawWaterFog | toggle | Cvar `fog_enable_water_fog` | | |
+| drawWaterParticles | toggle | `jh_water_particles_{on\|off}` | `jh_water_particles*.txt` | Linux |
+| drawStaticProps | toggle | Cvar `r_drawstaticprops` | | |
+| drawDetailProps | toggle | Cvar `r_drawdetailprops` | | |
+| drawOverlays | toggle | Cvar `r_renderoverlayfragment` | | |
+| viewmodels | Opaque, Transparent | `jh_trans_vmodels_{off\|on}` | `jh_transparent_viewmodels.txt` | |
+| showViewmodels | toggle | Cvar `r_drawviewmodel` | | |
+| minViewmodels | toggle | Cvar `tf_use_min_viewmodels` | | |
+| flipViewmodels | toggle | Cvar `cl_flipviewmodels` | | |
+| viewmodelFov | 0–150 | Cvar `viewmodel_fov` | | |
+
+## Speedos page
+
+`s` = Soldier, `d` = Demoman, `b` = bars. Slot options use `h`, `v`, `a`, `heighto` and `none`.
+
+| Mockup id | Options | Alias | Log file | Notes |
+| --- | --- | --- | --- | --- |
+| soldier1–4 | 5 speedos | `jh_slotN_s_select_{heighto\|h\|v\|a\|none}` | `jh_s_slot_N.txt` | Also writes `jh_custom_speedo_s_slot_N_selected.txt` for the old menu. Replace that with the new menu's state. |
+| demoman1–3 | 4 speedos | `jh_slotN_d_select_{h\|v\|a\|none}` | `jh_d_slot_N.txt` | Same as above. |
+| {soldier,demoman}Size | Small, Medium, Large | `jh_speedo_{s\|d}_size_*` | `jh_speedo_{s\|d}_size.txt` | |
+| {soldier,demoman}Rounding | toggle | `jh_speedo_{s\|d}_round_{always\|never}` | `jh_speedo_{s\|d}_rounding.txt` | |
+| {soldier,demoman}Shadows | toggle | `jh_speedo_{s\|d}_shadows_{on\|off}` | `jh_speedo_{s\|d}_shadows.txt` | |
+| heightoUnits | Height, Velocity | `jh_heighto_mode_{height\|velocity}` | `jh_heighto_mode.txt` | |
+| {owner}{H,V,A}Mode + Color | Dynamic, Rainbow, Static colour | `jh_color_speedos_{s\|d}_{h\|v\|a}_{dynamic\|<color>}`, `jh_color_bspeedo_{h\|v}_*` | `jh_color_speedos_*.txt`, `jh_color_bspeedo_*.txt` | Linux. **NEW**: per-speedo Rainbow. Today's Rainbow is the global `jh_speedorainbow` (`jh_speedorainbow.txt`). |
+| soldierHeightoMode + Color | Dynamic, Rainbow, Static colour | `jh_color_heighto_{dynamic\|<color>}` | `jh_color_heighto.txt` | Linux. **NEW**: Rainbow |
+| {owner}{Main,Close,Good} | colours | `jh_speedo_{s\|d}_dynclr_{main\|cl\|good}_<color>`, `jh_bspeedo_dynclr_*` | `jh_*_dynclr_{main\|close\|good}.txt` | Linux |
+| heighto{Main,Double,Triple,Max} | colours | `jh_heighto_dynclr_{main\|dbl\|trpl\|max}_<color>` | `jh_heighto_dynclr_*.txt` | Linux |
+| demomanPrecise | toggle | `jh_demo_hspeedo_range_{precise\|def}` | `jh_hspeedo_demo_range.txt` | |
+| barPrecise | toggle | | | **NEW** |
+| barHorizontal / barVertical | toggle | `jh_bspeedo_{h\|v}_{visible\|invisible}` | `jh_bspeedo_{h\|v}_visibility.txt` | |
+| barCompact | toggle | | | **NEW** |
+| barTransparent | toggle | `jh_bspeedo_trans_{on\|opaque}` | `jh_barspeedo_transparency.txt` | Linux |
+| barMarkers | toggle | `jh_bspeedo_ss_{on\|off}` | `jh_barspeedo_sweetspots.txt` | |
+| barBorders | Disabled, Minimal, Outlined | `jh_bspeedo_otype_{none\|min\|outline}` | `jh_barspeedo_otype.txt` | Exists already, despite the TODO in the mockup. |
+| Section Reset | | `jh_speedos_s_preset_jumphud`, `jh_speedos_d_preset_jumphud`, `jh_bspeedos_preset_jumphud` | | |
+
+## Crosshair page
+
+| Mockup id | Options | Alias | Log file | Notes |
+| --- | --- | --- | --- | --- |
+| xhairVisible | toggle | `jh_xhair_{visible\|invisible}` | `jh_crosshair_visibility.txt` | |
+| xhairStyle | 88 glyphs | `jh_xhair_style_N` | `jh_crosshair_style.txt` | N = position in the mockup list + 1 (checked: 1 `!`, 2 `#`, 3 `$`, 88 `~`). |
+| xhairSize / hitSize | 10–32 | `jh_{xhair\|hitmarker}_size_N` | `jh_{crosshair\|hitmarker}_size.txt` | |
+| xhairEdge | None, Outline, Shadow | `jh_xhair_{outline\|shadow}`; None → `jh_xhair_edge_clear` | `jh_crosshair_edge.txt` | Restart. **GAP**: no `jh_xhair_edge_none` alias. |
+| xhairColor / flashColor / hitColor | colours | `jh_color_{xhair\|xhair_flash\|hitmarker}_<color>` | `jh_color_{crosshair\|crosshair_flash\|hitmarker}.txt` | |
+| hitEffect | None, Flash, Hitmarker | Flash `jh_xhair_animation_on`, Hitmarker `jh_hitmarker_visible` | `jh_crosshair_animation.txt`, `jh_hitmarker_animation.txt` | **GAP**: None needs an alias that clears both. |
+| hitStyle | 22 glyphs | `jh_hitmarker_style_N` | `jh_hitmarker_style.txt` | Same numbering as xhairStyle (1 `0`, 2 `4`, 22 `x`). |
+| tfXhairVisible | toggle | Cvar `crosshair` | | |
+| tfXhairStyle | Default, 1–7 | `engine cl_crosshair_file crosshairN`; Default → `engine exec tf2_crosshair_default` | | One button per style, as in the old menu. The menu can't show which one is selected, because it can't read cvars. |
+| tfXhairSize | 10–50 | Cvar `cl_crosshair_scale` | | |
+| tfXhairRed / Green / Blue | 0–255 | Cvar `cl_crosshair_{red\|green\|blue}` | | |
+
+## Menu-wide
+
+| Mockup feature | HUD | Notes |
+| --- | --- | --- |
+| Reset All | `jh_customization_reset` | It doesn't reset every setting. Add the missing ones. **Existing bug**: `jh_ammo_reset` calls `jh_ammo_enable`, which doesn't exist. It should be `jh_ammo_minimal`. |
+| Apply Changes | `jh_reloadkeymaterials` + `hud_reloadscheme` | Plus a new *pending* log file. |
+| Old menu state | `jh_custom_*`, `jh_font_*_sel_*`, `jh_slotN_*_select_menu_*`, `jh_custom_confirm_*` | They write into the old `SafeMode` paths. Replace them with the new menu's state, then delete them at cutover. |
