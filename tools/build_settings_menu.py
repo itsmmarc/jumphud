@@ -1,0 +1,692 @@
+# Builds the HUD Settings menu from the jumphud-svelte mockup's layout, in the Dev Keys style.
+# Usage, from the HUD root:
+#   node tools/export_mockup.mjs        # when the mockup's layout changed: writes tools/mockup_settings.json
+#   python tools/build_settings_menu.py # then restart TF2 if fonts or textures changed, otherwise hud_reloadscheme
+#
+# Reads:
+#   tools/mockup_settings.json   the pages, sections, groups and settings (export_mockup.mjs)
+#   tools/settings_aliases.py    what each option runs (the HUD's aliases, cvars, and aliases this menu adds)
+# Writes:
+#   resource/ui/mainmenu_settings.res        the menu (MainMenuOverride's SafeMode panel, which HUD SETTINGS opens)
+#   resource/ui/mainmenu_settings_state.res  #base lines for its logged files, loaded before the panels
+#   cfg/jh_settings_menu.cfg                 its aliases (exec'd by cfg/jh_setup.cfg)
+#   materials/vgui/logos/jh/settings/previews/  tile images, from the mockup's previews
+#   resource/scheme/fonts_scheme.res         the font list's fonts (a block between markers)
+#
+# How it works in TF2 (tools/settings_menu.md has more):
+# - Each setting has a logged file (jh_m_<id>) holding which option the menu shows as picked. Picking an option runs the
+#   HUD's own alias (which changes the HUD), that file's alias, and jh_m_pending_on (lights Apply Changes).
+# - One file (jh_m_view) holds the page and open section. A page is a CExScrollingEditablePanel of sections. It counts
+#   hidden children in its scroll height, so closed sections are only their header and closed popovers sit at the top;
+#   opening one logs its real size and position.
+# - Popovers share one file (jh_m_pop), so only one is open. Row popovers are inside the page, so they scroll with it.
+#
+# Before regenerating, diff the .res against the last generated version and move any hand-tuned values here or into
+# menu_kit.py, so they aren't lost.
+import json
+import re
+from pathlib import Path
+
+import menu_kit
+import settings_aliases as SA
+from menu_controls import (Menu, _label, color, cvar_toggle, dropdown, glyphs, grid, linux_stripe, reset_control,
+                           segments, slider, tiles, toggle)
+from menu_kit import (B_EDGE, B_HEADER, B_LINE_LEFT, B_LIT_RAISED, B_POPOVER_SHADOW, B_RAISED, B_SECTION_HEAD, C_DANGER,
+                      C_EDGE, C_LABEL, C_LAMP, C_MENU, C_POPOVER, C_SECTION, C_SELECTED, C_TEXT, COLORS, HUD, IMG, LAMP,
+                      LABEL_X, ROW, TAG_PAD, LogFile, Panel, aliases, bordered, box, child, click, fill, grid_lines,
+                      hover_image, image, key, key_shadow, label, raised_edge, settings_block, text_width, write_cfg,
+                      write_hover_textures, write_res, write_state)
+from vtf import lerp, texture
+
+DATA = json.loads((HUD / "tools/mockup_settings.json").read_text(encoding="utf-8"))
+W, H = 584, 432                      # HudSettings.svelte: fits 4:3 and 5:4, centred on wider screens
+HEADER, SECTION = 36, 28
+LIST_W, PREVIEW_W = 304, 280
+LIST_H = H - HEADER
+PREVIEW_H = PREVIEW_W * 3 // 4       # the preview is 4:3
+FOOTER = 4 + 36 + 4
+VERSION = "3.0.0"                    # MenuHeader.svelte's version label
+PREFIX = "jh_m"
+GLYPH_FONT = "Crosshair_Size_18"
+FONT_LIST_W, FONT_ROWS = 200, 10     # the font list: wide enough for the names and digits, 10 rows then it scrolls
+RELOAD = "hud_reloadscheme"          # HUD SETTINGS already stops Esc closing the menu (gameui_preventescape)
+
+LogFile.all.clear()
+menu_kit.HOVER_DIR = "hover_menu"
+SETTINGS = {s["id"]: s for p in DATA["pages"] for sec in p["sections"] for g in sec["groups"] for s in g["settings"]}
+HIDDEN = {s["id"]: s for s in DATA["hidden"]}
+SPECS = SA.apply_specs(DATA["monoFonts"], DATA["mainFonts"])
+missing = [i for i in SETTINGS if i not in SPECS]
+assert not missing, f"no entry in settings_aliases.py for {missing}"
+
+
+def colour_name(value):
+    """bg-m0re-white -> White; Default/Rainbow/Disabled/Dynamic stay."""
+    return value.replace("bg-m0re-", "").capitalize() if value.startswith("bg-m0re-") else value
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Names: aliases and logged files are jh_m_<short id>, at most 31 characters with their suffixes
+# ---------------------------------------------------------------------------------------------------------------------
+ABBREV = [("soldier", "s"), ("demoman", "d"), ("horizontal", "h"), ("vertical", "v"), ("absolute", "a"),
+          ("heighto", "ho"), ("mode", "m"), ("color", "c"), ("background", "bg"), ("position", "pos"),
+          ("resolution", "res"), ("inventory", "inv"), ("viewmodels", "vm"), ("particles", "part"), ("scoreboard", "sb")]
+SHORT_MAX = 18
+_shorts = {}
+
+
+def short(name):
+    s = name.lower()
+    for a, b in ABBREV:
+        if len(s) <= SHORT_MAX:
+            break
+        s = s.replace(a, b)
+    assert len(s) <= SHORT_MAX, name
+    assert _shorts.setdefault(s, name) == name, f"{name} and {_shorts[s]} both shorten to {s}"
+    return s
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# What an option runs
+# ---------------------------------------------------------------------------------------------------------------------
+def real_command(sid, value):
+    """The HUD's command for picking value on setting sid ("" if it only changes the menu)."""
+    spec = SPECS.get(sid)
+    if spec is None or value is None:
+        return ""
+    if isinstance(spec, str) and spec.startswith("glyph:"):
+        return spec[6:] + str(SETTINGS[sid]["options"].index(value) + 1)
+    if isinstance(spec, dict) and spec.get("kind") == "cvar":
+        return ""
+    cmd = spec[value]
+    if sid in ("mainFont", "monoFont") and value not in SA.NEW_FONTS:
+        cmd += "; " + SA.NEW_FONT_CLEARS["prim" if sid == "mainFont" else "mono"]
+    return cmd
+
+
+def default_command(sid):
+    """The command that puts setting sid back to its default (Reset All, a section's Reset)."""
+    s = SETTINGS[sid]
+    spec = SPECS[sid]
+    if isinstance(spec, dict) and spec.get("kind") == "cvar":
+        return f"{spec['cvar']} {int(s['default']) if isinstance(s['default'], bool) else s['default']}"
+    if s["type"] == "speedoColor":
+        return real_command(sid, s["default"])
+    if s["type"] == "color":
+        return real_command(sid, colour_name(s["default"]))
+    return real_command(sid, s["default"])
+
+
+class SettingsMenu(Menu):
+    """The test bed's Menu, plus: picking an option also runs the setting's own alias and lights Apply Changes, and a
+    popover can be inside a page (so it scrolls with its row), placed above its control if it won't fit below."""
+
+    def __init__(self, frame, popup):
+        super().__init__(frame, popup, PREFIX)
+        self.page = None          # the page's scroll panel while building its rows, else None (the header's popovers)
+        self.section = None       # (top, bottom) of the open section, in the page
+
+    def alias(self, *parts):
+        return "_".join([self.prefix, *[short(p) for p in parts]])
+
+    def act(self, name, value, alias, close=False):
+        cmds = [c for c in (real_command(name, value), alias) if c]
+        cvar_only = isinstance(SPECS.get(name), dict) and SPECS[name].get("kind") == "cvar"
+        if not cvar_only:
+            cmds.append("jh_m_pending_on")
+        cmds.append(f"{self.popup.name}_clear")   # a click anywhere in the menu closes an open popover
+        return "; ".join(cmds)
+
+    def popover(self, name, x, y, w, h, opens):
+        if self.page is None:
+            return super().popover(name, x, y, w, h, opens)
+        top, bottom = self.section
+        # PopoverMenu.svelte: down, unless that goes past the end of its section or the menu's bottom (scrolled to the
+        # top); up only if it fits in its section. The control is the 20 units above y.
+        if y + h > min(bottom, LIST_H) and (y - 20) - top >= h:
+            y = y - 20 - h
+        # Hidden, it sits at the page's top with no size, so it doesn't make the page scroll (hidden children count)
+        pop = box(f"Pop_{name}", 0, 0, w + 16, 0, 50, visible=False, MouseInputEnabled=1)
+        pop.add(bordered("Shadow", 0, 0, w + 16, h + 16, 1, B_POPOVER_SHADOW))
+        b = box("Box", 8, 5, w, h, 2, PaintBackground=1, BGColor_Override=C_POPOVER, PaintBorder=1, border=B_EDGE)
+        pop.add(b)
+        self.page.add(pop)
+        alias = self.popup.value(self.alias("open", name), [(pop, "Visible", 1), (pop, "XPos", x - 8), (pop, "YPos", y - 5),
+                                                             (pop, "Tall", h + 16), (opens, "Visible", 1)])
+        return b, alias
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Frame
+# ---------------------------------------------------------------------------------------------------------------------
+popup = LogFile("jh_m_pop")
+view = LogFile("jh_m_view")
+pending = LogFile("jh_m_pending")
+
+safemode = box("SafeMode", "cs-0.5", "cs-0.5", "f0", "f0", 50, ProportionalToParent=1, PaintBackground=0)
+# behind the menu: the old menu's dimmed screen, and a click there closes an open popover
+safemode.add(fill("Dim", 0, 0, "f0", "f0", 0, "TransparentLightBlack"),
+             click("Catch", 0, 0, "f0", "f0", 1, f"{popup.name}_clear", pressed=False, reload=False))
+frame = box("Menu", "c-292", "c-216", W, H, 10, ProportionalToParent=1, PaintBackground=1, BGColor_Override=C_MENU,
+            PaintBorder=1, border=B_EDGE)
+safemode.add(frame)
+frame.add(grid_lines("Backdrop", 0, 0, W, H, -1, "frame", 36), image("Shade", 0, 0, W, H, 0, IMG + "frame_shade"))
+menu = SettingsMenu(frame, popup)
+menu.origin = (0, 0)
+
+
+def tags_at(parent, x, y, h, tags, z=3):
+    """Tags (Tags.svelte) from x: Restart solid, the others outlined. Returns the x after them."""
+    for i, tag in enumerate(tags or []):
+        solid = tag == "Restart"
+        tw = text_width(tag, "Medium", 10) + 2 * TAG_PAD + 2
+        x += 6
+        parent.add(label(f"Tag{i}", x, y + (h - 12) // 2, tw, 12, z, tag, "Menu_Tag", C_MENU if solid else C_LABEL,
+                         "center", PaintBackground=int(solid), BGColor_Override=C_TEXT if solid else "Blank",
+                         PaintBorder=1, border="Menu_Tag_Solid" if solid else "Menu_Tag"))
+        x += tw
+    return x
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Header: title, page tabs, version, Reset All, Close
+# ---------------------------------------------------------------------------------------------------------------------
+header = box("Header", 0, 0, W, HEADER, 20)
+header.add(image("Face", 0, 0, W, HEADER, 1, IMG + "header"), bordered("Lines", 0, 0, W, HEADER, 2, B_HEADER))
+title_w = text_width("HUD Settings", "Bold", 31)
+header.add(label("Title", 10, 0, title_w + 4, HEADER, 3, "HUD Settings", "Menu_Title", C_TEXT))
+tab_x = 10 + title_w + 10 + 8
+tabs = {}
+for page in DATA["pages"]:
+    tw = 20 + max(text_width(page["title"], wt, 17) for wt in ("Medium", "Bold"))
+    t = box(f"Tab_{page['id']}", tab_x, 0, tw, HEADER, 3)
+    is_first = page is DATA["pages"][0]
+    on = box("On", 0, 0, tw, HEADER, 2, visible=is_first, MouseInputEnabled=0)
+    on.add(image("Glow", 0, 0, tw, HEADER, 1, IMG + "tab_on"), fill("Lamp", 0, "rs1", "f0", LAMP + 1, 2, C_LAMP),
+           label("Text", 0, 0, tw, HEADER, 3, page["title"], "Menu_Tab_Bold", C_SELECTED, "center"))
+    c = click("Click", 0, 0, tw, HEADER, 1, None, IMG + "tab_hover")
+    t.add(c, label("Text", 0, 0, tw, HEADER, 2, page["title"], "Menu_Tab", C_TEXT, "center", visible=not is_first), on)
+    header.add(t)
+    tabs[page["id"]] = t
+    tab_x += tw
+# the right side, from the right: Close, Reset All, the version (gap 8, 6 from the edge)
+close_x = W - 6 - 20
+reset_w = text_width("Reset All", "Medium", 13) + 12 + 2
+reset_x = close_x - 8 - reset_w
+header.add(label("Version", reset_x - 8 - 40, 0, 40, HEADER, 3, VERSION, "Menu_Tag", C_LABEL, "east"),
+           key_shadow("CloseShadow", close_x, 8, 20, 20, 3),
+           key("Close", close_x, 8, 20, 20, 3, "r",
+               f"cl_mainmenu_safemode 0; mat_queue_mode -1; gameui_allowescape; {popup.name}_clear", font="Menu_Close",
+               kind="danger", round_bg="Header"))
+frame.add(header)
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Preview column: the preview (a later step), the Linux note, Apply Changes
+# ---------------------------------------------------------------------------------------------------------------------
+pv = box("PreviewColumn", LIST_W, HEADER, PREVIEW_W, LIST_H, 5)
+pv.add(bordered("Line", 0, 0, 2, LIST_H, 9, B_LINE_LEFT),
+       box("Preview", 0, 0, PREVIEW_W, PREVIEW_H, 1, PaintBackground=1, BGColor_Override="Button_Popover_Background",
+           PaintBorder=1, border="InnerShadowBorder"),
+       fill("PreviewEdge", 0, PREVIEW_H, PREVIEW_W, 1, 2, C_EDGE))
+note = box("LinuxNote", 0, PREVIEW_H + 1, PREVIEW_W, 30, 2, visible=[(0, "[!$LINUX]"), (1, "[$LINUX]")],
+           MouseInputEnabled=0)
+note.add(fill("Stripe", 6, 6, 2, 13, 1, C_DANGER),
+         label("Text", 14, 6, PREVIEW_W - 20, 13, 1, "Marked settings may be broken on Linux.", "Menu_Item", C_LABEL))
+pv.add(note)
+# the footer: one panel 2 bigger than Apply Changes on each side, an edge above it
+foot = box("Footer", 0, LIST_H - FOOTER, PREVIEW_W, FOOTER, 3, PaintBackground=1, BGColor_Override=C_SECTION)
+foot.add(fill("Edge", 0, 0, PREVIEW_W, 1, 1, C_EDGE),
+         grid_lines("Gaps", 2, 2, PREVIEW_W - 4, FOOTER - 2, 0, "section", 400, top=0))
+aw = PREVIEW_W - 8
+apply_cmd = f"jh_reloadkeymaterials; jh_m_pending_clear; {popup.name}_clear"
+apply_key = box("Apply", 4, 5, aw, 36, 2)
+lit = box("Lit", 0, 0, aw, 36, 12, visible=False, MouseInputEnabled=0)
+lit.add(image("Face", 0, 0, aw, 36, 1, IMG + "lit"), *raised_edge(B_LIT_RAISED),
+        label("Text", 0, 0, aw, 36, 11, "Apply Changes", "Menu_Section", "Menu_Lit_Text", "center"))
+apply_key.add(image("Face", 0, 0, aw, 36, 1, IMG + "key"), *raised_edge(B_RAISED),
+              click("Click", 0, 0, aw, 36, 10, apply_cmd, hover_image("ring", (aw, 36, False)),
+                    down=menu_kit.B_BUTTON_DOWN),
+              label("Text", 0, 0, aw, 36, 11, "Apply Changes", "Menu_Section", C_TEXT, "center"), lit,
+              # while there are changes: the lit key's own click, brighter on hover
+              click("ClickLit", 0, 0, aw, 36, 13, apply_cmd, IMG + "lit_hover", visible=False,
+                    down=menu_kit.B_BUTTON_DOWN),
+              label("TextLit", 0, 0, aw, 36, 14, "Apply Changes", "Menu_Section", "Menu_Lit_Text", "center",
+                    visible=False))
+foot.add(key_shadow("ApplyShadow", 4, 5, aw, 36, 1), apply_key)
+pv.add(foot)
+frame.add(pv)
+pending.value("jh_m_pending_on", [(lit, "Visible", 1), (child(apply_key, "ClickLit"), "Visible", 1),
+                                  (child(apply_key, "TextLit"), "Visible", 1)])
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Reset All (in the header, its dialog in the frame)
+# ---------------------------------------------------------------------------------------------------------------------
+def chain(name, commands, limit=450):
+    """Alias lines running commands in order, split into name, name_2, ... so no line is too long."""
+    parts, cur = [], []
+    for c in commands:
+        if cur and len("; ".join(cur + [c])) > limit:
+            parts.append(cur)
+            cur = []
+        cur.append(c)
+    parts.append(cur)
+    names = [name] + [f"{name}_{i}" for i in range(2, len(parts) + 1)]
+    assert all(len(n) <= 31 for n in names), name
+    return [f'alias {names[i]} "' + "; ".join(p + ([names[i + 1]] if i + 1 < len(parts) else [])) + '"'
+            for i, p in enumerate(parts)]
+
+
+menu.origin = (0, 0)
+ra_ctl, ra_shadow = reset_control(menu, "ResetAll", reset_x, 8, "Reset All", "Reset all settings?",
+                                  "Every setting on every page will go back to its default. You can't undo this. "
+                                  "Restart TF2 afterwards to finish.", "jh_m_reset_all")
+header.add(ra_shadow, ra_ctl)
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Pages and sections
+# ---------------------------------------------------------------------------------------------------------------------
+lists = {}
+sections = {}       # (page id, section id) -> dict of parts
+CONTROL_ROWS = {"buttons", "grid", "tiles", "dropdown", "fonts", "glyphs"}
+
+
+def font_scheme_name(font):
+    return "Menu_Font_" + re.sub(r"[^A-Za-z0-9]", "", font) if font not in SA.NEW_FONTS else "Menu_Item"
+
+
+def build_row(sid, s, w, y, broken):
+    """One setting's row. Returns (row, height)."""
+    spec = SPECS[sid]
+    kind = s["type"]
+    if kind == "toggle":
+        if spec.get("kind") == "cvar":
+            row, h = cvar_toggle(menu, sid, s["label"], w, y, spec["cvar"])
+        else:
+            row, h = toggle(menu, sid, s["label"], w, y, default=s["default"])
+    elif kind == "slider":
+        row, h = slider(menu, sid, s["label"], w, y, spec["cvar"], s["min"], s["max"])
+    elif kind == "color":
+        extras = s.get("extras") or ()
+        row, h = color(menu, sid, s["label"], w, y, colour_name(s["default"]), extras,
+                       default_look="m0re" + colour_name(s.get("defaultLook", "bg-m0re-white")))
+    elif kind == "speedoColor":
+        row, h = color(menu, sid, s["label"], w, y, s["default"], ("Dynamic", "Rainbow"),
+                       dynamic=[colour_name(SETTINGS[d]["default"]) for d in s["dynamicIds"]])
+    elif s["control"] == "buttons":
+        row, h = segments(menu, sid, s["label"], w, y, s["options"], s["default"],
+                          stacked=len(s["options"]) > 2 and len(s["label"]) * 6 + len(s.get("tags", [])) * 46 > 60)
+    elif s["control"] == "grid":
+        row, h = grid(menu, sid, s["label"], w, y, s["options"], s["default"], columns=s.get("columns", 2))
+    elif s["control"] == "tiles":
+        row, h = tiles(menu, sid, s["label"], w, y, s["options"], s["default"],
+                       [preview_image(sid, o) for o in s["options"]])
+    elif s["control"] == "dropdown":
+        row, h = dropdown(menu, sid, s["label"], w, y, s["options"], s["default"])
+    elif s["control"] == "fonts":
+        row, h = dropdown(menu, sid, s["label"], w, y, s["options"], s["default"],
+                          fonts={f: font_scheme_name(f) for f in s["options"]}, max_rows=FONT_ROWS, list_w=FONT_LIST_W)
+    elif s["control"] == "glyphs":
+        row, h = glyphs(menu, sid, s["label"], w, y, s["options"], s["default"], font=GLYPH_FONT)
+    else:
+        raise ValueError(f"{sid}: no control for {s}")
+    if s.get("tags"):
+        lbl = next((c for c in row.children if c.name == "Label"), None)
+        if lbl is not None:
+            tags_at(row, LABEL_X + text_width(s["label"], "Regular", 14), lbl.keys["YPos"], 20 if s.get("control") == "grid" else ROW,
+                    s["tags"], z=12)
+    if broken:
+        stripe = linux_stripe()
+        stripe.keys["Tall"] = h
+        row.add(stripe)
+    return row, h
+
+
+PREVIEWS = Path(DATA["repo"]) / "src/lib/assets/previews"
+_previews = []
+
+
+def preview_image(sid, option):
+    name = f"{sid}-{option.lower().replace(' ', '-')}"
+    _previews.append((sid, option, name))
+    return f"logos/jh/settings/previews/{name.replace('-', '_').lower()}"
+
+
+def write_previews():
+    """Each tile's image: the mockup's preview, cropped like its object-cover (or fitted, object-contain) to the tile's
+    image area (68 x 52), then stretched to a 128 x 128 texture, which the ImagePanel scales back."""
+    from PIL import Image
+    tw, th = 68, 52
+    for sid, option, name in _previews:
+        src = Image.open(PREVIEWS / f"{name}.webp").convert("RGBA")
+        if sid in SA.CONTAIN:
+            canvas = Image.new("RGBA", (tw * 8, th * 8), (42, 43, 36, 255))   # bg-dev-surface
+            scale = min(canvas.width / src.width, canvas.height / src.height)
+            fit = src.resize((round(src.width * scale), round(src.height * scale)), Image.LANCZOS)
+            canvas.alpha_composite(fit, ((canvas.width - fit.width) // 2, (canvas.height - fit.height) // 2))
+            img = canvas
+        else:
+            scale = max(tw / src.width, th / src.height)
+            cw, ch = tw / scale, th / scale
+            left = 0 if (sid, option) in SA.ALIGN_LEFT else (src.width - cw) / 2
+            img = src.crop((round(left), round((src.height - ch) / 2), round(left + cw), round((src.height + ch) / 2)))
+        img = img.resize((128, 128), Image.LANCZOS)
+        px = img.load()
+        rows = [[px[x, y] for x in range(128)] for y in range(128)]
+        texture(name.replace("-", "_").lower(), 128, 128, rows,
+                f"HUD Settings menu: the {option} tile of {sid} (made by tools/build_settings_menu.py from the mockup's "
+                f"previews). Stretched; the tile scales it back.", folder="logos/jh/settings/previews")
+
+
+def group_heading(body, y, w, title, tags):
+    """A group's heading (GroupList.svelte): 24 tall, its text 3 down, with tags."""
+    body.add(label(f"Group_{re.sub(r'[^A-Za-z0-9]', '', title)}_{y}", 6, y + 3, w - 12, 21, 1, title, "Menu_Group", C_TEXT))
+    if tags:
+        holder = box(f"GroupTags_{y}", 0, y + 3, w, 21, 1, MouseInputEnabled=0)
+        tags_at(holder, 6 + text_width(title, "Bold", 18), 0, 21, tags)
+        body.add(holder)
+
+
+for page in DATA["pages"]:
+    pid = page["id"]
+    is_first = page is DATA["pages"][0]
+    lst = Panel(f"List_{pid}", "CExScrollingEditablePanel", 0, HEADER, LIST_W, LIST_H, 4, visible=is_first,
+                PaintBackground=0)
+    # a thin scroll bar in the list's right margin (controls are 6 from the right)
+    lst.add(settings_block("ScrollBar", XPos="rs1", YPos=0, Wide=4, Tall="f0", ZPos=1000, ProportionalToParent=1,
+                           nobuttons=1).add(settings_block("Slider", PaintBackgroundType=0,
+                                                           FGColor_Override="Button_Panel_Divider")))
+    frame.add(lst)
+    lists[pid] = lst
+    menu.page = lst
+    for k, sec in enumerate(page["sections"]):
+        top = k * SECTION
+        cont = box(f"Sec_{sec['id']}", 0, top, LIST_W, SECTION, 10 + k)
+        body = box("Body", 0, SECTION, LIST_W, 0, 1, visible=False, PaintBackground=1, BGColor_Override=C_SECTION)
+        # rows
+        menu.origin = (0, top + SECTION)
+        y = 0
+        rows = []
+        # first pass for the section's height (popovers need its bottom), second for real
+        sizes = []
+        for g in sec["groups"]:
+            if g.get("title"):
+                y += ROW
+            for s in g["settings"]:
+                y += {"tiles": ROW + -(-len(s.get("options", [])) // 3) * 72,
+                      "grid": -(-len(s.get("options", [])) // s.get("columns", 2)) * ROW}.get(s.get("control"), None) or (
+                     ROW + 10 if s["type"] == "slider" else
+                     ROW * 2 if s.get("control") == "buttons" and len(s["options"]) > 2 and
+                     len(s["label"]) * 6 + len(s.get("tags", [])) * 46 > 60 else ROW)
+        body_h = y + 4
+        menu.section = (top, top + SECTION + body_h)
+        y = 0
+        for g in sec["groups"]:
+            if g.get("title"):
+                group_heading(body, y, LIST_W, g["title"], g.get("tags"))
+                y += ROW
+            for s in g["settings"]:
+                broken = bool(sec.get("brokenOnLinux") or g.get("brokenOnLinux") or s.get("brokenOnLinux"))
+                row, h = build_row(s["id"], s, LIST_W, y, broken)
+                body.add(row)
+                y += h
+        assert y + 4 == body_h, (sec["id"], y + 4, body_h)
+        body.keys["Tall"] = 0
+        body.add(grid_lines("Backdrop", 0, 0, LIST_W, body_h, 0, "section", 72, right=4))
+        # the header
+        title_w = text_width(sec["title"], "Bold", 23)
+        parts = {
+            "Body": body,
+            "Opener": click("Opener", 0, 0, LIST_W, SECTION, 2, None, IMG + "section_hover"),
+            "Closer": click("Closer", 0, 0, LIST_W, SECTION, 2, None, IMG + "section_hover", visible=False),
+            "ArrowOpen": label("ArrowOpen", LIST_W - 20, 0, 14, SECTION, 4, "6", "Menu_Arrow_Large", "Toggle_Button_Lamp_On",
+                               "center", visible=False),
+            "ArrowClosed": label("ArrowClosed", LIST_W - 20, 0, 14, SECTION, 4, "4", "Menu_Arrow_Large", C_LABEL, "center"),
+        }
+        cont.add(image("Head", 0, 0, LIST_W, SECTION, 1, IMG + "section"), bordered("Shine", 0, 0, LIST_W, SECTION, 3,
+                                                                                    B_SECTION_HEAD),
+                 label("Title", 6, 0, title_w + 4, SECTION, 3, sec["title"], "Menu_Section", C_TEXT), *parts.values(),
+                 fill("EdgeB", 0, "rs1", "f0", 1, 15, C_EDGE))
+        tags_at(cont, 6 + title_w, 0, SECTION, sec.get("tags"))
+        if sec.get("hasPreset"):
+            # SectionAccordion.svelte: a Reset beside the arrow, only while open
+            menu.origin = (0, top)
+            rw = text_width("Reset", "Medium", 13) + 12 + 2
+            ctl, shadow = reset_control(menu, f"Reset_{sec['id']}", LIST_W - 20 - rw, 4, "Reset", f"Reset {sec['title']}?",
+                                        "Every setting in this section will go back to JumpHUD's defaults. You can't undo "
+                                        "this.", f"jh_m_reset_{short(sec['id'])}")
+            holder = box("ResetHolder", 0, 0, LIST_W, SECTION, 6, visible=False)
+            holder.add(shadow, ctl)
+            cont.add(holder)
+            parts["ResetHolder"] = holder
+        lst.add(cont)
+        sections[(pid, sec["id"])] = dict(parts, cont=cont, body_h=body_h, k=k, page=pid, sec=sec)
+    menu.page = None
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# The view file: which page shows and which section is open
+# ---------------------------------------------------------------------------------------------------------------------
+def view_changes(pid, open_sid):
+    first = DATA["pages"][0]["id"]
+    ch = []
+    for p in DATA["pages"]:
+        shown = p["id"] == pid
+        if shown != (p["id"] == first):
+            t = tabs[p["id"]]
+            ch += [(lists[p["id"]], "Visible", int(shown)), (child(t, "On"), "Visible", int(shown)),
+                   (child(t, "Text"), "Visible", int(not shown))]
+    if open_sid:
+        o = sections[(pid, open_sid)]
+        for part, visible in (("Body", 1), ("Closer", 1), ("ArrowOpen", 1), ("Opener", 0), ("ArrowClosed", 0),
+                              ("ResetHolder", 1)):
+            if part in o:
+                ch.append((o[part], "Visible", visible))
+        ch += [(o["Body"], "Tall", o["body_h"]), (o["cont"], "Tall", SECTION + o["body_h"])]
+        for (p2, sid2), other in sections.items():
+            if p2 == pid and other["k"] > o["k"]:
+                ch.append((other["cont"], "YPos", other["k"] * SECTION + o["body_h"]))
+    return ch
+
+
+for page in DATA["pages"]:
+    pid = page["id"]
+    page_alias = view.value(f"jh_m_view_{pid}", view_changes(pid, None))
+    child(tabs[pid], "Click").keys["Command"] = f"engine {page_alias}; {popup.name}_clear; {RELOAD}"
+    for sec in page["sections"]:
+        o = sections[(pid, sec["id"])]
+        open_alias = view.value(f"jh_m_view_{short(pid)}_{short(sec['id'])}", view_changes(pid, sec["id"]))
+        o["Opener"].keys["Command"] = f"engine {open_alias}; {popup.name}_clear; {RELOAD}"
+        o["Closer"].keys["Command"] = f"engine {page_alias}; {popup.name}_clear; {RELOAD}"
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Speedo swatches show their owner's dynamic colours: each dynamic colour's file also recolours those stripes
+# ---------------------------------------------------------------------------------------------------------------------
+def find(panel, *names):
+    for n in names:
+        panel = child(panel, n)
+    return panel
+
+
+logs = {log.name: log for log in LogFile.all}
+for (pid, sid), o in sections.items():
+    for g in o["sec"]["groups"]:
+        for s in g["settings"]:
+            if s["type"] != "speedoColor":
+                continue
+            row = child(o["Body"], s["id"])
+            pop = child(lists[pid], f"Pop_{s['id']}")
+            for j, dyn in enumerate(s["dynamicIds"]):
+                stripe = find(row, "Control", f"Stripe{j}")
+                look = find(pop, "Box", "Item_Dynamic", "Swatch", f"Look{j}")
+                log = logs[menu.alias(dyn)]
+                for alias, changes in log.values.items():
+                    value = next((c for c in COLORS if alias == menu.alias(dyn, c[:4].lower())), None)
+                    if value and changes:
+                        changes += [(stripe, "BGColor_Override", f"m0re{value}"), (look, "BGColor_Override", f"m0re{value}")]
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Reset All and section Resets
+# ---------------------------------------------------------------------------------------------------------------------
+setting_logs = [log for log in LogFile.all if log not in (popup, view, pending)]
+log_of = {sid: logs[menu.alias(sid)] for sid in SETTINGS if menu.alias(sid) in logs}
+reset_lines = []
+# jh_customization_reset first (it also resets things the menu doesn't show), then every setting's default
+reset_all = (["jh_customization_reset"] + [default_command(sid) for sid in SETTINGS if default_command(sid)]
+             + [f"{log.name}_clear" for log in setting_logs] + ["jh_m_pending_on"])
+reset_lines += chain("jh_m_reset_all", reset_all)
+for (pid, sid), o in sections.items():
+    if not o["sec"].get("hasPreset"):
+        continue
+    ids = [s["id"] for g in o["sec"]["groups"] for s in g["settings"]]
+    cmds = ([SA.SECTION_PRESETS[sid]] if sid in SA.SECTION_PRESETS else []) + \
+           [default_command(i) for i in ids if default_command(i)] + \
+           [f"{log_of[i].name}_clear" for i in ids if i in log_of] + ["jh_m_pending_on"]
+    reset_lines += chain(f"jh_m_reset_{short(sid)}", cmds)
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Aliases the menu adds (settings_aliases.NEW_ALIASES)
+# ---------------------------------------------------------------------------------------------------------------------
+new_lines, new_files = [], []
+for name, body in SA.NEW_ALIASES.items():
+    if body.startswith("new:"):
+        _, f, word = body.split(":")
+        if f not in new_files:
+            new_files.append(f)
+        new_lines.append(f'alias {name} "{f}_clear; {f}_log; echo {word}; console_unlog"')
+    elif body.startswith("clear:"):
+        new_lines.append(f'alias {name} "{body[6:]}_clear"')
+    else:
+        new_lines.append(f'alias {name} "{body}"')
+file_lines = []
+for f in new_files:
+    file_lines += [f'alias {f}_clear "sixense_clear_bindings; sixense_write_bindings jumphud/{f}.txt"',
+                   f'alias {f}_log "con_logfile cfg/jumphud/{f}.txt"']
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Checks
+# ---------------------------------------------------------------------------------------------------------------------
+existing = set()
+for f in (HUD / "cfg").rglob("*.cfg"):
+    if f.name == "jh_settings_menu.cfg":
+        continue
+    existing |= set(re.findall(r'(?m)^\s*alias\s+"?([\w.]+)"?', f.read_text(encoding="utf-8", errors="replace")))
+clash = [n for n in SA.NEW_ALIASES if n in existing]
+assert not clash, f"NEW_ALIASES already defined in cfg/: {clash}"
+body_lines = new_lines + file_lines + reset_lines
+for log in LogFile.all:
+    body_lines += aliases(log)
+defined = existing | set(re.findall(r'(?m)^alias ([\w.]+)', "\n".join(body_lines)))
+used = set()
+
+
+def walk(p):
+    yield p
+    for c in p.children:
+        yield from walk(c)
+
+
+for p in walk(safemode):
+    cmd = p.keys.get("Command")
+    if cmd:
+        cmd = cmd.replace("jh_reload_keepmenu", RELOAD)
+        p.keys["Command"] = cmd
+        used |= set(re.findall(r"(?<![/\w])(jh_\w+)", cmd))
+for line in body_lines:
+    used |= set(re.findall(r"(?<![/\w])(jh_\w+)", line.split('"', 1)[1]))
+unknown = sorted(u for u in used if u not in defined and not u.startswith("jumphud"))
+assert not unknown, f"aliases used but not defined: {unknown}"
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Fonts (the font list's fonts, from the old menu's showcase fonts, at the list's 10) and textures
+# ---------------------------------------------------------------------------------------------------------------------
+SHOWCASE = {"Coolvetica Italic": "Coolvetica_Italic", "Coolvetica Regular Bold": "Coolvetica_Rg_Bold", "Roboto": "Roboto",
+            "Renogare": "Renogare", "Bahnschrift": "Bahnschrift", "Montserrat": "Montserrat", "HandelGothic": "Quake",
+            "NK57": "NK57", "Poppins": "Poppins", "Surface": "Surface", "Steelfish": "Steelfish", "Square": "Square",
+            "Eternal": "Eternal", "Minecraft": "Minecraft", "TF2": "TF", "Freeman": "Freeman", "Comfortaa": "Comfortaa",
+            "Space Grotesk": "SpaceGrotesk", "Chivo Mono": "ChivoMono", "Kodchasan": "Kodchasan", "Comic Sans": "Comic"}
+
+
+def write_fonts():
+    show = (HUD / "resource/ui/custom/#customization_menu/font_showcase.res").read_text(encoding="utf-8")
+    out = ["        // HUD Settings menu fonts (made by tools/build_settings_menu.py): the font list shows each font in",
+           "        // itself, at the list's size (10, so tall 13). Copied from the old menu's Showcase_ fonts."]
+    out += ['        "Menu_Tab_Bold"              // the current page tab (13)',
+            "        {", '            "1"', "            {", '                "name"          "IBM Plex Sans Condensed Bold"',
+            '                "tall"          "17"', '                "weight"        "700"', '                "antialias"     "1"',
+            "            }", "        }"]
+    for font, key_ in SHOWCASE.items():
+        m = re.search(r'"Showcase_%s"\s*\{(.*?)\n        \}' % key_, show, re.S)
+        assert m, key_
+        block = re.sub(r'("tall"\s+)"\d+"', r'\1"13"', m.group(1), flags=re.I)
+        out += [f'        "{font_scheme_name(font)}"' + f"          // {font}", "        {" + block.rstrip(), "        }"]
+    p = HUD / "resource/scheme/fonts_scheme.res"
+    t = p.read_bytes().decode("utf-8")
+    nl = "\r\n" if "\r\n" in t else "\n"
+    start, end = "        // >>> HUD Settings menu fonts", "        // <<< HUD Settings menu fonts"
+    block = nl.join([start] + out + [end])
+    if start in t:
+        t = t[:t.index(start)] + block + t[t.index(end) + len(end):]
+    else:  # before the Fonts block's closing brace, which is just before "BitmapFontFiles"
+        fonts_close = t.rindex(nl + "    }", 0, t.index('"BitmapFontFiles"')) + len(nl)
+        t = t[:fonts_close] + block + nl + t[fonts_close:]
+    p.write_bytes(t.encode("utf-8"))
+
+
+def write_textures():
+    # a tab's hover: the header's gradient lit green towards the bottom, and a dim lamp (themes.css .menu-tab:hover),
+    # opaque since TF2 blends in linear light; drawn on the tab's 1080p pixel grid
+    hp = int(HEADER * 2.25)
+    top, bottom = (56, 58, 48, 255), (43, 44, 37, 255)   # the header's gradient
+    green = (143, 195, 31)
+    lamp = round(LAMP * 2.25)
+    rows = []
+    for py in range(hp):
+        t = py / hp
+        base = lerp(top, bottom, t)
+        if py >= hp - 2 - lamp:              # the dim lamp, above the header's 2 px bottom edge
+            rows.append(menu_kit.LAMP_DIM)
+        else:
+            a = 0.14 * t
+            rows.append(tuple(round(b * (1 - a) + g * a) for b, g in zip(base[:3], green)) + (255,))
+    th = 128
+    texture("tab_hover", 4, th, [[rows[int((y + 0.5) * hp / th)]] * 4 for y in range(th)],
+            "HUD Settings menu: a hovered page tab (made by tools/build_settings_menu.py).")
+    # Apply Changes while lit and hovered: the brighter lit gradient, a 1 px highlight, a 1 px shadow line
+    ap = 36 * 2.25
+    hp = int(ap)
+    rows = []
+    for py in range(hp):
+        if py == 2:
+            c = (209, 228, 169, 255)            # white 40% over the gradient's top
+        elif py == hp - 3:
+            c = (99, 129, 41, 255)              # black 30% over its bottom
+        else:
+            c = lerp((178, 216, 95, 255), (141, 184, 58, 255), py / hp)
+        rows.append(c)
+    texture("lit_hover", 4, th, [[rows[int((y + 0.5) * hp / th)]] * 4 for y in range(th)],
+            "HUD Settings menu: Apply Changes while lit and hovered (made by tools/build_settings_menu.py).")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Write
+# ---------------------------------------------------------------------------------------------------------------------
+write_previews()
+write_textures()
+write_fonts()
+write_res(HUD / "resource/ui/mainmenu_settings.res", [safemode], [
+    f"HUD SETTINGS MENU, built from the jumphud-svelte mockup ({DATA['source']}) by tools/build_settings_menu.py.",
+    "Tune values there or in tools/menu_kit.py, or note hand edits before regenerating.",
+    "Loaded by mainmenuoverride.res after mainmenu_settings_state.res (its logged files). HUD SETTINGS opens it",
+    "(cl_mainmenu_safemode 1 shows the SafeMode panel).",
+])
+write_state(HUD / "resource/ui/mainmenu_settings_state.res", LogFile.all, "../../../../cfg/jumphud/")
+write_cfg(HUD / "cfg/jh_settings_menu.cfg", [
+    "=" * 100,
+    f"HUD SETTINGS MENU (resource/ui/mainmenu_settings.res). Made by tools/build_settings_menu.py from {DATA['source']}.",
+    "Exec'd by jh_setup.cfg. Don't edit: change tools/settings_aliases.py or the builder and rebuild.",
+    "=" * 100,
+], ["// Aliases the menu adds: GAP ones over the HUD's own, NEW ones log files nothing reads yet (the feature isn't built)"]
+   + new_lines + file_lines + ["", "// Reset All and the sections' Resets"] + reset_lines + ["", "// The menu's logged files"]
+   + [line for log in LogFile.all for line in aliases(log) + [""]])
+write_hover_textures()
+print(f"{len(LogFile.all)} logged files, {len(_previews)} tile images; {DATA['source']}")

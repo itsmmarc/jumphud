@@ -1,0 +1,10 @@
+// HUD Settings menu: Apply Changes while lit and hovered (made by tools/build_settings_menu.py).
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/settings/lit_hover"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

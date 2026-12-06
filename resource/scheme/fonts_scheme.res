@@ -3533,6 +3533,214 @@
                 "antialias"         "1"
             }
         }
+        // >>> HUD Settings menu fonts
+        // HUD Settings menu fonts (made by tools/build_settings_menu.py): the font list shows each font in
+        // itself, at the list's size (10, so tall 13). Copied from the old menu's Showcase_ fonts.
+        "Menu_Tab_Bold"              // the current page tab (13)
+        {
+            "1"
+            {
+                "name"          "IBM Plex Sans Condensed Bold"
+                "tall"          "17"
+                "weight"        "700"
+                "antialias"     "1"
+            }
+        }
+        "Menu_Font_CoolveticaItalic"          // Coolvetica Italic
+        {
+            "1"
+            {
+                "name"              "Coolvetica Italic"
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_CoolveticaRegularBold"          // Coolvetica Regular Bold
+        {
+            "1"
+            {
+                "name"              "coolvetica_rg_bold"
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_Roboto"          // Roboto
+        {
+            "1"
+            {
+                "name"              "Roboto Black"
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_Renogare"          // Renogare
+        {
+            "1"
+            {
+                "name"              "renogare_soft_regular"
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_Bahnschrift"          // Bahnschrift
+        {
+            "1"
+            {
+                "name"              "Bahnschrift"
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_Montserrat"          // Montserrat
+        {
+            "1"
+            {
+                "name"              "Montserrat"
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_HandelGothic"          // HandelGothic
+        {
+            "1"
+            {
+                "name"              "HandelGothic BT"
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_NK57"          // NK57
+        {
+            "1"
+            {
+                "name"              "NK57 Monospace Sc Rg"
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_Poppins"          // Poppins
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_Surface"          // Surface
+        {
+            "1"
+            {
+                "name"              "Surface"
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_Steelfish"          // Steelfish
+        {
+            "1"
+            {
+                "name"              "Steelfish ExtBd"
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_Square"          // Square
+        {
+            "1"
+            {
+                "name"              "square_edit"
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_Eternal"          // Eternal
+        {
+            "1"
+            {
+            "name"          "Eternal UI 2 Regular" [$WINDOWS]
+            "name"          "Eternal UI 2" [$LINUX]
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_Minecraft"          // Minecraft
+        {
+            "1"
+            {
+                "name"              "Minecraft"
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_TF2"          // TF2
+        {
+            "1"
+            {
+                "name"              "TF2 Build"
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_Freeman"          // Freeman
+        {
+            "1"
+            {
+            "name"          "Freeman Regular" [$WINDOWS]
+            "name"          "Freeman" [$LINUX]
+               "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_Comfortaa"          // Comfortaa
+        {
+            "1"
+            {
+                "name"              "Comfortaa SemiBold"
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_SpaceGrotesk"          // Space Grotesk
+        {
+            "1"
+            {
+                "name"              "Space Grotesk SemiBold"
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_ChivoMono"          // Chivo Mono
+        {
+            "1"
+            {
+            "name"          "Chivo Mono Regular" [$WINDOWS]
+            "name"          "Chivo Mono" [$LINUX]
+               "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_Kodchasan"          // Kodchasan
+        {
+            "1"
+            {
+            "name"          "Kodchasan Bold" [$WINDOWS]
+            "name"          "Kodchasan" [$LINUX]
+               "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_ComicSans"          // Comic Sans
+        {
+            "1"
+            {
+            "name"          "Comic Sans MS"
+               "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        // <<< HUD Settings menu fonts
     }
     "BitmapFontFiles"
     {

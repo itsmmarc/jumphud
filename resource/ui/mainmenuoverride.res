@@ -19,4 +19,5 @@
 "#base"         "mainmenu_settings_test.res"
 "#base"         "mainmenu_hotbar.res"     // the hotbar, which hides the old accordions
 "#base"         "mainmenuoverride_base.res"
-"#base"         "custom/#customization_menu/hud_customization.res"
+"#base"         "mainmenu_settings_state.res"     // the HUD Settings menu (tools/build_settings_menu.py): its logged files, then its panels
+"#base"         "mainmenu_settings.res"   // replaces the old custom/#customization_menu (its files are unused until cleanup)

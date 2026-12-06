@@ -31,6 +31,8 @@
 "#base"         "../../../cfg/jumphud/jh_customization_menu.txt"
 "#base"         "../resource/ui/mainmenu_settings_test_state.res"     // HUD Settings control test bed (temporary): its logged files, then its panels
 "#base"         "../resource/ui/mainmenu_settings_test.res"
+"#base"         "../resource/ui/mainmenu_settings_state.res"     // the HUD Settings menu: its logged files, then its panels (hud_reloadscheme rereads this file, not mainmenuoverride.res)
+"#base"         "../resource/ui/mainmenu_settings.res"
 "#base"         "../resource/ui/mainmenu_hotbar.res"     // the complete hotbar, after its logged files and jh_customization_submenu.txt so they win
 "#base"         "layouts/hudlayout_customization.res"
 // =========================================================

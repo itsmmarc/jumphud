@@ -169,6 +169,14 @@ def text_width(text, weight, tall):
     return round(font.getlength(text) / 100 * tall * 100 / (ascent + descent))
 
 
+def settings_block(name, **keys):
+    """Settings for a panel the control makes itself (a CExScrollingEditablePanel's ScrollBar): no ControlName, or TF2
+    would make a second one."""
+    p = Panel(name, None)
+    p.keys = dict(keys)
+    return p
+
+
 def child(panel, name):
     """A panel's child by name."""
     return next(c for c in panel.children if c.name == name)
@@ -239,6 +247,9 @@ def vgui_text(text):
 # button's hover image covers its own text, so the text is a label above it. Its border draws over the image (vgui
 # paints a panel's border after its children), so hover outlines and highlights are border_armed lines.
 _hover_textures = {}
+# each builder writes its own folder (it empties it first, keeping only the sizes it uses): the test bed and hotbar
+# use hover/, the HUD Settings menu hover_menu/
+HOVER_DIR = "hover"
 LAMP_DIM = (116, 151, 40, 255)     # the hover lamp: the lamp at 60% over the hover face, like the hotbar's list_hover
 HOVER_EDGE = (169, 214, 74, 255)   # --color-dev-hover-edge: a hovered button's outline and lamp
 DANGER_EDGE = (224, 112, 95, 255)  # Menu_Danger: a hovered danger key's outline
@@ -277,13 +288,13 @@ def hover_image(kind, size):
     else:
         name = f"{kind}_{'x'.join(map(str, size)) if isinstance(size, tuple) else size}"
     _hover_textures[name] = (kind, size)
-    return f"{IMG}hover/{name}"
+    return f"{IMG}{HOVER_DIR}/{name}"
 
 
 def write_hover_textures():
     import shutil
     from vtf import MATERIALS, lerp, texture
-    folder = MATERIALS / "logos/jh/settings/hover"
+    folder = MATERIALS / f"logos/jh/settings/{HOVER_DIR}"
     shutil.rmtree(folder, ignore_errors=True)  # only the sizes still used
     # Every lamp shows LAMP units, like the hotbar's. Lamps along a bottom edge are LAMP_HIDDEN taller, since the edge
     # covers that much. A glyph cell and a grid key above another have no bottom edge.
@@ -338,7 +349,7 @@ def write_hover_textures():
             rows = [[lamp] * w if y >= h - lamp_px else [lerp(top, bottom, y / (h - 1 - lamp_px))] * w for y in range(h)]
             what = f"a key {size} units tall: the {'danger' if kind == 'danger' else 'hover'} face with a {units}-unit lamp"
         texture(name, w, h, rows, f"HUD Settings menu (made by tools/menu_kit.py): {what}. Scaled.",
-                folder="logos/jh/settings/hover")
+                folder=f"logos/jh/settings/{HOVER_DIR}")
 
 
 def rounded_sdf(ux, uy, x0, y0, x1, y1, radius):
