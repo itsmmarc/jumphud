@@ -1,4 +1,4 @@
-// HUD Settings menu: the 5 tile of tfXhairStyle (made by tools/build_settings_menu.py from the mockup's previews). Stretched; the tile scales it back.
+// HUD Settings menu: the 5 tile of tfXhairStyle (made by tools/build_settings_menu.py from the mockup's previews). Stretched; the tile scales it back. DXT1, since photos look the same compressed.
 "UnlitGeneric"
 {
 	"$basetexture" "vgui/logos/jh/settings/previews/tfxhairstyle_5"

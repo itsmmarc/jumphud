@@ -40,6 +40,7 @@
         "Menu_Control"                                  "139 142 124 255"   // shows 140 143 125: an unticked checkbox's outline, a colour control's outline, a tag's outline
         "Menu_Check_Off"                                "28 29 25 255"      // shows 22 23 18: inside an unticked checkbox
         "Menu_Lit_Text"                                 "29 32 21 255"      // shows 23 26 13: text and ticks on a lit key
+        "Menu_Danger_Face"                              "96 61 53 255"      // shows 96 59 50: a hovered danger key's face, flat (the middle of --danger), where its text has to show over it
         "Menu_Check_Shadow"                             "0 0 0 110"         // an unticked checkbox's top inner shadow (the mockup's --sunken)
         "Menu_Check_Lit"                                "144 185 62 255"    // shows 145 186 60: a ticked checkbox's face (--lit), under its bands
         "Menu_Check_Lit1"                               "157 198 74 255"    // shows 158 199 72: its bands, top to bottom: steps of the gradient

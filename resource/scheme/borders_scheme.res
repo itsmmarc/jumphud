@@ -428,11 +428,21 @@
             "draw_corner_width"         "2"
             "draw_corner_height"        "2"
         }
-        "Menu_Round_Section_None_Small" // rounds a control's corners by 1.5 over the section background, with no edge of its own (a checkbox, whose ring is a font glyph)
+        "Menu_Round_Section_None_Small" // rounds a control's corners by 1.5 over the section background, with no edge of its own (over a control that draws its own: a checkbox glyph, a hover outline)
         {
             "bordertype"                "scalable_image"
             "color"                     "White"
             "image"                     "logos/jh/settings/round/section_none_small"
+            "src_corner_width"          "32"
+            "src_corner_height"         "32"
+            "draw_corner_width"         "2"
+            "draw_corner_height"        "2"
+        }
+        "Menu_Round_Popover_None"    // rounds a control's corners by 2 over the popover background, with no edge of its own (over a control that draws its own: a checkbox glyph, a hover outline)
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/settings/round/popover_none"
             "src_corner_width"          "32"
             "src_corner_height"         "32"
             "draw_corner_width"         "2"

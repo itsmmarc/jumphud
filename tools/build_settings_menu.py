@@ -29,11 +29,11 @@ from pathlib import Path
 
 import menu_kit
 import settings_aliases as SA
-from menu_controls import (Menu, _label, color, cvar_toggle, dropdown, glyphs, grid, linux_stripe, reset_control,
-                           segments, slider, tiles, toggle)
+from menu_controls import (Menu, _label, color_picker, color_row, cvar_toggle, dropdown, glyphs, grid, linux_stripe,
+                           picker_size, reset_control, segments, slider, tiles, toggle)
 from menu_kit import (B_EDGE, B_HEADER, B_LINE_LEFT, B_LIT_RAISED, B_POPOVER_SHADOW, B_RAISED, B_SECTION_HEAD, C_DANGER,
                       C_EDGE, C_LABEL, C_LAMP, C_MENU, C_POPOVER, C_SECTION, C_SELECTED, C_TEXT, COLORS, HUD, IMG, LAMP,
-                      LABEL_X, ROW, TAG_PAD, LogFile, Panel, aliases, bordered, box, child, click, fill, grid_lines,
+                      LABEL_X, RIGHT, ROW, SWATCH_W, TAG_PAD, LogFile, Panel, aliases, bordered, box, child, click, fill, grid_lines,
                       hover_image, image, key, key_shadow, label, raised_edge, settings_block, text_width, write_cfg,
                       write_hover_textures, write_res, write_state)
 from vtf import lerp, texture
@@ -123,8 +123,10 @@ class SettingsMenu(Menu):
 
     def __init__(self, frame, popup):
         super().__init__(frame, popup, PREFIX)
-        self.page = None          # the page's scroll panel while building its rows, else None (the header's popovers)
+        self.page = None          # the scroll panel's Content while building its rows, else None (the header's popovers)
+        self.page_catch = None    # that panel's click-to-close area
         self.section = None       # (top, bottom) of the open section, in the page
+        self.content_h = 0        # the Content's height (at least the list's, so popovers have room in a short one)
 
     def alias(self, *parts):
         return "_".join([self.prefix, *[short(p) for p in parts]])
@@ -137,29 +139,44 @@ class SettingsMenu(Menu):
         cmds.append(f"{self.popup.name}_clear")   # a click anywhere in the menu closes an open popover
         return "; ".join(cmds)
 
-    def popover(self, name, x, y, w, h, opens):
-        if self.page is None:
-            return super().popover(name, x, y, w, h, opens)
+    def new_popover(self, name, w, h):
+        """A hidden popover in the Content, at its top: (its panel, its Box). The Content clips it, so opening it also
+        makes the Content tall enough for it (place)."""
+        pop = box(f"Pop_{name}", 0, 0, w + 16, h + 16, 50, visible=False, MouseInputEnabled=1)
+        pop.add(bordered("Shadow", 0, 0, w + 16, h + 16, 1, B_POPOVER_SHADOW))
+        b = box("Box", 8, 5, w, h, 2, PaintBackground=1, BGColor_Override=C_POPOVER, PaintBorder=1, border=B_EDGE)
+        pop.add(b)
+        self.page.add(pop)
+        return pop, b
+
+    def place(self, pop, alias, x, y, w, h, opens):
+        """The alias that opens pop for a control whose popover Box goes at (x, y), opens: its Open layer."""
         top, bottom = self.section
         # PopoverMenu.svelte: down, unless that goes past the end of its section or the menu's bottom (scrolled to the
         # top); up only if it fits in its section. The control is the 20 units above y.
         if y + h > min(bottom, LIST_H) and (y - 20) - top >= h:
             y = y - 20 - h
-        # Hidden, it sits at the page's top with no size, so it doesn't make the page scroll (hidden children count)
-        pop = box(f"Pop_{name}", 0, 0, w + 16, 0, 50, visible=False, MouseInputEnabled=1)
-        pop.add(bordered("Shadow", 0, 0, w + 16, h + 16, 1, B_POPOVER_SHADOW))
-        b = box("Box", 8, 5, w, h, 2, PaintBackground=1, BGColor_Override=C_POPOVER, PaintBorder=1, border=B_EDGE)
-        pop.add(b)
-        self.page.add(pop)
-        alias = self.popup.value(self.alias("open", name), [(pop, "Visible", 1), (pop, "XPos", x - 8), (pop, "YPos", y - 5),
-                                                             (pop, "Tall", h + 16), (opens, "Visible", 1)])
-        return b, alias
+        # The Content clips it, and can't grow while it's open (TF2 kept scrolling as far as the grown height after it
+        # closed, tested in-game), so past the Content's end it opens up if it fits above its control, or else sits at
+        # the end
+        if y + h + 3 > self.content_h:
+            y = y - 20 - h if y - 20 - h >= 0 else self.content_h - h - 3
+        changes = [(pop, "Visible", 1), (pop, "XPos", x - 8), (pop, "YPos", y - 5), (opens, "Visible", 1),
+                   (self.page_catch, "Visible", 1), (frame_catch, "Visible", 1)]
+        return self.popup.value(alias, changes)
+
+    def popover(self, name, x, y, w, h, opens):
+        if self.page is None:
+            return super().popover(name, x, y, w, h, opens)
+        pop, b = self.new_popover(name, w, h)
+        return b, self.place(pop, self.alias("open", name), x, y, w, h, opens)
 
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Frame
 # ---------------------------------------------------------------------------------------------------------------------
 popup = LogFile("jh_m_pop")
+CLOSE_MENU = "cl_mainmenu_safemode 0; mat_queue_mode -1; gameui_allowescape"   # Close and Apply Changes
 view = LogFile("jh_m_view")
 pending = LogFile("jh_m_pending")
 
@@ -173,6 +190,10 @@ safemode.add(frame)
 frame.add(grid_lines("Backdrop", 0, 0, W, H, -1, "frame", 36), image("Shade", 0, 0, W, H, 0, IMG + "frame_shade"))
 menu = SettingsMenu(frame, popup)
 menu.origin = (0, 0)
+# While a row's popover is open, a click outside the list only closes it (the list's own Catch covers the list). Below
+# the lists (z 30), whose popovers have to stay clickable, and above the header (20) and the preview column (5).
+frame_catch = click("Catch", 0, 0, W, H, 25, f"{popup.name}_clear", pressed=False, visible=False)
+frame.add(frame_catch)
 
 
 def tags_at(parent, x, y, h, tags, z=3):
@@ -216,7 +237,7 @@ reset_x = close_x - 8 - reset_w
 header.add(label("Version", reset_x - 8 - 40, 0, 40, HEADER, 3, VERSION, "Menu_Tag", C_LABEL, "east"),
            key_shadow("CloseShadow", close_x, 8, 20, 20, 3),
            key("Close", close_x, 8, 20, 20, 3, "r",
-               f"cl_mainmenu_safemode 0; mat_queue_mode -1; gameui_allowescape; {popup.name}_clear", font="Menu_Close",
+               f"{CLOSE_MENU}; {popup.name}_clear", font="Menu_Close",
                kind="danger", round_bg="Header"))
 frame.add(header)
 
@@ -238,7 +259,7 @@ foot = box("Footer", 0, LIST_H - FOOTER, PREVIEW_W, FOOTER, 3, PaintBackground=1
 foot.add(fill("Edge", 0, 0, PREVIEW_W, 1, 1, C_EDGE),
          grid_lines("Gaps", 2, 2, PREVIEW_W - 4, FOOTER - 2, 0, "section", 400, top=0))
 aw = PREVIEW_W - 8
-apply_cmd = f"jh_reloadkeymaterials; jh_m_pending_clear; {popup.name}_clear"
+apply_cmd = f"jh_reloadkeymaterials; jh_m_pending_clear; {popup.name}_clear; {CLOSE_MENU}"
 apply_key = box("Apply", 4, 5, aw, 36, 2)
 lit = box("Lit", 0, 0, aw, 36, 12, visible=False, MouseInputEnabled=0)
 lit.add(image("Face", 0, 0, aw, 36, 1, IMG + "lit"), *raised_edge(B_LIT_RAISED),
@@ -261,7 +282,7 @@ pending.value("jh_m_pending_on", [(lit, "Visible", 1), (child(apply_key, "ClickL
 # ---------------------------------------------------------------------------------------------------------------------
 # Reset All (in the header, its dialog in the frame)
 # ---------------------------------------------------------------------------------------------------------------------
-def chain(name, commands, limit=450):
+def chain(name, commands, limit=400):
     """Alias lines running commands in order, split into name, name_2, ... so no line is too long."""
     parts, cur = [], []
     for c in commands:
@@ -285,13 +306,68 @@ header.add(ra_shadow, ra_ctl)
 # ---------------------------------------------------------------------------------------------------------------------
 # Pages and sections
 # ---------------------------------------------------------------------------------------------------------------------
-lists = {}
-sections = {}       # (page id, section id) -> dict of parts
 CONTROL_ROWS = {"buttons", "grid", "tiles", "dropdown", "fonts", "glyphs"}
 
 
 def font_scheme_name(font):
     return "Menu_Font_" + re.sub(r"[^A-Za-z0-9]", "", font) if font not in SA.NEW_FONTS else "Menu_Item"
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Colour pickers: the colour settings in a list share pickers (one per kind of picker: its extras, a speedo's dynamic
+# colours, the Default swatch's look), which saves most of the menu's panels. Opening one:
+# - jh_m_<id>_b points the picker's commands (jh_m_c<k>_<colour>) at this setting's (jh_m_<id>_p_<colour>),
+# - the open alias logs where the picker goes (jh_m_pop),
+# - jh_m_c<k>s_<default> logs the picker's picked item as the default (jh_m_psel), then exec'ing jh_m_<id>_o.txt runs the
+#   one for the setting's real value: picking a colour writes that alias's name there. Empty means the default.
+# ---------------------------------------------------------------------------------------------------------------------
+psel = LogFile("jh_m_psel")
+pickers = {}        # (Content, extras, dynamic ids, Default look) -> {"k", "pop"}
+picker_of = {}      # setting id -> its picker's panel
+word_files = {}     # setting id -> its file holding one alias name (exec'd)
+color_lines = []
+
+
+def shared_color(sid, s, w, y):
+    if s["type"] == "speedoColor":
+        default, extras, look_default = s["default"], ("Dynamic", "Rainbow"), "m0reWhite"
+        dynamic, dyn_ids = [colour_name(SETTINGS[d]["default"]) for d in s["dynamicIds"]], tuple(s["dynamicIds"])
+    else:
+        default, extras = colour_name(s["default"]), tuple(s.get("extras") or ())
+        look_default = "m0re" + colour_name(s.get("defaultLook", "bg-m0re-white"))
+        dynamic, dyn_ids = None, ()
+    row, c, opened, look = color_row(sid, s["label"], w, y, default, extras, dynamic)
+    bw, bh = picker_size(extras)
+    key_ = (id(menu.page), extras, dyn_ids, look_default)
+    if key_ not in pickers:
+        k = len(pickers)
+        pop, b = menu.new_popover(f"Picker{k}", bw, bh)
+        selection = color_picker(menu, b, extras, look_default, dynamic, lambda v, k=k: f"jh_m_c{k}_{v[:4].lower()}",
+                                 f"{popup.name}_clear", None)
+        for v in [*extras, *COLORS]:
+            psel.value(f"jh_m_c{k}s_{v[:4].lower()}", selection(v))
+            color_lines.append(f'alias jh_m_c{k}_{v[:4].lower()} ""')     # until a picker is opened
+        pickers[key_] = dict(k=k, pop=pop)
+    k, pop = pickers[key_]["k"], pickers[key_]["pop"]
+    picker_of[sid] = pop
+    ox, oy = menu.origin
+    x = w - RIGHT - SWATCH_W
+    open_alias = menu.place(pop, menu.alias("open", sid), ox + x + SWATCH_W - bw, oy + y + 22, bw, bh, opened)
+    log = LogFile(menu.alias(sid))
+    word = word_files[sid] = f"jh_m_{short(sid)}_o"
+    binds = []
+    for v in [*extras, *COLORS]:
+        v4 = v[:4].lower()                                  # 4 letters: Grey and Green
+        log_alias = log.value(menu.alias(sid, v4), [] if v == default else look(v))
+        pick = f"jh_m_{short(sid)}_p_{v4}"
+        cmds = [real_command(sid, v), log_alias, f"{word}_clear", f"{word}_log", f"echo jh_m_c{k}s_{v4}", "console_unlog",
+                "jh_m_pending_on", f"{popup.name}_clear"]
+        color_lines.extend(chain(pick, [cm for cm in cmds if cm]))
+        binds.append(f"alias jh_m_c{k}_{v4} {pick}")
+    color_lines.extend(chain(f"jh_m_{short(sid)}_b", binds))
+    c.keys["Command"] = (f"engine jh_m_{short(sid)}_b; {open_alias}; jh_m_c{k}s_{default[:4].lower()}; "
+                         f"exec jumphud/{word}.txt; {RELOAD}")
+    return row, ROW
 
 
 def build_row(sid, s, w, y, broken):
@@ -305,13 +381,8 @@ def build_row(sid, s, w, y, broken):
             row, h = toggle(menu, sid, s["label"], w, y, default=s["default"])
     elif kind == "slider":
         row, h = slider(menu, sid, s["label"], w, y, spec["cvar"], s["min"], s["max"])
-    elif kind == "color":
-        extras = s.get("extras") or ()
-        row, h = color(menu, sid, s["label"], w, y, colour_name(s["default"]), extras,
-                       default_look="m0re" + colour_name(s.get("defaultLook", "bg-m0re-white")))
-    elif kind == "speedoColor":
-        row, h = color(menu, sid, s["label"], w, y, s["default"], ("Dynamic", "Rainbow"),
-                       dynamic=[colour_name(SETTINGS[d]["default"]) for d in s["dynamicIds"]])
+    elif kind in ("color", "speedoColor"):
+        row, h = shared_color(sid, s, w, y)
     elif s["control"] == "buttons":
         row, h = segments(menu, sid, s["label"], w, y, s["options"], s["default"],
                           stacked=len(s["options"]) > 2 and len(s["label"]) * 6 + len(s.get("tags", [])) * 46 > 60)
@@ -374,7 +445,8 @@ def write_previews():
         rows = [[px[x, y] for x in range(128)] for y in range(128)]
         texture(name.replace("-", "_").lower(), 128, 128, rows,
                 f"HUD Settings menu: the {option} tile of {sid} (made by tools/build_settings_menu.py from the mockup's "
-                f"previews). Stretched; the tile scales it back.", folder="logos/jh/settings/previews")
+                f"previews). Stretched; the tile scales it back. DXT1, since photos look the same compressed.",
+                folder="logos/jh/settings/previews", compress=True)
 
 
 def group_heading(body, y, w, title, tags):
@@ -386,39 +458,93 @@ def group_heading(body, y, w, title, tags):
         body.add(holder)
 
 
-for page in DATA["pages"]:
-    pid = page["id"]
-    is_first = page is DATA["pages"][0]
-    lst = Panel(f"List_{pid}", "CExScrollingEditablePanel", 0, HEADER, LIST_W, LIST_H, 4, visible=is_first,
-                PaintBackground=0)
-    # a thin scroll bar in the list's right margin (controls are 6 from the right)
+def section_height(sec):
+    """An open section's body height: its groups' headings and rows, and 4 below (GroupList.svelte's pb-4)."""
+    y = 0
+    for g in sec["groups"]:
+        if g.get("title"):
+            y += ROW
+        for s in g["settings"]:
+            y += {"tiles": ROW + -(-len(s.get("options", [])) // 3) * 72,
+                  "grid": -(-len(s.get("options", [])) // s.get("columns", 2)) * ROW}.get(s.get("control"), None) or (
+                ROW + 10 if s["type"] == "slider" else
+                ROW * 2 if s.get("control") == "buttons" and len(s["options"]) > 2 and
+                len(s["label"]) * 6 + len(s.get("tags", [])) * 46 > 60 else ROW)
+    return y + 4
+
+
+def scroll_panel(name, visible, content_h):
+    """A page's list in one state (each open section has its own, so its content never moves). Returns its Content: one
+    box holding everything, with no YPos. A hud_reloadscheme (every click) puts each panel back where its .res says, but
+    the scroll bar keeps its value, so content placed directly in the list jumped back to the top while the bar stayed
+    scrolled. A panel with no YPos keeps its position (Panel::ApplySettings). TF2 measures the scroll height from the
+    Content's height: at least the list's, so a popover has room below a short section. A thin scroll bar sits in the list's right margin
+    (controls are 6 from the right). restrict_width 0: by default every child is made narrower by the scroll bar's
+    width, shown or not (CExScrollingEditablePanel::PerformLayout)."""
+    lst = Panel(name, "CExScrollingEditablePanel", 0, HEADER, LIST_W, LIST_H, 30, visible=visible, PaintBackground=0,
+                restrict_width=0)
     lst.add(settings_block("ScrollBar", XPos="rs1", YPos=0, Wide=4, Tall="f0", ZPos=1000, ProportionalToParent=1,
                            nobuttons=1).add(settings_block("Slider", PaintBackgroundType=0,
                                                            FGColor_Override="Button_Panel_Divider")))
+    content = box("Content", 0, 0, LIST_W, max(content_h, LIST_H), 1)
+    del content.keys["YPos"]
+    lst.add(content)
     frame.add(lst)
-    lists[pid] = lst
-    menu.page = lst
-    for k, sec in enumerate(page["sections"]):
+    return content
+
+
+def section_header(sec, k, top, body_h=None):
+    """A section's box at top: its header, and its body below when open (body_h). Returns (box, click): the click
+    opens it, or closes it when open."""
+    is_open = body_h is not None
+    cont = box(f"Sec_{sec['id']}", 0, top, LIST_W, SECTION + (body_h or 0), 10 + k)
+    title_w = text_width(sec["title"], "Bold", 23)
+    c = click("Closer" if is_open else "Opener", 0, 0, LIST_W, SECTION, 2, None, IMG + "section_hover")
+    arrow = (label("Arrow", LIST_W - 20, 0, 14, SECTION, 4, "6", "Menu_Arrow_Large", "Toggle_Button_Lamp_On", "center")
+             if is_open else label("Arrow", LIST_W - 20, 0, 14, SECTION, 4, "4", "Menu_Arrow_Large", C_LABEL, "center"))
+    cont.add(image("Head", 0, 0, LIST_W, SECTION, 1, IMG + "section"),
+             bordered("Shine", 0, 0, LIST_W, SECTION, 3, B_SECTION_HEAD),
+             label("Title", 6, 0, title_w + 4, SECTION, 3, sec["title"], "Menu_Section", C_TEXT), c, arrow,
+             fill("EdgeB", 0, "rs1", "f0", 1, 15, C_EDGE))
+    tags_at(cont, 6 + title_w, 0, SECTION, sec.get("tags"))
+    return cont, c
+
+
+lists = {}          # (page id, open section id or None) -> its scroll panel
+sections = {}       # (page id, section id) -> the open section's parts
+openers, closers = [], []
+for page in DATA["pages"]:
+    pid = page["id"]
+    secs = page["sections"]
+    heights = [section_height(sec) for sec in secs]
+    closed = scroll_panel(f"List_{pid}", page is DATA["pages"][0], len(secs) * SECTION)
+    lists[(pid, None)] = closed.parent
+    for k, sec in enumerate(secs):
+        cont, c = section_header(sec, k, k * SECTION)
+        closed.add(cont)
+        openers.append((c, pid, sec["id"]))
+    for k, sec in enumerate(secs):
+        bh = heights[k]
+        content_h = len(secs) * SECTION + bh
+        panel = scroll_panel(f"List_{short(pid)}_{short(sec['id'])}", False, content_h)
+        lists[(pid, sec["id"])] = panel.parent
+        # while a popover is open, a click anywhere else in the list only closes it (it covers the whole Content)
+        catch = click("Catch", 0, 0, LIST_W, "f0", 40, f"{popup.name}_clear", pressed=False, visible=False)
+        panel.add(catch)
+        menu.page, menu.page_catch, menu.content_h = panel, catch, max(content_h, LIST_H)
+        for j, other in enumerate(secs):
+            if j == k:
+                continue
+            cont, c = section_header(other, j, j * SECTION + (bh if j > k else 0))
+            panel.add(cont)
+            openers.append((c, pid, other["id"]))
         top = k * SECTION
-        cont = box(f"Sec_{sec['id']}", 0, top, LIST_W, SECTION, 10 + k)
-        body = box("Body", 0, SECTION, LIST_W, 0, 1, visible=False, PaintBackground=1, BGColor_Override=C_SECTION)
-        # rows
+        cont, c = section_header(sec, k, top, bh)
+        closers.append((c, pid))
+        body = box("Body", 0, SECTION, LIST_W, bh, 1, PaintBackground=1, BGColor_Override=C_SECTION)
+        body.add(grid_lines("Backdrop", 0, 0, LIST_W, bh, 0, "section", 72, right=4))
         menu.origin = (0, top + SECTION)
-        y = 0
-        rows = []
-        # first pass for the section's height (popovers need its bottom), second for real
-        sizes = []
-        for g in sec["groups"]:
-            if g.get("title"):
-                y += ROW
-            for s in g["settings"]:
-                y += {"tiles": ROW + -(-len(s.get("options", [])) // 3) * 72,
-                      "grid": -(-len(s.get("options", [])) // s.get("columns", 2)) * ROW}.get(s.get("control"), None) or (
-                     ROW + 10 if s["type"] == "slider" else
-                     ROW * 2 if s.get("control") == "buttons" and len(s["options"]) > 2 and
-                     len(s["label"]) * 6 + len(s.get("tags", [])) * 46 > 60 else ROW)
-        body_h = y + 4
-        menu.section = (top, top + SECTION + body_h)
+        menu.section = (top, top + SECTION + bh)
         y = 0
         for g in sec["groups"]:
             if g.get("title"):
@@ -429,24 +555,8 @@ for page in DATA["pages"]:
                 row, h = build_row(s["id"], s, LIST_W, y, broken)
                 body.add(row)
                 y += h
-        assert y + 4 == body_h, (sec["id"], y + 4, body_h)
-        body.keys["Tall"] = 0
-        body.add(grid_lines("Backdrop", 0, 0, LIST_W, body_h, 0, "section", 72, right=4))
-        # the header
-        title_w = text_width(sec["title"], "Bold", 23)
-        parts = {
-            "Body": body,
-            "Opener": click("Opener", 0, 0, LIST_W, SECTION, 2, None, IMG + "section_hover"),
-            "Closer": click("Closer", 0, 0, LIST_W, SECTION, 2, None, IMG + "section_hover", visible=False),
-            "ArrowOpen": label("ArrowOpen", LIST_W - 20, 0, 14, SECTION, 4, "6", "Menu_Arrow_Large", "Toggle_Button_Lamp_On",
-                               "center", visible=False),
-            "ArrowClosed": label("ArrowClosed", LIST_W - 20, 0, 14, SECTION, 4, "4", "Menu_Arrow_Large", C_LABEL, "center"),
-        }
-        cont.add(image("Head", 0, 0, LIST_W, SECTION, 1, IMG + "section"), bordered("Shine", 0, 0, LIST_W, SECTION, 3,
-                                                                                    B_SECTION_HEAD),
-                 label("Title", 6, 0, title_w + 4, SECTION, 3, sec["title"], "Menu_Section", C_TEXT), *parts.values(),
-                 fill("EdgeB", 0, "rs1", "f0", 1, 15, C_EDGE))
-        tags_at(cont, 6 + title_w, 0, SECTION, sec.get("tags"))
+        assert y + 4 == bh, (sec["id"], y + 4, bh)
+        cont.add(body)
         if sec.get("hasPreset"):
             # SectionAccordion.svelte: a Reset beside the arrow, only while open
             menu.origin = (0, top)
@@ -454,49 +564,43 @@ for page in DATA["pages"]:
             ctl, shadow = reset_control(menu, f"Reset_{sec['id']}", LIST_W - 20 - rw, 4, "Reset", f"Reset {sec['title']}?",
                                         "Every setting in this section will go back to JumpHUD's defaults. You can't undo "
                                         "this.", f"jh_m_reset_{short(sec['id'])}")
-            holder = box("ResetHolder", 0, 0, LIST_W, SECTION, 6, visible=False)
-            holder.add(shadow, ctl)
-            cont.add(holder)
-            parts["ResetHolder"] = holder
-        lst.add(cont)
-        sections[(pid, sec["id"])] = dict(parts, cont=cont, body_h=body_h, k=k, page=pid, sec=sec)
-    menu.page = None
+            # above the header's click (z 2), or its hover image covers it and takes its clicks
+            ctl.keys["ZPos"], shadow.keys["ZPos"] = 6, 5
+            cont.add(shadow, ctl)
+        panel.add(cont)
+        sections[(pid, sec["id"])] = dict(Body=body, sec=sec)
+    menu.page = menu.page_catch = None
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-# The view file: which page shows and which section is open
+# The view file: which page shows and which section is open (which scroll panel shows)
 # ---------------------------------------------------------------------------------------------------------------------
 def view_changes(pid, open_sid):
     first = DATA["pages"][0]["id"]
     ch = []
+    target = lists[(pid, open_sid)]
+    if target is not lists[(first, None)]:
+        ch += [(lists[(first, None)], "Visible", 0), (target, "Visible", 1)]
     for p in DATA["pages"]:
         shown = p["id"] == pid
         if shown != (p["id"] == first):
             t = tabs[p["id"]]
-            ch += [(lists[p["id"]], "Visible", int(shown)), (child(t, "On"), "Visible", int(shown)),
-                   (child(t, "Text"), "Visible", int(not shown))]
-    if open_sid:
-        o = sections[(pid, open_sid)]
-        for part, visible in (("Body", 1), ("Closer", 1), ("ArrowOpen", 1), ("Opener", 0), ("ArrowClosed", 0),
-                              ("ResetHolder", 1)):
-            if part in o:
-                ch.append((o[part], "Visible", visible))
-        ch += [(o["Body"], "Tall", o["body_h"]), (o["cont"], "Tall", SECTION + o["body_h"])]
-        for (p2, sid2), other in sections.items():
-            if p2 == pid and other["k"] > o["k"]:
-                ch.append((other["cont"], "YPos", other["k"] * SECTION + o["body_h"]))
+            ch += [(child(t, "On"), "Visible", int(shown)), (child(t, "Text"), "Visible", int(not shown))]
     return ch
 
 
+page_alias = {}
 for page in DATA["pages"]:
     pid = page["id"]
-    page_alias = view.value(f"jh_m_view_{pid}", view_changes(pid, None))
-    child(tabs[pid], "Click").keys["Command"] = f"engine {page_alias}; {popup.name}_clear; {RELOAD}"
+    page_alias[pid] = view.value(f"jh_m_view_{pid}", view_changes(pid, None))
+    child(tabs[pid], "Click").keys["Command"] = f"engine {page_alias[pid]}; {popup.name}_clear; {RELOAD}"
     for sec in page["sections"]:
-        o = sections[(pid, sec["id"])]
-        open_alias = view.value(f"jh_m_view_{short(pid)}_{short(sec['id'])}", view_changes(pid, sec["id"]))
-        o["Opener"].keys["Command"] = f"engine {open_alias}; {popup.name}_clear; {RELOAD}"
-        o["Closer"].keys["Command"] = f"engine {page_alias}; {popup.name}_clear; {RELOAD}"
+        sections[(pid, sec["id"])]["open"] = view.value(f"jh_m_view_{short(pid)}_{short(sec['id'])}",
+                                                         view_changes(pid, sec["id"]))
+for c, pid, sid in openers:
+    c.keys["Command"] = f"engine {sections[(pid, sid)]['open']}; {popup.name}_clear; {RELOAD}"
+for c, pid in closers:
+    c.keys["Command"] = f"engine {page_alias[pid]}; {popup.name}_clear; {RELOAD}"
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Speedo swatches show their owner's dynamic colours: each dynamic colour's file also recolours those stripes
@@ -514,7 +618,7 @@ for (pid, sid), o in sections.items():
             if s["type"] != "speedoColor":
                 continue
             row = child(o["Body"], s["id"])
-            pop = child(lists[pid], f"Pop_{s['id']}")
+            pop = picker_of[s["id"]]
             for j, dyn in enumerate(s["dynamicIds"]):
                 stripe = find(row, "Control", f"Stripe{j}")
                 look = find(pop, "Box", "Item_Dynamic", "Swatch", f"Look{j}")
@@ -522,17 +626,20 @@ for (pid, sid), o in sections.items():
                 for alias, changes in log.values.items():
                     value = next((c for c in COLORS if alias == menu.alias(dyn, c[:4].lower())), None)
                     if value and changes:
-                        changes += [(stripe, "BGColor_Override", f"m0re{value}"), (look, "BGColor_Override", f"m0re{value}")]
+                        changes.append((stripe, "BGColor_Override", f"m0re{value}"))
+                        if (look, "BGColor_Override", f"m0re{value}") not in changes:   # settings share a picker
+                            changes.append((look, "BGColor_Override", f"m0re{value}"))
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Reset All and section Resets
 # ---------------------------------------------------------------------------------------------------------------------
-setting_logs = [log for log in LogFile.all if log not in (popup, view, pending)]
+setting_logs = [log for log in LogFile.all if log not in (popup, view, pending, psel)]
 log_of = {sid: logs[menu.alias(sid)] for sid in SETTINGS if menu.alias(sid) in logs}
 reset_lines = []
 # jh_customization_reset first (it also resets things the menu doesn't show), then every setting's default
 reset_all = (["jh_customization_reset"] + [default_command(sid) for sid in SETTINGS if default_command(sid)]
-             + [f"{log.name}_clear" for log in setting_logs] + ["jh_m_pending_on"])
+             + [f"{log.name}_clear" for log in setting_logs] + [f"{f}_clear" for f in word_files.values()]
+             + ["jh_m_pending_on"])
 reset_lines += chain("jh_m_reset_all", reset_all)
 for (pid, sid), o in sections.items():
     if not o["sec"].get("hasPreset"):
@@ -540,7 +647,8 @@ for (pid, sid), o in sections.items():
     ids = [s["id"] for g in o["sec"]["groups"] for s in g["settings"]]
     cmds = ([SA.SECTION_PRESETS[sid]] if sid in SA.SECTION_PRESETS else []) + \
            [default_command(i) for i in ids if default_command(i)] + \
-           [f"{log_of[i].name}_clear" for i in ids if i in log_of] + ["jh_m_pending_on"]
+           [f"{log_of[i].name}_clear" for i in ids if i in log_of] + \
+           [f"{word_files[i]}_clear" for i in ids if i in word_files] + ["jh_m_pending_on"]
     reset_lines += chain(f"jh_m_reset_{short(sid)}", cmds)
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -558,7 +666,7 @@ for name, body in SA.NEW_ALIASES.items():
     else:
         new_lines.append(f'alias {name} "{body}"')
 file_lines = []
-for f in new_files:
+for f in [*new_files, *word_files.values()]:
     file_lines += [f'alias {f}_clear "sixense_clear_bindings; sixense_write_bindings jumphud/{f}.txt"',
                    f'alias {f}_log "con_logfile cfg/jumphud/{f}.txt"']
 
@@ -572,7 +680,7 @@ for f in (HUD / "cfg").rglob("*.cfg"):
     existing |= set(re.findall(r'(?m)^\s*alias\s+"?([\w.]+)"?', f.read_text(encoding="utf-8", errors="replace")))
 clash = [n for n in SA.NEW_ALIASES if n in existing]
 assert not clash, f"NEW_ALIASES already defined in cfg/: {clash}"
-body_lines = new_lines + file_lines + reset_lines
+body_lines = new_lines + file_lines + color_lines + reset_lines
 for log in LogFile.all:
     body_lines += aliases(log)
 defined = existing | set(re.findall(r'(?m)^alias ([\w.]+)', "\n".join(body_lines)))
@@ -686,7 +794,8 @@ write_cfg(HUD / "cfg/jh_settings_menu.cfg", [
     "Exec'd by jh_setup.cfg. Don't edit: change tools/settings_aliases.py or the builder and rebuild.",
     "=" * 100,
 ], ["// Aliases the menu adds: GAP ones over the HUD's own, NEW ones log files nothing reads yet (the feature isn't built)"]
-   + new_lines + file_lines + ["", "// Reset All and the sections' Resets"] + reset_lines + ["", "// The menu's logged files"]
+   + new_lines + file_lines + ["", "// Colour pickers (shared_color)"] + color_lines
+   + ["", "// Reset All and the sections' Resets"] + reset_lines + ["", "// The menu's logged files"]
    + [line for log in LogFile.all for line in aliases(log) + [""]])
 write_hover_textures()
 print(f"{len(LogFile.all)} logged files, {len(_previews)} tile images; {DATA['source']}")

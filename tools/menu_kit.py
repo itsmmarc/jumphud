@@ -56,6 +56,7 @@ C_LABEL = "Button_Panel_Heading"
 C_EDGE = "Toggle_Button_Edge"
 C_LAMP = "Toggle_Button_Lamp_On"
 C_SELECTED = "Toggle_Button_Icon_On"
+C_HOVER_TEXT = "Button_Hover_Text"
 C_SECTION = "Menu_Section_Background"
 C_CONTROL = "Menu_Control"
 C_CHECK_OFF = "Menu_Check_Off"
@@ -282,9 +283,12 @@ def hover_image(kind, size):
     elif kind == "outline":
         name = f"outline_{size[0]}x{size[1]}"
     elif kind == "ring":
-        name = f"{'danger' if size[2] else 'button'}_{size[0]}x{size[1]}"
+        name = f"{'danger' if size[2] else 'button'}_{size[0]}x{size[1]}" + ("" if size[3:4] in ((), (True,)) else "_noface")
     elif kind == "list":
         name = f"list_{size[0]}x{size[1]}" + ("_first" if size[2] else "")
+    elif kind == "sel":
+        w, h, lamp, part = size[:4]
+        name = f"sel_{lamp}_{w}x{h}_{part}" + (f"_bar{size[4]}" if size[4:] else "")
     else:
         name = f"{kind}_{'x'.join(map(str, size)) if isinstance(size, tuple) else size}"
     _hover_textures[name] = (kind, size)
@@ -342,6 +346,8 @@ def write_hover_textures():
                     f"name bar's hover face and lamp; see-through elsewhere")
         elif kind == "list":
             w, h, rows, what = list_texture(*size)
+        elif kind == "sel":
+            w, h, rows, what = selected_texture(*size)
         else:
             units, lamp = lamps[kind]
             w, h = 4, 64
@@ -362,10 +368,12 @@ def rounded_sdf(ux, uy, x0, y0, x1, y1, radius):
     return max(x0 - ux, ux - x1, y0 - uy, uy - y1)
 
 
-def ring_texture(w_u, h_u, danger):
+def ring_texture(w_u, h_u, danger, with_face=True):
     """A standalone key's hover image (hover_image "ring"), drawn on the key's 1080p pixel grid so its lines are crisp
     there: a 2 px outline in the hover edge colour (red if danger), rounded by 2 units, a 1 px highlight inside its top,
-    the hover face and a LAMP-unit lamp (the outline's bottom included), see-through outside the rounded corners."""
+    the hover face and a LAMP-unit lamp (the outline's bottom included), see-through outside the rounded corners.
+    with_face=False leaves the face see-through, for a button that has text: its image is a child panel drawn over its
+    text, so the face is its hover background colour instead (text_click_ring)."""
     face = DANGER_FACE if danger else HOVER_FACE
     edge = DANGER_EDGE if danger else HOVER_EDGE
     lamp = DANGER_LAMP if danger else HOVER_EDGE
@@ -385,6 +393,8 @@ def ring_texture(w_u, h_u, danger):
                     ux, uy = px + (sx + 0.5) / n, py + (sy + 0.5) / n
                     d = rounded_sdf(ux, uy, 0, 0, wp, hp, radius)
                     if d > 0:
+                        continue
+                    if not with_face and d < -line and py < hp - lamp_px and py != line:
                         continue
                     inside += 1
                     if d >= -line:
@@ -406,12 +416,17 @@ def ring_texture(w_u, h_u, danger):
 
 def _pixel_texture(design, wp, hp):
     """A texture for a design drawn on a panel's 1080p pixel grid (wp x hp): at least 1.6 texels a pixel, so filtering
-    at each pixel's centre picks its own colour and 1 px lines stay crisp there."""
+    at each pixel's centre picks its own colour and 1 px lines stay crisp there. A direction it doesn't change in is 4
+    texels (a list item's lamp only changes across, a key face only down), which keeps the files small."""
     w, h = 16, 16
     while w < wp * 1.6 and w < 512:
         w *= 2
     while h < hp * 1.6 and h < 512:
         h *= 2
+    if all(row == design[0] for row in design):
+        h = 4
+    if all(len(set(row)) == 1 for row in design):
+        w = 4
     return w, h, [[design[int((y + 0.5) * hp / h)][int((x + 0.5) * wp / w)] for x in range(w)] for y in range(h)]
 
 
@@ -436,6 +451,95 @@ def list_texture(w_u, h_u, first):
     w, h, rows = _pixel_texture(design, wp, hp)
     return w, h, rows, (f"a list item {w_u} x {h_u} units ({wp} x {hp} px at 1080p), hovered: the hover face, a {LAMP}-unit "
                         f"lamp on the left, a 1 px highlight on row {top} and a 1 px shadow line")
+
+
+LAMP_ON_RGB = (143, 195, 31, 255)        # Toggle_Button_Lamp_On as it shows
+KEY_DOWN = ((22, 23, 18, 255), (35, 36, 30, 255))   # --key-down
+
+
+HOVER_TINT = (139, 194, 32)               # the hotbar's hover gradient (logos/jh/hotbar/hover): the lamp colour,
+HOVER_TINT_ALPHA = 51                     # see-through at the top, 20% at the bottom
+
+
+def selected_texture(w_u, h_u, lamp, part, bar_top=0):
+    """A selected option's face (hover_image "sel"). part: "face" (the sunk gradient and its lamp), "face_only", "lamp"
+    (only the lamp, see-through elsewhere) or "lit" (hovered, like the hotbar's selected toggles: its green gradient,
+    see-through at the top, and the brighter lamp). "lamp" and "lit" are the image of the button that holds the text,
+    since a CExImageButton's image is a child panel drawn over its text. lamp: "bottom_edge" (along a bottom edge line,
+    which covers LAMP_HIDDEN of it, like the hover image "key"), "bottom" (no edge: a glyph cell) or "left" (a list item,
+    drawn on its 1080p pixel grid). bar_top: the units above the selected part that stay see-through (a tile's image or
+    colour, when the button covers the whole tile)."""
+    from vtf import lerp
+    clear = (0, 0, 0, 0)
+    colour = HOVER_EDGE if part == "lit" else LAMP_ON_RGB if part in ("face", "lamp") else None
+
+    def under(t):          # what's under the lamp at t (0 top, 1 bottom of the selected part)
+        if part == "lit":
+            return (*HOVER_TINT, round(HOVER_TINT_ALPHA * t))
+        return clear if part == "lamp" else lerp(KEY_DOWN[0], KEY_DOWN[1], t)
+
+    if lamp == "left":
+        wp, hp = int(w_u * 2.25), int(h_u * 2.25)
+        lamp_px = round(LAMP * 2.25)
+        design = [[colour if colour and px < lamp_px else under(py / hp) for px in range(wp)] for py in range(hp)]
+        w, h, rows = _pixel_texture(design, wp, hp)
+    else:
+        units = LAMP + LAMP_HIDDEN if lamp == "bottom_edge" else LAMP
+        w, h = 4, 128 if bar_top else 64
+        lamp_px = round(units / h_u * h)
+        top_px = round(bar_top / h_u * h)
+        rows = [[clear] * w if y < top_px else [colour] * w if colour and y >= h - lamp_px else
+                [under((y - top_px) / max(h - 1 - lamp_px - top_px, 1))] * w for y in range(h)]
+    return w, h, rows, f"a selected option {w_u} x {h_u} units ({lamp} lamp" + (f", {bar_top} clear above" if bar_top else "") + f"): {part}"
+
+
+def selected_button(name, x, y, w, h, z, text, font, lamp, visible=True, align="center", inset=0, command="", size=None,
+                    bar=None, **kw):
+    """A selected option: a box holding its face (the sunk gradient with the lamp drawn in) and a button over it with its
+    text, the inner shadow as its border, and while hovered the hotbar's selected-toggle hover: a green gradient, a
+    brighter lamp and the hover text colour. command: what clicking it does (closing its popover; nothing in a strip). It
+    takes the mouse, so the option under it doesn't light up. The box's .text is the button (whose LabelText a log can
+    change).
+    bar: (bar_y, bar_h) for a tile, whose name bar is the selected part: the button covers the whole tile, so hovering its
+    image or colour lights it too. Its text is moved down to the bar's middle (TextInsetY), and the inner shadow is a
+    panel on the bar."""
+    sw, sh = size or (w, h)            # its size in units, when w and h are f values
+    tw = sw if lamp == "left" else 0
+    # A list item's lamp is above its inner shadow and a key's below it (the button's border, drawn over its image)
+    left = lamp == "left"
+    by, bh = bar or (0, sh)
+    # the button's top: 0 or 1, whichever puts the bar's middle a whole number of units below the button's
+    top = (sh % 2) if bar else 0
+    face = hover_image("sel", (tw, bh, lamp, "face_only" if left else "face"))
+    lit = hover_image("sel", (tw, sh - top, lamp, "lit") + ((by - top,) if bar else ()))
+    rest = hover_image("sel", (tw, sh, lamp, "lamp")) if left else BLANK
+    cmd = f"engine {command}; {RELOAD}" if command else ""
+    hover_text = C_HOVER_TEXT
+    own_shadow = left or bar
+    b = Panel("Click", "CExImageButton", 0, top, "f0", f"f{top}" if top else "f0", 2, Font=font, LabelText=vgui_text(text),
+              TextAlignment=align,
+              Command=cmd, ActionSignalLevel="AUTO", Sound_Depressed="", PaintBackground=0, PaintBorder=1,
+              FGColor=hover_text if FORCE_HOVER else C_SELECTED,
+              DefaultFGColor_Override=hover_text if FORCE_HOVER else C_SELECTED,
+              ArmedFGColor_Override=hover_text, DepressedFGColor_Override=hover_text, SelectedFGColor_Override=hover_text,
+              DefaultBGColor_Override="Blank", ArmedBGColor_Override="Blank", DepressedBGColor_Override="Blank",
+              SelectedBGColor_Override="Blank", image_drawcolor="255 255 255 255", image_armedcolor="255 255 255 255",
+              image_default=lit if FORCE_HOVER else rest, image_armed=lit, image_selected=lit,
+              **({} if own_shadow else dict(border_default=B_SUNKEN, border_armed=B_SUNKEN, border_selected=B_SUNKEN)))
+    if inset or bar:
+        b.keys.update(Use_Proportional_Insets=1, TextInsetX=inset)
+    if bar:
+        b.keys["TextInsetY"] = (by + bh // 2) - (sh + top) // 2
+        assert (2 * by + bh) - (sh + top) == 2 * b.keys["TextInsetY"], (bar, sh)
+    b.add(Panel("SubImage", "ImagePanel", 0, 0, "f0", "f0", -1, MouseInputEnabled=0, ScaleImage=1, ProportionalToParent=1))
+    k = box(name, x, y, w, h, z, visible=visible, **kw)
+    k.add(image("Face", 0, by, "f0", bh, 0, face) if bar else image("Face", 0, 0, "f0", "f0", 0, face), b)
+    if left:
+        k.add(bordered("Shadow", 0, 0, "f0", "f0", 1, B_SUNKEN))
+    elif bar:
+        k.add(bordered("Shadow", 0, by, "f0", bh, 1, B_SUNKEN))
+    k.text = b
+    return k
 
 
 def list_dividers(x, y, w, count, z, pitch=ITEM):
@@ -608,14 +712,9 @@ def key(name, x, y, w, h, z, text, command, font="Menu_Option", selected=False, 
             round_bg = None
     k.add(c, key_text("Text", F, F, 11, text, font, C_TEXT, align, inset))
     if kind == "option":
-        on = box("On", 0, 0, F, F, 12, visible=selected)
-        # flush with the key's bottom (rs1), so it's the same distance above the bottom edge in every row: LAMP + 1
-        # units, the bottom edge line covers about 1 (2 px at 1080p)
-        lamp = (fill("Lamp", 0, "rs1", F, LAMP + 1, 2, C_LAMP) if "B" in edges
-                else fill("Lamp", 0, h - LAMP, F, LAMP, 2, C_LAMP))
-        on.add(image("Face", 0, 0, F, F, 1, IMG + "key_down"), lamp,
-               bordered("Shadow", 0, 0, F, F, 3, B_SUNKEN), key_text("Text", F, F, 4, text, font, C_SELECTED, align, inset))
-        k.add(on)
+        # the selected look: one button (selected()), which takes the mouse so the key under it doesn't light up
+        k.add(selected_button("On", 0, 0, F, F, 12, text, font, "bottom_edge" if "B" in edges else "bottom", visible=selected,
+                       align=align, inset=inset, size=(w, h)))
     if kind == "option":
         k.add(bordered("Edge", 0, 0, F, F, 13, B_EDGES[edges]))
     if round_bg:
@@ -630,18 +729,17 @@ def raised_edge(raised, z=7):
     return bordered("Raise", 0, 0, "f0", "f0", z, raised), bordered("Edge", 0, 0, "f0", "f0", z + 1, B_EDGE)
 
 
-def list_item(name, x, y, w, h, z, text, command, selected=False, inset=5, first=False):
+def list_item(name, x, y, w, h, z, text, command, selected=False, inset=5, first=False, close=""):
     """An item in a popover's list (the mockup's .menu-item, as in its save/tele lists): the menu's dark background, the
     hover face with a dim lamp on the left while hovered (list_texture), and while selected sunk in with a lit lamp and
-    the selected text colour. first: the list's first item (no divider above it, see list_dividers)."""
+    the selected text colour. first: the list's first item (no divider above it, see list_dividers). close: the command
+    that closes its popover (clicking the selected item)."""
     k = box(name, x, y, w, h, z)
     c = click("Click", 0, 0, w, h, 1, command, hover_image("list", (w, h, first)))
     k.add(fill("Bg", 0, 0, w, h, 0, C_MENU), c, label("Text", 0, 0, w, h, 2, text, "Menu_Item", C_TEXT, "west", inset))
-    on = box("On", 0, 0, w, h, 3, visible=selected, MouseInputEnabled=0)
-    on.add(image("Face", 0, 0, w, h, 1, IMG + "key_down"), bordered("Shadow", 0, 0, w, h, 2, B_SUNKEN),
-           fill("Lamp", 0, 0, LAMP, h, 3, C_LAMP),
-           label("Text", 0, 0, w, h, 4, text, "Menu_Item", C_SELECTED, "west", inset))
-    return k.add(on)
+    # the selected look (selected()): clicking it closes its popover
+    return k.add(selected_button("On", 0, 0, w, h, 3, text, "Menu_Item", "left", visible=selected, align="west", inset=inset,
+                          command=close))
 
 
 def tracks(count, size):
@@ -751,16 +849,27 @@ def write_res(path, root_children, header):
     Path(path).write_bytes(("\r\n".join(lines) + "\r\n").encode("utf-8"))
 
 
+# Keys left out when they have TF2's own default (Panel::ApplySettings): visible, enabled and mouse input default to on,
+# and a missing zpos leaves the panel's (0, and the menu's logged files never change one). FieldName isn't read: a
+# block's panel is found, or created and named, by the block's name (BuildGroup::ApplySettings). Every click reloads
+# the whole file, so a smaller one updates faster (tools/time_menu_reload.py).
+DEFAULT_KEYS = {("Visible", "1"), ("Enabled", "1"), ("MouseInputEnabled", "1"), ("ZPos", "0")}
+
+
 def _write_panel(p, depth, lines):
-    pad = "    " * depth
+    """Writes a block compactly: tab indents and one tab between a key and its value (the files are megabytes, mostly
+    padding, and TF2 rereads them on every click), without keys at their default."""
+    pad = "\t" * depth
     lines.append(f'{pad}"{p.name}"')
     lines.append(f"{pad}{{")
     for k, v in p.keys.items():
         if v == "AUTO":
             v = p.signal_level()
+        if k == "FieldName" or (k, str(v)) in DEFAULT_KEYS:
+            continue
         values = v if isinstance(v, list) else [(v, None)]
         for value, condition in values:
-            line = f'{pad}    "{k}"'.ljust(len(pad) + 34) + f'"{value}"'
+            line = f'{pad}\t"{k}"\t"{value}"'
             lines.append(line + (f" {condition}" if condition else ""))
     for c in p.children:
         _write_panel(c, depth + 1, lines)

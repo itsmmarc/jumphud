@@ -177,5 +177,7 @@ write_cfg(HUD / "cfg/jh_settings_test.cfg", [
 ], body)
 # the hotbar's slot lists (resource/ui/mainmenu_hotbar.res, hand-written) use the same list hover images
 hover_image("list", (39, 16, True)), hover_image("list", (39, 16, False))
+# and their Selected marker's text button: its lamp at rest, and lit (hovered) like selected_button's
+hover_image("sel", (39, 16, "left", "lamp")), hover_image("sel", (39, 16, "left", "lit"))
 write_hover_textures()
 print(f"{len(LogFile.all)} logged files, columns end at {HEADER + end_a} and {HEADER + end_b} of {H}")

@@ -149,7 +149,7 @@ def main():
     for bg, arc, small in (("section", "edge", False), ("section", "control", False), ("section", "lamp", False),
                            ("popover", "edge", False), ("popover", "lamp", False), ("header", "edge", False),
                            ("section", "edge", True), ("section", "control", True), ("section", "lamp_edge", False),
-                           ("popover", "lamp_edge", False), ("section", "none", True)):
+                           ("popover", "lamp_edge", False), ("section", "none", True), ("popover", "none", False)):
         name = f"{bg}_{arc}" + ("_small" if small else "")
         if arc == "lamp_edge":  # a selected tile: lit frame on top, the edge below its lamp
             arc_rgb, extra = arcs["lamp"], {"arc_bottom": arcs["edge"]}

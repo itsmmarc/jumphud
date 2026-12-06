@@ -6,7 +6,7 @@
 # whose borders draw the thin highlight and outline lines over it), then its labels with mouse input off (a click
 # button's hover image would cover its own text), then the On layer (selected look), which takes the mouse so a selected
 # key doesn't light up, then edges and rounded-corner masks.
-from menu_kit import (settings_block, B_BAR, B_BAR_SHADE, B_RAISED, B_BUTTON_DOWN, B_EDGE, B_EDGES, B_LIT_RAISED,
+from menu_kit import (settings_block, selected_button, C_HOVER_TEXT, FORCE_HOVER, B_BAR, B_BAR_SHADE, B_RAISED, B_BUTTON_DOWN, B_EDGE, B_EDGES, B_LIT_RAISED,
                       B_LINE_TOP, B_PANELS_SHADOW, B_POPOVER_SHADOW, B_SUNKEN, B_SWATCH, B_SWATCH_OPEN,
                       B_SWATCH_SMALL, B_TILE, B_TILE_ON, C_CHECK_OFF, C_CONTROL, C_DANGER, C_EDGE, C_LABEL, C_LAMP,
                       C_LIT_TEXT, C_MENU, C_POPOVER, C_SECTION, C_SELECTED, C_TEXT, CHECK,
@@ -211,7 +211,7 @@ def grid(menu, name, text, w, y, options, default, columns=2):
     return row, height + 4
 
 
-def _tile(name, x, y, w, h, z, text, font, bar_h, bg, command, selected, top=None, extra_on=()):
+def _tile(name, x, y, w, h, z, text, font, bar_h, bg, command, is_selected, top=None):
     """A radio tile (SettingRow's Tiles, PickerOptions' colours): top (its image or colour), a raised name bar, a thin
     frame, and an On layer (selected: a lit frame, the bar sunk in with a lamp). Hovering lights the frame dimly and gives
     the bar the hover face and lamp. bg: the background for its rounded corners. Returns (tile, click, on)."""
@@ -219,10 +219,10 @@ def _tile(name, x, y, w, h, z, text, font, bar_h, bg, command, selected, top=Non
     t = box(name, x, y, w, h, z)
     # the hover image has the frame's hover colour, rounded, so the frame and corners are below the click
     c = click("Click", 0, 0, w, h, 10, command, hover_image("bar", (w, h, bar[1], bar_h)))
-    on = box("On", 0, 0, w, h, 12, visible=selected)
-    on.add(image("Bar", *bar, 1, IMG + "key_down"), bordered("Shadow", *bar, 2, B_SUNKEN),
-           lamp_bar("Lamp", bar[2], bar_h, 3, *bar[:2]), *extra_on,
-           label("Text", *bar, 5, text, font, C_SELECTED, "center"),
+    on = box("On", 0, 0, w, h, 12, visible=is_selected)
+    # the bar sunk in with its lamp and text (selected_button over the whole tile, so hovering the top lights it too),
+    # then the lit frame
+    on.add(selected_button("Bar", 0, 0, w, h, 1, text, font, "bottom_edge", bar=(bar[1], bar_h)),
            bordered("Frame", 0, 0, w, h, 6, B_TILE_ON), rounded(w, h, 7, bg, "Lamp_Edge"))
     if top is not None:
         t.add(top)
@@ -294,9 +294,10 @@ def _control_key(name, x, y, w, h, command=None, danger=False):
     return k, opened, c
 
 
-def _color_grid(b, top, selected, picks):
+def _color_grid(b, top, chosen, picks, close):
     """The 20 colours as small radio tiles, 5 a row (PickerOptions.svelte). One Selected layer is pinned to the chosen
-    tile, so picking a colour only logs the pin and the name. picks(colour) gives a tile's command."""
+    tile, so picking a colour only logs the pin and the name. picks(colour) gives a tile's command; clicking the chosen
+    one runs close (closes the picker)."""
     th = COLOR_SWATCH_H + COLOR_BAR_H
     for i, colour in enumerate(COLORS):
         x, y = 3 + (i % 5) * (COLOR_TILE_W + 2), top + (i // 5) * (th + 2)
@@ -304,14 +305,17 @@ def _color_grid(b, top, selected, picks):
                         picks(colour), False, fill("Swatch", 0, 0, COLOR_TILE_W, COLOR_SWATCH_H, 1, f"m0re{colour}"))
         t.children = [p for p in t.children if p.name != "On"]  # one Selected layer is shared instead
         b.add(t)
-    bar = (0, COLOR_SWATCH_H, COLOR_TILE_W, COLOR_BAR_H)
-    sel = box("Selected", 0, 0, COLOR_TILE_W, th, 5, visible=selected is not None, MouseInputEnabled=1,
-              Pin_To_Sibling=f"Tile_{selected or COLORS[0]}", Pin_Corner_To_Sibling="PIN_TOPLEFT",
+    sel = box("Selected", 0, 0, COLOR_TILE_W, th, 5, visible=chosen is not None, MouseInputEnabled=1,
+              Pin_To_Sibling=f"Tile_{chosen or COLORS[0]}", Pin_Corner_To_Sibling="PIN_TOPLEFT",
               Pin_To_Sibling_Corner="PIN_TOPLEFT")
-    name_label = label("Name", *bar, 5, selected or COLORS[0], "Menu_Option", C_SELECTED, "center")
-    sel.add(image("Bar", *bar, 1, IMG + "key_down"), bordered("Shadow", *bar, 2, B_SUNKEN),
-            lamp_bar("Lamp", bar[2], COLOR_BAR_H, 3, *bar[:2]), name_label,
-            bordered("Frame", 0, 0, COLOR_TILE_W, th, 6, B_TILE_ON), rounded(COLOR_TILE_W, th, 7, "Popover", "Lamp_Edge"))
+    # the bar (selected_button: sunk, lamp, name) over the whole tile, so hovering the colour lights it too; clicking
+    # anywhere on the chosen tile closes the picker
+    name_bar = selected_button("Name", 0, 0, COLOR_TILE_W, th, 5, chosen or COLORS[0], "Menu_Option", "bottom_edge",
+                               command=close, bar=(COLOR_SWATCH_H, COLOR_BAR_H))
+    name_label = name_bar.text
+    sel.add(name_bar,
+            bordered("Frame", 0, 0, COLOR_TILE_W, th, 6, B_TILE_ON),
+            rounded(COLOR_TILE_W, th, 7, "Popover", "Lamp_Edge"))
     b.add(sel)
     return sel, name_label, 4 * th + 3 * 2
 
@@ -332,30 +336,9 @@ def _swatch(extra, default_look, dynamic):
     return sw.add(bordered("Edge", 0, 0, 22, 12, 3, B_SWATCH_SMALL))
 
 
-def _extras_list(menu, b, bw, name, extras, default, default_look, dynamic, pick_alias):
-    """List items above a picker's colours (Default, Rainbow, Disabled; Dynamic and Rainbow for a speedo), a heading and a
-    line, inset 3 like the mockup's. Returns (items, the colour grid's top)."""
-    items = {}
-    for i, extra in enumerate(extras):
-        k = list_item(f"Item_{extra}", 3, 3 + i * ITEM, bw - 6, ITEM, 1, extra,
-                      menu.act(name, extra, pick_alias(extra), close=True),
-                      selected=extra == default, inset=32, first=i == 0)
-        k.add(_swatch(extra, default_look, dynamic))
-        items[extra] = k
-        b.add(k)
-    b.add(*list_dividers(3, 3, bw - 6, len(extras), 5))
-    line_y = 3 + len(extras) * ITEM + 16
-    b.add(label("Heading", 5, line_y - 16, bw - 10, 16, 1, "Static" if dynamic else "Colors", "Menu_Option", C_LABEL,
-                "south-west"),
-          bordered("Line", 3, line_y, bw - 6, 2, 1, B_LINE_TOP))
-    return items, line_y + 3
-
-
-def color(menu, name, text, w, y, default="White", extras=(), default_look="m0reWhite", dynamic=None):
-    """A colour control and its picker (SettingRow's colour rows, SpeedoColorRow). extras go above the colours as list
-    items (Default, Rainbow, Disabled; Dynamic and Rainbow for a speedo). dynamic: the 3 colours a speedo's Dynamic
-    stripes show."""
-    log = LogFile(menu.alias(name))
+def color_row(name, text, w, y, default="White", extras=(), dynamic=None):
+    """A colour control's row (SettingRow's colour rows, SpeedoColorRow), without its picker. Returns (row, its click
+    (no command yet), the control's Open layer, look(value): the changes that show value on the control)."""
     x = w - RIGHT - SWATCH_W
     row = box(name, 0, y, w, ROW, 1)
     ctl = box("Control", x, 2, SWATCH_W, 20, 2)
@@ -376,43 +359,79 @@ def color(menu, name, text, w, y, default="White", extras=(), default_look="m0re
     opened.add(bordered("Edge", 0, 0, SWATCH_W, 20, 1, B_SWATCH_OPEN), rounded(SWATCH_W, 20, 2, "Section", "Lamp"))
     ctl.add(colour, rainbow, *word_labels.values(), *stripes, bordered("Edge", 0, 0, SWATCH_W, 20, 6, B_SWATCH),
             rounded(SWATCH_W, 20, 7, "Section", "Control"), opened)
-
-    # the picker, right-aligned under the control: list items, a heading, then the colours
-    bw = 5 * COLOR_TILE_W + 4 * 2 + 6
-    th = COLOR_SWATCH_H + COLOR_BAR_H
-    grid_top = 3 + len(extras) * ITEM + 16 + 3 if extras else 3
-    bh = grid_top + 4 * th + 3 * 2 + 3
-    ox, oy = menu.origin
-    b, open_alias = menu.popover(name, ox + x + SWATCH_W - bw, oy + y + 22, bw, bh, opened)
     # The click is 1 unit bigger all round, so its hover outline is outside the control, like the mockup's outline
-    row.add(_label(text, w, z=1), ctl,
-            click("Click", x - 1, 1, SWATCH_W + 2, 22, 10, open_alias, hover_image("outline", (SWATCH_W + 2, 22)),
-                  pressed=False))
+    c = click("Click", x - 1, 1, SWATCH_W + 2, 22, 10, None, hover_image("outline", (SWATCH_W + 2, 22)), pressed=False)
+    row.add(_label(text, w, z=1), ctl, c)
 
-    def pick_alias(value):
-        return menu.alias(name, value[:4].lower())   # 4 letters: Grey and Green
-
-    items = {}
-    if extras:
-        items, grid_top = _extras_list(menu, b, bw, name, extras, default, default_look, dynamic, pick_alias)
-    sel, sel_name, _ = _color_grid(b, grid_top, default if default in COLORS else None,
-                                   lambda c: menu.act(name, c, pick_alias(c), close=True))
-
-    # what each choice logs: the control's look, the picker's selected item or tile
     def look(value):
         changes = [(colour, "Visible", int(value in COLORS)), (rainbow, "Visible", int(value == "Rainbow"))]
         if value in COLORS:
             changes.append((colour, "BGColor_Override", f"m0re{value}"))
         changes += [(lbl, "Visible", int(value == wd)) for wd, lbl in word_labels.items()]
         changes += [(s, "Visible", int(value == "Dynamic")) for s in stripes]
-        changes += [(child(items[e], "On"), "Visible", int(value == e)) for e in extras]
+        return changes
+
+    return row, c, opened, look
+
+
+def picker_size(extras):
+    """A colour picker's (width, height): list items for extras, a heading and a line, then the 20 colours."""
+    bw = 5 * COLOR_TILE_W + 4 * 2 + 6
+    th = COLOR_SWATCH_H + COLOR_BAR_H
+    grid_top = 3 + len(extras) * ITEM + 16 + 3 if extras else 3
+    return bw, grid_top + 4 * th + 3 * 2 + 3
+
+
+def color_picker(menu, b, extras, default_look, dynamic, picks, close, chosen, name=None):
+    """A colour picker's content in its popover Box b (PickerOptions.svelte): extras as list items, then the colours.
+    picks(value): an item's or tile's command; close: clicking the chosen one. chosen: the value shown as picked in the
+    .res. Returns selection(value): the changes that show value as picked."""
+    bw, _ = picker_size(extras)
+    items, grid_top = {}, 3
+    if extras:
+        for i, extra in enumerate(extras):
+            k = list_item(f"Item_{extra}", 3, 3 + i * ITEM, bw - 6, ITEM, 1, extra, picks(extra),
+                          selected=extra == chosen, inset=32, first=i == 0, close=close)
+            k.add(_swatch(extra, default_look, dynamic))
+            items[extra] = k
+            b.add(k)
+        b.add(*list_dividers(3, 3, bw - 6, len(extras), 5))
+        line_y = 3 + len(extras) * ITEM + 16
+        b.add(label("Heading", 5, line_y - 16, bw - 10, 16, 1, "Static" if dynamic else "Colors", "Menu_Option", C_LABEL,
+                    "south-west"),
+              bordered("Line", 3, line_y, bw - 6, 2, 1, B_LINE_TOP))
+        grid_top = line_y + 3
+    sel, sel_name, _ = _color_grid(b, grid_top, chosen if chosen in COLORS else None, picks, close)
+
+    def selection(value):
+        changes = [(child(items[e], "On"), "Visible", int(value == e)) for e in extras]
         changes.append((sel, "Visible", int(value in COLORS)))
         if value in COLORS:
             changes += [(sel, "Pin_To_Sibling", f"Tile_{value}"), (sel_name, "LabelText", value)]
         return changes
 
+    return selection
+
+
+def color(menu, name, text, w, y, default="White", extras=(), default_look="m0reWhite", dynamic=None):
+    """A colour control and its own picker (the test bed's). extras go above the colours as list items (Default,
+    Rainbow, Disabled; Dynamic and Rainbow for a speedo). dynamic: the 3 colours a speedo's Dynamic stripes show. The
+    HUD Settings menu shares pickers instead (build_settings_menu.py, shared_color)."""
+    log = LogFile(menu.alias(name))
+    row, c, opened, look = color_row(name, text, w, y, default, extras, dynamic)
+    x = w - RIGHT - SWATCH_W
+    bw, bh = picker_size(extras)
+    ox, oy = menu.origin
+    b, open_alias = menu.popover(name, ox + x + SWATCH_W - bw, oy + y + 22, bw, bh, opened)
+    c.keys["Command"] = f"engine {open_alias}; jh_reload_keepmenu"
+
+    def pick_alias(value):
+        return menu.alias(name, value[:4].lower())   # 4 letters: Grey and Green
+
+    selection = color_picker(menu, b, extras, default_look, dynamic,
+                             lambda v: menu.act(name, v, pick_alias(v), close=True), f"{menu.popup.name}_clear", default)
     for value in [*extras, *COLORS]:
-        log.value(pick_alias(value), [] if value == default else look(value))
+        log.value(pick_alias(value), [] if value == default else look(value) + selection(value))
     return row, ROW
 
 
@@ -439,19 +458,25 @@ def dropdown(menu, name, text, w, y, options, default, fonts=None, max_rows=None
     scrolls = len(options) > shown
     iw = lw - 2 - (6 if scrolls else 0)     # room for the scroll bar
     items = [list_item(f"Item{i}", 0 if scrolls else 1, i * ITEM if scrolls else 1 + i * ITEM, iw, ITEM, 1, o, None,
-                       selected=o == default, first=i == 0) for i, o in enumerate(options)]
+                       selected=o == default, first=i == 0, close=f"{menu.popup.name}_clear")
+             for i, o in enumerate(options)]
     if fonts:
         for k, o in zip(items, options):
             f = font_of(o)
             child(k, "Text").keys["Font"] = f
-            child(child(k, "On"), "Text").keys["Font"] = f
+            child(k, "On").text.keys["Font"] = f
             k.add(label("Digits", 0, 0, iw, ITEM, 6, "0123456789", f, C_LABEL, "east", 5))
     dividers = list_dividers(0 if scrolls else 1, 0 if scrolls else 1, iw, len(options), 5)
     if scrolls:
-        sp = Panel("Scroll", "CExScrollingEditablePanel", 1, 1, lw - 2, shown * ITEM, 1, PaintBackground=0)
+        sp = Panel("Scroll", "CExScrollingEditablePanel", 1, 1, lw - 2, shown * ITEM, 1, PaintBackground=0,
+                   restrict_width=0)
+        # the items are in one box with no YPos, so a hud_reloadscheme doesn't put them back at the top while the
+        # scroll bar stays where it was (see build_settings_menu.scroll_panel)
+        content = box("Content", 0, 0, lw - 2, len(options) * ITEM, 1)
+        del content.keys["YPos"]
+        content.add(*items, *dividers)
         sp.add(settings_block("ScrollBar", XPos="rs1", YPos=0, Wide=6, Tall="f0", ZPos=1000, nobuttons=1,
-                              ProportionalToParent=1),
-               *items, *dividers)
+                              ProportionalToParent=1), content)
         b.add(sp)
     else:
         b.add(*items, *dividers)
@@ -484,12 +509,11 @@ def glyphs(menu, name, text, w, y, options, default, font="Crosshair_Size_18", c
         b.add(key(f"Cell{i}", cx, cy, GLYPH_CELL, GLYPH_CELL, 1, g, menu.act(name, g, menu.alias(name, f"o{i}"), close=True),
                   font=font, kind="glyph"))
     d = options.index(default)
-    sel = box("Selected", 0, 0, GLYPH_CELL, GLYPH_CELL, 5, MouseInputEnabled=1, Pin_To_Sibling=f"Cell{d}",
-              Pin_Corner_To_Sibling="PIN_TOPLEFT", Pin_To_Sibling_Corner="PIN_TOPLEFT")
-    sel_glyph = label("Text", 0, 0, GLYPH_CELL, GLYPH_CELL, 4, default, font, C_SELECTED, "center")
-    sel.add(image("Face", 0, 0, GLYPH_CELL, GLYPH_CELL, 1, IMG + "key_down"),
-            bordered("Shadow", 0, 0, GLYPH_CELL, GLYPH_CELL, 2, B_SUNKEN),
-            lamp_bar("Lamp", GLYPH_CELL, GLYPH_CELL, 3, edge=False), sel_glyph)
+    # one selected() button pinned to the chosen cell: clicking it closes the picker
+    sel = selected_button("Selected", 0, 0, GLYPH_CELL, GLYPH_CELL, 5, default, font, "bottom",
+                   command=f"{menu.popup.name}_clear", Pin_To_Sibling=f"Cell{d}", Pin_Corner_To_Sibling="PIN_TOPLEFT",
+                   Pin_To_Sibling_Corner="PIN_TOPLEFT")
+    sel_glyph = sel.text
     b.add(sel)
     for i, g in enumerate(options):
         log.value(menu.alias(name, f"o{i}"), [] if i == d else
@@ -521,6 +545,14 @@ def linux_stripe(always=False):
     return fill("Linux", 6, 0, 2, ROW, 20, C_DANGER, visible=visible)
 
 
+def text_click(c, text, font, colour, hover_colour):
+    """Gives a click area its own text (instead of a label above it), so the text can change colour while hovered."""
+    c.keys.update(LabelText=text, Font=font, TextAlignment="center", FGColor=colour, DefaultFGColor_Override=colour,
+                  ArmedFGColor_Override=hover_colour, DepressedFGColor_Override=hover_colour,
+                  SelectedFGColor_Override=hover_colour)
+    return c
+
+
 def reset_control(menu, name, x, y, text, title, message, reset_command, bw=None):
     """A Reset key (h 20, red on hover) and its confirm dialog (ResetButton.svelte), the dialog right-aligned under it. x, y:
     the key in its parent, which is at menu.origin. Returns (key, its shadow). The dialog is laid out like the mockup's: 8
@@ -538,11 +570,18 @@ def reset_control(menu, name, x, y, text, title, message, reset_command, bw=None
     ctl.add(key_text("Text", bw, 20, 13, text, "Menu_Option", C_TEXT))
     half = (dw - 16 - 4) // 2
     confirm = box("Confirm", 8 + half + 4, btn_y, half, btn_h, 2)
+    # Its text is the click's own, so it can turn white on hover. A button's image draws over its text, so the hover
+    # image is only the outline, lamp and highlight, the red face is its hover background (flat, its gradient's middle),
+    # and a mask above rounds that background's corners.
+    c = text_click(click("Click", 0, 0, half, btn_h, 10, menu.act(name, None, reset_command, close=True),
+                         hover_image("ring", (half, btn_h, True, False)), down=B_BUTTON_DOWN),
+                   "Reset", "Menu_Button", C_LIT_TEXT, C_HOVER_TEXT)
+    c.keys.update(ArmedBGColor_Override="Menu_Danger_Face", DepressedBGColor_Override="Menu_Danger_Face",
+                  SelectedBGColor_Override="Menu_Danger_Face")
+    if FORCE_HOVER:
+        c.keys.update(DefaultBGColor_Override="Menu_Danger_Face", DefaultFGColor_Override=C_HOVER_TEXT)
     confirm.add(image("Face", 0, 0, half, btn_h, 1, IMG + "lit"), *raised_edge(B_LIT_RAISED),
-                rounded(half, btn_h, 9, "Popover"),
-                click("Click", 0, 0, half, btn_h, 10, menu.act(name, None, reset_command, close=True),
-                      hover_image("ring", (half, btn_h, True)), down=B_BUTTON_DOWN),
-                key_text("Text", half, btn_h, 11, "Reset", "Menu_Button", C_LIT_TEXT))
+                rounded(half, btn_h, 9, "Popover"), c, rounded(half, btn_h, 11, "Popover", "None", name="Corners"))
     # the labels are a little taller than the mockup's lines, since a TF2 font's tall is 1.31 x its size
     b.add(label("Title", 8, 7, dw - 16, title_h + 2, 1, title, "Menu_Group", C_TEXT),
           label("Message", 8, msg_y - 1, dw - 16, msg_h + 2, 1, message, "Menu_Item", C_LABEL, "north-west", wrap=1),

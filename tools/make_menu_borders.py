@@ -110,9 +110,10 @@ B += image_border("Menu_Key_Shadow", "a raised button's soft shadow, on a panel 
                   "logos/jh/settings/shadow_key", 32, 3)
 ROUNDS = [("Section", "Edge", False), ("Section", "Control", False), ("Section", "Lamp", False), ("Popover", "Edge", False),
           ("Popover", "Lamp", False), ("Header", "Edge", False), ("Section", "Edge", True), ("Section", "Control", True),
-          ("Section", "Lamp_Edge", False), ("Popover", "Lamp_Edge", False), ("Section", "None", True)]
+          ("Section", "Lamp_Edge", False), ("Popover", "Lamp_Edge", False), ("Section", "None", True),
+          ("Popover", "None", False)]
 ARC_WORDS = {"Lamp_Edge": "its edge lamp-coloured at the top and edge-coloured at the bottom (a selected tile)",
-             "None": "with no edge of its own (a checkbox, whose ring is a font glyph)"}
+             "None": "with no edge of its own (over a control that draws its own: a checkbox glyph, a hover outline)"}
 for bg, arc, small in ROUNDS:
     name = f"Menu_Round_{bg}_{arc}" + ("_Small" if small else "")
     edge = ARC_WORDS.get(arc, f"its edge in the {arc.lower()} colour")

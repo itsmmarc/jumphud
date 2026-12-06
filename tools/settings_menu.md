@@ -42,23 +42,61 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
   `short()` in the builder). It holds which option the menu shows as picked; empty means the mockup's default. Picking
   an option runs the HUD's alias, that file's alias, `jh_m_pending_on` (lights Apply Changes) and `jh_m_pop_clear`.
   Cvar rows (CvarToggleCheckButton, CvarSlider) show the real value and don't light Apply Changes.
-- **The view.** `jh_m_view` holds the page and the open section. A page is a `CExScrollingEditablePanel`. Hidden
-  children count towards its scroll height (tested in-game), so a closed section is only its 28-unit header, and an open
-  one logs its height and moves the sections below it.
-- **Popovers** share `jh_m_pop`, so only one is open. Row popovers are inside the page, so they scroll with their row. A
-  closed one sits at the page's top with no height, and opening it logs its position. They open down unless that goes
+- **The view.** `jh_m_view` holds the page and the open section, by showing one scroll panel
+  (`CExScrollingEditablePanel`): each page has one with every section closed and one per open section, so a panel's
+  content never moves. Everything in a panel is in one `Content` box with **no `YPos`**: a `hud_reloadscheme` (every
+  click) puts each panel back where its .res says, but the scroll bar keeps its value, so content placed directly in
+  the panel jumped to the top while the bar stayed scrolled (and later scrolled above the top or not far enough). A
+  panel whose block has no `YPos` keeps its position (`Panel::ApplySettings`). The scroll height is the `Content`'s
+  height, at least the list's (so a short section doesn't scroll, and its popovers have room below it). `restrict_width 0`, or TF2 narrows every child by the scroll bar's width, shown or not
+  (`CExScrollingEditablePanel::PerformLayout`, `tf_controls.cpp`). Each panel keeps its own scroll position. The font
+  list's scroll panel works the same way.
+- **Popovers** share `jh_m_pop`, so only one is open. Row popovers are inside their panel's `Content`, so they scroll
+  with their row. A closed one is hidden at the top, and opening it logs its position. They open down unless that goes
   past the section's end or the menu's bottom (scrolled to the top), and up only if they fit in the section, like the
-  mockup's Popover.svelte. Clicking anything in the menu or the dimmed screen closes one. Clicking empty list space
-  doesn't.
+  mockup's Popover.svelte. The `Content` clips them, and logging a taller one while a popover is open doesn't work (TF2
+  kept the grown scroll height after it closed), so one that would go past the `Content`'s end opens up if it fits
+  above its control, or else sits at the end. While one is open, two `Catch` areas show: one covering the panel's whole
+  content (under the popover) and one over the rest of the menu (under the lists), so a click anywhere else only closes
+  it. Clicking the picked option, colour or glyph closes it too.
+- **Selected options** are `selected_button()`: the face with the lamp drawn in, and a button holding the text with the
+  inner shadow as its border. While hovered it looks like the hotbar's selected toggles: their green gradient (the lamp
+  colour, clear at the top, 20% at the bottom), a brighter lamp and `Button_Hover_Text`. A CExImageButton draws its
+  image over its own text, so a button with text can only have see-through images; a list item's lamp is in that image,
+  so it stays above the shadow. On a tile the button covers the whole tile (its text moved down to the name bar with
+  `TextInsetY`), so hovering the image or colour lights it too.
+- **Colour pickers are shared**: one per kind of picker in each list (its extras, a speedo's dynamic colours, the
+  Default swatch's look), 13 for 33 colour settings. Opening one runs `jh_m_<id>_b` (points the picker's commands,
+  `jh_m_c<k>_<colour>`, at this setting's `jh_m_<id>_p_<colour>`), its open alias (position), the picked item for the
+  default (`jh_m_c<k>s_<colour>`, logs `jh_m_psel`), then `exec jumphud/jh_m_<id>_o.txt`: picking a colour writes the
+  name of the alias for its real value there, so after a restart the picker still shows it. Empty means the default.
 - **Speedo swatches** show their owner's dynamic colours: each dynamic colour's file also recolours those stripes.
 - **Reset All** runs `jh_customization_reset`, then every setting's default command (cvars included), then clears every
   `jh_m_*` file. A section's Reset runs its HUD preset, its settings' defaults, and clears their files.
-- **Apply Changes** runs `jh_reloadkeymaterials` and clears `jh_m_pending`. Startup clears `jh_m_pending` and `jh_m_pop`.
+- **Apply Changes** runs `jh_reloadkeymaterials`, clears `jh_m_pending` and closes the menu. Startup clears `jh_m_pending` and `jh_m_pop`.
+
+## Textures
+
+`tools/vtf.py` picks the format: DXT1 for the tiles' previews (photos look the same), BGR888 for other opaque textures
+and BGRA8888 with alpha. DXT1 was checked on every menu texture: the dark gradients banded and shifted hue, and the
+rounded-corner masks went blocky, so they stay uncompressed. Pixel-grid textures that don't change in one direction are
+4 texels that way.
+
+## Panel counts and click time
+
+`python tools/count_panels.py` lists the panels each row and popover type makes, to find what's worth merging.
+
+Every click runs `hud_reloadscheme`, which rereads and reapplies the whole HUD, this menu included. `python
+tools/time_menu_reload.py` times a click over RCON with the menu open (switching tabs, so the HUD doesn't change).
+Measured at 1080p on 2026-12-06: about 1.15 s a click; 0.6 s with an empty menu file, so about half is the rest of the
+HUD. `menu_kit._write_panel` writes the .res compactly (tab indents, no padding between keys and values) and leaves out
+keys at TF2's default (`DEFAULT_KEYS`) and `FieldName`, which TF2 doesn't read: 11.9 MB down to 3.9 MB, and a click
+down to about 0.96 s.
 
 ## Known limits
 
 - The menu shows the mockup's defaults until a setting is picked in it. It can't read the HUD's current files, so a
   player who changed settings in the old menu sees defaults here until they pick again.
-- The page reserves the scroll bar's 4 units on the right even when it doesn't scroll, so section headers stop 4 units
-  short of the preview column.
+- Opening a section shows its panel where it was last scrolled (the top, the first time). TF2 can't set a panel's
+  scroll position.
 - The preview column is a placeholder (the live HUD preview is a later step).

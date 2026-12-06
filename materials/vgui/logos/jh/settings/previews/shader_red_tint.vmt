@@ -1,4 +1,4 @@
-// HUD Settings menu: the Red Tint tile of shader (made by tools/build_settings_menu.py from the mockup's previews). Stretched; the tile scales it back.
+// HUD Settings menu: the Red Tint tile of shader (made by tools/build_settings_menu.py from the mockup's previews). Stretched; the tile scales it back. DXT1, since photos look the same compressed.
 "UnlitGeneric"
 {
 	"$basetexture" "vgui/logos/jh/settings/previews/shader_red_tint"
