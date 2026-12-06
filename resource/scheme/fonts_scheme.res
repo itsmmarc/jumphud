@@ -1891,7 +1891,7 @@
                 "antialias"     "1"
             }
         }
-        "Menu_Check"                 // a checkbox's layers: tick "a", box "b", ring "c", top shadow "i". JH Menu Glyphs: tall is the em size
+        "Menu_Check"                 // a checkbox's layers: tick "a", box "n", ring "c", top shadow "i". JH Menu Glyphs: tall is the em size
         {
             "1"
             {
@@ -1901,7 +1901,7 @@
                 "antialias"     "1"
             }
         }
-        "Menu_Check_Glow"            // a ticked checkbox's glow rings ("e" to "h", 1 to 4 units out), in a 22-unit cell around the 14-unit box
+        "Menu_Check_Glow"            // a ticked checkbox's glow rings ("o", "p", "q", "h", 1 to 4 units out), in a 22-unit cell around the 14-unit box
         {
             "1"
             {
@@ -1965,15 +1965,14 @@
                 "antialias"     "1"
             }
         }
-        "MarlettSmall"
+        "MarlettSmall"               // a "smallcheckimage" check box's font: the box is drawn from "g", "e", "f" and "b", and its "g" sets how far in the text starts. In JH Menu Glyphs those are empty 1 em cells, so the settings menu's cvar checkboxes start their text exactly 14 units in at any resolution with nothing drawn before it (Marlett's "g" doesn't scale in whole units). Its "6" stands in for Marlett's (compstats' sort arrow)
         {
             "1"
             {
-                "name"          "Marlett"
-                "Tall"          "14"
+                "name"          "JH Menu Glyphs"
+                "tall"          "14"
                 "weight"        "0"
-                "symbol"        "1"
-                "range"         "0x0000 0x007F"
+                "antialias"     "1"
             }
         }
         "MenuMainTitle"

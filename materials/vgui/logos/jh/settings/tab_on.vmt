@@ -1,4 +1,4 @@
-// HUD Settings menu: the current tab's glow, shining up from its lamp. Scaled over the header.
+// HUD Settings menu: the current tab's glow and lamp (made by tools/build_settings_menu.py).
 "UnlitGeneric"
 {
 	"$basetexture" "vgui/logos/jh/settings/tab_on"

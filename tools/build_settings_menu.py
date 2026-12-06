@@ -223,7 +223,7 @@ for page in DATA["pages"]:
     t = box(f"Tab_{page['id']}", tab_x, 0, tw, HEADER, 3)
     is_first = page is DATA["pages"][0]
     on = box("On", 0, 0, tw, HEADER, 2, visible=is_first, MouseInputEnabled=0)
-    on.add(image("Glow", 0, 0, tw, HEADER, 1, IMG + "tab_on"), fill("Lamp", 0, "rs1", "f0", LAMP + 1, 2, C_LAMP),
+    on.add(image("Glow", 0, 0, tw, HEADER, 1, IMG + "tab_on"),  # its lamp is in the image, like tab_hover's
            label("Text", 0, 0, tw, HEADER, 3, page["title"], "Menu_Tab_Bold", C_SELECTED, "center"))
     c = click("Click", 0, 0, tw, HEADER, 1, None, IMG + "tab_hover")
     t.add(c, label("Text", 0, 0, tw, HEADER, 2, page["title"], "Menu_Tab", C_TEXT, "center", visible=not is_first), on)
@@ -743,7 +743,7 @@ def write_fonts():
 def write_textures():
     # a tab's hover: the header's gradient lit green towards the bottom, and a dim lamp (themes.css .menu-tab:hover),
     # opaque since TF2 blends in linear light; drawn on the tab's 1080p pixel grid
-    hp = int(HEADER * 2.25)
+    hp = hp_tab = int(HEADER * 2.25)
     top, bottom = (56, 58, 48, 255), (43, 44, 37, 255)   # the header's gradient
     green = (143, 195, 31)
     lamp = round(LAMP * 2.25)
@@ -759,6 +759,13 @@ def write_textures():
     th = 128
     texture("tab_hover", 4, th, [[rows[int((y + 0.5) * hp / th)]] * 4 for y in range(th)],
             "HUD Settings menu: a hovered page tab (made by tools/build_settings_menu.py).")
+    # The current tab: darker at the top, lit green at the bottom, and its lamp in the same rows as the hover's. Both
+    # images stretch over the same tab, so the lamps line up at any resolution; a whole-unit lamp panel didn't (at
+    # 1440p it was 9 px against the hover image's 8)
+    rows = [(*menu_kit.LAMP_ON_RGB[:3], 255) if py >= hp_tab - 2 - lamp else lerp((0, 0, 0, 64), (*green, 51), py / (hp_tab - 1))
+            for py in range(hp_tab)]
+    texture("tab_on", 4, th, [[rows[int((y + 0.5) * hp_tab / th)]] * 4 for y in range(th)],
+            "HUD Settings menu: the current tab's glow and lamp (made by tools/build_settings_menu.py).")
     # Apply Changes while lit and hovered: the brighter lit gradient, a 1 px highlight, a 1 px shadow line
     ap = 36 * 2.25
     hp = int(ap)

@@ -61,11 +61,11 @@ def _label(text, w, y=0, h=ROW, z=11):
 # all line up (an image and a glyph can land a pixel apart). All are below the row's click, whose hover image draws the
 # hover ring over them. Unticked: a dark box, its top shadow, a light ring. Ticked: the lit face (a box and 4 bands of
 # its gradient), a dark ring, the tick, and a glow round it (4 rings that stack, so it fades out).
-CHECK_OFF = [("Fill", "b", C_CHECK_OFF), ("Shadow", "i", "Menu_Check_Shadow"), ("Ring", "c", C_CONTROL)]
-CHECK_ON = [("Lit", "b", "Menu_Check_Lit"), ("Lit1", "j", "Menu_Check_Lit1"), ("Lit2", "k", "Menu_Check_Lit2"),
+CHECK_OFF = [("Fill", "n", C_CHECK_OFF), ("Shadow", "i", "Menu_Check_Shadow"), ("Ring", "c", C_CONTROL)]
+CHECK_ON = [("Lit", "n", "Menu_Check_Lit"), ("Lit1", "j", "Menu_Check_Lit1"), ("Lit2", "k", "Menu_Check_Lit2"),
             ("Lit3", "l", "Menu_Check_Lit3"), ("Lit4", "m", "Menu_Check_Lit4"), ("Ring", "c", C_EDGE),
             ("Tick", "a", C_LIT_TEXT)]
-CHECK_GLOW = [("Glow1", "e", "Menu_Check_Glow1"), ("Glow2", "f", "Menu_Check_Glow2"), ("Glow3", "g", "Menu_Check_Glow3"),
+CHECK_GLOW = [("Glow1", "o", "Menu_Check_Glow1"), ("Glow2", "p", "Menu_Check_Glow2"), ("Glow3", "q", "Menu_Check_Glow3"),
               ("Glow4", "h", "Menu_Check_Glow4")]
 
 
@@ -110,23 +110,23 @@ def toggle(menu, name, text, w, y, default=False, log=None):
 
 def cvar_toggle(menu, name, text, w, y, cvar):
     """A cvar toggle. It has the logged checkbox's layers, but each one that changes is a CvarToggleCheckButton, which
-    draws its glyph as text coloured by whether the cvar is on, so it always shows the real value. They're shifted left
-    inside a panel the size of their glyph's cell, which clips off their own check boxes. The row's click just toggles
+    draws its glyph as text coloured by whether the cvar is on, so it always shows the real value. They're right-aligned
+    in a panel the size of their glyph's cell, which clips off their own check boxes. The row's click just toggles
     the cvar, so it doesn't need a reload."""
     row = box(name, 0, y, w, ROW, 1)
     x = w - RIGHT - CHECK
 
-    def layer(lname, z, glyph, font, size, off, on, split=True):
-        # The text starts 64 px in at 1080p, which no whole number of units is (28 is 63 px, 29 is 65), so it's two
-        # shifts: a wrapper 6 units (13 px) left, the button 23 more (51 px). Measured with tools/compare_hover.py
-        b = Panel(lname, "CvarToggleCheckButton", -23, 0, 23 + 6 + size, size, 1,
-                  MouseInputEnabled=0, cvar_name=cvar, Font=font, LabelText=glyph, PaintBackground=0, FGColor=off,
-                  defaultFgColor_override=off, armedFgColor_override=off, selectedFgColor_override=on,
-                  depressedFgColor_override=on)
-        if not split:  # the glow's cell is bigger than the box, so a pixel either way doesn't show
-            b.keys.update(XPos=-29, ZPos=z, Wide=29 + size)
-            return b
-        return box(lname + "_At", -6, 0, 6 + size, size, z, MouseInputEnabled=0).add(b)
+    def layer(lname, z, glyph, font, size, off, on):
+        # The text starts after the button's own check box: the letter "g" in the scheme's Marlett, then 6 px
+        # (CHECK_INSET, CheckButton.cpp), always west (CheckButton::ApplySchemeSettings). With Marlett that's 64 px at
+        # 1080p and 83 at 1440p, no whole number of units, so a fixed shift only lined up at 1080p. smallcheckimage
+        # uses MarlettSmall instead, which fonts_scheme.res makes JH Menu Glyphs at 14 (its "g" is one CHECK cell),
+        # and textinsetx is in pixels (without use_proportional_insets), so -6 cancels the inset: the text starts
+        # exactly CHECK units in at any resolution
+        return Panel(lname, "CvarToggleCheckButton", -CHECK, 0, CHECK + size, size, z,
+                     MouseInputEnabled=0, cvar_name=cvar, smallcheckimage=1, textinsetx=-6, Font=font, LabelText=glyph,
+                     PaintBackground=0, FGColor=off, defaultFgColor_override=off, armedFgColor_override=off,
+                     selectedFgColor_override=on, depressedFgColor_override=on)
 
     # a layer is drawn in one state's colour and see-through in the other
     off = box("Check_Off", x, 5, CHECK, CHECK, 3, MouseInputEnabled=0)
@@ -138,7 +138,7 @@ def cvar_toggle(menu, name, text, w, y, cvar):
     # below the box: snapped to whole pixels, the glow's rings land a pixel right of and below the box's, so above it
     # they'd lighten its ring's right and bottom lines
     glow = box("Check_Glow", x - 4, 1, CHECK + 8, CHECK + 8, 2, MouseInputEnabled=0)
-    glow.add(*[layer(n, i + 1, g, "Menu_Check_Glow", CHECK + 8, "Blank", c, split=False)
+    glow.add(*[layer(n, i + 1, g, "Menu_Check_Glow", CHECK + 8, "Blank", c)
                for i, (n, g, c) in enumerate(CHECK_GLOW)])
     # One click for both states, so its hover image has no glow: a ticked box loses its glow while hovered
     row.add(click("Click", 0, 0, w, ROW, 10, f"toggle {cvar}", hover_image("row", (w, x, 5, False)), reload=False),

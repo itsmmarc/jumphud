@@ -100,9 +100,7 @@ def main():
     for name, (top, bottom, comment) in GRADIENTS.items():
         texture(name, 4, 64, vertical(hex_rgba(top), hex_rgba(bottom)), f"HUD Settings menu: {comment}. A vertical gradient, scaled.")
 
-    # The current tab: darker at the top, lit green at the bottom, over the header
-    texture("tab_on", 4, 64, vertical((0, 0, 0, 64), (*LAMP, 51)),
-            "HUD Settings menu: the current tab's glow, shining up from its lamp. Scaled over the header.")
+    # The current tab (tab_on) is made by build_settings_menu.py, with its lamp drawn in the same rows as tab_hover's
     # A toggle row's hover: the open section's colour, brightening to the mockup's green tint on the right, near the
     # checkbox. Opaque (worked out over Menu_Section_Background), because TF2 blends see-through colours in linear light,
     # which made a see-through tint much stronger than the mockup's. The row's label and checkbox draw above it.

@@ -151,10 +151,17 @@ def glow_ring(k):
     return draw
 
 
+def empty(pen):
+    pass
+
+
 def main():
-    glyphs = {"a": tick, "r": cross, "6": down, "4": right, "b": check_fill, "c": check_ring, "i": check_shadow,
-              "e": glow_ring(1), "f": glow_ring(2), "g": glow_ring(3), "h": glow_ring(4),
-              "j": lit_band(0), "k": lit_band(1), "l": lit_band(2), "m": lit_band(3)}
+    # b, e, f and g are left empty (1 em wide, no ink): a CheckButton draws its own check box from them in
+    # MarlettSmall, which fonts_scheme.res makes this font, so a cvar checkbox's own box is there but draws nothing
+    glyphs = {"a": tick, "r": cross, "6": down, "4": right, "n": check_fill, "c": check_ring, "i": check_shadow,
+              "o": glow_ring(1), "p": glow_ring(2), "q": glow_ring(3), "h": glow_ring(4),
+              "j": lit_band(0), "k": lit_band(1), "l": lit_band(2), "m": lit_band(3),
+              "b": empty, "e": empty, "f": empty, "g": empty}
     names = [".notdef", "space"] + [f"g_{c}" for c in glyphs]
     fb = FontBuilder(1000, isTTF=True)
     fb.setupGlyphOrder(names)
