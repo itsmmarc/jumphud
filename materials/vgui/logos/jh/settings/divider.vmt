@@ -1,0 +1,10 @@
+// HUD Settings menu and hotbar: the 1 px line between list items, the popover's colour. In a 1-unit panel.
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/settings/divider"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

@@ -1,0 +1,10 @@
+// HUD Settings menu: a ticked checkbox's soft green glow, around a 14-unit box in a 22-unit panel.
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/settings/check_glow"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

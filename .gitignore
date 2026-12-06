@@ -1,3 +1,5 @@
 sound.cache
 .wiki/
 tools/__pycache__/
+.claude/
+.vscode/

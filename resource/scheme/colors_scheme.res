@@ -9,31 +9,67 @@
         "ScrollBar"                                     "255 255 255 50"
         "CustomizationOptionBG"                         "104 101 100 255"
         // Tile buttons and toggle buttons (the mockups' Dev Keys theme; first used by the main menu hotbar)
-        "Button_Panel_Background"                       "31 32 27 255"      // panel behind a button grid, under the tile texture
-        "Button_Panel_Heading"                          "181 183 165 255"
-        "Button_Icon"                                   "230 229 215 255"   // icon on a button with no on/off state
-        "Button_Hover_Text"                             "236 235 221 255"   // click button text while hovered or pressed
+        // TF2 draws a flat colour (a fill, a border line, text) as if it were gamma 2.2 and shows it with the sRGB curve, so dark
+        // colours come out darker: 31 shows as 25, 40 as 35. Textures aren't affected. Opaque colours here are raised to make up
+        // for it, and each comment gives the colour that shows (the mockup's). Work them out with tools/menu_kit.py vgui_color().
+        "Button_Panel_Background"                       "36 37 33 255"      // shows 31 32 27: panel behind a button grid, under the tile texture
+        "Button_Panel_Heading"                          "180 182 164 255"   // shows 181 183 165: a heading or a setting's label
+        "Button_Icon"                                   "229 228 214 255"   // shows 230 229 215: icon on a button with no on/off state
+        "Button_Hover_Text"                             "235 234 220 255"   // shows 236 235 221: click button text while hovered or pressed
         "Button_Press_Background"                       "0 0 0 120"         // click button background while pressed
-        "Button_Panel_Divider"                          "69 71 60 255"      // line between a panel's groups
-        "Button_Popover_Background"                     "42 43 36 255"      // behind a dropdown's list
-        "Toggle_Button_Edge"                            "17 18 14 255"      // grid edges between and around the buttons
-        "Toggle_Button_Off"                             "56 58 48 255"      // button face, off
-        "Toggle_Button_On"                              "35 36 30 255"      // button face, on (pressed in)
-        "Toggle_Button_Bevel"                           "102 104 94 255"    // top highlight, opaque since TF2 blends in linear light
+        "Button_Panel_Divider"                          "71 73 62 255"      // shows 69 71 60: line between a panel's groups
+        "Button_Popover_Background"                     "46 47 41 255"      // shows 42 43 36: behind a dropdown's list
+        "Toggle_Button_Edge"                            "24 25 22 255"      // shows 17 18 14: grid edges between and around the buttons
+        "Toggle_Button_Off"                             "59 61 51 255"      // shows 56 58 48: button face, off
+        "Toggle_Button_On"                              "40 41 35 255"      // shows 35 36 30: button face, on (pressed in)
+        "Toggle_Button_On1"                             "30 31 27 255"      // shows 24 25 20: a cvar toggle's pressed face, band 1 of 4 from the top (the key_down gradient)
+        "Toggle_Button_On2"                             "33 34 29 255"      // shows 27 28 23: a cvar toggle's pressed face, band 2 of 4 from the top (the key_down gradient)
+        "Toggle_Button_On3"                             "35 36 32 255"      // shows 30 31 26: a cvar toggle's pressed face, band 3 of 4 from the top (the key_down gradient)
+        "Toggle_Button_On4"                             "38 39 35 255"      // shows 33 34 29: a cvar toggle's pressed face, band 4 of 4 from the top (the key_down gradient)
+        "Toggle_Button_Bevel"                           "102 104 94 255"    // shows 102 104 94: a key's top highlight: the mockup's white 16% over the key, opaque since TF2 blends in linear light
         "Toggle_Button_Shine"                           "255 255 255 7"     // soft glow on an off button
         "Toggle_Button_Shadow"                          "0 0 0 230"         // inner shadow on an on button
-        "Toggle_Button_Lamp_Off"                        "39 41 34 255"
-        "Toggle_Button_Lamp_On"                         "143 195 31 255"
+        "Toggle_Button_Lamp_Off"                        "43 45 39 255"      // shows 39 41 34: an unlit lamp
+        "Toggle_Button_Lamp_On"                         "142 194 36 255"    // shows 143 195 31: a lit lamp, a selected tile's frame
         "Toggle_Button_Icon_Off"                        "230 229 215 102"
-        "Toggle_Button_Icon_On"                         "179 217 95 255"
+        "Toggle_Button_Icon_On"                         "178 216 95 255"    // shows 179 217 95: selected text
         // Settings menus in the same style (first used by the HUD Settings menu). They also use the colours above:
         // Button_Panel_Background (menu), Button_Popover_Background (popover), Button_Panel_Divider (line), Button_Icon (text),
         // Button_Panel_Heading (label), Toggle_Button_Edge (edge), Toggle_Button_Lamp_On (lamp), Toggle_Button_Icon_On (selected text)
-        "Menu_Section_Background"                       "40 41 34 255"      // an open section, behind its settings
-        "Menu_Control"                                  "140 143 125 255"   // an unticked checkbox's outline, a tag's outline
-        "Menu_Check_Off"                                "22 23 18 255"      // inside an unticked checkbox
-        "Menu_Lit_Text"                                 "23 26 13 255"      // text and ticks on a lit key
-        "Menu_Danger"                                   "224 112 95 255"    // the Linux stripe
+        "Menu_Section_Background"                       "44 45 39 255"      // shows 40 41 34: an open section, behind its settings
+        "Menu_Control"                                  "139 142 124 255"   // shows 140 143 125: an unticked checkbox's outline, a colour control's outline, a tag's outline
+        "Menu_Check_Off"                                "28 29 25 255"      // shows 22 23 18: inside an unticked checkbox
+        "Menu_Lit_Text"                                 "29 32 21 255"      // shows 23 26 13: text and ticks on a lit key
+        "Menu_Check_Shadow"                             "0 0 0 110"         // an unticked checkbox's top inner shadow (the mockup's --sunken)
+        "Menu_Check_Lit"                                "144 185 62 255"    // shows 145 186 60: a ticked checkbox's face (--lit), under its bands
+        "Menu_Check_Lit1"                               "157 198 74 255"    // shows 158 199 72: its bands, top to bottom: steps of the gradient
+        "Menu_Check_Lit2"                               "149 189 66 255"    // shows 150 190 64
+        "Menu_Check_Lit3"                               "139 180 59 255"    // shows 140 181 56
+        "Menu_Check_Lit4"                               "131 171 51 255"    // shows 132 172 48
+        "Menu_Check_Glow1"                              "142 194 36 8"      // a ticked checkbox's glow, ring 1 (nearest) to 4: they stack, so it fades out
+        "Menu_Check_Glow2"                              "142 194 36 6"
+        "Menu_Check_Glow3"                              "142 194 36 3"
+        "Menu_Check_Glow4"                              "142 194 36 2"
+        "Menu_Danger"                                   "223 111 95 255"    // shows 224 112 95: the Linux stripe, a danger key's hover outline
+        // Thin border lines (borders_scheme.res). Highlights and shadows are worked out over what they're drawn on, since TF2
+        // blends see-through colours in linear light
+        "Menu_Key_Dark"                                 "43 45 39 255"      // shows 39 41 34: a key's bottom shadow line: black 30% over the key
+        "Menu_Hover_Bevel"                              "108 111 98 255"    // shows 108 111 98: a hovered key's top highlight
+        "Menu_Hover_Edge"                               "168 213 75 255"    // shows 169 214 74: a hovered button's or colour control's outline
+        "Menu_Danger_Bevel"                             "115 97 89 255"     // shows 116 97 89: a hovered danger key's top highlight
+        "Menu_Tile_Hover"                               "93 123 30 255"     // shows 93 124 24: a hovered tile's frame: the lamp at 60% over the edge
+        "Menu_Lit_Bevel"                                "199 223 147 255"   // shows 200 224 148: a lit key's top highlight: white 40%
+        "Menu_Lit_Dark"                                 "89 117 36 255"     // shows 89 118 31: a lit key's bottom shadow line
+        "Menu_Header_Shine"                             "77 79 71 255"      // shows 76 78 69: the menu header's top highlight: white 10%
+        "Menu_Section_Shine"                            "71 73 64 255"      // shows 69 71 62: a section header's top highlight: white 8%
+        "Menu_Grid_Frame_Dark"                          "29 30 26 255"      // shows 23 24 19: the gaps between the menu's background tiles: a dark line,
+        "Menu_Grid_Frame_Light"                         "46 47 42 255"      // shows 42 43 38: then a light one
+        "Menu_Grid_Section_Dark"                        "37 38 33 255"      // shows 32 33 27: the same, fainter, on an open section's larger tiles
+        "Menu_Grid_Section_Light"                       "49 50 44 255"      // shows 45 46 40:
+        "Menu_Swatch_Shine"                             "255 255 255 70"    // a colour control's top highlight, over any colour
+        "Menu_Swatch_Shade"                             "0 0 0 60"          // its bottom shading, a line each
+        "Menu_Swatch_Shade2"                            "0 0 0 35"
+        "Menu_Swatch_Shade3"                            "0 0 0 15"
         // ==================================================================================
         // COLOR CUSTOMIZATION
         // ==================================================================================

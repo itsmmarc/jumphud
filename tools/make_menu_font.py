@@ -3,7 +3,8 @@
 # can switch between the two. A font, not images, because a CvarToggleCheckButton can only draw its tick as text.
 # Usage, from the HUD root: python tools/make_menu_font.py
 #
-# The cell is 1 em tall (ascent 800 + descent 200), so a scheme font's tall is its em size, and each glyph's ink is
+# The cell is 1 em tall (ascent 806 + descent 194, so at 1080p's 31 px checkbox the baseline is on a whole pixel and the
+# box's edges are crisp; 800 + 200 put them 0.2 px off), so a scheme font's tall is its em size, and each glyph's ink is
 # centred in its 1 em wide cell around y = 300, the middle of the cell.
 import math
 from pathlib import Path
@@ -14,6 +15,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 HUD = Path(__file__).resolve().parent.parent
 OUT = HUD / "resource/scheme/fonts/jh_menu_glyphs.ttf"
 STROKE = 90  # the mockup's ✓ and ✕ are thin
+ASCENT, DESCENT = 806, 194
 
 
 def bar(pen, x1, y1, x2, y2, width=STROKE):
@@ -46,20 +48,113 @@ def tick(pen):
 
 
 def cross(pen):
-    bar(pen, 230, 30, 770, 570)
-    bar(pen, 230, 570, 770, 30)
+    # the mockup's close cross is bold (font-bold ✕), so its strokes are thicker than the tick's
+    bar(pen, 230, 30, 770, 570, 120)
+    bar(pen, 230, 570, 770, 30, 120)
 
 
+# The mockup's ▼ and ▶ are nearly equilateral: 0.6 em across and 0.52 em along the point
 def down(pen):
-    polygon(pen, [(220, 450), (780, 450), (500, 150)])
+    polygon(pen, [(200, 560), (800, 560), (500, 40)])
 
 
 def right(pen):
-    polygon(pen, [(330, 20), (330, 580), (750, 300)])
+    polygon(pen, [(240, 0), (240, 600), (760, 300)])
+
+
+# Checkbox layers. Checkboxes are drawn from these, so a CvarToggleCheckButton (which can only colour text by its cvar)
+# looks the same as a logged checkbox: rounded corners and thin lines, which TF2's border lines (1.5 px at 1080p) can't
+# draw. The box fills the cell of a 14-tall font (Menu_Check: 1 unit is 1000 / 14); the glow rings are in the cell of a
+# 22-tall font (Menu_Check_Glow), around a 14-unit box in its middle.
+BOX_RADIUS = 1.5  # units, like the mockup's checkbox
+RING = 1 / 2.25   # units: 1 px at 1080p, like the mockup's 1 px outline
+
+
+def rounded_rect(x0, y0, x1, y1, r, steps=8):
+    """The corners of a rounded rectangle, anticlockwise from the bottom right corner's arc."""
+    points = []
+    for cx, cy, start in ((x1 - r, y0 + r, -90), (x1 - r, y1 - r, 0), (x0 + r, y1 - r, 90), (x0 + r, y0 + r, 180)):
+        for i in range(steps + 1):
+            a = math.radians(start + 90 * i / steps)
+            points.append((round(cx + r * math.cos(a)), round(cy + r * math.sin(a))))
+    return points
+
+
+def contour(pen, points, clockwise):
+    area = sum(x1 * y2 - x2 * y1 for (x1, y1), (x2, y2) in zip(points, points[1:] + points[:1]))
+    if (area < 0) != clockwise:
+        points = points[::-1]
+    pen.moveTo(points[0])
+    for p in points[1:]:
+        pen.lineTo(p)
+    pen.closePath()
+
+
+def box_cell(units):
+    """The 14-unit box in a cell `units` tall, in font units: (x0, y0, x1, y1, one unit)."""
+    u = 1000 / units
+    m = (units - 14) / 2 * u
+    return m, -DESCENT + m, 1000 - m, ASCENT - m, u
+
+
+def check_fill(pen):
+    # half a ring inside the box, so its anti-aliased edge is under the ring and none of its colour shows outside it
+    x0, y0, x1, y1, u = box_cell(14)
+    t = RING / 2 * u
+    contour(pen, rounded_rect(x0 + t, y0 + t, x1 - t, y1 - t, (BOX_RADIUS - RING / 2) * u), True)
+
+
+def check_ring(pen):
+    x0, y0, x1, y1, u = box_cell(14)
+    t = RING * u
+    contour(pen, rounded_rect(x0, y0, x1, y1, BOX_RADIUS * u), True)
+    contour(pen, rounded_rect(x0 + t, y0 + t, x1 - t, y1 - t, (BOX_RADIUS - RING) * u), False)
+
+
+def check_shadow(pen):
+    # the mockup's --sunken (inset 0 1 3 black 60%) is darkest along the top: a 1.5-unit band inside the ring, with the
+    # top corners rounded
+    x0, y0, x1, y1, u = box_cell(14)
+    t, r = RING * u, (BOX_RADIUS - RING) * u
+    top = y1 - t
+    arc = [p for p in rounded_rect(x0 + t, y0 + t, x1 - t, top, r) if p[1] > top - r - 1]
+    contour(pen, arc + [(round(x0 + t), round(top - 1.5 * u)), (round(x1 - t), round(top - 1.5 * u))], True)
+
+
+def lit_band(n):
+    """The ticked box's face is the full box ("b") in the middle colour with 4 bands over it ("j" top to "m" bottom),
+    a step each of the mockup's --lit gradient. Each overlaps the next a little, so no seam shows between them."""
+    def draw(pen):
+        x0, y0, x1, y1, u = box_cell(14)
+        t = RING / 2 * u  # inside the ring, like check_fill
+        x0, y0, x1, y1 = x0 + t, y0 + t, x1 - t, y1 - t
+        r, step, overlap = (BOX_RADIUS - RING / 2) * u, (y1 - y0) / 4, 15
+        top, bottom = y1 - n * step, y1 - (n + 1) * step
+        pts = rounded_rect(x0, y0, x1, y1, r)
+        if n == 0:  # the top corners
+            contour(pen, [p for p in pts if p[1] > y1 - r - 1] + [(round(x0), round(bottom - overlap)),
+                                                                  (round(x1), round(bottom - overlap))], True)
+        elif n == 3:  # the bottom corners
+            contour(pen, [p for p in pts if p[1] < y0 + r + 1] + [(round(x1), round(top)), (round(x0), round(top))],
+                    True)
+        else:
+            contour(pen, [(round(x0), round(top)), (round(x1), round(top)), (round(x1), round(bottom - overlap)),
+                          (round(x0), round(bottom - overlap))], True)
+    return draw
+
+
+def glow_ring(k):
+    def draw(pen):
+        x0, y0, x1, y1, u = box_cell(22)
+        contour(pen, rounded_rect(x0 - k * u, y0 - k * u, x1 + k * u, y1 + k * u, (BOX_RADIUS + k) * u), True)
+        contour(pen, rounded_rect(x0, y0, x1, y1, BOX_RADIUS * u), False)
+    return draw
 
 
 def main():
-    glyphs = {"a": tick, "r": cross, "6": down, "4": right}
+    glyphs = {"a": tick, "r": cross, "6": down, "4": right, "b": check_fill, "c": check_ring, "i": check_shadow,
+              "e": glow_ring(1), "f": glow_ring(2), "g": glow_ring(3), "h": glow_ring(4),
+              "j": lit_band(0), "k": lit_band(1), "l": lit_band(2), "m": lit_band(3)}
     names = [".notdef", "space"] + [f"g_{c}" for c in glyphs]
     fb = FontBuilder(1000, isTTF=True)
     fb.setupGlyphOrder(names)
@@ -72,10 +167,17 @@ def main():
         draw(pen)
         outlines[f"g_{c}"] = pen.glyph()
     fb.setupGlyf(outlines)
-    fb.setupHorizontalMetrics({name: (1000, 0) for name in names})
-    fb.setupHorizontalHeader(ascent=800, descent=-200)
-    fb.setupNameTable({"familyName": "JH Menu Glyphs", "styleName": "Regular"})
-    fb.setupOS2(sTypoAscender=800, sTypoDescender=-200, usWinAscent=800, usWinDescent=200)
+    # Each left side bearing must be the glyph's left edge (xMin): Windows sizes a glyph's bitmap from one and its box
+    # from the other, so with them different the rows don't line up and the glyph comes out in diagonal stripes
+    glyf = fb.font["glyf"]
+    fb.setupHorizontalMetrics({name: (1000, getattr(glyf[name], "xMin", 0)) for name in names})
+    fb.setupHorizontalHeader(ascent=ASCENT, descent=-DESCENT)
+    # Windows needs the full and PostScript names to install the font, and TF2 asks for it in the ANSI character set,
+    # which Windows only matches to a font that claims Latin 1 (ulCodePageRange1 bit 0). Without them it falls back.
+    fb.setupNameTable({"familyName": "JH Menu Glyphs", "styleName": "Regular", "uniqueFontIdentifier": "JH Menu Glyphs",
+                       "fullName": "JH Menu Glyphs", "psName": "JHMenuGlyphs", "version": "Version 1.000"})
+    fb.setupOS2(sTypoAscender=ASCENT, sTypoDescender=-DESCENT, sTypoLineGap=0, usWinAscent=ASCENT, usWinDescent=DESCENT,
+                fsSelection=0x40, ulCodePageRange1=1, ulUnicodeRange1=1, achVendID="NONE")
     fb.setupPost()
     fb.save(OUT)
     print(f"wrote {OUT.relative_to(HUD)}")

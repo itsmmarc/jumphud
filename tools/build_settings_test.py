@@ -12,8 +12,9 @@
 # menu_kit.py's constants or this file, so they aren't lost.
 from menu_controls import (Menu, color, cvar_toggle, dropdown, glyphs, grid, linux_stripe, reset_button, segments, slider,
                            tags_row, tiles, toggle)
-from menu_kit import (key, write_hover_textures, B_EDGE, C_LABEL, C_LINE, C_MENU, C_SECTION, C_TEXT, HUD, IMG, LogFile, aliases, box, click, fill,
-                      image, label, write_cfg, write_res, write_state)
+from menu_kit import (hover_image, key, key_shadow, write_hover_textures, B_EDGE, B_HEADER, B_LINE_LEFT, B_SECTION_HEAD, C_LABEL,
+                      C_MENU, C_SECTION, C_TEXT, HUD, IMG, LogFile, aliases, bordered, box, click, grid_lines, image,
+                      label, write_cfg, write_res, write_state)
 
 W, H = 584, 432
 HEADER = 24
@@ -27,16 +28,22 @@ popup = LogFile("jh_settest_pop")
 frame = box("SettingsTest", "c-292", "c-216", W, H, 100, visible=False, ProportionalToParent=1, PaintBackground=1,
             BGColor_Override=C_MENU, PaintBorder=1, border=B_EDGE)
 show.value("jh_settest_show", [(frame, "Visible", 1)])
+# The menu's background: 36-unit panels with thin gaps between them, darker towards the bottom (themes.css, .menu-frame).
+# Open sections cover it with their own larger panels.
+frame.add(grid_lines("Backdrop", 0, 0, W, H, -1, "frame", 36),
+          image("Shade", 0, 0, W, H, 0, IMG + "frame_shade"))
 show.value("jh_settest_hide", [])
 
 menu = Menu(frame, popup, "jh_settest")
 
 header = box("Header", 0, 0, W, HEADER, 1)
-header.add(image("Face", 0, 0, W, HEADER, 1, IMG + "header"),
+header.add(image("Face", 0, 0, W, HEADER, 1, IMG + "header"), bordered("Lines", 0, 0, W, HEADER, 2, B_HEADER),
            label("Title", 10, 0, 400, HEADER, 2, "Control test bed", "Menu_Group", C_TEXT),
            label("Note", 150, 0, 330, HEADER, 2, "Test files only, except the cvar rows. jh_settest_reset clears them.",
                  "Menu_Option_Small", C_LABEL),
-           key("Close", W - 24, 2, 20, 20, 3, "r", "jh_settest_hide; jh_settest_pop_clear", font="Menu_Close", danger=True))
+           key_shadow("CloseShadow", W - 24, 2, 20, 20, 3),
+           key("Close", W - 24, 2, 20, 20, 3, "r", "jh_settest_hide; jh_settest_pop_clear", font="Menu_Close",
+               kind="danger", round_bg="Header"))
 frame.add(header)
 
 
@@ -50,16 +57,18 @@ def column(name, x, w, title, is_open):
     col = box(name, x, HEADER, w, H - HEADER, 2)
     body = box("Body", 0, SECTION, w, H - HEADER - SECTION, 1, visible=is_open, PaintBackground=1,
                BGColor_Override=C_SECTION)
+    # an open section's larger panels, from 4 in from its right, like the mockup's
+    body.add(grid_lines("Backdrop", 0, 0, w, H - HEADER - SECTION, 0, "section", 72, right=4))
     parts = {
         "Body": body,
         "Opener": click("Opener", 0, 0, w, SECTION, 2, None, IMG + "section_hover", visible=not is_open),
         "Closer": click("Closer", 0, 0, w, SECTION, 2, None, IMG + "section_hover", visible=is_open),
-        "ArrowOpen": label("ArrowOpen", w - 20, 0, 14, SECTION, 4, "6", "Menu_Arrow", "Toggle_Button_Lamp_On", "center",
-                           visible=is_open),
-        "ArrowClosed": label("ArrowClosed", w - 20, 0, 14, SECTION, 4, "4", "Menu_Arrow", C_LABEL, "center",
+        "ArrowOpen": label("ArrowOpen", w - 20, 0, 14, SECTION, 4, "6", "Menu_Arrow_Large", "Toggle_Button_Lamp_On",
+                           "center", visible=is_open),
+        "ArrowClosed": label("ArrowClosed", w - 20, 0, 14, SECTION, 4, "4", "Menu_Arrow_Large", C_LABEL, "center",
                              visible=not is_open),
     }
-    col.add(image("Head", 0, 0, w, SECTION, 1, IMG + "section"),
+    col.add(image("Head", 0, 0, w, SECTION, 1, IMG + "section"), bordered("Shine", 0, 0, w, SECTION, 3, B_SECTION_HEAD),
             label("Title", 6, 0, w - 30, SECTION, 3, title, "Menu_Section", C_TEXT), *parts.values())
     frame.add(col)
     return col, parts
@@ -91,7 +100,7 @@ end_a = rows(sec_a["Body"], 0, COL_A, [
 ])
 
 col_b, sec_b = column("ColumnB", COL_A, COL_B, "Pickers", False)
-col_b.add(fill("Divider", 0, 0, 1, H - HEADER, 9, "Toggle_Button_Edge"))
+col_b.add(bordered("Divider", 0, 0, 2, H - HEADER, 9, B_LINE_LEFT))
 
 
 def linux_row(m, w, y):
@@ -140,7 +149,7 @@ for parts, opens in ((sec_a, open_keys), (sec_b, open_pickers)):
 for name, end in (("ColumnA", end_a), ("ColumnB", end_b)):
     assert HEADER + end <= H, f"{name} ends at {HEADER + end}, past the frame ({H})"
 for pop in [c for c in frame.children if c.name.startswith("Pop_")]:
-    b = pop.children[1]
+    b = next(c for c in pop.children if c.name == "Box")
     bottom = b.keys["YPos"] + b.keys["Tall"]
     if bottom > H:
         print(f"warning: {pop.name} ends at {bottom}, past the frame ({H}), so it's cut off")
@@ -166,5 +175,7 @@ write_cfg(HUD / "cfg/jh_settings_test.cfg", [
     "Not run at startup. In the console: exec jh_settings_test; jh_settest_show",
     "=" * 100,
 ], body)
+# the hotbar's slot lists (resource/ui/mainmenu_hotbar.res, hand-written) use the same list hover images
+hover_image("list", (39, 16, True)), hover_image("list", (39, 16, False))
 write_hover_textures()
 print(f"{len(LogFile.all)} logged files, columns end at {HEADER + end_a} and {HEADER + end_b} of {H}")

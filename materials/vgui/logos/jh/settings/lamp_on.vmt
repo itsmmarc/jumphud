@@ -1,4 +1,4 @@
-// HUD Settings menu: a selected key's lamp. In a 2-unit-tall ImagePanel it's 1.5 units, like the mockup's.
+// HUD Settings menu: a selected key's lamp. In a 3-unit ImagePanel it's 2.35 units, 2 above the key's bottom edge.
 "UnlitGeneric"
 {
 	"$basetexture" "vgui/logos/jh/settings/lamp_on"

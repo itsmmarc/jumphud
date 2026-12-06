@@ -2,14 +2,11 @@
 # from the jumphud-svelte mockup (src/lib/mockups/themes.css, [data-theme="dev-keys"]).
 # Usage, from the HUD root: python tools/make_menu_textures.py
 #
-# Hover looks are flat scheme colours (Menu_*_Hover), not images: a click button draws its hover image over its own text
-# and lamp. Gradients are drawn by ImagePanels with scaleImage, so they stretch to any size. The lamp and frame textures are
-# scalable_image borders (resource/scheme/borders_scheme.res): only their 32 px edge pieces are drawn, at the border's
-# draw_corner size, so a band stays the same number of units thick at any panel size.
+# Gradients are drawn by ImagePanels with scaleImage, so they stretch to any size. The hover images, with their lamps
+# drawn in, are made for each size used by tools/menu_kit.py (write_hover_textures), when the menus are built.
 from vtf import hex_rgba, lerp, texture
 
 LAMP = (143, 195, 31)        # --color-dev-accent
-LAMP_DIM = (*LAMP, 153)      # rgb(143 195 31 / 0.6), the hover lamp
 
 
 def vertical(top, bottom, width=4, height=64):
@@ -35,10 +32,58 @@ def cross_line(width, height, rgb, thickness=3):
     return [[(*rgb, im.getpixel((x, y))) for x in range(width)] for y in range(height)]
 
 
-def pieces(color, lit):
-    """96 x 96 in 32 px pieces. lit(column, row) says which of the 3 x 3 pieces are filled."""
-    clear = (0, 0, 0, 0)
-    return [[color if lit(x // 32, y // 32) else clear for x in range(96)] for y in range(96)]
+def blurred_box(size, start, end, sigma, rgba):
+    """A size x size image of a box from start to end (pixels, both axes) blurred by sigma pixels, in rgba."""
+    import math
+
+    def cover(a, b):  # how much of a blurred edge pair covers this position
+        return lambda p: 0.5 * (math.erf((p - a) / (sigma * math.sqrt(2))) - math.erf((p - b) / (sigma * math.sqrt(2))))
+    c = cover(start, end)
+    profile = [c(p + 0.5) for p in range(size)]
+    return [[(*rgba[:3], round(rgba[3] * profile[x] * profile[y])) for x in range(size)] for y in range(size)]
+
+
+def round_corners(bg_top, bg_bottom, arc, radius, size=96, corner=32, units=2, line_px=1.0, arc_bottom=None):
+    """A rounded-corner mask for a scalable_image border with corner-px corners drawn units big: outside the radius it's
+    the background (bg_top for the top corners, bg_bottom for the bottom ones), then a curved edge about line_px screen
+    pixels wide (at 1080p, 2.25 px a unit), and see-through inside. The middle and the edges between corners are clear.
+    arc_bottom: a different edge colour for the bottom corners. line_px 0: no edge, only the background corners."""
+    import math
+    px_per_unit = corner / units
+    r = radius * px_per_unit
+    line = line_px * px_per_unit / 2.25
+    rows = []
+    for y in range(size):
+        row = []
+        for x in range(size):
+            cx = x if x < corner else (size - 1 - x if x >= size - corner else None)
+            cy = y if y < corner else (size - 1 - y if y >= size - corner else None)
+            if cx is None or cy is None:
+                row.append((0, 0, 0, 0))
+                continue
+            bg = bg_top if y < corner else bg_bottom
+            edge_rgb = arc if y < corner or arc_bottom is None else arc_bottom
+            # distance from the corner's centre of curvature, sampled 4 x 4 for smooth edges
+            outside = edge = 0
+            for sy in range(4):
+                for sx in range(4):
+                    px, py = cx + (sx + 0.5) / 4, cy + (sy + 0.5) / 4
+                    if px >= r or py >= r:
+                        continue
+                    d = math.hypot(r - px, r - py)
+                    if d > r:
+                        outside += 1
+                    elif d > r - line:
+                        edge += 1
+            outside, edge = outside / 16, edge / 16
+            a = outside + edge
+            if a == 0:
+                row.append((*arc, 0))
+                continue
+            rgb = tuple(round((b * outside + e * edge) / a) for b, e in zip(bg, edge_rgb))
+            row.append((*rgb, round(255 * a)))
+        rows.append(row)
+    return rows
 
 
 GRADIENTS = {
@@ -67,19 +112,52 @@ def main():
             "HUD Settings menu: a toggle row's hover, brighter on the right near its checkbox. A horizontal gradient, scaled.")
     texture("section_hover", 4, 64, vertical(hex_rgba("#3c4033"), hex_rgba("#3a4726")),
             "HUD Settings menu: a section header's hover. A vertical gradient, scaled; the title draws above it.")
-    # A selected key's lamp, 1.5 units: drawn in a 2-unit ImagePanel, with its top quarter clear
-    texture("lamp_on", 4, 8, [[(0, 0, 0, 0)] * 4] * 2 + [[(*LAMP, 255)] * 4] * 6,
-            "HUD Settings menu: a selected key's lamp. In a 2-unit-tall ImagePanel it's 1.5 units, like the mockup's.")
+    # A selected key's lamp above a bottom edge (menu_kit.lamp_bar): a (LAMP + 1)-unit ImagePanel, lamp-coloured for its
+    # bottom LAMP + LAMP_ON_HIDDEN, so LAMP units show above the edge
+    from menu_kit import LAMP as LAMP_U, LAMP_ON_HIDDEN
+    rows = 48
+    lit = round((LAMP_U + LAMP_ON_HIDDEN) / (LAMP_U + 1) * rows)
+    texture("lamp_on", 4, rows, [[(0, 0, 0, 0)] * 4] * (rows - lit) + [[(*LAMP, 255)] * 4] * lit,
+            f"HUD Settings menu: a selected key's lamp. In a {LAMP_U + 1}-unit ImagePanel it's {LAMP_U + LAMP_ON_HIDDEN} units, "
+            f"{LAMP_U} above the key's bottom edge.")
+    # The 1 px line between list items (menu_kit.list_dividers): popover-coloured in the top half, so it's 1 px of a
+    # 1-unit (2 px at 1080p) panel
+    texture("divider", 4, 4, [[(42, 43, 36, 255)] * 4] * 2 + [[(0, 0, 0, 0)] * 4] * 2,
+            "HUD Settings menu and hotbar: the 1 px line between list items, the popover's colour. In a 1-unit panel.")
     texture("disabled", 64, 32, cross_line(64, 32, (181, 183, 165)),
             "HUD Settings menu: Disabled's swatch is crossed out, bottom left to top right, like the mockup's.")
     texture("rainbow", 128, 4, horizontal([hex_rgba(c) for c in ("#ff0000", "#ffff00", "#00ff00", "#00ffff", "#0000ff", "#ff00ff")]),
             "HUD Settings menu: the Rainbow swatch. A horizontal gradient, scaled.")
 
-    # Borders (scalable_image, 32 px pieces)
-    texture("frame_hover", 96, 96, pieces(LAMP_DIM, lambda c, r: c != 1 or r == 0),
-            "HUD Settings menu: a radio tile's hover outline on the top and sides (border Menu_Tile_Hover).")
-    texture("frame_on", 96, 96, pieces((*LAMP, 255), lambda c, r: c != 1 or r == 0),
-            "HUD Settings menu: the selected radio tile's outline on the top and sides (border Menu_Tile_Selected).")
+    # The menu's background gets darker towards the bottom (linear-gradient(transparent 70%, rgb(14 15 10 / 0.35))).
+    # 0.43 here, because TF2 blends in linear light: that's what takes the menu colour (31) to the mockup's 25.
+    texture("frame_shade", 4, 64, [[(14, 15, 10, round(110 * max(0, (y / 63 - 0.7) / 0.3)))] * 4 for y in range(64)],
+            "HUD Settings menu: the menu background's shading towards the bottom. Scaled over the whole menu.")
+    # A ticked checkbox's glow (0 0 4 green 35%): a 14-unit box in a 22-unit image, blurred
+    texture("check_glow", 88, 88, blurred_box(88, 16, 72, 8, (*LAMP, 70)),
+            "HUD Settings menu: a ticked checkbox's soft green glow, around a 14-unit box in a 22-unit panel.")
+    # Soft shadows, drawn as 9-slice borders (Menu_Popover_Shadow, Menu_Key_Shadow): the box's edge is inside the corner
+    # pieces, so the blur on both sides of it is in them, and the middle is solid
+    texture("shadow_popover", 192, 192, blurred_box(192, 64 * 8 // 12, 192 - 64 * 8 // 12, 64 * 4 // 12, (0, 0, 0, 90)),
+            "HUD Settings menu: a popover's shadow (0 3 8 black). 64 px corners drawn 12 units: the box is 8 in.")
+    texture("shadow_key", 96, 96, blurred_box(96, 32 * 2 // 3, 96 - 32 * 2 // 3, 32 * 0.75 / 3, (0, 0, 0, 64)),
+            "HUD Settings menu: a raised button's shadow (0 1 1.5 black). 32 px corners drawn 3 units: the box is 2 in.")
+    # Rounded corners: the corners outside the radius in the background colour, and the curved edge
+    backgrounds = {"section": ((40, 41, 34), (40, 41, 34)), "popover": ((42, 43, 36), (42, 43, 36)),
+                   "header": ((54, 56, 46), (45, 46, 39))}   # the header's gradient where the Close key's corners are
+    arcs = {"edge": (17, 18, 14), "control": (140, 143, 125), "lamp": LAMP}
+    for bg, arc, small in (("section", "edge", False), ("section", "control", False), ("section", "lamp", False),
+                           ("popover", "edge", False), ("popover", "lamp", False), ("header", "edge", False),
+                           ("section", "edge", True), ("section", "control", True), ("section", "lamp_edge", False),
+                           ("popover", "lamp_edge", False), ("section", "none", True)):
+        name = f"{bg}_{arc}" + ("_small" if small else "")
+        if arc == "lamp_edge":  # a selected tile: lit frame on top, the edge below its lamp
+            arc_rgb, extra = arcs["lamp"], {"arc_bottom": arcs["edge"]}
+        else:
+            arc_rgb, extra = arcs.get(arc, (0, 0, 0)), ({"line_px": 0} if arc == "none" else {})
+        texture(name, 96, 96, round_corners(*backgrounds[bg], arc_rgb, 1.5 if small else 2, **extra),
+                f"HUD Settings menu: rounds a control's corners over the {bg} background, edge {arc} "
+                f"(border Menu_Round_*). 32 px corners drawn 2 units.", folder="logos/jh/settings/round")
 
 
 if __name__ == "__main__":

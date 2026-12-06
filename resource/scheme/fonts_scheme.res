@@ -1861,6 +1861,26 @@
                 "antialias"     "1"
             }
         }
+        "Menu_Item"                  // a list item in a popover, a dialog's message (10)
+        {
+            "1"
+            {
+                "name"          "IBM Plex Sans Condensed Regular"
+                "tall"          "13"
+                "weight"        "400"
+                "antialias"     "1"
+            }
+        }
+        "Menu_Button"                // a dialog's buttons (11)
+        {
+            "1"
+            {
+                "name"          "IBM Plex Sans Condensed Bold"
+                "tall"          "14"
+                "weight"        "700"
+                "antialias"     "1"
+            }
+        }
         "Menu_Tag"                   // a tag such as Restart (8)
         {
             "1"
@@ -1871,7 +1891,7 @@
                 "antialias"     "1"
             }
         }
-        "Menu_Check"                 // a tick ("a"), for a ticked checkbox. JH Menu Glyphs: tall is the em size
+        "Menu_Check"                 // a checkbox's layers: tick "a", box "b", ring "c", top shadow "i". JH Menu Glyphs: tall is the em size
         {
             "1"
             {
@@ -1881,7 +1901,17 @@
                 "antialias"     "1"
             }
         }
-        "Menu_Arrow"                 // a section's or dropdown's arrow: "6" down, "4" right
+        "Menu_Check_Glow"            // a ticked checkbox's glow rings ("e" to "h", 1 to 4 units out), in a 22-unit cell around the 14-unit box
+        {
+            "1"
+            {
+                "name"          "JH Menu Glyphs"
+                "tall"          "22"
+                "weight"        "0"
+                "antialias"     "1"
+            }
+        }
+        "Menu_Arrow"                 // a dropdown's arrow: "6" down
         {
             "1"
             {
@@ -1891,12 +1921,22 @@
                 "antialias"     "1"
             }
         }
-        "Menu_Close"                 // a close cross ("r")
+        "Menu_Arrow_Large"           // a section's arrow: "6" down (open), "4" right (closed)
         {
             "1"
             {
                 "name"          "JH Menu Glyphs"
                 "tall"          "12"
+                "weight"        "0"
+                "antialias"     "1"
+            }
+        }
+        "Menu_Close"                 // a close cross ("r")
+        {
+            "1"
+            {
+                "name"          "JH Menu Glyphs"
+                "tall"          "15"
                 "weight"        "0"
                 "antialias"     "1"
             }

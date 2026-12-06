@@ -16,6 +16,8 @@ NO_FORMAT = 0xFFFFFFFF  # no low-res thumbnail
 
 def write_vtf(path, width, height, pixels, tile=False):
     """pixels: a list of rows, top to bottom, each a list of (r, g, b, a) tuples."""
+    # a header size that doesn't match the pixels draws as a garbled image, with no error
+    assert len(pixels) == height and all(len(row) == width for row in pixels), f"{path}: pixels aren't {width} x {height}"
     flags = NOMIP | NOLOD | EIGHTBITALPHA | (0 if tile else CLAMPS | CLAMPT)
     header = struct.pack(
         "<4s2IIHHIHH4x3f4xfIBIBBH",
