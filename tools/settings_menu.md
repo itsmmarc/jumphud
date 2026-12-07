@@ -73,7 +73,7 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
 - **Speedo swatches** show their owner's dynamic colours: each dynamic colour's file also recolours those stripes.
 - **Reset All** runs `jh_customization_reset`, then every setting's default command (cvars included), then clears every
   `jh_m_*` file. A section's Reset runs its HUD preset, its settings' defaults, and clears their files.
-- **Apply Changes** runs `jh_reloadkeymaterials`, clears `jh_m_pending` and closes the menu. Startup clears `jh_m_pending`, `jh_m_restart` and `jh_m_pop`.
+- **Apply Changes** runs `jh_reloadkeymaterials`, clears `jh_m_pending` and closes the menu. Startup clears `jh_m_view` (HUD page, no section open), `jh_m_pending`, `jh_m_restart` and `jh_m_pop`.
 - **Restart notice.** A setting tagged Restart (or in a Restart group or section, `RESTART_IDS`) also runs
   `jh_m_restart_on`, and so do Reset All and a section Reset that includes one. That shows "Restart game to apply all
   changes" above Apply Changes, with the Restart tag's arrow ("R" in JH Menu Glyphs, `Menu_Restart`) to explain it.
