@@ -158,35 +158,35 @@
     {
         "label"             "E"
         "Command"           "engine jh_hudmessage_toggle; jh_reload_keepmenu"
-        "tooltip"           "Toggle Map Text Pop-Ups"
+        "tooltip"           "Show Map Text Pop-Ups"
         "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
     }
     "Health_Click"
     {
         "label"             "g"
         "Command"           "engine jh_health_toggle; jh_reload_keepmenu"
-        "tooltip"           "Toggle Health Value"
+        "tooltip"           "Show Health Value"
         "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
     }
     "Inputs_Click"
     {
         "label"             "0"
         "Command"           "engine jh_skeys_toggle; jh_reload_keepmenu"
-        "tooltip"           "Toggle Input Display"
+        "tooltip"           "Show Input Display"
         "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
     }
     "MapTime_Click"
     {
         "label"             "-"
         "Command"           "engine jh_ctime_toggle; jh_reload_keepmenu"
-        "tooltip"           "Toggle Server Map Time"
+        "tooltip"           "Show Server Map Time"
         "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
     }
     "Luxels_Click"
     {
         "label"             "L"
         "Command"           "engine gameui_preventescape; toggle mat_luxels; jh_reload_keepmenu"
-        "tooltip"           "Toggle Luxels"
+        "tooltip"           "Enable Luxels"
         "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
     }
     "Triggers_Click"
@@ -200,14 +200,14 @@
     {
         "label"             "B"
         "Command"           "engine gameui_preventescape; toggle r_drawclipbrushes 0 2; jh_reload_keepmenu"
-        "tooltip"           "Toggle Clip Brushes"
+        "tooltip"           "Draw Clip Brushes"
         "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
     }
     "Fullbright_Click"
     {
         "label"             "F"
         "Command"           "engine gameui_preventescape; toggle mat_fullbright; jh_reload_keepmenu"
-        "tooltip"           "Toggle Full Bright"
+        "tooltip"           "Enable Full Bright"
         "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
     }
     "Sprays_Click"
@@ -222,21 +222,21 @@
     {
         "label"             "N"
         "Command"           "engine jh_speedo_s_toggle; jh_reload_keepmenu"
-        "tooltip"           "Toggle Soldier Speedos"
+        "tooltip"           "Show Soldier Speedos"
         "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
     }
     "Demo_Click"
     {
         "label"             "R"
         "Command"           "engine jh_speedo_d_toggle; jh_reload_keepmenu"
-        "tooltip"           "Toggle Demo Speedos"
+        "tooltip"           "Show Demo Speedos"
         "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
     }
     "Bars_Click"
     {
         "label"             "F"
         "Command"           "engine jh_bspeedos_toggle; jh_reload_keepmenu"
-        "tooltip"           "Toggle Bar Speedos"
+        "tooltip"           "Show Bar Speedos"
         "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
     }
     "HudOff_Click"
