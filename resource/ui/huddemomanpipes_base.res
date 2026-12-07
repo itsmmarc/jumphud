@@ -38,9 +38,9 @@
         "ControlName"           "EditablePanel"
         "FieldName"             "PipesPresentPanel"
         "XPos"                  "-3"
-        "XPos_minmode"          "-3"
-        "YPos"                  "4"
-        "ypos_minmode"          "27"
+
+        "YPos"                  "27"    // while health is hidden; custom/health/huddemomanpipes.res sets 4
+
         "ZPos"                  "1"
         "Wide"                  "f0"
         "Tall"                  "f0"

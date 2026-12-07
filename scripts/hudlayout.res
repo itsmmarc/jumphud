@@ -26,6 +26,7 @@
 "#base"         "../../../cfg/jumphud/jh_hotbar_bars.txt"
 "#base"         "../../../cfg/jumphud/jh_hotbar_maptext.txt"
 "#base"         "../../../cfg/jumphud/jh_hotbar_inputs.txt"
+"#base"         "../../../cfg/jumphud/jh_hotbar_health.txt"
 "#base"         "../../../cfg/jumphud/jh_hotbar_maptime.txt"
 "#base"         "../../../cfg/jumphud/jh_customization_submenu.txt"
 "#base"         "../../../cfg/jumphud/jh_customization_menu.txt"
@@ -54,6 +55,8 @@
 // JUMP/CASUAL
 // =========================================================
 "#base"         "../../../cfg/jumphud/jh_hudlayout_casual.txt"
+// health shown in jump mode (jh_health_toggle); after casual so casual wins
+"#base"         "../../../cfg/jumphud/jh_health_hudlayout.txt"
 // =========================================================
 // TEMPUS SIDEPANEL BG
 // =========================================================

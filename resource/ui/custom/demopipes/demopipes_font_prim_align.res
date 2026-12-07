@@ -3,6 +3,6 @@
 	"PipesPresentPanel"
 	{
 		"XPos"										"0"
-        "XPos_minmode"								"0"
+
     }
 }

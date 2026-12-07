@@ -41,8 +41,8 @@
 	{
 		"ControlName"								"CExLabel"
 		"FieldName"									"HealthValue"
-		"XPos"										"70"
-		"XPos_Minmode"								"99999"
+		"XPos"										"99999"		// hidden by default; custom/health/hudplayerhealth.res shows it (jh_health_toggle)
+
 		"YPos"										"-1"
 		"ZPos"										"7"
 		"Wide"										"150"

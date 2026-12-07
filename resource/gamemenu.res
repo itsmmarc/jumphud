@@ -164,7 +164,7 @@
     "Health_Click"
     {
         "label"             "g"
-        "Command"           "engine gameui_preventescape; toggle cl_hud_minmode; wait 10; gameui_allowescape"
+        "Command"           "engine jh_health_toggle; jh_reload_keepmenu"
         "tooltip"           "Toggle Health Value"
         "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
     }

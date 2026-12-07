@@ -401,7 +401,7 @@ Save your location, teleport to a saved location, or choose which save and telep
 
 | Button                  | Notes                                                            |
 | ----------------------- | ---------------------------------------------------------------- |
-| Toggle Health Value     | Switches `cl_hud_minmode`                                        |
+| Toggle Health Value     | Jump mode only. Hidden by default; showing it moves ammo and uber beside it |
 | Toggle Input Display    |                                                                  |
 | Toggle Server Map Time  |                                                                  |
 | Toggle Map Text Pop-Ups | Turned back on each time you start the game                      |

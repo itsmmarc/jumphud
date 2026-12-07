@@ -219,9 +219,9 @@
 		"ControlName"	"ImagePanel"
 		"fieldName"		"KillStreakIcon"
 		"xpos"			"10"
-		"xpos_minmode"	"30"
+
 		"ypos"			"20"
-		"ypos_minmode"	"16"
+
 		"zpos"			"12"
 		"wide"			"0"
 		"tall"			"8"
@@ -344,7 +344,7 @@
 		"ControlName"	"CAvatarImagePanel"
 		"fieldName"		"AvatarImage"
 		"xpos"			"6"
-		"xpos_minmode"	"6"
+
 		"ypos"			"6"	[$WIN32]
 		"ypos"			"0"	[$X360]
 		"zpos"			"99"
