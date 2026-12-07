@@ -880,13 +880,8 @@
 		{
 			"ControlName"							"CExLabel"
 			"FieldName"								"CountdownIcon"
-<<<<<<< HEAD
-			"XPos"									"cs-0.5"
-			"YPos"									"cs-0.5"
-=======
 			"XPos"									"cs-0.5-7"
 			"YPos"									"cs-0.5-1"
->>>>>>> origin/dev
 			"ZPos"									"1"
 			"Wide"									"28"
 			"Tall"									"f0"
