@@ -54,6 +54,8 @@
         "SS_CheckButton_Border"                 "139 142 124 255"	// checkbox outline: Menu_Control
         // border lines (the HUD Settings menu's keys, borders_scheme.res Menu_Button)
         "SS_Edge"                               "24 25 22 255"	// outline: Toggle_Button_Edge, shows 17 18 14
+        "SS_Grid_Dark"                          "29 30 26 255"	// a window's edge: the menu's tile gap, dark (Menu_Grid_Frame_Dark, shows 23 24 19)
+        "SS_Grid_Light"                         "46 47 42 255"	// then light, inside it on the top and left (Menu_Grid_Frame_Light, shows 42 43 38)
         "SS_Bevel"                              "102 104 94 255"	// a key's top highlight: Toggle_Button_Bevel
         "SS_Key_Dark"                           "43 45 39 255"	// a key's bottom shadow line: Menu_Key_Dark, shows 39 41 34
         "SS_Sunk1"                              "0 0 0 120"	// inner shadow of a pressed key or a text box, line 1 to 3
@@ -714,8 +716,8 @@
         "RichText.BGColor"                                      "SS_Console_Text_BG"
         "RichText.SelectedTextColor"                            "SS_Console_Text_Selected"
         "RichText.SelectedBGColor"                              "SS_Console_Text_BG_Selected"
-        "Frame.BGColor"                                         "SS_Frame_Active"
-        "Frame.OutOfFocusBGColor"                               "SS_Frame_Inactive"
+        "Frame.BGColor"                                         "Blank"	// FrameBorder paints the background (frame_border)
+        "Frame.OutOfFocusBGColor"                               "Blank"	// FrameBorder paints the background (frame_border)
         "FrameGrip.Color1"                                      "Blank"
         "FrameGrip.Color2"                                      "Blank"
         "FrameTitleButton.FGColor"                              "SS_CloseButton"
@@ -859,68 +861,26 @@
             "Top"       { "1" { "color" "SS_Edge" "offset" "0 0" } "2" { "color" "SS_Sunk1" "offset" "0 0" } "3" { "color" "SS_Sunk2" "offset" "0 0" } }
             "Bottom"    { "1" { "color" "Blank" "offset" "0 0" } }
         }
-        "FrameBorder"
-        {
-            "Left"
-            {
-                "1"
-                {
-                    "color"         "Blank"
-                }
-                "2"
-                {
-                    "color"         "Blank"
-                }
-                "3"
-                {
-                    "color"         "Blank"
-                }
-            }
-            "Right"
-            {
-                "1"
-                {
-                    "color"         "Blank"
-                }
-                "2"
-                {
-                    "color"         "Blank"
-                }
-                "3"
-                {
-                    "color"         "Blank"
-                }
-            }
-            "Top"
-            {
-                "1"
-                {
-                    "color"         "Blank"
-                }
-                "2"
-                {
-                    "color"         "Blank"
-                }
-                "3"
-                {
-                    "color"         "Blank"
-                }
-            }
-            "Bottom"
-            {
-                "1"
-                {
-                    "color"         "Blank"
-                }
-                "2"
-                {
-                    "color"         "Blank"
-                }
-                "3"
-                {
-                    "color"         "Blank"
-                }
-            }
+        "FrameBorder"           // every window: one of the HUD Settings menu's background tiles (tools/make_frame_border.py).
+        {                       // A 9-slice, so its edge lines scale like the menu's. It paints under the window's background,
+                                // so that is Blank (Frame.BGColor) and the image carries it. FrameBorder_Lines below is the option.
+            "bordertype"            "scalable_image"
+            "backgroundtype"        "0"     // square: a panel takes its border's background type, and windows' is 2 (rounded)
+            "image"                 "logos/jh/settings/frame_border"
+            "src_corner_width"      "12"
+            "src_corner_height"     "12"
+            "draw_corner_width"     "4"
+            "draw_corner_height"    "4"
+        }
+        "FrameBorder_Lines"     // OPTION: the same tile edge as plain 1 px lines (thinner than the menu's at 1080p and up).
+                                // To use it, name it FrameBorder (and the image one something else), and set
+                                // Frame.BGColor and Frame.OutOfFocusBGColor back to SS_Frame_Active and SS_Frame_Inactive.
+        {                       // Dark then light on the top and left, the next tile's dark line on the right and bottom
+            "backgroundtype"    "0"     // square: a panel takes its border's background type, and windows' is 2 (rounded)
+            "Left"      { "1" { "color" "SS_Grid_Dark" "offset" "0 0" } "2" { "color" "SS_Grid_Light" "offset" "0 0" } }
+            "Top"       { "1" { "color" "SS_Grid_Dark" "offset" "0 0" } "2" { "color" "SS_Grid_Light" "offset" "0 0" } }
+            "Right"     { "1" { "color" "SS_Grid_Dark" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "SS_Grid_Dark" "offset" "0 0" } }
         }
     }
     "CustomFontFiles"

@@ -1,0 +1,10 @@
+// Every sourcescheme window: one of the HUD Settings menu's background tiles (made by tools/make_frame_border.py). A 9-slice, 12 px corners drawn 4 units.
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/settings/frame_border"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}
