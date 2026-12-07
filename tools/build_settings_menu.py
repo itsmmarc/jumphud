@@ -103,10 +103,7 @@ def real_command(sid, value):
         return spec[6:] + str(SETTINGS[sid]["options"].index(value) + 1)
     if isinstance(spec, dict) and spec.get("kind") == "cvar":
         return ""
-    cmd = spec[value]
-    if sid in ("mainFont", "monoFont") and value not in SA.NEW_FONTS:
-        cmd += "; " + SA.NEW_FONT_CLEARS["prim" if sid == "mainFont" else "mono"]
-    return cmd
+    return spec[value]
 
 
 def default_command(sid):
@@ -332,7 +329,7 @@ CONTROL_ROWS = {"buttons", "grid", "tiles", "dropdown", "fonts", "glyphs"}
 
 
 def font_scheme_name(font):
-    return "Menu_Font_" + re.sub(r"[^A-Za-z0-9]", "", font) if font not in SA.NEW_FONTS else "Menu_Item"
+    return "Menu_Font_" + re.sub(r"[^A-Za-z0-9]", "", font)
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -733,7 +730,9 @@ SHOWCASE = {"Coolvetica Italic": "Coolvetica_Italic", "Coolvetica Regular Bold":
             "Renogare": "Renogare", "Bahnschrift": "Bahnschrift", "Montserrat": "Montserrat", "HandelGothic": "Quake",
             "NK57": "NK57", "Poppins": "Poppins", "Surface": "Surface", "Steelfish": "Steelfish", "Square": "Square",
             "Eternal": "Eternal", "Minecraft": "Minecraft", "TF2": "TF", "Freeman": "Freeman", "Comfortaa": "Comfortaa",
-            "Space Grotesk": "SpaceGrotesk", "Chivo Mono": "ChivoMono", "Kodchasan": "Kodchasan", "Comic Sans": "Comic"}
+            "Space Grotesk": "SpaceGrotesk", "Chivo Mono": "ChivoMono", "Kodchasan": "Kodchasan", "Comic Sans": "Comic",
+            "IBM Plex Mono": "PlexMono", "Bebas Neue": "Bebas", "IBM Plex Sans Condensed": "PlexCond",
+            "Inter Tight": "InterTight", "Roboto Condensed": "RobotoCond", "Sofia Sans Semi Condensed": "Sofia"}
 
 
 def write_fonts():

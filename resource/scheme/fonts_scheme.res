@@ -4026,6 +4026,66 @@
                 "antialias"         "1"
             }
         }
+        "Menu_Font_IBMPlexMono"          // IBM Plex Mono
+        {
+            "1"
+            {
+            "name"          "IBM Plex Mono Regular" [$WINDOWS]
+            "name"          "IBM Plex Mono" [$LINUX]
+               "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_BebasNeue"          // Bebas Neue
+        {
+            "1"
+            {
+            "name"          "Bebas Neue Regular" [$WINDOWS]
+            "name"          "Bebas Neue" [$LINUX]
+               "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_IBMPlexSansCondensed"          // IBM Plex Sans Condensed
+        {
+            "1"
+            {
+            "name"          "IBM Plex Sans Condensed Bold" [$WINDOWS]
+            "name"          "IBM Plex Sans Condensed" [$LINUX]
+               "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_InterTight"          // Inter Tight
+        {
+            "1"
+            {
+            "name"          "Inter Tight Bold" [$WINDOWS]
+            "name"          "Inter Tight" [$LINUX]
+               "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_RobotoCondensed"          // Roboto Condensed
+        {
+            "1"
+            {
+            "name"          "Roboto Condensed Bold" [$WINDOWS]
+            "name"          "Roboto Condensed" [$LINUX]
+               "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_SofiaSansSemiCondensed"          // Sofia Sans Semi Condensed
+        {
+            "1"
+            {
+            "name"          "Sofia Sans Semi Condensed Bold" [$WINDOWS]
+            "name"          "Sofia Sans Semi Condensed" [$LINUX]
+               "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
         // <<< HUD Settings menu fonts
     }
     "BitmapFontFiles"

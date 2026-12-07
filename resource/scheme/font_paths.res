@@ -138,7 +138,38 @@
         "36"
         {
             "Font"          "resource/scheme/fonts/IBMPlexSansCondensed-Bold.ttf"
-            "name"          "IBM Plex Sans Condensed Bold"
+            "name"          "IBM Plex Sans Condensed Bold" [$WINDOWS]
+            "name"          "IBM Plex Sans Condensed" [$LINUX]
+        }
+        "37"
+        {
+            "Font"          "resource/scheme/fonts/optional/IBMPlexMono-Regular.ttf"
+            "name"          "IBM Plex Mono Regular" [$WINDOWS]
+            "name"          "IBM Plex Mono" [$LINUX]
+        }
+        "38"
+        {
+            "Font"          "resource/scheme/fonts/optional/BebasNeue-Regular.ttf"
+            "name"          "Bebas Neue Regular" [$WINDOWS]
+            "name"          "Bebas Neue" [$LINUX]
+        }
+        "39"
+        {
+            "Font"          "resource/scheme/fonts/optional/InterTight-Bold.ttf"
+            "name"          "Inter Tight Bold" [$WINDOWS]
+            "name"          "Inter Tight" [$LINUX]
+        }
+        "40"
+        {
+            "Font"          "resource/scheme/fonts/optional/RobotoCondensed-Bold.ttf"
+            "name"          "Roboto Condensed Bold" [$WINDOWS]
+            "name"          "Roboto Condensed" [$LINUX]
+        }
+        "41"
+        {
+            "Font"          "resource/scheme/fonts/optional/SofiaSansSemiCondensed-Bold.ttf"
+            "name"          "Sofia Sans Semi Condensed Bold" [$WINDOWS]
+            "name"          "Sofia Sans Semi Condensed" [$LINUX]
         }
         // icon fonts
         "101"

@@ -264,6 +264,66 @@
                 "antialias"         "1"
             }
         }
+        "Showcase_PlexMono"
+        {
+            "1"
+            {
+            "name"          "IBM Plex Mono Regular" [$WINDOWS]
+            "name"          "IBM Plex Mono" [$LINUX]
+               "Tall"              "28"
+                "antialias"         "1"
+            }
+        }
+        "Showcase_Bebas"
+        {
+            "1"
+            {
+            "name"          "Bebas Neue Regular" [$WINDOWS]
+            "name"          "Bebas Neue" [$LINUX]
+               "Tall"              "28"
+                "antialias"         "1"
+            }
+        }
+        "Showcase_PlexCond"
+        {
+            "1"
+            {
+            "name"          "IBM Plex Sans Condensed Bold" [$WINDOWS]
+            "name"          "IBM Plex Sans Condensed" [$LINUX]
+               "Tall"              "28"
+                "antialias"         "1"
+            }
+        }
+        "Showcase_InterTight"
+        {
+            "1"
+            {
+            "name"          "Inter Tight Bold" [$WINDOWS]
+            "name"          "Inter Tight" [$LINUX]
+               "Tall"              "28"
+                "antialias"         "1"
+            }
+        }
+        "Showcase_RobotoCond"
+        {
+            "1"
+            {
+            "name"          "Roboto Condensed Bold" [$WINDOWS]
+            "name"          "Roboto Condensed" [$LINUX]
+               "Tall"              "28"
+                "antialias"         "1"
+            }
+        }
+        "Showcase_Sofia"
+        {
+            "1"
+            {
+            "name"          "Sofia Sans Semi Condensed Bold" [$WINDOWS]
+            "name"          "Sofia Sans Semi Condensed" [$LINUX]
+               "Tall"              "28"
+                "antialias"         "1"
+            }
+        }
         "Crosshair_Showcase"
         {
             "1"

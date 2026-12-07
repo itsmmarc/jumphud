@@ -47,12 +47,9 @@ FONT_KEYS = {  # mockup font name: the suffix of jh_font_prim_* and jh_font_mono
     "NK57": "nk57", "Poppins": "poppins", "Surface": "surface", "Steelfish": "steelfish", "Square": "square",
     "Eternal": "eternal", "Minecraft": "minecraft", "TF2": "tf", "Freeman": "freeman", "Comfortaa": "comfortaa",
     "Space Grotesk": "spacegrotesk", "Chivo Mono": "chivomono", "Kodchasan": "kodchasan", "Comic Sans": "comic",
-    # NEW: the HUD doesn't have these fonts yet (NEW_ALIASES)
     "IBM Plex Mono": "plexmono", "Bebas Neue": "bebas", "IBM Plex Sans Condensed": "plexcond", "Inter Tight": "intertight",
     "Roboto Condensed": "robotocond", "Sofia Sans Semi Condensed": "sofia",
 }
-NEW_FONTS = ["IBM Plex Mono", "Bebas Neue", "IBM Plex Sans Condensed", "Inter Tight", "Roboto Condensed",
-             "Sofia Sans Semi Condensed"]
 
 
 def fonts(kind, names):
@@ -61,8 +58,6 @@ def fonts(kind, names):
     for n in names:
         if kind == "prim" and n == "Coolvetica Italic":
             out[n] = "jh_font_prim_default"
-        elif n in NEW_FONTS:
-            out[n] = f"jh_font_{kind}_{FONT_KEYS[n]}; jh_font_{kind}_new_{FONT_KEYS[n]}"
         else:
             out[n] = f"jh_font_{kind}_{FONT_KEYS[n]}"
     return out
@@ -208,13 +203,7 @@ NEW_ALIASES = {
     "jh_bspeedo_compact_off": "clear:jh_bspeedo_compact",
     **{f"jh_rainbow_{k}": f"new:jh_rainbow_{k}:on" for k in
        ("s_h", "s_v", "s_a", "heighto", "d_h", "d_v", "d_a", "b_h", "b_v")},
-    # a new font keeps the HUD's current one (its own default) until its files are added, and logs which was picked
-    **{f"jh_font_{kind}_{FONT_KEYS[f]}": f"jh_font_{kind}_default" for kind in ("prim", "mono") for f in NEW_FONTS},
-    **{f"jh_font_{kind}_new_{FONT_KEYS[f]}": f"new:jh_font_{kind}_new:{FONT_KEYS[f]}" for kind in ("prim", "mono")
-       for f in NEW_FONTS},
 }
-# picking one of the HUD's own fonts clears the NEW font file
-NEW_FONT_CLEARS = {"prim": "jh_font_prim_new_clear", "mono": "jh_font_mono_new_clear"}
 
 # Tiles' images: the mockup's previews (src/lib/assets/previews/<id>-<option>.webp), made into textures by the builder.
 # object-contain ones are fitted inside the tile on the menu's surface colour, like the mockup's.
