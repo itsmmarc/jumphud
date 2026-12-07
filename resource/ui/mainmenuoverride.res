@@ -1,6 +1,5 @@
 "#base"         "../dev/texture_preload.res"
 "#base"         "preload.res"
-"#base"         "../dev/reload_menu.res"
 "#base"         "../../../../cfg/jumphud/jh_mmoverride_casual.txt"
 // ==============================================================
 // FOLDER NAME MESSAGE
@@ -17,7 +16,7 @@
 "#base"         "../../../../cfg/jumphud/jh_teleloc_selected.txt"
 "#base"         "mainmenu_settings_test_state.res"     // HUD Settings control test bed (temporary): its logged files, then its panels
 "#base"         "mainmenu_settings_test.res"
-"#base"         "mainmenu_hotbar.res"     // the hotbar, which hides the old accordions
+"#base"         "mainmenu_hotbar.res"
 "#base"         "mainmenuoverride_base.res"
 "#base"         "mainmenu_settings_state.res"     // the HUD Settings menu (tools/build_settings_menu.py): its logged files, then its panels
 "#base"         "mainmenu_settings.res"   // replaces the old custom/#customization_menu (its files are unused until cleanup)

@@ -4,6 +4,12 @@
 // =========================================================
 "#base"         "../resource/ui/custom/crosshair/crosshair.res"
 // =========================================================
+// CASUAL MAIN MENU
+// =========================================================
+// casual buttons, dashboard and hidden hotbar, so the logo toggle only needs hud_reloadscheme. Before the menus below so
+// it beats mainmenu_hotbar.res (as in mainmenuoverride.res); mainmenuoverride_jump.res, the jump fallback, is under JUMP/CASUAL
+"#base"         "../../../cfg/jumphud/jh_mmoverride_casual.txt"
+// =========================================================
 // CUSTOMIZATIONS MENU
 // =========================================================
 "#base"         "../../../cfg/jumphud/jh_custom_speedo_s_slot_1_selected.txt"
@@ -55,6 +61,8 @@
 // JUMP/CASUAL
 // =========================================================
 "#base"         "../../../cfg/jumphud/jh_hudlayout_casual.txt"
+// main menu's jump values, the fallback for jh_mmoverride_casual.txt (loaded above the customizations menu)
+"#base"         "../resource/ui/mainmenuoverride_jump.res"
 // health shown in jump mode (jh_health_toggle); after casual so casual wins
 "#base"         "../../../cfg/jumphud/jh_health_hudlayout.txt"
 // =========================================================

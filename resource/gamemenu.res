@@ -18,13 +18,13 @@
     "CasualToggle_Jump"
     {
         "label"             " "
-        "Command"           "engine jh_mode_casual; fullhudreload;"
+        "Command"           "engine jh_mode_casual; jh_reload_keepmenu"
         "tooltip"           "Enable Casual Mode"
     }
     "CasualToggle_Casual"
     {
         "label"             "0"
-        "Command"           "engine jh_mode_jump; fullhudreload;"
+        "Command"           "engine jh_mode_jump; jh_reload_keepmenu"
         "tooltip"           "Enable Jump Mode"
     }
     "Servers"
