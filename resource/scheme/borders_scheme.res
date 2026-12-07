@@ -503,12 +503,12 @@
 		{
 			"backgroundtype" "0"
 		}
-		"ComboBoxBorder"
+		"ComboBoxBorder"	// a dropdown: the menu's control outline
 		{
-			"Left"		{ "1" { "color" "White" } }
-			"Right"		{ "1" { "color" "White" } }
-			"Top"		{ "1" { "color" "White" } }
-			"Bottom"	{ "1" { "color" "White" } }
+			"Left"		{ "1" { "color" "Menu_Control" } }
+			"Right"		{ "1" { "color" "Menu_Control" } }
+			"Top"		{ "1" { "color" "Menu_Control" } }
+			"Bottom"	{ "1" { "color" "Menu_Control" } }
 		}
 		"DarkComboBoxBorder"
 		{
@@ -595,9 +595,9 @@
 			"Top"		{ "1" { "color" "Background_Main" } }
 			"Bottom"	{ "1" { "color" "Background_Main" } }
 		}
-		"OptionsCategoryBorder"
+		"OptionsCategoryBorder"	// a heading's line in the Advanced Options dialog: the HUD Settings menu's divider
 		{
-			"Bottom"	{ "1" { "color" "White" } }
+			"Bottom"	{ "1" { "color" "Button_Panel_Divider" } }
 		}
 		"GrayDialogBorder"
 		{
