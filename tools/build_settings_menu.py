@@ -204,6 +204,13 @@ frame_catch = click("Catch", 0, 0, W, H, 25, f"{popup.name}_clear", pressed=Fals
 frame.add(frame_catch)
 
 
+def stacked_buttons(s):
+    """Whether a buttons row puts its keys under the label (SettingRow.svelte): three keys leave about 60 units for
+    the label, at rough widths of 6 a letter, 46 a word tag and 18 for Restart's square (its 12 and the 6 gap)."""
+    tags_w = sum(18 if t == "Restart" else 46 for t in s.get("tags", []))
+    return len(s["options"]) > 2 and len(s["label"]) * 6 + tags_w > 60
+
+
 def tags_at(parent, x, y, h, tags, z=3):
     """Tags (Tags.svelte) from x: Restart a solid 12x12 square with the restart arrow, the others outlined words.
     Returns the x after them."""
@@ -400,7 +407,7 @@ def build_row(sid, s, w, y, broken):
         row, h = shared_color(sid, s, w, y)
     elif s["control"] == "buttons":
         row, h = segments(menu, sid, s["label"], w, y, s["options"], s["default"],
-                          stacked=len(s["options"]) > 2 and len(s["label"]) * 6 + len(s.get("tags", [])) * 46 > 60)
+                          stacked=stacked_buttons(s))
     elif s["control"] == "grid":
         row, h = grid(menu, sid, s["label"], w, y, s["options"], s["default"], columns=s.get("columns", 2))
     elif s["control"] == "tiles":
@@ -483,8 +490,7 @@ def section_height(sec):
             y += {"tiles": ROW + -(-len(s.get("options", [])) // 3) * 72,
                   "grid": -(-len(s.get("options", [])) // s.get("columns", 2)) * ROW}.get(s.get("control"), None) or (
                 ROW + 10 if s["type"] == "slider" else
-                ROW * 2 if s.get("control") == "buttons" and len(s["options"]) > 2 and
-                len(s["label"]) * 6 + len(s.get("tags", [])) * 46 > 60 else ROW)
+                ROW * 2 if s.get("control") == "buttons" and stacked_buttons(s) else ROW)
     return y + 4
 
 
