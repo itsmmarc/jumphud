@@ -414,7 +414,8 @@ def build_row(sid, s, w, y, broken):
         row, h = dropdown(menu, sid, s["label"], w, y, s["options"], s["default"])
     elif s["control"] == "fonts":
         row, h = dropdown(menu, sid, s["label"], w, y, s["options"], s["default"],
-                          fonts={f: font_scheme_name(f) for f in s["options"]}, max_rows=FONT_ROWS, list_w=FONT_LIST_W)
+                          fonts={f: font_scheme_name(f) for f in s["options"]}, max_rows=FONT_ROWS, list_w=FONT_LIST_W,
+                          groups=s.get("optionGroups"), keys=SA.FONT_KEYS)
     elif s["control"] == "glyphs":
         row, h = glyphs(menu, sid, s["label"], w, y, s["options"], s["default"], font=GLYPH_FONT)
     else:

@@ -3,7 +3,7 @@
 // --------------------------------------------------------------
 "#base"                 "../../../../../../../../../cfg/jumphud/jh_font_speedo.txt"
 "#base"                 "../../../../../../../../../cfg/jumphud/jh_font_width.txt"
-"#base"                 "../../../../../../speedo/fonts/coolvetica_italic.vmt"	// default
+"#base"                 "../../../../../../speedo/fonts/plexcond.vmt"	// default: IBM Plex Sans Condensed (an empty jh_font_speedo.txt)
 // ==============================================================
 // COLORS
 // --------------------------------------------------------------

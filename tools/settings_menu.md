@@ -70,6 +70,13 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
   `jh_m_c<k>_<colour>`, at this setting's `jh_m_<id>_p_<colour>`), its open alias (position), the picked item for the
   default (`jh_m_c<k>s_<colour>`, logs `jh_m_psel`), then `exec jumphud/jh_m_<id>_o.txt`: picking a colour writes the
   name of the alias for its real value there, so after a restart the picker still shows it. Empty means the default.
+- **Font lists** show each font in itself. A list with the mockup's `optionGroups` (Mono Font) puts a small heading
+  over each group: 12 units (the mockup's 11 is 24.75 px at 1080p, and items must stay whole pixels apart). Font
+  items, value labels and aliases are named by the font's key (`settings_aliases.FONT_KEYS`: `Item_plexmono`,
+  `jh_m_monofont_plexmono`), not its index, so a logged pick still lights the right font after the mockup reorders
+  the list. The default fonts (`settings_aliases.DEFAULT_FONTS`, IBM Plex Sans Condensed and IBM Plex Mono) run
+  `jh_font_prim_default` / `jh_font_mono_default`, which empty the font files: the Plex files are the fallbacks
+  `#base`d after each logged font file (clientscheme, sourcescheme, the speedo `main.vmt` files, the alignment files).
 - **Speedo swatches** show their owner's dynamic colours: each dynamic colour's file also recolours those stripes.
 - **Reset All** runs `jh_customization_reset`, then every setting's default command (cvars included), then clears every
   `jh_m_*` file. A section's Reset runs its HUD preset, its settings' defaults, and clears their files.

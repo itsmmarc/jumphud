@@ -89,6 +89,7 @@ B_LIT = "Menu_Lit"                   # a lit key (a confirm button)
 B_LIT_RAISED = "Menu_Lit_Raised"     # its highlight and shadow line, inside its edge (raised_edge)
 B_ITEM_HOVER = "Menu_Item_Hover"     # a list item's or glyph cell's highlight and shadow line
 B_LINE_TOP = "Menu_Line_Top"
+B_LINE_BOTTOM = "Menu_Line_Bottom"   # flush with what's below the panel
 B_LINE_LEFT = "Menu_Line_Left"
 B_HEADER = "Menu_Header"
 B_SECTION_HEAD = "Menu_Section_Head"

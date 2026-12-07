@@ -52,15 +52,12 @@ FONT_KEYS = {  # mockup font name: the suffix of jh_font_prim_* and jh_font_mono
 }
 
 
+DEFAULT_FONTS = {"prim": "IBM Plex Sans Condensed", "mono": "IBM Plex Mono"}  # empty font files (cfg/customization/jh_fonts.cfg)
+
+
 def fonts(kind, names):
-    # Coolvetica Italic is the main font's "default" (Coolvetica Italic with Steelfish in a few places)
-    out = {}
-    for n in names:
-        if kind == "prim" and n == "Coolvetica Italic":
-            out[n] = "jh_font_prim_default"
-        else:
-            out[n] = f"jh_font_{kind}_{FONT_KEYS[n]}"
-    return out
+    # The default font clears the font files; every other font, Coolvetica Italic (the old default) included, logs its own
+    return {n: f"jh_font_{kind}_default" if n == DEFAULT_FONTS[kind] else f"jh_font_{kind}_{FONT_KEYS[n]}" for n in names}
 
 
 SPEEDO_KEYS = {"None": "none", "Horizontal Speedo": "h", "Vertical Speedo": "v", "Absolute Speedo": "a",

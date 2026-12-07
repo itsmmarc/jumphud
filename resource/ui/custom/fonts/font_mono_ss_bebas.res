@@ -12,6 +12,7 @@
                 "outline"           "1"
                 "dropshadow"        "0"
                 "antialias"         "1"
+                "weight"            "0"    // set so the IBM Plex Mono default (font_mono_ss_plexmono.res, the fallback) doesn't change it
             }
         }
         "ConsoleText"
@@ -22,6 +23,7 @@
                 "name"          "Bebas Neue" [$LINUX]
                 "Tall"          "16"
                 "weight"        "0"
+                "antialias"         "0"    // set so the IBM Plex Mono default (font_mono_ss_plexmono.res, the fallback) doesn't change it
             }
         }
     }

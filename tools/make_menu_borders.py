@@ -93,6 +93,8 @@ B += lines_border("Menu_Lit_Raised", "a lit key's highlight and shadow line, ins
 B += lines_border("Menu_Item_Hover", "a hovered list item or glyph cell: highlight and shadow line",
                   top=["Menu_Hover_Bevel"], bottom=[DARK])
 B += lines_border("Menu_Line_Top", "a line under a popover's heading", top=["Button_Panel_Divider"])
+B += lines_border("Menu_Line_Bottom", "a list group heading's line, flush with the item below",
+                  bottom=["Button_Panel_Divider"])
 B += lines_border("Menu_Line_Left", "the line between the menu's columns", left=["Button_Panel_Divider"])
 B += lines_border("Menu_Header", "the menu header: a highlight inside the menu's edge, and an edge below",
                   top=["Blank", "Menu_Header_Shine"], bottom=[E])
@@ -121,7 +123,7 @@ for bg, arc, small in ROUNDS:
                       f"logos/jh/settings/round/{name[11:].lower()}", 32, 2)
 
 t = P.read_bytes().decode("utf-8")
-nl = "\r\n"
+nl = "\r\n" if "\r\n" in t else "\n"   # keep the file's own line endings
 lines = t.split(nl)
 start = next(i for i, l in enumerate(lines) if '"Menu_Tag_Solid"' in l)
 end = start + 1

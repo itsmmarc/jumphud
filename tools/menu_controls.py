@@ -7,7 +7,7 @@
 # button's hover image would cover its own text), then the On layer (selected look), which takes the mouse so a selected
 # key doesn't light up, then edges and rounded-corner masks.
 from menu_kit import (settings_block, selected_button, C_HOVER_TEXT, FORCE_HOVER, B_BAR, B_BAR_SHADE, B_RAISED, B_BUTTON_DOWN, B_EDGE, B_EDGES, B_LIT_RAISED,
-                      B_LINE_TOP, B_PANELS_SHADOW, B_POPOVER_SHADOW, B_SUNKEN, B_SWATCH, B_SWATCH_OPEN,
+                      B_LINE_TOP, B_LINE_BOTTOM, B_PANELS_SHADOW, B_POPOVER_SHADOW, B_SUNKEN, B_SWATCH, B_SWATCH_OPEN,
                       B_SWATCH_SMALL, B_TILE, B_TILE_ON, C_CHECK_OFF, C_CONTROL, C_DANGER, C_EDGE, C_LABEL, C_LAMP,
                       C_LIT_TEXT, C_MENU, C_POPOVER, C_SECTION, C_SELECTED, C_TEXT, CHECK,
                       COLOR_BAR_H, COLOR_SWATCH_H, COLOR_TILE_W, COLORS, DROPDOWN_W, GLYPH_CELL, IMG, ITEM, LABEL_X,
@@ -435,54 +435,83 @@ def color(menu, name, text, w, y, default="White", extras=(), default_look="m0re
     return row, ROW
 
 
-def dropdown(menu, name, text, w, y, options, default, fonts=None, max_rows=None, list_w=None):
+HEADING = 12   # a list group's heading (PickerOptions.svelte's h-11, 24.75 px at 1080p): 12 keeps items whole pixels apart
+
+
+def dropdown(menu, name, text, w, y, options, default, fonts=None, max_rows=None, list_w=None, groups=None, keys=None):
     """A dropdown and its list. Each option has its own value label in the control and an On layer in the list, since an
     option's text can have spaces and can't be logged. fonts: each option's scheme font (the mockup's font list, which
     shows each font in itself and its digits on the right). max_rows: the list scrolls past that many items (a
-    CExScrollingEditablePanel inside the popover). list_w: the popover's width (the control's by default)."""
+    CExScrollingEditablePanel inside the popover). list_w: the popover's width (the control's by default).
+    groups: [{title, options}] puts a small heading over each group (the mockup's optionGroups), like the colour
+    pickers' Static heading; in a scrolling list the headings scroll with it. keys: a short name per option for its
+    panels and alias (Item_<key>, Value_<key>), in place of its index, so a logged pick still lights the right option
+    after the list is reordered."""
     log = LogFile(menu.alias(name))
     x = w - RIGHT - DROPDOWN_W
     row = box(name, 0, y, w, ROW, 1)
     ox, oy = menu.origin
     ctl, opened, ctl_click = _control_key("Control", x, 2, DROPDOWN_W, 20)
     lw = list_w or DROPDOWN_W
-    shown = min(len(options), max_rows or len(options))
+    groups = [(g["title"], g["options"]) for g in groups] if groups else [(None, options)]
+    assert [o for _, opts in groups for o in opts] == list(options), f"{name}: its groups aren't its options"
+    full_h = len(options) * ITEM + HEADING * sum(1 for title, _ in groups if title)
+    shown_h = min(full_h, max_rows * ITEM if max_rows else full_h)
+    scrolls = full_h > shown_h
     # the items are inside the popover's edge, like the hotbar's lists, so it doesn't cover their lamps
-    b, open_alias = menu.popover(name, ox + x + DROPDOWN_W - lw, oy + y + 22, lw, shown * ITEM + 2, opened)
+    b, open_alias = menu.popover(name, ox + x + DROPDOWN_W - lw, oy + y + 22, lw, shown_h + 2, opened)
     ctl_click.keys["Command"] = f"engine {open_alias}; jh_reload_keepmenu"
     font_of = (lambda o: fonts.get(o, "Menu_Option")) if fonts else (lambda o: "Menu_Option")
-    values = [label(f"Value{i}", 0, 0, DROPDOWN_W - 16, 20, 13, o, font_of(o), C_TEXT, inset=5, visible=o == default)
+    tag = (lambda i, o: f"_{keys[o]}") if keys else (lambda i, o: str(i))
+    values = [label(f"Value{tag(i, o)}", 0, 0, DROPDOWN_W - 16, 20, 13, o, font_of(o), C_TEXT, inset=5,
+                    visible=o == default)
               for i, o in enumerate(options)]
     ctl.add(*values, label("Arrow", 0, 0, DROPDOWN_W, 20, 13, "6", "Menu_Arrow", C_LABEL, "east", 5))
     row.add(_label(text, w, z=1), key_shadow("Shadow", x, 2, DROPDOWN_W, 20, 1), ctl)
-    scrolls = len(options) > shown
     iw = lw - 2 - (6 if scrolls else 0)     # room for the scroll bar
-    items = [list_item(f"Item{i}", 0 if scrolls else 1, i * ITEM if scrolls else 1 + i * ITEM, iw, ITEM, 1, o, None,
-                       selected=o == default, first=i == 0, close=f"{menu.popup.name}_clear")
-             for i, o in enumerate(options)]
+    x0 = 0 if scrolls else 1
+    gy, i, items, extras = x0, 0, [], []
+    for g, (title, opts) in enumerate(groups):
+        if title:
+            # the hotbar's heading text with a line under it, like the colour pickers' Static label
+            # 1 unit down, so it has room under the item above; the line is the panel's bottom pixel, flush with
+            # the first item (a top border on a short panel can't land on the item's edge at every resolution)
+            extras += [label(f"Heading{g}", x0 + 5, gy + 1, iw - 10, HEADING - 2, 2, title, "Menu_Option_Small", C_LABEL,
+                             "south-west"),
+                       bordered(f"HeadingLine{g}", x0, gy, iw, HEADING, 1, B_LINE_BOTTOM)]
+            gy += HEADING
+        for j, o in enumerate(opts):
+            items.append(list_item(f"Item{tag(i, o)}", x0, gy + j * ITEM, iw, ITEM, 1, o, None, selected=o == default,
+                                   first=j == 0, close=f"{menu.popup.name}_clear"))
+            i += 1
+        for d in list_dividers(x0, gy, iw, len(opts), 5):   # between a group's items: its heading's line is above the first
+            if len(groups) > 1:
+                d.name = f"{d.name}_{g}"
+            extras.append(d)
+        gy += len(opts) * ITEM
     if fonts:
         for k, o in zip(items, options):
             f = font_of(o)
             child(k, "Text").keys["Font"] = f
             child(k, "On").text.keys["Font"] = f
-            k.add(label("Digits", 0, 0, iw, ITEM, 6, "0123456789", f, C_LABEL, "east", 5))
-    dividers = list_dividers(0 if scrolls else 1, 0 if scrolls else 1, iw, len(options), 5)
+            # a localized string: a .res value of only digits is read as a number, so "0123456789" showed 123456789
+            k.add(label("Digits", 0, 0, iw, ITEM, 6, "#JH_Menu_Digits", f, C_LABEL, "east", 5))
     if scrolls:
-        sp = Panel("Scroll", "CExScrollingEditablePanel", 1, 1, lw - 2, shown * ITEM, 1, PaintBackground=0,
+        sp = Panel("Scroll", "CExScrollingEditablePanel", 1, 1, lw - 2, shown_h, 1, PaintBackground=0,
                    restrict_width=0)
         # the items are in one box with no YPos, so a hud_reloadscheme doesn't put them back at the top while the
         # scroll bar stays where it was (see build_settings_menu.scroll_panel)
-        content = box("Content", 0, 0, lw - 2, len(options) * ITEM, 1)
+        content = box("Content", 0, 0, lw - 2, full_h, 1)
         del content.keys["YPos"]
-        content.add(*items, *dividers)
+        content.add(*items, *extras)
         sp.add(settings_block("ScrollBar", XPos="rs1", YPos=0, Wide=6, Tall="f0", ZPos=1000, nobuttons=1,
                               ProportionalToParent=1), content)
         b.add(sp)
     else:
-        b.add(*items, *dividers)
+        b.add(*items, *extras)
     d = options.index(default)
     for i, k in enumerate(items):
-        alias = menu.alias(name, f"o{i}")
+        alias = menu.alias(name, keys[options[i]] if keys else f"o{i}")
         log.value(alias, [] if i == d else [(values[d], "Visible", 0), (values[i], "Visible", 1),
                                             (child(items[d], "On"), "Visible", 0), (child(k, "On"), "Visible", 1)])
         child(k, "Click").keys["Command"] = f"engine {menu.act(name, options[i], alias, close=True)}; jh_reload_keepmenu"

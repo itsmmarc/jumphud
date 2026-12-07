@@ -48,6 +48,7 @@ try {
         hidden,
         mainFonts: fonts.mainFonts,
         monoFonts: fonts.monoFonts,
+        monoFontGroups: fonts.monoFontGroups,
         colors: colors.m0reColors,
     };
     writeFileSync(join(here, "mockup_settings.json"), JSON.stringify(out, null, 2) + "\n");

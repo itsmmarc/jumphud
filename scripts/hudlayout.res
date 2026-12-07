@@ -50,8 +50,6 @@
 "#base"         "../resource/ui/hudmessage_on.res"
 // tempus side panel position
 "#base"         "../../../cfg/jumphud/jh_tempus_sidepanel_position.txt"
-// custom font alignment
-"#base"         "../../../cfg/jumphud/jh_font_prim_align_hudlayout.txt"
 // active shader
 "#base"         "../resource/ui/shader.res"
 // tempus speedo bg
@@ -78,6 +76,13 @@
 // =========================================================
 "#base"         "../../../cfg/jumphud/jh_currenttime.txt"
 "#base"         "../resource/ui/currenttime.res"
+// =========================================================
+// MAIN FONT ALIGNMENT
+// =========================================================
+// Centred for every main font but Coolvetica Italic, which logs hudlayout_font_prim_unalign.res. Below casual and health,
+// so their positions still win over Coolvetica's offsets.
+"#base"         "../../../cfg/jumphud/jh_font_prim_align_hudlayout.txt"
+"#base"         "layouts/hudlayout_font_prim_align.res"
 // =========================================================
 // MAIN LAYOUT
 // =========================================================

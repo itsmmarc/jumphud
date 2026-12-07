@@ -251,6 +251,13 @@
             "Top"       { "1" { "color" "Button_Panel_Divider" "offset" "0 0" } }
             "Bottom"    { "1" { "color" "Blank" } }
         }
+        "Menu_Line_Bottom"           // a list group heading's line, flush with the item below
+        {
+            "Left"      { "1" { "color" "Blank" } }
+            "Right"     { "1" { "color" "Blank" } }
+            "Top"       { "1" { "color" "Blank" } }
+            "Bottom"    { "1" { "color" "Button_Panel_Divider" "offset" "0 0" } }
+        }
         "Menu_Line_Left"             // the line between the menu's columns
         {
             "Left"      { "1" { "color" "Button_Panel_Divider" "offset" "0 0" } }
