@@ -59,7 +59,7 @@
 			"Enabled"								"1"
 			"ProportionalToParent"					"1"
 			"AllCaps"								"1"
-			"Font"									"m0refont12"
+			"Font"									"m0refont12_Shadow"
 			"TextAlignment"							"center"
 			"LabelText"								"%titletext%"
 			"FGColor"								"Main_Shadow_Transparent"

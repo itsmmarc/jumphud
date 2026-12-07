@@ -69,7 +69,7 @@
 		"ProportionalToParent"						"1"
 		"TextAlignment"								"east"
 		"LabelText"									"%bluescore%"
-		"Font"										"Score_Large"
+		"Font"										"Score_Large_Shadow"
 		"FGColor"									"Main_Shadow_Transparent"
 
 		"Pin_To_Sibling"							"BlueScore"
@@ -177,7 +177,7 @@
 		"ProportionalToParent"						"1"
 		"TextAlignment"								"west"
 		"LabelText"									"%redscore%"
-		"Font"										"Score_Large"
+		"Font"										"Score_Large_Shadow"
 		"FGColor"									"Main_Shadow_Transparent"
 
 		"Pin_To_Sibling"							"RedScore"

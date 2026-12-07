@@ -20,7 +20,7 @@
 	{
 		"ControlName"								"CExLabel"
 		"FieldName"									"WaveCountLabelShadow"
-		"Font"										"m0refont12"
+		"Font"										"m0refont12_Shadow"
 		"FGColor"									"Main_Shadow_Transparent"
 		"XPos"										"0"
 		"YPos"										"0"

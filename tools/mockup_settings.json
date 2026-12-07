@@ -1,5 +1,5 @@
 {
-  "source": "jumphud-svelte 9aa6c41 (with uncommitted changes)",
+  "source": "jumphud-svelte d93b092 (with uncommitted changes)",
   "repo": "D:/Files/_DEV/jumphud-svelte",
   "pages": [
     {
@@ -86,6 +86,20 @@
                     "Sofia Sans Semi Condensed"
                   ],
                   "default": "NK57",
+                  "tags": [
+                    "Restart"
+                  ]
+                },
+                {
+                  "type": "choice",
+                  "control": "buttons",
+                  "id": "shadowStyle",
+                  "label": "Shadow Style",
+                  "options": [
+                    "Offset",
+                    "Blur"
+                  ],
+                  "default": "Offset",
                   "tags": [
                     "Restart"
                   ]

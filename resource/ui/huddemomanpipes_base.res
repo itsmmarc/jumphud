@@ -76,7 +76,7 @@
             "ProportionalToParent"          "1"
             "LabelText"                     "%activepipes%"
             "TextAlignment"                 "center"
-            "Font"                          "Ingame_Medium"
+            "Font"                          "Ingame_Medium_Shadow"
             "FGColor"                       "Main_Shadow_Transparent"
             "Pin_To_Sibling"                "NumPipesLabel"
         }

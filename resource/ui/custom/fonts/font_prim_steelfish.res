@@ -13,6 +13,17 @@
                 "antialias"         "1"
             }
         }
+        "Showcase_Speedo_Large_Shadow"    // copy of Showcase_Speedo_Large for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "Coolvetica Italic"
+                "tall"              "32"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
         "Showcase_Speedo_Medium"
         {
             "1"
@@ -24,7 +35,30 @@
                 "antialias"         "1"
             }
         }
+        "Showcase_Speedo_Medium_Shadow"    // copy of Showcase_Speedo_Medium for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "Coolvetica Italic"
+                "tall"              "20"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
         "Showcase_Speedo_Small"
+        {
+            "1"
+            {
+                "name"              "Coolvetica Italic"
+                "tall"              "12"
+                "weight"            "0"
+                "additive"          "0"
+                "antialias"         "1"
+                "dropshadow"        "0"
+            }
+        }
+        "Showcase_Speedo_Small_Shadow"    // copy of Showcase_Speedo_Small for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -50,7 +84,29 @@
                 "antialias"         "1"
             }
         }
+        "Ingame_Large_Shadow"    // copy of Ingame_Large for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "Steelfish ExtBd"
+                "tall"              "32"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
         "Ingame_Medium"	// Metal, stickies out, etc
+        {
+            "1"
+            {
+                "name"              "Steelfish ExtBd"
+                "tall"              "20"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Ingame_Medium_Shadow"    // copy of Ingame_Medium for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -127,7 +183,25 @@
                 "antialias"         "1"
             }
         }
+        "Score_Small_Shadow"    // copy of Score_Small for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "renogare_soft_regular"
+                "tall"              "20"
+                "antialias"         "1"
+            }
+        }
         "Score_Medium"
+        {
+            "1"
+            {
+                "name"              "renogare_soft_regular"
+                "tall"              "30"
+                "antialias"         "1"
+            }
+        }
+        "Score_Medium_Shadow"    // copy of Score_Medium for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -145,7 +219,25 @@
                 "antialias"         "1"
             }
         }
+        "Score_Large_Shadow"    // copy of Score_Large for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "renogare_soft_regular"
+                "tall"              "36"
+                "antialias"         "1"
+            }
+        }
         "Score_ExtraLarge"
+        {
+            "1"
+            {
+                "name"              "renogare_soft_regular"
+                "tall"              "48"
+                "antialias"         "1"
+            }
+        }
+        "Score_ExtraLarge_Shadow"    // copy of Score_ExtraLarge for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -188,6 +280,17 @@
             }
         }
         "TeamName"	// team names on scoreboard & win panels
+        {
+            "1"
+            {
+                "name"              "Steelfish ExtBd"
+                "tall"              "20"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "TeamName_Shadow"    // copy of TeamName for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -293,6 +396,15 @@
                 "antialias"         "1"
             }
         }
+        "m0refont12_Shadow"    // copy of m0refont12 for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "Steelfish ExtBd"
+                "tall"              "12"
+                "antialias"         "1"
+            }
+        }
         "m0refont12Shadow"
         {
             "1"
@@ -304,6 +416,15 @@
             }
         }
         "m0refont14"
+        {
+            "1"
+            {
+                "name"              "Steelfish ExtBd"
+                "tall"              "14"
+                "antialias"         "1"
+            }
+        }
+        "m0refont14_Shadow"    // copy of m0refont14 for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -331,6 +452,15 @@
                 "antialias"         "1"
             }
         }
+        "m0refont16_Shadow"    // copy of m0refont16 for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "Steelfish ExtBd"
+                "tall"              "16"
+                "antialias"         "1"
+            }
+        }
         "m0refont16Shadow"
         {
             "1"
@@ -342,6 +472,15 @@
             }
         }
         "m0refont18"
+        {
+            "1"
+            {
+                "name"              "Steelfish ExtBd"
+                "tall"              "18"
+                "antialias"         "1"
+            }
+        }
+        "m0refont18_Shadow"    // copy of m0refont18 for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -390,6 +529,15 @@
             }
         }
         "m0refont24"
+        {
+            "1"
+            {
+                "name"              "Steelfish ExtBd"
+                "tall"              "24"
+                "antialias"         "1"
+            }
+        }
+        "m0refont24_Shadow"    // copy of m0refont24 for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -491,6 +639,15 @@
             }
         }
         "Uber_Spec_10"	// SpectatorGUI Health
+        {
+            "1"
+            {
+                "name"              "Steelfish ExtBd"
+                "Tall"              "10"
+                "antialias"         "1"
+            }
+        }
+        "Uber_Spec_10_Shadow"    // copy of Uber_Spec_10 for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -619,6 +776,16 @@
                 // "dropshadow"								"1"
             }
         }
+        "TargetID_Shadow"    // copy of TargetID for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "Steelfish ExtBd"
+                "tall"              "28"
+                "antialias"         "1"
+                // "dropshadow"								"1"
+            }
+        }
         "TargetID_Small"	// Casual mode targetid name, competitive spectator player names
         {
             "1"
@@ -629,7 +796,27 @@
                 // "dropshadow"								"1"
             }
         }
+        "TargetID_Small_Shadow"    // copy of TargetID_Small for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "Steelfish ExtBd"
+                "tall"              "16"
+                "antialias"         "1"
+                // "dropshadow"								"1"
+            }
+        }
         "TargetID_Medium"	// freezecam player name, winpanel player names
+        {
+            "1"
+            {
+                "name"              "Steelfish ExtBd"
+                "tall"              "18"
+                "antialias"         "1"
+                // "dropshadow"								"1"
+            }
+        }
+        "TargetID_Medium_Shadow"    // copy of TargetID_Medium for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {

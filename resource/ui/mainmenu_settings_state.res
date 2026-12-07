@@ -4,6 +4,7 @@
 "#base"         "../../../../cfg/jumphud/jh_m_psel.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_mainfont.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_monofont.txt"
+"#base"         "../../../../cfg/jumphud/jh_m_shadowstyle.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_ammostyle.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_stickycount.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_chargemarkers.txt"

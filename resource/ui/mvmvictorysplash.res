@@ -37,7 +37,7 @@
 			"Wide"									"200"
 			"Tall"									"30"
 			"AllCaps"								"1"
-			"Font"									"HudFontMediumBigBold"
+			"Font"									"HudFontMediumBigBold_Shadow"
 			"LabelText"								"#TF_MVM_Victory"
 			"TextAlignment"							"center"
 			"FGColor"								"Main_Shadow_Transparent"

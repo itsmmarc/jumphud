@@ -80,7 +80,7 @@
         "textinsetx"    "10"
 		"labelText"									"#TF_UberchargeMinHUD"
 		"textAlignment"								"east"
-		"font"										"Ingame_Large"
+		"font"										"Ingame_Large_Shadow"
 		"fgcolor"									"Main_Shadow_Transparent"
 
 		"pin_to_sibling"							"ChargeLabelBig"

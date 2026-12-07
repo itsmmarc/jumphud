@@ -68,7 +68,7 @@
 				"Tall"								"f0"
 				"AllCaps"							"1"
 				"ProportionalToParent"				"1"
-				"Font"								"m0refont16"
+				"Font"								"m0refont16_Shadow"
 				"LabelText"							"%header%"
 				"TextAlignment"						"center"
 				"FGColor"							"Main_Shadow_Transparent"

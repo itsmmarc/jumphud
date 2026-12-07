@@ -41,7 +41,7 @@
 		"ProportionalToParent"						"1"
 		"LabelText"									"/"
 		"TextAlignment"								"center"
-		"Font"										"Symbols14"
+		"Font"										"Symbols14_Shadow"
 		"FGColor"									"Main_Shadow_Transparent"
 	}
 	"ItemEffectMeterCount"

@@ -77,7 +77,7 @@
         "Visible"               "1"
         "Enabled"               "1"
         "LabelText"             "%disguisename%"
-        "Font"                  "TargetID_small"
+        "Font"                  "TargetID_small_Shadow"
         "TextAlignment"         "West"
         "FGColor"               "Main_Shadow_Transparent"
         "alpha"                 "255"
@@ -152,7 +152,7 @@
             "ProportionalToParent"          "1"
             "TextAlignment"                 "center"
             "LabelText"                     "%Health%"
-            "Font"                          "Ingame_Medium"
+            "Font"                          "Ingame_Medium_Shadow"
             "FGColor"                       "Main_Shadow_Transparent"
             "Pin_To_Sibling"                "HealthValue_Target"
         }

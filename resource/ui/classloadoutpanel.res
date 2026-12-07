@@ -447,7 +447,7 @@
         "Enabled"                           "1"
         "TextAlignment"                     "center"
         "LabelText"                         "P"
-        "Font"                              "Symbols20"
+        "Font"                              "Symbols20_Shadow"
         "Command"                           "characterloadout"
         "Sound_Depressed"                   "UI/buttonclick.wav"
         "Sound_Released"                    "UI/buttonclickrelease.wav"

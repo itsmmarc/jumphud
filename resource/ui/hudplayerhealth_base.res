@@ -71,7 +71,7 @@
 		"Enabled"									"1"
 		"LabelText"									"%Health%"
 		"TextAlignment"								"west"
-		"Font"										"Ingame_Large"
+		"Font"										"Ingame_Large_Shadow"
 		"FGColor"									"Main_Shadow_Transparent"
         //"Alpha"                                     "200"
 

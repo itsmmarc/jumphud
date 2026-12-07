@@ -39,7 +39,7 @@
             "Enabled"                       "1"
             "TextAlignment"                 "center"
             "LabelText"                     "-"
-            "Font"                          "Symbols20"
+            "Font"                          "Symbols20_Shadow"
             "FGColor"                       "Main_Shadow_Transparent"
             "proportionalToParent"          "1"
         }

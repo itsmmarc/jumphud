@@ -84,6 +84,7 @@ def apply_specs(mono_fonts, main_fonts):
         # ------------------------------------------------------------------ HUD
         "mainFont": fonts("prim", main_fonts),
         "monoFont": fonts("mono", mono_fonts),
+        "shadowStyle": choices(["Offset", "Blur"], ["jh_shadow_style_offset", "jh_shadow_style_blur"]),
         "ammoStyle": choices(["Disabled", "Clip Only", "Clip & Reserve"], ["jh_ammo_disable", "jh_ammo_minimal", "jh_ammo_full"]),
         "stickyCount": toggle("jh_pipes_enable", "jh_pipes_disable"),
         "chargeMarkers": toggle("jh_sticky_markers_on", "jh_sticky_markers_off"),

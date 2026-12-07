@@ -104,7 +104,7 @@
 			"Visible"								"1"
 			"Enabled"								"1"
 			"ProportionalToParent"					"1"
-			"Font"									"m0refont14"
+			"Font"									"m0refont14_Shadow"
 			"LabelText"								" "
 			"TextAlignment"							"center"
 			"FGColor"								"Main_Shadow_Transparent"
@@ -198,7 +198,7 @@
 			"Visible"								"1"
 			"Enabled"								"1"
 			"ProportionalToParent"					"1"
-			"Font"									"m0refont14"
+			"Font"									"m0refont14_Shadow"
 			"LabelText"								" "
 			"TextAlignment"							"center"
 			"FGColor"								"Main_Shadow_Transparent"
@@ -300,7 +300,7 @@
 			"Enabled"								"1"
 			"TextAlignment"							"center"
 			"LabelText"								"%countdowntime%"
-			"Font"									"m0refont18"
+			"Font"									"m0refont18_Shadow"
 			"FGColor"								"Main_Shadow_Transparent"
 			"proportionalToParent"					"1"
 
@@ -393,7 +393,7 @@
 			"Enabled"								"1"
 			"TextAlignment"							"west"
 			"LabelText"								"%flagvalue%"
-			"Font"									"m0refont14"
+			"Font"									"m0refont14_Shadow"
 			"FGColor"								"Main_Shadow_Transparent"
 			"proportionalToParent"					"1"
 
@@ -500,7 +500,7 @@
 				"Enabled"							"1"
 				"TextAlignment"						"east"
 				"LabelText"							"%score%"
-				"Font"								"Score_Medium"
+				"Font"								"Score_Medium_Shadow"
 				"FGColor"							"Main_Shadow_Transparent"
 				"proportionalToParent"				"1"
 
@@ -550,7 +550,7 @@
 				"Enabled"							"1"
 				"TextAlignment"						"west"
 				"LabelText"							"%score%"
-				"Font"								"Score_Medium"
+				"Font"								"Score_Medium_Shadow"
 				"FGColor"							"Main_Shadow_Transparent"
 				"proportionalToParent"				"1"
 
@@ -613,7 +613,7 @@
 					"Enabled"						"1"
 					"TextAlignment"					"center"
 					"LabelText"						"WIN:"
-					"Font"							"m0refont12"
+					"Font"							"m0refont12_Shadow"
 					"FGColor"						"Main_Shadow_Transparent"
 					"proportionalToParent"			"1"
 
@@ -649,7 +649,7 @@
 					"Enabled"						"1"
 					"TextAlignment"					"center"
 					"LabelText"						"%victorytime%"
-					"Font"							"m0refont14"
+					"Font"							"m0refont14_Shadow"
 					"FGColor"						"Main_Shadow_Transparent"
 					"proportionalToParent"			"1"
 
@@ -721,7 +721,7 @@
 					"Enabled"						"1"
 					"TextAlignment"					"center"
 					"LabelText"						"WIN:"
-					"Font"							"m0refont12"
+					"Font"							"m0refont12_Shadow"
 					"FGColor"						"Main_Shadow_Transparent"
 					"proportionalToParent"			"1"
 
@@ -757,7 +757,7 @@
 					"Enabled"						"1"
 					"TextAlignment"					"center"
 					"LabelText"						"%victorytime%"
-					"Font"							"m0refont14"
+					"Font"							"m0refont14_Shadow"
 					"FGColor"						"Main_Shadow_Transparent"
 					"proportionalToParent"			"1"
 

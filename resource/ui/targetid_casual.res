@@ -97,7 +97,7 @@
 	{	
 		"ControlName"		"Label"
 		"fieldName"		"TargetNameLabelS"
-		"font"			"TargetID_small"
+		"font"			"TargetID_small_Shadow"
 		"xpos"			"-1"
 		"ypos"			"-1"
 		"zpos"			"1"
@@ -184,7 +184,7 @@
             "textAlignment"								"east"
             "textinsetx"                                "5"
             "labeltext"									"%Health%"
-            "font"										"Ingame_Medium"
+            "font"										"Ingame_Medium_Shadow"
             "fgcolor"									"Main_Shadow_Transparent"
 
             "pin_to_sibling"							"PlayerStatusHealthValueID"

@@ -72,7 +72,7 @@
 			"Enabled"								"1"
 			"TextAlignment"							"center"
 			"LabelText"								"%countdowntime%"
-			"Font"									"m0refont16"
+			"Font"									"m0refont16_Shadow"
 			"FGColor"								"Main_Shadow_Transparent"
 			"proportionalToParent"					"1"
 			"Pin_To_Sibling"						"CountdownLabelTime"

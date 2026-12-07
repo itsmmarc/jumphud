@@ -13,6 +13,17 @@
                 "antialias"         "1"
             }
         }
+        "Showcase_Speedo_Large_Shadow"    // copy of Showcase_Speedo_Large for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "Coolvetica Italic"
+                "tall"              "32"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
         "Showcase_Speedo_Medium"
         {
             "1"
@@ -24,7 +35,30 @@
                 "antialias"         "1"
             }
         }
+        "Showcase_Speedo_Medium_Shadow"    // copy of Showcase_Speedo_Medium for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "Coolvetica Italic"
+                "tall"              "20"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
         "Showcase_Speedo_Small"
+        {
+            "1"
+            {
+                "name"              "Coolvetica Italic"
+                "tall"              "12"
+                "weight"            "0"
+                "additive"          "0"
+                "antialias"         "1"
+                "dropshadow"        "0"
+            }
+        }
+        "Showcase_Speedo_Small_Shadow"    // copy of Showcase_Speedo_Small for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {

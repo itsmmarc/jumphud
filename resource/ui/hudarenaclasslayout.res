@@ -50,7 +50,7 @@
 		"Tall"										"20"
 		"Visible"									"1"
 		"Enabled"									"1"
-		"Font"										"m0refont18"
+		"Font"										"m0refont18_Shadow"
 		"LabelText"									"#TF_Arena_Team_Layout"
 		"TextAlignment"								"center"
 		"FGColor"									"Main_Shadow_Transparent"

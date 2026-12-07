@@ -58,7 +58,7 @@
 		"Tall"										"80"
 		"Visible"									"0"
 		"Enabled"									"1"
-		"Font"										"Ingame_Large"
+		"Font"										"Ingame_Large_Shadow"
         "textinsetx"                                "10"
 		"TextAlignment"								"center"
 
@@ -103,7 +103,7 @@
 		"Tall"										"80"
 		"Visible"									"1"
 		"Enabled"									"0"
-		"Font"										"Ingame_Medium"
+		"Font"										"Ingame_Medium_Shadow"
 		"TextAlignment"								"west"
 		"LabelText"									"%AmmoInReserve%"
 		"FGColor"									"Main_Shadow_Transparent"
@@ -151,7 +151,7 @@
 		"Tall"										"80"
 		"Visible"									"0"
 		"Enabled"									"1"
-		"Font"										"Ingame_Large"
+		"Font"										"Ingame_Large_Shadow"
         "textinsetx"                                "10"
 		"TextAlignment"								"center"
 
