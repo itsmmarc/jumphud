@@ -5,58 +5,68 @@
         // =========================================================================================================================
         // SOURCE SCHEME COLOR CUSTOMIZATION
         // =========================================================================================================================
-        "SS_Frame_Active"                       "0 0 0 230"	// main window background
-        "SS_Frame_Inactive"                     "0 0 0 230"
-        "SS_Title"                              "255 255 255 255"
-        "SS_Title_Disabled"                     "255 255 255 255"
-        "SS_ListBG"                             "0 0 0 100"
-        "SS_List_Text"                          "255 255 255 255"
-        "SS_List_Text_Armed"                    "0 0 0 255"
-        "SS_List_Button"                        "0 0 0 240"	// server list background & options menu background
-        "SS_List_Button_Armed"                  "81 181 182 255"
-        "SS_Button_Text"                        "255 255 255 255"
-        "SS_Button_Text_Armed"                  "0 0 0 255"
-        "SS_Button_BG"                          "0 0 0 200"	// button backgrounds
-        "SS_Button_BG_Armed"                    "81 181 182 255"
-        "SS_Sheet_Text"                         "255 255 255 255"
-        "SS_Sheet_Text_Selected"                "255 255 255 255"
-        "SS_CloseButton"                        "255 255 255 255"
+        "SS_Frame_Active"                       "36 37 33 235"	// main window background: Button_Panel_Background, shows 31 32 27
+        "SS_Frame_Inactive"                     "36 37 33 235"
+        "SS_Title"                              "229 228 214 255"	// Button_Icon, shows 230 229 215
+        "SS_Title_Disabled"                     "139 142 124 255"	// Menu_Control, shows 140 143 125
+        "SS_ListBG"                             "24 25 22 150"	// Toggle_Button_Edge, shows 17 18 14
+        "SS_List_Text"                          "229 228 214 255"
+        "SS_List_Text_Armed"                    "29 32 21 255"	// Menu_Lit_Text, shows 23 26 13
+        "SS_List_Button"                        "44 45 39 240"	// server list & options menu background: Menu_Section_Background, shows 40 41 34
+        "SS_List_Button_Armed"                  "142 194 36 255"	// Toggle_Button_Lamp_On, shows 143 195 31
+        "SS_Button_Text"                        "229 228 214 255"
+        "SS_Button_Text_Armed"                  "29 32 21 255"
+        "SS_Button_BG"                          "59 61 51 255"	// button backgrounds: Toggle_Button_Off, shows 56 58 48
+        "SS_Button_BG_Armed"                    "142 194 36 255"
+        "SS_Sheet_Text"                         "180 182 164 255"	// tabs: Button_Panel_Heading, shows 181 183 165
+        "SS_Sheet_Text_Selected"                "178 216 95 255"	// Toggle_Button_Icon_On, shows 179 217 95
+        "SS_CloseButton"                        "229 228 214 255"
         // right click menu also does dropdown lists
-        "SS_RightClick_Menu_Text"               "255 255 255 255"
-        "SS_RightClick_Menu_Text_Armed"         "255 255 255 255"
-        "SS_RightClick_Menu_BG"                 "0 0 0 255"
-        "SS_RightClick_Menu_BG_Armed"           "81 181 182 255"
-        "SS_RightClick_Menu_Divider"            "255 255 255 255"
-        "SS_CheckButton_Text"                   "255 255 255 255"
-        "SS_CheckButton_Text_Armed"             "98 219 220 255"
-        "SS_CheckButton_BG"                     "0 0 0 200"
-        "SS_CheckButton_Armed"                  "255 255 255 255"	// checkbox tick
+        "SS_RightClick_Menu_Text"               "229 228 214 255"
+        "SS_RightClick_Menu_Text_Armed"         "29 32 21 255"
+        "SS_RightClick_Menu_BG"                 "46 47 41 255"	// Button_Popover_Background, shows 42 43 36
+        "SS_RightClick_Menu_BG_Armed"           "142 194 36 255"
+        "SS_RightClick_Menu_Divider"            "71 73 62 255"	// Button_Panel_Divider, shows 69 71 60
+        "SS_CheckButton_Text"                   "229 228 214 255"
+        "SS_CheckButton_Text_Armed"             "178 216 95 255"
+        "SS_CheckButton_BG"                     "28 29 25 255"	// Menu_Check_Off, shows 22 23 18
+        "SS_CheckButton_Armed"                  "142 194 36 255"	// checkbox tick
         "SS_Combobox_BG"                        "0 0 0 0"
-        "SS_Combobox_Arrow"                     "255 255 255 255"
-        "SS_Combobox_Arrow_Armed"               "255 255 255 255"
-        "SS_Slider_Nob"                         "255 255 255 255"
-        "SS_Slider_Text"                        "255 255 255 255"
-        "SS_Slider_Text_Disabled"               "180 180 180 255"
-        "SS_Slider_BG"                          "18 15 14 255"
-        "SS_Label"                              "255 255 255 255"
-        "SS_Label_Selected"                     "255 255 255 255"
-        "SS_ToolTip_Text"                       "18 15 14 255"
-        "SS_ToolTip_BG"                         "150 152 154 255"
-        "SS_Option_Disabled"                    "150 152 154 255"
-        "SS_ScrollBar"                          "255 255 255 50"
+        "SS_Combobox_Arrow"                     "180 182 164 255"
+        "SS_Combobox_Arrow_Armed"               "178 216 95 255"
+        "SS_Slider_Nob"                         "229 228 214 255"
+        "SS_Slider_Text"                        "229 228 214 255"
+        "SS_Slider_Text_Disabled"               "139 142 124 255"
+        "SS_Slider_BG"                          "24 25 22 255"
+        "SS_Label"                              "229 228 214 255"
+        "SS_Label_Selected"                     "178 216 95 255"
+        "SS_ToolTip_Text"                       "229 228 214 255"
+        "SS_ToolTip_BG"                         "46 47 41 255"
+        "SS_Option_Disabled"                    "139 142 124 255"
+        "SS_ScrollBar"                          "139 142 124 150"
         "SS_ScrollBar_BG"                       "0 0 0 0"	// def "18 15 14 200"
         "SS_ScrollBar_Button_Icon"              "0 0 0 0"	// def "255 255 255 255"   // scroll up and scroll down arrows
         "SS_ScrollBar_Button_Icon_Armed"        "0 0 0 0"	// def "255 255 255 255"   // scroll up and scroll down arrows armed
         "SS_ScrollBar_Button_BG"                "0 0 0 0"	// def "18 15 14 255"
         "SS_ScrollBar_Button_BG_Armed"          "0 0 0 0"	// def "81 181 182 255"     // scroll up and scroll down arrows bg
-        "SS_Text_Entry"                         "255 255 255 255"	// text box text
-        "SS_Text_Entry_Selected"                "18 15 14 255"	// text box highlighted text
-        "SS_Text_Entry_BG"                      "0 0 0 240"	// text box background
-        "SS_Text_Entry_BG_Selected"             "58 130 131 255"	// text box selected text bg
-        "SS_Console_Text_BG"                    "0 0 0 150"	// console background
-        "SS_Console_Text_Selected"              "18 15 14 255"	// selected text in console
-        "SS_Console_Text_BG_Selected"           "58 130 131 255"	// selected text in console bg
-        "SS_Console_User_Input"                 "98 219 220 255"	// text in console that was typed by user
+        "SS_Heading"                            "180 182 164 255"	// list headers: Button_Panel_Heading
+        "SS_Divider"                            "71 73 62 255"	// Button_Panel_Divider
+        "SS_CheckButton_Border"                 "139 142 124 255"	// checkbox outline: Menu_Control
+        // border lines (the HUD Settings menu's keys, borders_scheme.res Menu_Button)
+        "SS_Edge"                               "24 25 22 255"	// outline: Toggle_Button_Edge, shows 17 18 14
+        "SS_Bevel"                              "102 104 94 255"	// a key's top highlight: Toggle_Button_Bevel
+        "SS_Key_Dark"                           "43 45 39 255"	// a key's bottom shadow line: Menu_Key_Dark, shows 39 41 34
+        "SS_Sunk1"                              "0 0 0 120"	// inner shadow of a pressed key or a text box, line 1 to 3
+        "SS_Sunk2"                              "0 0 0 60"
+        "SS_Sunk3"                              "0 0 0 30"
+        "SS_Text_Entry"                         "229 228 214 255"	// text box text
+        "SS_Text_Entry_Selected"                "29 32 21 255"	// text box highlighted text
+        "SS_Text_Entry_BG"                      "24 25 22 240"	// text box background
+        "SS_Text_Entry_BG_Selected"             "142 194 36 255"	// text box selected text bg
+        "SS_Console_Text_BG"                    "24 25 22 160"	// console background
+        "SS_Console_Text_Selected"              "29 32 21 255"	// selected text in console
+        "SS_Console_Text_BG_Selected"           "142 194 36 255"	// selected text in console bg
+        "SS_Console_User_Input"                 "178 216 95 255"	// text in console that was typed by user
     }
     //////////////////////// FONTS /////////////////////////////
     //
@@ -689,8 +699,8 @@
         "CheckButton.HighlightFGColor"                          "SS_CheckButton_Text_Armed"
         "CheckButton.ArmedBGColor"                              "Blank"
         "CheckButton.DepressedBGColor"                          "Blank"
-        "CheckButton.Border1"                                   "Blank"	// top/left borders
-        "CheckButton.Border2"                                   "TransparentWhiteBorder"	// bottom/right borders
+        "CheckButton.Border1"                                   "SS_CheckButton_Border"	// top/left borders
+        "CheckButton.Border2"                                   "SS_CheckButton_Border"	// bottom/right borders
         "CheckButton.Check"                                     "SS_CheckButton_Armed"
         "CheckButton.DisabledBGColor"                           "SS_CheckButton_BG"
         "ToggleButton.SelectedTextColor"                        "SS_CheckButton_Text"
@@ -708,7 +718,7 @@
         "Frame.OutOfFocusBGColor"                               "SS_Frame_Inactive"
         "FrameGrip.Color1"                                      "Blank"
         "FrameGrip.Color2"                                      "Blank"
-        "FrameTitleButton.FGColor"                              "SS_Close_Button"
+        "FrameTitleButton.FGColor"                              "SS_CloseButton"
         "FrameTitleBar.TextColor"                               "SS_Title"
         "FrameTitleBar.DisabledTextColor"                       "SS_Title_Disabled"
         "Label.TextDullColor"                                   "SS_Label"
@@ -723,11 +733,11 @@
         "ListPanel.BGColor"                                     "SS_List_Button"
         "ListPanel.SelectedBGColor"                             "SS_List_Button_Armed"
         "ListPanel.SelectedOutOfFocusBGColor"                   "SS_List_Button_Armed"
-        "SectionedListPanel.HeaderTextColor"                    "255 255 255 100"
+        "SectionedListPanel.HeaderTextColor"                    "SS_Heading"
         "SectionedListPanel.HeaderBGColor"                      "Blank"
-        "SectionedListPanel.DividerColor"                       "56 58 60 100"	// options menu header underline
-        "SectionedListPanel.TextColor"                          "DullWhite"
-        "SectionedListPanel.BrightTextColor"                    "White"
+        "SectionedListPanel.DividerColor"                       "SS_Divider"	// options menu header underline
+        "SectionedListPanel.TextColor"                          "SS_List_Text"
+        "SectionedListPanel.BrightTextColor"                    "SS_List_Text"
         "SectionedListPanel.BGColor"                            "SS_List_Button"
         "SectionedListPanel.SelectedTextColor"                  "SS_List_Text_Armed"
         "SectionedListPanel.SelectedBGColor"                    "SS_List_Button_Armed"
@@ -767,6 +777,88 @@
     }
     "Borders"
     {
+        // Lines match the HUD Settings menu's keys (borders_scheme.res). A line is 2 px at 1080p and each one overlaps the last by 1 px.
+        // Buttons, the tabs and the dialogs are keys; text boxes, dropdowns and lists are sunk in like a pressed key; menus and tooltips are outlined.
+        "ButtonBorder"                // a button: edge, highlight and shadow line (Menu_Button)
+        {
+            "inset"     "0 0 1 1"
+            "Left"      { "1" { "color" "SS_Edge" "offset" "0 0" } }
+            "Right"     { "1" { "color" "SS_Edge" "offset" "0 0" } }
+            "Top"       { "1" { "color" "SS_Edge" "offset" "0 0" } "2" { "color" "SS_Bevel" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "SS_Edge" "offset" "0 0" } "2" { "color" "SS_Key_Dark" "offset" "0 0" } }
+        }
+        "ButtonKeyFocusBorder"        // a focused button: the same
+        {
+            "inset"     "0 0 1 1"
+            "Left"      { "1" { "color" "SS_Edge" "offset" "0 0" } }
+            "Right"     { "1" { "color" "SS_Edge" "offset" "0 0" } }
+            "Top"       { "1" { "color" "SS_Edge" "offset" "0 0" } "2" { "color" "SS_Bevel" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "SS_Edge" "offset" "0 0" } "2" { "color" "SS_Key_Dark" "offset" "0 0" } }
+        }
+        "ButtonDepressedBorder"       // a pressed button: sunk in (Menu_Button_Down)
+        {
+            "inset"     "0 0 1 1"
+            "Left"      { "1" { "color" "SS_Edge" "offset" "0 0" } "2" { "color" "SS_Sunk1" "offset" "0 0" } "3" { "color" "SS_Sunk2" "offset" "0 0" } }
+            "Right"     { "1" { "color" "SS_Edge" "offset" "0 0" } }
+            "Top"       { "1" { "color" "SS_Edge" "offset" "0 0" } "2" { "color" "SS_Sunk1" "offset" "0 0" } "3" { "color" "SS_Sunk2" "offset" "0 0" } "4" { "color" "SS_Sunk3" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "SS_Edge" "offset" "0 0" } }
+        }
+        "DepressedBorder"             // text boxes, dropdowns, lists (BaseBorder, ComboBoxBorder, BrowserBorder)
+        {
+            "inset"     "0 0 1 1"
+            "Left"      { "1" { "color" "SS_Edge" "offset" "0 0" } "2" { "color" "SS_Sunk1" "offset" "0 0" } "3" { "color" "SS_Sunk2" "offset" "0 0" } }
+            "Right"     { "1" { "color" "SS_Edge" "offset" "0 0" } }
+            "Top"       { "1" { "color" "SS_Edge" "offset" "0 0" } "2" { "color" "SS_Sunk1" "offset" "0 0" } "3" { "color" "SS_Sunk2" "offset" "0 0" } "4" { "color" "SS_Sunk3" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "SS_Edge" "offset" "0 0" } }
+        }
+        "RaisedBorder"                // raised panels
+        {
+            "inset"     "0 0 1 1"
+            "Left"      { "1" { "color" "SS_Edge" "offset" "0 0" } }
+            "Right"     { "1" { "color" "SS_Edge" "offset" "0 0" } }
+            "Top"       { "1" { "color" "SS_Edge" "offset" "0 0" } "2" { "color" "SS_Bevel" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "SS_Edge" "offset" "0 0" } "2" { "color" "SS_Key_Dark" "offset" "0 0" } }
+        }
+        "MenuBorder"                  // dropdown and right-click menus: outlined
+        {
+            "inset"     "0 0 1 1"
+            "Left"      { "1" { "color" "SS_Edge" "offset" "0 0" } }
+            "Right"     { "1" { "color" "SS_Edge" "offset" "0 0" } }
+            "Top"       { "1" { "color" "SS_Edge" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "SS_Edge" "offset" "0 0" } }
+        }
+        "ToolTipBorder"               // tooltips: outlined
+        {
+            "inset"     "0 0 1 1"
+            "Left"      { "1" { "color" "SS_Edge" "offset" "0 0" } }
+            "Right"     { "1" { "color" "SS_Edge" "offset" "0 0" } }
+            "Top"       { "1" { "color" "SS_Edge" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "SS_Edge" "offset" "0 0" } }
+        }
+        "PropertySheetBorder"         // a tab sheet's page: outlined
+        {
+            "inset"     "0 0 1 1"
+            "Left"      { "1" { "color" "SS_Edge" "offset" "0 0" } }
+            "Right"     { "1" { "color" "SS_Edge" "offset" "0 0" } }
+            "Top"       { "1" { "color" "SS_Edge" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "SS_Edge" "offset" "0 0" } }
+        }
+        "TabBorder"                   // a tab: a key with its bottom left open, on the page's edge
+        {
+            "inset"     "0 0 1 1"
+            "Left"      { "1" { "color" "SS_Edge" "offset" "0 0" } }
+            "Right"     { "1" { "color" "SS_Edge" "offset" "0 0" } }
+            "Top"       { "1" { "color" "SS_Edge" "offset" "0 0" } "2" { "color" "SS_Bevel" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Blank" "offset" "0 0" } }
+        }
+        "TabActiveBorder"             // the open tab: pressed in, open into its page
+        {
+            "inset"     "0 0 1 0"
+            "Left"      { "1" { "color" "SS_Edge" "offset" "0 0" } "2" { "color" "SS_Sunk1" "offset" "0 0" } }
+            "Right"     { "1" { "color" "SS_Edge" "offset" "0 0" } }
+            "Top"       { "1" { "color" "SS_Edge" "offset" "0 0" } "2" { "color" "SS_Sunk1" "offset" "0 0" } "3" { "color" "SS_Sunk2" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Blank" "offset" "0 0" } }
+        }
         "FrameBorder"
         {
             "Left"
