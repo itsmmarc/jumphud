@@ -7,6 +7,7 @@
 # box's edges are crisp; 800 + 200 put them 0.2 px off), so a scheme font's tall is its em size, and each glyph's ink is
 # centred in its 1 em wide cell around y = 300, the middle of the cell.
 import math
+import sys
 from pathlib import Path
 
 from fontTools.fontBuilder import FontBuilder
@@ -151,6 +152,26 @@ def glow_ring(k):
     return draw
 
 
+def restart(pen):
+    """A clockwise circular arrow (the mockup's RestartIcon.svelte, in its 12-unit box): a 300 degree arc with a gap at
+    the top, from 60 degrees round to 120, and an arrowhead there pointing on clockwise. Menu_Restart is 12 tall, so
+    one unit is 1000 / 12."""
+    u = 1000 / 12
+    cx, cy, r, half = 500, 306, 3.3 * u, 0.55 * u
+    start, sweep, steps = 60, 300, 40
+    angles = [math.radians(start - sweep * i / steps) for i in range(steps + 1)]
+    outer = [(round(cx + (r + half) * math.cos(a)), round(cy + (r + half) * math.sin(a))) for a in angles]
+    inner = [(round(cx + (r - half) * math.cos(a)), round(cy + (r - half) * math.sin(a))) for a in angles]
+    contour(pen, outer + inner[::-1], True)
+    a = angles[-1]
+    px, py = cx + r * math.cos(a), cy + r * math.sin(a)
+    dx, dy = math.sin(a), -math.cos(a)        # clockwise along the circle
+    nx, ny = math.cos(a), math.sin(a)         # outwards
+    h, w = 1.6 * u, 1.5 * u
+    contour(pen, [(round(px + dx * h), round(py + dy * h)), (round(px + nx * w), round(py + ny * w)),
+                  (round(px - nx * w), round(py - ny * w))], True)
+
+
 def empty(pen):
     pass
 
@@ -160,7 +181,7 @@ def main():
     # MarlettSmall, which fonts_scheme.res makes this font, so a cvar checkbox's own box is there but draws nothing
     glyphs = {"a": tick, "r": cross, "6": down, "4": right, "n": check_fill, "c": check_ring, "i": check_shadow,
               "o": glow_ring(1), "p": glow_ring(2), "q": glow_ring(3), "h": glow_ring(4),
-              "j": lit_band(0), "k": lit_band(1), "l": lit_band(2), "m": lit_band(3),
+              "j": lit_band(0), "k": lit_band(1), "l": lit_band(2), "m": lit_band(3), "R": restart,
               "b": empty, "e": empty, "f": empty, "g": empty}
     names = [".notdef", "space"] + [f"g_{c}" for c in glyphs]
     fb = FontBuilder(1000, isTTF=True)
@@ -186,8 +207,10 @@ def main():
     fb.setupOS2(sTypoAscender=ASCENT, sTypoDescender=-DESCENT, sTypoLineGap=0, usWinAscent=ASCENT, usWinDescent=DESCENT,
                 fsSelection=0x40, ulCodePageRange1=1, ulUnicodeRange1=1, achVendID="NONE")
     fb.setupPost()
-    fb.save(OUT)
-    print(f"wrote {OUT.relative_to(HUD)}")
+    # an optional path writes the font somewhere else, e.g. to look at it while TF2 has the HUD's copy open
+    out = Path(sys.argv[1]) if len(sys.argv) > 1 else OUT
+    fb.save(out)
+    print(f"wrote {out}")
 
 
 if __name__ == "__main__":

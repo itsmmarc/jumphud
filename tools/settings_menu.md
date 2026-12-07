@@ -13,16 +13,16 @@ From the HUD root:
    images (`materials/vgui/logos/jh/settings/hover_menu/`).
 3. Restart TF2 if fonts, colours, borders or textures changed. Otherwise `hud_reloadscheme` is enough.
 
-| File | What |
-| --- | --- |
-| `tools/export_mockup.mjs` | Mockup layout to JSON |
-| `tools/mockup_settings.json` | The exported layout (regenerated, don't edit) |
-| `tools/settings_aliases.py` | What each option runs: the HUD's aliases, cvars, and the aliases the menu adds (`NEW_ALIASES`) |
-| `tools/build_settings_menu.py` | The builder: frame, header, pages, sections, Reset All, Apply Changes, checks |
-| `tools/menu_controls.py`, `tools/menu_kit.py` | The controls and drawing helpers, shared with the test bed (`build_settings_test.py`) |
-| `resource/ui/mainmenu_settings.res` | The menu: MainMenuOverride's `SafeMode` panel, which HUD SETTINGS shows (`cl_mainmenu_safemode 1`) |
-| `resource/ui/mainmenu_settings_state.res` | `#base` lines for its logged files |
-| `cfg/jh_settings_menu.cfg` | Its aliases, exec'd by `cfg/jh_setup.cfg` |
+| File                                          | What                                                                                               |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `tools/export_mockup.mjs`                     | Mockup layout to JSON                                                                              |
+| `tools/mockup_settings.json`                  | The exported layout (regenerated, don't edit)                                                      |
+| `tools/settings_aliases.py`                   | What each option runs: the HUD's aliases, cvars, and the aliases the menu adds (`NEW_ALIASES`)     |
+| `tools/build_settings_menu.py`                | The builder: frame, header, pages, sections, Reset All, Apply Changes, checks                      |
+| `tools/menu_controls.py`, `tools/menu_kit.py` | The controls and drawing helpers, shared with the test bed (`build_settings_test.py`)              |
+| `resource/ui/mainmenu_settings.res`           | The menu: MainMenuOverride's `SafeMode` panel, which HUD SETTINGS shows (`cl_mainmenu_safemode 1`) |
+| `resource/ui/mainmenu_settings_state.res`     | `#base` lines for its logged files                                                                 |
+| `cfg/jh_settings_menu.cfg`                    | Its aliases, exec'd by `cfg/jh_setup.cfg`                                                          |
 
 Both `.res` files are `#base`d by `resource/ui/mainmenuoverride.res` **and** `scripts/hudlayout.res`.
 `hud_reloadscheme` rereads hudlayout.res but not mainmenuoverride.res, and the `SafeMode` panel only picks up its
@@ -73,7 +73,12 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
 - **Speedo swatches** show their owner's dynamic colours: each dynamic colour's file also recolours those stripes.
 - **Reset All** runs `jh_customization_reset`, then every setting's default command (cvars included), then clears every
   `jh_m_*` file. A section's Reset runs its HUD preset, its settings' defaults, and clears their files.
-- **Apply Changes** runs `jh_reloadkeymaterials`, clears `jh_m_pending` and closes the menu. Startup clears `jh_m_pending` and `jh_m_pop`.
+- **Apply Changes** runs `jh_reloadkeymaterials`, clears `jh_m_pending` and closes the menu. Startup clears `jh_m_pending`, `jh_m_restart` and `jh_m_pop`.
+- **Restart notice.** A setting tagged Restart (or in a Restart group or section, `RESTART_IDS`) also runs
+  `jh_m_restart_on`, and so do Reset All and a section Reset that includes one. That shows "Restart game to apply all
+  changes" above Apply Changes, with the Restart tag's arrow ("R" in JH Menu Glyphs, `Menu_Restart`) to explain it.
+  Apply Changes doesn't clear it; only startup does (`jh_setup.cfg`). Like `jh_m_pending`, changing a setting back still
+  counts.
 
 ## Textures
 

@@ -2177,6 +2177,16 @@
                 "antialias"     "1"
             }
         }
+        "Menu_Restart"               // the Restart tag's and notice's circular arrow ("R"), drawn for a 12-unit box
+        {
+            "1"
+            {
+                "name"          "JH Menu Glyphs"
+                "tall"          "12"
+                "weight"        "0"
+                "antialias"     "1"
+            }
+        }
         "Menu_Check_Box"             // Marlett "g" is a filled square (0.75 em, so 14 at 19): a cvar checkbox's outline, drawn by a CvarToggleCheckButton
         {
             "1"

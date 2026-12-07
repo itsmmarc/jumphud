@@ -521,20 +521,34 @@ def glyphs(menu, name, text, w, y, options, default, font="Crosshair_Size_18", c
     return row, ROW
 
 
+RESTART_GLYPH = "R"   # JH Menu Glyphs' circular arrow (make_menu_font.py), in Menu_Restart
+
+
+def tag_width(tag):
+    """A tag's width. Widths are measured from the font files, since auto_wide_tocontents and pinning misplaced them
+    in-game."""
+    return 12 if tag == "Restart" else text_width(tag, "Medium", 10) + 2 * TAG_PAD + 2
+
+
+def tag_label(name, x, y, z, tag):
+    """One tag (Tags.svelte), 12 tall. Restart is a solid square with the restart arrow, because the player has to do
+    something; the notice above Apply Changes explains it. The others are outlined words."""
+    if tag == "Restart":
+        return label(name, x, y, 12, 12, z, RESTART_GLYPH, "Menu_Restart", C_MENU, "center", PaintBackground=1,
+                     BGColor_Override=C_TEXT, PaintBorder=1, border="Menu_Tag_Solid")
+    return label(name, x, y, tag_width(tag), 12, z, tag, "Menu_Tag", C_LABEL, "center", PaintBackground=0,
+                 BGColor_Override="Blank", PaintBorder=1, border="Menu_Tag")
+
+
 def tags_row(menu, name, text, w, y, tags):
-    """A label followed by its tags (Tags.svelte). Restart is solid, because the player has to do something. Widths are
-    measured from the font files, since auto_wide_tocontents and pinning misplaced them in-game."""
+    """A label followed by its tags (Tags.svelte)."""
     row = box(name, 0, y, w, ROW, 1)
     x = LABEL_X + text_width(text, "Regular", 14)
     row.add(label("Label", LABEL_X, 0, x - LABEL_X + 2, ROW, 1, text, "Menu_Label", C_LABEL))
     for i, tag in enumerate(tags):
-        solid = tag == "Restart"
-        tw = text_width(tag, "Medium", 10) + 2 * TAG_PAD + 2
         x += 6
-        row.add(label(f"Tag{i}", x, 6, tw, 12, 2, tag, "Menu_Tag", C_MENU if solid else C_LABEL, "center",
-                      PaintBackground=int(solid), BGColor_Override=C_TEXT if solid else "Blank",
-                      PaintBorder=1, border="Menu_Tag_Solid" if solid else "Menu_Tag"))
-        x += tw
+        row.add(tag_label(f"Tag{i}", x, 6, 2, tag))
+        x += tag_width(tag)
     return row, ROW
 
 

@@ -27,6 +27,7 @@ import json
 import re
 from pathlib import Path
 
+import menu_controls
 import menu_kit
 import settings_aliases as SA
 from menu_controls import (Menu, _label, color_picker, color_row, cvar_toggle, dropdown, glyphs, grid, linux_stripe,
@@ -55,6 +56,10 @@ LogFile.all.clear()
 menu_kit.HOVER_DIR = "hover_menu"
 SETTINGS = {s["id"]: s for p in DATA["pages"] for sec in p["sections"] for g in sec["groups"] for s in g["settings"]}
 HIDDEN = {s["id"]: s for s in DATA["hidden"]}
+# Settings that need a restart: tagged Restart themselves, or in a group or section that is. Changing one logs
+# jh_m_restart, which shows "Restart game to apply all changes" until the game restarts (jh_setup.cfg clears it).
+RESTART_IDS = {s["id"] for p in DATA["pages"] for sec in p["sections"] for g in sec["groups"] for s in g["settings"]
+               if "Restart" in s.get("tags", []) + g.get("tags", []) + sec.get("tags", [])}
 SPECS = SA.apply_specs(DATA["monoFonts"], DATA["mainFonts"])
 missing = [i for i in SETTINGS if i not in SPECS]
 assert not missing, f"no entry in settings_aliases.py for {missing}"
@@ -136,6 +141,8 @@ class SettingsMenu(Menu):
         cvar_only = isinstance(SPECS.get(name), dict) and SPECS[name].get("kind") == "cvar"
         if not cvar_only:
             cmds.append("jh_m_pending_on")
+        if name in RESTART_IDS:
+            cmds.append("jh_m_restart_on")
         cmds.append(f"{self.popup.name}_clear")   # a click anywhere in the menu closes an open popover
         return "; ".join(cmds)
 
@@ -179,6 +186,7 @@ popup = LogFile("jh_m_pop")
 CLOSE_MENU = "cl_mainmenu_safemode 0; mat_queue_mode -1; gameui_allowescape"   # Close and Apply Changes
 view = LogFile("jh_m_view")
 pending = LogFile("jh_m_pending")
+restart = LogFile("jh_m_restart")   # a setting that needs a restart was changed; only startup clears it
 
 safemode = box("SafeMode", "cs-0.5", "cs-0.5", "f0", "f0", 50, ProportionalToParent=1, PaintBackground=0)
 # behind the menu: the old menu's dimmed screen, and a click there closes an open popover
@@ -197,15 +205,12 @@ frame.add(frame_catch)
 
 
 def tags_at(parent, x, y, h, tags, z=3):
-    """Tags (Tags.svelte) from x: Restart solid, the others outlined. Returns the x after them."""
+    """Tags (Tags.svelte) from x: Restart a solid 12x12 square with the restart arrow, the others outlined words.
+    Returns the x after them."""
     for i, tag in enumerate(tags or []):
-        solid = tag == "Restart"
-        tw = text_width(tag, "Medium", 10) + 2 * TAG_PAD + 2
         x += 6
-        parent.add(label(f"Tag{i}", x, y + (h - 12) // 2, tw, 12, z, tag, "Menu_Tag", C_MENU if solid else C_LABEL,
-                         "center", PaintBackground=int(solid), BGColor_Override=C_TEXT if solid else "Blank",
-                         PaintBorder=1, border="Menu_Tag_Solid" if solid else "Menu_Tag"))
-        x += tw
+        parent.add(menu_controls.tag_label(f"Tag{i}", x, y + (h - 12) // 2, z, tag))
+        x += menu_controls.tag_width(tag)
     return x
 
 
@@ -254,6 +259,15 @@ note = box("LinuxNote", 0, PREVIEW_H + 1, PREVIEW_W, 30, 2, visible=[(0, "[!$LIN
 note.add(fill("Stripe", 6, 6, 2, 13, 1, C_DANGER),
          label("Text", 14, 6, PREVIEW_W - 20, 13, 1, "Marked settings may be broken on Linux.", "Menu_Item", C_LABEL))
 pv.add(note)
+# just above the footer while jh_m_restart is logged: explains the Restart tag's arrow, like the Linux note explains
+# its stripe. Apply Changes leaves it, since only a restart applies those settings.
+NOTICE_H = 24
+notice = box("RestartNotice", 0, LIST_H - FOOTER - NOTICE_H, PREVIEW_W, NOTICE_H, 3, visible=False,
+             MouseInputEnabled=0)
+notice.add(label("Icon", 6, (NOTICE_H - 12) // 2, 12, 12, 1, menu_controls.RESTART_GLYPH, "Menu_Restart", C_LABEL,
+                 "center"),
+           label("Text", 24, 0, PREVIEW_W - 30, NOTICE_H, 1, "Restart game to apply all changes", "Menu_Item", C_LABEL))
+pv.add(notice)
 # the footer: one panel 2 bigger than Apply Changes on each side, an edge above it
 foot = box("Footer", 0, LIST_H - FOOTER, PREVIEW_W, FOOTER, 3, PaintBackground=1, BGColor_Override=C_SECTION)
 foot.add(fill("Edge", 0, 0, PREVIEW_W, 1, 1, C_EDGE),
@@ -278,6 +292,7 @@ pv.add(foot)
 frame.add(pv)
 pending.value("jh_m_pending_on", [(lit, "Visible", 1), (child(apply_key, "ClickLit"), "Visible", 1),
                                   (child(apply_key, "TextLit"), "Visible", 1)])
+restart.value("jh_m_restart_on", [(notice, "Visible", 1)])
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Reset All (in the header, its dialog in the frame)
@@ -633,13 +648,13 @@ for (pid, sid), o in sections.items():
 # ---------------------------------------------------------------------------------------------------------------------
 # Reset All and section Resets
 # ---------------------------------------------------------------------------------------------------------------------
-setting_logs = [log for log in LogFile.all if log not in (popup, view, pending, psel)]
+setting_logs = [log for log in LogFile.all if log not in (popup, view, pending, restart, psel)]
 log_of = {sid: logs[menu.alias(sid)] for sid in SETTINGS if menu.alias(sid) in logs}
 reset_lines = []
 # jh_customization_reset first (it also resets things the menu doesn't show), then every setting's default
 reset_all = (["jh_customization_reset"] + [default_command(sid) for sid in SETTINGS if default_command(sid)]
              + [f"{log.name}_clear" for log in setting_logs] + [f"{f}_clear" for f in word_files.values()]
-             + ["jh_m_pending_on"])
+             + ["jh_m_pending_on"] + (["jh_m_restart_on"] if RESTART_IDS else []))
 reset_lines += chain("jh_m_reset_all", reset_all)
 for (pid, sid), o in sections.items():
     if not o["sec"].get("hasPreset"):
@@ -648,7 +663,8 @@ for (pid, sid), o in sections.items():
     cmds = ([SA.SECTION_PRESETS[sid]] if sid in SA.SECTION_PRESETS else []) + \
            [default_command(i) for i in ids if default_command(i)] + \
            [f"{log_of[i].name}_clear" for i in ids if i in log_of] + \
-           [f"{word_files[i]}_clear" for i in ids if i in word_files] + ["jh_m_pending_on"]
+           [f"{word_files[i]}_clear" for i in ids if i in word_files] + ["jh_m_pending_on"] + \
+           (["jh_m_restart_on"] if RESTART_IDS.intersection(ids) else [])
     reset_lines += chain(f"jh_m_reset_{short(sid)}", cmds)
 
 # ---------------------------------------------------------------------------------------------------------------------
