@@ -16,7 +16,7 @@ Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte
 | --- | --- | --- | --- | --- |
 | mainFont | 21 fonts + 6 new | `jh_font_prim_{default\|cool_rgbold\|roboto\|...}` | `jh_font_primary.txt` (+ speedo, width, sourcescheme files) | Restart. Coolvetica Italic → `default` (the mockup merges `default` and `cool_italic`). HandelGothic → `quake`, TF2 → `tf`, Comic Sans → `comic`. **NEW**: IBM Plex Mono, Bebas Neue, IBM Plex Sans Condensed, Inter Tight, Roboto Condensed, Sofia Sans Semi Condensed. |
 | monoFont | same, NK57 first | `jh_font_mono_*` | `jh_font_mono_cs.txt`, `jh_font_mono_ss.txt` | Restart. Same 6 **NEW** fonts. |
-| shadowStyle | Offset, Blur | `jh_shadow_style_{offset\|blur}` | `jh_shadow_style.txt` | Restart. Blur adds `"blur" "2"` to the `<Font>_Shadow` fonts that `Main_Shadow`-coloured labels use (`tools/shadow_fonts.py` keeps the copies in sync). Image shadows (speedo digits, current time icons) stay offset. |
+| shadowStyle | Disabled, Offset, Blur | `jh_shadow_style_{disabled\|offset\|blur}` | `jh_shadow_style.txt` | Restart. Files in `resource/ui/custom/shadow/`. Disabled zeroes the shadow colours (label and image shadows). Blur adds `"blur" "2"` to the `<Font>_Shadow` fonts that `Main_Shadow`-coloured labels use (`tools/shadow_fonts.py` keeps the copies in sync); image shadows (speedo digits, current time icons) stay offset. |
 | ammoStyle | Disabled, Clip Only, Clip & Reserve | `jh_ammo_{disable\|minimal\|full}` | `jh_ammo_style.txt`, `jh_ammo_cm_disable.txt` | |
 | stickyCount | toggle | `jh_pipes_{enable\|disable}` | `jh_pipes_disable.txt` | |
 | chargeMarkers | toggle | `jh_sticky_markers_{on\|off}` | `jh_stickycharge_markers.txt` | |

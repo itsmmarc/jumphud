@@ -5,7 +5,7 @@ the Shadow Style option can blur them without touching the text they sit under. 
 <Font>, placed right after it, in every scheme file that defines <Font>: fonts_scheme.res, font_showcase.res and
 each font_prim_*.res, so a shadow always matches the picked main font.
 
-Blur: jh_shadow_style_blur logs a #base of resource/ui/custom/fonts/font_shadow_blur.res into
+Blur: jh_shadow_style_blur logs a #base of resource/ui/custom/shadow/blur.res into
 cfg/jumphud/jh_shadow_style.txt, which clientscheme.res #bases. #base merges key by key, so that file only adds
 "blur" "2" to each "1" block and works on top of whichever font option is picked.
 
@@ -26,7 +26,7 @@ TeamName Uber_Spec_10
 """.split()
 SUFFIX = "_Shadow"
 BLUR = "2"
-BLUR_FILE = "resource/ui/custom/fonts/font_shadow_blur.res"
+BLUR_FILE = "resource/ui/custom/shadow/blur.res"
 SCHEME_FILES = [
     "resource/scheme/fonts_scheme.res",
     "resource/ui/custom/#customization_menu/font_showcase.res",

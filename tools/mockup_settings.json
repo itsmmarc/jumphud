@@ -94,8 +94,9 @@
                   "type": "choice",
                   "control": "buttons",
                   "id": "shadowStyle",
-                  "label": "Shadow Style",
+                  "label": "Shadow",
                   "options": [
+                    "Disabled",
                     "Offset",
                     "Blur"
                   ],
