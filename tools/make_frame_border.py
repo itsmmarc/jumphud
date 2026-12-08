@@ -28,7 +28,7 @@ CORNER_W = RIM + 2 * PX_UNIT      # the rim and the well's corner, with room to 
 CORNER_H = TOP + PX_UNIT          # the top rim and the well's 1-unit top shadow
 DRAW_W, DRAW_H = CORNER_W // PX_UNIT, CORNER_H // PX_UNIT     # 5 x 16 units
 PX_W, PX_H = 32, 128              # the middle (2 px across, 32 down) is stretched
-ALPHA = 235                       # the windows' background alpha (SS_Frame_Active)
+ALPHA = 255                       # the windows' background: opaque (SS_Frame_Active)
 # Textures show their colours as they are. These are build_menu_window.py's (the mockup's Dev Keys, themes.css)
 EDGE = (17, 18, 14, 255)          # --edge
 RIM_FILL = (42, 43, 36, ALPHA)    # Button_Panel_Rim, as it shows

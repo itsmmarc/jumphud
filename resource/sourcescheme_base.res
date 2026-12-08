@@ -5,8 +5,8 @@
         // =========================================================================================================================
         // SOURCE SCHEME COLOR CUSTOMIZATION
         // =========================================================================================================================
-        "SS_Frame_Active"                       "36 37 33 235"	// main window background: Button_Panel_Background, shows 31 32 27
-        "SS_Frame_Inactive"                     "36 37 33 235"
+        "SS_Frame_Active"                       "36 37 33 255"	// main window background: Button_Panel_Background, shows 31 32 27
+        "SS_Frame_Inactive"                     "36 37 33 255"
         "SS_Title"                              "229 228 214 255"	// Button_Icon, shows 230 229 215
         "SS_Title_Disabled"                     "139 142 124 255"	// Menu_Control, shows 140 143 125
         "SS_ListBG"                             "24 25 22 150"	// Toggle_Button_Edge, shows 17 18 14
