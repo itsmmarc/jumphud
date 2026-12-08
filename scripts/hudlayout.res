@@ -41,6 +41,7 @@
 "#base"         "../resource/ui/mainmenu_settings_state.res"     // the HUD Settings menu: its logged files, then its panels (hud_reloadscheme rereads this file, not mainmenuoverride.res)
 "#base"         "../resource/ui/mainmenu_settings.res"
 "#base"         "../resource/ui/mainmenu_hotbar.res"     // the complete hotbar, after its logged files and jh_customization_submenu.txt so they win
+"#base"         "../resource/ui/mainmenu_window.res"     // the pause menu window, after jh_mmoverride_casual.txt so Casual Mode can change it
 "#base"         "layouts/hudlayout_customization.res"
 // =========================================================
 // CUSTOMIZATIONS

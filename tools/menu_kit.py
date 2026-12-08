@@ -269,9 +269,10 @@ def hover_image(kind, size):
     and an outline in the hover edge colour (red if danger), rounded by 2, see-through outside (ring_texture). The
     outline is in the image, not a border, so the corners are rounded, and the key's own edge and corners are below it
     "glyph" (h): a 2-unit dim lamp (.menu-glyph)
-    "list" ((w, h, first)): a list item (.menu-item, list_texture): the hover face, a LAMP-unit dim lamp on the left, a
-    1 px highlight and a 1 px shadow line, on the 1080p pixel grid. first: the list's first item, whose top row shows;
-    the others' top row is under the divider above them (list_dividers), so their highlight is a row lower
+    "list" ((w, h, first[, danger])): a list item (.menu-item, list_texture): the hover face, a LAMP-unit dim lamp on the
+    left, a 1 px highlight and a 1 px shadow line, on the 1080p pixel grid. first: the list's first item, whose top row
+    shows; the others' top row is under the divider above them (list_dividers), so their highlight is a row lower.
+    danger: the red face and lamp (the pause menu's Disconnect and Quit, .main-menu .menu-exit)
     "bar" ((w, h, bar_y, bar_h)): a radio tile: its frame's hover colour (top and sides, rounded) and its name bar's
     hover face and lamp, see-through elsewhere
     "outline" ((w, h)): a hover outline round a colour control, on a click 1 unit bigger all round, rounded by 3 like
@@ -286,7 +287,7 @@ def hover_image(kind, size):
     elif kind == "ring":
         name = f"{'danger' if size[2] else 'button'}_{size[0]}x{size[1]}" + ("" if size[3:4] in ((), (True,)) else "_noface")
     elif kind == "list":
-        name = f"list_{size[0]}x{size[1]}" + ("_first" if size[2] else "")
+        name = f"list_{size[0]}x{size[1]}" + ("_first" if size[2] else "") + ("_danger" if size[3:4] == (True,) else "")
     elif kind == "sel":
         w, h, lamp, part = size[:4]
         name = f"sel_{lamp}_{w}x{h}_{part}" + (f"_bar{size[4]}" if size[4:] else "")
@@ -431,15 +432,17 @@ def _pixel_texture(design, wp, hp):
     return w, h, [[design[int((y + 0.5) * hp / h)][int((x + 0.5) * wp / w)] for x in range(w)] for y in range(h)]
 
 
-def list_texture(w_u, h_u, first):
+def list_texture(w_u, h_u, first, danger=False):
     """A hovered list item (hover_image "list"), like the mockup's .menu-item:hover: the hover face, the dim lamp on the
-    left (LAMP units, over everything), a 1 px highlight and a 1 px shadow line at the bottom (--raised)."""
+    left (LAMP units, over everything), a 1 px highlight and a 1 px shadow line at the bottom (--raised). danger: the red
+    face and full-strength red lamp (.menu-exit)."""
     from vtf import lerp
     wp, hp = int(w_u * 2.25), int(h_u * 2.25)
     lamp_px = round(LAMP * 2.25)
     top = 0 if first else 1
-    bevel = (108, 111, 98, 255)                                   # Menu_Hover_Bevel as it shows
-    shade = tuple(round(c * 0.7) for c in HOVER_FACE[1][:3]) + (255,)   # black 30% over the face
+    face, lamp = (DANGER_FACE, DANGER_LAMP) if danger else (HOVER_FACE, LAMP_DIM)
+    bevel = (116, 97, 89, 255) if danger else (108, 111, 98, 255)   # Menu_Danger_Bevel, Menu_Hover_Bevel as they show
+    shade = tuple(round(c * 0.7) for c in face[1][:3]) + (255,)   # black 30% over the face
     design = []
     for py in range(hp):
         if py == top:
@@ -447,8 +450,8 @@ def list_texture(w_u, h_u, first):
         elif py == hp - 1:
             c = shade
         else:
-            c = lerp(HOVER_FACE[0], HOVER_FACE[1], py / hp)
-        design.append([LAMP_DIM if px < lamp_px else c for px in range(wp)])
+            c = lerp(face[0], face[1], py / hp)
+        design.append([lamp if px < lamp_px else c for px in range(wp)])
     w, h, rows = _pixel_texture(design, wp, hp)
     return w, h, rows, (f"a list item {w_u} x {h_u} units ({wp} x {hp} px at 1080p), hovered: the hover face, a {LAMP}-unit "
                         f"lamp on the left, a 1 px highlight on row {top} and a 1 px shadow line")

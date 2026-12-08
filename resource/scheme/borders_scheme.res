@@ -26,6 +26,39 @@
             "Top"       { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
             "Bottom"    { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
         }
+        // Inset Well panels (the hotbar, the pause menu window; tools/build_menu_window.py makes the textures). 9-slices with
+        // 6 px corners drawn 2 units: 1:1 at 1440p, so their 1 px lines are 1 px there, like the mockup's, and the corners are
+        // clean (a line border is a unit thick and the next line overlaps it).
+        "Button_Panel_Rim_Frame"     // the panel's dark edge, a highlight inside its top and a shadow inside its bottom. See-through inside
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/hotbar/panel_rim"
+            "src_corner_width"          "6"
+            "src_corner_height"         "6"
+            "draw_corner_width"         "2"
+            "draw_corner_height"        "2"
+        }
+        "Button_Panel_Well_Frame"    // the well: the panel colour, the rim's 1-unit shadow along its top and a faint line along its bottom
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/hotbar/panel_well"
+            "src_corner_width"          "6"
+            "src_corner_height"         "6"
+            "draw_corner_width"         "2"
+            "draw_corner_height"        "2"
+        }
+        "Menu_Plate_Frame"           // a title bar on the rim: its dark edge all round and a highlight inside its top. See-through inside
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/window/plate"
+            "src_corner_width"          "6"
+            "src_corner_height"         "6"
+            "draw_corner_width"         "2"
+            "draw_corner_height"        "2"
+        }
         "Toggle_Button_Bevel"        // the key's 1 px top highlight, just inside the edge. the Cover layer hides it while on.
         {
             "Top"

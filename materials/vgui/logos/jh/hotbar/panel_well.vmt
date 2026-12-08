@@ -1,0 +1,10 @@
+// Inset Well panels: the well, with the rim's 1-unit shadow along its top and a faint line along its bottom (made by tools/build_menu_window.py). A 9-slice: 6 px corners drawn 2 units.
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/hotbar/panel_well"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

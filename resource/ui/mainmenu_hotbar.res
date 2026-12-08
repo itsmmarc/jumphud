@@ -26,7 +26,10 @@
 // - Saves: the save and teleport keys, each with a slot dropdown (SaveSlot, TeleSlot). A dropdown opens its slot list (SaveMenu, TeleMenu, at the
 //   bottom of this file) through the shared submenu file, so only one list (or HUD settings list) is open at a time. The selected slot is logged
 //   by jh_save_sel_N and jh_tele_sel_N (cfg/jh_aliases.cfg): the dropdown's text, and the list's Selected marker.
-// - The panel's texture: seams (Tile, a tiled image, logos/jh/hotbar/panel_tile) and a darker bottom (Shade, panel_shade).
+// - The panel is the mockup's Inset Well: a 3-unit rim a shade lighter (Button_Panel_Rim) around a well in the usual panel colour. Their lines
+//   are 9-slice textures (Rim, Well; made by tools/build_menu_window.py, shared with the pause menu window): 1 px lines and a 1-unit well
+//   shadow, crisp at the corners, where border lines would be a unit thick and overlap. The rim is darker toward the bottom (Shade, panel_shade); the
+//   well covers that.
 // - Each grid's outer corners are rounded by a border on a panel over it (GridRound, Toggle_Button_Grid_Round, logos/jh/hotbar/grid_round).
 // ==================================================================================================================================================
 "Resource/UI/MainMenuOverride.res"
@@ -54,13 +57,13 @@
             "Enabled"                "1"
             "ProportionalToParent"   "1"
             "PaintBackground"        "1"
-            "BGColor_Override"       "Button_Panel_Background"
-            "PaintBorder"            "1"
-            "border"                 "Toggle_Button_Edge"
-            "Tile"
+            "BGColor_Override"       "Button_Panel_Rim"
+            "PaintBorder"            "0"
+            "border"                 "NoBorder"
+            "Shade"
             {
                 "ControlName"         "ImagePanel"
-                "FieldName"           "Tile"
+                "FieldName"           "Shade"
                 "XPos"                "0"
                 "YPos"                "0"
                 "ZPos"                "1"
@@ -69,13 +72,13 @@
                 "Visible"             "1"
                 "Enabled"             "1"
                 "MouseInputEnabled"   "0"
-                "Image"               "logos/jh/hotbar/panel_tile"
-                "TileImage"           "1"
+                "Image"               "logos/jh/hotbar/panel_shade"
+                "ScaleImage"          "1"
             }
-            "Shade"
+            "Rim"                     // the rim's lines: the dark edge, a highlight inside its top, a shadow inside its bottom (a 9-slice, so they're 1 px at 1440p)
             {
-                "ControlName"         "ImagePanel"
-                "FieldName"           "Shade"
+                "ControlName"         "EditablePanel"
+                "FieldName"           "Rim"
                 "XPos"                "0"
                 "YPos"                "0"
                 "ZPos"                "2"
@@ -84,8 +87,25 @@
                 "Visible"             "1"
                 "Enabled"             "1"
                 "MouseInputEnabled"   "0"
-                "Image"               "logos/jh/hotbar/panel_shade"
-                "ScaleImage"          "1"
+                "PaintBackground"     "0"
+                "PaintBorder"         "1"
+                "border"              "Button_Panel_Rim_Frame"
+            }
+            "Well"                    // Inset Well: 3 inside the edge, in the usual panel colour, so the groups look the same. Covers Shade, so only the rim fades
+            {
+                "ControlName"         "EditablePanel"
+                "FieldName"           "Well"
+                "XPos"                "3"
+                "YPos"                "3"
+                "ZPos"                "2"
+                "Wide"                "394"
+                "Tall"                "81"
+                "Visible"             "1"
+                "Enabled"             "1"
+                "MouseInputEnabled"   "0"
+                "PaintBackground"     "0"
+                "PaintBorder"         "1"
+                "border"              "Button_Panel_Well_Frame"
             }
             "SpeedosHeading"
             {

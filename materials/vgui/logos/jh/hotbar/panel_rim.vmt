@@ -1,0 +1,10 @@
+// Inset Well panels (the hotbar, the pause menu window): the dark edge, a highlight inside its top and a shadow inside its bottom, see-through inside, over the rim colour and its Shade (made by tools/build_menu_window.py). A 9-slice: 6 px corners drawn 2 units.
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/hotbar/panel_rim"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

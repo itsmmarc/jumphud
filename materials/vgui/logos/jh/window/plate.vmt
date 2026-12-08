@@ -1,0 +1,10 @@
+// The pause menu window's title bar: its dark edge and a highlight inside its top, see-through inside (made by tools/build_menu_window.py). A 9-slice: 6 px corners drawn 2 units.
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/window/plate"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

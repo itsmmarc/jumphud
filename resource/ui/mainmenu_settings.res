@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU, built from the jumphud-svelte mockup (jumphud-svelte ddb13d7) by tools/build_settings_menu.py.
+// HUD SETTINGS MENU, built from the jumphud-svelte mockup (jumphud-svelte 0cd8dee (with uncommitted changes)) by tools/build_settings_menu.py.
 // Tune values there or in tools/menu_kit.py, or note hand edits before regenerating.
 // Loaded by mainmenuoverride.res after mainmenu_settings_state.res (its logged files). HUD SETTINGS opens it
 // (cl_mainmenu_safemode 1 shows the SafeMode panel).
@@ -60057,7 +60057,7 @@
 						"XPos"	"0"
 						"ZPos"	"1"
 						"Wide"	"304"
-						"Tall"	"640"
+						"Tall"	"664"
 						"Catch"
 						{
 							"ControlName"	"CExButton"
@@ -60092,7 +60092,7 @@
 						{
 							"ControlName"	"EditablePanel"
 							"XPos"	"0"
-							"YPos"	"584"
+							"YPos"	"608"
 							"ZPos"	"11"
 							"Wide"	"304"
 							"Tall"	"28"
@@ -60230,7 +60230,7 @@
 						{
 							"ControlName"	"EditablePanel"
 							"XPos"	"0"
-							"YPos"	"612"
+							"YPos"	"636"
 							"ZPos"	"12"
 							"Wide"	"304"
 							"Tall"	"28"
@@ -75120,7 +75120,7 @@
 							"YPos"	"0"
 							"ZPos"	"10"
 							"Wide"	"304"
-							"Tall"	"584"
+							"Tall"	"608"
 							"Head"
 							{
 								"ControlName"	"ImagePanel"
@@ -75257,7 +75257,7 @@
 								"YPos"	"28"
 								"ZPos"	"1"
 								"Wide"	"304"
-								"Tall"	"556"
+								"Tall"	"580"
 								"PaintBackground"	"1"
 								"BGColor_Override"	"Menu_Section_Background"
 								"Backdrop"
@@ -75266,7 +75266,7 @@
 									"XPos"	"0"
 									"YPos"	"0"
 									"Wide"	"304"
-									"Tall"	"556"
+									"Tall"	"580"
 									"MouseInputEnabled"	"0"
 									"V0"
 									{
@@ -75275,7 +75275,7 @@
 										"YPos"	"0"
 										"ZPos"	"1"
 										"Wide"	"2"
-										"Tall"	"556"
+										"Tall"	"580"
 										"MouseInputEnabled"	"0"
 										"PaintBackground"	"0"
 										"PaintBorder"	"1"
@@ -75288,7 +75288,7 @@
 										"YPos"	"0"
 										"ZPos"	"1"
 										"Wide"	"2"
-										"Tall"	"556"
+										"Tall"	"580"
 										"MouseInputEnabled"	"0"
 										"PaintBackground"	"0"
 										"PaintBorder"	"1"
@@ -75301,7 +75301,7 @@
 										"YPos"	"0"
 										"ZPos"	"1"
 										"Wide"	"2"
-										"Tall"	"556"
+										"Tall"	"580"
 										"MouseInputEnabled"	"0"
 										"PaintBackground"	"0"
 										"PaintBorder"	"1"
@@ -75314,7 +75314,7 @@
 										"YPos"	"0"
 										"ZPos"	"1"
 										"Wide"	"2"
-										"Tall"	"556"
+										"Tall"	"580"
 										"MouseInputEnabled"	"0"
 										"PaintBackground"	"0"
 										"PaintBorder"	"1"
@@ -75327,7 +75327,7 @@
 										"YPos"	"0"
 										"ZPos"	"1"
 										"Wide"	"2"
-										"Tall"	"556"
+										"Tall"	"580"
 										"MouseInputEnabled"	"0"
 										"PaintBackground"	"0"
 										"PaintBorder"	"1"
@@ -75437,12 +75437,39 @@
 										"PaintBorder"	"1"
 										"border"	"Menu_Grid_Section_H"
 									}
+									"H8"
+									{
+										"ControlName"	"EditablePanel"
+										"XPos"	"0"
+										"YPos"	"576"
+										"ZPos"	"1"
+										"Wide"	"304"
+										"Tall"	"2"
+										"MouseInputEnabled"	"0"
+										"PaintBackground"	"0"
+										"PaintBorder"	"1"
+										"border"	"Menu_Grid_Section_H"
+									}
+								}
+								"Group_Speedos_0"
+								{
+									"ControlName"	"CExLabel"
+									"XPos"	"6"
+									"YPos"	"3"
+									"ZPos"	"1"
+									"Wide"	"292"
+									"Tall"	"21"
+									"MouseInputEnabled"	"0"
+									"Font"	"Menu_Group"
+									"LabelText"	"Speedos"
+									"TextAlignment"	"west"
+									"FGColor"	"Button_Icon"
 								}
 								"soldier1"
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"0"
+									"YPos"	"24"
 									"ZPos"	"1"
 									"Wide"	"304"
 									"Tall"	"24"
@@ -75734,7 +75761,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"24"
+									"YPos"	"48"
 									"ZPos"	"1"
 									"Wide"	"304"
 									"Tall"	"24"
@@ -76026,7 +76053,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"48"
+									"YPos"	"72"
 									"ZPos"	"1"
 									"Wide"	"304"
 									"Tall"	"24"
@@ -76318,7 +76345,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"72"
+									"YPos"	"96"
 									"ZPos"	"1"
 									"Wide"	"304"
 									"Tall"	"24"
@@ -76606,11 +76633,11 @@
 										}
 									}
 								}
-								"Group_Style_96"
+								"Group_Style_120"
 								{
 									"ControlName"	"CExLabel"
 									"XPos"	"6"
-									"YPos"	"99"
+									"YPos"	"123"
 									"ZPos"	"1"
 									"Wide"	"292"
 									"Tall"	"21"
@@ -76624,7 +76651,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"120"
+									"YPos"	"144"
 									"ZPos"	"1"
 									"Wide"	"304"
 									"Tall"	"24"
@@ -77170,7 +77197,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"144"
+									"YPos"	"168"
 									"ZPos"	"1"
 									"Wide"	"304"
 									"Tall"	"24"
@@ -77501,7 +77528,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"168"
+									"YPos"	"192"
 									"ZPos"	"1"
 									"Wide"	"304"
 									"Tall"	"24"
@@ -77832,7 +77859,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"192"
+									"YPos"	"216"
 									"ZPos"	"1"
 									"Wide"	"304"
 									"Tall"	"24"
@@ -78207,11 +78234,11 @@
 										}
 									}
 								}
-								"Group_Colors_216"
+								"Group_Colors_240"
 								{
 									"ControlName"	"CExLabel"
 									"XPos"	"6"
-									"YPos"	"219"
+									"YPos"	"243"
 									"ZPos"	"1"
 									"Wide"	"292"
 									"Tall"	"21"
@@ -78225,7 +78252,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"240"
+									"YPos"	"264"
 									"ZPos"	"1"
 									"Wide"	"304"
 									"Tall"	"24"
@@ -78441,7 +78468,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"264"
+									"YPos"	"288"
 									"ZPos"	"1"
 									"Wide"	"304"
 									"Tall"	"24"
@@ -78657,7 +78684,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"288"
+									"YPos"	"312"
 									"ZPos"	"1"
 									"Wide"	"304"
 									"Tall"	"24"
@@ -78873,7 +78900,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"312"
+									"YPos"	"336"
 									"ZPos"	"1"
 									"Wide"	"304"
 									"Tall"	"24"
@@ -79097,11 +79124,11 @@
 										"BGColor_Override"	"Menu_Danger"
 									}
 								}
-								"Group_DynamicColors_336"
+								"Group_DynamicColors_360"
 								{
 									"ControlName"	"CExLabel"
 									"XPos"	"6"
-									"YPos"	"339"
+									"YPos"	"363"
 									"ZPos"	"1"
 									"Wide"	"292"
 									"Tall"	"21"
@@ -79115,7 +79142,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"360"
+									"YPos"	"384"
 									"ZPos"	"1"
 									"Wide"	"304"
 									"Tall"	"24"
@@ -79294,7 +79321,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"384"
+									"YPos"	"408"
 									"ZPos"	"1"
 									"Wide"	"304"
 									"Tall"	"24"
@@ -79473,7 +79500,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"408"
+									"YPos"	"432"
 									"ZPos"	"1"
 									"Wide"	"304"
 									"Tall"	"24"
@@ -79648,11 +79675,11 @@
 										"BGColor_Override"	"Menu_Danger"
 									}
 								}
-								"Group_HeightoDynamicColors_432"
+								"Group_HeightoDynamicColors_456"
 								{
 									"ControlName"	"CExLabel"
 									"XPos"	"6"
-									"YPos"	"435"
+									"YPos"	"459"
 									"ZPos"	"1"
 									"Wide"	"292"
 									"Tall"	"21"
@@ -79666,7 +79693,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"456"
+									"YPos"	"480"
 									"ZPos"	"1"
 									"Wide"	"304"
 									"Tall"	"24"
@@ -79845,7 +79872,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"480"
+									"YPos"	"504"
 									"ZPos"	"1"
 									"Wide"	"304"
 									"Tall"	"24"
@@ -80024,7 +80051,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"504"
+									"YPos"	"528"
 									"ZPos"	"1"
 									"Wide"	"304"
 									"Tall"	"24"
@@ -80203,7 +80230,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"528"
+									"YPos"	"552"
 									"ZPos"	"1"
 									"Wide"	"304"
 									"Tall"	"24"
@@ -80597,7 +80624,7 @@
 						"XPos"	"0"
 						"ZPos"	"1"
 						"Wide"	"304"
-						"Tall"	"472"
+						"Tall"	"496"
 						"Catch"
 						{
 							"ControlName"	"CExButton"
@@ -80770,7 +80797,7 @@
 						{
 							"ControlName"	"EditablePanel"
 							"XPos"	"0"
-							"YPos"	"444"
+							"YPos"	"468"
 							"ZPos"	"12"
 							"Wide"	"304"
 							"Tall"	"28"
@@ -90469,7 +90496,7 @@
 							"YPos"	"28"
 							"ZPos"	"11"
 							"Wide"	"304"
-							"Tall"	"416"
+							"Tall"	"440"
 							"Head"
 							{
 								"ControlName"	"ImagePanel"
@@ -90606,7 +90633,7 @@
 								"YPos"	"28"
 								"ZPos"	"1"
 								"Wide"	"304"
-								"Tall"	"388"
+								"Tall"	"412"
 								"PaintBackground"	"1"
 								"BGColor_Override"	"Menu_Section_Background"
 								"Backdrop"
@@ -90615,7 +90642,7 @@
 									"XPos"	"0"
 									"YPos"	"0"
 									"Wide"	"304"
-									"Tall"	"388"
+									"Tall"	"412"
 									"MouseInputEnabled"	"0"
 									"V0"
 									{
@@ -90624,7 +90651,7 @@
 										"YPos"	"0"
 										"ZPos"	"1"
 										"Wide"	"2"
-										"Tall"	"388"
+										"Tall"	"412"
 										"MouseInputEnabled"	"0"
 										"PaintBackground"	"0"
 										"PaintBorder"	"1"
@@ -90637,7 +90664,7 @@
 										"YPos"	"0"
 										"ZPos"	"1"
 										"Wide"	"2"
-										"Tall"	"388"
+										"Tall"	"412"
 										"MouseInputEnabled"	"0"
 										"PaintBackground"	"0"
 										"PaintBorder"	"1"
@@ -90650,7 +90677,7 @@
 										"YPos"	"0"
 										"ZPos"	"1"
 										"Wide"	"2"
-										"Tall"	"388"
+										"Tall"	"412"
 										"MouseInputEnabled"	"0"
 										"PaintBackground"	"0"
 										"PaintBorder"	"1"
@@ -90663,7 +90690,7 @@
 										"YPos"	"0"
 										"ZPos"	"1"
 										"Wide"	"2"
-										"Tall"	"388"
+										"Tall"	"412"
 										"MouseInputEnabled"	"0"
 										"PaintBackground"	"0"
 										"PaintBorder"	"1"
@@ -90676,7 +90703,7 @@
 										"YPos"	"0"
 										"ZPos"	"1"
 										"Wide"	"2"
-										"Tall"	"388"
+										"Tall"	"412"
 										"MouseInputEnabled"	"0"
 										"PaintBackground"	"0"
 										"PaintBorder"	"1"
@@ -90761,11 +90788,25 @@
 										"border"	"Menu_Grid_Section_H"
 									}
 								}
+								"Group_Speedos_0"
+								{
+									"ControlName"	"CExLabel"
+									"XPos"	"6"
+									"YPos"	"3"
+									"ZPos"	"1"
+									"Wide"	"292"
+									"Tall"	"21"
+									"MouseInputEnabled"	"0"
+									"Font"	"Menu_Group"
+									"LabelText"	"Speedos"
+									"TextAlignment"	"west"
+									"FGColor"	"Button_Icon"
+								}
 								"demoman1"
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"0"
+									"YPos"	"24"
 									"ZPos"	"1"
 									"Wide"	"304"
 									"Tall"	"24"
@@ -91040,7 +91081,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"24"
+									"YPos"	"48"
 									"ZPos"	"1"
 									"Wide"	"304"
 									"Tall"	"24"
@@ -91315,7 +91356,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"48"
+									"YPos"	"72"
 									"ZPos"	"1"
 									"Wide"	"304"
 									"Tall"	"24"
@@ -91586,11 +91627,11 @@
 										}
 									}
 								}
-								"Group_Style_72"
+								"Group_Style_96"
 								{
 									"ControlName"	"CExLabel"
 									"XPos"	"6"
-									"YPos"	"75"
+									"YPos"	"99"
 									"ZPos"	"1"
 									"Wide"	"292"
 									"Tall"	"21"
@@ -91604,7 +91645,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"96"
+									"YPos"	"120"
 									"ZPos"	"1"
 									"Wide"	"304"
 									"Tall"	"24"
@@ -92150,7 +92191,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"120"
+									"YPos"	"144"
 									"ZPos"	"1"
 									"Wide"	"304"
 									"Tall"	"24"
@@ -92481,7 +92522,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"144"
+									"YPos"	"168"
 									"ZPos"	"1"
 									"Wide"	"304"
 									"Tall"	"24"
@@ -92808,11 +92849,11 @@
 										}
 									}
 								}
-								"Group_Colors_168"
+								"Group_Colors_192"
 								{
 									"ControlName"	"CExLabel"
 									"XPos"	"6"
-									"YPos"	"171"
+									"YPos"	"195"
 									"ZPos"	"1"
 									"Wide"	"292"
 									"Tall"	"21"
@@ -92826,7 +92867,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"192"
+									"YPos"	"216"
 									"ZPos"	"1"
 									"Wide"	"304"
 									"Tall"	"24"
@@ -93157,7 +93198,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"216"
+									"YPos"	"240"
 									"ZPos"	"1"
 									"Wide"	"304"
 									"Tall"	"24"
@@ -93373,7 +93414,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"240"
+									"YPos"	"264"
 									"ZPos"	"1"
 									"Wide"	"304"
 									"Tall"	"24"
@@ -93589,7 +93630,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"264"
+									"YPos"	"288"
 									"ZPos"	"1"
 									"Wide"	"304"
 									"Tall"	"24"
@@ -93801,11 +93842,11 @@
 										"BGColor_Override"	"Menu_Danger"
 									}
 								}
-								"Group_DynamicColors_288"
+								"Group_DynamicColors_312"
 								{
 									"ControlName"	"CExLabel"
 									"XPos"	"6"
-									"YPos"	"291"
+									"YPos"	"315"
 									"ZPos"	"1"
 									"Wide"	"292"
 									"Tall"	"21"
@@ -93819,7 +93860,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"312"
+									"YPos"	"336"
 									"ZPos"	"1"
 									"Wide"	"304"
 									"Tall"	"24"
@@ -93998,7 +94039,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"336"
+									"YPos"	"360"
 									"ZPos"	"1"
 									"Wide"	"304"
 									"Tall"	"24"
@@ -94177,7 +94218,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"360"
+									"YPos"	"384"
 									"ZPos"	"1"
 									"Wide"	"304"
 									"Tall"	"24"

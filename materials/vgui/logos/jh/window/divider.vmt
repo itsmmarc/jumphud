@@ -1,0 +1,10 @@
+// The pause menu window: the line between its rows. 1 px at 1440p in a 1-unit panel (made by tools/build_menu_window.py).
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/window/divider"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

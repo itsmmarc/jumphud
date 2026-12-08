@@ -1,5 +1,5 @@
 {
-  "source": "jumphud-svelte ddb13d7",
+  "source": "jumphud-svelte 0cd8dee (with uncommitted changes)",
   "repo": "D:/Files/_DEV/jumphud-svelte",
   "pages": [
     {
@@ -767,6 +767,7 @@
           "groups": [
             {
               "id": "soldierSlots",
+              "title": "Speedos",
               "settings": [
                 {
                   "type": "choice",
@@ -994,6 +995,7 @@
           "groups": [
             {
               "id": "demomanSlots",
+              "title": "Speedos",
               "settings": [
                 {
                   "type": "choice",

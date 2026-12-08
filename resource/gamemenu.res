@@ -7,14 +7,9 @@
         "OnlyInGame"        "1"
     }
     // ====================================================================================================================================================
-    // MAIN MENU BUTTONS
+    // MAIN MENU BUTTONS: laid out in the pause menu window (resource/ui/mainmenu_window.res, tools/build_menu_window.py),
+    // which draws their labels and icons itself (each button's own text is hidden under its hover image)
     // ====================================================================================================================================================
-    "Version"
-    {
-        "label"             "JUMPHUD v2.6.4"
-        "Command"           "engine showconsole; jh_version"
-        "OnlyAtMenu"        "1"
-    }
     "CasualToggle_Jump"
     {
         "label"             " "
@@ -42,11 +37,6 @@
         "label"             "Items"
         "Command"           "engine open_charinfo"
     }
-    "Store"
-    {
-        "label"             "Store"
-        "Command"           "engine open_store"
-    }
     "Settings"
     {
         "label"             "Settings"
@@ -62,37 +52,11 @@
         "label"             "HUD Settings"
         "Command"           "engine cl_mainmenu_safemode 1; mat_queue_mode 0; gameui_preventescape"
     }
-    "Workshop"
-    {
-        "label"             "Workshop"
-        "Command"           "engine OpenSteamWorkshopDialog"
-    }
-    "DemoUI"
-    {
-        "label"             "DemoUI"
-        "Command"           "engine demoui"
-    }
-    "Contracker"
-    {
-        "label"             "Contracker"
-        "Command"           "questlog"
-    }
     "Quit"
     {
         "label"             "Quit"
         "Command"           "quit"
         "OnlyAtMenu"        "1"
-    }
-    "Friends"
-    {
-        "label"             "k"
-        "Command"           "motd_show"
-        "tooltip"           "Friends List"
-    }
-    "Quickplay"
-    {
-        "label"             "n"
-        "Command"           "engine replay_reloadbrowser"
     }
     // ====================================================================================================================================================
     // IN GAME BUTTONS

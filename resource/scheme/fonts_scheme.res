@@ -654,15 +654,6 @@
             }
         }
         //
-        "VerdanaMenu"	// Create Server Button
-        {
-            "1"
-            {
-                "name"              "Verdana"
-                "Tall"              "18"
-                "antialias"         "1"
-            }
-        }
         "VerdanaSmallest"	// Match Status Names
         {
             "1"
@@ -2208,6 +2199,38 @@
                 "weight"        "0"
                 "symbol"        "1"
                 "range"         "0x0000 0x007F"
+                "antialias"     "1"
+            }
+        }
+        // The pause menu's window (tools/build_menu_window.py). Tall is 1.3 x the mockup's size, like the menu's other fonts.
+        // Its title is Menu_Group (14) and its Create Server "+" Menu_Tab_Bold (13).
+        "Menu_Window_Item"           // a menu row: Servers, Items, Quit... (11)
+        {
+            "1"
+            {
+                "name"          "IBM Plex Sans Condensed Medium"
+                "tall"          "14"
+                "weight"        "500"
+                "antialias"     "1"
+            }
+        }
+        "Menu_Count"                 // the notification tag's count (10)
+        {
+            "1"
+            {
+                "name"          "IBM Plex Sans Condensed Bold"
+                "tall"          "13"
+                "weight"        "700"
+                "antialias"     "1"
+            }
+        }
+        "Menu_Window_Icon"           // the tool icons above the rows (Symbols18 at 15, as in the mockup)
+        {
+            "1"
+            {
+                "name"          "m0rehud_icons_v13"
+                "tall"          "15" [$WINDOWS]
+                "tall"          "12" [$LINUX]
                 "antialias"     "1"
             }
         }

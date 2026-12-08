@@ -13,6 +13,7 @@
         // colours come out darker: 31 shows as 25, 40 as 35. Textures aren't affected. Opaque colours here are raised to make up
         // for it, and each comment gives the colour that shows (the mockup's). Work them out with tools/menu_kit.py vgui_color().
         "Button_Panel_Background"                       "36 37 33 255"      // shows 31 32 27: panel behind a button grid, under the tile texture
+        "Button_Panel_Rim"                              "46 47 41 255"      // shows 42 43 36: an Inset Well panel's rim (the hotbar, the pause menu window), a shade lighter than its well (Button_Panel_Background). Its lines are textures (Button_Panel_Rim_Frame)
         "Button_Panel_Heading"                          "180 182 164 255"   // shows 181 183 165: a heading or a setting's label
         "Button_Icon"                                   "229 228 214 255"   // shows 230 229 215: icon on a button with no on/off state
         "Button_Hover_Text"                             "235 234 220 255"   // shows 236 235 221: click button text while hovered or pressed
@@ -52,6 +53,8 @@
         "Menu_Check_Glow2"                              "142 194 36 6"
         "Menu_Check_Glow3"                              "142 194 36 3"
         "Menu_Check_Glow4"                              "142 194 36 2"
+        "Menu_On_Hover"                                 "232 247 195 255"   // shows 233 247 196: text on a flat hover face (the notification tag)
+        "Menu_Hover_Background"                         "61 75 37 255"      // shows 59 74 32: a flat hover face (the notification tag)
         "Menu_Danger"                                   "223 111 95 255"    // shows 224 112 95: the Linux stripe, a danger key's hover outline
         // Thin border lines (borders_scheme.res). Highlights and shadows are worked out over what they're drawn on, since TF2
         // blends see-through colours in linear light
