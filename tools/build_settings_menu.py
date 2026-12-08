@@ -143,6 +143,21 @@ class SettingsMenu(Menu):
         cmds.append(f"{self.popup.name}_clear")   # a click anywhere in the menu closes an open popover
         return "; ".join(cmds)
 
+    def repick(self, name, acts, default):
+        """A glyph picker's pinned Selected layer runs jh_m_<id>_re, which picking an option points at that option's
+        command (jh_m_<id>_a<i>) through jh_m_<id>_r<i>. Picking also writes jh_m_<id>_r<i> to the setting's word file,
+        and opening the picker runs the default's, then execs the file, so it's set after a restart too (like the
+        colour pickers' jh_m_c<k>s_<colour>)."""
+        sid = short(name)
+        word = word_files[name] = f"jh_m_{sid}_o"
+        color_lines.append(f'alias jh_m_{sid}_re ""')     # until the picker is opened
+        for i, a in enumerate(acts):
+            color_lines.extend(chain(f"jh_m_{sid}_a{i}", a.split("; ")))
+            color_lines.append(f'alias jh_m_{sid}_r{i} "alias jh_m_{sid}_re jh_m_{sid}_a{i}"')
+        return dict(open=f"jh_m_{sid}_r{default}; exec jumphud/{word}.txt",
+                    pick=[f"{word}_clear; {word}_log; echo jh_m_{sid}_r{i}; console_unlog" for i in range(len(acts))],
+                    again=f"jh_m_{sid}_re")
+
     def new_popover(self, name, w, h):
         """A hidden popover in the Content, at its top: (its panel, its Box). The Content clips it, so opening it also
         makes the Content tall enough for it (place)."""
@@ -337,8 +352,10 @@ def font_scheme_name(font):
 # colours, the Default swatch's look), which saves most of the menu's panels. Opening one:
 # - jh_m_<id>_b points the picker's commands (jh_m_c<k>_<colour>) at this setting's (jh_m_<id>_p_<colour>),
 # - the open alias logs where the picker goes (jh_m_pop),
-# - jh_m_c<k>s_<default> logs the picker's picked item as the default (jh_m_psel), then exec'ing jh_m_<id>_o.txt runs the
-#   one for the setting's real value: picking a colour writes that alias's name there. Empty means the default.
+# - jh_m_c<k>s_<default> logs the picker's picked item as the default (jh_m_psel, through jh_m_c<k>l_<colour>), then
+#   exec'ing jh_m_<id>_o.txt runs the one for the setting's real value: picking a colour writes that alias's name there.
+#   Empty means the default. Each also points jh_m_c<k>_re at its colour's command (jh_m_c<k>_<colour>), which the
+#   pinned Selected tile runs, so clicking the picked colour picks it again.
 # ---------------------------------------------------------------------------------------------------------------------
 psel = LogFile("jh_m_psel")
 pickers = {}        # (Content, extras, dynamic ids, Default look) -> {"k", "pop"}
@@ -362,10 +379,13 @@ def shared_color(sid, s, w, y):
         k = len(pickers)
         pop, b = menu.new_popover(f"Picker{k}", bw, bh)
         selection = color_picker(menu, b, extras, look_default, dynamic, lambda v, k=k: f"jh_m_c{k}_{v[:4].lower()}",
-                                 f"{popup.name}_clear", None)
+                                 f"{popup.name}_clear", None, again=f"jh_m_c{k}_re")
         for v in [*extras, *COLORS]:
-            psel.value(f"jh_m_c{k}s_{v[:4].lower()}", selection(v))
+            v4 = v[:4].lower()
+            psel.value(f"jh_m_c{k}l_{v4}", selection(v))
+            color_lines.append(f'alias jh_m_c{k}s_{v4} "jh_m_c{k}l_{v4}; alias jh_m_c{k}_re jh_m_c{k}_{v4}"')
             color_lines.append(f'alias jh_m_c{k}_{v[:4].lower()} ""')     # until a picker is opened
+        color_lines.append(f'alias jh_m_c{k}_re ""')     # until a picker is opened
         pickers[key_] = dict(k=k, pop=pop)
     k, pop = pickers[key_]["k"], pickers[key_]["pop"]
     picker_of[sid] = pop

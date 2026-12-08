@@ -58,7 +58,13 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
   kept the grown scroll height after it closed), so one that would go past the `Content`'s end opens up if it fits
   above its control, or else sits at the end. While one is open, two `Catch` areas show: one covering the panel's whole
   content (under the popover) and one over the rest of the menu (under the lists), so a click anywhere else only closes
-  it. Clicking the picked option, colour or glyph closes it too.
+  it. Clicking the picked option, colour or glyph picks it again (see below), which closes it too.
+- **Picking the current option again** runs it again, so a player can reapply their font (or anything else) after an
+  update changed what it does, without picking something else first. A selected option's On layer takes the mouse,
+  so it gets the option's own command (`menu_controls._repick`). The colour grid and the glyph picker have one
+  Selected layer pinned to the pick, so it runs `jh_m_c<k>_re` / `jh_m_<id>_re`, which opening the picker points at
+  the current value's command: `jh_m_c<k>s_<colour>` (default first, then the word file's) and, for glyphs,
+  `jh_m_<id>_r<i>` (picking writes it to the word file `jh_m_<id>_o`) both set it.
 - **Selected options** are `selected_button()`: the face with the lamp drawn in, and a button holding the text with the
   inner shadow as its border. While hovered it looks like the hotbar's selected toggles: their green gradient (the lamp
   colour, clear at the top, 20% at the bottom), a brighter lamp and `Button_Hover_Text`. A CExImageButton draws its
@@ -68,7 +74,8 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
 - **Colour pickers are shared**: one per kind of picker in each list (its extras, a speedo's dynamic colours, the
   Default swatch's look), 13 for 33 colour settings. Opening one runs `jh_m_<id>_b` (points the picker's commands,
   `jh_m_c<k>_<colour>`, at this setting's `jh_m_<id>_p_<colour>`), its open alias (position), the picked item for the
-  default (`jh_m_c<k>s_<colour>`, logs `jh_m_psel`), then `exec jumphud/jh_m_<id>_o.txt`: picking a colour writes the
+  default (`jh_m_c<k>s_<colour>`, logs `jh_m_psel` through `jh_m_c<k>l_<colour>`
+  and sets `jh_m_c<k>_re`), then `exec jumphud/jh_m_<id>_o.txt`: picking a colour writes the
   name of the alias for its real value there, so after a restart the picker still shows it. Empty means the default.
 - **Font lists** show each font in itself. A list with the mockup's `optionGroups` (Mono Font) puts a small heading
   over each group: 12 units (the mockup's 11 is 24.75 px at 1080p, and items must stay whole pixels apart). Font

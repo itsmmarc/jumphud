@@ -51,6 +51,19 @@ class Menu:
         """The command for an option inside a popover: set it, then close the popover."""
         return f"{alias}; {self.popup.name}_clear"
 
+    def repick(self, name, acts, default):
+        """For a picker with one Selected layer pinned to the picked option (glyphs): how clicking that layer picks the
+        option again. acts[i]: option i's command. Returns {"open": commands opening the picker adds, "pick": [what
+        picking option i adds], "again": the Selected layer's command}, or None, so clicking it only closes the picker.
+        The HUD Settings menu's Menu fills it in."""
+        return None
+
+
+def _repick(on, c):
+    """Clicking a selected option (its On layer, which takes the mouse) does what clicking the option does, so picking
+    the current option again still runs its alias (say, to reapply a font after an update changed it)."""
+    on.text.keys["Command"] = c.keys["Command"]
+
 
 def _label(text, w, y=0, h=ROW, z=11):
     return label("Label", LABEL_X, y, w - LABEL_X, h, z, text, "Menu_Label", C_LABEL)
@@ -159,6 +172,7 @@ def _radio(menu, log, name, options, default, places):
         alias = menu.alias(name, f"o{i}")
         log.value(alias, [] if i == d else [(child(keys[d], "On"), "Visible", 0), (child(k, "On"), "Visible", 1)])
         child(k, "Click").keys["Command"] = f"engine {menu.act(name, options[i], alias)}; jh_reload_keepmenu"
+        _repick(child(k, "On"), child(k, "Click"))
     return keys
 
 
@@ -264,6 +278,7 @@ def tiles(menu, name, text, w, y, options, default, images):
     for i in range(len(options)):
         alias = log.value(menu.alias(name, f"o{i}"), [] if i == d else [(ons[d], "Visible", 0), (ons[i], "Visible", 1)])
         clicks[i].keys["Command"] = f"engine {menu.act(name, options[i], alias)}; jh_reload_keepmenu"
+        _repick(child(ons[i], "Bar"), clicks[i])
     return row, ROW + rows * TILE
 
 
@@ -294,10 +309,10 @@ def _control_key(name, x, y, w, h, command=None, danger=False):
     return k, opened, c
 
 
-def _color_grid(b, top, chosen, picks, close):
+def _color_grid(b, top, chosen, picks, close, again=None):
     """The 20 colours as small radio tiles, 5 a row (PickerOptions.svelte). One Selected layer is pinned to the chosen
     tile, so picking a colour only logs the pin and the name. picks(colour) gives a tile's command; clicking the chosen
-    one runs close (closes the picker)."""
+    one runs again (picks it again), or close (closes the picker) without it."""
     th = COLOR_SWATCH_H + COLOR_BAR_H
     for i, colour in enumerate(COLORS):
         x, y = 3 + (i % 5) * (COLOR_TILE_W + 2), top + (i // 5) * (th + 2)
@@ -309,9 +324,9 @@ def _color_grid(b, top, chosen, picks, close):
               Pin_To_Sibling=f"Tile_{chosen or COLORS[0]}", Pin_Corner_To_Sibling="PIN_TOPLEFT",
               Pin_To_Sibling_Corner="PIN_TOPLEFT")
     # the bar (selected_button: sunk, lamp, name) over the whole tile, so hovering the colour lights it too; clicking
-    # anywhere on the chosen tile closes the picker
+    # anywhere on the chosen tile picks it again (or closes the picker)
     name_bar = selected_button("Name", 0, 0, COLOR_TILE_W, th, 5, chosen or COLORS[0], "Menu_Option", "bottom_edge",
-                               command=close, bar=(COLOR_SWATCH_H, COLOR_BAR_H))
+                               command=again or close, bar=(COLOR_SWATCH_H, COLOR_BAR_H))
     name_label = name_bar.text
     sel.add(name_bar,
             bordered("Frame", 0, 0, COLOR_TILE_W, th, 6, B_TILE_ON),
@@ -382,16 +397,18 @@ def picker_size(extras):
     return bw, grid_top + 4 * th + 3 * 2 + 3
 
 
-def color_picker(menu, b, extras, default_look, dynamic, picks, close, chosen, name=None):
+def color_picker(menu, b, extras, default_look, dynamic, picks, close, chosen, name=None, again=None):
     """A colour picker's content in its popover Box b (PickerOptions.svelte): extras as list items, then the colours.
-    picks(value): an item's or tile's command; close: clicking the chosen one. chosen: the value shown as picked in the
-    .res. Returns selection(value): the changes that show value as picked."""
+    picks(value): an item's or tile's command. Clicking the chosen item picks it again; clicking the chosen colour runs
+    again (its command, which has to know which colour is chosen), or close without it. chosen: the value shown as
+    picked in the .res. Returns selection(value): the changes that show value as picked."""
     bw, _ = picker_size(extras)
     items, grid_top = {}, 3
     if extras:
         for i, extra in enumerate(extras):
             k = list_item(f"Item_{extra}", 3, 3 + i * ITEM, bw - 6, ITEM, 1, extra, picks(extra),
                           selected=extra == chosen, inset=32, first=i == 0, close=close)
+            _repick(child(k, "On"), child(k, "Click"))
             k.add(_swatch(extra, default_look, dynamic))
             items[extra] = k
             b.add(k)
@@ -401,7 +418,7 @@ def color_picker(menu, b, extras, default_look, dynamic, picks, close, chosen, n
                     "south-west"),
               bordered("Line", 3, line_y, bw - 6, 2, 1, B_LINE_TOP))
         grid_top = line_y + 3
-    sel, sel_name, _ = _color_grid(b, grid_top, chosen if chosen in COLORS else None, picks, close)
+    sel, sel_name, _ = _color_grid(b, grid_top, chosen if chosen in COLORS else None, picks, close, again)
 
     def selection(value):
         changes = [(child(items[e], "On"), "Visible", int(value == e)) for e in extras]
@@ -515,6 +532,7 @@ def dropdown(menu, name, text, w, y, options, default, fonts=None, max_rows=None
         log.value(alias, [] if i == d else [(values[d], "Visible", 0), (values[i], "Visible", 1),
                                             (child(items[d], "On"), "Visible", 0), (child(k, "On"), "Visible", 1)])
         child(k, "Click").keys["Command"] = f"engine {menu.act(name, options[i], alias, close=True)}; jh_reload_keepmenu"
+        _repick(child(k, "On"), child(k, "Click"))
     return row, ROW
 
 
@@ -533,14 +551,18 @@ def glyphs(menu, name, text, w, y, options, default, font="Crosshair_Size_18", c
     value = label("Value", 5, 0, SWATCH_W - 21, 20, 13, default, font, C_TEXT)
     ctl.add(value, label("Arrow", 0, 0, SWATCH_W, 20, 13, "6", "Menu_Arrow", C_LABEL, "east", 5))
     row.add(_label(text, w, z=1), key_shadow("Shadow", x, 2, SWATCH_W, 20, 1), ctl)
+    d = options.index(default)
+    acts = [menu.act(name, g, menu.alias(name, f"o{i}"), close=True) for i, g in enumerate(options)]
+    rp = menu.repick(name, acts, d)
+    if rp:
+        ctl_click.keys["Command"] = f"engine {open_alias}; {rp['open']}; jh_reload_keepmenu"
     for i, g in enumerate(options):
         cx, cy = 3 + (i % columns) * (GLYPH_CELL + 1), 3 + (i // columns) * (GLYPH_CELL + 1)
-        b.add(key(f"Cell{i}", cx, cy, GLYPH_CELL, GLYPH_CELL, 1, g, menu.act(name, g, menu.alias(name, f"o{i}"), close=True),
+        b.add(key(f"Cell{i}", cx, cy, GLYPH_CELL, GLYPH_CELL, 1, g, f"{acts[i]}; {rp['pick'][i]}" if rp else acts[i],
                   font=font, kind="glyph"))
-    d = options.index(default)
-    # one selected() button pinned to the chosen cell: clicking it closes the picker
+    # one selected() button pinned to the chosen cell: clicking it picks that glyph again (or closes the picker)
     sel = selected_button("Selected", 0, 0, GLYPH_CELL, GLYPH_CELL, 5, default, font, "bottom",
-                   command=f"{menu.popup.name}_clear", Pin_To_Sibling=f"Cell{d}", Pin_Corner_To_Sibling="PIN_TOPLEFT",
+                   command=rp["again"] if rp else f"{menu.popup.name}_clear", Pin_To_Sibling=f"Cell{d}", Pin_Corner_To_Sibling="PIN_TOPLEFT",
                    Pin_To_Sibling_Corner="PIN_TOPLEFT")
     sel_glyph = sel.text
     b.add(sel)
