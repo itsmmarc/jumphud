@@ -521,7 +521,7 @@ def dropdown(menu, name, text, w, y, options, default, fonts=None, max_rows=None
         content = box("Content", 0, 0, lw - 2, full_h, 1)
         del content.keys["YPos"]
         content.add(*items, *extras)
-        sp.add(settings_block("ScrollBar", XPos="rs1", YPos=0, Wide=6, Tall="f0", ZPos=1000, nobuttons=1,
+        sp.add(settings_block("ScrollBar", XPos="rs1+1", YPos=0, Wide=7, Tall="f0", ZPos=1000, nobuttons=1,
                               ProportionalToParent=1), content)
         b.add(sp)
     else:
