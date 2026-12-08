@@ -1,4 +1,4 @@
-// Every sourcescheme window: one of the HUD Settings menu's background tiles (made by tools/make_frame_border.py). A 9-slice, 12 px corners drawn 4 units.
+// Every sourcescheme window: an Inset Well panel, the rim and the well in one image (made by tools/make_frame_border.py). A 9-slice, 15 x 48 px corners drawn 5 x 16 units; the top rim is 15 units, a title bar centred on the title and close button.
 "UnlitGeneric"
 {
 	"$basetexture" "vgui/logos/jh/settings/frame_border"

@@ -757,6 +757,7 @@
         "Menu.DividerColor"                                     "SS_RightClick_Menu_Divider"
         "PropertySheet.TextColor"                               "SS_Sheet_Text"
         "PropertySheet.SelectedTextColor"                       "SS_Sheet_Text_Selected"
+        "ScrollBar.Wide"                					    "18"
         "ScrollBarButton.FGColor"                               "SS_ScrollBar_Button_Icon"
         "ScrollBarButton.BGColor"                               "SS_ScrollBar_Button_BG"
         "ScrollBarButton.ArmedFGColor"                          "SS_ScrollBar_Button_Icon_Armed"
@@ -786,7 +787,7 @@
             "inset"     "0 0 1 1"
             "Left"      { "1" { "color" "SS_Edge" "offset" "0 0" } }
             "Right"     { "1" { "color" "SS_Edge" "offset" "0 0" } }
-            "Top"       { "1" { "color" "SS_Edge" "offset" "0 0" } "2" { "color" "SS_Bevel" "offset" "0 0" } }
+            "Top"       { "1" { "color" "SS_Edge" "offset" "0 0" } "2" { "color" "SS_Bevel" "offset" "1 0" } }
             "Bottom"    { "1" { "color" "SS_Edge" "offset" "0 0" } "2" { "color" "SS_Key_Dark" "offset" "0 0" } }
         }
         "ButtonKeyFocusBorder"        // a focused button: the same
@@ -840,17 +841,25 @@
         "PropertySheetBorder"         // a tab sheet's page: outlined
         {
             "inset"     "0 0 1 1"
-            "Left"      { "1" { "color" "SS_Edge" "offset" "0 0" } }
-            "Right"     { "1" { "color" "SS_Edge" "offset" "0 0" } }
-            "Top"       { "1" { "color" "SS_Edge" "offset" "0 0" } }
-            "Bottom"    { "1" { "color" "SS_Edge" "offset" "0 0" } }
+            "Left"
+            {
+                "1" { "color" "Blank" "offset" "0 0" }
+                "2" { "color" "SS_Edge" "offset" "0 0" }
+            }
+            "Right"
+            {
+                "1" { "color" "Blank" "offset" "0 0" }
+                "2" { "color" "SS_Edge" "offset" "0 0" }
+            }
+            "Top"       { "1" { "color" "SS_Edge" "offset" "2 2" } }
+            "Bottom"    { "1" { "color" "SS_Edge" "offset" "2 2" } }
         }
         "TabBorder"                   // a tab: a key with its bottom left open, on the page's edge
         {
             "inset"     "0 0 1 1"
             "Left"      { "1" { "color" "SS_Edge" "offset" "0 0" } }
             "Right"     { "1" { "color" "SS_Edge" "offset" "0 0" } }
-            "Top"       { "1" { "color" "SS_Edge" "offset" "0 0" } "2" { "color" "SS_Bevel" "offset" "0 0" } }
+            "Top"       { "1" { "color" "SS_Edge" "offset" "1 1" } "2" { "color" "SS_Bevel" "offset" "1 1" } }
             "Bottom"    { "1" { "color" "Blank" "offset" "0 0" } }
         }
         "TabActiveBorder"             // the open tab: pressed in, open into its page
@@ -861,18 +870,18 @@
             "Top"       { "1" { "color" "SS_Edge" "offset" "0 0" } "2" { "color" "SS_Sunk1" "offset" "0 0" } "3" { "color" "SS_Sunk2" "offset" "0 0" } }
             "Bottom"    { "1" { "color" "Blank" "offset" "0 0" } }
         }
-        "FrameBorder"           // every window: one of the HUD Settings menu's background tiles (tools/make_frame_border.py).
-        {                       // A 9-slice, so its edge lines scale like the menu's. It paints under the window's background,
-                                // so that is Blank (Frame.BGColor) and the image carries it. FrameBorder_Lines below is the option.
+        "FrameBorder"           // every window: an Inset Well panel like the hotbar and the pause menu window, its rim and well in
+        {                       // one 9-slice (tools/make_frame_border.py), so the lines are 1 px at 1440p like theirs. It paints under
+                                // the window's background, so that is Blank (Frame.BGColor) and the image carries it. FrameBorder_Lines below is the option.
             "bordertype"            "scalable_image"
             "backgroundtype"        "0"     // square: a panel takes its border's background type, and windows' is 2 (rounded)
             "image"                 "logos/jh/settings/frame_border"
-            "src_corner_width"      "12"
-            "src_corner_height"     "12"
-            "draw_corner_width"     "4"
-            "draw_corner_height"    "4"
+            "src_corner_width"      "15"    // at 3 px a unit: the 3-unit rim and the well's corner
+            "src_corner_height"     "48"    // the 15-unit top rim (centred on the title and the close button) and the well's 1-unit top shadow
+            "draw_corner_width"     "5"
+            "draw_corner_height"    "16"
         }
-        "FrameBorder_Lines"     // OPTION: the same tile edge as plain 1 px lines (thinner than the menu's at 1080p and up).
+        "FrameBorder_Lines"     // OPTION: a HUD Settings menu tile's edge as plain 1 px lines (thinner than the menu's at 1080p and up).
                                 // To use it, name it FrameBorder (and the image one something else), and set
                                 // Frame.BGColor and Frame.OutOfFocusBGColor back to SS_Frame_Active and SS_Frame_Inactive.
         {                       // Dark then light on the top and left, the next tile's dark line on the right and bottom
