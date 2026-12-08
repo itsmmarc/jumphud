@@ -1,6 +1,6 @@
 // Casual Mode's main menu and matchmaking dashboard. #based (through jh_mmoverride_casual.txt) from mainmenuoverride.res and from scripts/hudlayout.res,
 // nested under MainMenuOverride so hud_reloadscheme reapplies it (like mainmenu_hotbar.res). mainmenuoverride_jump.res puts these keys back in Jump Mode.
-// - MenuWindow: only the keys that differ. mainmenu_window.res, the complete window, is #based after this file in both chains, so the rest merges in.
+// - MenuWindow: only the keys that differ, in both of its layouts (Window_InGame, Window_AtMenu). mainmenu_window.res, the complete window, is #based after this file in both chains, so the rest merges in.
 // - Hotbar, MMDashboard: every top-level key (from matchmakingdashboard_base.res for MMDashboard), since hudlayout's pass doesn't load the base
 //   files and keys left out aren't kept, e.g. a missing Pin_To_Sibling unpins the panel.
 "Resource/UI/mainmenuoverride_casual.res"
@@ -9,23 +9,42 @@
     {
         "MenuWindow"	// the pause menu window: the logo switches back to Jump Mode, and Vote shows (both 0 x 0 in Jump Mode)
         {
-            "Header"
+            "Window_InGame"
             {
-                "CasualToggle_Jump"
+                "Header"
                 {
-                    "Wide"      "0"
-                    "Tall"      "0"
+                    "CasualToggle_Jump"
+                    {
+                        "Wide"      "0"
+                        "Tall"      "0"
+                    }
+                    "CasualToggle_Casual"
+                    {
+                        "Wide"      "16"
+                        "Tall"      "16"
+                    }
                 }
-                "CasualToggle_Casual"
+                "Vote"
                 {
-                    "Wide"      "16"
-                    "Tall"      "16"
+                    "Wide"      "20"
+                    "Tall"      "20"
                 }
             }
-            "Vote"
+            "Window_AtMenu"	// the main menu layout: its own copies of the logo (it has no tool row)
             {
-                "Wide"      "20"
-                "Tall"      "20"
+                "Header"
+                {
+                    "CasualToggle_Jump_AtMenu"
+                    {
+                        "Wide"      "0"
+                        "Tall"      "0"
+                    }
+                    "CasualToggle_Casual_AtMenu"
+                    {
+                        "Wide"      "16"
+                        "Tall"      "16"
+                    }
+                }
             }
         }
         "Hotbar"

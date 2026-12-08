@@ -10,52 +10,123 @@
     // MAIN MENU BUTTONS: laid out in the pause menu window (resource/ui/mainmenu_window.res, tools/build_menu_window.py),
     // which draws their labels and icons itself (each button's own text is hidden under its hover image)
     // ====================================================================================================================================================
+    "Window_InGame"     // the in-game layout of the window (with the tool row): a panel the game shows or hides
+    {
+        "label"             "."
+        "Command"           "engine"
+        "OnlyInGame"        "1"
+    }
+    "Window_AtMenu"     // the main menu layout: shorter, with copies of the rows below
+    {
+        "label"             "."
+        "Command"           "engine"
+        "OnlyAtMenu"        "1"
+    }
     "CasualToggle_Jump"
     {
         "label"             " "
         "Command"           "engine jh_mode_casual; jh_reload_keepmenu"
         "tooltip"           "Enable Casual Mode"
+        "OnlyInGame"        "1"
     }
     "CasualToggle_Casual"
     {
         "label"             "0"
         "Command"           "engine jh_mode_jump; jh_reload_keepmenu"
         "tooltip"           "Enable Jump Mode"
+        "OnlyInGame"        "1"
     }
     "Servers"
     {
         "label"             "Servers"
         "Command"           "OpenServerBrowser"
+        "OnlyInGame"        "1"
     }
     "Create"
     {
         "label"             "+"
         "Command"           "OpenCreateMultiplayerGameDialog"
+        "OnlyInGame"        "1"
     }
     "Items"
     {
         "label"             "Items"
         "Command"           "engine open_charinfo"
+        "OnlyInGame"        "1"
     }
     "Settings"
     {
         "label"             "Settings"
         "Command"           "OpenOptionsDialog"
+        "OnlyInGame"        "1"
     }
     "Advanced"
     {
         "label"             "Adv. Settings"
         "Command"           "opentf2options"
+        "OnlyInGame"        "1"
     }
     "HUDSettings"
     {
         "label"             "HUD Settings"
         "Command"           "engine cl_mainmenu_safemode 1; mat_queue_mode 0; gameui_preventescape"
+        "OnlyInGame"        "1"
     }
     "Quit"
     {
         "label"             "Quit"
         "Command"           "quit"
+        "OnlyAtMenu"        "1"
+    }
+    // the main menu layout's copies (Window_AtMenu), with Quit above
+    "CasualToggle_Jump_AtMenu"
+    {
+        "label"             " "
+        "Command"           "engine jh_mode_casual; jh_reload_keepmenu"
+        "tooltip"           "Enable Casual Mode"
+        "OnlyAtMenu"        "1"
+    }
+    "CasualToggle_Casual_AtMenu"
+    {
+        "label"             "0"
+        "Command"           "engine jh_mode_jump; jh_reload_keepmenu"
+        "tooltip"           "Enable Jump Mode"
+        "OnlyAtMenu"        "1"
+    }
+    "Servers_AtMenu"
+    {
+        "label"             "Servers"
+        "Command"           "OpenServerBrowser"
+        "OnlyAtMenu"        "1"
+    }
+    "Create_AtMenu"
+    {
+        "label"             "+"
+        "Command"           "OpenCreateMultiplayerGameDialog"
+        "OnlyAtMenu"        "1"
+    }
+    "Items_AtMenu"
+    {
+        "label"             "Items"
+        "Command"           "engine open_charinfo"
+        "OnlyAtMenu"        "1"
+    }
+    "Settings_AtMenu"
+    {
+        "label"             "Settings"
+        "Command"           "OpenOptionsDialog"
+        "OnlyAtMenu"        "1"
+    }
+    "Advanced_AtMenu"
+    {
+        "label"             "Adv. Settings"
+        "Command"           "opentf2options"
+        "OnlyAtMenu"        "1"
+    }
+    "HUDSettings_AtMenu"
+    {
+        "label"             "HUD Settings"
+        "Command"           "engine cl_mainmenu_safemode 1; mat_queue_mode 0; gameui_preventescape"
         "OnlyAtMenu"        "1"
     }
     // ====================================================================================================================================================

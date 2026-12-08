@@ -16,14 +16,17 @@
 #   an EditablePanel holding a SubButton, which the game finds by name anywhere under MainMenuOverride and gives the
 #   entry's command, tooltip and OnlyInGame/OnlyAtMenu visibility. Its hover image covers its own text, so the text is a
 #   label above it (mouse input off). mainmenuoverride_base.res no longer lays these out.
-# - Both modes use the window. Casual Mode (mainmenuoverride_casual.res, a few keys nested in MenuWindow, merged with
+# - Both modes use the window. Casual Mode (mainmenuoverride_casual.res, a few keys nested in both layouts, merged with
 #   this complete file) swaps the logo for CasualToggle_Casual and shows Vote. Jump Mode keeps those two 0 x 0 rather
 #   than hidden, since the game shows in-game entries itself.
 # - Notifications_ShowButtonPanel is TF2's own panel, which it shows only while there's a notification. It's pinned to
 #   the window's title bar as the mockup's tag: its button is the tag, with %noticount% as its text and the bell as its
 #   image, both tinted by the button's state. A pinned panel's offsets are subtracted from the sibling's corner.
-# - At the main menu, Disconnect and Quit (in-game) hide and the menu's Quit shows in Disconnect's row. Mute and
-#   Achievements are in-game only, so they leave gaps in the tool row there.
+# - Two layouts in MenuWindow, each a gamemenu.res entry with no SubButton (the game shows or hides the panel, like
+#   TransparentBackground): Window_InGame (OnlyInGame) has the tool row, Disconnect and Quit; Window_AtMenu (OnlyAtMenu)
+#   is shorter, with no tool row (its tools are all in-game only) and the menu's Quit. An entry drives one panel, so the
+#   main menu's rows and logo are their own entries, named with _AtMenu (Servers_AtMenu, CasualToggle_Jump_AtMenu...).
+#   Both title bars are in the same place, so the tag and NoGCMessage stay pinned to MenuWindow.
 import sys
 from pathlib import Path
 
@@ -54,8 +57,11 @@ LABELS = {"Servers": "Servers", "Items": "Items", "Settings": "Settings", "Advan
 # m0rehud_icons glyphs. Vote is Casual Mode's only (0 x 0 here)
 TOOLS = [("Mute", "L"), ("Achievements", "J"), ("Fix_Visual_Glitches", "D"), ("HUD_Sound_Reload", "%"), ("Vote", "M")]
 CASUAL_ONLY = {"Vote", "CasualToggle_Casual"}
-WELL_H = PAD + TOOL + PAD + len(ROWS) * ROW + DIVIDER + 2 * ROW + PAD
+WELL_H = PAD + TOOL + PAD + len(ROWS) * ROW + DIVIDER + 2 * ROW + PAD      # in-game: tools, rows, Disconnect, Quit
 H = WELL_Y + WELL_H + RIM
+MENU_WELL_H = PAD + len(ROWS) * ROW + DIVIDER + ROW + PAD                   # at the main menu: rows, Quit
+MENU_H = WELL_Y + MENU_WELL_H + RIM
+AT_MENU = "_AtMenu"              # the main menu layout's copies of the gamemenu.res entries (Servers_AtMenu...)
 TAG_W, TAG_H = 24, 14            # the notification tag, 6 from the title bar's right, centred in it
 TAG_X, TAG_Y = RIM + WELL_W - 6 - TAG_W, RIM + (HEADER - TAG_H) // 2
 BELL_X, BELL = 4, 8              # the bell's image: 4 in (px-4), its ink 7.5 units in Hypnotize Icons at tall 10
@@ -144,24 +150,15 @@ def entry(name, x, y, w, h, z, hover, text=None, font="Menu_Window_Item", align=
     return p
 
 
-def row(name, y, w=WELL_W, x=WELL_X, danger=False):
-    return entry(name, x, y, w, ROW, 5, hover_image("list", (w, ROW, True, danger)), LABELS[name])
+def row(name, y, w=WELL_W, x=WELL_X, danger=False, suffix=""):
+    return entry(name + suffix, x, y, w, ROW, 5, hover_image("list", (w, ROW, True, danger)), LABELS[name])
 
 
-window = box("MenuWindow", X, Y, W, H, 15, PaintBackground=1, BGColor_Override="Button_Panel_Rim")
-window.add(image("Shade", 0, 0, W, H, 1, "logos/jh/hotbar/panel_shade"),     # darker toward the bottom (--fade)
-           bordered("Rim", 0, 0, W, H, 2, "Button_Panel_Rim_Frame"),
-           bordered("Well", WELL_X, WELL_Y, WELL_W, WELL_H, 2, "Button_Panel_Well_Frame"))
-
-# the title bar, on the rim like a plate: the casual mode logo, the title (the tag is Notifications_ShowButtonPanel)
-header = box("Header", RIM, RIM, WELL_W, HEADER, 3)
-
-
-def logo(name):
+def logo(name, suffix=""):
     """The logo, which switches mode: CasualToggle_Jump (Enable Casual Mode) in Jump Mode, CasualToggle_Casual (Enable
     Jump Mode) in Casual Mode, in the same place. The one for the other mode is 0 x 0."""
     size = 0 if name in CASUAL_ONLY else 16
-    p = box(name, 6, 4, size, size, 3)
+    p = box(name + suffix, 6, 4, size, size, 3)
     button = Panel("SubButton", "CExImageButton", 0, 0, "f0", "f0", 1, Font="Menu_Option",
                    Sound_Depressed="UI/buttonclick.wav", PaintBackground=0, PaintBorder=0,
                    FGColor="Blank", DefaultFGColor_Override="Blank", ArmedFGColor_Override="Blank",
@@ -173,33 +170,55 @@ def logo(name):
     return p.add(button)
 
 
-header.add(image("Face", 0, 0, WELL_W, HEADER, 1, IMG + "header"),
-           bordered("Plate", 0, 0, WELL_W, HEADER, 2, "Menu_Plate_Frame"),
-           logo("CasualToggle_Jump"), logo("CasualToggle_Casual"),
-           label("Title", 28, 0, text_width("JumpHUD", "Bold", 18) + 4, HEADER, 3, "JumpHUD", "Menu_Group", C_TEXT))
-window.add(header)
+def layout(name, at_menu):
+    """One complete window: Window_InGame (gamemenu.res OnlyInGame) or Window_AtMenu (OnlyAtMenu), which has no tool row
+    (its tools are all in-game only) and only the menu's Quit, so it's shorter. Each is a gamemenu.res entry with no
+    SubButton, like TransparentBackground: the game shows or hides the panel."""
+    s = AT_MENU if at_menu else ""
+    well_h, h = (MENU_WELL_H, MENU_H) if at_menu else (WELL_H, H)
+    win = box(name, 0, 0, W, h, 1, PaintBackground=1, BGColor_Override="Button_Panel_Rim")
+    win.add(image("Shade", 0, 0, W, h, 1, "logos/jh/hotbar/panel_shade"),     # darker toward the bottom (--fade)
+            bordered("Rim", 0, 0, W, h, 2, "Button_Panel_Rim_Frame"),
+            bordered("Well", WELL_X, WELL_Y, WELL_W, well_h, 2, "Button_Panel_Well_Frame"))
 
-# the tool icons, then the rows, a divider and the exits
-y = WELL_Y + PAD
-for i, (name, glyph) in enumerate(TOOLS):
-    size = 0 if name in CASUAL_ONLY else TOOL
-    tool = entry(name, WELL_X + PAD + i * TOOL, y, size, size, 5, hover_image("list", (TOOL, TOOL, True)), glyph,
-                 "Menu_Window_Icon", "center", 0)
-    window.add(tool)
-y += TOOL + PAD
-window.add(row("Servers", y, WELL_W - TOOL),
-           entry("Create", WELL_X + WELL_W - TOOL, y, TOOL, ROW, 5, hover_image("list", (TOOL, ROW, True)), "+",
-                 "Menu_Tab_Bold", "center", 0))
-for name in ROWS[1:]:
+    # the title bar, on the rim like a plate: the casual mode logo, the title (the tag is Notifications_ShowButtonPanel)
+    header = box("Header", RIM, RIM, WELL_W, HEADER, 3)
+    header.add(image("Face", 0, 0, WELL_W, HEADER, 1, IMG + "header"),
+               bordered("Plate", 0, 0, WELL_W, HEADER, 2, "Menu_Plate_Frame"),
+               logo("CasualToggle_Jump", s), logo("CasualToggle_Casual", s),
+               label("Title", 28, 0, text_width("JumpHUD", "Bold", 18) + 4, HEADER, 3, "JumpHUD", "Menu_Group", C_TEXT))
+    win.add(header)
+
+    # the tool icons (in-game), then the rows, a divider and the exits
+    y = WELL_Y + PAD
+    if not at_menu:
+        for i, (tool, glyph) in enumerate(TOOLS):
+            size = 0 if tool in CASUAL_ONLY else TOOL
+            win.add(entry(tool, WELL_X + PAD + i * TOOL, y, size, size, 5, hover_image("list", (TOOL, TOOL, True)),
+                          glyph, "Menu_Window_Icon", "center", 0))
+        y += TOOL + PAD
+    win.add(row("Servers", y, WELL_W - TOOL, suffix=s),
+            entry("Create" + s, WELL_X + WELL_W - TOOL, y, TOOL, ROW, 5, hover_image("list", (TOOL, ROW, True)), "+",
+                  "Menu_Tab_Bold", "center", 0))
+    for r in ROWS[1:]:
+        y += ROW
+        win.add(row(r, y, suffix=s))
     y += ROW
-    window.add(row(name, y))
-y += ROW
-window.add(image("Divider", WELL_X + TEXT_X, y + 4, WELL_W - 2 * TEXT_X, 1, 5, WIN + "divider"))
-y += DIVIDER
-window.add(row("Disconnect", y, danger=True),
-           row("Quit", y, danger=True),                # the main menu's Quit, where Disconnect is in-game
-           row("QuitGame", y + ROW, danger=True))
-assert y + 2 * ROW + PAD == WELL_Y + WELL_H
+    win.add(image("Divider", WELL_X + TEXT_X, y + 4, WELL_W - 2 * TEXT_X, 1, 5, WIN + "divider"))
+    y += DIVIDER
+    if at_menu:
+        win.add(row("Quit", y, danger=True))
+        y += ROW
+    else:
+        win.add(row("Disconnect", y, danger=True), row("QuitGame", y + ROW, danger=True))
+        y += 2 * ROW
+    assert y + PAD == WELL_Y + well_h
+    return win
+
+
+# MenuWindow only holds the two layouts (the tag pins to it): as tall as the in-game one, since children are clipped
+window = box("MenuWindow", X, Y, W, H, 15)
+window.add(layout("Window_InGame", False), layout("Window_AtMenu", True))
 
 # ---------------------------------------------------------------------------------------------------------------------
 # TF2's notification button, as the title bar's tag (mainmenuoverride_base.res no longer has it). Its own file, #based
@@ -307,4 +326,4 @@ write("resource/ui/mainmenu_window_tag.res",
        "// because hud_reloadscheme reapplying its %noticount% text shows \"%\" until the next notification change."],
       TAG.split("\n"))
 write_hover_textures()
-print(f"menu window: {W} x {H} at {X} {Y}; well {WELL_W} x {WELL_H}")
+print(f"menu window: {W} x {H} in-game, {W} x {MENU_H} at the main menu, at {X} {Y}; well {WELL_W} x {WELL_H} / {MENU_WELL_H}")
