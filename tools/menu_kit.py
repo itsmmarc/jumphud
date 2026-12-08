@@ -581,10 +581,7 @@ def row_hover_texture(w_u, cx, cy, glow):
     glow: the ticked checkbox's soft glow around the ring (check_glow), which the image would otherwise cover."""
     import math
     from make_menu_textures import LAMP as LAMP_RGB
-    from vtf import lerp
     w, h = 1024, 64
-    section_bg = (40, 41, 34)
-    tint = tuple(round(b * 0.84 + l * 0.16) for b, l in zip(section_bg, LAMP_RGB))
     # TF2 snaps the checkbox's panels to whole pixels, and the ticked one (nested in its glow panel) comes out a pixel
     # narrower than the unticked one. Measured at 1080p with tools/compare_hover.py, a 2 px ring moved half a pixel up
     # and left covers both boxes' own edge lines. (The mockup's ring is 1 px.)
@@ -604,29 +601,62 @@ def row_hover_texture(w_u, cx, cy, glow):
         cover = lambda p, a, b: 0.5 * (math.erf((p - a) / (2 * math.sqrt(2))) - math.erf((p - b) / (2 * math.sqrt(2))))
         return 70 / 255 * cover(ux, x0, x1) * cover(uy, y0, y1)
 
-    n = 4  # samples per texel and axis
+    # The gradient is see-through, so the grid lines under the row show. TF2 blends see-through colours in linear
+    # light, so each texel's colour and alpha are solved so that, blended over the section background in linear light,
+    # they give the old opaque colour exactly: section_bg brightening to tint (16% lamp, mixed in sRGB) on the right,
+    # with the glow mixed over that in sRGB too. Alpha climbs to ALPHA at the right with a dark green to match: a high
+    # alpha gives many more 8-bit alpha steps than a faint lamp colour would (that banded badly), but also dims what's
+    # under the row by that much. A light dither breaks up the bands left over.
+    import random
+    section_bg = (40, 41, 34)
+    tint = tuple(b * 0.84 + l * 0.16 for b, l in zip(section_bg, LAMP_RGB))
+    ALPHA, DITHER = 0.3, 3  # the alpha at the right; the dither's reach in alpha levels (about one screen level)
+    lin = lambda c: (c / 255 / 12.92) if c <= 0.04045 * 255 else ((c / 255 + 0.055) / 1.055) ** 2.4
+    srgb = lambda v: 255 * (12.92 * v if v <= 0.0031308 else 1.055 * v ** (1 / 2.4) - 0.055)
+    bg_lin = [lin(c) for c in section_bg]
+
+    def solve(ux, uy):  # (rgb, alpha) over the section background for the texel at ux, uy
+        t = max(ux / w_u, 0.5 / w)
+        target = [b + (c - b) * t for b, c in zip(section_bg, tint)]
+        if glow:
+            g = glow_alpha(ux, uy)
+            target = [c * (1 - g) + l * g for c, l in zip(target, LAMP_RGB)]
+        delta = [lin(c) - b for c, b in zip(target, bg_lin)]
+        need = max(d / (1 - b) if d > 0 else -d / b for d, b in zip(delta, bg_lin))  # the least alpha that fits
+        a = max(ALPHA * t, need)
+        rgb = tuple(min(max(srgb(min(max(b + d / a, 0), 1)), 0), 255) for d, b in zip(delta, bg_lin))
+        return rgb, a
+
+    rand = random.Random(1)
+    n = 4  # samples per texel and axis, for the ring's edge
     rows = []
     for py in range(h):
         row = []
+        uy_c = (py + 0.5) * ROW / h
         for px in range(w):
-            acc = [0.0, 0.0, 0.0, 0.0]
+            ux_c = (px + 0.5) * w_u / w
+            ring = grad = 0
             for sy in range(n):
                 for sx in range(n):
-                    ux = (px + (sx + 0.5) / n) * w_u / w
-                    uy = (py + (sy + 0.5) / n) * ROW / h
-                    d = sdf(ux, uy)
+                    d = sdf((px + (sx + 0.5) / n) * w_u / w, (py + (sy + 0.5) / n) * ROW / h)
                     if d < -line:
                         continue  # inside the ring: clear
                     if d <= 0:
-                        rgb = HOVER_EDGE[:3]
+                        ring += 1
                     else:
-                        rgb = lerp(section_bg, tint, ux / w_u)[:3]
-                        if glow:
-                            a = glow_alpha(ux, uy)
-                            rgb = tuple(c * (1 - a) + l * a for c, l in zip(rgb, LAMP_RGB))
-                    acc[0] += rgb[0]; acc[1] += rgb[1]; acc[2] += rgb[2]; acc[3] += 1
-            cover = acc[3] / (n * n)
-            row.append(tuple(round(c / acc[3]) for c in acc[:3]) + (round(cover * 255),) if acc[3] else (0, 0, 0, 0))
+                        grad += 1
+            rgb, a = solve(ux_c, uy_c)
+            if not ring:
+                # triangular dither, smaller where the alpha is near 0 so it doesn't only ever brighten there
+                a = a * 255 + (rand.random() + rand.random() - 1) * min(DITHER, a * 255)
+                row.append(tuple(round(c) for c in rgb) + (min(max(round(a), 0), 255),) if grad == n * n
+                           else tuple(round(c) for c in rgb) + (min(max(round(a * grad / (n * n)), 0), 255),))
+                continue
+            # the ring's edge: the opaque ring and the see-through gradient by coverage (premultiplied)
+            wr, wg = ring / (n * n), grad / (n * n) * a
+            total = wr + wg
+            row.append(tuple(round((e * wr + c * wg) / total) for e, c in zip(HOVER_EDGE[:3], rgb))
+                       + (round(total * 255),))
         rows.append(row)
     what = (f"a toggle row {w_u} units wide: the row hover gradient with the checkbox's hover ring at {cx},{cy}"
             + (" and the ticked checkbox's glow" if glow else "") + ", clear inside the ring")

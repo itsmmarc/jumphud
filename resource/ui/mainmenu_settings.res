@@ -3080,9 +3080,9 @@
 									"restrict_width"	"0"
 									"ScrollBar"
 									{
-										"XPos"	"rs1"
+										"XPos"	"rs1+1"
 										"YPos"	"0"
-										"Wide"	"6"
+										"Wide"	"7"
 										"Tall"	"f0"
 										"ZPos"	"1000"
 										"nobuttons"	"1"
