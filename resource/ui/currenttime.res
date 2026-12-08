@@ -97,7 +97,7 @@
                     "wide"                          "f0"
                     "tall"                          "f0"
                     "proportionaltoparent"          "1"
-                    "image"                         "../speedo/time/d_l"
+                    "image"                         "../speedo/time/s_l"
                     "drawcolor"                     "Main_Shadow"
                 }
                 "d_r"
@@ -106,7 +106,7 @@
                     "wide"                          "f0"
                     "tall"                          "f0"
                     "proportionaltoparent"          "1"
-                    "image"                         "../speedo/time/d_r"
+                    "image"                         "../speedo/time/s_r"
                     "drawcolor"                     "Main_Shadow"
                 }
             }

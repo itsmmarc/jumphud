@@ -16,11 +16,11 @@
             "Shadows_Container" {            
                 "d_l"
                 {
-                    "image" "../speedo/h_sol/d_l"
+                    "image" "../speedo/h_sol/s_l"
                 }
                 "d_r"
                 {
-                    "image" "../speedo/h_sol/d_r"
+                    "image" "../speedo/h_sol/s_r"
                 }
             }
         }

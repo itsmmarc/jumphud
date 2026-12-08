@@ -40,6 +40,24 @@
                 "enabled"               "1"
                 "image"                 "../speedo/h_sol/d_r"
             }
+            "s_l"     // the shadows' materials (Shadows_Container), blurred with the Blur shadow style
+            {
+                "ControlName"           "ImagePanel"
+                "fieldName"             "s_l"
+                "xpos"                  "9999"
+                "visible"               "1"
+                "enabled"               "1"
+                "image"                 "../speedo/h_sol/s_l"
+            }
+            "s_r"
+            {
+                "ControlName"           "ImagePanel"
+                "fieldName"             "s_r"
+                "xpos"                  "9999"
+                "visible"               "1"
+                "enabled"               "1"
+                "image"                 "../speedo/h_sol/s_r"
+            }
         }
         "Vspeedo_Sol"
         {
@@ -69,6 +87,24 @@
                 "visible"               "1"
                 "enabled"               "1"
                 "image"                 "../speedo/v_sol/d_r"
+            }
+            "s_l"     // the shadows' materials (Shadows_Container), blurred with the Blur shadow style
+            {
+                "ControlName"           "ImagePanel"
+                "fieldName"             "s_l"
+                "xpos"                  "9999"
+                "visible"               "1"
+                "enabled"               "1"
+                "image"                 "../speedo/v_sol/s_l"
+            }
+            "s_r"
+            {
+                "ControlName"           "ImagePanel"
+                "fieldName"             "s_r"
+                "xpos"                  "9999"
+                "visible"               "1"
+                "enabled"               "1"
+                "image"                 "../speedo/v_sol/s_r"
             }
         }
         "Aspeedo_Sol"
@@ -100,6 +136,24 @@
                 "enabled"               "1"
                 "image"                 "../speedo/a_sol/d_r"
             }
+            "s_l"     // the shadows' materials (Shadows_Container), blurred with the Blur shadow style
+            {
+                "ControlName"           "ImagePanel"
+                "fieldName"             "s_l"
+                "xpos"                  "9999"
+                "visible"               "1"
+                "enabled"               "1"
+                "image"                 "../speedo/a_sol/s_l"
+            }
+            "s_r"
+            {
+                "ControlName"           "ImagePanel"
+                "fieldName"             "s_r"
+                "xpos"                  "9999"
+                "visible"               "1"
+                "enabled"               "1"
+                "image"                 "../speedo/a_sol/s_r"
+            }
         }
         "Heighto"
         {
@@ -129,6 +183,24 @@
                 "visible"               "1"
                 "enabled"               "1"
                 "image"                 "../speedo/heighto/d_r"
+            }
+            "s_l"     // the shadows' materials (Shadows_Container), blurred with the Blur shadow style
+            {
+                "ControlName"           "ImagePanel"
+                "fieldName"             "s_l"
+                "xpos"                  "9999"
+                "visible"               "1"
+                "enabled"               "1"
+                "image"                 "../speedo/heighto/s_l"
+            }
+            "s_r"
+            {
+                "ControlName"           "ImagePanel"
+                "fieldName"             "s_r"
+                "xpos"                  "9999"
+                "visible"               "1"
+                "enabled"               "1"
+                "image"                 "../speedo/heighto/s_r"
             }
         }
         "Hspeedo_Demo"
@@ -160,6 +232,24 @@
                 "enabled"               "1"
                 "image"                 "../speedo/h_demo/d_r"
             }
+            "s_l"     // the shadows' materials (Shadows_Container), blurred with the Blur shadow style
+            {
+                "ControlName"           "ImagePanel"
+                "fieldName"             "s_l"
+                "xpos"                  "9999"
+                "visible"               "1"
+                "enabled"               "1"
+                "image"                 "../speedo/h_demo/s_l"
+            }
+            "s_r"
+            {
+                "ControlName"           "ImagePanel"
+                "fieldName"             "s_r"
+                "xpos"                  "9999"
+                "visible"               "1"
+                "enabled"               "1"
+                "image"                 "../speedo/h_demo/s_r"
+            }
         }
         "Vspeedo_Demo"
         {
@@ -190,6 +280,24 @@
                 "enabled"               "1"
                 "image"                 "../speedo/v_demo/d_r"
             }
+            "s_l"     // the shadows' materials (Shadows_Container), blurred with the Blur shadow style
+            {
+                "ControlName"           "ImagePanel"
+                "fieldName"             "s_l"
+                "xpos"                  "9999"
+                "visible"               "1"
+                "enabled"               "1"
+                "image"                 "../speedo/v_demo/s_l"
+            }
+            "s_r"
+            {
+                "ControlName"           "ImagePanel"
+                "fieldName"             "s_r"
+                "xpos"                  "9999"
+                "visible"               "1"
+                "enabled"               "1"
+                "image"                 "../speedo/v_demo/s_r"
+            }
         }
         "Aspeedo_Demo"
         {
@@ -219,6 +327,24 @@
                 "visible"               "1"
                 "enabled"               "1"
                 "image"                 "../speedo/a_demo/d_r"
+            }
+            "s_l"     // the shadows' materials (Shadows_Container), blurred with the Blur shadow style
+            {
+                "ControlName"           "ImagePanel"
+                "fieldName"             "s_l"
+                "xpos"                  "9999"
+                "visible"               "1"
+                "enabled"               "1"
+                "image"                 "../speedo/a_demo/s_l"
+            }
+            "s_r"
+            {
+                "ControlName"           "ImagePanel"
+                "fieldName"             "s_r"
+                "xpos"                  "9999"
+                "visible"               "1"
+                "enabled"               "1"
+                "image"                 "../speedo/a_demo/s_r"
             }
         }
         "SpeedoBars"

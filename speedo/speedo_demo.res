@@ -3,6 +3,8 @@
 
 // SPEEDO SHADOWS
 #base ../../../cfg/jumphud/jh_speedo_d_shadows.txt
+// Blur shadow style: the shadow panels at 0 0 (resource/ui/custom/shadow/speedo_blur.res)
+#base ../../../cfg/jumphud/jh_shadow_speedo_res.txt
 
 // SPEEDO SLOTS
 #base ../../../cfg/jumphud/jh_d_slot_1.txt

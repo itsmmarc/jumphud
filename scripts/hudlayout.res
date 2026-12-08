@@ -76,6 +76,7 @@
 // CURRENT TIME
 // =========================================================
 "#base"         "../../../cfg/jumphud/jh_currenttime.txt"
+"#base"         "../../../cfg/jumphud/jh_shadow_speedo_res.txt"     // Blur shadow style: the map time's shadow panel at 0 0 (resource/ui/custom/shadow/speedo_blur.res)
 "#base"         "../resource/ui/currenttime.res"
 // =========================================================
 // MAIN FONT ALIGNMENT
