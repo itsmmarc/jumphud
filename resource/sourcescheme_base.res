@@ -58,6 +58,13 @@
         "SS_Grid_Light"                         "46 47 42 255"	// then light, inside it on the top and left (Menu_Grid_Frame_Light, shows 42 43 38)
         "SS_Bevel"                              "102 104 94 255"	// a key's top highlight: Toggle_Button_Bevel
         "SS_Key_Dark"                           "43 45 39 255"	// a key's bottom shadow line: Menu_Key_Dark, shows 39 41 34
+        // a window's rim (FrameBorder): the hotbar's Inset Well colours (tools/make_frame_border.py), as they show
+        "SS_Rim"                                "46 47 41 255"	// Button_Panel_Rim, shows 42 43 36
+        "SS_Rim_Top"                            "70 71 65 255"	// white 12% over the rim, shows about 67 68 62
+        "SS_Rim_Top_Dim"                        "70 71 65 150"
+        "SS_Rim_Bottom"                         "28 29 25 255"	// black 30% over the rim's darkened bottom, shows 22 23 18
+        "SS_Well_Shadow"                        "26 26 24 255"	// the rim's shadow on the well, shows about 20 20 17
+        "SS_Well_Bottom"                        "46 47 42 255"	// white 5% over the well, shows 42 43 38
         "SS_Sunk1"                              "0 0 0 120"	// inner shadow of a pressed key or a text box, line 1 to 3
         "SS_Sunk2"                              "0 0 0 60"
         "SS_Sunk3"                              "0 0 0 30"
@@ -125,6 +132,14 @@
         {
             "1"
             {
+                "name"      "IBM Plex Sans Condensed Regular" [$WINDOWS]
+                "name"      "IBM Plex Sans Condensed" [$LINUX]
+                "Tall"          "18"
+                "antialias"     "1"
+                "weight"        "400"
+            }
+            "2"
+            {
                 "name"          "Tahoma" [!$POSIX]
                 "name"          "Verdana" [$POSIX]
                 "tall"          "16"
@@ -155,6 +170,14 @@
         "DefaultSmall"	// server browser font
         {
             "1"
+            {
+                "name"      "IBM Plex Sans Condensed Regular" [$WINDOWS]
+                "name"      "IBM Plex Sans Condensed" [$LINUX]
+                "Tall"          "17"
+                "antialias"     "1"
+                "weight"        "400"
+            }
+            "2"
             {
                 "name"          "Tahoma" [!$POSIX]
                 "name"          "Verdana" [$POSIX]
@@ -716,11 +739,13 @@
         "RichText.BGColor"                                      "SS_Console_Text_BG"
         "RichText.SelectedTextColor"                            "SS_Console_Text_Selected"
         "RichText.SelectedBGColor"                              "SS_Console_Text_BG_Selected"
-        "Frame.BGColor"                                         "Blank"	// FrameBorder paints the background (frame_border)
-        "Frame.OutOfFocusBGColor"                               "Blank"	// FrameBorder paints the background (frame_border)
+        "Frame.BGColor"                                         "SS_Frame_Active"	// the well; FrameBorder draws the rim over it
+        "Frame.OutOfFocusBGColor"                               "SS_Frame_Inactive"
         "FrameGrip.Color1"                                      "Blank"
         "FrameGrip.Color2"                                      "Blank"
         "FrameTitleButton.FGColor"                              "SS_CloseButton"
+        "FrameTitleBar.BgColor"                                  "SS_Rim"	// the title bar: the rim, under the title (FrameBorder)
+        "FrameTitleBar.DisabledBgColor"                          "SS_Rim"
         "FrameTitleBar.TextColor"                               "SS_Title"
         "FrameTitleBar.DisabledTextColor"                       "SS_Title_Disabled"
         "Label.TextDullColor"                                   "SS_Label"
@@ -743,7 +768,7 @@
         "SectionedListPanel.BGColor"                            "SS_List_Button"
         "SectionedListPanel.SelectedTextColor"                  "SS_List_Text_Armed"
         "SectionedListPanel.SelectedBGColor"                    "SS_List_Button_Armed"
-        "SectionedListPanel.OutOfFocusSelectedTextColor"        "SS_List_Text_Armed"
+        "SectionedListPanel.OutOfFocusSelectedTextColor"        "SS_List_Text"
         "SectionedListPanel.OutOfFocusSelectedBGColor"          "SS_List_Button_Armed"
         "Tooltip.TextColor"                                     "SS_ToolTip_Text"
         "Tooltip.BGColor"                                       "SS_ToolTip_BG"
@@ -795,7 +820,7 @@
             "inset"     "0 0 1 1"
             "Left"      { "1" { "color" "SS_Edge" "offset" "0 0" } }
             "Right"     { "1" { "color" "SS_Edge" "offset" "0 0" } }
-            "Top"       { "1" { "color" "SS_Edge" "offset" "0 0" } "2" { "color" "SS_Bevel" "offset" "0 0" } }
+            "Top"       { "1" { "color" "SS_Edge" "offset" "0 0" } "2" { "color" "SS_Bevel" "offset" "1 0" } }
             "Bottom"    { "1" { "color" "SS_Edge" "offset" "0 0" } "2" { "color" "SS_Key_Dark" "offset" "0 0" } }
         }
         "ButtonDepressedBorder"       // a pressed button: sunk in (Menu_Button_Down)
@@ -843,13 +868,13 @@
             "inset"     "0 0 1 1"
             "Left"
             {
-                "1" { "color" "Blank" "offset" "0 0" }
-                "2" { "color" "SS_Edge" "offset" "0 0" }
+                // "1" { "color" "Blank" "offset" "0 0" }
+                "1" { "color" "SS_Edge" "offset" "0 0" }
             }
             "Right"
             {
-                "1" { "color" "Blank" "offset" "0 0" }
-                "2" { "color" "SS_Edge" "offset" "0 0" }
+                // "1" { "color" "Blank" "offset" "0 0" }
+                "1" { "color" "SS_Edge" "offset" "0 0" }
             }
             "Top"       { "1" { "color" "SS_Edge" "offset" "2 2" } }
             "Bottom"    { "1" { "color" "SS_Edge" "offset" "2 2" } }
@@ -860,7 +885,7 @@
             "Left"      { "1" { "color" "SS_Edge" "offset" "0 0" } }
             "Right"     { "1" { "color" "SS_Edge" "offset" "0 0" } }
             "Top"       { "1" { "color" "SS_Edge" "offset" "1 1" } "2" { "color" "SS_Bevel" "offset" "1 1" } }
-            "Bottom"    { "1" { "color" "Blank" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "SS_Edge" "offset" "0 0" } }
         }
         "TabActiveBorder"             // the open tab: pressed in, open into its page
         {
@@ -870,9 +895,89 @@
             "Top"       { "1" { "color" "SS_Edge" "offset" "0 0" } "2" { "color" "SS_Sunk1" "offset" "0 0" } "3" { "color" "SS_Sunk2" "offset" "0 0" } }
             "Bottom"    { "1" { "color" "Blank" "offset" "0 0" } }
         }
-        "FrameBorder"           // every window: an Inset Well panel like the hotbar and the pause menu window, its rim and well in
-        {                       // one 9-slice (tools/make_frame_border.py), so the lines are 1 px at 1440p like theirs. It paints under
-                                // the window's background, so that is Blank (Frame.BGColor) and the image carries it. FrameBorder_Lines below is the option.
+        "FrameBorder"           // every window: an Inset Well panel like the hotbar and the pause menu window. Line borders are 1 px a line in
+        {                       // sourcescheme windows, which are laid out in pixels (x1.33 at 1440p), so this holds at any resolution; the old 9-slice
+                                // scaled with the screen while the title didn't. Lines paint over the title, so the title bar is the caption fill
+                                // (FrameTitleBar.BgColor, painted under the title: 5 to 27 px down and 7 px in at 1080p and below, 6 to 36 at 1440p),
+                                // and the lines draw only what the title never reaches: the edge, the top highlight and 4 px of rim above the fill,
+                                // 7 px of rim down the sides (meeting the fill), and the rim's dark line and the well's light one at the bottom.
+                                // Lines paint left, top, right, bottom, each over the last, so the offsets keep the edge and the highlight. The window
+                                // background is the well (Frame.BGColor). FrameBorder_Image below is the old 9-slice.
+            "backgroundtype"    "0"     // square: a panel takes its border's background type, and windows' is 2 (rounded)
+            "Left"      { "1" { "color" "SS_Edge" "offset" "0 0" } "2" { "color" "SS_Rim" "offset" "1 1" } "3" { "color" "SS_Rim" "offset" "1 1" } "4" { "color" "SS_Rim" "offset" "1 1" } "5" { "color" "SS_Rim" "offset" "1 1" } "6" { "color" "SS_Rim" "offset" "1 1" } "7" { "color" "SS_Rim" "offset" "1 1" } }
+            "Top"       { 
+                "1" { "color" "SS_Edge" "offset" "0 0" } 
+                "2" { "color" "SS_Rim_Top" "offset" "1 1" } 
+                "3" { "color" "SS_Rim" "offset" "1 1" } 
+                "4" { "color" "SS_Rim" "offset" "1 1" } 
+                "5" { "color" "SS_Rim" "offset" "1 1" } 
+                "6" { "color" "SS_Rim" "offset" "1 1" } 
+                // borders draw over text, so leave this area blank and use FrameTitleBar.BgColor instead
+                // "7" {"color" "Blank" "offset" "0 0"}
+                // "8" {"color" "Blank" "offset" "0 0"}
+                // "9" {"color" "Blank" "offset" "0 0"}
+                // "10" {"color" "Blank" "offset" "0 0"}
+                // "11" {"color" "Blank" "offset" "0 0"}
+                // "12" {"color" "Blank" "offset" "0 0"}
+                // "13" {"color" "Blank" "offset" "0 0"}
+                // "14" {"color" "Blank" "offset" "0 0"}
+                // "15" {"color" "Blank" "offset" "0 0"}
+                // "16" {"color" "Blank" "offset" "0 0"}
+                // "17" {"color" "Blank" "offset" "0 0"}
+                // "18" {"color" "Blank" "offset" "0 0"}
+                // "19" {"color" "Blank" "offset" "0 0"}
+                // "20" {"color" "Blank" "offset" "0 0"}
+                // "21" {"color" "Blank" "offset" "0 0"}
+                // "22" {"color" "Blank" "offset" "0 0"}
+                // "23" {"color" "Blank" "offset" "0 0"}
+                // "24" {"color" "Blank" "offset" "0 0"}
+                // "25" {"color" "Blank" "offset" "0 0"}
+                // "26" {"color" "Blank" "offset" "0 0"}
+                // "27" {"color" "Blank" "offset" "0 0"}
+                // "28" {"color" "Blank" "offset" "0 0"}
+                // "29" {"color" "Blank" "offset" "0 0"}
+                // "30" {"color" "Blank" "offset" "0 0"}
+                // "31" {"color" "Blank" "offset" "0 0"}
+                // "32" {"color" "Blank" "offset" "0 0"}
+                // "33" {"color" "Blank" "offset" "0 0"}
+                // "34" {"color" "Blank" "offset" "0 0"}
+                // "35" {"color" "Blank" "offset" "0 0"}
+                // "36" {"color" "Blank" "offset" "0 0"}
+                // "37" {"color" "Blank" "offset" "0 0"}
+                // // this only lines up at 1440p
+                // "38" {"color" "SS_Rim" "offset" "1 1"}
+                // "39" {"color" "SS_Rim" "offset" "1 1"}
+                // "40" {"color" "SS_Rim" "offset" "1 1"}
+                // "41" {"color" "SS_Rim" "offset" "1 1"}
+                // "42" {"color" "SS_Rim" "offset" "1 1"}
+                // "43" {"color" "SS_Rim" "offset" "1 1"}
+                // "44" {"color" "SS_Rim" "offset" "1 1"}
+                // "45" {"color" "SS_Rim_Bottom" "offset" "8 8"}
+                // "46" {"color" "SS_Well_Shadow" "offset" "8 8"}
+            }
+            "Right" { 
+                "1" { "color" "SS_Edge" "offset" "0 0" } 
+                "2" { "color" "SS_Rim" "offset" "2 1" } 
+                "3" { "color" "SS_Rim" "offset" "2 1" } 
+                "4" { "color" "SS_Rim" "offset" "2 1" } 
+                "5" { "color" "SS_Rim" "offset" "2 1" }
+                "6" { "color" "SS_Rim" "offset" "2 1" } 
+                "7" { "color" "SS_Rim" "offset" "2 1" }
+            }
+            "Bottom"{ 
+                "1" { "color" "SS_Edge" "offset" "0 0" } 
+                "2" { "color" "SS_Rim_Bottom" "offset" "1 1" } 
+                "3" { "color" "SS_Rim" "offset" "1 1" } 
+                "4" { "color" "SS_Rim" "offset" "1 1" } 
+                "5" { "color" "SS_Rim" "offset" "1 1" } 
+                "6" { "color" "SS_Rim" "offset" "1 1" } 
+                "7" { "color" "SS_Rim" "offset" "1 1" } 
+                "8" { "color" "SS_Rim_Top_Dim" "offset" "7 7" }
+            }
+        }
+        "FrameBorder_Image"     // OPTION: the 9-slice (tools/make_frame_border.py), 1 px lines at 1440p. Its rim scales with the screen while the title
+                                // doesn't, so it only fits at 1440p. To use it, name it FrameBorder and set Frame.BGColor and Frame.OutOfFocusBGColor to Blank.
+        {
             "bordertype"            "scalable_image"
             "backgroundtype"        "0"     // square: a panel takes its border's background type, and windows' is 2 (rounded)
             "image"                 "logos/jh/settings/frame_border"
@@ -882,8 +987,7 @@
             "draw_corner_height"    "16"
         }
         "FrameBorder_Lines"     // OPTION: a HUD Settings menu tile's edge as plain 1 px lines (thinner than the menu's at 1080p and up).
-                                // To use it, name it FrameBorder (and the image one something else), and set
-                                // Frame.BGColor and Frame.OutOfFocusBGColor back to SS_Frame_Active and SS_Frame_Inactive.
+                                // To use it, name it FrameBorder (and the current one something else).
         {                       // Dark then light on the top and left, the next tile's dark line on the right and bottom
             "backgroundtype"    "0"     // square: a panel takes its border's background type, and windows' is 2 (rounded)
             "Left"      { "1" { "color" "SS_Grid_Dark" "offset" "0 0" } "2" { "color" "SS_Grid_Light" "offset" "0 0" } }
@@ -903,6 +1007,12 @@
         {
             "Font"          "resource/scheme/fonts/coolvetica_italic.otf"
             "name"          "Coolvetica Italic"
+        }
+        "99"
+        {
+            "Font"      "resource/scheme/fonts/IBMPlexSansCondensed-Regular.ttf"
+            "name"      "IBM Plex Sans Condensed Regular" [$WINDOWS]
+            "name"      "IBM Plex Sans Condensed" [$LINUX]
         }
     }
 }

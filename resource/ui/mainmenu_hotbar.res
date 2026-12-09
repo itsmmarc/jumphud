@@ -5,11 +5,13 @@
 // - Slot lists: items 16 apart (36 px at 1080p) on Button_Panel_Background, with Divider_N images (1 px lines) between them and the HUD Settings menu's list hover images (tools/build_settings_test.py makes list_39x16).
 // - Keys are 31 wide on a 30 grid, stacked left to right (ZPos = column), so each covers the pixel a 30-wide key leaves bare before its neighbour's edge.
 //   CheckButton never paints a background or border, so each layer is text: filled squares (Toggle_Button_Fill), a blurred square (Toggle_Button_Shadow)
-//   and the icon. Each is shifted left to hide its check box. Under them is the key's face (_Face); _Body is see-through while off, pressed while on.
+//   and the icon. Under them is the key's face (_Face); _Body is see-through while off, pressed while on.
+//   A CheckButton's text starts after its check box plus a fixed 6 px (CHECK_INSET), which doesn't scale. Each layer has smallcheckimage 1
+//   (MarlettSmall: an empty 1 em box, 14 units) and textinsetx -6 (raw px, cancelling the inset), so its text starts exactly 14 units in at any
+//   resolution and its box draws nothing; XPos then shifts it into place (as in the HUD Settings menu, tools/settings_test_bed.md).
 // - Key faces and the slot lists match the HUD Settings menu (tools/settings_test_bed.md): every key's face (_Face) is its gradient
 //   (logos/jh/settings/key), a pressed face (_OnBody) its sunk gradient, and a list's selected item is sunk in with no dividers. The hotbar keeps its
 //   unlit lamps, since its keys are toggles.
-//   Their icons are 1 unit right of centre, because reapplying CheckButton settings on hud_reloadscheme draws the text slightly left.
 // - Logged toggles (Soldier, Demo, Bars, Map text, Inputs, Map time): the same layers as labels, plus an _On panel of pressed-key layers.
 //   cfg/jh_hotbar.cfg logs its visibility from the HUD's own _on/_off aliases.
 // - Loading: mainmenuoverride.res (when the menu is created) and scripts/hudlayout.res (on hud_reloadscheme) both load the logged files, then this
@@ -3516,7 +3518,7 @@
                     {
                         "ControlName"                 "CvarToggleCheckButton"
                         "FieldName"                   "Luxels_Body"
-                        "XPos"                        "-36"
+                        "XPos"                        "-22"
                         "YPos"                        "0"
                         "ZPos"                        "1"
                         "Wide"                        "66"
@@ -3525,6 +3527,8 @@
                         "Enabled"                     "1"
                         "MouseInputEnabled"           "0"
                         "cvar_name"                   "mat_luxels"
+                        "smallcheckimage"             "1"
+                        "textinsetx"                  "-6"
                         "Font"                        "Toggle_Button_Fill"
                         "LabelText"                   "g"
                         "PaintBackground"             "0"
@@ -3553,7 +3557,7 @@
                         {
                             "ControlName"                 "CvarToggleCheckButton"
                             "FieldName"                   "Luxels_Band2_Fill"
-                            "XPos"                        "-36"
+                            "XPos"                        "-22"
                             "YPos"                        "-8"
                             "ZPos"                        "1"
                             "Wide"                        "66"
@@ -3562,6 +3566,8 @@
                             "Enabled"                     "1"
                             "MouseInputEnabled"           "0"
                             "cvar_name"                   "mat_luxels"
+                            "smallcheckimage"             "1"
+                            "textinsetx"                  "-6"
                             "Font"                        "Toggle_Button_Fill"
                             "LabelText"                   "g"
                             "PaintBackground"             "0"
@@ -3591,7 +3597,7 @@
                         {
                             "ControlName"                 "CvarToggleCheckButton"
                             "FieldName"                   "Luxels_Band3_Fill"
-                            "XPos"                        "-36"
+                            "XPos"                        "-22"
                             "YPos"                        "-15"
                             "ZPos"                        "1"
                             "Wide"                        "66"
@@ -3600,6 +3606,8 @@
                             "Enabled"                     "1"
                             "MouseInputEnabled"           "0"
                             "cvar_name"                   "mat_luxels"
+                            "smallcheckimage"             "1"
+                            "textinsetx"                  "-6"
                             "Font"                        "Toggle_Button_Fill"
                             "LabelText"                   "g"
                             "PaintBackground"             "0"
@@ -3629,7 +3637,7 @@
                         {
                             "ControlName"                 "CvarToggleCheckButton"
                             "FieldName"                   "Luxels_Band4_Fill"
-                            "XPos"                        "-36"
+                            "XPos"                        "-22"
                             "YPos"                        "-23"
                             "ZPos"                        "1"
                             "Wide"                        "66"
@@ -3638,6 +3646,8 @@
                             "Enabled"                     "1"
                             "MouseInputEnabled"           "0"
                             "cvar_name"                   "mat_luxels"
+                            "smallcheckimage"             "1"
+                            "textinsetx"                  "-6"
                             "Font"                        "Toggle_Button_Fill"
                             "LabelText"                   "g"
                             "PaintBackground"             "0"
@@ -3670,7 +3680,7 @@
                     {
                         "ControlName"                 "CvarToggleCheckButton"
                         "FieldName"                   "Luxels_Cover"
-                        "XPos"                        "-36"
+                        "XPos"                        "-22"
                         "YPos"                        "-31"
                         "ZPos"                        "6"
                         "Wide"                        "66"
@@ -3679,6 +3689,8 @@
                         "Enabled"                     "1"
                         "MouseInputEnabled"           "0"
                         "cvar_name"                   "mat_luxels"
+                        "smallcheckimage"             "1"
+                        "textinsetx"                  "-6"
                         "Font"                        "Toggle_Button_Fill"
                         "LabelText"                   "g"
                         "PaintBackground"             "0"
@@ -3706,7 +3718,7 @@
                         {
                             "ControlName"                 "CvarToggleCheckButton"
                             "FieldName"                   "Luxels_Lamp"
-                            "XPos"                        "-36"
+                            "XPos"                        "-22"
                             "YPos"                        "cs-0.5"
                             "ZPos"                        "1"
                             "Wide"                        "66"
@@ -3715,6 +3727,8 @@
                             "Enabled"                     "1"
                             "MouseInputEnabled"           "0"
                             "cvar_name"                   "mat_luxels"
+                            "smallcheckimage"             "1"
+                            "textinsetx"                  "-6"
                             "Font"                        "Toggle_Button_Fill"
                             "LabelText"                   "g"
                             "PaintBackground"             "0"
@@ -3730,7 +3744,7 @@
                     {
                         "ControlName"                 "CvarToggleCheckButton"
                         "FieldName"                   "Luxels_Shadow"
-                        "XPos"                        "-38"
+                        "XPos"                        "-24"
                         "YPos"                        "-49"
                         "ZPos"                        "8"
                         "Wide"                        "68"
@@ -3739,6 +3753,8 @@
                         "Enabled"                     "1"
                         "MouseInputEnabled"           "0"
                         "cvar_name"                   "mat_luxels"
+                        "smallcheckimage"             "1"
+                        "textinsetx"                  "-6"
                         "Font"                        "Toggle_Button_Shadow"
                         "LabelText"                   "g"
                         "PaintBackground"             "0"
@@ -3753,7 +3769,7 @@
                     {
                         "ControlName"                 "CvarToggleCheckButton"
                         "FieldName"                   "Luxels_Icon"
-                        "XPos"                        "-21"    // 1 right of centre: reapplying CheckButton settings on hud_reloadscheme draws the text slightly left
+                        "XPos"                        "-13"
                         "YPos"                        "0"
                         "ZPos"                        "9"
                         "Wide"                        "52"
@@ -3762,10 +3778,11 @@
                         "Enabled"                     "1"
                         "MouseInputEnabled"           "0"
                         "cvar_name"                   "mat_luxels"
+                        "smallcheckimage"             "1"
                         "Font"                        "Button_Icon_J24"
                         "LabelText"                   "L"
                         "TextAlignment"               "center"
-                        "textinsetx"                  "0"
+                        "textinsetx"                  "-8"    // 2 px more: centred like the hover icon (a label) on a fresh load; hud_reloadscheme draws it 1 px right
                         "textinsety"                  "0"
                         "PaintBackground"             "0"
                         "FGColor"                     "Toggle_Button_Icon_Off"
@@ -3904,7 +3921,7 @@
                     {
                         "ControlName"                 "CvarToggleCheckButton"
                         "FieldName"                   "Fullbright_Body"
-                        "XPos"                        "-36"
+                        "XPos"                        "-22"
                         "YPos"                        "0"
                         "ZPos"                        "1"
                         "Wide"                        "66"
@@ -3913,6 +3930,8 @@
                         "Enabled"                     "1"
                         "MouseInputEnabled"           "0"
                         "cvar_name"                   "mat_fullbright"
+                        "smallcheckimage"             "1"
+                        "textinsetx"                  "-6"
                         "Font"                        "Toggle_Button_Fill"
                         "LabelText"                   "g"
                         "PaintBackground"             "0"
@@ -3941,7 +3960,7 @@
                         {
                             "ControlName"                 "CvarToggleCheckButton"
                             "FieldName"                   "Fullbright_Band2_Fill"
-                            "XPos"                        "-36"
+                            "XPos"                        "-22"
                             "YPos"                        "-8"
                             "ZPos"                        "1"
                             "Wide"                        "66"
@@ -3950,6 +3969,8 @@
                             "Enabled"                     "1"
                             "MouseInputEnabled"           "0"
                             "cvar_name"                   "mat_fullbright"
+                            "smallcheckimage"             "1"
+                            "textinsetx"                  "-6"
                             "Font"                        "Toggle_Button_Fill"
                             "LabelText"                   "g"
                             "PaintBackground"             "0"
@@ -3979,7 +4000,7 @@
                         {
                             "ControlName"                 "CvarToggleCheckButton"
                             "FieldName"                   "Fullbright_Band3_Fill"
-                            "XPos"                        "-36"
+                            "XPos"                        "-22"
                             "YPos"                        "-15"
                             "ZPos"                        "1"
                             "Wide"                        "66"
@@ -3988,6 +4009,8 @@
                             "Enabled"                     "1"
                             "MouseInputEnabled"           "0"
                             "cvar_name"                   "mat_fullbright"
+                            "smallcheckimage"             "1"
+                            "textinsetx"                  "-6"
                             "Font"                        "Toggle_Button_Fill"
                             "LabelText"                   "g"
                             "PaintBackground"             "0"
@@ -4017,7 +4040,7 @@
                         {
                             "ControlName"                 "CvarToggleCheckButton"
                             "FieldName"                   "Fullbright_Band4_Fill"
-                            "XPos"                        "-36"
+                            "XPos"                        "-22"
                             "YPos"                        "-23"
                             "ZPos"                        "1"
                             "Wide"                        "66"
@@ -4026,6 +4049,8 @@
                             "Enabled"                     "1"
                             "MouseInputEnabled"           "0"
                             "cvar_name"                   "mat_fullbright"
+                            "smallcheckimage"             "1"
+                            "textinsetx"                  "-6"
                             "Font"                        "Toggle_Button_Fill"
                             "LabelText"                   "g"
                             "PaintBackground"             "0"
@@ -4058,7 +4083,7 @@
                     {
                         "ControlName"                 "CvarToggleCheckButton"
                         "FieldName"                   "Fullbright_Cover"
-                        "XPos"                        "-36"
+                        "XPos"                        "-22"
                         "YPos"                        "-31"
                         "ZPos"                        "6"
                         "Wide"                        "66"
@@ -4067,6 +4092,8 @@
                         "Enabled"                     "1"
                         "MouseInputEnabled"           "0"
                         "cvar_name"                   "mat_fullbright"
+                        "smallcheckimage"             "1"
+                        "textinsetx"                  "-6"
                         "Font"                        "Toggle_Button_Fill"
                         "LabelText"                   "g"
                         "PaintBackground"             "0"
@@ -4094,7 +4121,7 @@
                         {
                             "ControlName"                 "CvarToggleCheckButton"
                             "FieldName"                   "Fullbright_Lamp"
-                            "XPos"                        "-36"
+                            "XPos"                        "-22"
                             "YPos"                        "cs-0.5"
                             "ZPos"                        "1"
                             "Wide"                        "66"
@@ -4103,6 +4130,8 @@
                             "Enabled"                     "1"
                             "MouseInputEnabled"           "0"
                             "cvar_name"                   "mat_fullbright"
+                            "smallcheckimage"             "1"
+                            "textinsetx"                  "-6"
                             "Font"                        "Toggle_Button_Fill"
                             "LabelText"                   "g"
                             "PaintBackground"             "0"
@@ -4118,7 +4147,7 @@
                     {
                         "ControlName"                 "CvarToggleCheckButton"
                         "FieldName"                   "Fullbright_Shadow"
-                        "XPos"                        "-38"
+                        "XPos"                        "-24"
                         "YPos"                        "-49"
                         "ZPos"                        "8"
                         "Wide"                        "68"
@@ -4127,6 +4156,8 @@
                         "Enabled"                     "1"
                         "MouseInputEnabled"           "0"
                         "cvar_name"                   "mat_fullbright"
+                        "smallcheckimage"             "1"
+                        "textinsetx"                  "-6"
                         "Font"                        "Toggle_Button_Shadow"
                         "LabelText"                   "g"
                         "PaintBackground"             "0"
@@ -4141,7 +4172,7 @@
                     {
                         "ControlName"                 "CvarToggleCheckButton"
                         "FieldName"                   "Fullbright_Icon"
-                        "XPos"                        "-21"    // 1 right of centre: reapplying CheckButton settings on hud_reloadscheme draws the text slightly left
+                        "XPos"                        "-13"
                         "YPos"                        "0"
                         "ZPos"                        "9"
                         "Wide"                        "52"
@@ -4150,10 +4181,11 @@
                         "Enabled"                     "1"
                         "MouseInputEnabled"           "0"
                         "cvar_name"                   "mat_fullbright"
+                        "smallcheckimage"             "1"
                         "Font"                        "Button_Icon_J24"
                         "LabelText"                   "F"
                         "TextAlignment"               "center"
-                        "textinsetx"                  "0"
+                        "textinsetx"                  "-8"    // 2 px more: centred like the hover icon (a label) on a fresh load; hud_reloadscheme draws it 1 px right
                         "textinsety"                  "0"
                         "PaintBackground"             "0"
                         "FGColor"                     "Toggle_Button_Icon_Off"
@@ -4292,7 +4324,7 @@
                     {
                         "ControlName"                 "CvarToggleCheckButton"
                         "FieldName"                   "Clips_Body"
-                        "XPos"                        "-36"
+                        "XPos"                        "-22"
                         "YPos"                        "0"
                         "ZPos"                        "1"
                         "Wide"                        "66"
@@ -4301,6 +4333,8 @@
                         "Enabled"                     "1"
                         "MouseInputEnabled"           "0"
                         "cvar_name"                   "r_drawclipbrushes"
+                        "smallcheckimage"             "1"
+                        "textinsetx"                  "-6"
                         "Font"                        "Toggle_Button_Fill"
                         "LabelText"                   "g"
                         "PaintBackground"             "0"
@@ -4329,7 +4363,7 @@
                         {
                             "ControlName"                 "CvarToggleCheckButton"
                             "FieldName"                   "Clips_Band2_Fill"
-                            "XPos"                        "-36"
+                            "XPos"                        "-22"
                             "YPos"                        "-8"
                             "ZPos"                        "1"
                             "Wide"                        "66"
@@ -4338,6 +4372,8 @@
                             "Enabled"                     "1"
                             "MouseInputEnabled"           "0"
                             "cvar_name"                   "r_drawclipbrushes"
+                            "smallcheckimage"             "1"
+                            "textinsetx"                  "-6"
                             "Font"                        "Toggle_Button_Fill"
                             "LabelText"                   "g"
                             "PaintBackground"             "0"
@@ -4367,7 +4403,7 @@
                         {
                             "ControlName"                 "CvarToggleCheckButton"
                             "FieldName"                   "Clips_Band3_Fill"
-                            "XPos"                        "-36"
+                            "XPos"                        "-22"
                             "YPos"                        "-15"
                             "ZPos"                        "1"
                             "Wide"                        "66"
@@ -4376,6 +4412,8 @@
                             "Enabled"                     "1"
                             "MouseInputEnabled"           "0"
                             "cvar_name"                   "r_drawclipbrushes"
+                            "smallcheckimage"             "1"
+                            "textinsetx"                  "-6"
                             "Font"                        "Toggle_Button_Fill"
                             "LabelText"                   "g"
                             "PaintBackground"             "0"
@@ -4405,7 +4443,7 @@
                         {
                             "ControlName"                 "CvarToggleCheckButton"
                             "FieldName"                   "Clips_Band4_Fill"
-                            "XPos"                        "-36"
+                            "XPos"                        "-22"
                             "YPos"                        "-23"
                             "ZPos"                        "1"
                             "Wide"                        "66"
@@ -4414,6 +4452,8 @@
                             "Enabled"                     "1"
                             "MouseInputEnabled"           "0"
                             "cvar_name"                   "r_drawclipbrushes"
+                            "smallcheckimage"             "1"
+                            "textinsetx"                  "-6"
                             "Font"                        "Toggle_Button_Fill"
                             "LabelText"                   "g"
                             "PaintBackground"             "0"
@@ -4446,7 +4486,7 @@
                     {
                         "ControlName"                 "CvarToggleCheckButton"
                         "FieldName"                   "Clips_Cover"
-                        "XPos"                        "-36"
+                        "XPos"                        "-22"
                         "YPos"                        "-31"
                         "ZPos"                        "6"
                         "Wide"                        "66"
@@ -4455,6 +4495,8 @@
                         "Enabled"                     "1"
                         "MouseInputEnabled"           "0"
                         "cvar_name"                   "r_drawclipbrushes"
+                        "smallcheckimage"             "1"
+                        "textinsetx"                  "-6"
                         "Font"                        "Toggle_Button_Fill"
                         "LabelText"                   "g"
                         "PaintBackground"             "0"
@@ -4482,7 +4524,7 @@
                         {
                             "ControlName"                 "CvarToggleCheckButton"
                             "FieldName"                   "Clips_Lamp"
-                            "XPos"                        "-36"
+                            "XPos"                        "-22"
                             "YPos"                        "cs-0.5"
                             "ZPos"                        "1"
                             "Wide"                        "66"
@@ -4491,6 +4533,8 @@
                             "Enabled"                     "1"
                             "MouseInputEnabled"           "0"
                             "cvar_name"                   "r_drawclipbrushes"
+                            "smallcheckimage"             "1"
+                            "textinsetx"                  "-6"
                             "Font"                        "Toggle_Button_Fill"
                             "LabelText"                   "g"
                             "PaintBackground"             "0"
@@ -4506,7 +4550,7 @@
                     {
                         "ControlName"                 "CvarToggleCheckButton"
                         "FieldName"                   "Clips_Shadow"
-                        "XPos"                        "-38"
+                        "XPos"                        "-24"
                         "YPos"                        "-49"
                         "ZPos"                        "8"
                         "Wide"                        "68"
@@ -4515,6 +4559,8 @@
                         "Enabled"                     "1"
                         "MouseInputEnabled"           "0"
                         "cvar_name"                   "r_drawclipbrushes"
+                        "smallcheckimage"             "1"
+                        "textinsetx"                  "-6"
                         "Font"                        "Toggle_Button_Shadow"
                         "LabelText"                   "g"
                         "PaintBackground"             "0"
@@ -4529,7 +4575,7 @@
                     {
                         "ControlName"                 "CvarToggleCheckButton"
                         "FieldName"                   "Clips_Icon"
-                        "XPos"                        "-21"    // 1 right of centre: reapplying CheckButton settings on hud_reloadscheme draws the text slightly left
+                        "XPos"                        "-13"
                         "YPos"                        "0"
                         "ZPos"                        "9"
                         "Wide"                        "52"
@@ -4538,10 +4584,11 @@
                         "Enabled"                     "1"
                         "MouseInputEnabled"           "0"
                         "cvar_name"                   "r_drawclipbrushes"
+                        "smallcheckimage"             "1"
                         "Font"                        "Button_Icon_J24"
                         "LabelText"                   "B"
                         "TextAlignment"               "center"
-                        "textinsetx"                  "0"
+                        "textinsetx"                  "-8"    // 2 px more: centred like the hover icon (a label) on a fresh load; hud_reloadscheme draws it 1 px right
                         "textinsety"                  "0"
                         "PaintBackground"             "0"
                         "FGColor"                     "Toggle_Button_Icon_Off"

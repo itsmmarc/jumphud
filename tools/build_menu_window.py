@@ -8,7 +8,7 @@
 #   resource/ui/mainmenu_window_tag.res          its notification tag, #based by mainmenuoverride.res only
 #   materials/vgui/logos/jh/hotbar/panel_rim     the rim's lines (Button_Panel_Rim_Frame), also the hotbar's
 #   materials/vgui/logos/jh/hotbar/panel_well    the well (Button_Panel_Well_Frame), also the hotbar's
-#   materials/vgui/logos/jh/window/              the title bar's lines (Menu_Plate_Frame), the divider, the bell
+#   materials/vgui/logos/jh/window/              the title bar's lines (Menu_Plate_Frame), the bell
 #   materials/vgui/logos/jh/settings/hover_window/  the rows' hover images
 #
 # How it works in TF2:
@@ -75,7 +75,6 @@ WELL = (31, 32, 27, 255)                 # --color-dev-bg
 WELL_SHADOW = (20, 20, 17, 255)          # the rim's shadow on the well: black 35% over it
 WELL_BOTTOM = (42, 43, 38, 255)          # white 5% over the well
 PLATE_TOP = (76, 78, 69, 255)            # the title bar's highlight: white 10% over its gradient's top
-LINE = (69, 71, 60, 255)                 # --color-dev-line, the divider
 CLEAR = (0, 0, 0, 0)
 
 
@@ -127,9 +126,6 @@ nine_slice("panel_well", "logos/jh/hotbar", well,
            "Inset Well panels: the well, with the rim's 1-unit shadow along its top and a faint line along its bottom")
 nine_slice("plate", "logos/jh/window", plate,
            "The pause menu window's title bar: its dark edge and a highlight inside its top, see-through inside")
-texture("divider", 4, 4, [[LINE] * 4] + [[CLEAR] * 4] * 3,
-        "The pause menu window: the line between its rows. 1 px at 1440p in a 1-unit panel (made by "
-        "tools/build_menu_window.py).", folder="logos/jh/window")
 texture("bell", 64, 64, bell_texture(),
         "The pause menu window: the notification tag's bell, white, tinted by the button (made by "
         "tools/build_menu_window.py).", folder="logos/jh/window")
@@ -204,7 +200,8 @@ def layout(name, at_menu):
         y += ROW
         win.add(row(r, y, suffix=s))
     y += ROW
-    win.add(image("Divider", WELL_X + TEXT_X, y + 4, WELL_W - 2 * TEXT_X, 1, 5, WIN + "divider"))
+    # A border line (Menu_Line_Top), thinner than a filled unit; a texture with the line in its top row vanished below 1440p
+    win.add(bordered("Divider", WELL_X + TEXT_X, y + 4, WELL_W - 2 * TEXT_X, 2, 5, "Menu_Line_Top"))
     y += DIVIDER
     if at_menu:
         win.add(row("Quit", y, danger=True))

@@ -950,15 +950,16 @@
 				}
 				"Divider"
 				{
-					"ControlName"	"ImagePanel"
+					"ControlName"	"EditablePanel"
 					"XPos"	"11"
 					"YPos"	"152"
 					"ZPos"	"5"
 					"Wide"	"114"
-					"Tall"	"1"
+					"Tall"	"2"
 					"MouseInputEnabled"	"0"
-					"Image"	"logos/jh/window/divider"
-					"ScaleImage"	"1"
+					"PaintBackground"	"0"
+					"PaintBorder"	"1"
+					"border"	"Menu_Line_Top"
 				}
 				"Disconnect"
 				{
@@ -1697,15 +1698,16 @@
 				}
 				"Divider"
 				{
-					"ControlName"	"ImagePanel"
+					"ControlName"	"EditablePanel"
 					"XPos"	"11"
 					"YPos"	"128"
 					"ZPos"	"5"
 					"Wide"	"114"
-					"Tall"	"1"
+					"Tall"	"2"
 					"MouseInputEnabled"	"0"
-					"Image"	"logos/jh/window/divider"
-					"ScaleImage"	"1"
+					"PaintBackground"	"0"
+					"PaintBorder"	"1"
+					"border"	"Menu_Line_Top"
 				}
 				"Quit"
 				{

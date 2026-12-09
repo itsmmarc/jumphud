@@ -1,5 +1,7 @@
-# Makes materials/vgui/logos/jh/settings/frame_border.vtf/.vmt: every sourcescheme window drawn as an Inset Well panel,
-# like the hotbar and the pause menu window (FrameBorder in resource/sourcescheme_base.res). Run from anywhere:
+# Makes materials/vgui/logos/jh/settings/frame_border.vtf/.vmt for FrameBorder_Image, an OPTION in resource/sourcescheme_base.res.
+# The live FrameBorder is line borders plus the caption fill (FrameTitleBar.BgColor) instead: this 9-slice scales with the screen while
+# the window's title doesn't, so its title bar only fits at 1440p. It draws every window as an Inset Well panel, like the hotbar and the
+# pause menu window. Run from anywhere:
 #   python tools/make_frame_border.py
 #
 # Those panels stack two 9-slices over a rim-coloured panel (Button_Panel_Rim_Frame, then Button_Panel_Well_Frame 3 units

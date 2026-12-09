@@ -8,8 +8,8 @@
 			{
 				"name"		"IBM Plex Sans Condensed Bold" [$WINDOWS]
 				"name"		"IBM Plex Sans Condensed" [$LINUX]
-				"tall"		"18"
-				"weight"	"200"
+				"tall"		"20"
+				"weight"	"700"
 			}
 		}
 		
