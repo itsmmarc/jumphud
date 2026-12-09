@@ -106,7 +106,8 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
 - **Group intro and info.** A group's `intro` is a wrapped label above its settings. Its `info` (`sprayBinds`,
   `tempusSprayBinds`) is a block after them (`INFO` in the builder). A section can have only info (Spray Binds).
 - **Speedo swatches** show their owner's dynamic colours: each dynamic colour's file also recolours those stripes.
-- **Reset All** runs `jh_customization_reset`, then every setting's default command (cvars included), then clears every
+- **Reset All** runs `jh_customization_reset`, then every setting's default command (cvars included, except the viewmodel cvars:
+  Show, Minimal and Flip Viewmodels and Viewmodel FOV are left alone, `NO_RESET`), then clears every
   `jh_m_*` file. A section's Reset runs its HUD preset, its settings' defaults, and clears their files.
 - **Apply Changes** runs `jh_reloadkeymaterials`, clears `jh_m_pending` and closes the menu. Startup clears `jh_m_view` (HUD page, no section open), `jh_m_pending`, `jh_m_restart` and `jh_m_pop`.
 - **Restart notice.** A setting tagged Restart (or in a Restart group or section, `RESTART_IDS`) also runs

@@ -109,8 +109,15 @@ def real_command(sid, value):
     return spec[value]
 
 
+# Settings Reset All and section Resets leave alone: the viewmodel cvars are the player's own config, so only the
+# viewmodels' Style (jh_trans_vmodels) is reset
+NO_RESET = {"showViewmodels", "minViewmodels", "flipViewmodels", "viewmodelFov"}
+
+
 def default_command(sid):
-    """The command that puts setting sid back to its default (Reset All, a section's Reset)."""
+    """The command that puts setting sid back to its default (Reset All, a section's Reset). Empty for NO_RESET."""
+    if sid in NO_RESET:
+        return ""
     s = SETTINGS[sid]
     spec = SPECS[sid]
     if isinstance(spec, dict) and spec.get("kind") == "cvar":
