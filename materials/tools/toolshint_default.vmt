@@ -1,0 +1,4 @@
+"patch"
+{
+	"include" "materials/tools/toolshint_orig.vmt"
+}

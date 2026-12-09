@@ -75,8 +75,8 @@ def tempus_spray_key(name):
 
 
 def tempus_spray(n, names):
-    """NEW: a Weapon Sprays slot (the Tempus plugin's decal n). Each spray logs its name to jh_tspray<n>.txt and Default
-    clears it, but nothing reads the file yet: the decal VMTs that would #base it aren't in the HUD."""
+    """A Weapon Sprays slot (the Tempus plugin's decal n): jh_tspray<n>_<spray> in cfg/customization/jh_jumpsettings.cfg
+    logs the spray's VMT as the include of the decal's patch material, and Default clears it (the game's own decal)."""
     return {"Default": f"jh_tspray{n}_default", **{s: f"jh_tspray{n}_{tempus_spray_key(s)}" for s in names}}
 
 
@@ -215,15 +215,6 @@ NEW_ALIASES = {
        ("s_h", "s_v", "s_a", "heighto", "d_h", "d_v", "d_a", "b_h", "b_v")},
 }
 
-
-
-def tempus_spray_aliases(names):
-    """NEW_ALIASES for the Weapon Sprays slots (tempus_spray), from the mockup's tempusSprayNames."""
-    out = {}
-    for n in range(1, 4):
-        out[f"jh_tspray{n}_default"] = f"clear:jh_tspray{n}"
-        out.update({f"jh_tspray{n}_{tempus_spray_key(s)}": f"new:jh_tspray{n}:{s}" for s in names})
-    return out
 
 
 # Tiles' images: the mockup's previews (src/lib/assets/previews/<id>-<option>.webp), made into textures by the builder.

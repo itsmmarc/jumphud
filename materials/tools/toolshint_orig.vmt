@@ -1,0 +1,9 @@
+// The game's original tools/toolshint.vmt (tf2_misc_dir.vpk), the default for Tempus weapon spray 2
+"LightmappedGeneric"
+{
+	// Original shader: BaseTimesLightmapAlphaBlend
+	"$translucent" 1
+	"$basetexture" "Tools/toolshint"
+	"%compilehint" 1
+	"%keywords" "airexchange,borealis,c17downtown,c17industrial,c17sewers,c17skyscraper,c17trainstation,combine,kraken,wasteland"
+}

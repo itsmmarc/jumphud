@@ -1,0 +1,7 @@
+// HUD Settings menu: the wallhacklarge spray's (materials/wallhacklarge.vmt) thumbnail on the Sprays page. UnlitGeneric, since
+// LightmappedGeneric draws black in vgui. Uses the texture, not the decal material, which the pick overrides.
+"UnlitGeneric"
+{
+	"$basetexture" "hud/obj_circle_blue"
+	"$translucent" "1"
+}

@@ -136526,7 +136526,7 @@
 											"Wide"	"12"
 											"Tall"	"12"
 											"MouseInputEnabled"	"0"
-											"Image"	"logos/jh/settings/spray_placeholder"
+											"Image"	"logos/jh/settings/sprays/default_1"
 											"ScaleImage"	"1"
 										}
 										"Edge"
@@ -136588,7 +136588,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/wood"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -136745,7 +136745,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/woodfb"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -136902,7 +136902,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/woodl"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -137059,7 +137059,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/massivewood"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -137216,7 +137216,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/massivewoodl"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -137373,7 +137373,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/concrete"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -137530,7 +137530,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/massiveconcrete"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -137687,7 +137687,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/massiveconcretefb"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -137844,7 +137844,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/noise"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -138001,7 +138001,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/noisegrey"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -138158,7 +138158,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/massivenoise"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -138315,7 +138315,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/massivenoisegrey"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -138472,7 +138472,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/massivedev"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -138629,7 +138629,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/massivedevred"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -138786,7 +138786,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/wallhacklarge"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -138943,7 +138943,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/golly"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -139419,7 +139419,7 @@
 											"Wide"	"12"
 											"Tall"	"12"
 											"MouseInputEnabled"	"0"
-											"Image"	"logos/jh/settings/spray_placeholder"
+											"Image"	"logos/jh/settings/sprays/default_2"
 											"ScaleImage"	"1"
 										}
 										"Edge"
@@ -139481,7 +139481,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/wood"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -139638,7 +139638,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/woodfb"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -139795,7 +139795,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/woodl"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -139952,7 +139952,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/massivewood"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -140109,7 +140109,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/massivewoodl"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -140266,7 +140266,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/concrete"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -140423,7 +140423,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/massiveconcrete"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -140580,7 +140580,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/massiveconcretefb"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -140737,7 +140737,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/noise"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -140894,7 +140894,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/noisegrey"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -141051,7 +141051,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/massivenoise"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -141208,7 +141208,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/massivenoisegrey"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -141365,7 +141365,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/massivedev"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -141522,7 +141522,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/massivedevred"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -141679,7 +141679,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/wallhacklarge"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -141836,7 +141836,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/golly"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -142312,7 +142312,7 @@
 											"Wide"	"12"
 											"Tall"	"12"
 											"MouseInputEnabled"	"0"
-											"Image"	"logos/jh/settings/spray_placeholder"
+											"Image"	"logos/jh/settings/sprays/default_3"
 											"ScaleImage"	"1"
 										}
 										"Edge"
@@ -142374,7 +142374,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/wood"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -142531,7 +142531,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/woodfb"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -142688,7 +142688,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/woodl"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -142845,7 +142845,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/massivewood"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -143002,7 +143002,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/massivewoodl"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -143159,7 +143159,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/concrete"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -143316,7 +143316,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/massiveconcrete"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -143473,7 +143473,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/massiveconcretefb"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -143630,7 +143630,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/noise"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -143787,7 +143787,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/noisegrey"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -143944,7 +143944,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/massivenoise"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -144101,7 +144101,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/massivenoisegrey"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -144258,7 +144258,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/massivedev"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -144415,7 +144415,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/massivedevred"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -144572,7 +144572,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/wallhacklarge"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -144729,7 +144729,7 @@
 										"Wide"	"68"
 										"Tall"	"66"
 										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/spray_placeholder"
+										"Image"	"logos/jh/settings/sprays/golly"
 										"ScaleImage"	"1"
 									}
 									"Bar"
@@ -145306,7 +145306,7 @@
 											"Wide"	"44"
 											"Tall"	"44"
 											"MouseInputEnabled"	"0"
-											"Image"	"logos/jh/settings/spray_placeholder"
+											"Image"	"logos/jh/settings/sprays/default_1"
 											"ScaleImage"	"1"
 										}
 										"Edge"
@@ -145458,7 +145458,7 @@
 											"Wide"	"44"
 											"Tall"	"44"
 											"MouseInputEnabled"	"0"
-											"Image"	"logos/jh/settings/spray_placeholder"
+											"Image"	"logos/jh/settings/sprays/default_2"
 											"ScaleImage"	"1"
 										}
 										"Edge"
@@ -145610,7 +145610,7 @@
 											"Wide"	"44"
 											"Tall"	"44"
 											"MouseInputEnabled"	"0"
-											"Image"	"logos/jh/settings/spray_placeholder"
+											"Image"	"logos/jh/settings/sprays/default_3"
 											"ScaleImage"	"1"
 										}
 										"Edge"
@@ -146432,7 +146432,7 @@
 											"Wide"	"44"
 											"Tall"	"44"
 											"MouseInputEnabled"	"0"
-											"Image"	"logos/jh/settings/spray_placeholder"
+											"Image"	"logos/jh/settings/sprays/wood"
 											"ScaleImage"	"1"
 										}
 										"Edge"
@@ -146566,7 +146566,7 @@
 											"Wide"	"44"
 											"Tall"	"44"
 											"MouseInputEnabled"	"0"
-											"Image"	"logos/jh/settings/spray_placeholder"
+											"Image"	"logos/jh/settings/sprays/woodfb"
 											"ScaleImage"	"1"
 										}
 										"Edge"
@@ -146700,7 +146700,7 @@
 											"Wide"	"44"
 											"Tall"	"44"
 											"MouseInputEnabled"	"0"
-											"Image"	"logos/jh/settings/spray_placeholder"
+											"Image"	"logos/jh/settings/sprays/woodl"
 											"ScaleImage"	"1"
 										}
 										"Edge"
@@ -146834,7 +146834,7 @@
 											"Wide"	"44"
 											"Tall"	"44"
 											"MouseInputEnabled"	"0"
-											"Image"	"logos/jh/settings/spray_placeholder"
+											"Image"	"logos/jh/settings/sprays/massivewood"
 											"ScaleImage"	"1"
 										}
 										"Edge"
@@ -146968,7 +146968,7 @@
 											"Wide"	"44"
 											"Tall"	"44"
 											"MouseInputEnabled"	"0"
-											"Image"	"logos/jh/settings/spray_placeholder"
+											"Image"	"logos/jh/settings/sprays/massivewoodl"
 											"ScaleImage"	"1"
 										}
 										"Edge"
@@ -147102,7 +147102,7 @@
 											"Wide"	"44"
 											"Tall"	"44"
 											"MouseInputEnabled"	"0"
-											"Image"	"logos/jh/settings/spray_placeholder"
+											"Image"	"logos/jh/settings/sprays/concrete"
 											"ScaleImage"	"1"
 										}
 										"Edge"
@@ -147236,7 +147236,7 @@
 											"Wide"	"44"
 											"Tall"	"44"
 											"MouseInputEnabled"	"0"
-											"Image"	"logos/jh/settings/spray_placeholder"
+											"Image"	"logos/jh/settings/sprays/massiveconcrete"
 											"ScaleImage"	"1"
 										}
 										"Edge"
@@ -147370,7 +147370,7 @@
 											"Wide"	"44"
 											"Tall"	"44"
 											"MouseInputEnabled"	"0"
-											"Image"	"logos/jh/settings/spray_placeholder"
+											"Image"	"logos/jh/settings/sprays/massiveconcretefb"
 											"ScaleImage"	"1"
 										}
 										"Edge"
@@ -147504,7 +147504,7 @@
 											"Wide"	"44"
 											"Tall"	"44"
 											"MouseInputEnabled"	"0"
-											"Image"	"logos/jh/settings/spray_placeholder"
+											"Image"	"logos/jh/settings/sprays/noise"
 											"ScaleImage"	"1"
 										}
 										"Edge"
@@ -147638,7 +147638,7 @@
 											"Wide"	"44"
 											"Tall"	"44"
 											"MouseInputEnabled"	"0"
-											"Image"	"logos/jh/settings/spray_placeholder"
+											"Image"	"logos/jh/settings/sprays/noisegrey"
 											"ScaleImage"	"1"
 										}
 										"Edge"
@@ -147772,7 +147772,7 @@
 											"Wide"	"44"
 											"Tall"	"44"
 											"MouseInputEnabled"	"0"
-											"Image"	"logos/jh/settings/spray_placeholder"
+											"Image"	"logos/jh/settings/sprays/massivenoise"
 											"ScaleImage"	"1"
 										}
 										"Edge"
@@ -147906,7 +147906,7 @@
 											"Wide"	"44"
 											"Tall"	"44"
 											"MouseInputEnabled"	"0"
-											"Image"	"logos/jh/settings/spray_placeholder"
+											"Image"	"logos/jh/settings/sprays/massivenoisegrey"
 											"ScaleImage"	"1"
 										}
 										"Edge"
@@ -148040,7 +148040,7 @@
 											"Wide"	"44"
 											"Tall"	"44"
 											"MouseInputEnabled"	"0"
-											"Image"	"logos/jh/settings/spray_placeholder"
+											"Image"	"logos/jh/settings/sprays/massivedev"
 											"ScaleImage"	"1"
 										}
 										"Edge"
@@ -148174,7 +148174,7 @@
 											"Wide"	"44"
 											"Tall"	"44"
 											"MouseInputEnabled"	"0"
-											"Image"	"logos/jh/settings/spray_placeholder"
+											"Image"	"logos/jh/settings/sprays/massivedevred"
 											"ScaleImage"	"1"
 										}
 										"Edge"
@@ -148308,7 +148308,7 @@
 											"Wide"	"44"
 											"Tall"	"44"
 											"MouseInputEnabled"	"0"
-											"Image"	"logos/jh/settings/spray_placeholder"
+											"Image"	"logos/jh/settings/sprays/wallhacklarge"
 											"ScaleImage"	"1"
 										}
 										"Edge"
@@ -148442,7 +148442,7 @@
 											"Wide"	"44"
 											"Tall"	"44"
 											"MouseInputEnabled"	"0"
-											"Image"	"logos/jh/settings/spray_placeholder"
+											"Image"	"logos/jh/settings/sprays/golly"
 											"ScaleImage"	"1"
 										}
 										"Edge"

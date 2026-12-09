@@ -1,0 +1,4 @@
+"patch"
+{
+	"include" "materials/hud/obj_circle_blue_orig.vmt"
+}

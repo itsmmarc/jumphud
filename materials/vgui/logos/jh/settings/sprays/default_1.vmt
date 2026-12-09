@@ -1,0 +1,7 @@
+// HUD Settings menu: the Primary Spray's Default (hud/obj_circle_blue) thumbnail on the Sprays page. UnlitGeneric, since
+// LightmappedGeneric draws black in vgui. Uses the texture, not the decal material, which the pick overrides.
+"UnlitGeneric"
+{
+	"$basetexture" "HUD/obj_circle_blue"
+	"$translucent" "1"
+}

@@ -1,0 +1,31 @@
+/////////////////////////////////////////////////////////////////////////////////////
+// TEMPUS WEAPON SPRAY 2 (secondary): the Tempus spray plugin's decal for /spray with the secondary weapon.
+// A patch material: jh_tspray2.txt (HUD Settings > Sprays) logs the "include" of the picked spray,
+// so the spray's own shader is used (LightmappedGeneric, or UnlitGeneric for the FB ones).
+// Empty means toolshint_default.vmt, the game's original material.
+//
+// LINUX CUSTOMIZATION - Weapon Spray 2
+// uncomment (remove the '//' from the start of the line) the spray you want to use
+/////////////////////////////////////////////////////////////////////////////////////
+#base ../../../cfg/jumphud/jh_tspray2.txt
+#base toolshint_default.vmt
+
+"patch"
+{
+	// "include" "materials/Wood.vmt"
+	// "include" "materials/WoodFB.vmt"
+	// "include" "materials/WoodL.vmt"
+	// "include" "materials/massiveWood.vmt"
+	// "include" "materials/massiveWoodL.vmt"
+	// "include" "materials/concrete.vmt"
+	// "include" "materials/massiveConcrete.vmt"
+	// "include" "materials/massiveConcreteFB.vmt"
+	// "include" "materials/noise.vmt"
+	// "include" "materials/noiseGrey.vmt"
+	// "include" "materials/massiveNoise.vmt"
+	// "include" "materials/massiveNoiseGrey.vmt"
+	// "include" "materials/massiveDev.vmt"
+	// "include" "materials/massiveDevRed.vmt"
+	// "include" "materials/wallhacklarge.vmt"
+	// "include" "materials/golly.vmt"
+}

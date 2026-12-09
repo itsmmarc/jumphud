@@ -1,0 +1,6 @@
+// The game's original vgui/achievements/tf_soldier_crouch_rocket_jump.vmt (tf2_misc_dir.vpk), the default for Tempus weapon spray 3
+// (the original has a backslash after "vgui": loaded through the patch include, that broke the path, so it has a forward slash here)
+"UnlitGeneric"
+{
+	"$baseTexture" "vgui/achievements/tf_soldier_crouch_rocket_jump"
+}

@@ -92,8 +92,11 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
   popover with a Default item (the slot's own decal, `tempusSprayDefaults`), then 16 image tiles, 4 a row, sharing one
   pinned Selected layer like the colour grid. Picking a spray logs the thumbnail's `Image`. The tile names use the 8 font
   (`Menu_Tag`), which fits massiveConcreteFB on one line. The mockup wraps its 9 instead, but two-line names would make
-  the popover taller than the list. Thumbnails come from the mockup's `spray-<name>.webp`. The mockup has none yet, so
-  they're a checkerboard (`spray_placeholder`).
+  the popover taller than the list. Thumbnails are hand-made VMTs in `materials/vgui/logos/jh/settings/sprays/` (`<name in lower case>.vmt`,
+  `default_<n>.vmt` for a slot's own decal): UnlitGeneric copies of each spray's texture and translucency (untiled),
+  since the LightmappedGeneric decals draw black in vgui. They use the textures, not the decal materials, because
+  the slot materials are overridden by the pick. `spray_image` falls back to the mockup's `spray-<name>.webp`, then
+  the checkerboard (`spray_placeholder`).
 - **Commands** (the mockup's CommandField) are buttons in the scheme's `Default` font, which the Mono Font setting
   sets. Clicking one runs `echo <command>; showconsole`, so the player can copy it from the console. Each has a
   colour control's hover outline. The mockup's are fields to copy from, but on these menus the keyboard never reaches a

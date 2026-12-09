@@ -61,7 +61,6 @@ HIDDEN = {s["id"]: s for s in DATA["hidden"]}
 RESTART_IDS = {s["id"] for p in DATA["pages"] for sec in p["sections"] for g in sec["groups"] for s in g["settings"]
                if "Restart" in s.get("tags", []) + g.get("tags", []) + sec.get("tags", [])}
 SPECS = SA.apply_specs(DATA["monoFonts"], DATA["mainFonts"], DATA["tempusSprayNames"])
-SA.NEW_ALIASES.update(SA.tempus_spray_aliases(DATA["tempusSprayNames"]))
 missing = [i for i in SETTINGS if i not in SPECS]
 assert not missing, f"no entry in settings_aliases.py for {missing}"
 
@@ -448,8 +447,9 @@ def build_row(sid, s, w, y, broken):
     elif s["control"] == "glyphs":
         row, h = glyphs(menu, sid, s["label"], w, y, s["options"], s["default"], font=GLYPH_FONT)
     elif s["control"] == "sprays":
-        names = [DATA["tempusSprayDefaults"][sid] if o == "Default" else o for o in s["options"]]
-        row, h = sprays(menu, sid, s["label"], w, y, s["options"], s["default"], [spray_image(n) for n in names],
+        slot_n = sid[-1]   # tempusSpray<n>: the Default item shows the slot's own decal (sprays/default_<n>)
+        images = [spray_image(f"default_{slot_n}" if o == "Default" else o) for o in s["options"]]
+        row, h = sprays(menu, sid, s["label"], w, y, s["options"], s["default"], images,
                         DATA["tempusSprayDefaults"][sid])
     else:
         raise ValueError(f"{sid}: no control for {s}")
@@ -506,12 +506,16 @@ def write_previews():
 # The Sprays page: spray thumbnails, a group's intro line, and the binds lists (GroupList.svelte's info)
 # ---------------------------------------------------------------------------------------------------------------------
 SPRAY_PLACEHOLDER = IMG + "spray_placeholder"
+SPRAY_VMTS = HUD / "materials/vgui" / IMG / "sprays"
 _spray_previews = {}
 
 
 def spray_image(name):
-    """A spray's thumbnail (SprayThumb.svelte): the mockup's spray-<name>.webp if it has one, else a quiet checkerboard.
-    The mockup has none yet."""
+    """A spray's thumbnail (SprayThumb.svelte): its hand-made preview VMT in logos/jh/settings/sprays/ (an UnlitGeneric
+    copy of the spray's texture, since the LightmappedGeneric decals draw black in vgui; default_<n> for a slot's own
+    decal), else the mockup's spray-<name>.webp if it has one, else a quiet checkerboard."""
+    if (SPRAY_VMTS / f"{name.lower()}.vmt").exists():
+        return f"{IMG}sprays/{name.lower()}"
     slug = f"spray-{name.lower().replace(' ', '-')}"
     if (PREVIEWS / f"{slug}.webp").exists():
         _spray_previews[slug] = name

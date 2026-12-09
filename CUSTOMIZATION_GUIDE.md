@@ -291,6 +291,18 @@ Custom trigger and tools textures don't work on maps that include their own vers
 
 The color applies to the **Spraypaint (change color in hud settings)** bind. The rainbow, red, green and blue spraypaint binds always use their own colors.
 
+## Weapon Sprays
+
+**HUD Settings > Sprays** (if a pick has no effect on Linux, see the [Linux guide](LINUX_CUSTOMIZATION_GUIDE.md))
+
+| Option          | Choices                                  | Default            |
+| --------------- | ---------------------------------------- | ------------------ |
+| Primary Spray   | Default, the sprays in `jh_spraylist`    | Blue Circle        |
+| Secondary Spray | Default, the sprays in `jh_spraylist`    | Tools Hint         |
+| Melee Spray     | Default, the sprays in `jh_spraylist`    | Crouch Rocket Jump |
+
+`/spray` (`sm_spray`) on Tempus servers sprays one of three decals, depending on the weapon you're holding. JumpHUD replaces those materials (`hud/obj_circle_blue`, `tools/toolshint` and `vgui/achievements/tf_soldier_crouch_rocket_jump`) with the sprays you pick. Click **Apply Changes** on the main menu to load them; on servers without `sv_cheats` they apply the next time you start the game. The Melee Spray also changes that achievement's icon in the achievements list, and replacing `tools/toolshint` can cause errors when packing a map in Hammer, like the other tools textures.
+
 ## Demo HSpeedos
 
 **Jump**
