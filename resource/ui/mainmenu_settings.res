@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU, built from the jumphud-svelte mockup (jumphud-svelte de2917b) by tools/build_settings_menu.py.
+// HUD SETTINGS MENU, built from the jumphud-svelte mockup (jumphud-svelte ada1c92) by tools/build_settings_menu.py.
 // Tune values there or in tools/menu_kit.py, or note hand edits before regenerating.
 // Loaded by mainmenuoverride.res after mainmenu_settings_state.res (its logged files). HUD SETTINGS opens it
 // (cl_mainmenu_safemode 1 shows the SafeMode panel).
@@ -1924,7 +1924,7 @@
 							"Tall"	"26"
 							"MouseInputEnabled"	"0"
 							"Font"	"Menu_Item"
-							"LabelText"	"Every setting on every page will go back to its default. You can't undo this. Restart TF2 afterwards to finish."
+							"LabelText"	"Every setting will be reset to default. This cannot be undone"
 							"TextAlignment"	"north-west"
 							"FGColor"	"Button_Panel_Heading"
 							"wrap"	"1"
@@ -136421,7 +136421,7 @@
 										"Tall"	"20"
 										"MouseInputEnabled"	"0"
 										"Font"	"Menu_Item"
-										"LabelText"	"Default (Painted Circle)"
+										"LabelText"	"Default (Blue Circle)"
 										"TextAlignment"	"west"
 										"FGColor"	"Button_Icon"
 										"Use_Proportional_Insets"	"1"
@@ -136456,7 +136456,7 @@
 											"Wide"	"f0"
 											"Tall"	"f0"
 											"Font"	"Menu_Item"
-											"LabelText"	"Default (Painted Circle)"
+											"LabelText"	"Default (Blue Circle)"
 											"TextAlignment"	"west"
 											"Command"	"engine jh_tspray1_default; jh_m_tempusspray1_o0; jh_m_pending_on; jh_m_pop_clear; jh_m_tempusspray1_o_clear; jh_m_tempusspray1_o_log; echo jh_m_tempusspray1_r0; console_unlog; hud_reloadscheme"
 											"ActionSignalLevel"	"9"

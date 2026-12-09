@@ -53,6 +53,8 @@ try {
         // the Sprays page: the sm_spray names and each Weapon Sprays slot's own decal (its Default)
         tempusSprayNames: settings.tempusSprayNames,
         tempusSprayDefaults: settings.tempusSprayDefaults,
+        // settings Reset All and section Resets leave alone (TF2's own cvars and crosshair)
+        noReset: [...settings.noReset],
     };
     writeFileSync(join(here, "mockup_settings.json"), JSON.stringify(out, null, 2) + "\n");
     const count = settings.pages.flatMap((p) => p.sections.flatMap((s) => s.groups.flatMap((g) => g.settings))).length;

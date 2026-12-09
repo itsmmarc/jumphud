@@ -13,7 +13,7 @@ from menu_kit import (settings_block, selected_button, C_HOVER_TEXT, FORCE_HOVER
                       COLOR_BAR_H, COLOR_SWATCH_H, COLOR_TILE_W, COLORS, DROPDOWN_W, GLYPH_CELL, IMG, ITEM, LABEL_X,
                       RIGHT, ROW, SWATCH_W, TAG_PAD, TILE, LogFile, Panel, bordered, box, child, click, fill, grid_lines,
                       hover_image, image, key, key_shadow, key_text, label, lamp_bar, list_dividers, list_item, raised_edge, rounded, spans,
-                      text_width, tracks)
+                      text_width, tracks, wrap_lines)
 
 
 class Menu:
@@ -718,10 +718,11 @@ def text_click(c, text, font, colour, hover_colour):
 def reset_control(menu, name, x, y, text, title, message, reset_command, bw=None):
     """A Reset key (h 20, red on hover) and its confirm dialog (ResetButton.svelte), the dialog right-aligned under it. x, y:
     the key in its parent, which is at menu.origin. Returns (key, its shadow). The dialog is laid out like the mockup's: 8
-    padding, a 14 title, a 10 message (two lines), then Cancel and a lit Reset."""
+    padding, a 14 title, a 10 message (as many lines as it wraps to), then Cancel and a lit Reset."""
     bw = bw or text_width(text, "Medium", 13) + 12 + 2
     dw = 200
-    title_h, msg_h, btn_h = 17, 24, 24     # text lines are 1.2 x their size, like the mockup's
+    lines = wrap_lines(message, dw - 16)
+    title_h, msg_h, btn_h = 17, 12 * lines, 24     # text lines are 1.2 x their size, like the mockup's
     msg_y = 8 + title_h + 4
     btn_y = msg_y + msg_h + 8
     dh = btn_y + btn_h + 8
@@ -746,7 +747,7 @@ def reset_control(menu, name, x, y, text, title, message, reset_command, bw=None
                 rounded(half, btn_h, 9, "Popover"), c, rounded(half, btn_h, 11, "Popover", "None", name="Corners"))
     # the labels are a little taller than the mockup's lines, since a TF2 font's tall is 1.31 x its size
     b.add(label("Title", 8, 7, dw - 16, title_h + 2, 1, title, "Menu_Group", C_TEXT),
-          label("Message", 8, msg_y - 1, dw - 16, msg_h + 2, 1, message, "Menu_Item", C_LABEL, "north-west", wrap=1),
+          label("Message", 8, msg_y - 1, dw - 16, 13 * lines, 1, message, "Menu_Item", C_LABEL, "north-west", wrap=1),
           key_shadow("CancelShadow", 8, btn_y, half, btn_h, 1), key_shadow("ConfirmShadow", 8 + half + 4, btn_y, half, btn_h, 1),
           key("Cancel", 8, btn_y, half, btn_h, 2, "Cancel", f"{menu.popup.name}_clear", font="Menu_Button", kind="button",
               round_bg="Popover"), confirm)
