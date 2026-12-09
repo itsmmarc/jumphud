@@ -1067,7 +1067,7 @@
 							"Tall"	"f0"
 							"Font"	"Menu_Option"
 							"LabelText"	""
-							"Command"	"engine cl_mainmenu_safemode 0; mat_queue_mode -1; gameui_allowescape; jh_m_pop_clear; hud_reloadscheme"
+							"Command"	"engine cl_mainmenu_safemode 0; mat_queue_mode -1; gameui_allowescape; jh_m_pop_clear;"
 							"ActionSignalLevel"	"5"
 							"Sound_Depressed"	"UI/buttonclick.wav"
 							"PaintBackground"	"1"
@@ -15170,6 +15170,7 @@
 												"ZPos"	"12"
 												"Wide"	"f0"
 												"Tall"	"f0"
+												"Visible"	"0"
 												"ProportionalToParent"	"1"
 												"Face"
 												{
@@ -15337,7 +15338,6 @@
 												"ZPos"	"12"
 												"Wide"	"f0"
 												"Tall"	"f0"
-												"Visible"	"0"
 												"ProportionalToParent"	"1"
 												"Face"
 												{

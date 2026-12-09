@@ -2,9 +2,10 @@
 // COLORS SCHEME
 // =========================================================
 "#base"         "../../../cfg/jumphud/jh_tempusbg_scheme.txt"
-// Shadow Style (resource/ui/custom/shadow/): Disabled clears the shadow colours, Blur adds blur to the <Font>_Shadow
+// Shadow Style (resource/ui/custom/shadow/): Disabled clears the shadow colours, Offset takes the blur off the <Font>_Shadow
 // fonts the shadow labels use (tools/shadow_fonts.py). Above colors_scheme.res so its colours win.
 "#base"         "../../../cfg/jumphud/jh_shadow_style.txt"
+"#base"         "ui/custom/shadow/blur.res"     // default: Blur (an empty jh_shadow_style.txt)
 "#base"         "scheme/colors_scheme.res"
 // =========================================================
 // FONTS SCHEME

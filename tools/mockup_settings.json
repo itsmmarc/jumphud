@@ -138,7 +138,7 @@
                     "Offset",
                     "Blur"
                   ],
-                  "default": "Offset",
+                  "default": "Blur",
                   "tags": [
                     "Restart"
                   ]

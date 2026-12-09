@@ -1,7 +1,9 @@
-// The left digit's shadow (Shadows_Container): d_l with the blurred digit texture when the Blur shadow style is on.
-// jh_shadow_style_blur logs the pointer to the picked font's blurred texture (materials/speedo/fonts_blur/, made by
-// tools/speedo_shadow_blur.py); any other style leaves it empty, which keeps d_l's sharp texture.
+// The left digit's shadow (Shadows_Container): d_l with the blurred digit texture, for the default Blur shadow style.
+// The picked font's blurred texture (jh_font_speedo_blur.txt, logged by the font aliases; materials/speedo/fonts_blur/, made by
+// tools/speedo_shadow_blur.py), then the default font's. jh_shadow_style_offset logs the picked font's sharp texture above them.
 "#base"                 "../../../../../cfg/jumphud/jh_shadow_speedo.txt"	// as many ../ as main.vmt's jh_font_speedo.txt line
+"#base"                 "../../../../../cfg/jumphud/jh_font_speedo_blur.txt"
+"#base"                 "../fonts_blur/plexcond.vmt"	// default: IBM Plex Sans Condensed (an empty jh_font_speedo_blur.txt)
 "#base"                 "d_l.vmt"
 
 "UnlitGeneric"

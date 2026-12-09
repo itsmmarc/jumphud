@@ -1,13 +1,14 @@
-"""Keep the shadow fonts in sync with the fonts they copy, and write the blur option's file.
+"""Keep the shadow fonts in sync with the fonts they copy, and write the Blur and Offset options' files.
 
 Shadow labels (the ones coloured Main_Shadow / Main_Shadow_Transparent) use <Font>_Shadow instead of <Font>, so
 the Shadow Style option can blur them without touching the text they sit under. Each <Font>_Shadow is a copy of
 <Font>, placed right after it, in every scheme file that defines <Font>: fonts_scheme.res, font_showcase.res and
 each font_prim_*.res, so a shadow always matches the picked main font.
 
-Blur: jh_shadow_style_blur logs a #base of resource/ui/custom/shadow/blur.res into
-cfg/jumphud/jh_shadow_style.txt, which clientscheme.res #bases. #base merges key by key, so that file only adds
-"blur" "2" to each "1" block and works on top of whichever font option is picked.
+Blur (the default): clientscheme.res #bases resource/ui/custom/shadow/blur.res right below
+cfg/jumphud/jh_shadow_style.txt. #base merges key by key, so that file only adds "blur" "2" to each "1" block and works
+on top of whichever font option is picked. Offset: jh_shadow_style_offset logs a #base of offset.res, the same blocks
+with "blur" "0", into jh_shadow_style.txt, which comes first and so wins.
 
 Run from the HUD root after changing one of the fonts below (in any of those files), or after adding a font to
 FONTS:  python tools/shadow_fonts.py
@@ -27,6 +28,7 @@ TeamName Uber_Spec_10
 SUFFIX = "_Shadow"
 BLUR = "2"
 BLUR_FILE = "resource/ui/custom/shadow/blur.res"
+OFFSET_FILE = "resource/ui/custom/shadow/offset.res"
 SCHEME_FILES = [
     "resource/scheme/fonts_scheme.res",
     "resource/ui/custom/#customization_menu/font_showcase.res",
@@ -85,9 +87,17 @@ def sync(path):
 
 
 def write_blur():
+    write_blur_file(BLUR_FILE, BLUR, [
+        "// Shadow Style: Blur, the default. clientscheme.res #bases this right below cfg/jumphud/jh_shadow_style.txt.",
+        "// Adds blur to the shadow fonts on top of whichever main font is picked. Made by tools/shadow_fonts.py."])
+    write_blur_file(OFFSET_FILE, "0", [
+        "// Shadow Style: Offset. jh_shadow_style_offset #bases this into cfg/jumphud/jh_shadow_style.txt (clientscheme.res),",
+        "// above the default blur.res, so the shadow fonts are sharp again. Made by tools/shadow_fonts.py."])
+
+
+def write_blur_file(path, blur, comment):
     body = [
-        "// Shadow Style: Blur. jh_shadow_style_blur #bases this into cfg/jumphud/jh_shadow_style.txt (clientscheme.res).",
-        "// Adds blur to the shadow fonts on top of whichever main font is picked. Made by tools/shadow_fonts.py.",
+        *comment,
         '"Scheme"',
         "{",
         '    "Fonts"',
@@ -95,9 +105,9 @@ def write_blur():
     ]
     for f in FONTS:
         body += [f'        "{f}{SUFFIX}"', "        {", '            "1"', "            {",
-                 f'                "blur"              "{BLUR}"', "            }", "        }"]
+                 f'                "blur"              "{blur}"', "            }", "        }"]
     body += ["    }", "}", ""]
-    open(BLUR_FILE, "w", encoding="utf-8", newline="").write("\n".join(body))
+    open(path, "w", encoding="utf-8", newline="").write("\n".join(body))
 
 
 def main():

@@ -1,4 +1,4 @@
-// Shadow Style: Blur. jh_shadow_style_blur #bases this into cfg/jumphud/jh_shadow_style.txt (clientscheme.res).
+// Shadow Style: Blur, the default. clientscheme.res #bases this right below cfg/jumphud/jh_shadow_style.txt.
 // Adds blur to the shadow fonts on top of whichever main font is picked. Made by tools/shadow_fonts.py.
 "Scheme"
 {
