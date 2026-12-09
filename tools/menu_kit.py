@@ -171,6 +171,18 @@ def text_width(text, weight, tall):
     return round(font.getlength(text) / 100 * tall * 100 / (ascent + descent))
 
 
+def wrap_lines(text, width, weight="Regular", tall=13):
+    """How many lines text wraps to in a label with "wrap" "1" (word by word), Menu_Item (Regular, 13) by default."""
+    lines, cur = 1, ""
+    for word in text.split():
+        trial = f"{cur} {word}".strip()
+        if cur and text_width(trial, weight, tall) > width:
+            lines, cur = lines + 1, word
+        else:
+            cur = trial
+    return lines
+
+
 def settings_block(name, **keys):
     """Settings for a panel the control makes itself (a CExScrollingEditablePanel's ScrollBar): no ControlName, or TF2
     would make a second one."""

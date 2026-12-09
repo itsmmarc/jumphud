@@ -1,5 +1,5 @@
 {
-  "source": "jumphud-svelte de2917b",
+  "source": "jumphud-svelte ada1c92",
   "repo": "D:/Files/_DEV/jumphud-svelte",
   "pages": [
     {
@@ -1918,8 +1918,28 @@
     "golly"
   ],
   "tempusSprayDefaults": {
-    "tempusSpray1": "Painted Circle",
+    "tempusSpray1": "Blue Circle",
     "tempusSpray2": "Tools Hint",
     "tempusSpray3": "Crouch Rocket Jump"
-  }
+  },
+  "noReset": [
+    "showViewmodels",
+    "minViewmodels",
+    "flipViewmodels",
+    "viewmodelFov",
+    "scoreboardPing",
+    "scoreboardMouse",
+    "playerModel",
+    "closedCaptions",
+    "tfXhairStyle",
+    "tfXhairSize",
+    "tfXhairRed",
+    "tfXhairGreen",
+    "tfXhairBlue",
+    "drawWater",
+    "drawWaterFog",
+    "drawStaticProps",
+    "drawDetailProps",
+    "drawOverlays"
+  ]
 }

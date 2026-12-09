@@ -109,9 +109,9 @@ def real_command(sid, value):
     return spec[value]
 
 
-# Settings Reset All and section Resets leave alone: the viewmodel cvars are the player's own config, so only the
-# viewmodels' Style (jh_trans_vmodels) is reset
-NO_RESET = {"showViewmodels", "minViewmodels", "flipViewmodels", "viewmodelFov"}
+# Settings Reset All and section Resets leave alone (the mockup's noReset): TF2's own cvars and crosshair are the
+# player's config, not the HUD's
+NO_RESET = set(DATA["noReset"])
 
 
 def default_command(sid):
@@ -346,8 +346,7 @@ def chain(name, commands, limit=400):
 
 menu.origin = (0, 0)
 ra_ctl, ra_shadow = reset_control(menu, "ResetAll", reset_x, 8, "Reset All", "Reset all settings?",
-                                  "Every setting on every page will go back to its default. You can't undo this. "
-                                  "Restart TF2 afterwards to finish.", "jh_m_reset_all")
+                                  "Every setting will be reset to default. This cannot be undone!", "jh_m_reset_all")
 header.add(ra_shadow, ra_ctl)
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -554,14 +553,7 @@ LINE = 13                           # a wrapped Menu_Item line: TF2 spaces lines
 
 def text_lines(text, width=TEXT_W):
     """How many lines text wraps to in Menu_Item (Regular, 13), word by word like a label with "wrap" "1"."""
-    lines, cur = 1, ""
-    for word in text.split():
-        trial = f"{cur} {word}".strip()
-        if cur and text_width(trial, "Regular", 13) > width:
-            lines, cur = lines + 1, word
-        else:
-            cur = trial
-    return lines
+    return menu_kit.wrap_lines(text, width)
 
 
 def intro_height(g):
