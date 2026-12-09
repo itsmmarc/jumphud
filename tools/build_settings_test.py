@@ -12,7 +12,7 @@
 # menu_kit.py's constants or this file, so they aren't lost.
 from menu_controls import (Menu, color, cvar_toggle, dropdown, glyphs, grid, linux_stripe, reset_button, segments, slider,
                            tags_row, tiles, toggle)
-from menu_kit import (hover_image, key, key_shadow, write_hover_textures, B_EDGE, B_HEADER, B_LINE_LEFT, B_SECTION_HEAD, C_LABEL,
+from menu_kit import (Panel, settings_block, hover_image, key, key_shadow, write_hover_textures, B_EDGE, B_HEADER, B_LINE_LEFT, B_SECTION_HEAD, C_LABEL,
                       C_MENU, C_SECTION, C_TEXT, HUD, IMG, LogFile, aliases, bordered, box, click, grid_lines, image,
                       label, write_cfg, write_res, write_state)
 
@@ -41,6 +41,9 @@ header.add(image("Face", 0, 0, W, HEADER, 1, IMG + "header"), bordered("Lines", 
            label("Title", 10, 0, 400, HEADER, 2, "Control test bed", "Menu_Group", C_TEXT),
            label("Note", 150, 0, 330, HEADER, 2, "Test files only, except the cvar rows. jh_settest_reset clears them.",
                  "Menu_Option_Small", C_LABEL),
+           # opens the Text fields view (text_fields below)
+           key_shadow("TextTabShadow", W - 24 - 4 - 70, 2, 70, 20, 3),
+           key("TextTab", W - 24 - 4 - 70, 2, 70, 20, 3, "Text fields", None, kind="button", round_bg="Header"),
            key_shadow("CloseShadow", W - 24, 2, 20, 20, 3),
            key("Close", W - 24, 2, 20, 20, 3, "r", "jh_settest_hide; jh_settest_pop_clear", font="Menu_Close",
                kind="danger", round_bg="Header"))
@@ -128,6 +131,97 @@ end_b = rows(sec_b["Body"], COL_A, COL_B, [
 
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# Text fields: TextEntry and RichText variants, to find out in-game what can be selected, copied and typed into on this
+# menu, and which ones take the scroll wheel from a scrolling list. The HUD Settings menu's Sprays page wants commands
+# players can copy; a CExRichText there showed its text but couldn't be copied, and took the list's wheel (user-tested
+# 2026-12-09). A view over both columns, in jh_settest_sec ("text"), with its rows in a CExScrollingEditablePanel like
+# the menu's lists.
+# ---------------------------------------------------------------------------------------------------------------------
+FIELD_X, FIELD_W = 224, W - 224 - 14
+SAMPLE = "bind t +jh_spraypaint_blue"
+LONG = ("sm_spray Wood; sm_spray WoodFB; sm_spray WoodL; sm_spray massiveWood; sm_spray massiveWoodL; "
+        "sm_spray concrete; sm_spray massiveConcrete; sm_spray massiveConcreteFB; sm_spray noise; sm_spray noiseGrey")
+
+
+def text_entry(name, h, **keys):
+    return Panel(name, "TextEntry", FIELD_X, 0, FIELD_W, h, 2, font="Default", PaintBackground=1,
+                 BGColor_Override=C_MENU, FGColor_Override=C_TEXT, **keys)
+
+
+def rich_text(name, h, control="CExRichText", **keys):
+    return Panel(name, control, FIELD_X, 0, FIELD_W, h, 2, font="Default", fgcolor=C_TEXT, PaintBackground=1,
+                 BGColor_Override=C_MENU, **keys)
+
+
+# (title, what to try, field height, field)
+TEXT_ROWS = [
+    ("1. TextEntry, editable", "Click, type, Ctrl+V. Does it take the keyboard on this menu? Its .res sets text: is it "
+     "shown?", 12, text_entry("Field", 12, editable=1, text="text from the res")),
+    ("2. TextEntry, read-only", "editable 0, selectallonfirstfocus 1, and a text key. Shown? Click: selected? Ctrl+C?",
+     12, text_entry("Field", 12, editable=0, selectallonfirstfocus=1, text=SAMPLE)),
+    ("3. CExRichText", "Drag to select, then Ctrl+C, or right-click > Copy. Paste in row 1, chat or Notepad.", 12,
+     rich_text("Field", 12, text=SAMPLE, scrollbar=0)),
+    ("4. RichText (plain vgui)", "Same as 3, in the base control: does copying work here?", 12,
+     rich_text("Field", 12, control="RichText", text=SAMPLE, scrollbar=0)),
+    ("5. CExRichText, double-click", "Double-click a word (selects it, RichText::OnMouseDoublePressed), then Ctrl+C.",
+     12, rich_text("Field", 12, text=SAMPLE, scrollbar=0)),
+    ("6. CExRichText, scroll bar", "Long text with its scroll bar. Wheel over it: does it scroll itself, the list, or "
+     "neither?", 24, rich_text("Field", 24, text=LONG, scrollbar=1)),   # 2 of its 3 lines show, so it scrolls
+    ("7. CExRichText, mouse off", "MouseInputEnabled 0. Wheel over it should scroll the list. Can't be selected.", 12,
+     rich_text("Field", 12, text=SAMPLE, scrollbar=0, MouseInputEnabled=0)),
+    ("8. CExRichText, disabled", "Enabled 0. Selectable? Does the wheel pass through?", 12,
+     rich_text("Field", 12, text=SAMPLE, scrollbar=0, Enabled=0)),
+    ("9. TextEntry, read-only, disabled", "editable 0, Enabled 0. Shown? Selectable? Wheel?", 12,
+     text_entry("Field", 12, editable=0, Enabled=0, text=SAMPLE)),
+    ("10. Label, mouse off", "What the Sprays page uses now: can't be copied, the wheel scrolls the list.", 12,
+     label("Field", FIELD_X, 0, FIELD_W, 12, 2, SAMPLE, "Default", C_TEXT, inset=3, PaintBackground=1,
+           BGColor_Override=C_MENU)),
+]
+
+
+def text_fields():
+    """The Text fields view: a section header (its click goes back to Keys) and the rows in a scrolling list."""
+    view = box("TextFields", 0, HEADER, W, H - HEADER, 5, visible=False, PaintBackground=1, BGColor_Override=C_SECTION)
+    closer = click("Closer", 0, 0, W, SECTION, 2, None, IMG + "section_hover")
+    view.add(image("Head", 0, 0, W, SECTION, 1, IMG + "section"), bordered("Shine", 0, 0, W, SECTION, 3, B_SECTION_HEAD),
+             label("Title", 6, 0, 200, SECTION, 3, "Text fields", "Menu_Section", C_TEXT),
+             label("Hint", 130, 0, W - 160, SECTION, 3, "Scroll with the wheel over each field. Click here to go back.",
+                   "Menu_Option_Small", C_LABEL),
+             label("Arrow", W - 20, 0, 14, SECTION, 4, "6", "Menu_Arrow_Large", "Toggle_Button_Lamp_On", "center"),
+             closer)
+    list_h = H - HEADER - SECTION
+    lst = Panel("List", "CExScrollingEditablePanel", 0, SECTION, W, list_h, 1, PaintBackground=0, restrict_width=0)
+    lst.add(settings_block("ScrollBar", XPos="rs1", YPos=0, Wide=4, Tall="f0", ZPos=1000, ProportionalToParent=1,
+                           nobuttons=1).add(settings_block("Slider", PaintBackgroundType=0,
+                                                           FGColor_Override="Button_Panel_Divider")))
+    content = box("Content", 0, 0, W, 0, 1)
+    del content.keys["YPos"]     # keeps its scroll position through hud_reloadscheme (see build_settings_menu.scroll_panel)
+    y = 6
+    for i, (title, hint, fh, field) in enumerate(TEXT_ROWS):
+        row_h = max(fh, 12) + 30
+        row = box(f"Row{i}", 0, y, W, row_h, 1)
+        field.keys["YPos"] = 4
+        row.add(label("Title", 14, 4, FIELD_X - 20, 13, 1, title, "Menu_Label", C_TEXT),
+                label("Hint", 14, 18, W - 28, 13, 1, hint, "Menu_Item", C_LABEL),
+                bordered("Edge", FIELD_X - 1, 3, FIELD_W + 2, fh + 2, 1, "Menu_Tag"), field)
+        # the hint is under the field, so the row's whole width is the title and field's
+        row.children[1].keys["YPos"] = 4 + fh + 4
+        content.add(row)
+        y += row_h + 6
+    # room below the rows, so the list scrolls even with every row on screen
+    content.add(label("End", 14, y, W - 28, 13, 1, "End of the list: the rest is room to scroll.", "Menu_Item",
+                      C_LABEL))
+    content.keys["Tall"] = max(y + 200, list_h + 100)
+    lst.add(content)
+    view.add(lst)
+    frame.add(view)
+    return view, closer
+
+
+text_view, text_closer = text_fields()
+
+
 def section_state(open_parts, closed_parts):
     """The changes that show one set of sections open and the other closed, against the defaults."""
     changes = []
@@ -141,6 +235,12 @@ def section_state(open_parts, closed_parts):
 open_keys = sections.value("jh_settest_sec_keys", [])
 open_pickers = sections.value("jh_settest_sec_pickers", section_state([sec_b], [sec_a]))
 close_all = sections.value("jh_settest_sec_none", section_state([], [sec_a, sec_b]))
+open_text = sections.value("jh_settest_sec_text", [(text_view, "Visible", 1)])
+for k in header.children:
+    if k.name == "TextTab":
+        next(c for c in k.children if c.name == "Click").keys["Command"] = \
+            f"engine {open_text}; jh_settest_pop_clear; jh_reload_keepmenu"
+text_closer.keys["Command"] = f"engine {open_keys}; jh_settest_pop_clear; jh_reload_keepmenu"
 for parts, opens in ((sec_a, open_keys), (sec_b, open_pickers)):
     parts["Opener"].keys["Command"] = f"engine {opens}; jh_settest_pop_clear; jh_reload_keepmenu"
     parts["Closer"].keys["Command"] = f"engine {close_all}; jh_settest_pop_clear; jh_reload_keepmenu"

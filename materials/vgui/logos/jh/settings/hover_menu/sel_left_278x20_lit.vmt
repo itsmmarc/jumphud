@@ -1,0 +1,10 @@
+// HUD Settings menu (made by tools/menu_kit.py): a selected option 278 x 20 units (left lamp): lit. Scaled.
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/settings/hover_menu/sel_left_278x20_lit"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

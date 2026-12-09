@@ -28,9 +28,10 @@ class Menu:
     def alias(self, *parts):
         return "_".join([self.prefix, *parts]).lower()
 
-    def popover(self, name, x, y, w, h, opens):
+    def popover(self, name, x, y, w, h, opens, ctl_h=20):
         """A popover's Box at (x, y) in the frame, over a full-size Catch that closes it without flashing, with the
-        mockup's soft shadow under it. opens: the control's Open layer. Returns (Box, open alias)."""
+        mockup's soft shadow under it. opens: the control's Open layer. ctl_h: the control's height (the HUD Settings
+        menu opens a popover above it if it won't fit below). Returns (Box, open alias)."""
         pop = box(f"Pop_{name}", 0, 0, "f0", "f0", 50, visible=False, ProportionalToParent=1)
         pop.add(click("Catch", 0, 0, "f0", "f0", 0, f"{self.popup.name}_clear", pressed=False, ProportionalToParent=1))
         # 0 3 8 black 50%: 8 units bigger all round, 3 lower
@@ -69,6 +70,22 @@ def _label(text, w, y=0, h=ROW, z=11):
     return label("Label", LABEL_X, y, w - LABEL_X, h, z, text, "Menu_Label", C_LABEL)
 
 
+NOTE_ROW = 2 * ROW   # a row with a note (SettingRow.svelte: h-48)
+
+
+def _labels(text, w, note=None, z=11):
+    """A row's label, or with a note (a line for what a tag can't say) the label and the note under it: the mockup's
+    11 label, a 2 gap and the 9 note, centred in the 48-tall row as one block (14 + 2 + 12, from 10 down)."""
+    if not note:
+        return [_label(text, w, z=z)]
+    return [label("Label", LABEL_X, 10, w - LABEL_X, 14, z, text, "Menu_Label", C_LABEL),
+            label("Note", LABEL_X, 26, w - LABEL_X, 12, z, note, "Menu_Note", C_LABEL)]
+
+
+def _row_hover(w, x, cy, glow, h):
+    return hover_image("row", (w, x, cy, glow) + ((h,) if h != ROW else ()))
+
+
 # A checkbox is drawn from font glyphs (make_menu_font.py), so the logged and cvar ones look the same: a cvar one is
 # CvarToggleCheckButtons, which can only colour text by their cvar. Every layer is a glyph in a box-sized cell, so they
 # all line up (an image and a glyph can land a pixel apart). All are below the row's click, whose hover image draws the
@@ -98,18 +115,21 @@ def _check_on(x, y):
                     for i, (n, g, c) in enumerate(CHECK_ON)])
 
 
-def toggle(menu, name, text, w, y, default=False, log=None):
+def toggle(menu, name, text, w, y, default=False, log=None, note=None):
     """A logged toggle: the whole row clicks, the checkbox is on the right. Two click areas, one shown while it's off
-    (turns it on) and one while it's on, so no state script is needed."""
+    (turns it on) and one while it's on, so no state script is needed. note: a second line under the label (the row
+    is NOTE_ROW tall)."""
     log = log or LogFile(menu.alias(name))
-    row = box(name, 0, y, w, ROW, 1)
+    h = NOTE_ROW if note else ROW
+    cy = (h - CHECK) // 2
+    row = box(name, 0, y, w, h, 1)
     x = w - RIGHT - CHECK
-    check_on = _check_on(x, 5)
+    check_on = _check_on(x, cy)
     # Hovering lights the row and rings the checkbox; the ticked one's image keeps its glow
-    turn_on = click("Click_On", 0, 0, w, ROW, 10, None, hover_image("row", (w, x, 5, False)), visible=not default)
-    turn_off = click("Click_Off", 0, 0, w, ROW, 10, None, hover_image("row", (w, x, 5, True)), visible=default)
-    check_off = _check_off(x, 5)
-    row.add(turn_on, turn_off, _label(text, w), check_off, check_on)
+    turn_on = click("Click_On", 0, 0, w, h, 10, None, _row_hover(w, x, cy, False, h), visible=not default)
+    turn_off = click("Click_Off", 0, 0, w, h, 10, None, _row_hover(w, x, cy, True, h), visible=default)
+    check_off = _check_off(x, cy)
+    row.add(turn_on, turn_off, *_labels(text, w, note), check_off, check_on)
     on = [(check_on, "Visible", 1), (check_off, "Visible", 0), (turn_on, "Visible", 0), (turn_off, "Visible", 1)]
     off = [(check_on, "Visible", 0), (check_off, "Visible", 1), (turn_on, "Visible", 1), (turn_off, "Visible", 0)]
     on_alias = log.value(menu.alias(name, "on"), [] if default else on)
@@ -118,15 +138,17 @@ def toggle(menu, name, text, w, y, default=False, log=None):
     turn_off.keys["Command"] = f"engine {menu.act(name, False, off_alias)}; jh_reload_keepmenu"
     check_on.keys["Visible"] = int(default)
     check_off.keys["Visible"] = int(not default)
-    return row, ROW
+    return row, h
 
 
-def cvar_toggle(menu, name, text, w, y, cvar):
+def cvar_toggle(menu, name, text, w, y, cvar, note=None):
     """A cvar toggle. It has the logged checkbox's layers, but each one that changes is a CvarToggleCheckButton, which
     draws its glyph as text coloured by whether the cvar is on, so it always shows the real value. They're right-aligned
     in a panel the size of their glyph's cell, which clips off their own check boxes. The row's click just toggles
-    the cvar, so it doesn't need a reload."""
-    row = box(name, 0, y, w, ROW, 1)
+    the cvar, so it doesn't need a reload. note: a second line under the label (the row is NOTE_ROW tall)."""
+    h = NOTE_ROW if note else ROW
+    cy = (h - CHECK) // 2
+    row = box(name, 0, y, w, h, 1)
     x = w - RIGHT - CHECK
 
     def layer(lname, z, glyph, font, size, off, on):
@@ -142,21 +164,21 @@ def cvar_toggle(menu, name, text, w, y, cvar):
                      selectedFgColor_override=on, depressedFgColor_override=on)
 
     # a layer is drawn in one state's colour and see-through in the other
-    off = box("Check_Off", x, 5, CHECK, CHECK, 3, MouseInputEnabled=0)
+    off = box("Check_Off", x, cy, CHECK, CHECK, 3, MouseInputEnabled=0)
     off.add(*[layer(n, i + 1, g, "Menu_Check", CHECK, c, "Blank") for i, (n, g, c) in enumerate(CHECK_OFF[:2])])
-    top = box("Check_On", x, 5, CHECK, CHECK, 4, MouseInputEnabled=0)
+    top = box("Check_On", x, cy, CHECK, CHECK, 4, MouseInputEnabled=0)
     top.add(*[layer(n, i + 1, g, "Menu_Check", CHECK, "Blank", c) for i, (n, g, c) in enumerate(CHECK_ON[:5])],
             layer("Ring", 6, "c", "Menu_Check", CHECK, C_CONTROL, C_EDGE),
             layer("Tick", 7, "a", "Menu_Check", CHECK, "Blank", C_LIT_TEXT))
     # below the box: snapped to whole pixels, the glow's rings land a pixel right of and below the box's, so above it
     # they'd lighten its ring's right and bottom lines
-    glow = box("Check_Glow", x - 4, 1, CHECK + 8, CHECK + 8, 2, MouseInputEnabled=0)
+    glow = box("Check_Glow", x - 4, cy - 4, CHECK + 8, CHECK + 8, 2, MouseInputEnabled=0)
     glow.add(*[layer(n, i + 1, g, "Menu_Check_Glow", CHECK + 8, "Blank", c)
                for i, (n, g, c) in enumerate(CHECK_GLOW)])
     # One click for both states, so its hover image has no glow: a ticked box loses its glow while hovered
-    row.add(click("Click", 0, 0, w, ROW, 10, f"toggle {cvar}", hover_image("row", (w, x, 5, False)), reload=False),
-            _label(text, w), off, top, glow)
-    return row, ROW
+    row.add(click("Click", 0, 0, w, h, 10, f"toggle {cvar}", _row_hover(w, x, cy, False, h), reload=False),
+            *_labels(text, w, note), off, top, glow)
+    return row, h
 
 
 def _radio(menu, log, name, options, default, places):
@@ -570,6 +592,81 @@ def glyphs(menu, name, text, w, y, options, default, font="Crosshair_Size_18", c
         log.value(menu.alias(name, f"o{i}"), [] if i == d else
                   [(value, "LabelText", g), (sel, "Pin_To_Sibling", f"Cell{i}"), (sel_glyph, "LabelText", g)])
     return row, ROW
+
+
+SPRAY_SWATCH = 44                    # a spray picker's thumbnail control (SettingRow.svelte's size-44)
+SPRAY_TILE_W, SPRAY_IMG_H, SPRAY_BAR_H = 68, 66, 16   # a spray tile: its image (the frame covers 1 all round) and name
+SPRAY_COLUMNS = 4
+
+
+def spray_picker_size(count):
+    """A spray picker's popover (width, height): the Default item, the Sprays heading and line, then count tiles."""
+    th = SPRAY_IMG_H + SPRAY_BAR_H
+    rows = -(-count // SPRAY_COLUMNS)
+    return (SPRAY_COLUMNS * SPRAY_TILE_W + (SPRAY_COLUMNS - 1) * 2 + 6,
+            3 + ITEM + 16 + 3 + rows * th + (rows - 1) * 2 + 3)
+
+
+def sprays(menu, name, text, w, y, options, default, images, default_text):
+    """A spray picker (the mockup's "sprays" control): a 44-unit thumbnail of the pick, two rows tall, and a popover with
+    a Default item (the slot's own decal, named default_text, with its thumbnail) and then the sprays as image tiles, 4 a
+    row, like the colour picker. options[0] is "Default"; images[i]: option i's thumbnail. One Selected layer is pinned
+    to the picked tile, and picking logs the thumbnail's image, so the row shows the pick.
+    The tile names are in the 8 font (Menu_Tag), the size that fits the longest (massiveConcreteFB) on one line in a
+    tile: the mockup wraps its 9, but two-line names would make the popover taller than the list."""
+    assert options[0] == "Default"
+    log = LogFile(menu.alias(name))
+    h = NOTE_ROW
+    sw = SPRAY_SWATCH
+    x = w - RIGHT - sw
+    row = box(name, 0, y, w, h, 1)
+    ctl = box("Control", x, 2, sw, sw, 2)
+    d = options.index(default)
+    thumb = image("Thumb", 0, 0, sw, sw, 3, images[d])
+    opened = box("Open", 0, 0, sw, sw, 12, visible=False, MouseInputEnabled=0)
+    opened.add(bordered("Edge", 0, 0, sw, sw, 1, B_SWATCH_OPEN), rounded(sw, sw, 2, "Section", "Lamp"))
+    ctl.add(thumb, bordered("Edge", 0, 0, sw, sw, 6, B_SWATCH), rounded(sw, sw, 7, "Section", "Control"), opened)
+    # 1 unit bigger all round, so its hover outline is outside the control (like a colour control's)
+    c = click("Click", x - 1, 1, sw + 2, sw + 2, 10, None, hover_image("outline", (sw + 2, sw + 2)), pressed=False)
+    row.add(_label(text, w, h=h, z=1), ctl, c)
+    bw, bh = spray_picker_size(len(options) - 1)
+    ox, oy = menu.origin
+    b, open_alias = menu.popover(name, ox + x + sw - bw, oy + y + 2 + sw + 2, bw, bh, opened, ctl_h=sw + 2)
+    acts = [menu.act(name, o, menu.alias(name, f"o{i}"), close=True) for i, o in enumerate(options)]
+    rp = menu.repick(name, acts, d)
+    cmds = [f"{a}; {rp['pick'][i]}" if rp else a for i, a in enumerate(acts)]
+    c.keys["Command"] = f"engine {open_alias}; {rp['open']}; jh_reload_keepmenu" if rp else         f"engine {open_alias}; jh_reload_keepmenu"
+    # Default: a list item like a colour picker's, with the slot's decal as its swatch
+    item = list_item("Item_Default", 3, 3, bw - 6, ITEM, 1, f"Default ({default_text})", cmds[0], selected=d == 0,
+                     inset=22, first=True, close=f"{menu.popup.name}_clear")
+    _repick(child(item, "On"), child(item, "Click"))
+    item.add(box("Swatch", 5, 4, 12, 12, 5, MouseInputEnabled=0).add(
+        image("Look", 0, 0, 12, 12, 1, images[0]), bordered("Edge", 0, 0, 12, 12, 3, B_SWATCH_SMALL)))
+    line_y = 3 + ITEM + 16
+    b.add(item, label("Heading", 5, line_y - 16, bw - 10, 16, 1, "Sprays", "Menu_Option", C_LABEL, "south-west"),
+          bordered("Line", 3, line_y, bw - 6, 2, 1, B_LINE_TOP))
+    th = SPRAY_IMG_H + SPRAY_BAR_H
+    for i, option in enumerate(options[1:], 1):
+        k = i - 1
+        tx, ty = 3 + (k % SPRAY_COLUMNS) * (SPRAY_TILE_W + 2), line_y + 3 + (k // SPRAY_COLUMNS) * (th + 2)
+        t, _, _ = _tile(f"Tile{i}", tx, ty, SPRAY_TILE_W, th, 1, option, "Menu_Tag", SPRAY_BAR_H, "Popover", cmds[i],
+                        False, image("Image", 0, 0, SPRAY_TILE_W, SPRAY_IMG_H, 1, images[i]))
+        t.children = [p for p in t.children if p.name != "On"]  # one Selected layer is shared instead
+        b.add(t)
+    # the selected tile (like _color_grid's): clicking it picks that spray again, or closes the picker
+    sel = box("Selected", 0, 0, SPRAY_TILE_W, th, 5, visible=d != 0, MouseInputEnabled=1,
+              Pin_To_Sibling=f"Tile{d or 1}", Pin_Corner_To_Sibling="PIN_TOPLEFT", Pin_To_Sibling_Corner="PIN_TOPLEFT")
+    name_bar = selected_button("Name", 0, 0, SPRAY_TILE_W, th, 5, options[d or 1], "Menu_Tag", "bottom_edge",
+                               command=rp["again"] if rp else f"{menu.popup.name}_clear", bar=(SPRAY_IMG_H, SPRAY_BAR_H))
+    sel.add(name_bar, bordered("Frame", 0, 0, SPRAY_TILE_W, th, 6, B_TILE_ON),
+            rounded(SPRAY_TILE_W, th, 7, "Popover", "Lamp_Edge"))
+    b.add(sel)
+    for i, option in enumerate(options):
+        changes = [(thumb, "Image", images[i]), (sel, "Visible", int(i != 0)), (child(item, "On"), "Visible", int(i == 0))]
+        if i:
+            changes += [(sel, "Pin_To_Sibling", f"Tile{i}"), (name_bar.text, "LabelText", option)]
+        log.value(menu.alias(name, f"o{i}"), [] if i == d else changes)
+    return row, h
 
 
 RESTART_GLYPH = "R"   # JH Menu Glyphs' circular arrow (make_menu_font.py), in Menu_Restart

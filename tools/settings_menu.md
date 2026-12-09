@@ -84,6 +84,24 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
   the list. The default fonts (`settings_aliases.DEFAULT_FONTS`, IBM Plex Sans Condensed and IBM Plex Mono) run
   `jh_font_prim_default` / `jh_font_mono_default`, which empty the font files: the Plex files are the fallbacks
   `#base`d after each logged font file (clientscheme, sourcescheme, the speedo `main.vmt` files, the alignment files).
+- **Notes.** A setting with the mockup's `note` gets a 48-tall row: the label, then the note in `Menu_Note` (9) under
+  it, centred as one block, with the checkbox centred too (`menu_controls._labels`). Its hover image is made at that
+  height (`hover_image("row", (..., 48))`). So far the builder only builds notes on toggles, and stops on any other
+  kind.
+- **Spray pickers** (the mockup's `sprays` control, `menu_controls.sprays`): a 44-unit thumbnail, two rows tall, and a
+  popover with a Default item (the slot's own decal, `tempusSprayDefaults`), then 16 image tiles, 4 a row, sharing one
+  pinned Selected layer like the colour grid. Picking a spray logs the thumbnail's `Image`. The tile names use the 8 font
+  (`Menu_Tag`), which fits massiveConcreteFB on one line. The mockup wraps its 9 instead, but two-line names would make
+  the popover taller than the list. Thumbnails come from the mockup's `spray-<name>.webp`. The mockup has none yet, so
+  they're a checkerboard (`spray_placeholder`).
+- **Commands** (the mockup's CommandField) are buttons in the scheme's `Default` font, which the Mono Font setting
+  sets. Clicking one runs `echo <command>; showconsole`, so the player can copy it from the console. Each has a
+  colour control's hover outline. The mockup's are fields to copy from, but on these menus the keyboard never reaches a
+  text panel, and the copyable panels take the list's scroll wheel (the test bed's Text fields, user-tested
+  2026-12-09, results in `settings_test_bed.md`). The alias check skips `+jh_` names, since those are binds the
+  buttons print.
+- **Group intro and info.** A group's `intro` is a wrapped label above its settings. Its `info` (`sprayBinds`,
+  `tempusSprayBinds`) is a block after them (`INFO` in the builder). A section can have only info (Spray Binds).
 - **Speedo swatches** show their owner's dynamic colours: each dynamic colour's file also recolours those stripes.
 - **Reset All** runs `jh_customization_reset`, then every setting's default command (cvars included), then clears every
   `jh_m_*` file. A section's Reset runs its HUD preset, its settings' defaults, and clears their files.

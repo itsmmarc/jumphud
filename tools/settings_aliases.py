@@ -69,7 +69,18 @@ def slot(cls, n, options):
     return {o: f"jh_slot{n}_{cls}_select_{SPEEDO_KEYS[o]}" for o in options}
 
 
-def apply_specs(mono_fonts, main_fonts):
+def tempus_spray_key(name):
+    """A Tempus spray's alias suffix: its sm_spray name in lower case (jh_tspray1_massiveconcretefb)."""
+    return name.lower()
+
+
+def tempus_spray(n, names):
+    """NEW: a Weapon Sprays slot (the Tempus plugin's decal n). Each spray logs its name to jh_tspray<n>.txt and Default
+    clears it, but nothing reads the file yet: the decal VMTs that would #base it aren't in the HUD."""
+    return {"Default": f"jh_tspray{n}_default", **{s: f"jh_tspray{n}_{tempus_spray_key(s)}" for s in names}}
+
+
+def apply_specs(mono_fonts, main_fonts, spray_names=()):
     soldier = ["None", "Horizontal Speedo", "Vertical Speedo", "Absolute Speedo", "Heighto"]
     demo = soldier[:4]
     S = {
@@ -91,8 +102,6 @@ def apply_specs(mono_fonts, main_fonts):
         "pipeFlash": color("jh_color_pipetimer_flsh_"),
         "damageColor": color("jh_damage_i_", Default="jh_damage_i_default", Rainbow="jh_damage_i_rainbow",
                              Disabled="jh_damage_i_none"),
-        "spraySize": choices(SIZES, ["jh_sprayp_size_small", "jh_sprayp_size_default", "jh_sprayp_size_large"]),
-        "sprayColor": color("jh_color_sprayp_"),
         "tempusPosition": choices(["Top Left", "Top Right", "Middle Left", "Middle Right", "Bottom Left", "Bottom Right"],
                                   [f"jh_tempus_sidepanel_{p}" for p in ("tl", "tr", "ml", "def", "bl", "br")]),
         "tempusBackground": toggle("jh_tempusbg_enable", "jh_tempusbg_disable"),
@@ -132,6 +141,10 @@ def apply_specs(mono_fonts, main_fonts):
         "minViewmodels": cvar("tf_use_min_viewmodels"),
         "flipViewmodels": cvar("cl_flipviewmodels"),
         "viewmodelFov": cvar("viewmodel_fov"),
+        # ------------------------------------------------------------------ Sprays
+        # The mockup dropped Spraypaint's Color: each +jh_spraypaint_<colour> bind has its own (the Spray Binds list)
+        "spraySize": choices(SIZES, ["jh_sprayp_size_small", "jh_sprayp_size_default", "jh_sprayp_size_large"]),
+        **{f"tempusSpray{n}": tempus_spray(n, spray_names) for n in range(1, 4)},
         # ------------------------------------------------------------------ Speedos
         **{f"soldier{n}": slot("s", n, soldier) for n in range(1, 5)},
         **{f"demoman{n}": slot("d", n, demo) for n in range(1, 4)},
@@ -201,6 +214,17 @@ NEW_ALIASES = {
     **{f"jh_rainbow_{k}": f"new:jh_rainbow_{k}:on" for k in
        ("s_h", "s_v", "s_a", "heighto", "d_h", "d_v", "d_a", "b_h", "b_v")},
 }
+
+
+
+def tempus_spray_aliases(names):
+    """NEW_ALIASES for the Weapon Sprays slots (tempus_spray), from the mockup's tempusSprayNames."""
+    out = {}
+    for n in range(1, 4):
+        out[f"jh_tspray{n}_default"] = f"clear:jh_tspray{n}"
+        out.update({f"jh_tspray{n}_{tempus_spray_key(s)}": f"new:jh_tspray{n}:{s}" for s in names})
+    return out
+
 
 # Tiles' images: the mockup's previews (src/lib/assets/previews/<id>-<option>.webp), made into textures by the builder.
 # object-contain ones are fitted inside the tile on the menu's surface colour, like the mockup's.

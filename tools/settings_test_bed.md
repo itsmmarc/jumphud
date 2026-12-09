@@ -78,6 +78,24 @@ Before regenerating, diff the generated `.res` against git, because the user may
   - `simulate_logs.py <cfg> <res> <merged.res> <alias>...` plays aliases and merges their logs, for example `jh_settest_sec_pickers` to open Pickers.
 - **Other tools:** `alias_families.py` lists the existing `cfg/customization` alias families. `settings_map.md` maps every setting to its alias and log file.
 
+## Text fields
+
+The **Text fields** key in the header (or `jh_settest_sec_text`) opens a view over both columns: ten TextEntry, RichText and label variants in a `CExScrollingEditablePanel`, like the menu's lists (`TEXT_ROWS` in `build_settings_test.py`). Each row says what to try: selecting, Ctrl+C, right-click > Copy, typing and pasting into row 1, and whether the scroll wheel over the field still scrolls the list. Clicking its section header goes back to Keys. It's there to settle whether the HUD Settings menu's commands can be copied (the Sprays page). Try it on the main menu and on the pause menu in a server. Their input may differ.
+
+Results (user-tested 2026-12-09, the same on the main menu and the pause menu in a server):
+
+1. TextEntry, editable: typing doesn't work, but right-click > Paste does.
+2. TextEntry, read-only: its right-click menu has only Copy. It's empty, since a TextEntry ignores `text` (`TextEntry::ApplySettings`).
+3. CExRichText: can't drag to select, and has no right-click menu.
+4. Plain RichText: copying works by selecting the whole field, then right-click > Copy. Ctrl+C doesn't work.
+5. CExRichText, double-click: no mouse or keyboard input works.
+6. CExRichText with a scroll bar: the wheel scrolls its text, not the list.
+7. CExRichText, mouse off: shown, and the list scrolls over it.
+8. CExRichText, disabled: stops the list scrolling, and can't be selected or copied.
+9. TextEntry, read-only, disabled: shown (empty), not selectable, and the list scrolls over it.
+
+The keyboard never reaches these panels on either menu. The HUD Settings menu's commands use a button instead, which prints the command to the console and opens it (`build_settings_menu.command_field`).
+
 ## How a control works
 
 **State is logged `#base` files.** A click runs `engine <alias>; jh_reload_keepmenu`. The alias:

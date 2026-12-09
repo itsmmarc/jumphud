@@ -30,9 +30,9 @@ from pathlib import Path
 import menu_controls
 import menu_kit
 import settings_aliases as SA
-from menu_controls import (Menu, _label, color_picker, color_row, cvar_toggle, dropdown, glyphs, grid, linux_stripe,
-                           picker_size, reset_control, segments, slider, tiles, toggle)
-from menu_kit import (B_EDGE, B_HEADER, B_LINE_LEFT, B_LIT_RAISED, B_POPOVER_SHADOW, B_RAISED, B_SECTION_HEAD, C_DANGER,
+from menu_controls import (NOTE_ROW, Menu, _label, color_picker, color_row, cvar_toggle, dropdown, glyphs, grid,
+                           linux_stripe, picker_size, reset_control, segments, slider, sprays, tiles, toggle)
+from menu_kit import (B_EDGE, B_SWATCH_SMALL, B_HEADER, B_LINE_LEFT, B_LIT_RAISED, B_POPOVER_SHADOW, B_RAISED, B_SECTION_HEAD, C_DANGER,
                       C_EDGE, C_LABEL, C_LAMP, C_MENU, C_POPOVER, C_SECTION, C_SELECTED, C_TEXT, COLORS, HUD, IMG, LAMP,
                       LABEL_X, RIGHT, ROW, SWATCH_W, TAG_PAD, LogFile, Panel, aliases, bordered, box, child, click, fill, grid_lines,
                       hover_image, image, key, key_shadow, label, raised_edge, settings_block, text_width, write_cfg,
@@ -60,7 +60,8 @@ HIDDEN = {s["id"]: s for s in DATA["hidden"]}
 # jh_m_restart, which shows "Restart game to apply all changes" until the game restarts (jh_setup.cfg clears it).
 RESTART_IDS = {s["id"] for p in DATA["pages"] for sec in p["sections"] for g in sec["groups"] for s in g["settings"]
                if "Restart" in s.get("tags", []) + g.get("tags", []) + sec.get("tags", [])}
-SPECS = SA.apply_specs(DATA["monoFonts"], DATA["mainFonts"])
+SPECS = SA.apply_specs(DATA["monoFonts"], DATA["mainFonts"], DATA["tempusSprayNames"])
+SA.NEW_ALIASES.update(SA.tempus_spray_aliases(DATA["tempusSprayNames"]))
 missing = [i for i in SETTINGS if i not in SPECS]
 assert not missing, f"no entry in settings_aliases.py for {missing}"
 
@@ -80,8 +81,11 @@ SHORT_MAX = 18
 _shorts = {}
 
 
+SHORT_NAMES = {"tempusSprays": "tsprays"}   # jh_m_view_sprays_tempussprays was over the limit
+
+
 def short(name):
-    s = name.lower()
+    s = SHORT_NAMES.get(name, name).lower()
     for a, b in ABBREV:
         if len(s) <= SHORT_MAX:
             break
@@ -168,27 +172,28 @@ class SettingsMenu(Menu):
         self.page.add(pop)
         return pop, b
 
-    def place(self, pop, alias, x, y, w, h, opens):
-        """The alias that opens pop for a control whose popover Box goes at (x, y), opens: its Open layer."""
+    def place(self, pop, alias, x, y, w, h, opens, ctl_h=20):
+        """The alias that opens pop for a control whose popover Box goes at (x, y), opens: its Open layer. ctl_h: the
+        control's height (with the gap under it), the units above y."""
         top, bottom = self.section
         # PopoverMenu.svelte: down, unless that goes past the end of its section or the menu's bottom (scrolled to the
-        # top); up only if it fits in its section. The control is the 20 units above y.
-        if y + h > min(bottom, LIST_H) and (y - 20) - top >= h:
-            y = y - 20 - h
+        # top); up only if it fits in its section. The control is the ctl_h units above y.
+        if y + h > min(bottom, LIST_H) and (y - ctl_h) - top >= h:
+            y = y - ctl_h - h
         # The Content clips it, and can't grow while it's open (TF2 kept scrolling as far as the grown height after it
         # closed, tested in-game), so past the Content's end it opens up if it fits above its control, or else sits at
         # the end
         if y + h + 3 > self.content_h:
-            y = y - 20 - h if y - 20 - h >= 0 else self.content_h - h - 3
+            y = y - ctl_h - h if y - ctl_h - h >= 0 else self.content_h - h - 3
         changes = [(pop, "Visible", 1), (pop, "XPos", x - 8), (pop, "YPos", y - 5), (opens, "Visible", 1),
                    (self.page_catch, "Visible", 1), (frame_catch, "Visible", 1)]
         return self.popup.value(alias, changes)
 
-    def popover(self, name, x, y, w, h, opens):
+    def popover(self, name, x, y, w, h, opens, ctl_h=20):
         if self.page is None:
             return super().popover(name, x, y, w, h, opens)
         pop, b = self.new_popover(name, w, h)
-        return b, self.place(pop, self.alias("open", name), x, y, w, h, opens)
+        return b, self.place(pop, self.alias("open", name), x, y, w, h, opens, ctl_h)
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -263,6 +268,8 @@ header.add(label("Version", reset_x - 8 - 40, 0, 40, HEADER, 3, VERSION, "Menu_T
            key("Close", close_x, 8, 20, 20, 3, "r",
                f"{CLOSE_MENU}; {popup.name}_clear", font="Menu_Close",
                kind="danger", round_bg="Header"))
+# Close only closes: no reload (hand-tuned in the .res, 2026-12-09; key() would add one)
+child(child(header, "Close"), "Click").keys["Command"] = f"engine {CLOSE_MENU}; {popup.name}_clear;"
 frame.add(header)
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -340,7 +347,7 @@ header.add(ra_shadow, ra_ctl)
 # ---------------------------------------------------------------------------------------------------------------------
 # Pages and sections
 # ---------------------------------------------------------------------------------------------------------------------
-CONTROL_ROWS = {"buttons", "grid", "tiles", "dropdown", "fonts", "glyphs"}
+CONTROL_ROWS = {"buttons", "grid", "tiles", "dropdown", "fonts", "glyphs", "sprays"}
 
 
 def font_scheme_name(font):
@@ -413,11 +420,13 @@ def build_row(sid, s, w, y, broken):
     """One setting's row. Returns (row, height)."""
     spec = SPECS[sid]
     kind = s["type"]
+    # a note (a second line under the label) is only built for toggles so far
+    assert not s.get("note") or kind == "toggle", f"{sid}: a note on a {kind} row isn't built yet"
     if kind == "toggle":
         if spec.get("kind") == "cvar":
-            row, h = cvar_toggle(menu, sid, s["label"], w, y, spec["cvar"])
+            row, h = cvar_toggle(menu, sid, s["label"], w, y, spec["cvar"], note=s.get("note"))
         else:
-            row, h = toggle(menu, sid, s["label"], w, y, default=s["default"])
+            row, h = toggle(menu, sid, s["label"], w, y, default=s["default"], note=s.get("note"))
     elif kind == "slider":
         row, h = slider(menu, sid, s["label"], w, y, spec["cvar"], s["min"], s["max"])
     elif kind in ("color", "speedoColor"):
@@ -438,13 +447,17 @@ def build_row(sid, s, w, y, broken):
                           groups=s.get("optionGroups"), keys=SA.FONT_KEYS)
     elif s["control"] == "glyphs":
         row, h = glyphs(menu, sid, s["label"], w, y, s["options"], s["default"], font=GLYPH_FONT)
+    elif s["control"] == "sprays":
+        names = [DATA["tempusSprayDefaults"][sid] if o == "Default" else o for o in s["options"]]
+        row, h = sprays(menu, sid, s["label"], w, y, s["options"], s["default"], [spray_image(n) for n in names],
+                        DATA["tempusSprayDefaults"][sid])
     else:
         raise ValueError(f"{sid}: no control for {s}")
     if s.get("tags"):
         lbl = next((c for c in row.children if c.name == "Label"), None)
         if lbl is not None:
-            tags_at(row, LABEL_X + text_width(s["label"], "Regular", 14), lbl.keys["YPos"], 20 if s.get("control") == "grid" else ROW,
-                    s["tags"], z=12)
+            tags_at(row, LABEL_X + text_width(s["label"], "Regular", 14), lbl.keys["YPos"], lbl.keys["Tall"], s["tags"],
+                    z=12)
     if broken:
         stripe = linux_stripe()
         stripe.keys["Tall"] = h
@@ -489,6 +502,149 @@ def write_previews():
                 folder="logos/jh/settings/previews", compress=True)
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# The Sprays page: spray thumbnails, a group's intro line, and the binds lists (GroupList.svelte's info)
+# ---------------------------------------------------------------------------------------------------------------------
+SPRAY_PLACEHOLDER = IMG + "spray_placeholder"
+_spray_previews = {}
+
+
+def spray_image(name):
+    """A spray's thumbnail (SprayThumb.svelte): the mockup's spray-<name>.webp if it has one, else a quiet checkerboard.
+    The mockup has none yet."""
+    slug = f"spray-{name.lower().replace(' ', '-')}"
+    if (PREVIEWS / f"{slug}.webp").exists():
+        _spray_previews[slug] = name
+        return f"logos/jh/settings/previews/{slug.replace('-', '_')}"
+    return SPRAY_PLACEHOLDER
+
+
+def write_spray_textures():
+    """The checkerboard (bg-dev-bg squares on bg-dev-surface, as they show), and any spray thumbnails, square."""
+    from PIL import Image
+    dark, light = (31, 32, 27, 255), (42, 43, 36, 255)
+    rows = [[dark if (x // 8 + y // 8) % 2 == 0 else light for x in range(64)] for y in range(64)]
+    texture("spray_placeholder", 64, 64, rows, "HUD Settings menu: a spray with no thumbnail yet, a checkerboard "
+            "(made by tools/build_settings_menu.py). Scaled.")
+    for slug, name in _spray_previews.items():
+        src = Image.open(PREVIEWS / f"{slug}.webp").convert("RGBA")
+        side = min(src.size)
+        img = src.crop(((src.width - side) // 2, (src.height - side) // 2, (src.width + side) // 2,
+                        (src.height + side) // 2)).resize((128, 128), Image.LANCZOS)
+        px = img.load()
+        texture(slug.replace("-", "_"), 128, 128, [[px[x, y] for x in range(128)] for y in range(128)],
+                f"HUD Settings menu: the {name} spray's thumbnail (made by tools/build_settings_menu.py from the mockup's "
+                f"previews). DXT1.", folder="logos/jh/settings/previews", compress=True)
+
+
+TEXT_W = LIST_W - LABEL_X - RIGHT   # text indented like the settings (pl-14 pr-6)
+LINE = 13                           # a wrapped Menu_Item line: TF2 spaces lines by the font's tall
+
+
+def text_lines(text, width=TEXT_W):
+    """How many lines text wraps to in Menu_Item (Regular, 13), word by word like a label with "wrap" "1"."""
+    lines, cur = 1, ""
+    for word in text.split():
+        trial = f"{cur} {word}".strip()
+        if cur and text_width(trial, "Regular", 13) > width:
+            lines, cur = lines + 1, word
+        else:
+            cur = trial
+    return lines
+
+
+def intro_height(g):
+    """A group's intro line (GroupList.svelte: pt-2, the text, pb-4)."""
+    return 2 + text_lines(g["intro"]) * LINE + 4 if g.get("intro") else 0
+
+
+def wrapped(name, x, y, w, text, colour=C_LABEL):
+    return label(name, x, y, w, text_lines(text, w) * LINE, 1, text, "Menu_Item", colour, "north-west", wrap=1)
+
+
+CONSOLE_HINT = "Click one to show it in the console, where you can copy it."
+
+
+def command_field(name, x, y, w, command):
+    """A command (CommandField.svelte), 12 tall, in the scheme's Default font, which the Mono Font setting sets
+    (resource/ui/custom/fonts/font_mono_cs_*.res), so it's in the HUD's mono font like the mockup's.
+    The mockup's is a field to copy from, but the keyboard never reaches a text panel on these menus, so Ctrl+C can't
+    work, and the copyable ones take the list's scroll wheel or can only be copied awkwardly (the test bed's Text fields,
+    user-tested 2026-12-09, tools/settings_test_bed.md). So clicking it prints the command to the console and opens
+    the console, where it can be copied. Its click is 1 unit bigger all round, with a colour control's hover outline.
+    A button passes the wheel on to its parent, so the list still scrolls over it."""
+    field = box(name, x - 1, y - 1, w + 2, 14, 2)
+    return field.add(label("Text", 1, 1, w, 12, 1, command, "Default", C_TEXT, inset=3, PaintBackground=1,
+                           BGColor_Override=C_MENU),
+                     bordered("Edge", 1, 1, w, 12, 2, "Menu_Tag"),
+                     click("Click", 0, 0, w + 2, 14, 3, f"echo {command}; showconsole",
+                           hover_image("outline", (w + 2, 14)), reload=False))
+
+
+def swatch_box(name, x, y, size, look):
+    """A small outlined square: a colour (or the rainbow) or a spray's thumbnail."""
+    sw = box(name, x, y, size, size, 1, MouseInputEnabled=0)
+    if look == "Rainbow":
+        sw.add(image("Look", 0, 0, size, size, 1, IMG + "rainbow"))
+    elif look in COLORS:
+        sw.add(fill("Look", 0, 0, size, size, 1, f"m0re{look}"))
+    else:
+        sw.add(image("Look", 0, 0, size, size, 1, look))
+    return sw.add(bordered("Edge", 0, 0, size, size, 3, B_SWATCH_SMALL))
+
+
+def spray_binds(y):
+    """SprayBinds.svelte: every +jh_spraypaint_<colour> bind (rainbow first, like jh_spraylist.cfg), 2 columns, each
+    with its colour, under an example bind. Returns (panel, height)."""
+    p = box("SprayBinds", 0, y, LIST_W, 0, 1)
+    yy = 2
+    text = f"Bind a key to one of the following. {CONSOLE_HINT}"
+    p.add(wrapped("Text", LABEL_X, yy, TEXT_W, text))
+    yy += text_lines(text) * LINE + 4
+    p.add(label("Example", LABEL_X, yy, 70, LINE, 1, "For example:", "Menu_Item", C_LABEL),
+          command_field("ExampleCmd", LABEL_X + 72, yy, TEXT_W - 72, "bind t +jh_spraypaint_blue"))
+    yy += LINE + 4
+    col_w = (TEXT_W - 2) // 2
+    looks = ["Rainbow", *COLORS]
+    for i, look in enumerate(looks):
+        cx, cy = LABEL_X + (i % 2) * (col_w + 2), yy + (i // 2) * (12 + 2)
+        p.add(swatch_box(f"Swatch_{look}", cx, cy, 12, look),
+              command_field(f"Cmd_{look}", cx + 15, cy, col_w - 15, f"+jh_spraypaint_{look.lower()}"))
+    rows = -(-len(looks) // 2)
+    yy += rows * 12 + (rows - 1) * 2
+    p.keys["Tall"] = yy
+    return p, yy
+
+
+def tempus_spray_binds(y):
+    """TempusSprayBinds.svelte: an sm_spray bind for each spray in jh_spraylist.cfg, 2 columns, each under its 44
+    thumbnail and name. Returns (panel, height)."""
+    p = box("TempusSprayBinds", 0, y, LIST_W, 0, 1)
+    yy = 2
+    text = f"You can use the following commands to spray surfaces on Tempus servers. {CONSOLE_HINT}"
+    p.add(wrapped("Text", LABEL_X, yy, TEXT_W, text))
+    yy += text_lines(text) * LINE + 4
+    col_w = (TEXT_W - 2) // 2
+    entry_h = 44 + 2 + 12
+    names = DATA["tempusSprayNames"]
+    for i, name in enumerate(names):
+        cx, cy = LABEL_X + (i % 2) * (col_w + 2), yy + (i // 2) * (entry_h + 6)
+        p.add(swatch_box(f"Thumb_{name}", cx, cy, 44, spray_image(name)),
+              label(f"Name_{name}", cx + 48, cy, col_w - 48, 44, 1, name, "Menu_Item", C_TEXT),
+              command_field(f"Cmd_{name}", cx, cy + 46, col_w, f"sm_spray {name}"))
+    rows = -(-len(names) // 2)
+    yy += rows * entry_h + (rows - 1) * 6
+    p.keys["Tall"] = yy
+    return p, yy
+
+
+INFO = {"sprayBinds": spray_binds, "tempusSprayBinds": tempus_spray_binds}
+
+
+def info_height(g):
+    return INFO[g["info"]](0)[1] if g.get("info") else 0
+
+
 def group_heading(body, y, w, title, tags):
     """A group's heading (GroupList.svelte): 24 tall, its text 3 down, with tags."""
     body.add(label(f"Group_{re.sub(r'[^A-Za-z0-9]', '', title)}_{y}", 6, y + 3, w - 12, 21, 1, title, "Menu_Group", C_TEXT))
@@ -504,11 +660,15 @@ def section_height(sec):
     for g in sec["groups"]:
         if g.get("title"):
             y += ROW
+        y += intro_height(g)
         for s in g["settings"]:
             y += {"tiles": ROW + -(-len(s.get("options", [])) // 3) * 72,
-                  "grid": -(-len(s.get("options", [])) // s.get("columns", 2)) * ROW}.get(s.get("control"), None) or (
+                  "grid": -(-len(s.get("options", [])) // s.get("columns", 2)) * ROW,
+                  "sprays": NOTE_ROW}.get(s.get("control"), None) or (
+                NOTE_ROW if s.get("note") else
                 ROW + 10 if s["type"] == "slider" else
                 ROW * 2 if s.get("control") == "buttons" and stacked_buttons(s) else ROW)
+        y += info_height(g)
     return y + 4
 
 
@@ -589,10 +749,17 @@ for page in DATA["pages"]:
             if g.get("title"):
                 group_heading(body, y, LIST_W, g["title"], g.get("tags"))
                 y += ROW
+            if g.get("intro"):
+                body.add(wrapped(f"Intro_{g['id']}", LABEL_X, y + 2, TEXT_W, g["intro"]))
+                y += intro_height(g)
             for s in g["settings"]:
                 broken = bool(sec.get("brokenOnLinux") or g.get("brokenOnLinux") or s.get("brokenOnLinux"))
                 row, h = build_row(s["id"], s, LIST_W, y, broken)
                 body.add(row)
+                y += h
+            if g.get("info"):
+                info, h = INFO[g["info"]](y)
+                body.add(info)
                 y += h
         assert y + 4 == bh, (sec["id"], y + 4, bh)
         cont.add(body)
@@ -738,7 +905,7 @@ for p in walk(safemode):
     if cmd:
         cmd = cmd.replace("jh_reload_keepmenu", RELOAD)
         p.keys["Command"] = cmd
-        used |= set(re.findall(r"(?<![/\w])(jh_\w+)", cmd))
+        used |= set(re.findall(r"(?<![/\w+])(jh_\w+)", cmd))   # not +jh_ binds that a command field prints
 for line in body_lines:
     used |= set(re.findall(r"(?<![/\w])(jh_\w+)", line.split('"', 1)[1]))
 unknown = sorted(u for u in used if u not in defined and not u.startswith("jumphud"))
@@ -760,15 +927,20 @@ def write_fonts():
     show = (HUD / "resource/ui/custom/#customization_menu/font_showcase.res").read_text(encoding="utf-8")
     out = ["        // HUD Settings menu fonts (made by tools/build_settings_menu.py): the font list shows each font in",
            "        // itself, at the list's size (10, so tall 13). Copied from the old menu's Showcase_ fonts."]
-    out += ['        "Menu_Tab_Bold"              // the current page tab (13)',
-            "        {", '            "1"', "            {", '                "name"          "IBM Plex Sans Condensed Bold"',
+    out += ['        "Menu_Tab_Bold"\t// the current page tab (13)',
+            "        {", '            "1"', "            {",
+            '                "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]',
+            '                "name"              "IBM Plex Sans Condensed" [$LINUX]',
             '                "tall"          "17"', '                "weight"        "700"', '                "antialias"     "1"',
             "            }", "        }"]
     for font, key_ in SHOWCASE.items():
         m = re.search(r'"Showcase_%s"\s*\{(.*?)\n        \}' % key_, show, re.S)
         assert m, key_
         block = re.sub(r'("tall"\s+)"\d+"', r'\1"13"', m.group(1), flags=re.I)
-        out += [f'        "{font_scheme_name(font)}"' + f"          // {font}", "        {" + block.rstrip(), "        }"]
+        out += [f'        "{font_scheme_name(font)}"' + f"\t// {font}","        {" + block.rstrip(), "        }"]
+    # laid out like the rest of the file (its formatter): keys at 16, values at 36
+    out = [re.sub(r'^\s*("[^"]+")\s+(".*)$', lambda m: " " * 16 + f"{m.group(1):<20}{m.group(2)}", line)
+           for line in "\n".join(out).splitlines()]
     p = HUD / "resource/scheme/fonts_scheme.res"
     t = p.read_bytes().decode("utf-8")
     nl = "\r\n" if "\r\n" in t else "\n"
@@ -828,6 +1000,7 @@ def write_textures():
 # Write
 # ---------------------------------------------------------------------------------------------------------------------
 write_previews()
+write_spray_textures()
 write_textures()
 write_fonts()
 write_res(HUD / "resource/ui/mainmenu_settings.res", [safemode], [

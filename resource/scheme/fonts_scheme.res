@@ -2104,6 +2104,16 @@
                 "antialias"         "1"
             }
         }
+        "Menu_Note"	// a note under a setting's label (9)
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Regular"
+                "tall"              "12"
+                "weight"            "400"
+                "antialias"         "1"
+            }
+        }
         "Menu_Button"	// a dialog's buttons (11)
         {
             "1"

@@ -1,5 +1,5 @@
 {
-  "source": "jumphud-svelte 0cd8dee (with uncommitted changes)",
+  "source": "jumphud-svelte de2917b",
   "repo": "D:/Files/_DEV/jumphud-svelte",
   "pages": [
     {
@@ -285,34 +285,6 @@
               ]
             },
             {
-              "id": "spraypaint",
-              "title": "Spraypaint",
-              "tags": [
-                "Jump only"
-              ],
-              "settings": [
-                {
-                  "type": "choice",
-                  "control": "buttons",
-                  "id": "spraySize",
-                  "label": "Size",
-                  "options": [
-                    "Small",
-                    "Medium",
-                    "Large"
-                  ],
-                  "default": "Medium",
-                  "brokenOnLinux": true
-                },
-                {
-                  "type": "color",
-                  "id": "sprayColor",
-                  "label": "Color",
-                  "default": "bg-m0re-blue"
-                }
-              ]
-            },
-            {
               "id": "tempus",
               "title": "Tempus Panels",
               "tags": [
@@ -486,266 +458,6 @@
                   "tags": [
                     "Restart"
                   ]
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "world",
-      "title": "World",
-      "sections": [
-        {
-          "id": "shaders",
-          "title": "Shaders",
-          "groups": [
-            {
-              "id": "shaders",
-              "settings": [
-                {
-                  "type": "toggle",
-                  "id": "mirrorWorld",
-                  "label": "Mirror World",
-                  "default": false
-                },
-                {
-                  "type": "choice",
-                  "control": "tiles",
-                  "id": "shader",
-                  "label": "Shader",
-                  "options": [
-                    "None",
-                    "Celshade",
-                    "Oilpaint",
-                    "PSX",
-                    "Fullbright",
-                    "Nightmode",
-                    "Rain",
-                    "Kitsune",
-                    "Red Tint",
-                    "Notebook"
-                  ],
-                  "default": "None"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "textures",
-          "title": "Texture Replacements",
-          "groups": [
-            {
-              "id": "textures",
-              "settings": [
-                {
-                  "type": "choice",
-                  "control": "tiles",
-                  "id": "luxels",
-                  "label": "Luxels",
-                  "options": [
-                    "Default",
-                    "Glass",
-                    "Clear"
-                  ],
-                  "default": "Default",
-                  "tags": [
-                    "Jump only"
-                  ],
-                  "brokenOnLinux": true
-                },
-                {
-                  "type": "choice",
-                  "control": "tiles",
-                  "id": "triggers",
-                  "label": "Triggers",
-                  "options": [
-                    "Default",
-                    "Hex"
-                  ],
-                  "default": "Hex",
-                  "tags": [
-                    "Jump only"
-                  ],
-                  "brokenOnLinux": true
-                },
-                {
-                  "type": "choice",
-                  "control": "tiles",
-                  "id": "tools",
-                  "label": "Tools",
-                  "options": [
-                    "Default",
-                    "Tile"
-                  ],
-                  "default": "Default",
-                  "tags": [
-                    "Jump only"
-                  ],
-                  "brokenOnLinux": true
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "projectiles",
-          "title": "Projectiles",
-          "brokenOnLinux": true,
-          "groups": [
-            {
-              "id": "rockets",
-              "title": "Rockets",
-              "settings": [
-                {
-                  "type": "color",
-                  "id": "rocketColor",
-                  "label": "Color",
-                  "default": "Default",
-                  "extras": [
-                    "Default",
-                    "Rainbow"
-                  ],
-                  "defaultLook": "bg-m0re-grey"
-                },
-                {
-                  "type": "toggle",
-                  "id": "rocketTrails",
-                  "label": "Trails",
-                  "default": true
-                }
-              ]
-            },
-            {
-              "id": "stickies",
-              "title": "Stickies",
-              "settings": [
-                {
-                  "type": "color",
-                  "id": "stickyColor",
-                  "label": "Stickybomb Color",
-                  "default": "Default",
-                  "extras": [
-                    "Default",
-                    "Rainbow"
-                  ],
-                  "defaultLook": "bg-m0re-red"
-                },
-                {
-                  "type": "color",
-                  "id": "stickyTrailColor",
-                  "label": "Sticky Trail Color",
-                  "default": "Default",
-                  "extras": [
-                    "Default",
-                    "Rainbow"
-                  ],
-                  "defaultLook": "bg-m0re-red"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "visibility",
-          "title": "Visibility",
-          "groups": [
-            {
-              "id": "water",
-              "title": "Water",
-              "settings": [
-                {
-                  "type": "toggle",
-                  "id": "drawWater",
-                  "label": "Draw Water",
-                  "default": true
-                },
-                {
-                  "type": "toggle",
-                  "id": "drawWaterFog",
-                  "label": "Draw Water Fog",
-                  "default": true
-                },
-                {
-                  "type": "toggle",
-                  "id": "drawWaterParticles",
-                  "label": "Draw Water Particles",
-                  "default": true,
-                  "brokenOnLinux": true
-                }
-              ]
-            },
-            {
-              "id": "props",
-              "title": "Props",
-              "settings": [
-                {
-                  "type": "toggle",
-                  "id": "drawStaticProps",
-                  "label": "Draw Static Props",
-                  "default": true
-                },
-                {
-                  "type": "toggle",
-                  "id": "drawDetailProps",
-                  "label": "Draw Detail Props",
-                  "default": true
-                },
-                {
-                  "type": "toggle",
-                  "id": "drawOverlays",
-                  "label": "Draw Overlay Fragments",
-                  "default": true
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "viewmodels",
-          "title": "Viewmodels",
-          "groups": [
-            {
-              "id": "viewmodels",
-              "settings": [
-                {
-                  "type": "choice",
-                  "control": "tiles",
-                  "id": "viewmodels",
-                  "label": "Style",
-                  "options": [
-                    "Opaque",
-                    "Transparent"
-                  ],
-                  "default": "Opaque"
-                },
-                {
-                  "type": "toggle",
-                  "id": "showViewmodels",
-                  "label": "Show Viewmodels",
-                  "default": true
-                },
-                {
-                  "type": "toggle",
-                  "id": "minViewmodels",
-                  "label": "Minimal Viewmodels",
-                  "default": false
-                },
-                {
-                  "type": "toggle",
-                  "id": "flipViewmodels",
-                  "label": "Flip Viewmodels",
-                  "default": false
-                },
-                {
-                  "type": "slider",
-                  "id": "viewmodelFov",
-                  "label": "FOV",
-                  "min": 0,
-                  "max": 150,
-                  "default": 54
                 }
               ]
             }
@@ -1610,6 +1322,408 @@
           ]
         }
       ]
+    },
+    {
+      "id": "world",
+      "title": "World",
+      "sections": [
+        {
+          "id": "shaders",
+          "title": "Shaders",
+          "groups": [
+            {
+              "id": "shaders",
+              "settings": [
+                {
+                  "type": "toggle",
+                  "id": "mirrorWorld",
+                  "label": "Mirror World",
+                  "default": false
+                },
+                {
+                  "type": "choice",
+                  "control": "tiles",
+                  "id": "shader",
+                  "label": "Shader",
+                  "options": [
+                    "None",
+                    "Celshade",
+                    "Oilpaint",
+                    "PSX",
+                    "Fullbright",
+                    "Nightmode",
+                    "Rain",
+                    "Kitsune",
+                    "Red Tint",
+                    "Notebook"
+                  ],
+                  "default": "None"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "textures",
+          "title": "Texture Replacements",
+          "groups": [
+            {
+              "id": "textures",
+              "settings": [
+                {
+                  "type": "choice",
+                  "control": "tiles",
+                  "id": "luxels",
+                  "label": "Luxels",
+                  "options": [
+                    "Default",
+                    "Glass",
+                    "Clear"
+                  ],
+                  "default": "Default",
+                  "tags": [
+                    "Jump only"
+                  ],
+                  "brokenOnLinux": true
+                },
+                {
+                  "type": "choice",
+                  "control": "tiles",
+                  "id": "triggers",
+                  "label": "Triggers",
+                  "options": [
+                    "Default",
+                    "Hex"
+                  ],
+                  "default": "Hex",
+                  "tags": [
+                    "Jump only"
+                  ],
+                  "brokenOnLinux": true
+                },
+                {
+                  "type": "choice",
+                  "control": "tiles",
+                  "id": "tools",
+                  "label": "Tools",
+                  "options": [
+                    "Default",
+                    "Tile"
+                  ],
+                  "default": "Default",
+                  "tags": [
+                    "Jump only"
+                  ],
+                  "brokenOnLinux": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "projectiles",
+          "title": "Projectiles",
+          "brokenOnLinux": true,
+          "groups": [
+            {
+              "id": "rockets",
+              "title": "Rockets",
+              "settings": [
+                {
+                  "type": "color",
+                  "id": "rocketColor",
+                  "label": "Color",
+                  "default": "Default",
+                  "extras": [
+                    "Default",
+                    "Rainbow"
+                  ],
+                  "defaultLook": "bg-m0re-grey"
+                },
+                {
+                  "type": "toggle",
+                  "id": "rocketTrails",
+                  "label": "Trails",
+                  "default": true
+                }
+              ]
+            },
+            {
+              "id": "stickies",
+              "title": "Stickies",
+              "settings": [
+                {
+                  "type": "color",
+                  "id": "stickyColor",
+                  "label": "Stickybomb Color",
+                  "default": "Default",
+                  "extras": [
+                    "Default",
+                    "Rainbow"
+                  ],
+                  "defaultLook": "bg-m0re-red"
+                },
+                {
+                  "type": "color",
+                  "id": "stickyTrailColor",
+                  "label": "Sticky Trail Color",
+                  "default": "Default",
+                  "extras": [
+                    "Default",
+                    "Rainbow"
+                  ],
+                  "defaultLook": "bg-m0re-red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "visibility",
+          "title": "Visibility",
+          "groups": [
+            {
+              "id": "water",
+              "title": "Water",
+              "settings": [
+                {
+                  "type": "toggle",
+                  "id": "drawWater",
+                  "label": "Draw Water",
+                  "default": true
+                },
+                {
+                  "type": "toggle",
+                  "id": "drawWaterFog",
+                  "label": "Draw Water Fog",
+                  "default": true
+                },
+                {
+                  "type": "toggle",
+                  "id": "drawWaterParticles",
+                  "label": "Draw Water Particles",
+                  "default": true,
+                  "brokenOnLinux": true
+                }
+              ]
+            },
+            {
+              "id": "props",
+              "title": "Props",
+              "settings": [
+                {
+                  "type": "toggle",
+                  "id": "drawStaticProps",
+                  "label": "Draw Static Props",
+                  "default": true
+                },
+                {
+                  "type": "toggle",
+                  "id": "drawDetailProps",
+                  "label": "Draw Detail Props",
+                  "default": true
+                },
+                {
+                  "type": "toggle",
+                  "id": "drawOverlays",
+                  "label": "Draw Overlay Fragments",
+                  "default": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "viewmodels",
+          "title": "Viewmodels",
+          "groups": [
+            {
+              "id": "viewmodels",
+              "settings": [
+                {
+                  "type": "choice",
+                  "control": "tiles",
+                  "id": "viewmodels",
+                  "label": "Style",
+                  "options": [
+                    "Opaque",
+                    "Transparent"
+                  ],
+                  "default": "Opaque"
+                },
+                {
+                  "type": "toggle",
+                  "id": "showViewmodels",
+                  "label": "Show Viewmodels",
+                  "default": true
+                },
+                {
+                  "type": "toggle",
+                  "id": "minViewmodels",
+                  "label": "Minimal Viewmodels",
+                  "default": false
+                },
+                {
+                  "type": "toggle",
+                  "id": "flipViewmodels",
+                  "label": "Flip Viewmodels",
+                  "default": false,
+                  "note": "Only changes while spectating or not on a server"
+                },
+                {
+                  "type": "slider",
+                  "id": "viewmodelFov",
+                  "label": "FOV",
+                  "min": 0,
+                  "max": 150,
+                  "default": 54
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sprays",
+      "title": "Sprays",
+      "sections": [
+        {
+          "id": "spraypaint",
+          "title": "Spraypaint",
+          "tags": [
+            "Jump only"
+          ],
+          "groups": [
+            {
+              "id": "spraypaint",
+              "settings": [
+                {
+                  "type": "choice",
+                  "control": "buttons",
+                  "id": "spraySize",
+                  "label": "Size",
+                  "options": [
+                    "Small",
+                    "Medium",
+                    "Large"
+                  ],
+                  "default": "Medium",
+                  "brokenOnLinux": true
+                }
+              ],
+              "info": "sprayBinds"
+            }
+          ]
+        },
+        {
+          "id": "tempusSprays",
+          "title": "Weapon Sprays",
+          "tags": [
+            "Jump only"
+          ],
+          "groups": [
+            {
+              "id": "tempusSprays",
+              "intro": "/spray (sm_spray) uses one of these depending on which weapon you're holding",
+              "settings": [
+                {
+                  "type": "choice",
+                  "control": "sprays",
+                  "id": "tempusSpray1",
+                  "label": "Primary Spray",
+                  "options": [
+                    "Default",
+                    "Wood",
+                    "WoodFB",
+                    "WoodL",
+                    "massiveWood",
+                    "massiveWoodL",
+                    "concrete",
+                    "massiveConcrete",
+                    "massiveConcreteFB",
+                    "noise",
+                    "noiseGrey",
+                    "massiveNoise",
+                    "massiveNoiseGrey",
+                    "massiveDev",
+                    "massiveDevRed",
+                    "wallhacklarge",
+                    "golly"
+                  ],
+                  "default": "Default"
+                },
+                {
+                  "type": "choice",
+                  "control": "sprays",
+                  "id": "tempusSpray2",
+                  "label": "Secondary Spray",
+                  "options": [
+                    "Default",
+                    "Wood",
+                    "WoodFB",
+                    "WoodL",
+                    "massiveWood",
+                    "massiveWoodL",
+                    "concrete",
+                    "massiveConcrete",
+                    "massiveConcreteFB",
+                    "noise",
+                    "noiseGrey",
+                    "massiveNoise",
+                    "massiveNoiseGrey",
+                    "massiveDev",
+                    "massiveDevRed",
+                    "wallhacklarge",
+                    "golly"
+                  ],
+                  "default": "Default"
+                },
+                {
+                  "type": "choice",
+                  "control": "sprays",
+                  "id": "tempusSpray3",
+                  "label": "Melee Spray",
+                  "options": [
+                    "Default",
+                    "Wood",
+                    "WoodFB",
+                    "WoodL",
+                    "massiveWood",
+                    "massiveWoodL",
+                    "concrete",
+                    "massiveConcrete",
+                    "massiveConcreteFB",
+                    "noise",
+                    "noiseGrey",
+                    "massiveNoise",
+                    "massiveNoiseGrey",
+                    "massiveDev",
+                    "massiveDevRed",
+                    "wallhacklarge",
+                    "golly"
+                  ],
+                  "default": "Default"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sprayBinds",
+          "title": "Spray Binds",
+          "tags": [
+            "Jump only"
+          ],
+          "groups": [
+            {
+              "id": "sprayBinds",
+              "settings": [],
+              "info": "tempusSprayBinds"
+            }
+          ]
+        }
+      ]
     }
   ],
   "hidden": [
@@ -1784,5 +1898,28 @@
     "bg-m0re-violet",
     "bg-m0re-pink",
     "bg-m0re-magenta"
-  ]
+  ],
+  "tempusSprayNames": [
+    "Wood",
+    "WoodFB",
+    "WoodL",
+    "massiveWood",
+    "massiveWoodL",
+    "concrete",
+    "massiveConcrete",
+    "massiveConcreteFB",
+    "noise",
+    "noiseGrey",
+    "massiveNoise",
+    "massiveNoiseGrey",
+    "massiveDev",
+    "massiveDevRed",
+    "wallhacklarge",
+    "golly"
+  ],
+  "tempusSprayDefaults": {
+    "tempusSpray1": "Painted Circle",
+    "tempusSpray2": "Tools Hint",
+    "tempusSpray3": "Crouch Rocket Jump"
+  }
 }

@@ -277,11 +277,12 @@ def hover_image(kind, size):
     hover face and lamp, see-through elsewhere
     "outline" ((w, h)): a hover outline round a colour control, on a click 1 unit bigger all round, rounded by 3 like
     the mockup's outline round the 2-rounded control, and covering the control's own edge (outline_texture)
-    "row" ((w, check_x, check_y, glow)): a toggle row's hover gradient with its checkbox's hover ring drawn in at
-    (check_x, check_y), see-through inside the ring (row_hover_texture). glow: also the ticked checkbox's glow"""
+    "row" ((w, check_x, check_y, glow[, h])): a toggle row's hover gradient with its checkbox's hover ring drawn in at
+    (check_x, check_y), see-through inside the ring (row_hover_texture). glow: also the ticked checkbox's glow. h: the
+    row's height, if not ROW (a row with a note)"""
     if kind == "row":
-        w, cx, cy, glow = size
-        name = f"row_{w}x{cx}x{cy}" + ("_on" if glow else "")
+        w, cx, cy, glow = size[:4]
+        name = f"row_{w}x{cx}x{cy}" + ("_on" if glow else "") + (f"_h{size[4]}" if size[4:] else "")
     elif kind == "outline":
         name = f"outline_{size[0]}x{size[1]}"
     elif kind == "ring":
@@ -573,15 +574,15 @@ def outline_texture(w_u, h_u):
     return w, h, rows, f"a colour control's hover outline, {w_u} x {h_u} units: 2 units wide, rounded by 3"
 
 
-def row_hover_texture(w_u, cx, cy, glow):
-    """A toggle row's hover image (w_u x ROW units): the row hover gradient (make_menu_textures' row_hover) with the
+def row_hover_texture(w_u, cx, cy, glow, h_u=ROW):
+    """A toggle row's hover image (w_u x h_u units, ROW unless the row has a note): the row hover gradient (make_menu_textures' row_hover) with the
     checkbox's ring in the hover edge colour, about 2 screen pixels wide at 1080p and rounded by 1.5 like the checkbox,
     and clear inside the ring, so the checkbox below shows through. Like the mockup's .menu-row:hover .menu-check. A
     button has one hover image, so the ring is drawn into it; the checkbox's own layers are below the click area.
     glow: the ticked checkbox's soft glow around the ring (check_glow), which the image would otherwise cover."""
     import math
     from make_menu_textures import LAMP as LAMP_RGB
-    w, h = 1024, 64
+    w, h = 1024, 64 if h_u <= ROW else 128   # a row with a note is twice as tall, so its ring stays as sharp
     # TF2 snaps the checkbox's panels to whole pixels, and the ticked one (nested in its glow panel) comes out a pixel
     # narrower than the unticked one. Measured at 1080p with tools/compare_hover.py, a 2 px ring moved half a pixel up
     # and left covers both boxes' own edge lines. (The mockup's ring is 1 px.)
@@ -632,13 +633,13 @@ def row_hover_texture(w_u, cx, cy, glow):
     rows = []
     for py in range(h):
         row = []
-        uy_c = (py + 0.5) * ROW / h
+        uy_c = (py + 0.5) * h_u / h
         for px in range(w):
             ux_c = (px + 0.5) * w_u / w
             ring = grad = 0
             for sy in range(n):
                 for sx in range(n):
-                    d = sdf((px + (sx + 0.5) / n) * w_u / w, (py + (sy + 0.5) / n) * ROW / h)
+                    d = sdf((px + (sx + 0.5) / n) * w_u / w, (py + (sy + 0.5) / n) * h_u / h)
                     if d < -line:
                         continue  # inside the ring: clear
                     if d <= 0:

@@ -50,6 +50,9 @@ try {
         monoFonts: fonts.monoFonts,
         monoFontGroups: fonts.monoFontGroups,
         colors: colors.m0reColors,
+        // the Sprays page: the sm_spray names and each Weapon Sprays slot's own decal (its Default)
+        tempusSprayNames: settings.tempusSprayNames,
+        tempusSprayDefaults: settings.tempusSprayDefaults,
     };
     writeFileSync(join(here, "mockup_settings.json"), JSON.stringify(out, null, 2) + "\n");
     const count = settings.pages.flatMap((p) => p.sections.flatMap((s) => s.groups.flatMap((g) => g.settings))).length;

@@ -1,6 +1,6 @@
 # HUD Settings map
 
-Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte.ts`, as of commit `9aa6c41`) to the HUD alias that sets it and the file it logs to in `tf/cfg/jumphud/`. Used to build the new HUD Settings menu.
+Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte.ts`, as of commit `de2917b`) to the HUD alias that sets it and the file it logs to in `tf/cfg/jumphud/`. Used to build the new HUD Settings menu.
 
 `alias_families.py` in this folder lists every alias family in `cfg/customization/` and the file it logs to, which helps when updating this map. Run it from the HUD root: `python tools/alias_families.py cfg/customization/*.cfg`.
 
@@ -26,8 +26,6 @@ Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte
 | pipeStyle | Disabled, Charge Bar, Separate Bar | `jh_pipetimer_type_{off\|charge\|center}` | `jh_pipetimer_type.txt` | Separate Bar = `center` (`pipetimer_center.res`). An empty file means Disabled, but the default is Charge Bar, which first run and the preset set. |
 | pipeColor / pipeFlash | colours | `jh_color_pipetimer_{main\|flsh}_<color>` | `jh_color_pipetimer_{main\|flash}.txt` | |
 | damageColor | Default, Rainbow, Disabled, colours | `jh_damage_i_{default\|rainbow\|none\|<color>}` | `jh_damageindicator_clr.txt` | Linux |
-| spraySize | Small, Medium, Large | `jh_sprayp_size_{small\|default\|large}` | `jh_spraypaint_size.txt` | Medium → `default` (clears the file). Linux |
-| sprayColor | colours | `jh_color_sprayp_<color>` | `jh_color_spraypaint.txt` | |
 | tempusPosition | 6 positions | `jh_tempus_sidepanel_{tl\|tr\|ml\|mr\|bl\|br}` | `jh_tempus_sidepanel_position.txt` | Middle Right is the default (`def`). |
 | tempusBackground | toggle | `jh_tempusbg_{enable\|disable}` | `jh_tempusbg_scheme.txt`, `jh_tempusbg_panel.txt` | Restart |
 | tempusSpeedoBg | toggle | `jh_tempusspeedobg_{on\|off}` | `jh_tempusspeedobg.txt` | |
@@ -63,8 +61,19 @@ Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte
 | viewmodels | Opaque, Transparent | `jh_trans_vmodels_{off\|on}` | `jh_transparent_viewmodels.txt` | |
 | showViewmodels | toggle | Cvar `r_drawviewmodel` | | |
 | minViewmodels | toggle | Cvar `tf_use_min_viewmodels` | | |
-| flipViewmodels | toggle | Cvar `cl_flipviewmodels` | | |
+| flipViewmodels | toggle | Cvar `cl_flipviewmodels` | | Has a note ("Only changes while spectating or not on a server"): a 48-tall row with a second label in `Menu_Note`. |
 | viewmodelFov | 0–150 | Cvar `viewmodel_fov` | | |
+
+## Sprays page
+
+The page's sections are Spraypaint, Weapon Sprays and Spray Binds. The mockup dropped Spraypaint's Color setting, since each `+jh_spraypaint_<color>` bind has its own colour. The HUD's `jh_color_sprayp_*` aliases and `+jh_spraypaint` are still there. The mockup says `+jh_spraypaint` is being removed, but that hasn't been done.
+
+| Mockup id | Options | Alias | Log file | Notes |
+| --- | --- | --- | --- | --- |
+| spraySize | Small, Medium, Large | `jh_sprayp_size_{small\|default\|large}` | `jh_spraypaint_size.txt` | Medium → `default` (clears the file). Linux |
+| tempusSpray1-3 | Default, the 16 `jh_spraylist.cfg` names | `jh_tspray<n>_{default\|<name in lower case>}` | `jh_tspray<n>.txt` (holds the name) | **NEW**. These are the Tempus plugin's three decals (`decals/painted_circle.vmt`, `tools/toolshint.vmt`, `vgui/achievements/tf_soldier_crouch_rocket_jump.vmt`). The plan is for the HUD to replace those VMTs and have them `#base` the log file, but those VMTs aren't built. `settings_aliases.tempus_spray_aliases`. |
+
+The Spraypaint section's bind list (`SprayBinds`) and the Spray Binds section (`TempusSprayBinds`) have no settings. They're the mockup's group `info` blocks: the commands, as buttons that print them to the console and open it (`build_settings_menu.spray_binds`, `tempus_spray_binds`).
 
 ## Speedos page
 

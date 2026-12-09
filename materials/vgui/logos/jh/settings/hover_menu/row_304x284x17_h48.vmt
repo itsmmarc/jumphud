@@ -1,0 +1,10 @@
+// HUD Settings menu (made by tools/menu_kit.py): a toggle row 304 units wide: the row hover gradient with the checkbox's hover ring at 284,17, clear inside the ring. Scaled.
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/settings/hover_menu/row_304x284x17_h48"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}
