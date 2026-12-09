@@ -99,6 +99,7 @@
                     "proportionaltoparent"          "1"
                     "image"                         "../speedo/time/s_l"
                     "drawcolor"                     "Main_Shadow"
+                    "Alpha"                         "226"	// image panels apply Alpha twice: 226 x 226 / 255 = 200, Main_Shadow_Transparent
                 }
                 "d_r"
                 {
@@ -108,6 +109,7 @@
                     "proportionaltoparent"          "1"
                     "image"                         "../speedo/time/s_r"
                     "drawcolor"                     "Main_Shadow"
+                    "Alpha"                         "226"	// image panels apply Alpha twice: 226 x 226 / 255 = 200, Main_Shadow_Transparent
                 }
             }
         }

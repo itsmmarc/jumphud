@@ -1,6 +1,9 @@
-"speedo_hspeedo_base.res"{
-    "speedos"{
-        "slot_1_container"{
+"speedo_hspeedo_base.res"
+{
+    "speedos"
+    {
+        "slot_1_container"
+        {
             "controlName"                   "EditablePanel"
             "visible"                       "1"
             "enabled"                       "1"
@@ -9,7 +12,6 @@
             "tall"                          "p0.25"
             "ypos"                          "0"	// top
             "proportionaltoparent"          "1"
-            
             "Digits_Container"
             {
                 "controlName"                   "EditablePanel"
@@ -56,6 +58,7 @@
                     "proportionaltoparent"          "1"
                     // d_l"
                     "drawcolor"                     "Main_Shadow"
+                    "Alpha"                         "226"	// image panels apply Alpha twice: 226 x 226 / 255 = 200, Main_Shadow_Transparent
                 }
                 "d_r"
                 {
@@ -65,6 +68,7 @@
                     "proportionaltoparent"          "1"
                     // d_r"
                     "drawcolor"                     "Main_Shadow"
+                    "Alpha"                         "226"	// image panels apply Alpha twice: 226 x 226 / 255 = 200, Main_Shadow_Transparent
                 }
             }
         }
