@@ -312,6 +312,36 @@
             "Top"       { "1" { "color" "Menu_Section_Shine" "offset" "0 0" } }
             "Bottom"    { "1" { "color" "Blank" } }
         }
+        "Menu_Section_Recess"        // a section header recessed like the title bar (--recess): an edge on its left, top and bottom, the highlight inside its top. A 9-slice like Menu_Plate_Frame
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/settings/section_recess"
+            "src_corner_width"          "6"
+            "src_corner_height"         "6"
+            "draw_corner_width"         "2"
+            "draw_corner_height"        "2"
+        }
+        "Menu_Column_Line"           // the line between the list and the preview column: the edge colour, a texel wide (the mockup's border-l). A 9-slice like Menu_Plate_Frame
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/settings/column_line"
+            "src_corner_width"          "6"
+            "src_corner_height"         "6"
+            "draw_corner_width"         "2"
+            "draw_corner_height"        "2"
+        }
+        "Menu_Footer_Frame"          // the footer's edge all round, like the title bar's. A 9-slice like Menu_Plate_Frame
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/settings/footer_frame"
+            "src_corner_width"          "6"
+            "src_corner_height"         "6"
+            "draw_corner_width"         "2"
+            "draw_corner_height"        "2"
+        }
         "Menu_Panels_Shadow"         // the shadow line under image tiles' own panels
         {
             "Left"      { "1" { "color" "Blank" } }

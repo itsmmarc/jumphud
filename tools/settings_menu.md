@@ -119,6 +119,18 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
   Binds thumbnails have theirs built in. A picker's thumbnail has one of each, and the picked spray's log file shows its
   kind's. The Sprays page shows a legend under the preview (`SprayLegend`, moved down under the Linux note on Linux),
   shown by `jh_m_view`.
+- **Section notes** (PreviewColumn.svelte's Info, SpeedoInfo.svelte) sit under the preview, in a `Notes` box that
+  reaches the footer. `jh_m_restart_on` shrinks it to end above the restart notice. Its `Inner` box leaves room for
+  the Linux note with a static `[$LINUX]` key, since a logged value can't carry one. Each note set (Jump, and the
+  Soldier, Demoman and Bars speedo sections) is its own scroll panel, shown by `jh_m_view`. Mirror World's note is
+  inside `Notes_shaders`, which `jh_m_view` shows, and the shader's log shows the note itself (`TILE_EXTRAS`), so it
+  needs both. The headings and values use `Menu_Info_Heading` / `Menu_Info_Value`, written by hand in `fonts_scheme.res`.
+- **Depth** (themes.css, mockup 4f39c73 and a2c55bf): section headings are recessed (`Menu_Section_Recess`: an edge on
+  the left, top and bottom, the shine inside the top), which replaces the line between sections. Soft shadows are
+  scaled strips (`shadow_sink`, `shadow_sink_left`, from `make_menu_textures.soft_edges`): under an open section's
+  heading and along its left, over its rows (`Sink`, `SinkLeft`), under the last section (`Drop`), and along the left of each column's grid. The list
+  has its own 36-unit grid from the right, and the preview column has one under the preview. The footer has an
+  edge all round (`Menu_Footer_Frame`). The heading and footer frames are 9-slices like the title bar's (16 px, 6 px corners drawn 2 units), since border lines are 2 px. The shadow strips' alpha is `1 - (1 - a) ** 2.2` of the mockup's, as TF2 blends in linear light.
 - **The window** is an Inset Well, like the pause menu window (`build_menu_window.py`, whose rim, well and plate
   textures it uses): the header sits on a 3-unit rim, and the lists and preview column are in the well under it, with
   the grid. So the list is 298 wide, not 304.

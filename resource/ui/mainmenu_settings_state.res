@@ -77,7 +77,6 @@
 "#base"         "../../../../cfg/jumphud/jh_m_hitsize.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_hitcolor.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_tfxhairstyle.txt"
-"#base"         "../../../../cfg/jumphud/jh_m_mirrorworld.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_shader.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_luxels.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_triggers.txt"

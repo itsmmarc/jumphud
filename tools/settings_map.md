@@ -43,8 +43,7 @@ Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte
 
 | Mockup id | Options | Alias | Log file | Notes |
 | --- | --- | --- | --- | --- |
-| mirrorWorld | toggle | `jh_mirrorworld_{on\|off}` | `jh_shader_mirrorworld*.txt`, `jh_mirrorworld_state.txt` | |
-| shader | None + 9 | `jh_shader_{celshade\|...\|redtint}`; None → `jh_shader_vis_toggleoff` | `jh_shader.txt`, `jh_shader_visiblity.txt` | **GAP**: the mockup has no separate visibility toggle, so picking a shader has to turn visibility on (it already does) and None has to turn it off. |
+| shader | None, Mirror World + 9 | `jh_shader_{none\|mirrorworld\|celshade\|...\|redtint}` | `jh_shader.txt`, `jh_shader_visiblity.txt` | Mirror World is a tile (mockup e1b7a4f): `jh_shader_mirrorworld` logs `#base shader_mirrorworld.res` into `jh_shader.txt` and runs `jh_mirrorworld_on` (mouse, keys, main menu flip). Every other tile and None run `jh_shader_unmirror` first, which `jh_mirrorworld.cfg` points at `jh_mirrorworld_off` and `jh_mirrorworld_off.cfg` empties (both run at startup through `jh_mirrorworld_config.txt`). None turns visibility off. Each log also sets the pause menu's overlay (`MainMenuOverride > CustomShaderOverlay > SubButton`, in-game only), so every shader shows there; `hudlayout_customization.res` leaves its image and visible to `shader.res`. `jh_shader_mirrorworld.txt` and `jh_shader_mirrorworld_menu.txt` are no longer read. |
 | luxels | Default, Glass, Clear | `jh_luxels_{default\|glass\|glassclear}` | `jh_luxels.txt` | Linux |
 | triggers | Default, Hex | `jh_triggers_{default\|hex}` | `jh_triggers.txt` | Linux |
 | tools | Default, Tile | `jh_toolsblack_*` + `jh_toolswhite_*` | `jh_toolsblack.txt`, `jh_toolswhite.txt` | Linux. **GAP**: needs one alias that sets both. |

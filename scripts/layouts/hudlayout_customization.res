@@ -29,8 +29,7 @@
                 "wide"                  "f0"
                 "tall"                  "480"
                 "scaleimage"            "1"
-                "image"                 "logos/jh/shaders/flipy"
-                "visible"               "0"
+                // image and visible come from resource/ui/shader.res (the active shader), #based after this file
                 "enabled"               "1"
             }
         }

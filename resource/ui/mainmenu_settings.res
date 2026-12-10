@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU, built from the jumphud-svelte mockup (jumphud-svelte e68e827) by tools/build_settings_menu.py.
+// HUD SETTINGS MENU, built from the jumphud-svelte mockup (jumphud-svelte 2617a04) by tools/build_settings_menu.py.
 // Tune values there or in tools/menu_kit.py, or note hand edits before regenerating.
 // Loaded by mainmenuoverride.res after mainmenu_settings_state.res (its logged files). HUD SETTINGS opens it
 // (cl_mainmenu_safemode 1 shows the SafeMode panel).
@@ -115,13 +115,13 @@
 					"XPos"	"3"
 					"YPos"	"42"
 					"ZPos"	"2"
-					"Wide"	"578"
+					"Wide"	"298"
 					"Tall"	"387"
 					"MouseInputEnabled"	"0"
 					"V0"
 					{
 						"ControlName"	"EditablePanel"
-						"XPos"	"0"
+						"XPos"	"6"
 						"YPos"	"0"
 						"ZPos"	"1"
 						"Wide"	"2"
@@ -134,7 +134,7 @@
 					"V1"
 					{
 						"ControlName"	"EditablePanel"
-						"XPos"	"36"
+						"XPos"	"42"
 						"YPos"	"0"
 						"ZPos"	"1"
 						"Wide"	"2"
@@ -147,7 +147,7 @@
 					"V2"
 					{
 						"ControlName"	"EditablePanel"
-						"XPos"	"72"
+						"XPos"	"78"
 						"YPos"	"0"
 						"ZPos"	"1"
 						"Wide"	"2"
@@ -160,7 +160,7 @@
 					"V3"
 					{
 						"ControlName"	"EditablePanel"
-						"XPos"	"108"
+						"XPos"	"114"
 						"YPos"	"0"
 						"ZPos"	"1"
 						"Wide"	"2"
@@ -173,7 +173,7 @@
 					"V4"
 					{
 						"ControlName"	"EditablePanel"
-						"XPos"	"144"
+						"XPos"	"150"
 						"YPos"	"0"
 						"ZPos"	"1"
 						"Wide"	"2"
@@ -186,7 +186,7 @@
 					"V5"
 					{
 						"ControlName"	"EditablePanel"
-						"XPos"	"180"
+						"XPos"	"186"
 						"YPos"	"0"
 						"ZPos"	"1"
 						"Wide"	"2"
@@ -199,7 +199,7 @@
 					"V6"
 					{
 						"ControlName"	"EditablePanel"
-						"XPos"	"216"
+						"XPos"	"222"
 						"YPos"	"0"
 						"ZPos"	"1"
 						"Wide"	"2"
@@ -212,7 +212,7 @@
 					"V7"
 					{
 						"ControlName"	"EditablePanel"
-						"XPos"	"252"
+						"XPos"	"258"
 						"YPos"	"0"
 						"ZPos"	"1"
 						"Wide"	"2"
@@ -225,111 +225,7 @@
 					"V8"
 					{
 						"ControlName"	"EditablePanel"
-						"XPos"	"288"
-						"YPos"	"0"
-						"ZPos"	"1"
-						"Wide"	"2"
-						"Tall"	"387"
-						"MouseInputEnabled"	"0"
-						"PaintBackground"	"0"
-						"PaintBorder"	"1"
-						"border"	"Menu_Grid_Frame_V"
-					}
-					"V9"
-					{
-						"ControlName"	"EditablePanel"
-						"XPos"	"324"
-						"YPos"	"0"
-						"ZPos"	"1"
-						"Wide"	"2"
-						"Tall"	"387"
-						"MouseInputEnabled"	"0"
-						"PaintBackground"	"0"
-						"PaintBorder"	"1"
-						"border"	"Menu_Grid_Frame_V"
-					}
-					"V10"
-					{
-						"ControlName"	"EditablePanel"
-						"XPos"	"360"
-						"YPos"	"0"
-						"ZPos"	"1"
-						"Wide"	"2"
-						"Tall"	"387"
-						"MouseInputEnabled"	"0"
-						"PaintBackground"	"0"
-						"PaintBorder"	"1"
-						"border"	"Menu_Grid_Frame_V"
-					}
-					"V11"
-					{
-						"ControlName"	"EditablePanel"
-						"XPos"	"396"
-						"YPos"	"0"
-						"ZPos"	"1"
-						"Wide"	"2"
-						"Tall"	"387"
-						"MouseInputEnabled"	"0"
-						"PaintBackground"	"0"
-						"PaintBorder"	"1"
-						"border"	"Menu_Grid_Frame_V"
-					}
-					"V12"
-					{
-						"ControlName"	"EditablePanel"
-						"XPos"	"432"
-						"YPos"	"0"
-						"ZPos"	"1"
-						"Wide"	"2"
-						"Tall"	"387"
-						"MouseInputEnabled"	"0"
-						"PaintBackground"	"0"
-						"PaintBorder"	"1"
-						"border"	"Menu_Grid_Frame_V"
-					}
-					"V13"
-					{
-						"ControlName"	"EditablePanel"
-						"XPos"	"468"
-						"YPos"	"0"
-						"ZPos"	"1"
-						"Wide"	"2"
-						"Tall"	"387"
-						"MouseInputEnabled"	"0"
-						"PaintBackground"	"0"
-						"PaintBorder"	"1"
-						"border"	"Menu_Grid_Frame_V"
-					}
-					"V14"
-					{
-						"ControlName"	"EditablePanel"
-						"XPos"	"504"
-						"YPos"	"0"
-						"ZPos"	"1"
-						"Wide"	"2"
-						"Tall"	"387"
-						"MouseInputEnabled"	"0"
-						"PaintBackground"	"0"
-						"PaintBorder"	"1"
-						"border"	"Menu_Grid_Frame_V"
-					}
-					"V15"
-					{
-						"ControlName"	"EditablePanel"
-						"XPos"	"540"
-						"YPos"	"0"
-						"ZPos"	"1"
-						"Wide"	"2"
-						"Tall"	"387"
-						"MouseInputEnabled"	"0"
-						"PaintBackground"	"0"
-						"PaintBorder"	"1"
-						"border"	"Menu_Grid_Frame_V"
-					}
-					"V16"
-					{
-						"ControlName"	"EditablePanel"
-						"XPos"	"576"
+						"XPos"	"294"
 						"YPos"	"0"
 						"ZPos"	"1"
 						"Wide"	"2"
@@ -345,7 +241,7 @@
 						"XPos"	"0"
 						"YPos"	"0"
 						"ZPos"	"1"
-						"Wide"	"578"
+						"Wide"	"298"
 						"Tall"	"2"
 						"MouseInputEnabled"	"0"
 						"PaintBackground"	"0"
@@ -358,7 +254,7 @@
 						"XPos"	"0"
 						"YPos"	"36"
 						"ZPos"	"1"
-						"Wide"	"578"
+						"Wide"	"298"
 						"Tall"	"2"
 						"MouseInputEnabled"	"0"
 						"PaintBackground"	"0"
@@ -371,7 +267,7 @@
 						"XPos"	"0"
 						"YPos"	"72"
 						"ZPos"	"1"
-						"Wide"	"578"
+						"Wide"	"298"
 						"Tall"	"2"
 						"MouseInputEnabled"	"0"
 						"PaintBackground"	"0"
@@ -384,7 +280,7 @@
 						"XPos"	"0"
 						"YPos"	"108"
 						"ZPos"	"1"
-						"Wide"	"578"
+						"Wide"	"298"
 						"Tall"	"2"
 						"MouseInputEnabled"	"0"
 						"PaintBackground"	"0"
@@ -397,7 +293,7 @@
 						"XPos"	"0"
 						"YPos"	"144"
 						"ZPos"	"1"
-						"Wide"	"578"
+						"Wide"	"298"
 						"Tall"	"2"
 						"MouseInputEnabled"	"0"
 						"PaintBackground"	"0"
@@ -410,7 +306,7 @@
 						"XPos"	"0"
 						"YPos"	"180"
 						"ZPos"	"1"
-						"Wide"	"578"
+						"Wide"	"298"
 						"Tall"	"2"
 						"MouseInputEnabled"	"0"
 						"PaintBackground"	"0"
@@ -423,7 +319,7 @@
 						"XPos"	"0"
 						"YPos"	"216"
 						"ZPos"	"1"
-						"Wide"	"578"
+						"Wide"	"298"
 						"Tall"	"2"
 						"MouseInputEnabled"	"0"
 						"PaintBackground"	"0"
@@ -436,7 +332,7 @@
 						"XPos"	"0"
 						"YPos"	"252"
 						"ZPos"	"1"
-						"Wide"	"578"
+						"Wide"	"298"
 						"Tall"	"2"
 						"MouseInputEnabled"	"0"
 						"PaintBackground"	"0"
@@ -449,7 +345,7 @@
 						"XPos"	"0"
 						"YPos"	"288"
 						"ZPos"	"1"
-						"Wide"	"578"
+						"Wide"	"298"
 						"Tall"	"2"
 						"MouseInputEnabled"	"0"
 						"PaintBackground"	"0"
@@ -462,7 +358,7 @@
 						"XPos"	"0"
 						"YPos"	"324"
 						"ZPos"	"1"
-						"Wide"	"578"
+						"Wide"	"298"
 						"Tall"	"2"
 						"MouseInputEnabled"	"0"
 						"PaintBackground"	"0"
@@ -475,13 +371,25 @@
 						"XPos"	"0"
 						"YPos"	"360"
 						"ZPos"	"1"
-						"Wide"	"578"
+						"Wide"	"298"
 						"Tall"	"2"
 						"MouseInputEnabled"	"0"
 						"PaintBackground"	"0"
 						"PaintBorder"	"1"
 						"border"	"Menu_Grid_Frame_H"
 					}
+				}
+				"SinkLeft"
+				{
+					"ControlName"	"ImagePanel"
+					"XPos"	"3"
+					"YPos"	"42"
+					"ZPos"	"3"
+					"Wide"	"4"
+					"Tall"	"387"
+					"MouseInputEnabled"	"0"
+					"Image"	"logos/jh/settings/shadow_sink_left"
+					"ScaleImage"	"1"
 				}
 				"Catch"
 				{
@@ -1094,7 +1002,7 @@
 						"Tall"	"36"
 						"MouseInputEnabled"	"0"
 						"Font"	"Menu_Tag"
-						"LabelText"	"3.0.0"
+						"LabelText"	"v3.0.0"
 						"TextAlignment"	"east"
 						"FGColor"	"Button_Panel_Heading"
 					}
@@ -1438,7 +1346,7 @@
 						"MouseInputEnabled"	"0"
 						"PaintBackground"	"0"
 						"PaintBorder"	"1"
-						"border"	"Menu_Line_Left"
+						"border"	"Menu_Column_Line"
 					}
 					"Preview"
 					{
@@ -1579,6 +1487,1049 @@
 							"FGColor"	"Button_Panel_Heading"
 						}
 					}
+					"Backdrop"
+					{
+						"ControlName"	"EditablePanel"
+						"XPos"	"0"
+						"YPos"	"211"
+						"Wide"	"280"
+						"Tall"	"132"
+						"MouseInputEnabled"	"0"
+						"V0"
+						{
+							"ControlName"	"EditablePanel"
+							"XPos"	"0"
+							"YPos"	"0"
+							"ZPos"	"1"
+							"Wide"	"2"
+							"Tall"	"132"
+							"MouseInputEnabled"	"0"
+							"PaintBackground"	"0"
+							"PaintBorder"	"1"
+							"border"	"Menu_Grid_Frame_V"
+						}
+						"V1"
+						{
+							"ControlName"	"EditablePanel"
+							"XPos"	"36"
+							"YPos"	"0"
+							"ZPos"	"1"
+							"Wide"	"2"
+							"Tall"	"132"
+							"MouseInputEnabled"	"0"
+							"PaintBackground"	"0"
+							"PaintBorder"	"1"
+							"border"	"Menu_Grid_Frame_V"
+						}
+						"V2"
+						{
+							"ControlName"	"EditablePanel"
+							"XPos"	"72"
+							"YPos"	"0"
+							"ZPos"	"1"
+							"Wide"	"2"
+							"Tall"	"132"
+							"MouseInputEnabled"	"0"
+							"PaintBackground"	"0"
+							"PaintBorder"	"1"
+							"border"	"Menu_Grid_Frame_V"
+						}
+						"V3"
+						{
+							"ControlName"	"EditablePanel"
+							"XPos"	"108"
+							"YPos"	"0"
+							"ZPos"	"1"
+							"Wide"	"2"
+							"Tall"	"132"
+							"MouseInputEnabled"	"0"
+							"PaintBackground"	"0"
+							"PaintBorder"	"1"
+							"border"	"Menu_Grid_Frame_V"
+						}
+						"V4"
+						{
+							"ControlName"	"EditablePanel"
+							"XPos"	"144"
+							"YPos"	"0"
+							"ZPos"	"1"
+							"Wide"	"2"
+							"Tall"	"132"
+							"MouseInputEnabled"	"0"
+							"PaintBackground"	"0"
+							"PaintBorder"	"1"
+							"border"	"Menu_Grid_Frame_V"
+						}
+						"V5"
+						{
+							"ControlName"	"EditablePanel"
+							"XPos"	"180"
+							"YPos"	"0"
+							"ZPos"	"1"
+							"Wide"	"2"
+							"Tall"	"132"
+							"MouseInputEnabled"	"0"
+							"PaintBackground"	"0"
+							"PaintBorder"	"1"
+							"border"	"Menu_Grid_Frame_V"
+						}
+						"V6"
+						{
+							"ControlName"	"EditablePanel"
+							"XPos"	"216"
+							"YPos"	"0"
+							"ZPos"	"1"
+							"Wide"	"2"
+							"Tall"	"132"
+							"MouseInputEnabled"	"0"
+							"PaintBackground"	"0"
+							"PaintBorder"	"1"
+							"border"	"Menu_Grid_Frame_V"
+						}
+						"V7"
+						{
+							"ControlName"	"EditablePanel"
+							"XPos"	"252"
+							"YPos"	"0"
+							"ZPos"	"1"
+							"Wide"	"2"
+							"Tall"	"132"
+							"MouseInputEnabled"	"0"
+							"PaintBackground"	"0"
+							"PaintBorder"	"1"
+							"border"	"Menu_Grid_Frame_V"
+						}
+						"H0"
+						{
+							"ControlName"	"EditablePanel"
+							"XPos"	"0"
+							"YPos"	"0"
+							"ZPos"	"1"
+							"Wide"	"280"
+							"Tall"	"2"
+							"MouseInputEnabled"	"0"
+							"PaintBackground"	"0"
+							"PaintBorder"	"1"
+							"border"	"Menu_Grid_Frame_H"
+						}
+						"H1"
+						{
+							"ControlName"	"EditablePanel"
+							"XPos"	"0"
+							"YPos"	"36"
+							"ZPos"	"1"
+							"Wide"	"280"
+							"Tall"	"2"
+							"MouseInputEnabled"	"0"
+							"PaintBackground"	"0"
+							"PaintBorder"	"1"
+							"border"	"Menu_Grid_Frame_H"
+						}
+						"H2"
+						{
+							"ControlName"	"EditablePanel"
+							"XPos"	"0"
+							"YPos"	"72"
+							"ZPos"	"1"
+							"Wide"	"280"
+							"Tall"	"2"
+							"MouseInputEnabled"	"0"
+							"PaintBackground"	"0"
+							"PaintBorder"	"1"
+							"border"	"Menu_Grid_Frame_H"
+						}
+						"H3"
+						{
+							"ControlName"	"EditablePanel"
+							"XPos"	"0"
+							"YPos"	"108"
+							"ZPos"	"1"
+							"Wide"	"280"
+							"Tall"	"2"
+							"MouseInputEnabled"	"0"
+							"PaintBackground"	"0"
+							"PaintBorder"	"1"
+							"border"	"Menu_Grid_Frame_H"
+						}
+					}
+					"Sink"
+					{
+						"ControlName"	"ImagePanel"
+						"XPos"	"0"
+						"YPos"	"211"
+						"ZPos"	"1"
+						"Wide"	"280"
+						"Tall"	"6"
+						"MouseInputEnabled"	"0"
+						"Image"	"logos/jh/settings/shadow_sink"
+						"ScaleImage"	"1"
+					}
+					"SinkLeft"
+					{
+						"ControlName"	"ImagePanel"
+						"XPos"	"0"
+						"YPos"	"211"
+						"ZPos"	"1"
+						"Wide"	"4"
+						"Tall"	"132"
+						"MouseInputEnabled"	"0"
+						"Image"	"logos/jh/settings/shadow_sink_left"
+						"ScaleImage"	"1"
+					}
+					"Notes"
+					{
+						"ControlName"	"EditablePanel"
+						"XPos"	"0"
+						"YPos"	"211"
+						"ZPos"	"2"
+						"Wide"	"280"
+						"Tall"	"132"
+						"Inner"
+						{
+							"ControlName"	"EditablePanel"
+							"XPos"	"0"
+							"YPos"	"0" [!$LINUX]
+							"YPos"	"25" [$LINUX]
+							"ZPos"	"1"
+							"Wide"	"f0"
+							"Tall"	"f0" [!$LINUX]
+							"Tall"	"f25" [$LINUX]
+							"ProportionalToParent"	"1"
+							"Notes_jump"
+							{
+								"ControlName"	"CExScrollingEditablePanel"
+								"XPos"	"0"
+								"YPos"	"0"
+								"ZPos"	"1"
+								"Wide"	"f0"
+								"Tall"	"f0"
+								"Visible"	"0"
+								"PaintBackground"	"0"
+								"restrict_width"	"0"
+								"ProportionalToParent"	"1"
+								"ScrollBar"
+								{
+									"XPos"	"rs1"
+									"YPos"	"0"
+									"Wide"	"4"
+									"Tall"	"f0"
+									"ZPos"	"1000"
+									"ProportionalToParent"	"1"
+									"nobuttons"	"1"
+									"Slider"
+									{
+										"PaintBackgroundType"	"0"
+										"FGColor_Override"	"Button_Panel_Divider"
+									}
+								}
+								"Content"
+								{
+									"ControlName"	"EditablePanel"
+									"XPos"	"0"
+									"ZPos"	"1"
+									"Wide"	"280"
+									"Tall"	"117"
+									"Title0"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"6"
+										"YPos"	"6"
+										"ZPos"	"1"
+										"Wide"	"268"
+										"Tall"	"14"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Info_Heading"
+										"LabelText"	"Input Display"
+										"TextAlignment"	"north-west"
+										"FGColor"	"Button_Icon"
+									}
+									"Text0_0"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"6"
+										"YPos"	"24"
+										"ZPos"	"1"
+										"Wide"	"268"
+										"Tall"	"26"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Item"
+										"LabelText"	"JumpHUD's movement and attack binds (+jh_forward, +jh_jump, +jh_attack, etc) must be used for your inputs to be displayed."
+										"TextAlignment"	"north-west"
+										"FGColor"	"Button_Panel_Heading"
+										"wrap"	"1"
+									}
+									"Title1"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"6"
+										"YPos"	"60"
+										"ZPos"	"1"
+										"Wide"	"268"
+										"Tall"	"14"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Info_Heading"
+										"LabelText"	"Pipe Timer"
+										"TextAlignment"	"north-west"
+										"FGColor"	"Button_Icon"
+									}
+									"Text1_0"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"6"
+										"YPos"	"78"
+										"ZPos"	"1"
+										"Wide"	"268"
+										"Tall"	"39"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Item"
+										"LabelText"	"Attack must be bound to +jh_attack, and weapon slots to jh_slot1-3 so the bar activates when holding your grenade launcher."
+										"TextAlignment"	"north-west"
+										"FGColor"	"Button_Panel_Heading"
+										"wrap"	"1"
+									}
+								}
+							}
+							"Notes_soldier"
+							{
+								"ControlName"	"CExScrollingEditablePanel"
+								"XPos"	"0"
+								"YPos"	"0"
+								"ZPos"	"1"
+								"Wide"	"f0"
+								"Tall"	"f0"
+								"Visible"	"0"
+								"PaintBackground"	"0"
+								"restrict_width"	"0"
+								"ProportionalToParent"	"1"
+								"ScrollBar"
+								{
+									"XPos"	"rs1"
+									"YPos"	"0"
+									"Wide"	"4"
+									"Tall"	"f0"
+									"ZPos"	"1000"
+									"ProportionalToParent"	"1"
+									"nobuttons"	"1"
+									"Slider"
+									{
+										"PaintBackgroundType"	"0"
+										"FGColor_Override"	"Button_Panel_Divider"
+									}
+								}
+								"Content"
+								{
+									"ControlName"	"EditablePanel"
+									"XPos"	"0"
+									"ZPos"	"1"
+									"Wide"	"280"
+									"Tall"	"130"
+									"Title0"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"6"
+										"YPos"	"6"
+										"ZPos"	"1"
+										"Wide"	"73"
+										"Tall"	"14"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Info_Heading"
+										"LabelText"	"Dynamic Colors"
+										"TextAlignment"	"south-west"
+										"FGColor"	"Button_Icon"
+									}
+									"Units0"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"83"
+										"YPos"	"6"
+										"ZPos"	"1"
+										"Wide"	"60"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Note"
+										"LabelText"	"u/s"
+										"TextAlignment"	"south-west"
+										"FGColor"	"Button_Panel_Heading"
+									}
+									"Label0_0"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"6"
+										"YPos"	"22"
+										"ZPos"	"1"
+										"Wide"	"70"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Item"
+										"LabelText"	"Horizontal"
+										"TextAlignment"	"north-west"
+										"FGColor"	"Button_Panel_Heading"
+									}
+									"Value0_0_0"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"82"
+										"YPos"	"22"
+										"ZPos"	"1"
+										"Wide"	"43"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Info_Value"
+										"LabelText"	"850-1350"
+										"TextAlignment"	"north-west"
+										"FGColor"	"m0reBlue"
+									}
+									"Value0_0_1"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"131"
+										"YPos"	"22"
+										"ZPos"	"1"
+										"Wide"	"48"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Info_Value"
+										"LabelText"	"1050-1150"
+										"TextAlignment"	"north-west"
+										"FGColor"	"m0reGreen"
+									}
+									"Label0_1"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"6"
+										"YPos"	"36"
+										"ZPos"	"1"
+										"Wide"	"70"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Item"
+										"LabelText"	"Vertical"
+										"TextAlignment"	"north-west"
+										"FGColor"	"Button_Panel_Heading"
+									}
+									"Value0_1_0"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"82"
+										"YPos"	"36"
+										"ZPos"	"1"
+										"Wide"	"24"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Info_Value"
+										"LabelText"	"None"
+										"TextAlignment"	"north-west"
+										"FGColor"	"Button_Icon"
+									}
+									"Label0_2"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"6"
+										"YPos"	"50"
+										"ZPos"	"1"
+										"Wide"	"70"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Item"
+										"LabelText"	"Absolute"
+										"TextAlignment"	"north-west"
+										"FGColor"	"Button_Panel_Heading"
+									}
+									"Value0_2_0"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"82"
+										"YPos"	"50"
+										"ZPos"	"1"
+										"Wide"	"43"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Info_Value"
+										"LabelText"	"850-1350"
+										"TextAlignment"	"north-west"
+										"FGColor"	"m0reBlue"
+									}
+									"Value0_2_1"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"131"
+										"YPos"	"50"
+										"ZPos"	"1"
+										"Wide"	"48"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Info_Value"
+										"LabelText"	"1050-1150"
+										"TextAlignment"	"north-west"
+										"FGColor"	"m0reGreen"
+									}
+									"Title1"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"6"
+										"YPos"	"73"
+										"ZPos"	"1"
+										"Wide"	"86"
+										"Tall"	"14"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Info_Heading"
+										"LabelText"	"Heighto Highlights"
+										"TextAlignment"	"south-west"
+										"FGColor"	"Button_Icon"
+									}
+									"Units1"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"96"
+										"YPos"	"73"
+										"ZPos"	"1"
+										"Wide"	"60"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Note"
+										"LabelText"	"units"
+										"TextAlignment"	"south-west"
+										"FGColor"	"Button_Panel_Heading"
+									}
+									"Label1_0"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"6"
+										"YPos"	"89"
+										"ZPos"	"1"
+										"Wide"	"70"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Item"
+										"LabelText"	"Re-Sync Double"
+										"TextAlignment"	"north-west"
+										"FGColor"	"Button_Panel_Heading"
+									}
+									"Value1_0_0"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"82"
+										"YPos"	"89"
+										"ZPos"	"1"
+										"Wide"	"23"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Info_Value"
+										"LabelText"	"1260"
+										"TextAlignment"	"north-west"
+										"FGColor"	"m0reBlue"
+									}
+									"Label1_1"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"6"
+										"YPos"	"103"
+										"ZPos"	"1"
+										"Wide"	"70"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Item"
+										"LabelText"	"Re-Sync Triple"
+										"TextAlignment"	"north-west"
+										"FGColor"	"Button_Panel_Heading"
+									}
+									"Value1_1_0"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"82"
+										"YPos"	"103"
+										"ZPos"	"1"
+										"Wide"	"23"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Info_Value"
+										"LabelText"	"2160"
+										"TextAlignment"	"north-west"
+										"FGColor"	"m0reGreen"
+									}
+									"Label1_2"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"6"
+										"YPos"	"117"
+										"ZPos"	"1"
+										"Wide"	"70"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Item"
+										"LabelText"	"Max Velocity"
+										"TextAlignment"	"north-west"
+										"FGColor"	"Button_Panel_Heading"
+									}
+									"Value1_2_0"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"82"
+										"YPos"	"117"
+										"ZPos"	"1"
+										"Wide"	"23"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Info_Value"
+										"LabelText"	"7700"
+										"TextAlignment"	"north-west"
+										"FGColor"	"m0reYellow"
+									}
+								}
+							}
+							"Notes_demoman"
+							{
+								"ControlName"	"CExScrollingEditablePanel"
+								"XPos"	"0"
+								"YPos"	"0"
+								"ZPos"	"1"
+								"Wide"	"f0"
+								"Tall"	"f0"
+								"Visible"	"0"
+								"PaintBackground"	"0"
+								"restrict_width"	"0"
+								"ProportionalToParent"	"1"
+								"ScrollBar"
+								{
+									"XPos"	"rs1"
+									"YPos"	"0"
+									"Wide"	"4"
+									"Tall"	"f0"
+									"ZPos"	"1000"
+									"ProportionalToParent"	"1"
+									"nobuttons"	"1"
+									"Slider"
+									{
+										"PaintBackgroundType"	"0"
+										"FGColor_Override"	"Button_Panel_Divider"
+									}
+								}
+								"Content"
+								{
+									"ControlName"	"EditablePanel"
+									"XPos"	"0"
+									"ZPos"	"1"
+									"Wide"	"280"
+									"Tall"	"99"
+									"Title0"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"6"
+										"YPos"	"6"
+										"ZPos"	"1"
+										"Wide"	"73"
+										"Tall"	"14"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Info_Heading"
+										"LabelText"	"Dynamic Colors"
+										"TextAlignment"	"south-west"
+										"FGColor"	"Button_Icon"
+									}
+									"Units0"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"83"
+										"YPos"	"6"
+										"ZPos"	"1"
+										"Wide"	"60"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Note"
+										"LabelText"	"u/s"
+										"TextAlignment"	"south-west"
+										"FGColor"	"Button_Panel_Heading"
+									}
+									"Label0_0"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"6"
+										"YPos"	"22"
+										"ZPos"	"1"
+										"Wide"	"70"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Item"
+										"LabelText"	"Horizontal"
+										"TextAlignment"	"north-west"
+										"FGColor"	"Button_Panel_Heading"
+									}
+									"Value0_0_0"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"82"
+										"YPos"	"22"
+										"ZPos"	"1"
+										"Wide"	"43"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Info_Value"
+										"LabelText"	"700-1200"
+										"TextAlignment"	"north-west"
+										"FGColor"	"m0reBlue"
+									}
+									"Value0_0_1"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"131"
+										"YPos"	"22"
+										"ZPos"	"1"
+										"Wide"	"38"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Info_Value"
+										"LabelText"	"850-900"
+										"TextAlignment"	"north-west"
+										"FGColor"	"m0reGreen"
+									}
+									"Note0_0"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"82"
+										"YPos"	"35"
+										"ZPos"	"1"
+										"Wide"	"192"
+										"Tall"	"12"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Note"
+										"LabelText"	"Uncharged horizontal airpogo"
+										"TextAlignment"	"north-west"
+										"FGColor"	"Button_Panel_Heading"
+										"wrap"	"1"
+									}
+									"Label0_1"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"6"
+										"YPos"	"48"
+										"ZPos"	"1"
+										"Wide"	"70"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Item"
+										"LabelText"	"Vertical"
+										"TextAlignment"	"north-west"
+										"FGColor"	"Button_Panel_Heading"
+									}
+									"Value0_1_0"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"82"
+										"YPos"	"48"
+										"ZPos"	"1"
+										"Wide"	"43"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Info_Value"
+										"LabelText"	"800-1500"
+										"TextAlignment"	"north-west"
+										"FGColor"	"m0reBlue"
+									}
+									"Value0_1_1"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"131"
+										"YPos"	"48"
+										"ZPos"	"1"
+										"Wide"	"48"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Info_Value"
+										"LabelText"	"1100-1200"
+										"TextAlignment"	"north-west"
+										"FGColor"	"m0reGreen"
+									}
+									"Note0_1"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"82"
+										"YPos"	"61"
+										"ZPos"	"1"
+										"Wide"	"192"
+										"Tall"	"24"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Note"
+										"LabelText"	"Crouched vertical airpogo. Fire at 1100, just after the speedo flashes green."
+										"TextAlignment"	"north-west"
+										"FGColor"	"Button_Panel_Heading"
+										"wrap"	"1"
+									}
+									"Label0_2"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"6"
+										"YPos"	"86"
+										"ZPos"	"1"
+										"Wide"	"70"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Item"
+										"LabelText"	"Absolute"
+										"TextAlignment"	"north-west"
+										"FGColor"	"Button_Panel_Heading"
+									}
+									"Value0_2_0"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"82"
+										"YPos"	"86"
+										"ZPos"	"1"
+										"Wide"	"24"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Info_Value"
+										"LabelText"	"None"
+										"TextAlignment"	"north-west"
+										"FGColor"	"Button_Icon"
+									}
+								}
+							}
+							"Notes_bars"
+							{
+								"ControlName"	"CExScrollingEditablePanel"
+								"XPos"	"0"
+								"YPos"	"0"
+								"ZPos"	"1"
+								"Wide"	"f0"
+								"Tall"	"f0"
+								"Visible"	"0"
+								"PaintBackground"	"0"
+								"restrict_width"	"0"
+								"ProportionalToParent"	"1"
+								"ScrollBar"
+								{
+									"XPos"	"rs1"
+									"YPos"	"0"
+									"Wide"	"4"
+									"Tall"	"f0"
+									"ZPos"	"1000"
+									"ProportionalToParent"	"1"
+									"nobuttons"	"1"
+									"Slider"
+									{
+										"PaintBackgroundType"	"0"
+										"FGColor_Override"	"Button_Panel_Divider"
+									}
+								}
+								"Content"
+								{
+									"ControlName"	"EditablePanel"
+									"XPos"	"0"
+									"ZPos"	"1"
+									"Wide"	"280"
+									"Tall"	"111"
+									"Title0"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"6"
+										"YPos"	"6"
+										"ZPos"	"1"
+										"Wide"	"55"
+										"Tall"	"14"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Info_Heading"
+										"LabelText"	"Sweetspots"
+										"TextAlignment"	"south-west"
+										"FGColor"	"Button_Icon"
+									}
+									"Units0"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"65"
+										"YPos"	"6"
+										"ZPos"	"1"
+										"Wide"	"60"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Note"
+										"LabelText"	"u/s"
+										"TextAlignment"	"south-west"
+										"FGColor"	"Button_Panel_Heading"
+									}
+									"Label0_0"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"6"
+										"YPos"	"22"
+										"ZPos"	"1"
+										"Wide"	"70"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Item"
+										"LabelText"	"Horizontal"
+										"TextAlignment"	"north-west"
+										"FGColor"	"Button_Panel_Heading"
+									}
+									"Value0_0_0"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"82"
+										"YPos"	"22"
+										"ZPos"	"1"
+										"Wide"	"38"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Info_Value"
+										"LabelText"	"850-900"
+										"TextAlignment"	"north-west"
+										"FGColor"	"m0reGreen"
+									}
+									"Note0_0"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"82"
+										"YPos"	"35"
+										"ZPos"	"1"
+										"Wide"	"192"
+										"Tall"	"12"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Note"
+										"LabelText"	"Uncharged horizontal airpogo range"
+										"TextAlignment"	"north-west"
+										"FGColor"	"Button_Panel_Heading"
+										"wrap"	"1"
+									}
+									"Label0_1"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"6"
+										"YPos"	"48"
+										"ZPos"	"1"
+										"Wide"	"70"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Item"
+										"LabelText"	"Vertical"
+										"TextAlignment"	"north-west"
+										"FGColor"	"Button_Panel_Heading"
+									}
+									"Value0_1_0"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"82"
+										"YPos"	"48"
+										"ZPos"	"1"
+										"Wide"	"23"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Info_Value"
+										"LabelText"	"1100"
+										"TextAlignment"	"north-west"
+										"FGColor"	"m0reGreen"
+									}
+									"Note0_1"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"82"
+										"YPos"	"61"
+										"ZPos"	"1"
+										"Wide"	"192"
+										"Tall"	"24"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Note"
+										"LabelText"	"Crouched vertical airpogo. Fire at 1100, just after the speedo flashes green."
+										"TextAlignment"	"north-west"
+										"FGColor"	"Button_Panel_Heading"
+										"wrap"	"1"
+									}
+									"Value0_2_0"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"82"
+										"YPos"	"86"
+										"ZPos"	"1"
+										"Wide"	"18"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Info_Value"
+										"LabelText"	"450"
+										"TextAlignment"	"north-west"
+										"FGColor"	"Button_Icon"
+									}
+									"Note0_2"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"82"
+										"YPos"	"99"
+										"ZPos"	"1"
+										"Wide"	"192"
+										"Tall"	"12"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Note"
+										"LabelText"	"Downair timing"
+										"TextAlignment"	"north-west"
+										"FGColor"	"Button_Panel_Heading"
+										"wrap"	"1"
+									}
+								}
+							}
+							"Notes_shaders"
+							{
+								"ControlName"	"EditablePanel"
+								"XPos"	"0"
+								"YPos"	"0"
+								"ZPos"	"1"
+								"Wide"	"280"
+								"Tall"	"f0"
+								"Visible"	"0"
+								"ProportionalToParent"	"1"
+								"MirrorWorld"
+								{
+									"ControlName"	"EditablePanel"
+									"XPos"	"0"
+									"YPos"	"0"
+									"ZPos"	"1"
+									"Wide"	"280"
+									"Tall"	"f0"
+									"Visible"	"0"
+									"ProportionalToParent"	"1"
+									"Title0"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"6"
+										"YPos"	"6"
+										"ZPos"	"1"
+										"Wide"	"268"
+										"Tall"	"14"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Info_Heading"
+										"LabelText"	"Mirror World"
+										"TextAlignment"	"north-west"
+										"FGColor"	"Button_Icon"
+									}
+									"Text0_0"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"6"
+										"YPos"	"24"
+										"ZPos"	"1"
+										"Wide"	"268"
+										"Tall"	"26"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Item"
+										"LabelText"	"A && D must be bound to +jh_moveleft && +jh_moveright so your inputs are mirrored to match the screen."
+										"TextAlignment"	"north-west"
+										"FGColor"	"Button_Panel_Heading"
+										"wrap"	"1"
+									}
+									"Text0_1"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"6"
+										"YPos"	"54"
+										"ZPos"	"1"
+										"Wide"	"268"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Item"
+										"LabelText"	"Audio, damage indicators, and damage numbers aren't flipped."
+										"TextAlignment"	"north-west"
+										"FGColor"	"Button_Panel_Heading"
+										"wrap"	"1"
+									}
+								}
+							}
+						}
+					}
 					"RestartNotice"
 					{
 						"ControlName"	"EditablePanel"
@@ -1628,17 +2579,18 @@
 						"Tall"	"44"
 						"PaintBackground"	"1"
 						"BGColor_Override"	"Menu_Section_Background"
-						"Edge"
+						"Frame"
 						{
 							"ControlName"	"EditablePanel"
 							"XPos"	"0"
 							"YPos"	"0"
 							"ZPos"	"1"
 							"Wide"	"280"
-							"Tall"	"1"
+							"Tall"	"44"
 							"MouseInputEnabled"	"0"
-							"PaintBackground"	"1"
-							"BGColor_Override"	"Toggle_Button_Edge"
+							"PaintBackground"	"0"
+							"PaintBorder"	"1"
+							"border"	"Menu_Footer_Frame"
 						}
 						"Gaps"
 						{
@@ -1961,6 +2913,17 @@
 						"ZPos"	"1"
 						"Wide"	"298"
 						"Tall"	"387"
+						"Drop"
+						{
+							"ControlName"	"ImagePanel"
+							"XPos"	"0"
+							"YPos"	"112"
+							"Wide"	"298"
+							"Tall"	"6"
+							"MouseInputEnabled"	"0"
+							"Image"	"logos/jh/settings/shadow_sink"
+							"ScaleImage"	"1"
+						}
 						"Sec_fonts"
 						{
 							"ControlName"	"EditablePanel"
@@ -1981,7 +2944,7 @@
 								"Image"	"logos/jh/settings/section"
 								"ScaleImage"	"1"
 							}
-							"Shine"
+							"Recess"
 							{
 								"ControlName"	"EditablePanel"
 								"XPos"	"0"
@@ -1992,7 +2955,7 @@
 								"MouseInputEnabled"	"0"
 								"PaintBackground"	"0"
 								"PaintBorder"	"1"
-								"border"	"Menu_Section_Head"
+								"border"	"Menu_Section_Recess"
 							}
 							"Title"
 							{
@@ -2067,19 +3030,6 @@
 								"TextAlignment"	"center"
 								"FGColor"	"Button_Panel_Heading"
 							}
-							"EdgeB"
-							{
-								"ControlName"	"EditablePanel"
-								"XPos"	"0"
-								"YPos"	"rs1"
-								"ZPos"	"15"
-								"Wide"	"f0"
-								"Tall"	"1"
-								"MouseInputEnabled"	"0"
-								"PaintBackground"	"1"
-								"BGColor_Override"	"Toggle_Button_Edge"
-								"ProportionalToParent"	"1"
-							}
 						}
 						"Sec_ammo"
 						{
@@ -2101,7 +3051,7 @@
 								"Image"	"logos/jh/settings/section"
 								"ScaleImage"	"1"
 							}
-							"Shine"
+							"Recess"
 							{
 								"ControlName"	"EditablePanel"
 								"XPos"	"0"
@@ -2112,7 +3062,7 @@
 								"MouseInputEnabled"	"0"
 								"PaintBackground"	"0"
 								"PaintBorder"	"1"
-								"border"	"Menu_Section_Head"
+								"border"	"Menu_Section_Recess"
 							}
 							"Title"
 							{
@@ -2187,19 +3137,6 @@
 								"TextAlignment"	"center"
 								"FGColor"	"Button_Panel_Heading"
 							}
-							"EdgeB"
-							{
-								"ControlName"	"EditablePanel"
-								"XPos"	"0"
-								"YPos"	"rs1"
-								"ZPos"	"15"
-								"Wide"	"f0"
-								"Tall"	"1"
-								"MouseInputEnabled"	"0"
-								"PaintBackground"	"1"
-								"BGColor_Override"	"Toggle_Button_Edge"
-								"ProportionalToParent"	"1"
-							}
 						}
 						"Sec_jump"
 						{
@@ -2221,7 +3158,7 @@
 								"Image"	"logos/jh/settings/section"
 								"ScaleImage"	"1"
 							}
-							"Shine"
+							"Recess"
 							{
 								"ControlName"	"EditablePanel"
 								"XPos"	"0"
@@ -2232,7 +3169,7 @@
 								"MouseInputEnabled"	"0"
 								"PaintBackground"	"0"
 								"PaintBorder"	"1"
-								"border"	"Menu_Section_Head"
+								"border"	"Menu_Section_Recess"
 							}
 							"Title"
 							{
@@ -2307,19 +3244,6 @@
 								"TextAlignment"	"center"
 								"FGColor"	"Button_Panel_Heading"
 							}
-							"EdgeB"
-							{
-								"ControlName"	"EditablePanel"
-								"XPos"	"0"
-								"YPos"	"rs1"
-								"ZPos"	"15"
-								"Wide"	"f0"
-								"Tall"	"1"
-								"MouseInputEnabled"	"0"
-								"PaintBackground"	"1"
-								"BGColor_Override"	"Toggle_Button_Edge"
-								"ProportionalToParent"	"1"
-							}
 						}
 						"Sec_general"
 						{
@@ -2341,7 +3265,7 @@
 								"Image"	"logos/jh/settings/section"
 								"ScaleImage"	"1"
 							}
-							"Shine"
+							"Recess"
 							{
 								"ControlName"	"EditablePanel"
 								"XPos"	"0"
@@ -2352,7 +3276,7 @@
 								"MouseInputEnabled"	"0"
 								"PaintBackground"	"0"
 								"PaintBorder"	"1"
-								"border"	"Menu_Section_Head"
+								"border"	"Menu_Section_Recess"
 							}
 							"Title"
 							{
@@ -2427,19 +3351,6 @@
 								"TextAlignment"	"center"
 								"FGColor"	"Button_Panel_Heading"
 							}
-							"EdgeB"
-							{
-								"ControlName"	"EditablePanel"
-								"XPos"	"0"
-								"YPos"	"rs1"
-								"ZPos"	"15"
-								"Wide"	"f0"
-								"Tall"	"1"
-								"MouseInputEnabled"	"0"
-								"PaintBackground"	"1"
-								"BGColor_Override"	"Toggle_Button_Edge"
-								"ProportionalToParent"	"1"
-							}
 						}
 					}
 				}
@@ -2496,6 +3407,17 @@
 						"ZPos"	"1"
 						"Wide"	"298"
 						"Tall"	"387"
+						"Drop"
+						{
+							"ControlName"	"ImagePanel"
+							"XPos"	"0"
+							"YPos"	"84"
+							"Wide"	"298"
+							"Tall"	"6"
+							"MouseInputEnabled"	"0"
+							"Image"	"logos/jh/settings/shadow_sink"
+							"ScaleImage"	"1"
+						}
 						"Sec_soldier"
 						{
 							"ControlName"	"EditablePanel"
@@ -2516,7 +3438,7 @@
 								"Image"	"logos/jh/settings/section"
 								"ScaleImage"	"1"
 							}
-							"Shine"
+							"Recess"
 							{
 								"ControlName"	"EditablePanel"
 								"XPos"	"0"
@@ -2527,7 +3449,7 @@
 								"MouseInputEnabled"	"0"
 								"PaintBackground"	"0"
 								"PaintBorder"	"1"
-								"border"	"Menu_Section_Head"
+								"border"	"Menu_Section_Recess"
 							}
 							"Title"
 							{
@@ -2602,19 +3524,6 @@
 								"TextAlignment"	"center"
 								"FGColor"	"Button_Panel_Heading"
 							}
-							"EdgeB"
-							{
-								"ControlName"	"EditablePanel"
-								"XPos"	"0"
-								"YPos"	"rs1"
-								"ZPos"	"15"
-								"Wide"	"f0"
-								"Tall"	"1"
-								"MouseInputEnabled"	"0"
-								"PaintBackground"	"1"
-								"BGColor_Override"	"Toggle_Button_Edge"
-								"ProportionalToParent"	"1"
-							}
 							"Tag0"
 							{
 								"ControlName"	"CExLabel"
@@ -2654,7 +3563,7 @@
 								"Image"	"logos/jh/settings/section"
 								"ScaleImage"	"1"
 							}
-							"Shine"
+							"Recess"
 							{
 								"ControlName"	"EditablePanel"
 								"XPos"	"0"
@@ -2665,7 +3574,7 @@
 								"MouseInputEnabled"	"0"
 								"PaintBackground"	"0"
 								"PaintBorder"	"1"
-								"border"	"Menu_Section_Head"
+								"border"	"Menu_Section_Recess"
 							}
 							"Title"
 							{
@@ -2740,19 +3649,6 @@
 								"TextAlignment"	"center"
 								"FGColor"	"Button_Panel_Heading"
 							}
-							"EdgeB"
-							{
-								"ControlName"	"EditablePanel"
-								"XPos"	"0"
-								"YPos"	"rs1"
-								"ZPos"	"15"
-								"Wide"	"f0"
-								"Tall"	"1"
-								"MouseInputEnabled"	"0"
-								"PaintBackground"	"1"
-								"BGColor_Override"	"Toggle_Button_Edge"
-								"ProportionalToParent"	"1"
-							}
 							"Tag0"
 							{
 								"ControlName"	"CExLabel"
@@ -2792,7 +3688,7 @@
 								"Image"	"logos/jh/settings/section"
 								"ScaleImage"	"1"
 							}
-							"Shine"
+							"Recess"
 							{
 								"ControlName"	"EditablePanel"
 								"XPos"	"0"
@@ -2803,7 +3699,7 @@
 								"MouseInputEnabled"	"0"
 								"PaintBackground"	"0"
 								"PaintBorder"	"1"
-								"border"	"Menu_Section_Head"
+								"border"	"Menu_Section_Recess"
 							}
 							"Title"
 							{
@@ -2878,19 +3774,6 @@
 								"TextAlignment"	"center"
 								"FGColor"	"Button_Panel_Heading"
 							}
-							"EdgeB"
-							{
-								"ControlName"	"EditablePanel"
-								"XPos"	"0"
-								"YPos"	"rs1"
-								"ZPos"	"15"
-								"Wide"	"f0"
-								"Tall"	"1"
-								"MouseInputEnabled"	"0"
-								"PaintBackground"	"1"
-								"BGColor_Override"	"Toggle_Button_Edge"
-								"ProportionalToParent"	"1"
-							}
 							"Tag0"
 							{
 								"ControlName"	"CExLabel"
@@ -2960,6 +3843,17 @@
 						"ZPos"	"1"
 						"Wide"	"298"
 						"Tall"	"387"
+						"Drop"
+						{
+							"ControlName"	"ImagePanel"
+							"XPos"	"0"
+							"YPos"	"84"
+							"Wide"	"298"
+							"Tall"	"6"
+							"MouseInputEnabled"	"0"
+							"Image"	"logos/jh/settings/shadow_sink"
+							"ScaleImage"	"1"
+						}
 						"Sec_xhair"
 						{
 							"ControlName"	"EditablePanel"
@@ -2980,7 +3874,7 @@
 								"Image"	"logos/jh/settings/section"
 								"ScaleImage"	"1"
 							}
-							"Shine"
+							"Recess"
 							{
 								"ControlName"	"EditablePanel"
 								"XPos"	"0"
@@ -2991,7 +3885,7 @@
 								"MouseInputEnabled"	"0"
 								"PaintBackground"	"0"
 								"PaintBorder"	"1"
-								"border"	"Menu_Section_Head"
+								"border"	"Menu_Section_Recess"
 							}
 							"Title"
 							{
@@ -3066,19 +3960,6 @@
 								"TextAlignment"	"center"
 								"FGColor"	"Button_Panel_Heading"
 							}
-							"EdgeB"
-							{
-								"ControlName"	"EditablePanel"
-								"XPos"	"0"
-								"YPos"	"rs1"
-								"ZPos"	"15"
-								"Wide"	"f0"
-								"Tall"	"1"
-								"MouseInputEnabled"	"0"
-								"PaintBackground"	"1"
-								"BGColor_Override"	"Toggle_Button_Edge"
-								"ProportionalToParent"	"1"
-							}
 						}
 						"Sec_hit"
 						{
@@ -3100,7 +3981,7 @@
 								"Image"	"logos/jh/settings/section"
 								"ScaleImage"	"1"
 							}
-							"Shine"
+							"Recess"
 							{
 								"ControlName"	"EditablePanel"
 								"XPos"	"0"
@@ -3111,7 +3992,7 @@
 								"MouseInputEnabled"	"0"
 								"PaintBackground"	"0"
 								"PaintBorder"	"1"
-								"border"	"Menu_Section_Head"
+								"border"	"Menu_Section_Recess"
 							}
 							"Title"
 							{
@@ -3186,19 +4067,6 @@
 								"TextAlignment"	"center"
 								"FGColor"	"Button_Panel_Heading"
 							}
-							"EdgeB"
-							{
-								"ControlName"	"EditablePanel"
-								"XPos"	"0"
-								"YPos"	"rs1"
-								"ZPos"	"15"
-								"Wide"	"f0"
-								"Tall"	"1"
-								"MouseInputEnabled"	"0"
-								"PaintBackground"	"1"
-								"BGColor_Override"	"Toggle_Button_Edge"
-								"ProportionalToParent"	"1"
-							}
 						}
 						"Sec_tfXhair"
 						{
@@ -3220,7 +4088,7 @@
 								"Image"	"logos/jh/settings/section"
 								"ScaleImage"	"1"
 							}
-							"Shine"
+							"Recess"
 							{
 								"ControlName"	"EditablePanel"
 								"XPos"	"0"
@@ -3231,7 +4099,7 @@
 								"MouseInputEnabled"	"0"
 								"PaintBackground"	"0"
 								"PaintBorder"	"1"
-								"border"	"Menu_Section_Head"
+								"border"	"Menu_Section_Recess"
 							}
 							"Title"
 							{
@@ -3306,19 +4174,6 @@
 								"TextAlignment"	"center"
 								"FGColor"	"Button_Panel_Heading"
 							}
-							"EdgeB"
-							{
-								"ControlName"	"EditablePanel"
-								"XPos"	"0"
-								"YPos"	"rs1"
-								"ZPos"	"15"
-								"Wide"	"f0"
-								"Tall"	"1"
-								"MouseInputEnabled"	"0"
-								"PaintBackground"	"1"
-								"BGColor_Override"	"Toggle_Button_Edge"
-								"ProportionalToParent"	"1"
-							}
 						}
 					}
 				}
@@ -3370,6 +4225,17 @@
 						"ZPos"	"1"
 						"Wide"	"298"
 						"Tall"	"387"
+						"Drop"
+						{
+							"ControlName"	"ImagePanel"
+							"XPos"	"0"
+							"YPos"	"140"
+							"Wide"	"298"
+							"Tall"	"6"
+							"MouseInputEnabled"	"0"
+							"Image"	"logos/jh/settings/shadow_sink"
+							"ScaleImage"	"1"
+						}
 						"Sec_shaders"
 						{
 							"ControlName"	"EditablePanel"
@@ -3390,7 +4256,7 @@
 								"Image"	"logos/jh/settings/section"
 								"ScaleImage"	"1"
 							}
-							"Shine"
+							"Recess"
 							{
 								"ControlName"	"EditablePanel"
 								"XPos"	"0"
@@ -3401,7 +4267,7 @@
 								"MouseInputEnabled"	"0"
 								"PaintBackground"	"0"
 								"PaintBorder"	"1"
-								"border"	"Menu_Section_Head"
+								"border"	"Menu_Section_Recess"
 							}
 							"Title"
 							{
@@ -3476,19 +4342,6 @@
 								"TextAlignment"	"center"
 								"FGColor"	"Button_Panel_Heading"
 							}
-							"EdgeB"
-							{
-								"ControlName"	"EditablePanel"
-								"XPos"	"0"
-								"YPos"	"rs1"
-								"ZPos"	"15"
-								"Wide"	"f0"
-								"Tall"	"1"
-								"MouseInputEnabled"	"0"
-								"PaintBackground"	"1"
-								"BGColor_Override"	"Toggle_Button_Edge"
-								"ProportionalToParent"	"1"
-							}
 						}
 						"Sec_textures"
 						{
@@ -3510,7 +4363,7 @@
 								"Image"	"logos/jh/settings/section"
 								"ScaleImage"	"1"
 							}
-							"Shine"
+							"Recess"
 							{
 								"ControlName"	"EditablePanel"
 								"XPos"	"0"
@@ -3521,7 +4374,7 @@
 								"MouseInputEnabled"	"0"
 								"PaintBackground"	"0"
 								"PaintBorder"	"1"
-								"border"	"Menu_Section_Head"
+								"border"	"Menu_Section_Recess"
 							}
 							"Title"
 							{
@@ -3596,19 +4449,6 @@
 								"TextAlignment"	"center"
 								"FGColor"	"Button_Panel_Heading"
 							}
-							"EdgeB"
-							{
-								"ControlName"	"EditablePanel"
-								"XPos"	"0"
-								"YPos"	"rs1"
-								"ZPos"	"15"
-								"Wide"	"f0"
-								"Tall"	"1"
-								"MouseInputEnabled"	"0"
-								"PaintBackground"	"1"
-								"BGColor_Override"	"Toggle_Button_Edge"
-								"ProportionalToParent"	"1"
-							}
 						}
 						"Sec_projectiles"
 						{
@@ -3630,7 +4470,7 @@
 								"Image"	"logos/jh/settings/section"
 								"ScaleImage"	"1"
 							}
-							"Shine"
+							"Recess"
 							{
 								"ControlName"	"EditablePanel"
 								"XPos"	"0"
@@ -3641,7 +4481,7 @@
 								"MouseInputEnabled"	"0"
 								"PaintBackground"	"0"
 								"PaintBorder"	"1"
-								"border"	"Menu_Section_Head"
+								"border"	"Menu_Section_Recess"
 							}
 							"Title"
 							{
@@ -3716,19 +4556,6 @@
 								"TextAlignment"	"center"
 								"FGColor"	"Button_Panel_Heading"
 							}
-							"EdgeB"
-							{
-								"ControlName"	"EditablePanel"
-								"XPos"	"0"
-								"YPos"	"rs1"
-								"ZPos"	"15"
-								"Wide"	"f0"
-								"Tall"	"1"
-								"MouseInputEnabled"	"0"
-								"PaintBackground"	"1"
-								"BGColor_Override"	"Toggle_Button_Edge"
-								"ProportionalToParent"	"1"
-							}
 						}
 						"Sec_visibility"
 						{
@@ -3750,7 +4577,7 @@
 								"Image"	"logos/jh/settings/section"
 								"ScaleImage"	"1"
 							}
-							"Shine"
+							"Recess"
 							{
 								"ControlName"	"EditablePanel"
 								"XPos"	"0"
@@ -3761,7 +4588,7 @@
 								"MouseInputEnabled"	"0"
 								"PaintBackground"	"0"
 								"PaintBorder"	"1"
-								"border"	"Menu_Section_Head"
+								"border"	"Menu_Section_Recess"
 							}
 							"Title"
 							{
@@ -3836,19 +4663,6 @@
 								"TextAlignment"	"center"
 								"FGColor"	"Button_Panel_Heading"
 							}
-							"EdgeB"
-							{
-								"ControlName"	"EditablePanel"
-								"XPos"	"0"
-								"YPos"	"rs1"
-								"ZPos"	"15"
-								"Wide"	"f0"
-								"Tall"	"1"
-								"MouseInputEnabled"	"0"
-								"PaintBackground"	"1"
-								"BGColor_Override"	"Toggle_Button_Edge"
-								"ProportionalToParent"	"1"
-							}
 						}
 						"Sec_viewmodels"
 						{
@@ -3870,7 +4684,7 @@
 								"Image"	"logos/jh/settings/section"
 								"ScaleImage"	"1"
 							}
-							"Shine"
+							"Recess"
 							{
 								"ControlName"	"EditablePanel"
 								"XPos"	"0"
@@ -3881,7 +4695,7 @@
 								"MouseInputEnabled"	"0"
 								"PaintBackground"	"0"
 								"PaintBorder"	"1"
-								"border"	"Menu_Section_Head"
+								"border"	"Menu_Section_Recess"
 							}
 							"Title"
 							{
@@ -3956,19 +4770,6 @@
 								"TextAlignment"	"center"
 								"FGColor"	"Button_Panel_Heading"
 							}
-							"EdgeB"
-							{
-								"ControlName"	"EditablePanel"
-								"XPos"	"0"
-								"YPos"	"rs1"
-								"ZPos"	"15"
-								"Wide"	"f0"
-								"Tall"	"1"
-								"MouseInputEnabled"	"0"
-								"PaintBackground"	"1"
-								"BGColor_Override"	"Toggle_Button_Edge"
-								"ProportionalToParent"	"1"
-							}
 						}
 					}
 				}
@@ -4030,6 +4831,17 @@
 						"ZPos"	"1"
 						"Wide"	"298"
 						"Tall"	"387"
+						"Drop"
+						{
+							"ControlName"	"ImagePanel"
+							"XPos"	"0"
+							"YPos"	"84"
+							"Wide"	"298"
+							"Tall"	"6"
+							"MouseInputEnabled"	"0"
+							"Image"	"logos/jh/settings/shadow_sink"
+							"ScaleImage"	"1"
+						}
 						"Sec_spraypaint"
 						{
 							"ControlName"	"EditablePanel"
@@ -4050,7 +4862,7 @@
 								"Image"	"logos/jh/settings/section"
 								"ScaleImage"	"1"
 							}
-							"Shine"
+							"Recess"
 							{
 								"ControlName"	"EditablePanel"
 								"XPos"	"0"
@@ -4061,7 +4873,7 @@
 								"MouseInputEnabled"	"0"
 								"PaintBackground"	"0"
 								"PaintBorder"	"1"
-								"border"	"Menu_Section_Head"
+								"border"	"Menu_Section_Recess"
 							}
 							"Title"
 							{
@@ -4136,19 +4948,6 @@
 								"TextAlignment"	"center"
 								"FGColor"	"Button_Panel_Heading"
 							}
-							"EdgeB"
-							{
-								"ControlName"	"EditablePanel"
-								"XPos"	"0"
-								"YPos"	"rs1"
-								"ZPos"	"15"
-								"Wide"	"f0"
-								"Tall"	"1"
-								"MouseInputEnabled"	"0"
-								"PaintBackground"	"1"
-								"BGColor_Override"	"Toggle_Button_Edge"
-								"ProportionalToParent"	"1"
-							}
 							"Tag0"
 							{
 								"ControlName"	"CExLabel"
@@ -4188,7 +4987,7 @@
 								"Image"	"logos/jh/settings/section"
 								"ScaleImage"	"1"
 							}
-							"Shine"
+							"Recess"
 							{
 								"ControlName"	"EditablePanel"
 								"XPos"	"0"
@@ -4199,7 +4998,7 @@
 								"MouseInputEnabled"	"0"
 								"PaintBackground"	"0"
 								"PaintBorder"	"1"
-								"border"	"Menu_Section_Head"
+								"border"	"Menu_Section_Recess"
 							}
 							"Title"
 							{
@@ -4274,19 +5073,6 @@
 								"TextAlignment"	"center"
 								"FGColor"	"Button_Panel_Heading"
 							}
-							"EdgeB"
-							{
-								"ControlName"	"EditablePanel"
-								"XPos"	"0"
-								"YPos"	"rs1"
-								"ZPos"	"15"
-								"Wide"	"f0"
-								"Tall"	"1"
-								"MouseInputEnabled"	"0"
-								"PaintBackground"	"1"
-								"BGColor_Override"	"Toggle_Button_Edge"
-								"ProportionalToParent"	"1"
-							}
 							"Tag0"
 							{
 								"ControlName"	"CExLabel"
@@ -4326,7 +5112,7 @@
 								"Image"	"logos/jh/settings/section"
 								"ScaleImage"	"1"
 							}
-							"Shine"
+							"Recess"
 							{
 								"ControlName"	"EditablePanel"
 								"XPos"	"0"
@@ -4337,7 +5123,7 @@
 								"MouseInputEnabled"	"0"
 								"PaintBackground"	"0"
 								"PaintBorder"	"1"
-								"border"	"Menu_Section_Head"
+								"border"	"Menu_Section_Recess"
 							}
 							"Title"
 							{
@@ -4411,19 +5197,6 @@
 								"LabelText"	"4"
 								"TextAlignment"	"center"
 								"FGColor"	"Button_Panel_Heading"
-							}
-							"EdgeB"
-							{
-								"ControlName"	"EditablePanel"
-								"XPos"	"0"
-								"YPos"	"rs1"
-								"ZPos"	"15"
-								"Wide"	"f0"
-								"Tall"	"1"
-								"MouseInputEnabled"	"0"
-								"PaintBackground"	"1"
-								"BGColor_Override"	"Toggle_Button_Edge"
-								"ProportionalToParent"	"1"
 							}
 							"Tag0"
 							{

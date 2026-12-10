@@ -99,6 +99,13 @@ B += lines_border("Menu_Line_Left", "the line between the menu's columns", left=
 B += lines_border("Menu_Header", "the menu header: a highlight inside the menu's edge, and an edge below",
                   top=["Blank", "Menu_Header_Shine"], bottom=[E])
 B += lines_border("Menu_Section_Head", "a section header's highlight", top=["Menu_Section_Shine"])
+B += image_border("Menu_Section_Recess", "a section header recessed like the title bar (--recess): an edge on its left, "
+                  "top and bottom, the highlight inside its top. A 9-slice like Menu_Plate_Frame",
+                  "logos/jh/settings/section_recess", 6, 2)
+B += image_border("Menu_Column_Line", "the line between the list and the preview column: the edge colour, a texel wide "
+                  "(the mockup's border-l). A 9-slice like Menu_Plate_Frame", "logos/jh/settings/column_line", 6, 2)
+B += image_border("Menu_Footer_Frame", "the footer's edge all round, like the title bar's. A 9-slice like Menu_Plate_Frame",
+                  "logos/jh/settings/footer_frame", 6, 2)
 B += lines_border("Menu_Panels_Shadow", "the shadow line under image tiles' own panels", top=["Menu_Grid_Section_Dark"])
 for kind, title in (("Frame", "the menu's background panels"), ("Section", "an open section's panels")):
     B += lines_border(f"Menu_Grid_{kind}_H", f"a gap between {title}: dark then light, on a 2-unit panel",

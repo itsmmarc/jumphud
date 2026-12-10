@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU: List_crosshair_tfxhair, from mainmenu_settings.res (jumphud-svelte e68e827), made by
+// HUD SETTINGS MENU: List_crosshair_tfxhair, from mainmenu_settings.res (jumphud-svelte 2617a04), made by
 // tools/build_settings_menu.py. #base'd by a logged file (jh_m_view or jh_m_pop) while it shows.
 "crosshair_tfxhair.res"
 {
@@ -40,7 +40,18 @@
 						"XPos"	"0"
 						"ZPos"	"1"
 						"Wide"	"298"
-						"Tall"	"512"
+						"Tall"	"440"
+						"Drop"
+						{
+							"ControlName"	"ImagePanel"
+							"XPos"	"0"
+							"YPos"	"440"
+							"Wide"	"298"
+							"Tall"	"6"
+							"MouseInputEnabled"	"0"
+							"Image"	"logos/jh/settings/shadow_sink"
+							"ScaleImage"	"1"
+						}
 						"Catch"
 						{
 							"ControlName"	"CExButton"
@@ -91,7 +102,7 @@
 								"Image"	"logos/jh/settings/section"
 								"ScaleImage"	"1"
 							}
-							"Shine"
+							"Recess"
 							{
 								"ControlName"	"EditablePanel"
 								"XPos"	"0"
@@ -102,7 +113,7 @@
 								"MouseInputEnabled"	"0"
 								"PaintBackground"	"0"
 								"PaintBorder"	"1"
-								"border"	"Menu_Section_Head"
+								"border"	"Menu_Section_Recess"
 							}
 							"Title"
 							{
@@ -177,19 +188,6 @@
 								"TextAlignment"	"center"
 								"FGColor"	"Button_Panel_Heading"
 							}
-							"EdgeB"
-							{
-								"ControlName"	"EditablePanel"
-								"XPos"	"0"
-								"YPos"	"rs1"
-								"ZPos"	"15"
-								"Wide"	"f0"
-								"Tall"	"1"
-								"MouseInputEnabled"	"0"
-								"PaintBackground"	"1"
-								"BGColor_Override"	"Toggle_Button_Edge"
-								"ProportionalToParent"	"1"
-							}
 						}
 						"Sec_hit"
 						{
@@ -211,7 +209,7 @@
 								"Image"	"logos/jh/settings/section"
 								"ScaleImage"	"1"
 							}
-							"Shine"
+							"Recess"
 							{
 								"ControlName"	"EditablePanel"
 								"XPos"	"0"
@@ -222,7 +220,7 @@
 								"MouseInputEnabled"	"0"
 								"PaintBackground"	"0"
 								"PaintBorder"	"1"
-								"border"	"Menu_Section_Head"
+								"border"	"Menu_Section_Recess"
 							}
 							"Title"
 							{
@@ -297,19 +295,6 @@
 								"TextAlignment"	"center"
 								"FGColor"	"Button_Panel_Heading"
 							}
-							"EdgeB"
-							{
-								"ControlName"	"EditablePanel"
-								"XPos"	"0"
-								"YPos"	"rs1"
-								"ZPos"	"15"
-								"Wide"	"f0"
-								"Tall"	"1"
-								"MouseInputEnabled"	"0"
-								"PaintBackground"	"1"
-								"BGColor_Override"	"Toggle_Button_Edge"
-								"ProportionalToParent"	"1"
-							}
 						}
 						"Sec_tfXhair"
 						{
@@ -318,7 +303,7 @@
 							"YPos"	"56"
 							"ZPos"	"12"
 							"Wide"	"298"
-							"Tall"	"456"
+							"Tall"	"384"
 							"Head"
 							{
 								"ControlName"	"ImagePanel"
@@ -331,7 +316,7 @@
 								"Image"	"logos/jh/settings/section"
 								"ScaleImage"	"1"
 							}
-							"Shine"
+							"Recess"
 							{
 								"ControlName"	"EditablePanel"
 								"XPos"	"0"
@@ -342,7 +327,7 @@
 								"MouseInputEnabled"	"0"
 								"PaintBackground"	"0"
 								"PaintBorder"	"1"
-								"border"	"Menu_Section_Head"
+								"border"	"Menu_Section_Recess"
 							}
 							"Title"
 							{
@@ -417,19 +402,6 @@
 								"TextAlignment"	"center"
 								"FGColor"	"Toggle_Button_Lamp_On"
 							}
-							"EdgeB"
-							{
-								"ControlName"	"EditablePanel"
-								"XPos"	"0"
-								"YPos"	"rs1"
-								"ZPos"	"15"
-								"Wide"	"f0"
-								"Tall"	"1"
-								"MouseInputEnabled"	"0"
-								"PaintBackground"	"1"
-								"BGColor_Override"	"Toggle_Button_Edge"
-								"ProportionalToParent"	"1"
-							}
 							"Body"
 							{
 								"ControlName"	"EditablePanel"
@@ -437,7 +409,7 @@
 								"YPos"	"28"
 								"ZPos"	"1"
 								"Wide"	"298"
-								"Tall"	"428"
+								"Tall"	"356"
 								"PaintBackground"	"1"
 								"BGColor_Override"	"Menu_Section_Background"
 								"Backdrop"
@@ -446,7 +418,7 @@
 									"XPos"	"0"
 									"YPos"	"0"
 									"Wide"	"298"
-									"Tall"	"428"
+									"Tall"	"356"
 									"MouseInputEnabled"	"0"
 									"V0"
 									{
@@ -455,7 +427,7 @@
 										"YPos"	"0"
 										"ZPos"	"1"
 										"Wide"	"2"
-										"Tall"	"428"
+										"Tall"	"356"
 										"MouseInputEnabled"	"0"
 										"PaintBackground"	"0"
 										"PaintBorder"	"1"
@@ -468,7 +440,7 @@
 										"YPos"	"0"
 										"ZPos"	"1"
 										"Wide"	"2"
-										"Tall"	"428"
+										"Tall"	"356"
 										"MouseInputEnabled"	"0"
 										"PaintBackground"	"0"
 										"PaintBorder"	"1"
@@ -481,7 +453,7 @@
 										"YPos"	"0"
 										"ZPos"	"1"
 										"Wide"	"2"
-										"Tall"	"428"
+										"Tall"	"356"
 										"MouseInputEnabled"	"0"
 										"PaintBackground"	"0"
 										"PaintBorder"	"1"
@@ -494,7 +466,7 @@
 										"YPos"	"0"
 										"ZPos"	"1"
 										"Wide"	"2"
-										"Tall"	"428"
+										"Tall"	"356"
 										"MouseInputEnabled"	"0"
 										"PaintBackground"	"0"
 										"PaintBorder"	"1"
@@ -507,7 +479,7 @@
 										"YPos"	"0"
 										"ZPos"	"1"
 										"Wide"	"2"
-										"Tall"	"428"
+										"Tall"	"356"
 										"MouseInputEnabled"	"0"
 										"PaintBackground"	"0"
 										"PaintBorder"	"1"
@@ -578,19 +550,30 @@
 										"PaintBorder"	"1"
 										"border"	"Menu_Grid_Section_H"
 									}
-									"H5"
-									{
-										"ControlName"	"EditablePanel"
-										"XPos"	"0"
-										"YPos"	"360"
-										"ZPos"	"1"
-										"Wide"	"298"
-										"Tall"	"2"
-										"MouseInputEnabled"	"0"
-										"PaintBackground"	"0"
-										"PaintBorder"	"1"
-										"border"	"Menu_Grid_Section_H"
-									}
+								}
+								"Sink"
+								{
+									"ControlName"	"ImagePanel"
+									"XPos"	"0"
+									"YPos"	"0"
+									"ZPos"	"90"
+									"Wide"	"298"
+									"Tall"	"6"
+									"MouseInputEnabled"	"0"
+									"Image"	"logos/jh/settings/shadow_sink"
+									"ScaleImage"	"1"
+								}
+								"SinkLeft"
+								{
+									"ControlName"	"ImagePanel"
+									"XPos"	"0"
+									"YPos"	"0"
+									"ZPos"	"90"
+									"Wide"	"4"
+									"Tall"	"356"
+									"MouseInputEnabled"	"0"
+									"Image"	"logos/jh/settings/shadow_sink_left"
+									"ScaleImage"	"1"
 								}
 								"tfXhairVisible"
 								{
@@ -970,7 +953,7 @@
 									"YPos"	"24"
 									"ZPos"	"1"
 									"Wide"	"298"
-									"Tall"	"240"
+									"Tall"	"168"
 									"Label"
 									{
 										"ControlName"	"CExLabel"
@@ -991,7 +974,7 @@
 										"XPos"	"0"
 										"YPos"	"24"
 										"Wide"	"298"
-										"Tall"	"216"
+										"Tall"	"144"
 										"PaintBackground"	"1"
 										"BGColor_Override"	"Menu_Section_Background"
 										"Backdrop"
@@ -1000,7 +983,7 @@
 											"XPos"	"0"
 											"YPos"	"0"
 											"Wide"	"298"
-											"Tall"	"216"
+											"Tall"	"144"
 											"MouseInputEnabled"	"0"
 											"V0"
 											{
@@ -1009,7 +992,7 @@
 												"YPos"	"0"
 												"ZPos"	"1"
 												"Wide"	"2"
-												"Tall"	"216"
+												"Tall"	"144"
 												"MouseInputEnabled"	"0"
 												"PaintBackground"	"0"
 												"PaintBorder"	"1"
@@ -1022,7 +1005,7 @@
 												"YPos"	"0"
 												"ZPos"	"1"
 												"Wide"	"2"
-												"Tall"	"216"
+												"Tall"	"144"
 												"MouseInputEnabled"	"0"
 												"PaintBackground"	"0"
 												"PaintBorder"	"1"
@@ -1035,7 +1018,7 @@
 												"YPos"	"0"
 												"ZPos"	"1"
 												"Wide"	"2"
-												"Tall"	"216"
+												"Tall"	"144"
 												"MouseInputEnabled"	"0"
 												"PaintBackground"	"0"
 												"PaintBorder"	"1"
@@ -1048,7 +1031,7 @@
 												"YPos"	"0"
 												"ZPos"	"1"
 												"Wide"	"2"
-												"Tall"	"216"
+												"Tall"	"144"
 												"MouseInputEnabled"	"0"
 												"PaintBackground"	"0"
 												"PaintBorder"	"1"
@@ -1061,7 +1044,7 @@
 												"YPos"	"0"
 												"ZPos"	"1"
 												"Wide"	"2"
-												"Tall"	"216"
+												"Tall"	"144"
 												"MouseInputEnabled"	"0"
 												"PaintBackground"	"0"
 												"PaintBorder"	"1"
@@ -1093,26 +1076,13 @@
 												"PaintBorder"	"1"
 												"border"	"Menu_Grid_Section_H"
 											}
-											"H2"
-											{
-												"ControlName"	"EditablePanel"
-												"XPos"	"0"
-												"YPos"	"144"
-												"ZPos"	"1"
-												"Wide"	"298"
-												"Tall"	"2"
-												"MouseInputEnabled"	"0"
-												"PaintBackground"	"0"
-												"PaintBorder"	"1"
-												"border"	"Menu_Grid_Section_H"
-											}
 										}
 									}
 									"PanelsShadow"
 									{
 										"ControlName"	"EditablePanel"
 										"XPos"	"0"
-										"YPos"	"240"
+										"YPos"	"168"
 										"Wide"	"298"
 										"Tall"	"2"
 										"MouseInputEnabled"	"0"
@@ -1123,7 +1093,7 @@
 									"Opt0"
 									{
 										"ControlName"	"EditablePanel"
-										"XPos"	"80"
+										"XPos"	"8"
 										"YPos"	"26"
 										"ZPos"	"2"
 										"Wide"	"68"
@@ -1397,7 +1367,7 @@
 									"Opt1"
 									{
 										"ControlName"	"EditablePanel"
-										"XPos"	"152"
+										"XPos"	"80"
 										"YPos"	"26"
 										"ZPos"	"2"
 										"Wide"	"68"
@@ -1672,7 +1642,7 @@
 									"Opt2"
 									{
 										"ControlName"	"EditablePanel"
-										"XPos"	"224"
+										"XPos"	"152"
 										"YPos"	"26"
 										"ZPos"	"2"
 										"Wide"	"68"
@@ -1947,8 +1917,8 @@
 									"Opt3"
 									{
 										"ControlName"	"EditablePanel"
-										"XPos"	"80"
-										"YPos"	"98"
+										"XPos"	"224"
+										"YPos"	"26"
 										"ZPos"	"2"
 										"Wide"	"68"
 										"Tall"	"68"
@@ -2222,7 +2192,7 @@
 									"Opt4"
 									{
 										"ControlName"	"EditablePanel"
-										"XPos"	"152"
+										"XPos"	"8"
 										"YPos"	"98"
 										"ZPos"	"2"
 										"Wide"	"68"
@@ -2497,7 +2467,7 @@
 									"Opt5"
 									{
 										"ControlName"	"EditablePanel"
-										"XPos"	"224"
+										"XPos"	"80"
 										"YPos"	"98"
 										"ZPos"	"2"
 										"Wide"	"68"
@@ -2772,8 +2742,8 @@
 									"Opt6"
 									{
 										"ControlName"	"EditablePanel"
-										"XPos"	"80"
-										"YPos"	"170"
+										"XPos"	"152"
+										"YPos"	"98"
 										"ZPos"	"2"
 										"Wide"	"68"
 										"Tall"	"68"
@@ -3047,8 +3017,8 @@
 									"Opt7"
 									{
 										"ControlName"	"EditablePanel"
-										"XPos"	"152"
-										"YPos"	"170"
+										"XPos"	"224"
+										"YPos"	"98"
 										"ZPos"	"2"
 										"Wide"	"68"
 										"Tall"	"68"
@@ -3324,7 +3294,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"264"
+									"YPos"	"192"
 									"ZPos"	"1"
 									"Wide"	"298"
 									"Tall"	"34"
@@ -3355,11 +3325,11 @@
 										"cvar_name"	"cl_crosshair_scale"
 									}
 								}
-								"Group_Color_298"
+								"Group_Color_226"
 								{
 									"ControlName"	"CExLabel"
 									"XPos"	"6"
-									"YPos"	"301"
+									"YPos"	"229"
 									"ZPos"	"1"
 									"Wide"	"286"
 									"Tall"	"21"
@@ -3373,7 +3343,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"322"
+									"YPos"	"250"
 									"ZPos"	"1"
 									"Wide"	"298"
 									"Tall"	"34"
@@ -3408,7 +3378,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"356"
+									"YPos"	"284"
 									"ZPos"	"1"
 									"Wide"	"298"
 									"Tall"	"34"
@@ -3443,7 +3413,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"390"
+									"YPos"	"318"
 									"ZPos"	"1"
 									"Wide"	"298"
 									"Tall"	"34"

@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU: Pop_Reset_demoman, from mainmenu_settings.res (jumphud-svelte e68e827), made by
+// HUD SETTINGS MENU: Pop_Reset_demoman, from mainmenu_settings.res (jumphud-svelte 2617a04), made by
 // tools/build_settings_menu.py. #base'd by a logged file (jh_m_view or jh_m_pop) while it shows.
 "speedos_demoman_reset_demoman.res"
 {

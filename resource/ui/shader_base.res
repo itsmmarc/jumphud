@@ -13,4 +13,16 @@ Shader.res
         "visible"       "0"
         "enabled"       "1"
     }
+    // the pause menu's overlay (scripts/layouts/hudlayout_customization.res), set by the same logged files
+    MainMenuOverride
+    {
+        CustomShaderOverlay
+        {
+            SubButton
+            {
+                "image"         "logos/jh/shaders/kitsune"
+                "visible"       "0"
+            }
+        }
+    }
 }

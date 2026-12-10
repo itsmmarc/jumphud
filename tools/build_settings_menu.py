@@ -33,12 +33,13 @@ import menu_kit
 import settings_aliases as SA
 from menu_controls import (NOTE_ROW, Menu, _label, color_picker, color_row, cvar_toggle, dropdown, glyphs, grid,
                            linux_stripe, picker_size, reset_control, segments, slider, sprays, tiles, toggle)
-from menu_kit import (B_EDGE, B_SWATCH_SMALL, B_LINE_LEFT, B_LIT_RAISED, B_POPOVER_SHADOW, B_RAISED, B_SECTION_HEAD, C_DANGER,
+from menu_kit import (B_EDGE, B_SWATCH_SMALL, B_LINE_LEFT, B_LIT_RAISED, B_POPOVER_SHADOW, B_RAISED, B_SECTION_RECESS, B_FOOTER_FRAME, B_COLUMN_LINE, C_DANGER,
                       C_EDGE, C_LABEL, C_LAMP, C_MENU, C_POPOVER, C_SECTION, C_SELECTED, C_TEXT, COLORS, HUD, IMG, LAMP,
                       LABEL_X, RIGHT, ROW, SWATCH_W, TAG_PAD, LogFile, Panel, aliases, bordered, box, child, click, fill, grid_lines,
                       hover_image, image, key, key_shadow, label, raised_edge, settings_block, text_width, write_cfg, write_split,
                       write_hover_textures, write_res, write_state)
 from vtf import lerp, texture
+from make_menu_textures import SINK, SINK_LEFT
 
 DATA = json.loads((HUD / "tools/mockup_settings.json").read_text(encoding="utf-8"))
 W, H = 584, 432                      # HudSettings.svelte: fits 4:3 and 5:4, centred on wider screens
@@ -52,7 +53,7 @@ LIST_W = WELL_W - PREVIEW_W
 LIST_H = H - WELL_Y - RIM
 PREVIEW_H = PREVIEW_W * 3 // 4       # the preview is 4:3
 FOOTER = 4 + 36 + 4
-VERSION = "3.0.0"                    # MenuHeader.svelte's version label
+VERSION = "v3.0.0"                   # MenuHeader.svelte's version label
 PREFIX = "jh_m"
 GLYPH_FONT = "Crosshair_Size_18"
 FONT_LIST_W, FONT_ROWS = 200, 10     # the font list: wide enough for the names and digits, 10 rows then it scrolls
@@ -229,7 +230,11 @@ safemode.add(frame)
 frame.add(image("Shade", 0, 0, W, H, 0, "logos/jh/hotbar/panel_shade"),
           bordered("Rim", 0, 0, W, H, 1, "Button_Panel_Rim_Frame"),
           bordered("Well", WELL_X, WELL_Y, WELL_W, LIST_H, 1, "Button_Panel_Well_Frame"),
-          grid_lines("Backdrop", WELL_X, WELL_Y, WELL_W, LIST_H, 2, "frame", 36))
+          # each column has its own grid in the well (themes.css, .menu-tiled): the list's starts from the right, like
+          # the sections' panels, and casts a soft shadow along its left (--sink-left), under the sections. The preview
+          # column's starts under the preview (PreviewColumn below).
+          grid_lines("Backdrop", WELL_X, WELL_Y, LIST_W, LIST_H, 2, "frame", 36, right=4),
+          image("SinkLeft", WELL_X, WELL_Y, SINK_LEFT, LIST_H, 3, IMG + "shadow_sink_left"))
 menu = SettingsMenu(frame, popup)
 menu.origin = (0, 0)
 # While a row's popover is open, a click outside the list only closes it (the list's own Catch covers the list). Below
@@ -295,7 +300,7 @@ frame.add(header)
 # Preview column: the preview (a later step), the Linux note, Apply Changes
 # ---------------------------------------------------------------------------------------------------------------------
 pv = box("PreviewColumn", WELL_X + LIST_W, WELL_Y, PREVIEW_W, LIST_H, 5)
-pv.add(bordered("Line", 0, 0, 2, LIST_H, 9, B_LINE_LEFT),
+pv.add(bordered("Line", 0, 0, 2, LIST_H, 9, B_COLUMN_LINE),   # a texel wide, the edge colour, like the mockup's border-l
        box("Preview", 0, 0, PREVIEW_W, PREVIEW_H, 1, PaintBackground=1, BGColor_Override="Button_Popover_Background",
            PaintBorder=1, border="InnerShadowBorder"),
        fill("PreviewEdge", 0, PREVIEW_H, PREVIEW_W, 1, 2, C_EDGE))
@@ -314,6 +319,122 @@ for i, (kind, text) in enumerate([("fullbright", "Fullbright"), ("wallhack", "Wa
                label(f"Text_{kind}", 6 + menu_controls.BADGE + 6, ly, 100, menu_controls.BADGE, 1, text, "Menu_Item",
                      C_LABEL))
 pv.add(legend)
+
+# Notes about the open section, under the preview (PreviewColumn.svelte's Info, SpeedoInfo.svelte). The Notes box
+# reaches the footer, and the restart log shrinks it to end above the restart notice. Inside it, the Linux note's room
+# is a static [$LINUX] key, since a logged value can't hold one. Each note set is its own scroll panel (the mockup's
+# area scrolls when they don't fit), shown by jh_m_view. Mirror World's note shows only while its tile is picked too:
+# its box is inside one jh_m_view shows, and the shader's log shows the note itself.
+NOTES_Y = PREVIEW_H + 1
+NOTES_H = LIST_H - FOOTER - NOTES_Y
+INFO_W = PREVIEW_W - 12          # p-6
+INFO_HEAD, INFO_LINE, INFO_NOTE = 14, 13, 12    # Menu_Info_Heading (11), Menu_Item (10), Menu_Note (9) line heights
+GOOD, CLOSE, NONE = "m0reGreen", "m0reBlue", [("None", None)]
+# the empty space under the preview has its own grid from its top left, sunk below the preview and the column's line
+pv.add(grid_lines("Backdrop", 0, NOTES_Y, PREVIEW_W, NOTES_H, 0, "frame", 36),
+       image("Sink", 0, NOTES_Y, PREVIEW_W, SINK, 1, IMG + "shadow_sink"),
+       image("SinkLeft", 0, NOTES_Y, SINK_LEFT, NOTES_H, 1, IMG + "shadow_sink_left"))
+notes_box = box("Notes", 0, NOTES_Y, PREVIEW_W, NOTES_H, 2)
+notes_in = box("Inner", 0, [(0, "[!$LINUX]"), (25, "[$LINUX]")], "f0", [("f0", "[!$LINUX]"), ("f25", "[$LINUX]")], 1,
+               ProportionalToParent=1)
+notes_box.add(notes_in)
+pv.add(notes_box)
+
+
+def info_notes(parent, notes, y):
+    """PreviewColumn's Info: each note's heading and its lines (gap 10 between notes, 4 inside one). Returns the y
+    after them."""
+    for i, (title, lines) in enumerate(notes):
+        y += 10 if i else 0
+        parent.add(label(f"Title{i}", 6, y, INFO_W, INFO_HEAD, 1, title, "Menu_Info_Heading", C_TEXT, "north-west"))
+        y += INFO_HEAD
+        for j, line in enumerate(lines):
+            h = menu_kit.wrap_lines(line, INFO_W) * INFO_LINE
+            parent.add(label(f"Text{i}_{j}", 6, y + 4, INFO_W, h, 1, line, "Menu_Item", C_LABEL, "north-west", wrap=1))
+            y += 4 + h
+    return y
+
+
+def speedo_info(parent, blocks, y):
+    """SpeedoInfo.svelte: each block's title and units, then a two-column list (70 wide labels, gap 6), values in
+    fixed colours (a label can't follow the dynamic colours), a wrapped note under a row's values."""
+    dd_x, dd_w = 6 + 70 + 6, INFO_W - 70 - 6
+    for i, (title, sub, rows) in enumerate(blocks):
+        y += 10 if i else 0
+        tw = text_width(title, "Bold", INFO_HEAD)
+        parent.add(label(f"Title{i}", 6, y, tw + 2, INFO_HEAD, 1, title, "Menu_Info_Heading", C_TEXT, "south-west"),
+                   label(f"Units{i}", 6 + tw + 6, y, 60, INFO_HEAD - 1, 1, sub, "Menu_Note", C_LABEL, "south-west"))
+        y += INFO_HEAD + 2
+        for r, (dt, values, note) in enumerate(rows):
+            y += 1 if r else 0
+            if dt:
+                parent.add(label(f"Label{i}_{r}", 6, y, 70, INFO_LINE, 1, dt, "Menu_Item", C_LABEL, "north-west"))
+            x = dd_x
+            for v, (text, colour) in enumerate(values):
+                vw = text_width(text, "Bold", INFO_LINE)
+                parent.add(label(f"Value{i}_{r}_{v}", x, y, vw + 2, INFO_LINE, 1, text, "Menu_Info_Value",
+                                 colour or C_TEXT, "north-west"))
+                x += vw + 8
+            y += INFO_LINE
+            if note:
+                h = menu_kit.wrap_lines(note, dd_w, "Regular", INFO_NOTE) * INFO_NOTE
+                parent.add(label(f"Note{i}_{r}", dd_x, y, dd_w, h, 1, note, "Menu_Note", C_LABEL, "north-west", wrap=1))
+                y += h
+    return y
+
+
+def notes_panel(name, fill_content):
+    """One note set's scroll panel, filling Notes' Inner. Its Content has no YPos, like the lists' (scroll_panel)."""
+    sp = Panel(name, "CExScrollingEditablePanel", 0, 0, "f0", "f0", 1, visible=False, PaintBackground=0,
+               restrict_width=0, ProportionalToParent=1)
+    sp.add(settings_block("ScrollBar", XPos="rs1", YPos=0, Wide=4, Tall="f0", ZPos=1000, ProportionalToParent=1,
+                          nobuttons=1).add(settings_block("Slider", PaintBackgroundType=0,
+                                                          FGColor_Override="Button_Panel_Divider")))
+    content = box("Content", 0, 0, PREVIEW_W, 0, 1)
+    del content.keys["YPos"]
+    content.keys["Tall"] = fill_content(content, 6)   # no padding below: Soldier's two blocks then just fit
+    sp.add(content)
+    notes_in.add(sp)
+    return sp
+
+
+AIRPOGO_V = "Crouched vertical airpogo. Fire at 1100, just after the speedo flashes green."
+SPEEDO_NOTES = {
+    "soldier": [("Dynamic Colors", "u/s", [
+        ("Horizontal", [("850-1350", CLOSE), ("1050-1150", GOOD)], None),
+        ("Vertical", NONE, None),
+        ("Absolute", [("850-1350", CLOSE), ("1050-1150", GOOD)], None)]),
+        ("Heighto Highlights", "units", [
+            ("Re-Sync Double", [("1260", CLOSE)], None),
+            ("Re-Sync Triple", [("2160", GOOD)], None),
+            ("Max Velocity", [("7700", "m0reYellow")], None)])],
+    "demoman": [("Dynamic Colors", "u/s", [
+        ("Horizontal", [("700-1200", CLOSE), ("850-900", GOOD)], "Uncharged horizontal airpogo"),
+        ("Vertical", [("800-1500", CLOSE), ("1100-1200", GOOD)], AIRPOGO_V),
+        ("Absolute", NONE, None)])],
+    "bars": [("Sweetspots", "u/s", [
+        ("Horizontal", [("850-900", GOOD)], "Uncharged horizontal airpogo range"),
+        ("Vertical", [("1100", GOOD)], AIRPOGO_V),
+        ("", [("450", None)], "Downair timing")])],
+}
+# (page, or None for any page; section) -> the panel jh_m_view shows while that section is open
+section_notes = {(None, "jump"): notes_panel("Notes_jump", lambda c, y: info_notes(c, [
+    ("Input Display", ["JumpHUD's movement and attack binds (+jh_forward, +jh_jump, +jh_attack, etc) must be used for "
+                       "your inputs to be displayed."]),
+    ("Pipe Timer", ["Attack must be bound to +jh_attack, and weapon slots to jh_slot1-3 so the bar activates when "
+                    "holding your grenade launcher."])], y))}
+for sid, blocks in SPEEDO_NOTES.items():
+    section_notes[("speedos", sid)] = notes_panel(f"Notes_{sid}", lambda c, y, b=blocks: speedo_info(c, b, y))
+shader_notes = box("Notes_shaders", 0, 0, PREVIEW_W, "f0", 1, visible=False)
+mirror_note = box("MirrorWorld", 0, 0, PREVIEW_W, "f0", 1, visible=False)
+info_notes(mirror_note, [("Mirror World", [
+    "A & D must be bound to +jh_moveleft & +jh_moveright so your inputs are mirrored to match the screen.",
+    "Audio, damage indicators, and damage numbers aren't flipped."])], 6)
+shader_notes.add(mirror_note)
+notes_in.add(shader_notes)
+section_notes[("world", "shaders")] = shader_notes
+# what picking a tile also changes: Mirror World's note
+TILE_EXTRAS = {"shader": {"Mirror World": [(mirror_note, "Visible", 1)]}}
 # just above the footer while jh_m_restart is logged: explains the Restart tag's arrow, like the Linux note explains
 # its stripe. Apply Changes leaves it, since only a restart applies those settings.
 NOTICE_H = 24
@@ -326,7 +447,7 @@ pv.add(notice)
 # the footer: one panel the size of the whole footer (its gaps along its top and left, inside the column's lines), an
 # edge above it
 foot = box("Footer", 0, LIST_H - FOOTER, PREVIEW_W, FOOTER, 3, PaintBackground=1, BGColor_Override=C_SECTION)
-foot.add(fill("Edge", 0, 0, PREVIEW_W, 1, 1, C_EDGE),
+foot.add(bordered("Frame", 0, 0, PREVIEW_W, FOOTER, 1, B_FOOTER_FRAME),   # its edge all round, like the title bar's
          grid_lines("Gaps", 1, 1, PREVIEW_W - 1, FOOTER - 1, 0, "section", 400, top=0))
 aw = PREVIEW_W - 8
 apply_cmd = f"jh_reloadkeymaterials; jh_m_pending_clear; {popup.name}_clear; {CLOSE_MENU}"
@@ -348,7 +469,7 @@ pv.add(foot)
 frame.add(pv)
 pending.value("jh_m_pending_on", [(lit, "Visible", 1), (child(apply_key, "ClickLit"), "Visible", 1),
                                   (child(apply_key, "TextLit"), "Visible", 1)])
-restart.value("jh_m_restart_on", [(notice, "Visible", 1)])
+restart.value("jh_m_restart_on", [(notice, "Visible", 1), (notes_box, "Tall", NOTES_H - NOTICE_H)])
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Reset All (in the header, its dialog in the frame)
@@ -467,7 +588,8 @@ def build_row(sid, s, w, y, broken):
         row, h = grid(menu, sid, s["label"], w, y, s["options"], s["default"], columns=s.get("columns", 2))
     elif s["control"] == "tiles":
         row, h = tiles(menu, sid, s["label"], w, y, s["options"], s["default"],
-                       [preview_image(sid, o) for o in s["options"]])
+                       [preview_image(sid, o) for o in s["options"]], label_hidden=s.get("isLabelHidden", False),
+                       extras=TILE_EXTRAS.get(sid))
     elif s["control"] == "dropdown":
         row, h = dropdown(menu, sid, s["label"], w, y, s["options"], s["default"])
     elif s["control"] == "fonts":
@@ -693,7 +815,7 @@ def section_height(sec):
             y += ROW
         y += intro_height(g)
         for s in g["settings"]:
-            y += {"tiles": ROW + -(-len(s.get("options", [])) // 3) * 72,
+            y += {"tiles": (0 if s.get("isLabelHidden") else ROW) + -(-len(s.get("options", [])) // 4) * 72,
                   "grid": -(-len(s.get("options", [])) // s.get("columns", 2)) * ROW,
                   "sprays": NOTE_ROW}.get(s.get("control"), None) or (
                 NOTE_ROW if s.get("note") else
@@ -718,6 +840,8 @@ def scroll_panel(name, visible, content_h):
                                                            FGColor_Override="Button_Panel_Divider")))
     content = box("Content", 0, 0, LIST_W, max(content_h, LIST_H), 1)
     del content.keys["YPos"]
+    # the last section casts a soft shadow onto the grid below it (--drop; the others' are under the next section)
+    content.add(image("Drop", 0, content_h, LIST_W, SINK, 0, IMG + "shadow_sink"))
     lst.add(content)
     frame.add(lst)
     return content
@@ -733,9 +857,9 @@ def section_header(sec, k, top, body_h=None):
     arrow = (label("Arrow", LIST_W - 20, 0, 14, SECTION, 4, "6", "Menu_Arrow_Large", "Toggle_Button_Lamp_On", "center")
              if is_open else label("Arrow", LIST_W - 20, 0, 14, SECTION, 4, "4", "Menu_Arrow_Large", C_LABEL, "center"))
     cont.add(image("Head", 0, 0, LIST_W, SECTION, 1, IMG + "section"),
-             bordered("Shine", 0, 0, LIST_W, SECTION, 3, B_SECTION_HEAD),
-             label("Title", 6, 0, title_w + 4, SECTION, 3, sec["title"], "Menu_Section", C_TEXT), c, arrow,
-             fill("EdgeB", 0, "rs1", "f0", 1, 15, C_EDGE))
+             # recessed like the title bar: its edge replaces the line between sections (themes.css, --recess)
+             bordered("Recess", 0, 0, LIST_W, SECTION, 3, B_SECTION_RECESS),
+             label("Title", 6, 0, title_w + 4, SECTION, 3, sec["title"], "Menu_Section", C_TEXT), c, arrow)
     tags_at(cont, 6 + title_w, 0, SECTION, sec.get("tags"))
     return cont, c
 
@@ -772,7 +896,11 @@ for page in DATA["pages"]:
         cont, c = section_header(sec, k, top, bh)
         closers.append((c, pid))
         body = box("Body", 0, SECTION, LIST_W, bh, 1, PaintBackground=1, BGColor_Override=C_SECTION)
-        body.add(grid_lines("Backdrop", 0, 0, LIST_W, bh, 0, "section", 72, right=4))
+        body.add(grid_lines("Backdrop", 0, 0, LIST_W, bh, 0, "section", 72, right=4),
+                 # the heading casts a soft shadow onto the settings (--sink), over every row, image rows' panels too
+                 image("Sink", 0, 0, LIST_W, SINK, 90, IMG + "shadow_sink"),
+                 # and its panels are set in on the left too (--sink-left), like the grid below the sections
+                 image("SinkLeft", 0, 0, SINK_LEFT, bh, 90, IMG + "shadow_sink_left"))
         menu.origin = (0, top + SECTION)
         menu.section = (top, top + SECTION + bh)
         y = 0
@@ -825,6 +953,9 @@ def view_changes(pid, open_sid):
             ch += [(child(t, "On"), "Visible", int(shown)), (child(t, "Text"), "Visible", int(not shown))]
     if pid == "sprays":
         ch.append((legend, "Visible", 1))
+    note = section_notes.get((pid, open_sid)) or section_notes.get((None, open_sid))
+    if note:
+        ch.append((note, "Visible", 1))
     return ch
 
 

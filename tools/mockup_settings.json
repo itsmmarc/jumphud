@@ -1,5 +1,5 @@
 {
-  "source": "jumphud-svelte e68e827",
+  "source": "jumphud-svelte 2617a04",
   "repo": "D:/Files/_DEV/jumphud-svelte",
   "pages": [
     {
@@ -1335,18 +1335,13 @@
               "id": "shaders",
               "settings": [
                 {
-                  "type": "toggle",
-                  "id": "mirrorWorld",
-                  "label": "Mirror World",
-                  "default": false
-                },
-                {
                   "type": "choice",
                   "control": "tiles",
                   "id": "shader",
                   "label": "Shader",
                   "options": [
                     "None",
+                    "Mirror World",
                     "Celshade",
                     "Oilpaint",
                     "PSX",
@@ -1357,7 +1352,8 @@
                     "Red Tint",
                     "Notebook"
                   ],
-                  "default": "None"
+                  "default": "None",
+                  "isLabelHidden": true
                 }
               ]
             }

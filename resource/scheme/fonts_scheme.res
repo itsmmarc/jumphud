@@ -2125,6 +2125,28 @@
                 "antialias"         "1"
             }
         }
+        "Menu_Info_Heading"	// a note's heading under the preview (11)
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
+                "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "tall"              "14"
+                "weight"            "700"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Info_Value"	// a speedo info value under the preview (10)
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
+                "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "tall"              "13"
+                "weight"            "700"
+                "antialias"         "1"
+            }
+        }
         "Menu_Tag"	// a tag such as Restart (8)
         {
             "1"

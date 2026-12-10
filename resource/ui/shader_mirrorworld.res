@@ -13,4 +13,16 @@
         "visible"               "1"
         "enabled"               "1"
     }
+    // the pause menu's overlay too
+    "MainMenuOverride"
+    {
+        "CustomShaderOverlay"
+        {
+            "SubButton"
+            {
+                "image"                 "logos/jh/shaders/flipy"
+                "visible"               "1"
+            }
+        }
+    }
 }

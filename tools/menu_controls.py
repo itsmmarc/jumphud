@@ -276,21 +276,24 @@ def _tile(name, x, y, w, h, z, text, font, bar_h, bg, command, is_selected, top=
     return t, c, on
 
 
-def tiles(menu, name, text, w, y, options, default, images):
-    """Radio tiles with an image each (SettingRow's Tiles): a label row, then 72 x 72 tiles from the right, 3 a row, on
-    their own background panels (the mockup's .menu-panels), so each image is on one."""
+def tiles(menu, name, text, w, y, options, default, images, label_hidden=False, extras=None):
+    """Radio tiles with an image each (SettingRow's Tiles): a label row (left out with the mockup's isLabelHidden), then
+    72 x 72 tiles from the right, 4 a row, on their own background panels (the mockup's .menu-panels), so each image is
+    on one. extras: other changes to log with an option (option -> [(panel, key, value)])."""
     log = LogFile(menu.alias(name))
-    columns = min(len(options), 3)
+    columns = min(len(options), 4)
+    top = 0 if label_hidden else ROW
     rows = -(-len(options) // columns)
-    row = box(name, 0, y, w, ROW + rows * TILE, 1)
-    panels = box("Panels", 0, ROW, w, rows * TILE, 0, PaintBackground=1, BGColor_Override=C_SECTION)
+    row = box(name, 0, y, w, top + rows * TILE, 1)
+    panels = box("Panels", 0, top, w, rows * TILE, 0, PaintBackground=1, BGColor_Override=C_SECTION)
     panels.add(grid_lines("Backdrop", 0, 0, w, rows * TILE, 0, "section", TILE, right=4))
-    row.add(_label(text, w, z=1), panels, bordered("PanelsShadow", 0, ROW + rows * TILE, w, 2, 0, B_PANELS_SHADOW))
+    row.add(*([] if label_hidden else [_label(text, w, z=1)]), panels,
+            bordered("PanelsShadow", 0, top + rows * TILE, w, 2, 0, B_PANELS_SHADOW))
     t, bar_h = TILE - 4, 16
     ons, clicks = [], []
     for i, (option, img) in enumerate(zip(options, images)):
         x = w - 4 - columns * TILE + (i % columns) * TILE + 2
-        ty = ROW + (i // columns) * TILE + 2
+        ty = top + (i // columns) * TILE + 2
         tile, c, on = _tile(f"Opt{i}", x, ty, t, t, 2, option, "Menu_Option", bar_h, "Section", None,
                             option == default, image("Image", 0, 0, t, t - bar_h, 1, img))
         row.add(tile)
@@ -298,10 +301,11 @@ def tiles(menu, name, text, w, y, options, default, images):
         clicks.append(c)
     d = options.index(default)
     for i in range(len(options)):
-        alias = log.value(menu.alias(name, f"o{i}"), [] if i == d else [(ons[d], "Visible", 0), (ons[i], "Visible", 1)])
+        changes = [] if i == d else [(ons[d], "Visible", 0), (ons[i], "Visible", 1)]
+        alias = log.value(menu.alias(name, f"o{i}"), changes + (extras or {}).get(options[i], []))
         clicks[i].keys["Command"] = f"engine {menu.act(name, options[i], alias)}; jh_reload_keepmenu"
         _repick(child(ons[i], "Bar"), clicks[i])
-    return row, ROW + rows * TILE
+    return row, top + rows * TILE
 
 
 def slider(menu, name, text, w, y, cvar, low, high):

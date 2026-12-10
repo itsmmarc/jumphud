@@ -66,7 +66,7 @@
         "Menu_Lit_Bevel"                                "199 223 147 255"   // shows 200 224 148: a lit key's top highlight: white 40%
         "Menu_Lit_Dark"                                 "89 117 36 255"     // shows 89 118 31: a lit key's bottom shadow line
         "Menu_Header_Shine"                             "77 79 71 255"      // shows 76 78 69: the menu header's top highlight: white 10%
-        "Menu_Section_Shine"                            "71 73 64 255"      // shows 69 71 62: a section header's top highlight: white 8%
+        "Menu_Section_Shine"                            "75 77 68 255"      // shows 73 75 66: a section header's highlight: white 10%
         "Menu_Grid_Frame_Dark"                          "29 30 26 255"      // shows 23 24 19: the gaps between the menu's background tiles: a dark line,
         "Menu_Grid_Frame_Light"                         "46 47 42 255"      // shows 42 43 38: then a light one
         "Menu_Grid_Section_Dark"                        "37 38 33 255"      // shows 32 33 27: the same, fainter, on an open section's larger tiles

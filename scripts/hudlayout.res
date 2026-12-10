@@ -12,7 +12,6 @@
 // =========================================================
 // MAIN MENU: the hotbar, the pause menu window, the HUD Settings menu
 // =========================================================
-"#base"         "../../../cfg/jumphud/jh_shader_mirrorworld_menu.txt"
 "#base"         "../../../cfg/jumphud/jh_saveloc_selected.txt"
 "#base"         "../../../cfg/jumphud/jh_teleloc_selected.txt"
 "#base"         "../../../cfg/jumphud/jh_hotbar_soldier.txt"     // Main menu hotbar: which logged toggles show as on

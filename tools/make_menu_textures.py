@@ -158,5 +158,61 @@ def main():
                 f"(border Menu_Round_*). 32 px corners drawn 2 units.", folder="logos/jh/settings/round")
 
 
+# Soft shadows along an edge (themes.css, .menu-frame): --sink (inset 0 2 4 -1 black 50%) under a section's heading and
+# the preview, --drop (the same cast down) under the last section, --sink-left (inset 1.5 0 3 -1 black 45%) along each
+# column's left side. Each is a strip from the edge: an ImagePanel SINK units tall (SINK_LEFT units wide), scaled.
+SINK, SINK_LEFT = 6, 4
+# TF2 blends in linear light, so black at a darkens much less than the mockup's: 1 - (1 - a) ** 2.2 gives the same
+# result as the mockup's a over these dark colours (measured in-game at 1440p, 2026-12-11: 1.306 left the edge at 28
+# over the well's 31, where the mockup has 20)
+LINEAR_LIGHT = 2.2
+
+
+def edge_shadow(length_u, offset_u, sigma_u, alpha, px=64):
+    """The alpha of a blurred shadow edge, from the box's edge inwards: the shadow's own edge is offset_u in (offset
+    minus the negative spread), blurred by sigma_u (half the CSS blur)."""
+    import math
+    out = []
+    for i in range(px):
+        u = (i + 0.5) / px * length_u
+        a = alpha * 0.5 * (1 - math.erf((u - offset_u) / (sigma_u * math.sqrt(2))))
+        out.append(round(255 * (1 - (1 - a) ** LINEAR_LIGHT)))
+    return out
+
+
+def soft_edges():
+    sink = edge_shadow(SINK, 2 - 1, 4 / 2, 0.5)
+    texture("shadow_sink", 4, 64, [[(0, 0, 0, a)] * 4 for a in sink],
+            f"HUD Settings menu: a soft shadow down from an edge (--sink, --drop), in a {SINK}-unit panel. Scaled.")
+    left = edge_shadow(SINK_LEFT, 1.5 - 1, 3 / 2, 0.45)
+    texture("shadow_sink_left", 64, 4, [[(0, 0, 0, a) for a in left]] * 4,
+            f"HUD Settings menu: a soft shadow right from a left edge (--sink-left), in a {SINK_LEFT}-unit panel. Scaled.")
+
+
+EDGE = (17, 18, 14, 255)          # --edge
+CLEAR = (0, 0, 0, 0)
+
+
+def frames():
+    """9-slices like the title bar's (build_menu_window.py's plate): 16 px, drawn with 6 px corners 2 units square, so
+    their lines are a texel each (1:1 at 1440p), not a border line's 2 pixels."""
+    shine = (73, 75, 66, 255)     # white 10% over the section header's gradient top (#35372d)
+
+    def recess(x, y):            # an edge on the left, top and bottom, the highlight inside its top; the right is open
+        return EDGE if x == 0 or y in (0, 15) else shine if y == 1 else CLEAR
+
+    def edged(x, y):             # an edge all round
+        return EDGE if x in (0, 15) or y in (0, 15) else CLEAR
+    def left(x, y):              # an edge on the left only
+        return EDGE if x == 0 else CLEAR
+    for name, pixel, what in (("section_recess", recess, "a section header, recessed like the title bar (--recess)"),
+                              ("column_line", left, "the line between the list and the preview column (border-l)"),
+                              ("footer_frame", edged, "the footer: its edge all round, like the title bar's")):
+        texture(name, 16, 16, [[pixel(x, y) for x in range(16)] for y in range(16)],
+                f"HUD Settings menu: {what}. A 9-slice: 6 px corners drawn 2 units.")
+
+
 if __name__ == "__main__":
     main()
+    soft_edges()
+    frames()

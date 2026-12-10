@@ -117,12 +117,11 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "inventoryResolution": {r: f"jh_resolution_{r[:-1]}" for r in
                                 ["2160p", "1440p", "1200p", "1080p", "1024p", "900p", "768p", "720p", "664p", "600p"]},
         # ------------------------------------------------------------------ World
-        "mirrorWorld": toggle("jh_mirrorworld_on", "jh_mirrorworld_off"),
-        # GAP: no separate visibility toggle in the mockup, so None turns shaders off (picking one turns them on)
-        "shader": {"None": "jh_shader_vis_toggleoff", "Celshade": "jh_shader_celshade", "Oilpaint": "jh_shader_oilpaint",
-                   "PSX": "jh_shader_psx", "Fullbright": "jh_shader_fullbright", "Nightmode": "jh_shader_nightmode",
-                   "Rain": "jh_shader_rain", "Kitsune": "jh_shader_kitsune", "Red Tint": "jh_shader_redtint",
-                   "Notebook": "jh_shader_notebook"},
+        # Mirror World is a shader tile; every other tile and None undo it through jh_shader_unmirror (jh_shaders.cfg)
+        "shader": {"None": "jh_shader_none", "Mirror World": "jh_shader_mirrorworld", "Celshade": "jh_shader_celshade",
+                   "Oilpaint": "jh_shader_oilpaint", "PSX": "jh_shader_psx", "Fullbright": "jh_shader_fullbright",
+                   "Nightmode": "jh_shader_nightmode", "Rain": "jh_shader_rain", "Kitsune": "jh_shader_kitsune",
+                   "Red Tint": "jh_shader_redtint", "Notebook": "jh_shader_notebook"},
         "luxels": choices(["Default", "Glass", "Clear"], ["jh_luxels_default", "jh_luxels_glass", "jh_luxels_glassclear"]),
         "triggers": choices(["Default", "Hex"], ["jh_triggers_default", "jh_triggers_hex"]),
         "tools": choices(["Default", "Tile"], ["jh_tools_default", "jh_tools_tile"]),   # GAP (NEW_ALIASES)

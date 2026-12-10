@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU: List_sprays_spraybinds, from mainmenu_settings.res (jumphud-svelte e68e827), made by
+// HUD SETTINGS MENU: List_sprays_spraybinds, from mainmenu_settings.res (jumphud-svelte 2617a04), made by
 // tools/build_settings_menu.py. #base'd by a logged file (jh_m_view or jh_m_pop) while it shows.
 "sprays_spraybinds.res"
 {
@@ -41,6 +41,17 @@
 						"ZPos"	"1"
 						"Wide"	"298"
 						"Tall"	"626"
+						"Drop"
+						{
+							"ControlName"	"ImagePanel"
+							"XPos"	"0"
+							"YPos"	"626"
+							"Wide"	"298"
+							"Tall"	"6"
+							"MouseInputEnabled"	"0"
+							"Image"	"logos/jh/settings/shadow_sink"
+							"ScaleImage"	"1"
+						}
 						"Catch"
 						{
 							"ControlName"	"CExButton"
@@ -91,7 +102,7 @@
 								"Image"	"logos/jh/settings/section"
 								"ScaleImage"	"1"
 							}
-							"Shine"
+							"Recess"
 							{
 								"ControlName"	"EditablePanel"
 								"XPos"	"0"
@@ -102,7 +113,7 @@
 								"MouseInputEnabled"	"0"
 								"PaintBackground"	"0"
 								"PaintBorder"	"1"
-								"border"	"Menu_Section_Head"
+								"border"	"Menu_Section_Recess"
 							}
 							"Title"
 							{
@@ -177,19 +188,6 @@
 								"TextAlignment"	"center"
 								"FGColor"	"Button_Panel_Heading"
 							}
-							"EdgeB"
-							{
-								"ControlName"	"EditablePanel"
-								"XPos"	"0"
-								"YPos"	"rs1"
-								"ZPos"	"15"
-								"Wide"	"f0"
-								"Tall"	"1"
-								"MouseInputEnabled"	"0"
-								"PaintBackground"	"1"
-								"BGColor_Override"	"Toggle_Button_Edge"
-								"ProportionalToParent"	"1"
-							}
 							"Tag0"
 							{
 								"ControlName"	"CExLabel"
@@ -229,7 +227,7 @@
 								"Image"	"logos/jh/settings/section"
 								"ScaleImage"	"1"
 							}
-							"Shine"
+							"Recess"
 							{
 								"ControlName"	"EditablePanel"
 								"XPos"	"0"
@@ -240,7 +238,7 @@
 								"MouseInputEnabled"	"0"
 								"PaintBackground"	"0"
 								"PaintBorder"	"1"
-								"border"	"Menu_Section_Head"
+								"border"	"Menu_Section_Recess"
 							}
 							"Title"
 							{
@@ -315,19 +313,6 @@
 								"TextAlignment"	"center"
 								"FGColor"	"Button_Panel_Heading"
 							}
-							"EdgeB"
-							{
-								"ControlName"	"EditablePanel"
-								"XPos"	"0"
-								"YPos"	"rs1"
-								"ZPos"	"15"
-								"Wide"	"f0"
-								"Tall"	"1"
-								"MouseInputEnabled"	"0"
-								"PaintBackground"	"1"
-								"BGColor_Override"	"Toggle_Button_Edge"
-								"ProportionalToParent"	"1"
-							}
 							"Tag0"
 							{
 								"ControlName"	"CExLabel"
@@ -367,7 +352,7 @@
 								"Image"	"logos/jh/settings/section"
 								"ScaleImage"	"1"
 							}
-							"Shine"
+							"Recess"
 							{
 								"ControlName"	"EditablePanel"
 								"XPos"	"0"
@@ -378,7 +363,7 @@
 								"MouseInputEnabled"	"0"
 								"PaintBackground"	"0"
 								"PaintBorder"	"1"
-								"border"	"Menu_Section_Head"
+								"border"	"Menu_Section_Recess"
 							}
 							"Title"
 							{
@@ -452,19 +437,6 @@
 								"LabelText"	"6"
 								"TextAlignment"	"center"
 								"FGColor"	"Toggle_Button_Lamp_On"
-							}
-							"EdgeB"
-							{
-								"ControlName"	"EditablePanel"
-								"XPos"	"0"
-								"YPos"	"rs1"
-								"ZPos"	"15"
-								"Wide"	"f0"
-								"Tall"	"1"
-								"MouseInputEnabled"	"0"
-								"PaintBackground"	"1"
-								"BGColor_Override"	"Toggle_Button_Edge"
-								"ProportionalToParent"	"1"
 							}
 							"Tag0"
 							{
@@ -671,6 +643,30 @@
 										"PaintBorder"	"1"
 										"border"	"Menu_Grid_Section_H"
 									}
+								}
+								"Sink"
+								{
+									"ControlName"	"ImagePanel"
+									"XPos"	"0"
+									"YPos"	"0"
+									"ZPos"	"90"
+									"Wide"	"298"
+									"Tall"	"6"
+									"MouseInputEnabled"	"0"
+									"Image"	"logos/jh/settings/shadow_sink"
+									"ScaleImage"	"1"
+								}
+								"SinkLeft"
+								{
+									"ControlName"	"ImagePanel"
+									"XPos"	"0"
+									"YPos"	"0"
+									"ZPos"	"90"
+									"Wide"	"4"
+									"Tall"	"542"
+									"MouseInputEnabled"	"0"
+									"Image"	"logos/jh/settings/shadow_sink_left"
+									"ScaleImage"	"1"
 								}
 								"TempusSprayBinds"
 								{
