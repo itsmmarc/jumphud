@@ -34,8 +34,14 @@ def timed(command):
 
 cases = [("echo (baseline)", ["echo a", "echo b"]),
          ("click: switch tab", ["jh_m_view_world; hud_reloadscheme", "jh_m_view_hud; hud_reloadscheme"]),
-         ("click: open section", ["jh_m_view_world_projectiles; hud_reloadscheme", "jh_m_view_world; hud_reloadscheme"])]
-for name, commands in cases:
+         ("click: open section", ["jh_m_view_world_projectiles; hud_reloadscheme", "jh_m_view_world; hud_reloadscheme"]),
+         # the font list, in the section with the most popovers
+         ("click: open popover", ["jh_m_open_mainfont; hud_reloadscheme", "jh_m_pop_clear; hud_reloadscheme"],
+          "jh_m_view_hud_fonts; hud_reloadscheme")]
+for name, commands, *setup in cases:
+    if setup:
+        rcon.run(setup[0], timeout=30)
+        time.sleep(1)
     done, frame = [], []
     for i in range(RUNS):
         a, b = timed(commands[i % 2])
@@ -44,5 +50,5 @@ for name, commands in cases:
         time.sleep(0.3)
     print(f"{name:22s} command {statistics.median(done):7.0f} ms   with next frame {statistics.median(frame):7.0f} ms"
           f"   (median of {RUNS}; range {min(frame):.0f}-{max(frame):.0f})")
-rcon.run("jh_m_view_hud; hud_reloadscheme", timeout=30)
+rcon.run("jh_m_pop_clear; jh_m_view_hud; cl_mainmenu_safemode 0; hud_reloadscheme", timeout=30)
 rcon.close()

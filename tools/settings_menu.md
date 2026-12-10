@@ -21,6 +21,7 @@ From the HUD root:
 | `tools/build_settings_menu.py`                | The builder: frame, header, pages, sections, Reset All, Apply Changes, checks                      |
 | `tools/menu_controls.py`, `tools/menu_kit.py` | The controls and drawing helpers, shared with the test bed (`build_settings_test.py`)              |
 | `resource/ui/mainmenu_settings.res`           | The menu: MainMenuOverride's `SafeMode` panel, which HUD SETTINGS shows (`cl_mainmenu_safemode 1`) |
+| `resource/ui/hudsettings/`                    | Each open section's list and each popover, `#base`d by `jh_m_view` / `jh_m_pop` only while shown   |
 | `resource/ui/mainmenu_settings_state.res`     | `#base` lines for its logged files                                                                 |
 | `cfg/jh_settings_menu.cfg`                    | Its aliases, exec'd by `cfg/jh_setup.cfg`                                                          |
 
@@ -51,6 +52,15 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
   height, at least the list's (so a short section doesn't scroll, and its popovers have room below it). `restrict_width 0`, or TF2 narrows every child by the scroll bar's width, shown or not
   (`CExScrollingEditablePanel::PerformLayout`, `tf_controls.cpp`). Each panel keeps its own scroll position. The font
   list's scroll panel works the same way.
+- **Split files.** Every click reloads the menu, so only what shows is read. The main file keeps the frame, header,
+  preview column and each page's closed list. Each open section's list (`<page>_<section>.res`) and each popover
+  (`<page>_<section>_<popover>.res`, `resetall.res`) is in `resource/ui/hudsettings/`, and a logged value that shows
+  one (`Visible 1`) starts with `echo #base; echo ../../custom/jumphud/resource/ui/hudsettings/<file>` (`menu_kit.SPLITS`).
+  Where each was, its parent keeps a hidden stub (its ControlName and `Visible 0`): TF2 keeps a panel it made once,
+  with its last settings, after its block stops loading. A split file names its parents as blocks with no keys, since a
+  `#base`d file's keys outrank the menu's. `jh_m_pop` and `jh_m_view` are the state file's last `#base` lines, or the
+  split files' defaults would outrank the settings' logged picks. `jh_m_pop` comes first, so an open popover outranks
+  its stub in the list's file. The logs aimed at a list that isn't open land on its stub, which ignores them.
 - **Popovers** share `jh_m_pop`, so only one is open. Row popovers are inside their panel's `Content`, so they scroll
   with their row. A closed one is hidden at the top, and opening it logs its position. They open down unless that goes
   past the section's end or the menu's bottom (scrolled to the top), and up only if they fit in the section, like the
@@ -132,6 +142,11 @@ rounded-corner masks went blocky, so they stay uncompressed. Pixel-grid textures
 4 texels that way.
 
 ## Panel counts and click time
+
+Measured at 1440p on 2026-12-11 with `tools/time_menu_reload.py 12` (median, command plus the next frame): one file of
+4.4 MB took about 1030 ms a click (switch tab, open section, open popover alike). Split (a 115 KB main file and 50
+files in `hudsettings/`), about 605 ms, the same as a reload with the menu closed (610 ms): the rest is the HUD.
+
 
 `python tools/count_panels.py` lists the panels each row and popover type makes, to find what's worth merging.
 

@@ -8,6 +8,7 @@
 #   tools/settings_aliases.py    what each option runs (the HUD's aliases, cvars, and aliases this menu adds)
 # Writes:
 #   resource/ui/mainmenu_settings.res        the menu (MainMenuOverride's SafeMode panel, which HUD SETTINGS opens)
+#   resource/ui/hudsettings/                 each open section's list and each popover, #base'd only while shown
 #   resource/ui/mainmenu_settings_state.res  #base lines for its logged files, loaded before the panels
 #   cfg/jh_settings_menu.cfg                 its aliases (exec'd by cfg/jh_setup.cfg)
 #   materials/vgui/logos/jh/settings/previews/  tile images, from the mockup's previews
@@ -35,7 +36,7 @@ from menu_controls import (NOTE_ROW, Menu, _label, color_picker, color_row, cvar
 from menu_kit import (B_EDGE, B_SWATCH_SMALL, B_LINE_LEFT, B_LIT_RAISED, B_POPOVER_SHADOW, B_RAISED, B_SECTION_HEAD, C_DANGER,
                       C_EDGE, C_LABEL, C_LAMP, C_MENU, C_POPOVER, C_SECTION, C_SELECTED, C_TEXT, COLORS, HUD, IMG, LAMP,
                       LABEL_X, RIGHT, ROW, SWATCH_W, TAG_PAD, LogFile, Panel, aliases, bordered, box, child, click, fill, grid_lines,
-                      hover_image, image, key, key_shadow, label, raised_edge, settings_block, text_width, write_cfg,
+                      hover_image, image, key, key_shadow, label, raised_edge, settings_block, text_width, write_cfg, write_split,
                       write_hover_textures, write_res, write_state)
 from vtf import lerp, texture
 
@@ -1031,6 +1032,31 @@ def write_textures():
 # ---------------------------------------------------------------------------------------------------------------------
 # Write
 # ---------------------------------------------------------------------------------------------------------------------
+# ---------------------------------------------------------------------------------------------------------------------
+# Split files: every click reloads the menu, so each open section's list and each popover is in its own file in
+# resource/ui/hudsettings/, and the view and popover files #base only the one that shows. The main file keeps the frame,
+# the header, the preview column, the closed lists, and a hidden stub for each split panel.
+# ---------------------------------------------------------------------------------------------------------------------
+SPLIT_DIR = HUD / "resource/ui/hudsettings"
+splits = []
+
+
+def split(panel, file):
+    splits.append(menu_kit.split_panel(panel, SPLIT_DIR / file, f"../../custom/{HUD.name}/resource/ui/hudsettings/{file}"))
+
+
+def split_popovers(parent, prefix):
+    for pop in [c for c in parent.children if c.name.startswith("Pop_")]:
+        split(pop, f"{prefix}{pop.name[4:].lower()}.res")
+
+
+for (pid, sid), lst in lists.items():
+    if sid is not None:
+        name = f"{short(pid)}_{short(sid)}"
+        split_popovers(child(lst, "Content"), name + "_")   # first, so the list's file has their stubs
+        split(lst, name + ".res")
+split_popovers(frame, "")
+
 write_previews()
 write_spray_textures()
 write_textures()
@@ -1041,7 +1067,16 @@ write_res(HUD / "resource/ui/mainmenu_settings.res", [safemode], [
     "Loaded by mainmenuoverride.res after mainmenu_settings_state.res (its logged files). HUD SETTINGS opens it",
     "(cl_mainmenu_safemode 1 shows the SafeMode panel).",
 ])
-write_state(HUD / "resource/ui/mainmenu_settings_state.res", LogFile.all, "../../../../cfg/jumphud/")
+SPLIT_DIR.mkdir(exist_ok=True)
+for old in SPLIT_DIR.glob("*.res"):
+    old.unlink()
+for panel, path in splits:
+    write_split(panel, path, [f"HUD SETTINGS MENU: {panel.name}, from mainmenu_settings.res ({DATA['source']}), made by",
+                              "tools/build_settings_menu.py. #base'd by a logged file (jh_m_view or jh_m_pop) while it shows."])
+# jh_m_pop and jh_m_view last: they #base the split files, whose keys would otherwise outrank the settings' own logged
+# files (the first value found wins). jh_m_pop before jh_m_view, so an open popover outranks its stub in the list's file.
+write_state(HUD / "resource/ui/mainmenu_settings_state.res",
+            [log for log in LogFile.all if log not in (popup, view)] + [popup, view], "../../../../cfg/jumphud/")
 write_cfg(HUD / "cfg/jh_settings_menu.cfg", [
     "=" * 100,
     f"HUD SETTINGS MENU (resource/ui/mainmenu_settings.res). Made by tools/build_settings_menu.py from {DATA['source']}.",

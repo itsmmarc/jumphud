@@ -858,15 +858,50 @@ def kv_echoes(changes):
     return words
 
 
+# Panels written to their own file (split_panel): id(panel) -> the #base path from tf/cfg/jumphud/. A logged value that
+# shows one (Visible 1) also #bases its file, so the game only reads the open section and popover.
+SPLITS = {}
+
+
+def split_panel(panel, path, base):
+    """Moves panel out of its parent's block into its own file (path, written by write_split), leaving a hidden stub:
+    TF2 keeps a panel it made once, with its last settings, after its block stops loading, so the stub hides it. The
+    panel keeps its parent, so its path and ActionSignalLevel stay the same. base: the #base path from tf/cfg/jumphud/."""
+    parent = panel.parent
+    stub = Panel(panel.name, panel.keys["ControlName"], visible=False)
+    stub.keys = {"ControlName": panel.keys["ControlName"], "Visible": 0}
+    stub.parent = parent
+    parent.children[parent.children.index(panel)] = stub
+    SPLITS[id(panel)] = base
+    return panel, path
+
+
+def write_split(panel, path, header):
+    """A split panel's file: its parents as blocks with no keys (a #based file's keys outrank the menu's, so they only
+    name the way down), then the panel itself."""
+    lines = [f"// {line}" if line else "//" for line in header] + [f'"{Path(path).name}"', "{"]
+    names = panel.path()[:-1]
+    for d, n in enumerate(names, 1):
+        lines += ["\t" * d + f'"{n}"', "\t" * d + "{"]
+    _write_panel(panel, len(names) + 1, lines)
+    for d in range(len(names), 0, -1):
+        lines.append("\t" * d + "}")
+    lines.append("}")
+    Path(path).write_bytes(("\r\n".join(lines) + "\r\n").encode("utf-8"))
+
+
 def aliases(log):
-    """The alias lines for a logged file: _clear, _log, and one alias per value. Long logs are chained."""
+    """The alias lines for a logged file: _clear, _log, and one alias per value. Long logs are chained. A value that
+    shows a split panel starts with a #base line for its file."""
     lines = [f'alias {log.name}_clear "sixense_clear_bindings; sixense_write_bindings jumphud/{log.name}.txt"',
              f'alias {log.name}_log "con_logfile cfg/jumphud/{log.name}.txt"']
     for alias, changes in log.values.items():
         if not changes:
             lines.append(f'alias {alias} "{log.name}_clear"')
             continue
-        echoes = [f"echo {w}" for w in kv_echoes(changes)]
+        bases = [SPLITS[id(p)] for p, k, v in changes if id(p) in SPLITS and k == "Visible" and str(v) == "1"]
+        echoes = [e for b in bases for e in ("echo #base", f"echo {b}")]
+        echoes += [f"echo {w}" for w in kv_echoes(changes)]
         parts, current = [], [f"{log.name}_clear", f"{log.name}_log"]
         for e in echoes:
             if len(f'alias {alias}_c9 "' + "; ".join(current + [e, alias + "_c9"]) + '"') > MAX_ALIAS_LINE:
@@ -884,12 +919,17 @@ def aliases(log):
 # ---------------------------------------------------------------------------------------------------------------------
 # Writing
 # ---------------------------------------------------------------------------------------------------------------------
-def write_res(path, root_children, header):
-    """Writes a .res file holding a MainMenuOverride block with the given panels, CRLF like the HUD's other files."""
+def menu_root(*children):
     root = Panel("MainMenuOverride", None)
     root.keys = {"FieldName": "MainMenuOverride", "Visible": 1, "Enabled": 1, "XPos": 0, "YPos": 0, "ZPos": 0,
                  "Wide": "f0", "Tall": 480}
-    root.add(*root_children)
+    root.add(*children)
+    return root
+
+
+def write_res(path, root_children, header):
+    """Writes a .res file holding a MainMenuOverride block with the given panels, CRLF like the HUD's other files."""
+    root = menu_root(*root_children)
     lines = [f"// {line}" if line else "//" for line in header] + [f'"{Path(path).name}"', "{"]
     _write_panel(root, 1, lines)
     lines.append("}")

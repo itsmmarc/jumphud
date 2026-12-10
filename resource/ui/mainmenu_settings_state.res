@@ -1,5 +1,3 @@
-"#base"         "../../../../cfg/jumphud/jh_m_pop.txt"
-"#base"         "../../../../cfg/jumphud/jh_m_view.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_pending.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_restart.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_psel.txt"
@@ -94,3 +92,5 @@
 "#base"         "../../../../cfg/jumphud/jh_m_tempusspray1.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_tempusspray2.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_tempusspray3.txt"
+"#base"         "../../../../cfg/jumphud/jh_m_pop.txt"
+"#base"         "../../../../cfg/jumphud/jh_m_view.txt"
