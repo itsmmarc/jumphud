@@ -1,4 +1,4 @@
-"Resource/UI/custom/#Customization_Menu/HUD_Customization_Folder.res"
+"Resource/UI/HUD_Folder.res"
 {
 	"MainMenuOverride"
 	{

@@ -3882,7 +3882,7 @@
         }
         // >>> HUD Settings menu fonts
         // HUD Settings menu fonts (made by tools/build_settings_menu.py): the font list shows each font in
-        // itself, at the list's size (10, so tall 13). Copied from the old menu's Showcase_ fonts.
+        // itself, at the list's size (10, so tall 13), from tools/font_list_fonts.res.
         "Menu_Tab_Bold"	// the current page tab (13)
         {
             "1"

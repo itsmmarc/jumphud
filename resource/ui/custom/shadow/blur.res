@@ -130,27 +130,6 @@
                 "blur"              "2"
             }
         }
-        "Showcase_Speedo_Large_Shadow"
-        {
-            "1"
-            {
-                "blur"              "2"
-            }
-        }
-        "Showcase_Speedo_Medium_Shadow"
-        {
-            "1"
-            {
-                "blur"              "2"
-            }
-        }
-        "Showcase_Speedo_Small_Shadow"
-        {
-            "1"
-            {
-                "blur"              "2"
-            }
-        }
         "Symbols14_Shadow"
         {
             "1"

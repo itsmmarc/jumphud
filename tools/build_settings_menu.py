@@ -957,9 +957,9 @@ SHOWCASE = {"Coolvetica Italic": "Coolvetica_Italic", "Coolvetica Regular Bold":
 
 
 def write_fonts():
-    show = (HUD / "resource/ui/custom/#customization_menu/font_showcase.res").read_text(encoding="utf-8")
+    show = (HUD / "tools/font_list_fonts.res").read_text(encoding="utf-8")
     out = ["        // HUD Settings menu fonts (made by tools/build_settings_menu.py): the font list shows each font in",
-           "        // itself, at the list's size (10, so tall 13). Copied from the old menu's Showcase_ fonts."]
+           "        // itself, at the list's size (10, so tall 13), from tools/font_list_fonts.res."]
     out += ['        "Menu_Tab_Bold"\t// the current page tab (13)',
             "        {", '            "1"', "            {",
             '                "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]',

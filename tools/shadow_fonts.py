@@ -2,7 +2,7 @@
 
 Shadow labels (the ones coloured Main_Shadow / Main_Shadow_Transparent) use <Font>_Shadow instead of <Font>, so
 the Shadow Style option can blur them without touching the text they sit under. Each <Font>_Shadow is a copy of
-<Font>, placed right after it, in every scheme file that defines <Font>: fonts_scheme.res, font_showcase.res and
+<Font>, placed right after it, in every scheme file that defines <Font>: fonts_scheme.res and
 each font_prim_*.res, so a shadow always matches the picked main font.
 
 Blur (the default): clientscheme.res #bases resource/ui/custom/shadow/blur.res right below
@@ -21,8 +21,7 @@ import sys
 FONTS = """
 ClassSymbols24 ClassSymbols120 HudFontMediumBigBold HudFontMediumSmallBold HudFontSmallestBold HypnotizeIcons80
 Ingame_Large Ingame_Medium m0refont12 m0refont14 m0refont16 m0refont18 m0refont24 MatchSummaryStatsAndMedals
-Score_ExtraLarge Score_Large Score_Medium Score_Small Showcase_Speedo_Large Showcase_Speedo_Medium
-Showcase_Speedo_Small Symbols14 Symbols16 Symbols20 Symbols24 Symbols28 TargetID TargetID_Medium TargetID_Small
+Score_ExtraLarge Score_Large Score_Medium Score_Small Symbols14 Symbols16 Symbols20 Symbols24 Symbols28 TargetID TargetID_Medium TargetID_Small
 TeamName Uber_Spec_10
 """.split()
 SUFFIX = "_Shadow"
@@ -31,7 +30,6 @@ BLUR_FILE = "resource/ui/custom/shadow/blur.res"
 OFFSET_FILE = "resource/ui/custom/shadow/offset.res"
 SCHEME_FILES = [
     "resource/scheme/fonts_scheme.res",
-    "resource/ui/custom/#customization_menu/font_showcase.res",
     *sorted(glob.glob("resource/ui/custom/fonts/font_prim_*.res")),
 ]
 

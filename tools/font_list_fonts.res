@@ -1,75 +1,8 @@
-"Scheme"
+// The HUD Settings menu's font list fonts: one block per font, read by tools/build_settings_menu.py (write_fonts),
+// which sets each one's tall to the list's and writes them into resource/scheme/fonts_scheme.res. The game doesn't
+// read this file. Moved from the old menu's font_showcase.res (its Showcase_ fonts).
+"FontListFonts"
 {
-    "Fonts"
-    {
-        "Showcase_Speedo_Large"
-        {
-            "1"
-            {
-                "name"              "Coolvetica Italic"
-                "tall"              "32"
-                "weight"            "400"
-                "additive"          "0"
-                "antialias"         "1"
-            }
-        }
-        "Showcase_Speedo_Large_Shadow"    // copy of Showcase_Speedo_Large for shadow labels, made by tools/shadow_fonts.py
-        {
-            "1"
-            {
-                "name"              "Coolvetica Italic"
-                "tall"              "32"
-                "weight"            "400"
-                "additive"          "0"
-                "antialias"         "1"
-            }
-        }
-        "Showcase_Speedo_Medium"
-        {
-            "1"
-            {
-                "name"              "Coolvetica Italic"
-                "tall"              "20"
-                "weight"            "400"
-                "additive"          "0"
-                "antialias"         "1"
-            }
-        }
-        "Showcase_Speedo_Medium_Shadow"    // copy of Showcase_Speedo_Medium for shadow labels, made by tools/shadow_fonts.py
-        {
-            "1"
-            {
-                "name"              "Coolvetica Italic"
-                "tall"              "20"
-                "weight"            "400"
-                "additive"          "0"
-                "antialias"         "1"
-            }
-        }
-        "Showcase_Speedo_Small"
-        {
-            "1"
-            {
-                "name"              "Coolvetica Italic"
-                "tall"              "12"
-                "weight"            "0"
-                "additive"          "0"
-                "antialias"         "1"
-                "dropshadow"        "0"
-            }
-        }
-        "Showcase_Speedo_Small_Shadow"    // copy of Showcase_Speedo_Small for shadow labels, made by tools/shadow_fonts.py
-        {
-            "1"
-            {
-                "name"              "Coolvetica Italic"
-                "tall"              "12"
-                "weight"            "0"
-                "additive"          "0"
-                "antialias"         "1"
-                "dropshadow"        "0"
-            }
-        }
         "Showcase_Coolvetica_Italic"
         {
             "1"
@@ -88,48 +21,20 @@
                 "antialias"         "1"
             }
         }
+        "Showcase_Roboto"
+        {
+            "1"
+            {
+                "name"              "Roboto Black"
+                "Tall"              "24"
+                "antialias"         "1"
+            }
+        }
         "Showcase_Renogare"
         {
             "1"
             {
                 "name"              "renogare_soft_regular"
-                "Tall"              "24"
-                "antialias"         "1"
-            }
-        }
-        "Showcase_Poppins"
-        {
-            "1"
-            {
-                "name"              "Poppins Black Italic" [$WINDOWS]
-                "name"              "Poppins" [$LINUX]
-                "Tall"              "32"
-                "antialias"         "1"
-            }
-        }
-        "Showcase_Square"
-        {
-            "1"
-            {
-                "name"              "square_edit"
-                "Tall"              "24"
-                "antialias"         "1"
-            }
-        }
-        "Showcase_Steelfish"
-        {
-            "1"
-            {
-                "name"              "Steelfish ExtBd"
-                "Tall"              "24"
-                "antialias"         "1"
-            }
-        }
-        "Showcase_NK57"
-        {
-            "1"
-            {
-                "name"              "NK57 Monospace Sc Rg"
                 "Tall"              "24"
                 "antialias"         "1"
             }
@@ -152,25 +57,6 @@
                 "antialias"         "1"
             }
         }
-        "Showcase_Eternal"
-        {
-            "1"
-            {
-            "name"          "Eternal UI 2 Regular" [$WINDOWS]
-            "name"          "Eternal UI 2" [$LINUX]
-                "Tall"              "24"
-                "antialias"         "1"
-            }
-        }
-        "Showcase_Roboto"
-        {
-            "1"
-            {
-                "name"              "Roboto Black"
-                "Tall"              "24"
-                "antialias"         "1"
-            }
-        }
         "Showcase_Quake"
         {
             "1"
@@ -180,11 +66,58 @@
                 "antialias"         "1"
             }
         }
+        "Showcase_NK57"
+        {
+            "1"
+            {
+                "name"              "NK57 Monospace Sc Rg"
+                "Tall"              "24"
+                "antialias"         "1"
+            }
+        }
+        "Showcase_Poppins"
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "Tall"              "32"
+                "antialias"         "1"
+            }
+        }
         "Showcase_Surface"
         {
             "1"
             {
                 "name"              "Surface"
+                "Tall"              "24"
+                "antialias"         "1"
+            }
+        }
+        "Showcase_Steelfish"
+        {
+            "1"
+            {
+                "name"              "Steelfish ExtBd"
+                "Tall"              "24"
+                "antialias"         "1"
+            }
+        }
+        "Showcase_Square"
+        {
+            "1"
+            {
+                "name"              "square_edit"
+                "Tall"              "24"
+                "antialias"         "1"
+            }
+        }
+        "Showcase_Eternal"
+        {
+            "1"
+            {
+            "name"          "Eternal UI 2 Regular" [$WINDOWS]
+            "name"          "Eternal UI 2" [$LINUX]
                 "Tall"              "24"
                 "antialias"         "1"
             }
@@ -324,43 +257,4 @@
                 "antialias"         "1"
             }
         }
-        "Crosshair_Showcase"
-        {
-            "1"
-            {
-                "name"              "TF2Crosshairs_m0re_V3"
-                "Tall"              "13"
-                "antialias"         "1"
-            }
-        }
-        "Crosshair_Showcase_NE"
-        {
-            "1"
-            {
-                "name"              "TF2Crosshairs_m0re_V3"
-                "Tall"              "30"
-                "antialias"         "1"
-            }
-        }
-        "Crosshair_Showcase_OL"
-        {
-            "1"
-            {
-                "name"              "TF2Crosshairs_m0re_V3"
-                "Tall"              "30"
-                "antialias"         "1"
-                "Outline"           "1"
-            }
-        }
-        "Crosshair_Showcase_DS"
-        {
-            "1"
-            {
-                "name"              "TF2Crosshairs_m0re_V3"
-                "Tall"              "30"
-                "antialias"         "1"
-                "Dropshadow"        "1"
-            }
-        }
-    }
 }

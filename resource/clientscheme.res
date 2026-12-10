@@ -19,7 +19,6 @@
 "#base"         "ui/custom/fonts/font_prim_plexcond.res"
 "#base"         "ui/custom/fonts/font_mono_cs_plexmono.res"
 "#base"         "scheme/fonts_scheme.res"
-"#base"         "ui/custom/#customization_menu/font_showcase.res"
 // =========================================================
 // BORDERS SCHEME
 // =========================================================

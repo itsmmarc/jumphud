@@ -21,4 +21,4 @@
 "#base"         "mainmenu_window_tag.res"     // its notification tag: here only, since hud_reloadscheme would reset its count text
 "#base"         "mainmenuoverride_base.res"
 "#base"         "mainmenu_settings_state.res"     // the HUD Settings menu (tools/build_settings_menu.py): its logged files, then its panels
-"#base"         "mainmenu_settings.res"   // replaces the old custom/#customization_menu (its files are unused until cleanup)
+"#base"         "mainmenu_settings.res"
