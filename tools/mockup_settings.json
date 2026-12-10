@@ -1,5 +1,5 @@
 {
-  "source": "jumphud-svelte 2617a04",
+  "source": "jumphud-svelte c7b85b5",
   "repo": "D:/Files/_DEV/jumphud-svelte",
   "pages": [
     {
@@ -160,7 +160,6 @@
                   "id": "ammoStyle",
                   "label": "Ammo Style",
                   "options": [
-                    "Disabled",
                     "Clip Only",
                     "Clip & Reserve"
                   ],

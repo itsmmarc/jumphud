@@ -89,7 +89,7 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "monoFont": fonts("mono", mono_fonts),
         "shadowStyle": choices(["Disabled", "Offset", "Blur"],
                                ["jh_shadow_style_disabled", "jh_shadow_style_offset", "jh_shadow_style_blur"]),
-        "ammoStyle": choices(["Disabled", "Clip Only", "Clip & Reserve"], ["jh_ammo_disable", "jh_ammo_minimal", "jh_ammo_full"]),
+        "ammoStyle": choices(["Clip Only", "Clip & Reserve"], ["jh_ammo_minimal", "jh_ammo_full"]),   # hiding ammo is the hotbar's Ammo key
         "stickyCount": toggle("jh_pipes_enable", "jh_pipes_disable"),
         "chargeMarkers": toggle("jh_sticky_markers_on", "jh_sticky_markers_off"),
         "inputSize": choices(SIZES, ["jh_skeys_size_small", "jh_skeys_size_med", "jh_skeys_size_large"]),

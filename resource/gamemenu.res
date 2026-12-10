@@ -210,11 +210,11 @@
         "tooltip"           "Show Input Display"
         "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
     }
-    "MapTime_Click"
+    "Ammo_Click"
     {
-        "label"             "-"
-        "Command"           "engine jh_ctime_toggle; jh_reload_keepmenu"
-        "tooltip"           "Show Server Map Time"
+        "label"             "#"
+        "Command"           "engine jh_ammo_toggle; jh_reload_keepmenu"
+        "tooltip"           "Show Ammo"
         "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
     }
     "Luxels_Click"

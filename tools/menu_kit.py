@@ -546,6 +546,9 @@ def selected_button(name, x, y, w, h, z, text, font, lamp, visible=True, align="
               SelectedBGColor_Override="Blank", image_drawcolor="255 255 255 255", image_armedcolor="255 255 255 255",
               image_default=lit if FORCE_HOVER else rest, image_armed=lit, image_selected=lit,
               **({} if own_shadow else dict(border_default=B_SUNKEN, border_armed=B_SUNKEN, border_selected=B_SUNKEN)))
+    if "&" in str(text):
+        # a button's text is cut off at an & like a label's (see label()), and wrapping fixes it the same way
+        b.keys["CenterWrap" if align == "center" else "Wrap"] = 1
     if inset or bar:
         b.keys.update(Use_Proportional_Insets=1, TextInsetX=inset)
     if bar:

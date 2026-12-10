@@ -11,7 +11,7 @@
 "#base"         "../../../../cfg/jumphud/jh_hotbar_bars.txt"
 "#base"         "../../../../cfg/jumphud/jh_hotbar_maptext.txt"
 "#base"         "../../../../cfg/jumphud/jh_hotbar_inputs.txt"
-"#base"         "../../../../cfg/jumphud/jh_hotbar_maptime.txt"
+"#base"         "../../../../cfg/jumphud/jh_hotbar_ammo.txt"
 "#base"         "../../../../cfg/jumphud/jh_saveloc_selected.txt"
 "#base"         "../../../../cfg/jumphud/jh_teleloc_selected.txt"
 "#base"         "mainmenu_settings_test_state.res"     // HUD Settings control test bed (temporary): its logged files, then its panels

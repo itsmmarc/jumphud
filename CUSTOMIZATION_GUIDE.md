@@ -250,7 +250,7 @@ On Linux, install the fonts in `resource/scheme/fonts/` first.
 
 | Option                        | Choices                                       | Default          |
 | ----------------------------- | --------------------------------------------- | ---------------- |
-| Ammo Count Style (**Jump**)   | Disabled, Clip Only, Clip and Reserve         | Clip Only        |
+| Ammo Count Style (**Jump**)   | Clip Only, Clip and Reserve (hide it with the hotbar's Ammo key) | Clip Only        |
 | Sticky Count (**Jump**)       | Disabled, Enabled                             | Enabled          |
 | Sticky Charge Meter > Markers | Disabled, Enabled                             | Disabled         |
 
@@ -415,7 +415,7 @@ Save your location, teleport to a saved location, or choose which save and telep
 | ----------------------- | ---------------------------------------------------------------- |
 | Toggle Health Value     | Jump mode only. Hidden by default; showing it moves ammo and uber beside it |
 | Toggle Input Display    |                                                                  |
-| Toggle Server Map Time  |                                                                  |
+| Toggle Ammo             | Shows or hides ammo; Ammo Style picks clip only or clip & reserve |
 | Toggle Map Text Pop-Ups | Turned back on each time you start the game                      |
 | Toggle Luxels           | Change how they look in [Map textures](#map-textures)            |
 | Toggle Show Triggers    | Change how they look in [Map textures](#map-textures)            |

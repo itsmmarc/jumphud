@@ -20,7 +20,7 @@
 "#base"         "../../../cfg/jumphud/jh_hotbar_maptext.txt"
 "#base"         "../../../cfg/jumphud/jh_hotbar_inputs.txt"
 "#base"         "../../../cfg/jumphud/jh_hotbar_health.txt"
-"#base"         "../../../cfg/jumphud/jh_hotbar_maptime.txt"
+"#base"         "../../../cfg/jumphud/jh_hotbar_ammo.txt"
 "#base"         "../../../cfg/jumphud/jh_customization_submenu.txt"
 "#base"         "../resource/ui/mainmenu_settings_test_state.res"     // HUD Settings control test bed (temporary): its logged files, then its panels
 "#base"         "../resource/ui/mainmenu_settings_test.res"

@@ -1891,6 +1891,15 @@
                 "antialias"         "1"
             }
         }
+        "Button_Icon_M28"	// the same at 28: the Ammo key's "#", whose diagonal ink is narrower than the others and looked small at 24
+        {
+            "1"
+            {
+                "name"              "JH Tile Icons M"
+                "tall"              "28"
+                "antialias"         "1"
+            }
+        }
         "Button_Icon_J24"	// tile icons from jumphud_icons, each a tile wide and centered. Its metrics are fixed, so tall 24 = em 24.
         {
             "1"
