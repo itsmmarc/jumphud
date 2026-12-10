@@ -103,6 +103,15 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
   text panel, and the copyable panels take the list's scroll wheel (the test bed's Text fields, user-tested
   2026-12-09, results in `settings_test_bed.md`). The alias check skips `+jh_` names, since those are binds the
   buttons print.
+- **Spray badges** (SprayBadge.svelte): fullbright (`FB`) and wallhack (`WH`, wallhacklarge) sprays get a 15-unit
+  badge in their image's top right corner, outlined like a word tag: "F" in `Menu_Badge_Icons` (JumpHUDIcons) or "@" in
+  `Menu_Badge_Symbols` (m0rehud_icons), both 10 and hand-written in `fonts_scheme.res`. The popover tiles and the Spray
+  Binds thumbnails have theirs built in. A picker's thumbnail has one of each, and the picked spray's log file shows its
+  kind's. The Sprays page shows a legend under the preview (`SprayLegend`, moved down under the Linux note on Linux),
+  shown by `jh_m_view`.
+- **The window** is an Inset Well, like the pause menu window (`build_menu_window.py`, whose rim, well and plate
+  textures it uses): the header sits on a 3-unit rim, and the lists and preview column are in the well under it, with
+  the grid. So the list is 298 wide, not 304.
 - **Group intro and info.** A group's `intro` is a wrapped label above its settings. Its `info` (`sprayBinds`,
   `tempusSprayBinds`) is a block after them (`INFO` in the builder). A section can have only info (Spray Binds).
 - **Speedo swatches** show their owner's dynamic colours: each dynamic colour's file also recolours those stripes.

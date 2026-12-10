@@ -2195,6 +2195,26 @@
                 "antialias"         "1"
             }
         }
+        "Menu_Badge_Icons"	// a fullbright spray's badge: the Utilities Fullbright icon ("F") at 10, like JumpHUDIcons20's Linux size
+        {
+            "1"
+            {
+                "name"              "JumpHUDIcons"
+                "tall"              "13" [$WINDOWS]
+                "tall"              "10" [$LINUX]
+                "antialias"         "1"
+            }
+        }
+        "Menu_Badge_Symbols"	// a wallhack spray's badge: the eye ("@") at 10
+        {
+            "1"
+            {
+                "name"              "m0rehud_icons_v13"
+                "tall"              "13" [$WINDOWS]
+                "tall"              "10" [$LINUX]
+                "antialias"         "1"
+            }
+        }
         "Menu_Check_Box"	// Marlett "g" is a filled square (0.75 em, so 14 at 19): a cvar checkbox's outline, drawn by a CvarToggleCheckButton
         {
             "1"

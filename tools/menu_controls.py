@@ -597,6 +597,28 @@ def glyphs(menu, name, text, w, y, options, default, font="Crosshair_Size_18", c
 SPRAY_SWATCH = 44                    # a spray picker's thumbnail control (SettingRow.svelte's size-44)
 SPRAY_TILE_W, SPRAY_IMG_H, SPRAY_BAR_H = 68, 66, 16   # a spray tile: its image (the frame covers 1 all round) and name
 SPRAY_COLUMNS = 4
+# SprayBadge.svelte: a spray that draws unlike the rest gets a 15-unit badge 2 in from its image's top right corner,
+# outlined like a word tag: the Utilities Fullbright icon ("F" in JumpHUDIcons) or the eye ("@" in m0rehud_icons)
+BADGE = 15
+BADGES = {"fullbright": ("F", "Menu_Badge_Icons"), "wallhack": ("@", "Menu_Badge_Symbols")}
+
+
+def spray_kind(name):
+    """settings.svelte.ts sprayKind: wallhacklarge and the WH sprays draw through walls, the FB ones without lighting."""
+    return ("wallhack" if name == "wallhacklarge" or name.endswith("WH") else
+            "fullbright" if name.endswith("FB") else None)
+
+
+def spray_badge(name, x, y, z, kind, visible=True):
+    glyph, font = BADGES[kind]
+    return label(name, x, y, BADGE, BADGE, z, glyph, font, C_LABEL, "center", visible=visible, PaintBackground=1,
+                 BGColor_Override=C_MENU, PaintBorder=1, border="Menu_Tag")
+
+
+def spray_badges(w, z, kind):
+    """The badges for an image w wide (its top right corner), kind's shown: one for each kind, so a log file can swap
+    them."""
+    return [spray_badge(f"Badge_{k}", w - 2 - BADGE, 2, z, k, visible=k == kind) for k in BADGES]
 
 
 def spray_picker_size(count):
@@ -625,7 +647,8 @@ def sprays(menu, name, text, w, y, options, default, images, default_text):
     thumb = image("Thumb", 0, 0, sw, sw, 3, images[d])
     opened = box("Open", 0, 0, sw, sw, 12, visible=False, MouseInputEnabled=0)
     opened.add(bordered("Edge", 0, 0, sw, sw, 1, B_SWATCH_OPEN), rounded(sw, sw, 2, "Section", "Lamp"))
-    ctl.add(thumb, bordered("Edge", 0, 0, sw, sw, 6, B_SWATCH), rounded(sw, sw, 7, "Section", "Control"), opened)
+    badges = spray_badges(sw, 4, spray_kind(options[d]))
+    ctl.add(thumb, *badges, bordered("Edge", 0, 0, sw, sw, 6, B_SWATCH), rounded(sw, sw, 7, "Section", "Control"), opened)
     # 1 unit bigger all round, so its hover outline is outside the control (like a colour control's)
     c = click("Click", x - 1, 1, sw + 2, sw + 2, 10, None, hover_image("outline", (sw + 2, sw + 2)), pressed=False)
     row.add(_label(text, w, h=h, z=1), ctl, c)
@@ -651,6 +674,8 @@ def sprays(menu, name, text, w, y, options, default, images, default_text):
         tx, ty = 3 + (k % SPRAY_COLUMNS) * (SPRAY_TILE_W + 2), line_y + 3 + (k // SPRAY_COLUMNS) * (th + 2)
         t, _, _ = _tile(f"Tile{i}", tx, ty, SPRAY_TILE_W, th, 1, option, "Menu_Tag", SPRAY_BAR_H, "Popover", cmds[i],
                         False, image("Image", 0, 0, SPRAY_TILE_W, SPRAY_IMG_H, 1, images[i]))
+        if spray_kind(option):
+            t.add(spray_badge("Badge", SPRAY_TILE_W - 2 - BADGE, 2, 4, spray_kind(option)))
         t.children = [p for p in t.children if p.name != "On"]  # one Selected layer is shared instead
         b.add(t)
     # the selected tile (like _color_grid's): clicking it picks that spray again, or closes the picker
@@ -663,6 +688,8 @@ def sprays(menu, name, text, w, y, options, default, images, default_text):
     b.add(sel)
     for i, option in enumerate(options):
         changes = [(thumb, "Image", images[i]), (sel, "Visible", int(i != 0)), (child(item, "On"), "Visible", int(i == 0))]
+        changes += [(b_, "Visible", int(b_.name == f"Badge_{spray_kind(option)}")) for b_ in badges
+                    if b_.keys.get("Visible", 1) != int(b_.name == f"Badge_{spray_kind(option)}")]
         if i:
             changes += [(sel, "Pin_To_Sibling", f"Tile{i}"), (name_bar.text, "LabelText", option)]
         log.value(menu.alias(name, f"o{i}"), [] if i == d else changes)

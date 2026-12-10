@@ -32,7 +32,7 @@ import menu_kit
 import settings_aliases as SA
 from menu_controls import (NOTE_ROW, Menu, _label, color_picker, color_row, cvar_toggle, dropdown, glyphs, grid,
                            linux_stripe, picker_size, reset_control, segments, slider, sprays, tiles, toggle)
-from menu_kit import (B_EDGE, B_SWATCH_SMALL, B_HEADER, B_LINE_LEFT, B_LIT_RAISED, B_POPOVER_SHADOW, B_RAISED, B_SECTION_HEAD, C_DANGER,
+from menu_kit import (B_EDGE, B_SWATCH_SMALL, B_LINE_LEFT, B_LIT_RAISED, B_POPOVER_SHADOW, B_RAISED, B_SECTION_HEAD, C_DANGER,
                       C_EDGE, C_LABEL, C_LAMP, C_MENU, C_POPOVER, C_SECTION, C_SELECTED, C_TEXT, COLORS, HUD, IMG, LAMP,
                       LABEL_X, RIGHT, ROW, SWATCH_W, TAG_PAD, LogFile, Panel, aliases, bordered, box, child, click, fill, grid_lines,
                       hover_image, image, key, key_shadow, label, raised_edge, settings_block, text_width, write_cfg,
@@ -42,8 +42,13 @@ from vtf import lerp, texture
 DATA = json.loads((HUD / "tools/mockup_settings.json").read_text(encoding="utf-8"))
 W, H = 584, 432                      # HudSettings.svelte: fits 4:3 and 5:4, centred on wider screens
 HEADER, SECTION = 36, 28
-LIST_W, PREVIEW_W = 304, 280
-LIST_H = H - HEADER
+# Inset Well (themes.css, .menu-frame with a header): the title bar sits on a 3-unit rim like a plate, and the list and
+# preview column are in the well, 3 under it. The window keeps its size, so the list is 6 narrower.
+RIM = 3
+WELL_X, WELL_Y, WELL_W = RIM, RIM + HEADER + RIM, W - 2 * RIM
+PREVIEW_W = 280
+LIST_W = WELL_W - PREVIEW_W
+LIST_H = H - WELL_Y - RIM
 PREVIEW_H = PREVIEW_W * 3 // 4       # the preview is 4:3
 FOOTER = 4 + 36 + 4
 VERSION = "3.0.0"                    # MenuHeader.svelte's version label
@@ -215,10 +220,15 @@ safemode = box("SafeMode", "cs-0.5", "cs-0.5", "f0", "f0", 50, ProportionalToPar
 # behind the menu: the old menu's dimmed screen, and a click there closes an open popover
 safemode.add(fill("Dim", 0, 0, "f0", "f0", 0, "TransparentLightBlack"),
              click("Catch", 0, 0, "f0", "f0", 1, f"{popup.name}_clear", pressed=False, reload=False))
-frame = box("Menu", "c-292", "c-216", W, H, 10, ProportionalToParent=1, PaintBackground=1, BGColor_Override=C_MENU,
-            PaintBorder=1, border=B_EDGE)
+# the rim (darker toward the bottom) and its edge, then the well with the grid in it (menu-tiled), like the pause menu
+# window's (build_menu_window.py), whose textures it shares
+frame = box("Menu", "c-292", "c-216", W, H, 10, ProportionalToParent=1, PaintBackground=1,
+            BGColor_Override="Button_Panel_Rim")
 safemode.add(frame)
-frame.add(grid_lines("Backdrop", 0, 0, W, H, -1, "frame", 36), image("Shade", 0, 0, W, H, 0, IMG + "frame_shade"))
+frame.add(image("Shade", 0, 0, W, H, 0, "logos/jh/hotbar/panel_shade"),
+          bordered("Rim", 0, 0, W, H, 1, "Button_Panel_Rim_Frame"),
+          bordered("Well", WELL_X, WELL_Y, WELL_W, LIST_H, 1, "Button_Panel_Well_Frame"),
+          grid_lines("Backdrop", WELL_X, WELL_Y, WELL_W, LIST_H, 2, "frame", 36))
 menu = SettingsMenu(frame, popup)
 menu.origin = (0, 0)
 # While a row's popover is open, a click outside the list only closes it (the list's own Catch covers the list). Below
@@ -247,8 +257,10 @@ def tags_at(parent, x, y, h, tags, z=3):
 # ---------------------------------------------------------------------------------------------------------------------
 # Header: title, page tabs, version, Reset All, Close
 # ---------------------------------------------------------------------------------------------------------------------
-header = box("Header", 0, 0, W, HEADER, 20)
-header.add(image("Face", 0, 0, W, HEADER, 1, IMG + "header"), bordered("Lines", 0, 0, W, HEADER, 2, B_HEADER))
+HEADER_W = WELL_W
+header = box("Header", RIM, RIM, HEADER_W, HEADER, 20)
+header.add(image("Face", 0, 0, HEADER_W, HEADER, 1, IMG + "header"),
+           bordered("Plate", 0, 0, HEADER_W, HEADER, 2, "Menu_Plate_Frame"))
 title_w = text_width("HUD Settings", "Bold", 31)
 header.add(label("Title", 10, 0, title_w + 4, HEADER, 3, "HUD Settings", "Menu_Title", C_TEXT))
 tab_x = 10 + title_w + 10 + 8
@@ -266,7 +278,7 @@ for page in DATA["pages"]:
     tabs[page["id"]] = t
     tab_x += tw
 # the right side, from the right: Close, Reset All, the version (gap 8, 6 from the edge)
-close_x = W - 6 - 20
+close_x = HEADER_W - 6 - 20
 reset_w = text_width("Reset All", "Medium", 13) + 12 + 2
 reset_x = close_x - 8 - reset_w
 header.add(label("Version", reset_x - 8 - 40, 0, 40, HEADER, 3, VERSION, "Menu_Tag", C_LABEL, "east"),
@@ -281,7 +293,7 @@ frame.add(header)
 # ---------------------------------------------------------------------------------------------------------------------
 # Preview column: the preview (a later step), the Linux note, Apply Changes
 # ---------------------------------------------------------------------------------------------------------------------
-pv = box("PreviewColumn", LIST_W, HEADER, PREVIEW_W, LIST_H, 5)
+pv = box("PreviewColumn", WELL_X + LIST_W, WELL_Y, PREVIEW_W, LIST_H, 5)
 pv.add(bordered("Line", 0, 0, 2, LIST_H, 9, B_LINE_LEFT),
        box("Preview", 0, 0, PREVIEW_W, PREVIEW_H, 1, PaintBackground=1, BGColor_Override="Button_Popover_Background",
            PaintBorder=1, border="InnerShadowBorder"),
@@ -291,6 +303,16 @@ note = box("LinuxNote", 0, PREVIEW_H + 1, PREVIEW_W, 30, 2, visible=[(0, "[!$LIN
 note.add(fill("Stripe", 6, 6, 2, 13, 1, C_DANGER),
          label("Text", 14, 6, PREVIEW_W - 20, 13, 1, "Marked settings may be broken on Linux.", "Menu_Item", C_LABEL))
 pv.add(note)
+# the Sprays page explains the badges on its spray images (PreviewColumn.svelte), under the Linux note when it shows
+LEGEND_Y = PREVIEW_H + 1
+legend = box("SprayLegend", 0, [(LEGEND_Y, "[!$LINUX]"), (LEGEND_Y + 25, "[$LINUX]")], PREVIEW_W, 46, 2,
+             visible=False, MouseInputEnabled=0)
+for i, (kind, text) in enumerate([("fullbright", "Fullbright"), ("wallhack", "Wallhack")]):
+    ly = 6 + i * (menu_controls.BADGE + 4)
+    legend.add(menu_controls.spray_badge(f"Badge_{kind}", 6, ly, 1, kind),
+               label(f"Text_{kind}", 6 + menu_controls.BADGE + 6, ly, 100, menu_controls.BADGE, 1, text, "Menu_Item",
+                     C_LABEL))
+pv.add(legend)
 # just above the footer while jh_m_restart is logged: explains the Restart tag's arrow, like the Linux note explains
 # its stripe. Apply Changes leaves it, since only a restart applies those settings.
 NOTICE_H = 24
@@ -300,10 +322,11 @@ notice.add(label("Icon", 6, (NOTICE_H - 12) // 2, 12, 12, 1, menu_controls.RESTA
                  "center"),
            label("Text", 24, 0, PREVIEW_W - 30, NOTICE_H, 1, "Restart game to apply all changes", "Menu_Item", C_LABEL))
 pv.add(notice)
-# the footer: one panel 2 bigger than Apply Changes on each side, an edge above it
+# the footer: one panel the size of the whole footer (its gaps along its top and left, inside the column's lines), an
+# edge above it
 foot = box("Footer", 0, LIST_H - FOOTER, PREVIEW_W, FOOTER, 3, PaintBackground=1, BGColor_Override=C_SECTION)
 foot.add(fill("Edge", 0, 0, PREVIEW_W, 1, 1, C_EDGE),
-         grid_lines("Gaps", 2, 2, PREVIEW_W - 4, FOOTER - 2, 0, "section", 400, top=0))
+         grid_lines("Gaps", 1, 1, PREVIEW_W - 1, FOOTER - 1, 0, "section", 400, top=0))
 aw = PREVIEW_W - 8
 apply_cmd = f"jh_reloadkeymaterials; jh_m_pending_clear; {popup.name}_clear; {CLOSE_MENU}"
 apply_key = box("Apply", 4, 5, aw, 36, 2)
@@ -344,7 +367,7 @@ def chain(name, commands, limit=400):
             for i, p in enumerate(parts)]
 
 
-menu.origin = (0, 0)
+menu.origin = (RIM, RIM)   # the header's
 ra_ctl, ra_shadow = reset_control(menu, "ResetAll", reset_x, 8, "Reset All", "Reset all settings?",
                                   "Every setting will be reset to default. This cannot be undone!", "jh_m_reset_all")
 header.add(ra_shadow, ra_ctl)
@@ -632,7 +655,11 @@ def tempus_spray_binds(y):
     names = DATA["tempusSprayNames"]
     for i, name in enumerate(names):
         cx, cy = LABEL_X + (i % 2) * (col_w + 2), yy + (i // 2) * (entry_h + 6)
-        p.add(swatch_box(f"Thumb_{name}", cx, cy, 44, spray_image(name)),
+        thumb = swatch_box(f"Thumb_{name}", cx, cy, 44, spray_image(name))
+        if menu_controls.spray_kind(name):
+            thumb.add(menu_controls.spray_badge("Badge", 44 - 2 - menu_controls.BADGE, 2, 4,
+                                                menu_controls.spray_kind(name)))
+        p.add(thumb,
               label(f"Name_{name}", cx + 48, cy, col_w - 48, 44, 1, name, "Menu_Item", C_TEXT),
               command_field(f"Cmd_{name}", cx, cy + 46, col_w, f"sm_spray {name}"))
     rows = -(-len(names) // 2)
@@ -683,7 +710,7 @@ def scroll_panel(name, visible, content_h):
     Content's height: at least the list's, so a popover has room below a short section. A thin scroll bar sits in the list's right margin
     (controls are 6 from the right). restrict_width 0: by default every child is made narrower by the scroll bar's
     width, shown or not (CExScrollingEditablePanel::PerformLayout)."""
-    lst = Panel(name, "CExScrollingEditablePanel", 0, HEADER, LIST_W, LIST_H, 30, visible=visible, PaintBackground=0,
+    lst = Panel(name, "CExScrollingEditablePanel", WELL_X, WELL_Y, LIST_W, LIST_H, 30, visible=visible, PaintBackground=0,
                 restrict_width=0)
     lst.add(settings_block("ScrollBar", XPos="rs1", YPos=0, Wide=4, Tall="f0", ZPos=1000, ProportionalToParent=1,
                            nobuttons=1).add(settings_block("Slider", PaintBackgroundType=0,
@@ -795,6 +822,8 @@ def view_changes(pid, open_sid):
         if shown != (p["id"] == first):
             t = tabs[p["id"]]
             ch += [(child(t, "On"), "Visible", int(shown)), (child(t, "Text"), "Visible", int(not shown))]
+    if pid == "sprays":
+        ch.append((legend, "Visible", 1))
     return ch
 
 
