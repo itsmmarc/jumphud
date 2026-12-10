@@ -38,15 +38,4 @@
             }
         }
     }
-    "CurrentTime"
-    {
-        "Time"
-        {
-            "Shadows_Container"
-            {
-                "xpos"                          "1"
-                "ypos"                          "1"
-            }
-        }
-    }
 }

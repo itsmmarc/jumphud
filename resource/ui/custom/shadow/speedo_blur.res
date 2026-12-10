@@ -10,43 +10,32 @@
         {
             "Shadows_Container"
             {
-                "xpos"                          "0"
-                "ypos"                          "0"
+                "xpos"          "0"
+                "ypos"          "0"
             }
         }
         "slot_2_container"
         {
             "Shadows_Container"
             {
-                "xpos"                          "0"
-                "ypos"                          "0"
+                "xpos"          "0"
+                "ypos"          "0"
             }
         }
         "slot_3_container"
         {
             "Shadows_Container"
             {
-                "xpos"                          "0"
-                "ypos"                          "0"
+                "xpos"          "0"
+                "ypos"          "0"
             }
         }
         "slot_4_container"
         {
             "Shadows_Container"
             {
-                "xpos"                          "0"
-                "ypos"                          "0"
-            }
-        }
-    }
-    "CurrentTime"
-    {
-        "Time"
-        {
-            "Shadows_Container"
-            {
-                "xpos"                          "0"
-                "ypos"                          "0"
+                "xpos"          "0"
+                "ypos"          "0"
             }
         }
     }

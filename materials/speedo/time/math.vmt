@@ -30,7 +30,7 @@
         // TEXTURE TRANSFORMATION VARIABLES
         // ==============================================================
         "$totalWidth"                           "256"
-        "$width"                                "35"	// change depending on font: IBM Plex Sans Condensed's, the default (an empty jh_font_width.txt)
+        "$width"                                "34" // plex cond medium	// change depending on font: IBM Plex Sans Condensed's, the default (an empty jh_font_width.txt)
         "$center"                               "[0.5 0.5]"
         "$scale"                                "[1 1]"
         "$rotate"                               "0"

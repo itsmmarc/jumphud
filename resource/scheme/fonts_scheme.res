@@ -2363,8 +2363,8 @@
         {
             "1"
             {
-                "name"              "Verdana"
-                "Tall"              "9"
+                "name"              "IBM Plex Sans Condensed Medium"
+                "Tall"              "10"
                 "weight"            "400"
                 "additive"          "0"
                 "antialias"         "1"
