@@ -185,7 +185,7 @@
     "TempusHud_Click"
     {
         "label"             "'"
-        "Command"           "engine sm_hud; jh_reload_keepmenu"
+        "Command"           "engine sm_hud"
         "tooltip"           "Toggle Tempus HUD"
         "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
     }
@@ -220,35 +220,35 @@
     "Luxels_Click"
     {
         "label"             "L"
-        "Command"           "engine gameui_preventescape; toggle mat_luxels; jh_reload_keepmenu"
+        "Command"           "engine toggle mat_luxels"
         "tooltip"           "Enable Luxels"
         "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
     }
     "Triggers_Click"
     {
         "label"             "@"
-        "Command"           "engine jh_showtriggers; jh_reload_keepmenu"
+        "Command"           "engine jh_showtriggers"
         "tooltip"           "Toggle Show Triggers"
         "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
     }
     "Clips_Click"
     {
         "label"             "B"
-        "Command"           "engine gameui_preventescape; toggle r_drawclipbrushes 0 2; jh_reload_keepmenu"
+        "Command"           "engine toggle r_drawclipbrushes 0 2"
         "tooltip"           "Draw Clip Brushes"
         "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
     }
     "Fullbright_Click"
     {
         "label"             "F"
-        "Command"           "engine gameui_preventescape; toggle mat_fullbright; jh_reload_keepmenu"
+        "Command"           "engine toggle mat_fullbright"
         "tooltip"           "Enable Full Bright"
         "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
     }
     "Sprays_Click"
     {
         "label"             "E"
-        "Command"           "engine r_cleardecals permanent; jh_reload_keepmenu"
+        "Command"           "engine r_cleardecals permanent"
         "tooltip"           "Clear Sprays"
         "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
     }
