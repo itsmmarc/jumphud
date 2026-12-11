@@ -10,13 +10,13 @@
     // MAIN MENU BUTTONS: laid out in the pause menu window (resource/ui/mainmenu_window.res, tools/build_menu_window.py),
     // which draws their labels and icons itself (each button's own text is hidden under its hover image)
     // ====================================================================================================================================================
-    "Window_InGame"     // the in-game layout of the window (with the tool row): a panel the game shows or hides
+    "Window_InGame"	// the in-game layout of the window (with the tool row): a panel the game shows or hides
     {
         "label"             "."
         "Command"           "engine"
         "OnlyInGame"        "1"
     }
-    "Window_AtMenu"     // the main menu layout: shorter, with copies of the rows below
+    "Window_AtMenu"	// the main menu layout: shorter, with copies of the rows below
     {
         "label"             "."
         "Command"           "engine"
@@ -180,77 +180,77 @@
         "label"             ""
         "Command"           "engine"
         "tooltip"           ""
-        "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
+        "OnlyInGame"        "1"
     }
     "TempusHud_Click"
     {
         "label"             "'"
         "Command"           "engine sm_hud"
         "tooltip"           "Toggle Tempus HUD"
-        "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
+        "OnlyInGame"        "1"
     }
     "MapText_Click"
     {
         "label"             "E"
         "Command"           "engine jh_hudmessage_toggle; jh_reload_keepmenu"
         "tooltip"           "Show Map Text Pop-Ups"
-        "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
+        "OnlyInGame"        "1"	// TEMP: test the hotbar at the main menu
     }
     "Health_Click"
     {
         "label"             "g"
         "Command"           "engine jh_health_toggle; jh_reload_keepmenu"
         "tooltip"           "Show Health Value"
-        "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
+        "OnlyInGame"        "1"	// TEMP: test the hotbar at the main menu
     }
     "Inputs_Click"
     {
         "label"             "0"
         "Command"           "engine jh_skeys_toggle; jh_reload_keepmenu"
         "tooltip"           "Show Input Display"
-        "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
+        "OnlyInGame"        "1"	// TEMP: test the hotbar at the main menu
     }
     "Ammo_Click"
     {
         "label"             "#"
         "Command"           "engine jh_ammo_toggle; jh_reload_keepmenu"
         "tooltip"           "Show Ammo"
-        "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
+        "OnlyInGame"        "1"	// TEMP: test the hotbar at the main menu
     }
     "Luxels_Click"
     {
         "label"             "L"
         "Command"           "engine toggle mat_luxels"
         "tooltip"           "Enable Luxels"
-        "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
+        "OnlyInGame"        "1"	// TEMP: test the hotbar at the main menu
     }
     "Triggers_Click"
     {
         "label"             "@"
         "Command"           "engine jh_showtriggers"
         "tooltip"           "Toggle Show Triggers"
-        "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
+        "OnlyInGame"        "1"	// TEMP: test the hotbar at the main menu
     }
     "Clips_Click"
     {
         "label"             "B"
         "Command"           "engine toggle r_drawclipbrushes 0 2"
         "tooltip"           "Draw Clip Brushes"
-        "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
+        "OnlyInGame"        "1"	// TEMP: test the hotbar at the main menu
     }
     "Fullbright_Click"
     {
         "label"             "F"
         "Command"           "engine toggle mat_fullbright"
         "tooltip"           "Enable Full Bright"
-        "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
+        "OnlyInGame"        "1"	// TEMP: test the hotbar at the main menu
     }
     "Sprays_Click"
     {
         "label"             "E"
         "Command"           "engine r_cleardecals permanent"
         "tooltip"           "Clear Sprays"
-        "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
+        "OnlyInGame"        "1"	// TEMP: test the hotbar at the main menu
     }
     // Main menu hotbar: speedos and saves
     "Soldier_Click"
@@ -258,84 +258,84 @@
         "label"             "N"
         "Command"           "engine jh_speedo_s_toggle; jh_reload_keepmenu"
         "tooltip"           "Show Soldier Speedos"
-        "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
+        "OnlyInGame"        "1"	// TEMP: test the hotbar at the main menu
     }
     "Demo_Click"
     {
         "label"             "R"
         "Command"           "engine jh_speedo_d_toggle; jh_reload_keepmenu"
         "tooltip"           "Show Demo Speedos"
-        "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
+        "OnlyInGame"        "1"	// TEMP: test the hotbar at the main menu
     }
     "Bars_Click"
     {
         "label"             "F"
         "Command"           "engine jh_bspeedos_toggle; jh_reload_keepmenu"
         "tooltip"           "Show Bar Speedos"
-        "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
+        "OnlyInGame"        "1"	// TEMP: test the hotbar at the main menu
     }
     "HudOff_Click"
     {
         "label"             "2"
         "Command"           "engine jh_speedos_off; jh_reload_keepmenu"
         "tooltip"           "Disable HUD Speedos"
-        "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
+        "OnlyInGame"        "1"	// TEMP: test the hotbar at the main menu
     }
     "HSpeedo_Click"
     {
         "label"             "H"
         "Command"           "engine toggle_tempus_hspeedo"
         "tooltip"           "Toggle Horizontal Speedo"
-        "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
+        "OnlyInGame"        "1"	// TEMP: test the hotbar at the main menu
     }
     "VSpeedo_Click"
     {
         "label"             "V"
         "Command"           "engine toggle_tempus_vspeedo"
         "tooltip"           "Toggle Vertical Speedo"
-        "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
+        "OnlyInGame"        "1"	// TEMP: test the hotbar at the main menu
     }
     "ASpeedo_Click"
     {
         "label"             "A"
         "Command"           "engine toggle_tempus_aspeedo"
         "tooltip"           "Toggle Absolute Speedo"
-        "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
+        "OnlyInGame"        "1"	// TEMP: test the hotbar at the main menu
     }
     "TempusOff_Click"
     {
         "label"             "2"
         "Command"           "engine sm_speedo off"
         "tooltip"           "Disable Tempus Speedos"
-        "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
+        "OnlyInGame"        "1"	// TEMP: test the hotbar at the main menu
     }
     "Save_Click"
     {
         "label"             "a"
         "Command"           "engine jh_saveloc"
         "tooltip"           "Save Current Location"
-        "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
+        "OnlyInGame"        "1"	// TEMP: test the hotbar at the main menu
     }
     "Tele_Click"
     {
         "label"             "e"
         "Command"           "engine jh_tele"
         "tooltip"           "Teleport to Saved Location"
-        "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
+        "OnlyInGame"        "1"	// TEMP: test the hotbar at the main menu
     }
     "SaveSlot_Click"
     {
         "label"             ""
         "Command"           "engine jh_hotbar_savemenu; jh_reload_keepmenu"
         "tooltip"           "Select Save Slot"
-        "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
+        "OnlyInGame"        "1"	// TEMP: test the hotbar at the main menu
     }
     "TeleSlot_Click"
     {
         "label"             ""
         "Command"           "engine jh_hotbar_telemenu; jh_reload_keepmenu"
         "tooltip"           "Select Teleport Slot"
-        "OnlyInGame"        "0"     // TEMP: test the hotbar at the main menu
+        "OnlyInGame"        "1"	// TEMP: test the hotbar at the main menu
     }
     // ====================================================================================================================================================
     // TOOLS BAR - from m0rehud 6.5 classic
