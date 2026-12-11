@@ -12,14 +12,20 @@
 from pathlib import Path
 
 import menu_kit
-from menu_kit import (B_EDGE, B_HEADER, B_LIT_RAISED, C_EDGE, C_LABEL, C_LIT_TEXT, C_MENU, C_POPOVER, C_SECTION, C_TEXT, HUD, IMG,
+from make_menu_textures import SINK, SINK_LEFT
+from menu_kit import (B_EDGE, B_FOOTER_FRAME, B_HEADER, B_LIT_RAISED, C_EDGE, C_LABEL, C_LIT_TEXT, C_MENU, C_POPOVER, C_SECTION, C_TEXT, HUD, IMG,
                       ROW, Panel, _write_panel, bordered, box, click, fill, grid_lines, hover_image, image, key,
                       key_shadow, label, raised_edge, text_width, write_hover_textures)
 
 W, H = 584, 432                      # the HUD Settings menu's size
 HEADER = 36
 FOOTER = 4 + 36 + 4                  # like the menu's: Apply Changes with 4 around it
-LIST_H = H - HEADER - FOOTER
+# Inset Well, like the HUD Settings window (build_settings_menu.py): the header is a plate on a 3-unit rim, and the list
+# and footer are in the well, 3 under it
+RIM = 3
+WELL_X, WELL_Y, WELL_W = RIM, RIM + HEADER + RIM, W - 2 * RIM
+WELL_H = H - WELL_Y - RIM
+LIST_H = WELL_H - FOOTER
 TITLE = "Advanced Options"
 
 menu_kit.HOVER_DIR = "hover_adv"
@@ -27,29 +33,39 @@ menu_kit.HOVER_DIR = "hover_adv"
 dialog = Panel("TFAdvancedOptionsDialog", "EditablePanel")   # the root: its children are the file's top-level blocks
 
 
-# Header: the title and Close
-header = box("Header", 0, 0, W, HEADER, 20)
+# the rim (darker toward the bottom) and its edge, then the well, like the HUD Settings window's
+dialog.add(image("Shade", 0, 0, W, H, 0, "logos/jh/hotbar/panel_shade"),
+           bordered("Rim", 0, 0, W, H, 1, "Button_Panel_Rim_Frame"),
+           bordered("Well", WELL_X, WELL_Y, WELL_W, WELL_H, 1, "Button_Panel_Well_Frame"))
+
+# Header: the title and Close, a plate on the rim
+header = box("Header", RIM, RIM, WELL_W, HEADER, 20)
 title_w = text_width(TITLE, "Bold", 31)
-close_x = W - 6 - 20
-header.add(image("Face", 0, 0, W, HEADER, 1, IMG + "header"), bordered("Lines", 0, 0, W, HEADER, 2, B_HEADER),
+close_x = WELL_W - 6 - 20
+header.add(image("Face", 0, 0, WELL_W, HEADER, 1, IMG + "header"),
+           bordered("Plate", 0, 0, WELL_W, HEADER, 2, "Menu_Plate_Frame"),
            label("Title", 10, 0, title_w + 4, HEADER, 3, TITLE, "Menu_Title", C_TEXT),
            key_shadow("CloseShadow", close_x, 8, 20, 20, 3),
            key("Close", close_x, 8, 20, 20, 3, "r", None, font="Menu_Close", kind="danger", round_bg="Header"))
 dialog.add(header)
 
-# the rows, between the header and the footer, on an open accordion's body: its colour and 72-unit tile gaps. The code
-# sizes each row to the list's width.
-body = box("Body", 0, HEADER, W, LIST_H, 0, PaintBackground=1, BGColor_Override=C_SECTION, MouseInputEnabled=0)
-body.add(grid_lines("Backdrop", 0, 0, W, LIST_H, 0, "section", 72, right=4))
+# the rows, in the well above the footer, on an open section's body: its colour and 72-unit tile gaps, with the soft
+# shadows the menu's sections have under their heading and along their left (--sink, --sink-left). The code sizes each
+# row to the list's width.
+body = box("Body", WELL_X, WELL_Y, WELL_W, LIST_H, 2, PaintBackground=1, BGColor_Override=C_SECTION, MouseInputEnabled=0)
+body.add(grid_lines("Backdrop", 0, 0, WELL_W, LIST_H, 0, "section", 72, right=4),
+         image("Sink", 0, 0, WELL_W, SINK, 1, IMG + "shadow_sink"),
+         image("SinkLeft", 0, 0, SINK_LEFT, LIST_H, 1, IMG + "shadow_sink_left"))
 dialog.add(body)
-dialog.add(Panel("PanelListPanel", "CPanelListPanel", 0, HEADER, W, LIST_H, 1, PaintBackground=0,
+dialog.add(Panel("PanelListPanel", "CPanelListPanel", WELL_X, WELL_Y, WELL_W, LIST_H, 3, PaintBackground=0,
                  BGColor_Override="Blank"))
 
-# Footer: the menu's footer under the whole list, an edge above it, and Apply Changes, always lit (the menu's look while
-# it has changes to apply)
-foot = box("Footer", 0, H - FOOTER, W, FOOTER, 3, PaintBackground=1, BGColor_Override=C_SECTION)
-foot.add(fill("Edge", 0, 0, W, 1, 1, C_EDGE), grid_lines("Gaps", 2, 2, W - 4, FOOTER - 2, 0, "section", 400, top=0))
-aw = W - 8
+# Footer: the menu's footer under the whole list, its edge all round (like the menu's), and Apply Changes, always lit
+# (the menu's look while it has changes to apply)
+foot = box("Footer", WELL_X, WELL_Y + LIST_H, WELL_W, FOOTER, 4, PaintBackground=1, BGColor_Override=C_SECTION)
+foot.add(bordered("Frame", 0, 0, WELL_W, FOOTER, 1, B_FOOTER_FRAME),
+         grid_lines("Gaps", 1, 1, WELL_W - 1, FOOTER - 1, 0, "section", 400, top=0))
+aw = WELL_W - 8
 apply_key = box("Apply", 4, 5, aw, 36, 2)
 apply_key.add(image("Face", 0, 0, aw, 36, 1, IMG + "lit"), *raised_edge(B_LIT_RAISED),
               click("Click", 0, 0, aw, 36, 10, None, IMG + "lit_hover", down=menu_kit.B_BUTTON_DOWN),
@@ -73,10 +89,10 @@ lines = ["// ADVANCED OPTIONS DIALOG in the HUD Settings menu's style, built by 
          '\t"TFAdvancedOptionsDialog"', "\t{"]
 for k, v in {"ControlName": "EditablePanel", "FieldName": "TFAdvancedOptionsDialog", "XPos": "cs-0.5",
              "YPos": "cs-0.5", "Wide": W, "Tall": H, "Visible": 1, "Enabled": 1, "settitlebarvisible": "",
-             "PaintBackground": 1, "PaintBackgroundType": 0, "BGColor_Override": C_MENU, "PaintBorder": 1,
-             "border": B_EDGE,
+             "PaintBackground": 1, "PaintBackgroundType": 0, "BGColor_Override": "Button_Panel_Rim",
+             "PaintBorder": 0,
              # the rows' heights: a row like the menu's, a slider row with room for its ticks
-             "control_w": W, "control_h": ROW, "slider_w": W, "slider_h": 30}.items():
+             "control_w": WELL_W, "control_h": ROW, "slider_w": WELL_W, "slider_h": 30}.items():
     lines.append(f'\t\t"{k}"\t"{v}"')
 lines.append("\t}")
 for c in dialog.children:

@@ -3,9 +3,9 @@
     "Colors"
     {
         // Itsame Custom Colors
-        "Highlight_Color_Bright"                        "98 219 220 255"
-        "Highlight_Color_Mid"                           "81 181 182 255"
-        "Highlight_Color_Dark"                          "58 130 131 255"
+        "Highlight_Color_Bright"                        "178 216 95 255"    // shows 179 217 95: the HUD Settings menu's selected text (Toggle_Button_Icon_On)
+        "Highlight_Color_Mid"                           "144 185 62 255"    // shows 145 186 60: its lit face (Menu_Check_Lit)
+        "Highlight_Color_Dark"                          "61 75 37 255"      // shows 59 74 32: its flat hover face (Menu_Hover_Background), behind light text
         "ScrollBar"                                     "255 255 255 50"
         "CustomizationOptionBG"                         "104 101 100 255"
         // Tile buttons and toggle buttons (the mockups' Dev Keys theme; first used by the main menu hotbar)
@@ -123,8 +123,8 @@
         // ----------------------------------------------------------------------------------
         // MENUS
         // ----------------------------------------------------------------------------------
-        "Menu_Accent"                                   "98 219 220 255"
-        "Class_Selection"                               "0 200 200 255"
+        "Menu_Accent"                                   "178 216 95 255"    // shows 179 217 95: hovered and selected text, like the HUD Settings menu's selected text
+        "Class_Selection"                               "142 194 36 255"    // shows 143 195 31: the HUD Settings menu's lamp (Toggle_Button_Lamp_On)
         // BACKGROUNDS
         "Background_Main"                               "17 20 20 200"
         "Background_Main_Dark"                          "17 20 20 240"
@@ -135,7 +135,7 @@
         // BUTTONS
         "Button_Bright"                                 "16 17 17 255"
         "Button_Dark"                                   "10 10 10 255"
-        "Button_Hover"                                  "81 181 182 255"
+        "Button_Hover"                                  "77 87 58 255"      // shows 76 86 55: a hovered button's face, like the HUD Settings menu's hovered key (Menu_Hover_Face)
         "Button_Red"                                    "190 60 60 255"
         "Button_Red_Hover"                              "120 25 25 255"
         "Button_Green"                                  "75 105 35 255"
@@ -170,7 +170,7 @@
         "OrangeDim"                                     "178 82 22 120"
         "LightOrange"                                   "188 112 0 128"
         "GoalOrange"                                    "255 133 0"
-        "TFOrange"                                      "98 219 220 255"
+        "TFOrange"                                      "178 216 95 255"    // shows 179 217 95: the HUD Settings menu's selected text
         "Purple"                                        "137 69 99 255"
         "QuestGold"                                     "208 147 75 255"
         "HalloweenThemeColor2015_Light"                 "238 126 17 255"

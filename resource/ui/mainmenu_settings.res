@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU, built from the jumphud-svelte mockup (jumphud-svelte 2d11651) by tools/build_settings_menu.py.
+// HUD SETTINGS MENU, built from the jumphud-svelte mockup (jumphud-svelte 2d11651 (with uncommitted changes)) by tools/build_settings_menu.py.
 // Tune values there or in tools/menu_kit.py, or note hand edits before regenerating.
 // Loaded by mainmenuoverride.res after mainmenu_settings_state.res (its logged files). HUD SETTINGS opens it
 // (cl_mainmenu_safemode 1 shows the SafeMode panel).

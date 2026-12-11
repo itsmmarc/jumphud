@@ -37,7 +37,6 @@ Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte
 | disguisePosition | Corner, Center | `jh_disguisestatus_{corner\|center}` | `jh_disguisestatus.txt` | |
 | closedCaptions | toggle | Cvar `closecaption` | | |
 | playerModel | toggle | Cvar `cl_hud_playerclass_use_playermodel` | | |
-| inventoryResolution | 2160p … 600p | `jh_resolution_{2160\|...\|600}` | `jh_resolution.txt` | Restart |
 
 ## World page
 

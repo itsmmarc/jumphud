@@ -1,5 +1,5 @@
 {
-  "source": "jumphud-svelte 2d11651",
+  "source": "jumphud-svelte 2d11651 (with uncommitted changes)",
   "repo": "D:/Files/_DEV/jumphud-svelte",
   "pages": [
     {
@@ -212,34 +212,6 @@
                   "id": "playerModel",
                   "label": "Show Player Model",
                   "default": true
-                }
-              ]
-            },
-            {
-              "id": "inventory",
-              "title": "Inventory Background",
-              "settings": [
-                {
-                  "type": "choice",
-                  "control": "dropdown",
-                  "id": "inventoryResolution",
-                  "label": "Resolution",
-                  "options": [
-                    "2160p",
-                    "1440p",
-                    "1200p",
-                    "1080p",
-                    "1024p",
-                    "900p",
-                    "768p",
-                    "720p",
-                    "664p",
-                    "600p"
-                  ],
-                  "default": "1080p",
-                  "tags": [
-                    "Restart"
-                  ]
                 }
               ]
             }
