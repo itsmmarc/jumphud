@@ -1,0 +1,10 @@
+// HUD Settings preview: a spraypaint stroke's round end (made by tools/build_preview.py).
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/settings/preview/circle"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

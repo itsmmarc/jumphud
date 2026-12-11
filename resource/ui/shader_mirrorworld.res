@@ -5,7 +5,7 @@
         "ControlName"           "ImagePanel"
         "xpos"                  "0"
         "ypos"                  "0"
-        "zpos"                  "-10000"
+        "zpos"                  "-50"    // above TransparentViewmodelMask (-100)
         "wide"                  "f0"
         "tall"                  "480"
         "scaleimage"            "1"

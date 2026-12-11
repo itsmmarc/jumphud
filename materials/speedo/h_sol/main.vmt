@@ -12,6 +12,7 @@
 "#base"                 "../../../../cfg/jumphud/jh_speedo_s_dynclr_main.txt"
 "#base"                 "../../../../cfg/jumphud/jh_speedo_s_dynclr_close.txt"
 "#base"                 "../../../../cfg/jumphud/jh_speedo_s_dynclr_good.txt"
+"#base"                 "../../../../cfg/jumphud/jh_rainbow_s_h.txt"	// this speedo's Rainbow (HUD Settings)
 "#base"                 "../../../../cfg/jumphud/jh_speedorainbow.txt"
 "#base"                 "../colors/speedo_colors_default.vmt"
 "#base"                 "../colors/ranges/conditionals.vmt"

@@ -29,7 +29,7 @@ def color(prefix, **extras):
 
 
 def speedo(prefix, rainbow):
-    """Dynamic, Rainbow or a static colour. Rainbow is NEW: its alias logs a file nothing reads yet, and picking Dynamic
+    """Dynamic, Rainbow or a static colour. Rainbow logs the speedo's own jh_rainbow_<k>.txt (#based by its material), and picking Dynamic
     or a colour clears it."""
     clear = f"{rainbow}_clear"
     spec = {"kind": "color", "Dynamic": f"{prefix}dynamic; {clear}", "Rainbow": rainbow}
@@ -209,7 +209,9 @@ NEW_ALIASES = {
     "jh_bspeedo_precise_off": "clear:jh_bspeedo_precise",
     "jh_bspeedo_compact_on": "new:jh_bspeedo_compact:on",
     "jh_bspeedo_compact_off": "clear:jh_bspeedo_compact",
-    **{f"jh_rainbow_{k}": f"new:jh_rainbow_{k}:on" for k in
+    # Rainbow logs $enableRainbow 1 into the speedo's own file, #based by its HUD material (materials/speedo/*/main.vmt,
+    # bar/*speedo_bar.vmt) and by the menu's preview
+    **{f"jh_rainbow_{k}": f"rainbow:jh_rainbow_{k}" for k in
        ("s_h", "s_v", "s_a", "heighto", "d_h", "d_v", "d_a", "b_h", "b_v")},
 }
 

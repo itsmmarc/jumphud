@@ -13,6 +13,8 @@
 #   cfg/jh_settings_menu.cfg                 its aliases (exec'd by cfg/jh_setup.cfg)
 #   materials/vgui/logos/jh/settings/previews/  tile images, from the mockup's previews
 #   resource/scheme/fonts_scheme.res         the font list's fonts (a block between markers)
+#   the preview (build_preview.py): its textures in materials/vgui/logos/jh/settings/preview/, and Preview_* fonts in
+#   marked blocks of fonts_scheme.res, the font_prim_* / font_mono_cs_* files and the crosshair edge files
 #
 # How it works in TF2 (tools/settings_menu.md has more):
 # - Each setting has a logged file (jh_m_<id>) holding which option the menu shows as picked. Picking an option runs the
@@ -28,6 +30,7 @@ import json
 import re
 from pathlib import Path
 
+import build_preview
 import menu_controls
 import menu_kit
 import settings_aliases as SA
@@ -136,6 +139,15 @@ def default_command(sid):
     return real_command(sid, s["default"])
 
 
+# Settings whose picks change the speedo previews' materials (they #base the HUD's speedo files): picking one reloads
+# them, so the preview shows it straight away
+SPEEDO_RELOAD = {s["id"] for p in DATA["pages"] if p["id"] == "speedos" for sec in p["sections"] for g in sec["groups"]
+                 for s in g["settings"]} | {"mainFont", "shadowStyle"}
+
+# (setting id, value) -> the alias that logs picking it, so the preview's changes can be added to that log
+PICKS = {}
+
+
 class SettingsMenu(Menu):
     """The test bed's Menu, plus: picking an option also runs the setting's own alias and lights Apply Changes, and a
     popover can be inside a page (so it scrolls with its row), placed above its control if it won't fit below."""
@@ -151,12 +163,16 @@ class SettingsMenu(Menu):
         return "_".join([self.prefix, *[short(p) for p in parts]])
 
     def act(self, name, value, alias, close=False):
+        if value is not None and alias:
+            PICKS[(name, value)] = alias      # the preview's changes are logged with it (build_preview)
         cmds = [c for c in (real_command(name, value), alias) if c]
         cvar_only = isinstance(SPECS.get(name), dict) and SPECS[name].get("kind") == "cvar"
         if not cvar_only:
             cmds.append("jh_m_pending_on")
         if name in RESTART_IDS:
             cmds.append("jh_m_restart_on")
+        if name in SPEEDO_RELOAD:
+            cmds.append("jh_m_speedo_reload")
         cmds.append(f"{self.popup.name}_clear")   # a click anywhere in the menu closes an open popover
         return "; ".join(cmds)
 
@@ -213,7 +229,8 @@ class SettingsMenu(Menu):
 # Frame
 # ---------------------------------------------------------------------------------------------------------------------
 popup = LogFile("jh_m_pop")
-CLOSE_MENU = "cl_mainmenu_safemode 0; mat_queue_mode -1; gameui_allowescape"   # Close and Apply Changes
+# Close and Apply Changes (also stop the preview's crosshair animation)
+CLOSE_MENU = "cl_mainmenu_safemode 0; mat_queue_mode -1; gameui_allowescape; alias jh_m_anim; jh_m_anim_stop"
 view = LogFile("jh_m_view")
 pending = LogFile("jh_m_pending")
 restart = LogFile("jh_m_restart")   # a setting that needs a restart was changed; only startup clears it
@@ -297,13 +314,14 @@ child(child(header, "Close"), "Click").keys["Command"] = f"engine {CLOSE_MENU}; 
 frame.add(header)
 
 # ---------------------------------------------------------------------------------------------------------------------
-# Preview column: the preview (a later step), the Linux note, Apply Changes
+# Preview column: the preview (build_preview.py, filled in further down), the Linux note, Apply Changes
 # ---------------------------------------------------------------------------------------------------------------------
 pv = box("PreviewColumn", WELL_X + LIST_W, WELL_Y, PREVIEW_W, LIST_H, 5)
+# the preview's border draws over its panels (vgui paints a panel's border after its children), which it clips
+preview_box = box("Preview", 0, 0, PREVIEW_W, PREVIEW_H, 1, MouseInputEnabled=0, PaintBackground=1,
+                  BGColor_Override="Button_Popover_Background", PaintBorder=1, border="InnerShadowBorder")
 pv.add(bordered("Line", 0, 0, 2, LIST_H, 9, B_COLUMN_LINE),   # a texel wide, the edge colour, like the mockup's border-l
-       box("Preview", 0, 0, PREVIEW_W, PREVIEW_H, 1, PaintBackground=1, BGColor_Override="Button_Popover_Background",
-           PaintBorder=1, border="InnerShadowBorder"),
-       fill("PreviewEdge", 0, PREVIEW_H, PREVIEW_W, 1, 2, C_EDGE))
+       preview_box, fill("PreviewEdge", 0, PREVIEW_H, PREVIEW_W, 1, 2, C_EDGE))
 note = box("LinuxNote", 0, PREVIEW_H + 1, PREVIEW_W, 30, 2, visible=[(0, "[!$LINUX]"), (1, "[$LINUX]")],
            MouseInputEnabled=0)
 note.add(fill("Stripe", 6, 6, 2, 13, 1, C_DANGER),
@@ -555,9 +573,10 @@ def shared_color(sid, s, w, y):
     for v in [*extras, *COLORS]:
         v4 = v[:4].lower()                                  # 4 letters: Grey and Green
         log_alias = log.value(menu.alias(sid, v4), [] if v == default else look(v))
+        PICKS[(sid, v)] = log_alias
         pick = f"jh_m_{short(sid)}_p_{v4}"
         cmds = [real_command(sid, v), log_alias, f"{word}_clear", f"{word}_log", f"echo jh_m_c{k}s_{v4}", "console_unlog",
-                "jh_m_pending_on", f"{popup.name}_clear"]
+                "jh_m_pending_on", f"{popup.name}_clear"] + (["jh_m_speedo_reload"] if sid in SPEEDO_RELOAD else [])
         color_lines.extend(chain(pick, [cm for cm in cmds if cm]))
         binds.append(f"alias jh_m_c{k}_{v4} {pick}")
     color_lines.extend(chain(f"jh_m_{short(sid)}_b", binds))
@@ -940,9 +959,13 @@ for page in DATA["pages"]:
 # ---------------------------------------------------------------------------------------------------------------------
 # The view file: which page shows and which section is open (which scroll panel shows)
 # ---------------------------------------------------------------------------------------------------------------------
+assert (PREVIEW_W, PREVIEW_H) == (build_preview.PW, build_preview.PH)
+preview = build_preview.build(preview_box, DATA, SETTINGS, spray_image)
+
+
 def view_changes(pid, open_sid):
     first = DATA["pages"][0]["id"]
-    ch = []
+    ch = list(preview.view_changes(pid, open_sid))
     target = lists[(pid, open_sid)]
     if target is not lists[(first, None)]:
         ch += [(lists[(first, None)], "Visible", 0), (target, "Visible", 1)]
@@ -959,18 +982,25 @@ def view_changes(pid, open_sid):
     return ch
 
 
+ANIM_VIEWS = {("crosshair", "xhair")}   # build_preview's crosshair blink (scripts/animations/hudanimations_settings.txt)
+
+
+def anim(pid, sid):
+    return "alias jh_m_anim jh_m_anim_on" if (pid, sid) in ANIM_VIEWS else "alias jh_m_anim; jh_m_anim_stop"
+
+
 page_alias = {}
 for page in DATA["pages"]:
     pid = page["id"]
     page_alias[pid] = view.value(f"jh_m_view_{pid}", view_changes(pid, None))
-    child(tabs[pid], "Click").keys["Command"] = f"engine {page_alias[pid]}; {popup.name}_clear; {RELOAD}"
+    child(tabs[pid], "Click").keys["Command"] = f"engine {page_alias[pid]}; {popup.name}_clear; {anim(pid, None)}; {RELOAD}"
     for sec in page["sections"]:
         sections[(pid, sec["id"])]["open"] = view.value(f"jh_m_view_{short(pid)}_{short(sec['id'])}",
                                                          view_changes(pid, sec["id"]))
 for c, pid, sid in openers:
-    c.keys["Command"] = f"engine {sections[(pid, sid)]['open']}; {popup.name}_clear; {RELOAD}"
+    c.keys["Command"] = f"engine {sections[(pid, sid)]['open']}; {popup.name}_clear; {anim(pid, sid)}; {RELOAD}"
 for c, pid in closers:
-    c.keys["Command"] = f"engine {page_alias[pid]}; {popup.name}_clear; {RELOAD}"
+    c.keys["Command"] = f"engine {page_alias[pid]}; {popup.name}_clear; {anim(pid, None)}; {RELOAD}"
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Speedo swatches show their owner's dynamic colours: each dynamic colour's file also recolours those stripes
@@ -1001,6 +1031,19 @@ for (pid, sid), o in sections.items():
                             changes.append((look, "BGColor_Override", f"m0re{value}"))
 
 # ---------------------------------------------------------------------------------------------------------------------
+# The preview: each option's log also changes the preview (build_preview.py), by what differs from the default's
+# ---------------------------------------------------------------------------------------------------------------------
+log_owner = {alias: log for log in LogFile.all for alias in log.values}
+for sid, by_value in preview.rules.items():
+    for value, changes in by_value.items():
+        alias = PICKS.get((sid, value))
+        assert alias, f"preview: no alias picks {value!r} for {sid}"
+        if not changes:
+            continue
+        assert log_owner[alias].values[alias], f"preview: {sid} {value!r} is the default, but changes the preview"
+        log_owner[alias].values[alias].extend(changes)
+
+# ---------------------------------------------------------------------------------------------------------------------
 # Reset All and section Resets
 # ---------------------------------------------------------------------------------------------------------------------
 setting_logs = [log for log in LogFile.all if log not in (popup, view, pending, restart, psel)]
@@ -1009,7 +1052,9 @@ reset_lines = []
 # jh_customization_reset first (it also resets things the menu doesn't show), then every setting's default
 reset_all = (["jh_customization_reset"] + [default_command(sid) for sid in SETTINGS if default_command(sid)]
              + [f"{log.name}_clear" for log in setting_logs] + [f"{f}_clear" for f in word_files.values()]
-             + ["jh_m_pending_on"] + (["jh_m_restart_on"] if RESTART_IDS else []))
+             + ["jh_m_pending_on"] + (["jh_m_restart_on"] if RESTART_IDS else [])
+             # every material the settings change, the previews' included (mat_reloadmaterial: needs sv_cheats 1)
+             + ["jh_reloadkeymaterials"])
 reset_lines += chain("jh_m_reset_all", reset_all)
 for (pid, sid), o in sections.items():
     if not o["sec"].get("hasPreset"):
@@ -1019,7 +1064,7 @@ for (pid, sid), o in sections.items():
            [default_command(i) for i in ids if default_command(i)] + \
            [f"{log_of[i].name}_clear" for i in ids if i in log_of] + \
            [f"{word_files[i]}_clear" for i in ids if i in word_files] + ["jh_m_pending_on"] + \
-           (["jh_m_restart_on"] if RESTART_IDS.intersection(ids) else [])
+           (["jh_m_restart_on"] if RESTART_IDS.intersection(ids) else []) +            (["jh_m_speedo_reload"] if SPEEDO_RELOAD.intersection(ids) else [])
     reset_lines += chain(f"jh_m_reset_{short(sid)}", cmds)
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -1032,6 +1077,11 @@ for name, body in SA.NEW_ALIASES.items():
         if f not in new_files:
             new_files.append(f)
         new_lines.append(f'alias {name} "{f}_clear; {f}_log; echo {word}; console_unlog"')
+    elif body.startswith("rainbow:"):
+        f = body[8:]
+        if f not in new_files:
+            new_files.append(f)
+        new_lines.append(f'alias {name} "{f}_clear; {f}_log; echo x; echo {{; echo $enableRainbow; echo 1; echo }}; console_unlog"')
     elif body.startswith("clear:"):
         new_lines.append(f'alias {name} "{body[6:]}_clear"')
     else:
@@ -1051,7 +1101,13 @@ for f in (HUD / "cfg").rglob("*.cfg"):
     existing |= set(re.findall(r'(?m)^\s*alias\s+"?([\w.]+)"?', f.read_text(encoding="utf-8", errors="replace")))
 clash = [n for n in SA.NEW_ALIASES if n in existing]
 assert not clash, f"NEW_ALIASES already defined in cfg/: {clash}"
-body_lines = new_lines + file_lines + color_lines + reset_lines
+preview_lines = (["", "// The preview: reload the speedo previews' materials (substring: every material under those folders), and the",
+          "// crosshair section's blink (jh_m_anim runs after each reload; the crosshair section points it at jh_m_anim_on)",
+          'alias jh_m_speedo_reload "mat_reloadmaterial logos/jh/custom/speedos; mat_reloadmaterial logos/jh/custom/barspeedos"',
+          'alias jh_m_anim ""', 'alias jh_m_anim_stop ""',
+          'alias jh_m_anim_on "testhudanim JH_PreviewHit_Start; alias jh_m_anim_stop jh_m_anim_stop_on"',
+          'alias jh_m_anim_stop_on "testhudanim JH_PreviewHit_Stop; alias jh_m_anim_stop"'])
+body_lines = new_lines + file_lines + color_lines + preview_lines + reset_lines
 for log in LogFile.all:
     body_lines += aliases(log)
 defined = existing | set(re.findall(r'(?m)^alias ([\w.]+)', "\n".join(body_lines)))
@@ -1070,7 +1126,7 @@ for p in walk(safemode):
         cmd = cmd.replace("jh_reload_keepmenu", RELOAD)
         p.keys["Command"] = cmd
         used |= set(re.findall(r"(?<![/\w+])(jh_\w+)", cmd))   # not +jh_ binds that a command field prints
-for line in body_lines:
+for line in (ln for ln in body_lines if ln.startswith("alias")):
     used |= set(re.findall(r"(?<![/\w])(jh_\w+)", line.split('"', 1)[1]))
 unknown = sorted(u for u in used if u not in defined and not u.startswith("jumphud"))
 assert not unknown, f"aliases used but not defined: {unknown}"
@@ -1188,10 +1244,25 @@ for (pid, sid), lst in lists.items():
         split(lst, name + ".res")
 split_popovers(frame, "")
 
+
+
+def restart_anim(panel):
+    cmd = panel.keys.get("Command")
+    if isinstance(cmd, str) and (cmd.rstrip("; ").endswith(RELOAD) or cmd.rstrip("; ").endswith("jh_reload_keepmenu")):
+        panel.keys["Command"] = cmd.rstrip("; ") + "; jh_m_anim"
+    for c in panel.children:
+        restart_anim(c)
+
+
+restart_anim(safemode)
+for panel, _ in splits:
+    restart_anim(panel)
 write_previews()
+build_preview.write_textures(DATA["repo"])
 write_spray_textures()
 write_textures()
 write_fonts()
+build_preview.write_fonts()
 write_res(HUD / "resource/ui/mainmenu_settings.res", [safemode], [
     f"HUD SETTINGS MENU, built from the jumphud-svelte mockup ({DATA['source']}) by tools/build_settings_menu.py.",
     "Tune values there or in tools/menu_kit.py, or note hand edits before regenerating.",
@@ -1215,6 +1286,7 @@ write_cfg(HUD / "cfg/jh_settings_menu.cfg", [
     "=" * 100,
 ], ["// Aliases the menu adds: GAP ones over the HUD's own, NEW ones log files nothing reads yet (the feature isn't built)"]
    + new_lines + file_lines + ["", "// Colour pickers (shared_color)"] + color_lines
+   + preview_lines
    + ["", "// Reset All and the sections' Resets"] + reset_lines + ["", "// The menu's logged files"]
    + [line for log in LogFile.all for line in aliases(log) + [""]])
 write_hover_textures()

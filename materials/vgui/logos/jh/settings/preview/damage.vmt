@@ -1,0 +1,10 @@
+// HUD Settings preview: the damage indicator, turned (made by tools/build_preview.py). drawcolor tints it.
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/settings/preview/damage"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

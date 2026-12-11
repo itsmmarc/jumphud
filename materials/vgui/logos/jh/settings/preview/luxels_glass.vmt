@@ -1,0 +1,10 @@
+// HUD Settings preview: a luxels row (made by tools/build_preview.py). Uncompressed, stretched; the panel scales it back.
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/settings/preview/luxels_glass"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

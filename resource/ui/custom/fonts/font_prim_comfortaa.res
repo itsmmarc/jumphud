@@ -840,5 +840,161 @@
                 "antialias"         "1"
             }
         }
+        // >>> HUD Settings preview fonts (made by tools/build_preview.py)
+        "Preview_Main_4"
+        {
+            "1"
+            {
+                "name"              "Comfortaa SemiBold"
+                "tall"              "4"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_Main_6"
+        {
+            "1"
+            {
+                "name"              "Comfortaa SemiBold"
+                "tall"              "6"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_Main_7"
+        {
+            "1"
+            {
+                "name"              "Comfortaa SemiBold"
+                "tall"              "7"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_Main_9"
+        {
+            "1"
+            {
+                "name"              "Comfortaa SemiBold"
+                "tall"              "9"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_Main_14"
+        {
+            "1"
+            {
+                "name"              "Comfortaa SemiBold"
+                "tall"              "14"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_Main_18"
+        {
+            "1"
+            {
+                "name"              "Comfortaa SemiBold"
+                "tall"              "18"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_Main_22"
+        {
+            "1"
+            {
+                "name"              "Comfortaa SemiBold"
+                "tall"              "22"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_Main_28"
+        {
+            "1"
+            {
+                "name"              "Comfortaa SemiBold"
+                "tall"              "28"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_Main_44"
+        {
+            "1"
+            {
+                "name"              "Comfortaa SemiBold"
+                "tall"              "44"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_Main_70"
+        {
+            "1"
+            {
+                "name"              "Comfortaa SemiBold"
+                "tall"              "70"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_Center_8"
+        {
+            "1"
+            {
+                "name"              "Comfortaa SemiBold"
+                "tall"              "8"
+                "weight"            "300"
+                "antialias"         "1"
+                "additive"          "1"
+            }
+        }
+        "Preview_Center_13"
+        {
+            "1"
+            {
+                "name"              "Comfortaa SemiBold"
+                "tall"              "13"
+                "weight"            "300"
+                "antialias"         "1"
+                "additive"          "1"
+            }
+        }
+        "Preview_Center_16"
+        {
+            "1"
+            {
+                "name"              "Comfortaa SemiBold"
+                "tall"              "16"
+                "weight"            "300"
+                "antialias"         "1"
+                "additive"          "1"
+            }
+        }
+        "Preview_Center_39"
+        {
+            "1"
+            {
+                "name"              "Comfortaa SemiBold"
+                "tall"              "39"
+                "weight"            "300"
+                "antialias"         "1"
+                "additive"          "1"
+            }
+        }
+        // <<< HUD Settings preview fonts
     }
 }

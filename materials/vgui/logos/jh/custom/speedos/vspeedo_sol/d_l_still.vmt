@@ -1,0 +1,8 @@
+// The HUD page's still preview: a fixed speed ($debugSpeed, the 4th sample) (made by tools/build_preview.py)
+"#base"                 "main.vmt"
+
+"UnlitGeneric"
+{
+        $isLeft 1
+        "$debugSpeed" "1100"	// the speed shown, like the clock's $debugTime
+}

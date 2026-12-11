@@ -5,6 +5,8 @@
         // DIGIT SEPERATION VARIABLES
         // ==============================================================
         "$debugSpeed"                           "0"
+        "$useVelocity"                          "0"	// jh_heighto_mode.txt sets 1 for Velocity units
+        "$debugVSpeed"                          "0"	// the still preview's speed in Velocity units
         "$blankFrame"                           "110"
         "$isLeft"                               "0"
         "$isRight"                              "0"
@@ -48,11 +50,35 @@
         "$frame4"                               "3800"
         "$frame5"                               "6700"
         "$frame6"                               "7700"	// max
+        "$vframe"                               "0"
+        "$vframe0"                              "900"	// sqrt(2 x 800 x 500)
+        "$vframe1"                              "1400"	// sqrt(2 x 800 x 1260)
+        "$vframe2"                              "1750"	// sqrt(2 x 800 x 1900)
+        "$vframe3"                              "1850"	// sqrt(2 x 800 x 2160)
+        "$vframe4"                              "2450"	// sqrt(2 x 800 x 3800)
+        "$vframe5"                              "3250"	// sqrt(2 x 800 x 6700)
+        "$vframe6"                              "3500"	// sqrt(2 x 800 x 7700)
         // ==============================================================
         // COLOR VARIABLES
         // ==============================================================
         "$colorMain"                            "{ 255 255 255 }"	// default color
         "$color"                                "$colorMain"
+        // rainbow color vars
+        "$enableRainbow"                        "0"
+        "$rainbowColor"                         "[1 1 1]"
+        "$iRandRedBool"                         "0"
+        "$rainbowRed"                           "1.0"
+        "$rainbowRedI"                          "0.0"
+        "$rainbowRedD"                          "0.0"
+        "$iRandGreenBool"                       "0"
+        "$rainbowGreen"                         "1.0"
+        "$rainbowGreenI"                        "0.0"
+        "$rainbowGreenD"                        "0.0"
+        "$iRandBlueBool"                        "0"
+        "$rainbowBlue"                          "1.0"
+        "$rainbowBlueI"                         "0.0"
+        "$rainbowBlueD"                         "0.0"
+        "$diff"                                 "0.004"	// the random walk's step, as in the real maths
         "Proxies"
         {
                 // MARK: Speed
@@ -126,7 +152,89 @@
                         "lessEqualVar"                  "$frame"
                         "greaterVar"                    "$frame6"
                 }
+                // Velocity units: the same index into the velocities
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$index"
+                        "srcVar2"                       "$0"
+                        "resultVar"                     "$vframe"
+                        "lessEqualVar"                  "$vframe"
+                        "greaterVar"                    "$vframe0"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$index"
+                        "srcVar2"                       "$1"
+                        "resultVar"                     "$vframe"
+                        "lessEqualVar"                  "$vframe"
+                        "greaterVar"                    "$vframe1"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$index"
+                        "srcVar2"                       "$2"
+                        "resultVar"                     "$vframe"
+                        "lessEqualVar"                  "$vframe"
+                        "greaterVar"                    "$vframe2"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$index"
+                        "srcVar2"                       "$3"
+                        "resultVar"                     "$vframe"
+                        "lessEqualVar"                  "$vframe"
+                        "greaterVar"                    "$vframe3"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$index"
+                        "srcVar2"                       "$4"
+                        "resultVar"                     "$vframe"
+                        "lessEqualVar"                  "$vframe"
+                        "greaterVar"                    "$vframe4"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$index"
+                        "srcVar2"                       "$5"
+                        "resultVar"                     "$vframe"
+                        "lessEqualVar"                  "$vframe"
+                        "greaterVar"                    "$vframe5"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$index"
+                        "srcVar2"                       "$6"
+                        "resultVar"                     "$vframe"
+                        "lessEqualVar"                  "$vframe"
+                        "greaterVar"                    "$vframe6"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$useVelocity"
+                        "srcVar2"                       "$0"
+                        "resultVar"                     "$frame"
+                        "lessEqualVar"                  "$frame"
+                        "greaterVar"                    "$vframe"
+                }
                 // ==============================================================
+                // the still preview: $debugVSpeed in Velocity units
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$useVelocity"
+                        "srcVar2"                       "$0"
+                        "resultVar"                     "$debugSpeed"
+                        "lessEqualVar"                  "$debugSpeed"
+                        "greaterVar"                    "$debugVSpeed"
+                }
+                // the still previews' fixed speed ($debugSpeed, like the clock's $debugTime): before the colours and the
+                // rounding, which read $frame
+                "SelectFirstIfNonZero"
+                {
+                        "srcVar1"                       "$debugSpeed"
+                        "srcVar2"                       "$frame"
+                        "resultVar"                     "$frame"
+                }
                 // MARK: COLORS
                 // ==============================================================
                 // BASE
@@ -223,6 +331,143 @@
                         "srcVar2"                       "$0"
                         "resultVar"                     "$color"
                         "greaterVar"                    "$colorMaxVel"
+                        "lessEqualVar"                  "$color"
+                }
+                // ==============================================================
+                // MARK: SPEEDO RAINBOW
+                // ==============================================================
+                // RED
+                // iRandRedBool = random(0,1)
+                "UniformNoise"
+                {
+                        "minVal"                        "$0"
+                        "maxVal"                        "$2"
+                        "resultVar"                     "$iRandRedBool"
+                }
+                "Clamp"
+                {
+                        "min"                           "$0"
+                        "max"                           "$1"
+                        "srcVar1"                       "$rainbowRed"
+                        "resultVar"                     "$rainbowRed"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$rainbowRed"
+                        "srcVar2"                       "$diff"
+                        "resultVar"                     "$rainbowRedI"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$rainbowRed"
+                        "srcVar2"                       "$diff"
+                        "resultVar"                     "$rainbowRedD"
+                }
+                // if(iRandRedBool){rainbowRed++} else {rainbowRed--}
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$iRandRedBool"
+                        "srcVar2"                       "$1"
+                        "resultVar"                     "$rainbowRed"
+                        "greaterVar"                    "$rainbowRedI"
+                        "lessEqualVar"                  "$rainbowRedD"
+                }
+                "Equals"
+                {
+                        "srcVar1"                       "$rainbowRed"
+                        "resultVar"                     "$rainbowColor[0]"
+                }
+                // GREEN
+                // iRandGreenBool = random(0,1)
+                "UniformNoise"
+                {
+                        "minVal"                        "$0"
+                        "maxVal"                        "$2"
+                        "resultVar"                     "$iRandGreenBool"
+                }
+                "Clamp"
+                {
+                        "min"                           "$0"
+                        "max"                           "$1"
+                        "srcVar1"                       "$rainbowGreen"
+                        "resultVar"                     "$rainbowGreen"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$rainbowGreen"
+                        "srcVar2"                       "$diff"
+                        "resultVar"                     "$rainbowGreenI"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$rainbowGreen"
+                        "srcVar2"                       "$diff"
+                        "resultVar"                     "$rainbowGreenD"
+                }
+                // if(iRandGreenBool){rainbowGreen++} else {rainbowGreen--}
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$iRandGreenBool"
+                        "srcVar2"                       "$1"
+                        "resultVar"                     "$rainbowGreen"
+                        "greaterVar"                    "$rainbowGreenI"
+                        "lessEqualVar"                  "$rainbowGreenD"
+                }
+                "Equals"
+                {
+                        "srcVar1"                       "$rainbowGreen"
+                        "resultVar"                     "$rainbowColor[1]"
+                }
+                // BLUE
+                // iRandBlueBool = random(0,1)
+                "UniformNoise"
+                {
+                        "minVal"                        "$0"
+                        "maxVal"                        "$2"
+                        "resultVar"                     "$iRandBlueBool"
+                }
+                "Clamp"
+                {
+                        "min"                           "$0"
+                        "max"                           "$1"
+                        "srcVar1"                       "$rainbowBlue"
+                        "resultVar"                     "$rainbowBlue"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$rainbowBlue"
+                        "srcVar2"                       "$diff"
+                        "resultVar"                     "$rainbowBlueI"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$rainbowBlue"
+                        "srcVar2"                       "$diff"
+                        "resultVar"                     "$rainbowBlueD"
+                }
+                // if(iRandBlueBool){rainbowBlue++} else {rainbowBlue--}
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$iRandBlueBool"
+                        "srcVar2"                       "$1"
+                        "resultVar"                     "$rainbowBlue"
+                        "greaterVar"                    "$rainbowBlueI"
+                        "lessEqualVar"                  "$rainbowBlueD"
+                }
+                "Equals"
+                {
+                        "srcVar1"                       "$rainbowBlue"
+                        "resultVar"                     "$rainbowColor[2]"
+                }
+                // ==============================================================
+                // RAINBOW COLOR TOGGLE
+                // ==============================================================
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$enableRainbow"
+                        "srcVar2"                       "$0"
+                        "resultVar"                     "$color"
+                        "greaterVar"                    "$rainbowColor"
                         "lessEqualVar"                  "$color"
                 }
                 // ==============================================================

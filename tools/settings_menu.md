@@ -19,6 +19,7 @@ From the HUD root:
 | `tools/mockup_settings.json`                  | The exported layout (regenerated, don't edit)                                                      |
 | `tools/settings_aliases.py`                   | What each option runs: the HUD's aliases, cvars, and the aliases the menu adds (`NEW_ALIASES`)     |
 | `tools/build_settings_menu.py`                | The builder: frame, header, pages, sections, Reset All, Apply Changes, checks                      |
+| `tools/build_preview.py`                      | The preview (HudScene and the world previews), its textures and its Preview_* fonts                |
 | `tools/menu_controls.py`, `tools/menu_kit.py` | The controls and drawing helpers, shared with the test bed (`build_settings_test.py`)              |
 | `resource/ui/mainmenu_settings.res`           | The menu: MainMenuOverride's `SafeMode` panel, which HUD SETTINGS shows (`cl_mainmenu_safemode 1`) |
 | `resource/ui/hudsettings/`                    | Each open section's list and each popover, `#base`d by `jh_m_view` / `jh_m_pop` only while shown   |
@@ -138,13 +139,58 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
   `tempusSprayBinds`) is a block after them (`INFO` in the builder). A section can have only info (Spray Binds).
 - **Speedo swatches** show their owner's dynamic colours: each dynamic colour's file also recolours those stripes.
 - **Reset All** runs `jh_customization_reset`, then every setting's default command (except the mockup's `noReset`: TF2's own cvars and crosshair, which are the player's config), then clears every
-  `jh_m_*` file. A section's Reset runs its HUD preset, its settings' defaults, and clears their files.
+  `jh_m_*` file and runs `jh_reloadkeymaterials`, so the speedos (real and preview) drop the old colours and font. A
+  section's Reset runs its HUD preset, its settings' defaults, and clears their files; it also runs `jh_m_speedo_reload`
+  when one of them changes the speedos. Both reloads need `sv_cheats 1`.
 - **Apply Changes** runs `jh_reloadkeymaterials`, clears `jh_m_pending` and closes the menu. Startup clears `jh_m_view` (HUD page, no section open), `jh_m_pending`, `jh_m_restart` and `jh_m_pop`.
 - **Restart notice.** A setting tagged Restart (or in a Restart group or section, `RESTART_IDS`) also runs
   `jh_m_restart_on`, and so do Reset All and a section Reset that includes one. That shows "Restart game to apply all
   changes" above Apply Changes, with the Restart tag's arrow ("R" in JH Menu Glyphs, `Menu_Restart`) to explain it.
   Apply Changes doesn't clear it; only startup does (`jh_setup.cfg`). Like `jh_m_pending`, changing a setting back still
   counts.
+
+## The preview
+
+`tools/build_preview.py` builds the mockup's preview (Preview.svelte, HudScene.svelte) into the `Preview` box.
+
+- **One scene, zoomed.** The HUD pages show a `Screen` box that stands for a 640 x 480 screen. Every part is placed in
+  fractions of its parent (`p` positions and sizes), so a section's zoom (Preview.svelte's `views`) only moves and
+  resizes the Screen. `jh_m_view` does that, and shows what only some sections show (Team Status, the damage
+  indicator, the bars, the class's speedos). World and Sprays show the `World` box instead.
+- **Fonts.** Text can't scale, so `jh_m_view` also sets each label's font: `Preview_Main_<tall>` and `Preview_Mono_<tall>`
+  are in a marked block at the end of every `font_prim_*.res` and `font_mono_cs_*.res` (copies of that file's
+  `Ingame_Large` and `Default`), so the preview's text follows Main Font and Mono Font after a restart, like the HUD.
+  `Preview_Chat_*` (Verdana) and `Preview_Glyph_*` (the crosshair font) are in `fonts_scheme.res`, and the crosshair
+  edge files give the Glyph fonts the picked edge. The builder rewrites the blocks every build.
+- **Settings.** Each setting's state is a function of its value (`on(sid, fn)`): the default's goes in the file, and
+  every other option's log (`jh_m_<id>`) also gets what differs from it. A section and a setting never set the same
+  key: where both decide whether something shows, they're nested boxes. The "nothing selected" notes (No Soldier
+  speedos, both bars off, the HUD crosshair off) are a box per setting, nested, so the note shows only when all agree.
+- **Speedos and bars** use the old menu's proxy materials (`materials/vgui/logos/jh/custom/speedos/`, `barspeedos/`):
+  sample speeds cycled through the colour ranges. They `#base` the same files as the HUD's own speedo materials
+  (static and dynamic colours, rounding, heighto mode and units, transparency, Rainbow, whose random walk is copied
+  from the real maths), plus each speedo's `jh_rainbow_<k>.txt` (per-speedo Rainbow, which the HUD's own speedo materials read too).
+  The HUD pages show still copies (`d_l_still`: `$debugSpeed` set to the 4th sample, like the clock's `$debugTime`,
+  applied to `$frame` before the colour and rounding maths; the heighto's `$debugVSpeed` is used in Velocity units); only the Soldier, Demoman and Bars
+  sections show the cycling ones. Shadows are their own materials (`s_l`, `s_r`, `#base`ing the font blur files), so
+  Font Shadow's Blur shows. Picking a colour, Main Font or Font Shadow runs `jh_m_speedo_reload`
+  (`mat_reloadmaterial` on both folders), which needs `sv_cheats 1`; without it they change at Apply Changes.
+- **Speedo bars** match the real ones' edges and joins (speedo_b/speedo_bars_base.res: a 180 x 180 box, left and bottom
+  at the preview's 275 and 296). The real bars are 180 long and full at 3500; the preview shows their first 91 / 113,
+  so its materials' `$speedScale` is 180 / 3500 / length. The horizontal fill always starts at the box's left edge,
+  as the real one does, and runs under the vertical bar (drawn above it). Apply Changes (`cfg/jh_reloadkeymaterials.cfg`) reloads
+  both preview folders by substring, shadows and still copies included.
+- **The input display** is read from the real `resource/ui/skeys_base.res` at build time (`_skeys_keys`): the keys'
+  positions, sizes, rounded corners, arrow images and labels, so it changes with the HUD's own layout.
+- **Spraypaint strokes** are a circle texture at each end and a fill between, all sized from the stroke's height:
+  a rounded background has a fixed corner radius, which broke the ends of the Small and Large strokes.
+- **The Crosshair section** shows one crosshair with the flash and hitmarker blinking every 0.6 s
+  (`scripts/animations/hudanimations_settings.txt`). The section points `jh_m_anim` at `jh_m_anim_on`, which every
+  reload runs (the reload resets the alphas); other sections stop it. `testhudanim` needs `sv_cheats 1`; without it
+  the hit side stays fully shown.
+- **Textures** are in `materials/vgui/logos/jh/settings/preview/`, from the mockup's background and previews. Photos are
+  only converted again when their source is newer. Shaders and texture rows are uncompressed (DXT1 was too blurry at
+  the preview's size).
 
 ## Textures
 
@@ -175,4 +221,14 @@ down to about 0.96 s.
   player who changed settings in the old menu sees defaults here until they pick again.
 - Opening a section shows its panel where it was last scrolled (the top, the first time). TF2 can't set a panel's
   scroll position.
-- The preview column is a placeholder (the live HUD preview is a later step).
+- The preview can't read cvars: TF2's crosshair is always the default (its section shows the whole HUD), viewmodels always
+  show right-handed, and Draw
+  World settings have only the mockup's "Needs in-game screenshots" note.
+- A rebuild that renames or moves preview panels leaves earlier picks pointing at the old names. Run
+  `python tools/refresh_menu_logs.py` (then `hud_reloadscheme`): it finds each jh_m_ log's pick by its control state
+  and rewrites it with the current aliases. The running game also keeps the old aliases until `exec jh_settings_menu` (or a
+  restart): picks made before that write the old layout. Over RCON the menu's aliases can't log (echo goes to the RCON client).
+- Preview layers are siblings or sit in f0 groups: a p size inside another p-sized box came out smaller or misplaced
+  in-game (input keys and their labels, charge markers, bar lines).
+- The input display's key labels keep Medium's font size at every Input Size. Speedo Bars' Compact (a NEW setting)
+  doesn't change the preview.
