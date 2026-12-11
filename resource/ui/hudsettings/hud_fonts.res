@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU: List_hud_fonts, from mainmenu_settings.res (jumphud-svelte c7b85b5), made by
+// HUD SETTINGS MENU: List_hud_fonts, from mainmenu_settings.res (jumphud-svelte 2d11651), made by
 // tools/build_settings_menu.py. #base'd by a logged file (jh_m_view or jh_m_pop) while it shows.
 "hud_fonts.res"
 {
@@ -82,7 +82,7 @@
 							"border_selected"	"NoBorder"
 							"ProportionalToParent"	"1"
 						}
-						"Sec_ammo"
+						"Sec_general"
 						{
 							"ControlName"	"EditablePanel"
 							"XPos"	"0"
@@ -121,11 +121,11 @@
 								"XPos"	"6"
 								"YPos"	"0"
 								"ZPos"	"3"
-								"Wide"	"52"
+								"Wide"	"63"
 								"Tall"	"28"
 								"MouseInputEnabled"	"0"
 								"Font"	"Menu_Section"
-								"LabelText"	"Ammo"
+								"LabelText"	"General"
 								"TextAlignment"	"west"
 								"FGColor"	"Button_Icon"
 							}
@@ -139,7 +139,7 @@
 								"Tall"	"28"
 								"Font"	"Menu_Option"
 								"LabelText"	""
-								"Command"	"engine jh_m_view_hud_ammo; jh_m_pop_clear; hud_reloadscheme"
+								"Command"	"engine jh_m_view_hud_general; jh_m_pop_clear; hud_reloadscheme"
 								"ActionSignalLevel"	"6"
 								"Sound_Depressed"	"UI/buttonclick.wav"
 								"PaintBackground"	"1"
@@ -295,8 +295,26 @@
 								"TextAlignment"	"center"
 								"FGColor"	"Button_Panel_Heading"
 							}
+							"Tag0"
+							{
+								"ControlName"	"CExLabel"
+								"XPos"	"54"
+								"YPos"	"8"
+								"ZPos"	"3"
+								"Wide"	"41"
+								"Tall"	"12"
+								"MouseInputEnabled"	"0"
+								"Font"	"Menu_Tag"
+								"LabelText"	"Jump only"
+								"TextAlignment"	"center"
+								"FGColor"	"Button_Panel_Heading"
+								"PaintBackground"	"0"
+								"BGColor_Override"	"Blank"
+								"PaintBorder"	"1"
+								"border"	"Menu_Tag"
+							}
 						}
-						"Sec_general"
+						"Sec_casual"
 						{
 							"ControlName"	"EditablePanel"
 							"XPos"	"0"
@@ -335,11 +353,11 @@
 								"XPos"	"6"
 								"YPos"	"0"
 								"ZPos"	"3"
-								"Wide"	"63"
+								"Wide"	"55"
 								"Tall"	"28"
 								"MouseInputEnabled"	"0"
 								"Font"	"Menu_Section"
-								"LabelText"	"General"
+								"LabelText"	"Casual"
 								"TextAlignment"	"west"
 								"FGColor"	"Button_Icon"
 							}
@@ -353,7 +371,7 @@
 								"Tall"	"28"
 								"Font"	"Menu_Option"
 								"LabelText"	""
-								"Command"	"engine jh_m_view_hud_general; jh_m_pop_clear; hud_reloadscheme"
+								"Command"	"engine jh_m_view_hud_casual; jh_m_pop_clear; hud_reloadscheme"
 								"ActionSignalLevel"	"6"
 								"Sound_Depressed"	"UI/buttonclick.wav"
 								"PaintBackground"	"1"
@@ -401,6 +419,24 @@
 								"LabelText"	"4"
 								"TextAlignment"	"center"
 								"FGColor"	"Button_Panel_Heading"
+							}
+							"Tag0"
+							{
+								"ControlName"	"CExLabel"
+								"XPos"	"63"
+								"YPos"	"8"
+								"ZPos"	"3"
+								"Wide"	"45"
+								"Tall"	"12"
+								"MouseInputEnabled"	"0"
+								"Font"	"Menu_Tag"
+								"LabelText"	"Casual only"
+								"TextAlignment"	"center"
+								"FGColor"	"Button_Panel_Heading"
+								"PaintBackground"	"0"
+								"BGColor_Override"	"Blank"
+								"PaintBorder"	"1"
+								"border"	"Menu_Tag"
 							}
 						}
 						"Pop_mainFont"

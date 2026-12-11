@@ -108,8 +108,8 @@ The Spraypaint section's bind list (`SprayBinds`) and the Spray Binds section (`
 | xhairSize / hitSize | 10–32 | `jh_{xhair\|hitmarker}_size_N` | `jh_{crosshair\|hitmarker}_size.txt` | |
 | xhairEdge | None, Outline, Shadow | `jh_xhair_{outline\|shadow}`; None → `jh_xhair_edge_clear` | `jh_crosshair_edge.txt` | Restart. **GAP**: no `jh_xhair_edge_none` alias. |
 | xhairColor / flashColor / hitColor | colours | `jh_color_{xhair\|xhair_flash\|hitmarker}_<color>` | `jh_color_{crosshair\|crosshair_flash\|hitmarker}.txt` | |
-| hitEffect | None, Flash, Hitmarker | Flash `jh_xhair_animation_on`, Hitmarker `jh_hitmarker_visible` | `jh_crosshair_animation.txt`, `jh_hitmarker_animation.txt` | **GAP**: None needs an alias that clears both. |
-| hitStyle | 22 glyphs | `jh_hitmarker_style_N` | `jh_hitmarker_style.txt` | Same numbering as xhairStyle (1 `0`, 2 `4`, 22 `x`). |
+| flashVisible / hitVisible | on, off | `jh_xhair_animation_{on\|off}`, `jh_hitmarker_{visible\|invisible}` | `jh_crosshair_onhit.txt`, `jh_hitmarker_onhit.txt` | Both can be on: each logs its own event (`DamagedPlayerFlash`, `DamagedPlayerHitmarker`), which `DamagedPlayer` in `scripts/animations/hudanimations_crosshairs.txt` runs. |
+| hitStyle | 88 glyphs | `jh_hitmarker_style_N` | `jh_hitmarker_style.txt` | The crosshair's list, same numbering as `jh_xhair_style_N` (1 `!`, 22 `8`, 88 `~`). |
 | tfXhairVisible | toggle | Cvar `crosshair` | | |
 | tfXhairStyle | Default, 1–7 | `engine cl_crosshair_file crosshairN`; Default → `engine exec tf2_crosshair_default` | | One button per style, as in the old menu. The menu can't show which one is selected, because it can't read cvars. |
 | tfXhairSize | 10–50 | Cvar `cl_crosshair_scale` | | |

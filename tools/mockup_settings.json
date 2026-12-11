@@ -1,5 +1,5 @@
 {
-  "source": "jumphud-svelte c7b85b5",
+  "source": "jumphud-svelte 2d11651",
   "repo": "D:/Files/_DEV/jumphud-svelte",
   "pages": [
     {
@@ -148,183 +148,6 @@
           ]
         },
         {
-          "id": "ammo",
-          "title": "Ammo",
-          "groups": [
-            {
-              "id": "ammo",
-              "settings": [
-                {
-                  "type": "choice",
-                  "control": "buttons",
-                  "id": "ammoStyle",
-                  "label": "Ammo Style",
-                  "options": [
-                    "Clip Only",
-                    "Clip & Reserve"
-                  ],
-                  "default": "Clip Only",
-                  "tags": [
-                    "Jump only"
-                  ]
-                },
-                {
-                  "type": "toggle",
-                  "id": "stickyCount",
-                  "label": "Sticky Count",
-                  "default": true,
-                  "tags": [
-                    "Jump only"
-                  ]
-                },
-                {
-                  "type": "toggle",
-                  "id": "chargeMarkers",
-                  "label": "Sticky Charge Bar Markers",
-                  "default": false
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "jump",
-          "title": "Jump",
-          "groups": [
-            {
-              "id": "input",
-              "title": "Input Display",
-              "tags": [
-                "Jump only"
-              ],
-              "settings": [
-                {
-                  "type": "choice",
-                  "control": "buttons",
-                  "id": "inputSize",
-                  "label": "Size",
-                  "options": [
-                    "Small",
-                    "Medium",
-                    "Large"
-                  ],
-                  "default": "Medium"
-                },
-                {
-                  "type": "choice",
-                  "control": "grid",
-                  "id": "inputPosition",
-                  "label": "Position",
-                  "options": [
-                    "Top Left",
-                    "Top Right",
-                    "Bottom Left",
-                    "Bottom Right"
-                  ],
-                  "default": "Bottom Right"
-                },
-                {
-                  "type": "color",
-                  "id": "inputColor",
-                  "label": "Color",
-                  "default": "bg-m0re-white"
-                }
-              ]
-            },
-            {
-              "id": "pipe",
-              "title": "Pipe Timer",
-              "tags": [
-                "Jump only"
-              ],
-              "settings": [
-                {
-                  "type": "choice",
-                  "control": "buttons",
-                  "id": "pipeStyle",
-                  "label": "Type",
-                  "options": [
-                    "Disabled",
-                    "Charge Bar",
-                    "Separate Bar"
-                  ],
-                  "default": "Charge Bar"
-                },
-                {
-                  "type": "color",
-                  "id": "pipeColor",
-                  "label": "Main Color",
-                  "default": "bg-m0re-blue"
-                },
-                {
-                  "type": "color",
-                  "id": "pipeFlash",
-                  "label": "Flash Color",
-                  "default": "bg-m0re-green"
-                }
-              ]
-            },
-            {
-              "id": "damage",
-              "title": "Damage Indicator",
-              "brokenOnLinux": true,
-              "settings": [
-                {
-                  "type": "color",
-                  "id": "damageColor",
-                  "label": "Color",
-                  "default": "Default",
-                  "extras": [
-                    "Default",
-                    "Rainbow",
-                    "Disabled"
-                  ],
-                  "defaultLook": "bg-m0re-red"
-                }
-              ]
-            },
-            {
-              "id": "tempus",
-              "title": "Tempus Panels",
-              "tags": [
-                "Jump only"
-              ],
-              "settings": [
-                {
-                  "type": "choice",
-                  "control": "grid",
-                  "id": "tempusPosition",
-                  "label": "Position",
-                  "options": [
-                    "Top Left",
-                    "Top Right",
-                    "Middle Left",
-                    "Middle Right",
-                    "Bottom Left",
-                    "Bottom Right"
-                  ],
-                  "default": "Middle Right"
-                },
-                {
-                  "type": "toggle",
-                  "id": "tempusBackground",
-                  "label": "Background",
-                  "default": false,
-                  "tags": [
-                    "Restart"
-                  ]
-                },
-                {
-                  "type": "toggle",
-                  "id": "tempusSpeedoBg",
-                  "label": "Speedo Background",
-                  "default": false
-                }
-              ]
-            }
-          ]
-        },
-        {
           "id": "general",
           "title": "General",
           "groups": [
@@ -363,54 +186,14 @@
               ]
             },
             {
-              "id": "scoreboard",
-              "title": "Scoreboard",
+              "id": "chargeBar",
+              "title": "Sticky Charge Bar",
               "settings": [
                 {
-                  "type": "choice",
-                  "control": "tiles",
-                  "id": "scoreboardStyle",
-                  "label": "Style",
-                  "options": [
-                    "Simple",
-                    "Detailed"
-                  ],
-                  "default": "Simple",
-                  "tags": [
-                    "Casual only"
-                  ]
-                },
-                {
                   "type": "toggle",
-                  "id": "scoreboardMouse",
-                  "label": "Allow Mouse Input",
+                  "id": "chargeMarkers",
+                  "label": "Markers",
                   "default": false
-                },
-                {
-                  "type": "toggle",
-                  "id": "scoreboardPing",
-                  "label": "Show Ping As Text",
-                  "default": false
-                }
-              ]
-            },
-            {
-              "id": "disguise",
-              "title": "Disguise Status",
-              "tags": [
-                "Casual only"
-              ],
-              "settings": [
-                {
-                  "type": "choice",
-                  "control": "buttons",
-                  "id": "disguisePosition",
-                  "label": "Position",
-                  "options": [
-                    "Corner",
-                    "Center"
-                  ],
-                  "default": "Center"
                 }
               ]
             },
@@ -457,6 +240,215 @@
                   "tags": [
                     "Restart"
                   ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "jump",
+          "title": "Jump",
+          "tags": [
+            "Jump only"
+          ],
+          "groups": [
+            {
+              "id": "ammo",
+              "title": "Ammo",
+              "settings": [
+                {
+                  "type": "choice",
+                  "control": "buttons",
+                  "id": "ammoStyle",
+                  "label": "Ammo Style",
+                  "options": [
+                    "Clip Only",
+                    "Clip & Reserve"
+                  ],
+                  "default": "Clip Only"
+                },
+                {
+                  "type": "toggle",
+                  "id": "stickyCount",
+                  "label": "Sticky Count",
+                  "default": true
+                }
+              ]
+            },
+            {
+              "id": "tempus",
+              "title": "Tempus Panels",
+              "settings": [
+                {
+                  "type": "choice",
+                  "control": "grid",
+                  "id": "tempusPosition",
+                  "label": "Position",
+                  "options": [
+                    "Top Left",
+                    "Top Right",
+                    "Middle Left",
+                    "Middle Right",
+                    "Bottom Left",
+                    "Bottom Right"
+                  ],
+                  "default": "Middle Right"
+                },
+                {
+                  "type": "toggle",
+                  "id": "tempusBackground",
+                  "label": "Background",
+                  "default": false,
+                  "tags": [
+                    "Restart"
+                  ]
+                },
+                {
+                  "type": "toggle",
+                  "id": "tempusSpeedoBg",
+                  "label": "Tempus Speedo Background",
+                  "default": false
+                }
+              ]
+            },
+            {
+              "id": "damage",
+              "title": "Damage Indicator",
+              "brokenOnLinux": true,
+              "settings": [
+                {
+                  "type": "color",
+                  "id": "damageColor",
+                  "label": "Color",
+                  "default": "Default",
+                  "extras": [
+                    "Default",
+                    "Rainbow",
+                    "Disabled"
+                  ],
+                  "defaultLook": "bg-m0re-red"
+                }
+              ]
+            },
+            {
+              "id": "input",
+              "title": "Input Display",
+              "settings": [
+                {
+                  "type": "choice",
+                  "control": "buttons",
+                  "id": "inputSize",
+                  "label": "Size",
+                  "options": [
+                    "Small",
+                    "Medium",
+                    "Large"
+                  ],
+                  "default": "Medium"
+                },
+                {
+                  "type": "choice",
+                  "control": "grid",
+                  "id": "inputPosition",
+                  "label": "Position",
+                  "options": [
+                    "Top Left",
+                    "Top Right",
+                    "Bottom Left",
+                    "Bottom Right"
+                  ],
+                  "default": "Bottom Right"
+                },
+                {
+                  "type": "color",
+                  "id": "inputColor",
+                  "label": "Color",
+                  "default": "bg-m0re-white"
+                }
+              ]
+            },
+            {
+              "id": "pipe",
+              "title": "Pipe Timer",
+              "settings": [
+                {
+                  "type": "choice",
+                  "control": "buttons",
+                  "id": "pipeStyle",
+                  "label": "Type",
+                  "options": [
+                    "Disabled",
+                    "Charge Bar",
+                    "Separate Bar"
+                  ],
+                  "default": "Charge Bar"
+                },
+                {
+                  "type": "color",
+                  "id": "pipeColor",
+                  "label": "Main Color",
+                  "default": "bg-m0re-blue"
+                },
+                {
+                  "type": "color",
+                  "id": "pipeFlash",
+                  "label": "Flash Color",
+                  "default": "bg-m0re-green"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "casual",
+          "title": "Casual",
+          "tags": [
+            "Casual only"
+          ],
+          "groups": [
+            {
+              "id": "scoreboard",
+              "title": "Scoreboard",
+              "settings": [
+                {
+                  "type": "choice",
+                  "control": "tiles",
+                  "id": "scoreboardStyle",
+                  "label": "Style",
+                  "options": [
+                    "Simple",
+                    "Detailed"
+                  ],
+                  "default": "Simple"
+                },
+                {
+                  "type": "toggle",
+                  "id": "scoreboardMouse",
+                  "label": "Allow Mouse Input",
+                  "default": false
+                },
+                {
+                  "type": "toggle",
+                  "id": "scoreboardPing",
+                  "label": "Show Ping As Text",
+                  "default": false
+                }
+              ]
+            },
+            {
+              "id": "disguise",
+              "title": "Disguise Status",
+              "settings": [
+                {
+                  "type": "choice",
+                  "control": "buttons",
+                  "id": "disguisePosition",
+                  "label": "Position",
+                  "options": [
+                    "Corner",
+                    "Center"
+                  ],
+                  "default": "Center"
                 }
               ]
             }
@@ -1145,34 +1137,17 @@
                   "default": "bg-m0re-white"
                 }
               ]
-            }
-          ]
-        },
-        {
-          "id": "hit",
-          "title": "Hit Effects",
-          "groups": [
-            {
-              "id": "hitEffect",
-              "settings": [
-                {
-                  "type": "choice",
-                  "control": "buttons",
-                  "id": "hitEffect",
-                  "label": "Effect",
-                  "options": [
-                    "None",
-                    "Flash",
-                    "Hitmarker"
-                  ],
-                  "default": "None"
-                }
-              ]
             },
             {
               "id": "flash",
               "title": "Crosshair Flash",
               "settings": [
+                {
+                  "type": "toggle",
+                  "id": "flashVisible",
+                  "label": "Show Flash",
+                  "default": false
+                },
                 {
                   "type": "color",
                   "id": "flashColor",
@@ -1186,33 +1161,105 @@
               "title": "Hitmarker",
               "settings": [
                 {
+                  "type": "toggle",
+                  "id": "hitVisible",
+                  "label": "Show Hitmarker",
+                  "default": false
+                },
+                {
                   "type": "choice",
                   "control": "glyphs",
                   "id": "hitStyle",
                   "label": "Style",
                   "options": [
+                    "!",
+                    "#",
+                    "$",
+                    "%",
+                    "'",
+                    "(",
+                    ")",
+                    "*",
+                    "+",
+                    ",",
+                    "-",
+                    ".",
+                    "/",
                     "0",
+                    "1",
+                    "2",
+                    "3",
                     "4",
+                    "5",
                     "6",
+                    "7",
                     "8",
+                    "9",
+                    ":",
+                    "<",
+                    "=",
                     ">",
                     "?",
+                    "@",
+                    "A",
+                    "B",
+                    "C",
+                    "D",
+                    "E",
                     "F",
+                    "G",
+                    "H",
+                    "I",
                     "J",
+                    "K",
+                    "L",
+                    "M",
                     "N",
+                    "O",
+                    "P",
                     "Q",
+                    "R",
+                    "S",
+                    "T",
                     "U",
+                    "V",
+                    "W",
                     "X",
+                    "Y",
+                    "Z",
                     "[",
                     "]",
+                    "^",
+                    "_",
+                    "`",
                     "a",
+                    "b",
+                    "c",
+                    "d",
+                    "e",
+                    "f",
+                    "g",
+                    "h",
+                    "i",
+                    "j",
                     "k",
                     "l",
+                    "m",
                     "n",
                     "o",
+                    "p",
+                    "q",
                     "r",
+                    "s",
+                    "t",
                     "u",
-                    "x"
+                    "v",
+                    "w",
+                    "x",
+                    "y",
+                    "z",
+                    "|",
+                    "~"
                   ],
                   "default": "8"
                 },

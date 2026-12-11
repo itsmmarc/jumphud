@@ -179,9 +179,11 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "xhairSize": {str(n): f"jh_xhair_size_{n}" for n in range(10, 34, 2)},
         "xhairEdge": choices(["None", "Outline", "Shadow"], ["jh_xhair_edge_none", "jh_xhair_outline", "jh_xhair_shadow"]),
         "xhairColor": color("jh_color_xhair_"),
-        # GAP: the HUD can't show both, so each turns the other off (NEW_ALIASES)
-        "hitEffect": choices(["None", "Flash", "Hitmarker"], ["jh_hiteffect_none", "jh_hiteffect_flash", "jh_hiteffect_hitmarker"]),
+        # Both can be on: each logs its own event, which scripts/animations/hudanimations_crosshairs.txt's
+        # DamagedPlayer runs
+        "flashVisible": toggle("jh_xhair_animation_on", "jh_xhair_animation_off"),
         "flashColor": color("jh_color_xhair_flash_"),
+        "hitVisible": toggle("jh_hitmarker_visible", "jh_hitmarker_invisible"),
         "hitStyle": "glyph:jh_hitmarker_style_",
         "hitSize": {str(n): f"jh_hitmarker_size_{n}" for n in range(10, 34, 2)},
         "hitColor": color("jh_color_hitmarker_"),
@@ -203,9 +205,6 @@ NEW_ALIASES = {
     "jh_tools_default": "jh_toolsblack_default; jh_toolswhite_default",
     "jh_tools_tile": "jh_toolsblack_tile; jh_toolswhite_tile",
     "jh_xhair_edge_none": "jh_xhair_edge_clear",
-    "jh_hiteffect_none": "jh_xhair_animation_off; jh_hitmarker_invisible",
-    "jh_hiteffect_flash": "jh_hitmarker_invisible; jh_xhair_animation_on",
-    "jh_hiteffect_hitmarker": "jh_xhair_animation_off; jh_hitmarker_visible",
     "jh_bspeedo_precise_on": "new:jh_bspeedo_precise:on",
     "jh_bspeedo_precise_off": "clear:jh_bspeedo_precise",
     "jh_bspeedo_compact_on": "new:jh_bspeedo_compact:on",

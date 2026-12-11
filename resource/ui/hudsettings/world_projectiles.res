@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU: List_world_projectiles, from mainmenu_settings.res (jumphud-svelte c7b85b5), made by
+// HUD SETTINGS MENU: List_world_projectiles, from mainmenu_settings.res (jumphud-svelte 2d11651), made by
 // tools/build_settings_menu.py. #base'd by a logged file (jh_m_view or jh_m_pop) while it shows.
 "world_projectiles.res"
 {
@@ -510,12 +510,12 @@
 								"FGColor"	"Button_Panel_Heading"
 							}
 						}
-						"Pop_Picker11"
+						"Pop_Picker10"
 						{
 							"ControlName"	"EditablePanel"
 							"Visible"	"0"
 						}
-						"Pop_Picker12"
+						"Pop_Picker11"
 						{
 							"ControlName"	"EditablePanel"
 							"Visible"	"0"
@@ -933,7 +933,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_rocketcolor_b; jh_m_open_rocketcolor; jh_m_c11s_defa; exec jumphud/jh_m_rocketcolor_o.txt; hud_reloadscheme"
+										"Command"	"engine jh_m_rocketcolor_b; jh_m_open_rocketcolor; jh_m_c10s_defa; exec jumphud/jh_m_rocketcolor_o.txt; hud_reloadscheme"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -1488,7 +1488,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_stickycolor_b; jh_m_open_stickycolor; jh_m_c12s_defa; exec jumphud/jh_m_stickycolor_o.txt; hud_reloadscheme"
+										"Command"	"engine jh_m_stickycolor_b; jh_m_open_stickycolor; jh_m_c11s_defa; exec jumphud/jh_m_stickycolor_o.txt; hud_reloadscheme"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -1684,7 +1684,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_stickytrailcolor_b; jh_m_open_stickytrailcolor; jh_m_c12s_defa; exec jumphud/jh_m_stickytrailcolor_o.txt; hud_reloadscheme"
+										"Command"	"engine jh_m_stickytrailcolor_b; jh_m_open_stickytrailcolor; jh_m_c11s_defa; exec jumphud/jh_m_stickytrailcolor_o.txt; hud_reloadscheme"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"

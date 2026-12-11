@@ -9,8 +9,8 @@
     // ===============================================================
     // CUSTOMIZATIONS
     // ===============================================================
-    "file"          "../../cfg/jumphud/jh_crosshair_animation.txt"
-    "file"          "../../cfg/jumphud/jh_hitmarker_animation.txt"
+    "file"          "../../cfg/jumphud/jh_crosshair_onhit.txt"
+    "file"          "../../cfg/jumphud/jh_hitmarker_onhit.txt"
     // ===============================================================
     // HEALTH-AMMO-UBER DEFAULT ANIMATIONS
     // ===============================================================

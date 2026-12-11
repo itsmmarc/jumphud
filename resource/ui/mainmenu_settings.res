@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU, built from the jumphud-svelte mockup (jumphud-svelte c7b85b5) by tools/build_settings_menu.py.
+// HUD SETTINGS MENU, built from the jumphud-svelte mockup (jumphud-svelte 2d11651) by tools/build_settings_menu.py.
 // Tune values there or in tools/menu_kit.py, or note hand edits before regenerating.
 // Loaded by mainmenuoverride.res after mainmenu_settings_state.res (its logged files). HUD SETTINGS opens it
 // (cl_mainmenu_safemode 1 shows the SafeMode panel).
@@ -3031,7 +3031,7 @@
 								"FGColor"	"Button_Panel_Heading"
 							}
 						}
-						"Sec_ammo"
+						"Sec_general"
 						{
 							"ControlName"	"EditablePanel"
 							"XPos"	"0"
@@ -3070,11 +3070,11 @@
 								"XPos"	"6"
 								"YPos"	"0"
 								"ZPos"	"3"
-								"Wide"	"52"
+								"Wide"	"63"
 								"Tall"	"28"
 								"MouseInputEnabled"	"0"
 								"Font"	"Menu_Section"
-								"LabelText"	"Ammo"
+								"LabelText"	"General"
 								"TextAlignment"	"west"
 								"FGColor"	"Button_Icon"
 							}
@@ -3088,7 +3088,7 @@
 								"Tall"	"28"
 								"Font"	"Menu_Option"
 								"LabelText"	""
-								"Command"	"engine jh_m_view_hud_ammo; jh_m_pop_clear; hud_reloadscheme"
+								"Command"	"engine jh_m_view_hud_general; jh_m_pop_clear; hud_reloadscheme"
 								"ActionSignalLevel"	"6"
 								"Sound_Depressed"	"UI/buttonclick.wav"
 								"PaintBackground"	"1"
@@ -3244,8 +3244,26 @@
 								"TextAlignment"	"center"
 								"FGColor"	"Button_Panel_Heading"
 							}
+							"Tag0"
+							{
+								"ControlName"	"CExLabel"
+								"XPos"	"54"
+								"YPos"	"8"
+								"ZPos"	"3"
+								"Wide"	"41"
+								"Tall"	"12"
+								"MouseInputEnabled"	"0"
+								"Font"	"Menu_Tag"
+								"LabelText"	"Jump only"
+								"TextAlignment"	"center"
+								"FGColor"	"Button_Panel_Heading"
+								"PaintBackground"	"0"
+								"BGColor_Override"	"Blank"
+								"PaintBorder"	"1"
+								"border"	"Menu_Tag"
+							}
 						}
-						"Sec_general"
+						"Sec_casual"
 						{
 							"ControlName"	"EditablePanel"
 							"XPos"	"0"
@@ -3284,11 +3302,11 @@
 								"XPos"	"6"
 								"YPos"	"0"
 								"ZPos"	"3"
-								"Wide"	"63"
+								"Wide"	"55"
 								"Tall"	"28"
 								"MouseInputEnabled"	"0"
 								"Font"	"Menu_Section"
-								"LabelText"	"General"
+								"LabelText"	"Casual"
 								"TextAlignment"	"west"
 								"FGColor"	"Button_Icon"
 							}
@@ -3302,7 +3320,7 @@
 								"Tall"	"28"
 								"Font"	"Menu_Option"
 								"LabelText"	""
-								"Command"	"engine jh_m_view_hud_general; jh_m_pop_clear; hud_reloadscheme"
+								"Command"	"engine jh_m_view_hud_casual; jh_m_pop_clear; hud_reloadscheme"
 								"ActionSignalLevel"	"6"
 								"Sound_Depressed"	"UI/buttonclick.wav"
 								"PaintBackground"	"1"
@@ -3351,6 +3369,24 @@
 								"TextAlignment"	"center"
 								"FGColor"	"Button_Panel_Heading"
 							}
+							"Tag0"
+							{
+								"ControlName"	"CExLabel"
+								"XPos"	"63"
+								"YPos"	"8"
+								"ZPos"	"3"
+								"Wide"	"45"
+								"Tall"	"12"
+								"MouseInputEnabled"	"0"
+								"Font"	"Menu_Tag"
+								"LabelText"	"Casual only"
+								"TextAlignment"	"center"
+								"FGColor"	"Button_Panel_Heading"
+								"PaintBackground"	"0"
+								"BGColor_Override"	"Blank"
+								"PaintBorder"	"1"
+								"border"	"Menu_Tag"
+							}
 						}
 					}
 				}
@@ -3359,7 +3395,7 @@
 					"ControlName"	"CExScrollingEditablePanel"
 					"Visible"	"0"
 				}
-				"List_hud_ammo"
+				"List_hud_general"
 				{
 					"ControlName"	"CExScrollingEditablePanel"
 					"Visible"	"0"
@@ -3369,7 +3405,7 @@
 					"ControlName"	"CExScrollingEditablePanel"
 					"Visible"	"0"
 				}
-				"List_hud_general"
+				"List_hud_casual"
 				{
 					"ControlName"	"CExScrollingEditablePanel"
 					"Visible"	"0"
@@ -3847,7 +3883,7 @@
 						{
 							"ControlName"	"ImagePanel"
 							"XPos"	"0"
-							"YPos"	"84"
+							"YPos"	"56"
 							"Wide"	"298"
 							"Tall"	"6"
 							"MouseInputEnabled"	"0"
@@ -3961,119 +3997,12 @@
 								"FGColor"	"Button_Panel_Heading"
 							}
 						}
-						"Sec_hit"
+						"Sec_tfXhair"
 						{
 							"ControlName"	"EditablePanel"
 							"XPos"	"0"
 							"YPos"	"28"
 							"ZPos"	"11"
-							"Wide"	"298"
-							"Tall"	"28"
-							"Head"
-							{
-								"ControlName"	"ImagePanel"
-								"XPos"	"0"
-								"YPos"	"0"
-								"ZPos"	"1"
-								"Wide"	"298"
-								"Tall"	"28"
-								"MouseInputEnabled"	"0"
-								"Image"	"logos/jh/settings/section"
-								"ScaleImage"	"1"
-							}
-							"Recess"
-							{
-								"ControlName"	"EditablePanel"
-								"XPos"	"0"
-								"YPos"	"0"
-								"ZPos"	"3"
-								"Wide"	"298"
-								"Tall"	"28"
-								"MouseInputEnabled"	"0"
-								"PaintBackground"	"0"
-								"PaintBorder"	"1"
-								"border"	"Menu_Section_Recess"
-							}
-							"Title"
-							{
-								"ControlName"	"CExLabel"
-								"XPos"	"6"
-								"YPos"	"0"
-								"ZPos"	"3"
-								"Wide"	"82"
-								"Tall"	"28"
-								"MouseInputEnabled"	"0"
-								"Font"	"Menu_Section"
-								"LabelText"	"Hit Effects"
-								"TextAlignment"	"west"
-								"FGColor"	"Button_Icon"
-							}
-							"Opener"
-							{
-								"ControlName"	"CExImageButton"
-								"XPos"	"0"
-								"YPos"	"0"
-								"ZPos"	"2"
-								"Wide"	"298"
-								"Tall"	"28"
-								"Font"	"Menu_Option"
-								"LabelText"	""
-								"Command"	"engine jh_m_view_crosshair_hit; jh_m_pop_clear; hud_reloadscheme"
-								"ActionSignalLevel"	"6"
-								"Sound_Depressed"	"UI/buttonclick.wav"
-								"PaintBackground"	"1"
-								"PaintBorder"	"1"
-								"FGColor"	"Blank"
-								"DefaultFGColor_Override"	"Blank"
-								"ArmedFGColor_Override"	"Blank"
-								"DepressedFGColor_Override"	"Blank"
-								"SelectedFGColor_Override"	"Blank"
-								"DefaultBGColor_Override"	"Blank"
-								"ArmedBGColor_Override"	"Blank"
-								"DepressedBGColor_Override"	"Button_Press_Background"
-								"SelectedBGColor_Override"	"Button_Press_Background"
-								"border_default"	"NoBorder"
-								"border_armed"	"NoBorder"
-								"border_selected"	"Button_Press"
-								"image_drawcolor"	"255 255 255 255"
-								"image_armedcolor"	"255 255 255 255"
-								"image_default"	"logos/jh/blank"
-								"image_armed"	"logos/jh/settings/section_hover"
-								"image_selected"	"logos/jh/blank"
-								"SubImage"
-								{
-									"ControlName"	"ImagePanel"
-									"XPos"	"0"
-									"YPos"	"0"
-									"ZPos"	"-1"
-									"Wide"	"f0"
-									"Tall"	"f0"
-									"MouseInputEnabled"	"0"
-									"ScaleImage"	"1"
-									"ProportionalToParent"	"1"
-								}
-							}
-							"Arrow"
-							{
-								"ControlName"	"CExLabel"
-								"XPos"	"278"
-								"YPos"	"0"
-								"ZPos"	"4"
-								"Wide"	"14"
-								"Tall"	"28"
-								"MouseInputEnabled"	"0"
-								"Font"	"Menu_Arrow_Large"
-								"LabelText"	"4"
-								"TextAlignment"	"center"
-								"FGColor"	"Button_Panel_Heading"
-							}
-						}
-						"Sec_tfXhair"
-						{
-							"ControlName"	"EditablePanel"
-							"XPos"	"0"
-							"YPos"	"56"
-							"ZPos"	"12"
 							"Wide"	"298"
 							"Tall"	"28"
 							"Head"
@@ -4178,11 +4107,6 @@
 					}
 				}
 				"List_crosshair_xhair"
-				{
-					"ControlName"	"CExScrollingEditablePanel"
-					"Visible"	"0"
-				}
-				"List_crosshair_hit"
 				{
 					"ControlName"	"CExScrollingEditablePanel"
 					"Visible"	"0"
