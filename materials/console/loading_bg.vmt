@@ -1,3 +1,4 @@
+// the loading screen: a random frame, picked again for each map (made by tools/make_backgrounds.py)
 "UnlitGeneric"
 {
 	"$baseTexture"			"console/loading_bg"
@@ -5,4 +6,22 @@
 	"$alpha"				"1"
 	"$translucent"			"1"
 	"$vertexcolor"			"1"
+	"$frame"				"0"
+
+	"$now"					"0"
+	"$last"					"99999"		// map time when it last drew; far ahead, so the first draw picks
+	"$was"					"0"
+	"$zero"					"0"
+	"$one"					"1"
+	"$noise"				"0"
+	"$pick"					"0"
+	"Proxies"
+	{
+		"CurrentTime"		{ "resultVar" "$now" }
+		"UniformNoise"		{ "minVal" "0" "maxVal" "3.999" "resultVar" "$noise" }
+		"LessOrEqual"		{ "srcVar1" "$now" "srcVar2" "$one" "lessEqualVar" "$last" "greaterVar" "$zero" "resultVar" "$was" }	// $was: $last if time is under 1 s now, else 0
+		"LessOrEqual"		{ "srcVar1" "$was" "srcVar2" "$one" "lessEqualVar" "$pick" "greaterVar" "$noise" "resultVar" "$pick" }	// it just dropped under 1 s: a new load, pick again
+		"Equals"			{ "srcVar1" "$now" "resultVar" "$last" }
+		"Int"				{ "srcVar1" "$pick" "resultVar" "$frame" }
+	}
 }

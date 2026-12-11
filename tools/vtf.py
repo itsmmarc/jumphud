@@ -5,8 +5,11 @@
 # shift hue in DXT1's 5-6-5 colours, and its rounded-corner masks and thin lines go blocky, so they're uncompressed:
 # BGR888 when opaque (exact, a quarter smaller), BGRA8888 with alpha. Photos (the tiles' previews) look the same in
 # DXT1, at an eighth of the size, so texture(compress=True) uses it for them.
+# DXT1 is encoded by ImageMagick (cluster fit), not Pillow: measured on the menu backgrounds (2026-12-11), Pillow's
+# encoder is 4-9 dB PSNR worse, and that's what made DXT1 look blocky in gradients.
 import io
 import struct
+import subprocess
 from pathlib import Path
 
 HUD = Path(__file__).resolve().parent.parent
@@ -16,6 +19,19 @@ MATERIALS = HUD / "materials" / "vgui"
 CLAMPS, CLAMPT, NOMIP, NOLOD, EIGHTBITALPHA = 0x4, 0x8, 0x100, 0x200, 0x2000
 BGR888, BGRA8888, DXT1 = 3, 12, 13
 NO_FORMAT = 0xFFFFFFFF  # no low-res thumbnail
+
+
+def dxt1(im):
+    """A PIL image as DXT1 blocks, one mip level, in VTF order (the same 4 x 4 blocks, in the same order, as a DDS)."""
+    w, h = im.size
+    assert w % 4 == 0 and h % 4 == 0, f"{w} x {h} isn't whole 4 x 4 blocks"
+    png = io.BytesIO()
+    im.convert("RGB").save(png, "PNG", compress_level=1)
+    dds = subprocess.run(["magick", "png:-", "-define", "dds:compression=dxt1", "-define", "dds:cluster-fit=true",
+                          "-define", "dds:mipmaps=0", "dds:-"], input=png.getvalue(), capture_output=True, check=True).stdout
+    data = dds[128:]   # after the DDS header
+    assert len(data) == w * h // 2, f"magick wrote {len(data)} bytes of DXT1 for {w} x {h}"
+    return data
 
 
 def write_vtf(path, width, height, pixels, tile=False, compress=False):
@@ -39,10 +55,7 @@ def write_vtf(path, width, height, pixels, tile=False, compress=False):
         from PIL import Image
         im = Image.new("RGBA", (width, height))
         im.putdata([px for row in pixels for px in row])
-        buf = io.BytesIO()
-        im.save(buf, "DDS", pixel_format="DXT1")
-        data = buf.getvalue()[128:]          # after the DDS header: the same 4 x 4 blocks, in the same order, as a VTF
-        assert len(data) == width * height // 2, (path, len(data))
+        data = dxt1(im)
     elif fmt == BGR888:
         for row in pixels:
             for r, g, b, a in row:
@@ -53,6 +66,30 @@ def write_vtf(path, width, height, pixels, tile=False, compress=False):
                 data += bytes((b, g, r, a))
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_bytes(header + bytes(data))
+
+
+def write_vtf_photo(path, im, compress=False):
+    """A PIL image (or a list of them, the frames of an animated VTF, $frame picks one) as an opaque VTF, one mip
+    level: write_vtf for big photos, without a pixel list. BGR888 (uncompressed, exact) unless compress, then DXT1
+    (an eighth of the size; fine for detailed photos, but it mottles and tints near-black gradients)."""
+    frames = [f.convert("RGB") for f in (im if isinstance(im, list) else [im])]
+    w, h = frames[0].size
+    assert all(f.size == (w, h) for f in frames), f"{path}: frames differ in size"
+    fmt = DXT1 if compress else BGR888
+    header = struct.pack(
+        "<4s2IIHHIHH4x3f4xfIBIBBH",
+        b"VTF\0", 7, 2, 80, w, h, NOMIP | NOLOD | CLAMPS | CLAMPT, len(frames), 0,
+        0.5, 0.5, 0.5, 1.0, fmt, 1, NO_FORMAT, 0, 0, 1,
+    ).ljust(80, b"\0")
+    data = b""
+    for im in frames:   # one mip level, so the frames simply follow each other
+        if compress:
+            data += dxt1(im)
+        else:
+            data += im.tobytes("raw", "BGR")
+    assert len(data) == len(frames) * w * h * (3 if not compress else 1) // (1 if not compress else 2), (path, len(data))
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_bytes(header + data)
 
 
 def write_vmt(path, texture, comment):

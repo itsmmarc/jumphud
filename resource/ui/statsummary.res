@@ -28,7 +28,7 @@
 		"Tall"										"f0"
 		"Visible"									"1"
 		"Enabled"									"1"
-		"Image"										"../console/loading_bg.vtf"
+		"Image"										"../console/loading_bg"   // its VMT picks a random frame
 		"ScaleImage"								"1"
 	}
 	//=====================================================================================
