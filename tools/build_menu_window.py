@@ -32,7 +32,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import menu_kit  # noqa: E402
-from menu_kit import (C_MENU, C_TEXT, HUD, IMG, Panel, _write_panel, bordered, box, click, hover_image,  # noqa: E402
+from menu_kit import (C_LAMP, C_MENU, C_TEXT, HUD, IMG, Panel, _write_panel, bordered, box, click, hover_image,  # noqa: E402
                       image, label, text_width, write_hover_textures)
 from vtf import MATERIALS, texture  # noqa: E402
 
@@ -151,10 +151,21 @@ def row(name, y, w=WELL_W, x=WELL_X, danger=False, suffix=""):
 
 
 def logo(name, suffix=""):
-    """The logo, which switches mode: CasualToggle_Jump (Enable Casual Mode) in Jump Mode, CasualToggle_Casual (Enable
-    Jump Mode) in Casual Mode, in the same place. The one for the other mode is 0 x 0."""
+    """The logo, which switches mode: CasualToggle_Jump (Enable Casual Mode), the JumpHUD logo, in Jump Mode;
+    CasualToggle_Casual (Enable Jump Mode), TF2's logo, in Casual Mode, in the same place. The one for the other mode is
+    0 x 0. TF2's logo is m0rehud_icons' "0", gamemenu.res's label for it, drawn as the button's text."""
     size = 0 if name in CASUAL_ONLY else 16
     p = box(name + suffix, 6, 4, size, size, 3)
+    if name == "CasualToggle_Casual":
+        # the glyph is 69% of its font's tall, so Symbols24 matches the 16-unit JumpHUD logo; its box is 24 square
+        # around the same centre (mainmenuoverride_casual.res sets the size) so the cell isn't clipped
+        p.keys.update(XPos=2, YPos=0)
+        # a CExImageButton with no image: the game only gives a gamemenu entry's command and label to that class
+        button = Panel("SubButton", "CExImageButton", 0, 0, "f0", "f0", 1, Font="Symbols24", TextAlignment="center",
+                       Use_Proportional_Insets=1, TextInsetX=0, Sound_Depressed="UI/buttonclick.wav",
+                       PaintBackground=0, PaintBorder=0, FGColor=C_TEXT, DefaultFGColor_Override=C_TEXT,
+                       ArmedFGColor_Override=C_LAMP, DepressedFGColor_Override=C_LAMP)   # the text, the accent
+        return p.add(button)
     button = Panel("SubButton", "CExImageButton", 0, 0, "f0", "f0", 1, Font="Menu_Option",
                    Sound_Depressed="UI/buttonclick.wav", PaintBackground=0, PaintBorder=0,
                    FGColor="Blank", DefaultFGColor_Override="Blank", ArmedFGColor_Override="Blank",
@@ -164,6 +175,19 @@ def logo(name, suffix=""):
                    image_selected="logos/jh/jumphudlogo")
     button.add(Panel("SubImage", "ImagePanel", 0, 0, "f0", "f0", 1, MouseInputEnabled=0, ScaleImage=1))
     return p.add(button)
+
+
+def title():
+    """The window's title, a button: opens the console and prints the version (cfg/jh_versioninfo.cfg)."""
+    w = text_width("JumpHUD", "Bold", 18) + 4
+    return Panel("Title", "CExButton", 28, 0, w, HEADER, 3, Font="Menu_Group", LabelText="JumpHUD",
+                 TextAlignment="west", Use_Proportional_Insets=1, TextInsetX=0,     # a button's default inset cut it off
+                 # 4: Header, Window_*, MenuWindow, then MainMenuOverride, which runs "engine" commands (AUTO counts
+                 # from MenuWindow, which this builder writes as the root)
+                 Command="engine showconsole; exec jh_versioninfo.cfg", ActionSignalLevel=4,
+                 Sound_Depressed="UI/buttonclick.wav", PaintBackground=0, PaintBorder=0, FGColor=C_TEXT,
+                 DefaultFGColor_Override=C_TEXT, ArmedFGColor_Override=C_LAMP, DepressedFGColor_Override=C_LAMP,
+                 SelectedFGColor_Override=C_TEXT)
 
 
 def layout(name, at_menu):
@@ -182,7 +206,7 @@ def layout(name, at_menu):
     header.add(image("Face", 0, 0, WELL_W, HEADER, 1, IMG + "header"),
                bordered("Plate", 0, 0, WELL_W, HEADER, 2, "Menu_Plate_Frame"),
                logo("CasualToggle_Jump", s), logo("CasualToggle_Casual", s),
-               label("Title", 28, 0, text_width("JumpHUD", "Bold", 18) + 4, HEADER, 3, "JumpHUD", "Menu_Group", C_TEXT))
+               title())
     win.add(header)
 
     # the tool icons (in-game), then the rows, a divider and the exits

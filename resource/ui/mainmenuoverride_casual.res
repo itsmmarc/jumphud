@@ -20,8 +20,8 @@
                     }
                     "CasualToggle_Casual"
                     {
-                        "Wide"      "16"
-                        "Tall"      "16"
+                        "Wide"      "24"
+                        "Tall"      "24"
                     }
                 }
                 "Vote"
@@ -41,8 +41,8 @@
                     }
                     "CasualToggle_Casual_AtMenu"
                     {
-                        "Wide"      "16"
-                        "Tall"      "16"
+                        "Wide"      "24"
+                        "Tall"      "24"
                     }
                 }
             }
