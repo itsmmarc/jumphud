@@ -549,10 +549,12 @@ def _input_display(screen, hud_view):
 
 def _bars(screen, notes):
     """SpeedoBars.svelte, in the Speedo Bars section: 91 x 113 at 275, 183, the vertical bar on the left and the
-    horizontal one along the bottom, joined at the corner when both show. The fills are the old menu's preview
-    materials (Transparent: their $prealpha). Compact is a NEW setting the HUD doesn't have yet, so the preview ignores
-    it too. Every part is placed in the Bars box's units, inside f0 groups (one per setting that shows or hides it), so
-    no p size is a fraction of another p-sized box: those came out misplaced in-game."""
+    horizontal one along the bottom, joined at the corner when both show. Compact puts the vertical bar on its side, 2
+    units above the horizontal one (on the bottom row when that's off). The fills are the old menu's preview materials
+    (Transparent: their $prealpha); Compact's is vspeedo_bar_h_preview, the vertical one turned. Every part is placed
+    in the Bars box's units, inside f0 groups (one per setting that shows or hides it), so no p size is a fraction of
+    another p-sized box: those came out misplaced in-game. Settings that combine (Compact with the other two) nest
+    groups that exclude each other, so no part is drawn twice."""
     bw, bh = 91, 113
     par = (bw, bh)
     view = pbox("Bars", 275, 183, bw, bh, 5)
@@ -560,15 +562,23 @@ def _bars(screen, notes):
     def group(name, z=1):
         return full(name, z, ProportionalToParent=1)
 
-    def bar_parts(prefix, horizontal, start):
-        """Bg and fill, then the markers, caps and outline groups of one bar (start: where an L's horizontal bar's
-        parts begin, after the corner)."""
-        if horizontal:
+    def bar_parts(kind, start=0, y=bh - 5):
+        """Bg and fill, then the markers, caps and outline groups of one bar. kind: "h" horizontal, "v" upright
+        vertical, "c" Compact's vertical on its side, at y. start: where an L's horizontal bar's parts begin, after
+        the corner."""
+        if kind == "h":
             x0, y0, w, h = start, bh - 5, bw - start, 5
             img = "hspeedo_bar_preview"
             mk = [pline(f"M{i}", mx, bh - 5, 5, 1, False, par) for i, mx in enumerate((43.7, 46.3))]
             cp = [pline("L", 0, bh - 5, 5, 1, False, par), pline("R", bw - 1, bh - 5, 5, 1, False, par)]
             ol = [pline("T", start, bh - 5, bw - start, 1, True, par), pline("B", 0, bh - 1, bw, 1, True, par)]
+        elif kind == "c":
+            # 1100 in the middle; the second marker is 0.67 wide, so it starts just before it (compactVertical)
+            x0, y0, w, h = 0, y, bw, 5
+            img = "vspeedo_bar_h_preview"
+            mk = [pline(f"M{i}", mx, y, 5, 1, False, par) for i, mx in enumerate((18.6, 45.17))]
+            cp = [pline("L", 0, y, 5, 1, False, par), pline("R", bw - 1, y, 5, 1, False, par)]
+            ol = [pline("T", 0, y, bw, 1, True, par), pline("B", 0, y + 4, bw, 1, True, par)]
         else:
             x0, y0, w, h = 0, 0, 5, bh
             img = "vspeedo_bar_preview"
@@ -577,7 +587,7 @@ def _bars(screen, notes):
             ol = [pline("L", 0, 0, bh, 1, False, par)]
         # the fill starts at the left even in an L, under the vertical bar (speedo_bars_base.res: hspeedo fills its
         # f0 container, vspeedo_container is drawn above); only the background starts after the corner
-        fx, fw = (0, bw) if horizontal else (x0, w)
+        fx, fw = (x0, w) if kind == "v" else (0, bw)
         parts = [pfill("Bg", x0, y0, w, h, 1, BLACK_25, par), pimage("Fill", fx, y0, fw, h, 2, BAR_IMG + img, par)]
         groups = []
         for gname, lines in (("Markers", mk), ("Caps", cp), ("Outline", ol)):
@@ -587,16 +597,29 @@ def _bars(screen, notes):
         return parts, groups
 
     marks, caps, outlines = [], [], []
-    hbox = group("H")
+
+    def bar(g, *args):
+        parts, (m, c, o) = bar_parts(*args)
+        g.add(*parts, m, c, o)
+        marks.append(m), caps.append(c), outlines.append(o)
+        return o
+
+    def compact_split(name, z=1):
+        """Two groups under one: Upright shown without Compact, Compact with it."""
+        box, up, side = group(name, z), group("Upright"), group("Compact")
+        box.add(up, side)
+        on("barCompact", lambda val: [(up, "Visible", int(not val)), (side, "Visible", int(bool(val)))])
+        return box, up, side
+
+    hbox, h_up, h_side = compact_split("H")
     for name, start in (("Joined", 5), ("Alone", 0)):
         g = group(name)
-        parts, (m, c, o) = bar_parts(name, True, start)
-        g.add(*parts, m, c, o)
-        hbox.add(g)
-        marks.append(m), caps.append(c), outlines.append(o)
+        bar(g, "h", start)
+        h_up.add(g)
         on("barVertical", lambda val, g=g, joined=start == 5: [(g, "Visible", int(val == joined))])
-    vbox = group("V", 2)    # above the horizontal bar, whose fill runs under the corner
-    parts, (m, c, o) = bar_parts("V", False, 0)
+    bar(h_side, "h", 0)     # Compact: never joined
+    vbox, v_up, v_side = compact_split("V", 2)    # above the horizontal bar, whose fill runs under the corner
+    o = bar(v_up, "v")
     # the outline's right line stops at the corner in an L, so it goes around the whole L
     right = {k: group(f"Right_{k}") for k in ("Joined", "Alone")}
     right["Joined"].add(pline("R", 4, 0, bh - 5, 1, False, par))
@@ -604,8 +627,13 @@ def _bars(screen, notes):
     o.add(*right.values())
     on("barHorizontal", lambda val: [(right["Joined"], "Visible", int(bool(val))),
                                      (right["Alone"], "Visible", int(not val))])
-    vbox.add(*parts, m, c, o)
-    marks.append(m), caps.append(c), outlines.append(o)
+    # Compact: 2 units above the horizontal bar, or on the bottom row without it
+    rows = {"Above": group("Above"), "Bottom": group("Bottom")}
+    bar(rows["Above"], "c", 0, bh - 12)
+    bar(rows["Bottom"], "c", 0, bh - 5)
+    v_side.add(*rows.values())
+    on("barHorizontal", lambda val: [(rows["Above"], "Visible", int(bool(val))),
+                                     (rows["Bottom"], "Visible", int(not val))])
     view.add(vbox, hbox)
     screen.add(view)
     on_view(lambda vk: [(view, "Visible", int(vk == ("hud", "bars")))])

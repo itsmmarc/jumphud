@@ -230,5 +230,4 @@ down to about 0.96 s.
   restart): picks made before that write the old layout. Over RCON the menu's aliases can't log (echo goes to the RCON client).
 - Preview layers are siblings or sit in f0 groups: a p size inside another p-sized box came out smaller or misplaced
   in-game (input keys and their labels, charge markers, bar lines).
-- The input display's key labels keep Medium's font size at every Input Size. Speedo Bars' Compact (a NEW setting)
-  doesn't change the preview.
+- The input display's key labels keep Medium's font size at every Input Size.

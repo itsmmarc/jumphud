@@ -92,7 +92,7 @@ The Spraypaint section's bind list (`SprayBinds`) and the Spray Binds section (`
 | demomanPrecise | toggle | `jh_demo_hspeedo_range_{precise\|def}` | `jh_hspeedo_demo_range.txt` | |
 | barPrecise | toggle | | | **NEW** |
 | barHorizontal / barVertical | toggle | `jh_bspeedo_{h\|v}_{visible\|invisible}` | `jh_bspeedo_{h\|v}_visibility.txt` | |
-| barCompact | toggle | | | **NEW** |
+| barCompact | toggle | `jh_bspeedo_compact_{on\|off}` | `jh_bspeedo_compact.txt` | `#base`s `speedo_b/speedo_bars_compact.res` (after the visibility files: `speedo_bars_h_off.res` moves the sideways bar to the bottom row). The fill is `speedo/bar/vspeedo_bar_h` (`vspeedo_bar` with `$rotate -90`, 1/4400 per speed: 1100 in the middle, 2200 at the right cap); the markers are `sweetspot_v_h_*`, the caps and outline reuse the horizontal bar's. |
 | barTransparent | toggle | `jh_bspeedo_trans_{on\|opaque}` | `jh_barspeedo_transparency.txt` | Linux |
 | barMarkers | toggle | `jh_bspeedo_ss_{on\|off}` | `jh_barspeedo_sweetspots.txt` | |
 | barBorders | Disabled, Minimal, Outlined | `jh_bspeedo_otype_{none\|min\|outline}` | `jh_barspeedo_otype.txt` | Exists already, despite the TODO in the mockup. |

@@ -457,6 +457,33 @@
                 "enabled"               "1"
                 "image"                 "../speedo/bar/sweetspot_v_2"
             }
+            "vspeedo_bar_h"
+            {
+                "ControlName"           "ImagePanel"
+                "fieldName"             "vspeedo_bar_h"
+                "xpos"                  "9999"
+                "visible"               "1"
+                "enabled"               "1"
+                "image"                 "../speedo/bar/vspeedo_bar_h"
+            }
+            "vspeedo_sweetspot_h_1"
+            {
+                "ControlName"           "ImagePanel"
+                "fieldName"             "vspeedo_sweetspot_h_1"
+                "xpos"                  "9999"
+                "visible"               "1"
+                "enabled"               "1"
+                "image"                 "../speedo/bar/sweetspot_v_h_1"
+            }
+            "vspeedo_sweetspot_h_2"
+            {
+                "ControlName"           "ImagePanel"
+                "fieldName"             "vspeedo_sweetspot_h_2"
+                "xpos"                  "9999"
+                "visible"               "1"
+                "enabled"               "1"
+                "image"                 "../speedo/bar/sweetspot_v_h_2"
+            }
             "hspeedo_bar"
             {
                 "ControlName"           "ImagePanel"

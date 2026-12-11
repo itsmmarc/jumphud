@@ -156,7 +156,7 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "barPrecise": toggle("jh_bspeedo_precise_on", "jh_bspeedo_precise_off"),      # NEW
         "barHorizontal": toggle("jh_bspeedo_h_visible", "jh_bspeedo_h_invisible"),
         "barVertical": toggle("jh_bspeedo_v_visible", "jh_bspeedo_v_invisible"),
-        "barCompact": toggle("jh_bspeedo_compact_on", "jh_bspeedo_compact_off"),      # NEW
+        "barCompact": toggle("jh_bspeedo_compact_on", "jh_bspeedo_compact_off"),
         "barTransparent": toggle("jh_bspeedo_trans_on", "jh_bspeedo_trans_opaque"),
         "barMarkers": toggle("jh_bspeedo_ss_on", "jh_bspeedo_ss_off"),
         "barBorders": choices(["Disabled", "Minimal", "Outlined"],
@@ -205,8 +205,6 @@ NEW_ALIASES = {
     "jh_xhair_edge_none": "jh_xhair_edge_clear",
     "jh_bspeedo_precise_on": "new:jh_bspeedo_precise:on",
     "jh_bspeedo_precise_off": "clear:jh_bspeedo_precise",
-    "jh_bspeedo_compact_on": "new:jh_bspeedo_compact:on",
-    "jh_bspeedo_compact_off": "clear:jh_bspeedo_compact",
     # Rainbow logs $enableRainbow 1 into the speedo's own file, #based by its HUD material (materials/speedo/*/main.vmt,
     # bar/*speedo_bar.vmt) and by the menu's preview
     **{f"jh_rainbow_{k}": f"rainbow:jh_rainbow_{k}" for k in
