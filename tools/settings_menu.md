@@ -37,6 +37,9 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
 - A feature the HUD doesn't have yet: point its options at a `new:` alias in `NEW_ALIASES`. That logs a file nothing
   reads yet, so the menu works and the feature can be built later.
 - Tile images come from the mockup's `src/lib/assets/previews/<id>-<option>.webp`.
+  The shader tiles are made from `shader-none.webp` by `python tools/make_shader_previews.py`, which runs a port of
+  each shader with its VMT values; add a function there for a new shader (or after changing a VMT), then commit the
+  mockup, re-export and rebuild.
 
 ## How it works in TF2
 
