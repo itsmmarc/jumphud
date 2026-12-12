@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU: Pop_xhairStyle, from mainmenu_settings.res (jumphud-svelte 0b96df0), made by
+// HUD SETTINGS MENU: Pop_xhairStyle, from mainmenu_settings.res (jumphud-svelte 6edf1f3 (with uncommitted changes)), made by
 // tools/build_settings_menu.py. #base'd by a logged file (jh_m_view or jh_m_pop) while it shows.
 "crosshair_xhair_xhairstyle.res"
 {

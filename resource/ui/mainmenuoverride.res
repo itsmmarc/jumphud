@@ -22,3 +22,5 @@
 "#base"         "mainmenuoverride_base.res"
 "#base"         "mainmenu_settings_state.res"     // the HUD Settings menu (tools/build_settings_menu.py): its logged files, then its panels
 "#base"         "mainmenu_settings.res"
+"#base"         "../../../../cfg/jumphud/jh_resprompt.txt"     // the first-run resolution prompt (tools/build_resolution_prompt.py): shown by its logged file
+"#base"         "mainmenu_resolution_prompt.res"

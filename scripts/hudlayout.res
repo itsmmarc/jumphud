@@ -28,6 +28,8 @@
 "#base"         "../resource/ui/mainmenu_settings.res"
 "#base"         "../resource/ui/mainmenu_hotbar.res"     // the complete hotbar, after its logged files and jh_customization_submenu.txt so they win
 "#base"         "../resource/ui/mainmenu_window.res"     // the pause menu window, after jh_mmoverride_casual.txt so Casual Mode can change it
+"#base"         "../../../cfg/jumphud/jh_resprompt.txt"     // the first-run resolution prompt: its logged file, then the prompt (hidden by default)
+"#base"         "../resource/ui/mainmenu_resolution_prompt.res"
 "#base"         "layouts/hudlayout_customization.res"
 // =========================================================
 // CUSTOMIZATIONS

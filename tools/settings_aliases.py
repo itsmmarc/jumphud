@@ -113,6 +113,8 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "scoreboardPing": cvar("tf_scoreboard_ping_as_text"),
         "closedCaptions": cvar("closecaption"),
         "playerModel": cvar("cl_hud_playerclass_use_playermodel"),
+        "windowResolution": {r: f"jh_resolution_{r[:-1]}" for r in
+                             ["2160p", "1440p", "1200p", "1080p", "1024p", "900p", "768p", "720p", "664p", "600p"]},
         # ------------------------------------------------------------------ World
         # Mirror World is a shader tile; every other tile and None undo it through jh_shader_unmirror (jh_shaders.cfg)
         "shader": {"None": "jh_shader_none", "Mirror World": "jh_shader_mirrorworld", "Exposure": "jh_shader_exposure", "Celshade": "jh_shader_celshade",

@@ -7,6 +7,7 @@
 "#base"         "../../../../cfg/jumphud/jh_m_chatposition.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_teamstyle.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_chargemarkers.txt"
+"#base"         "../../../../cfg/jumphud/jh_m_windowresolution.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_ammostyle.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_stickycount.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_tempusposition.txt"

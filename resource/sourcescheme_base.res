@@ -912,48 +912,9 @@
                 "4" { "color" "SS_Rim" "offset" "1 1" } 
                 "5" { "color" "SS_Rim" "offset" "1 1" } 
                 "6" { "color" "SS_Rim" "offset" "1 1" } 
-                // borders draw over text, so leave this area blank and use FrameTitleBar.BgColor instead
-                // "7" {"color" "Blank" "offset" "0 0"}
-                // "8" {"color" "Blank" "offset" "0 0"}
-                // "9" {"color" "Blank" "offset" "0 0"}
-                // "10" {"color" "Blank" "offset" "0 0"}
-                // "11" {"color" "Blank" "offset" "0 0"}
-                // "12" {"color" "Blank" "offset" "0 0"}
-                // "13" {"color" "Blank" "offset" "0 0"}
-                // "14" {"color" "Blank" "offset" "0 0"}
-                // "15" {"color" "Blank" "offset" "0 0"}
-                // "16" {"color" "Blank" "offset" "0 0"}
-                // "17" {"color" "Blank" "offset" "0 0"}
-                // "18" {"color" "Blank" "offset" "0 0"}
-                // "19" {"color" "Blank" "offset" "0 0"}
-                // "20" {"color" "Blank" "offset" "0 0"}
-                // "21" {"color" "Blank" "offset" "0 0"}
-                // "22" {"color" "Blank" "offset" "0 0"}
-                // "23" {"color" "Blank" "offset" "0 0"}
-                // "24" {"color" "Blank" "offset" "0 0"}
-                // "25" {"color" "Blank" "offset" "0 0"}
-                // "26" {"color" "Blank" "offset" "0 0"}
-                // "27" {"color" "Blank" "offset" "0 0"}
-                // "28" {"color" "Blank" "offset" "0 0"}
-                // "29" {"color" "Blank" "offset" "0 0"}
-                // "30" {"color" "Blank" "offset" "0 0"}
-                // "31" {"color" "Blank" "offset" "0 0"}
-                // "32" {"color" "Blank" "offset" "0 0"}
-                // "33" {"color" "Blank" "offset" "0 0"}
-                // "34" {"color" "Blank" "offset" "0 0"}
-                // "35" {"color" "Blank" "offset" "0 0"}
-                // "36" {"color" "Blank" "offset" "0 0"}
-                // "37" {"color" "Blank" "offset" "0 0"}
-                // // this only lines up at 1440p
-                // "38" {"color" "SS_Rim" "offset" "1 1"}
-                // "39" {"color" "SS_Rim" "offset" "1 1"}
-                // "40" {"color" "SS_Rim" "offset" "1 1"}
-                // "41" {"color" "SS_Rim" "offset" "1 1"}
-                // "42" {"color" "SS_Rim" "offset" "1 1"}
-                // "43" {"color" "SS_Rim" "offset" "1 1"}
-                // "44" {"color" "SS_Rim" "offset" "1 1"}
-                // "45" {"color" "SS_Rim_Bottom" "offset" "8 8"}
-                // "46" {"color" "SS_Well_Shadow" "offset" "8 8"}
+                // the plain top, under the caption fill: what an empty cfg/jumphud/jh_frameborder.txt means, so a first launch
+                // looks right before the restart. HUD Settings > General > Window Borders picks a header for the screen height
+                // (resource/ui/custom/frameborder/, tools/make_frame_borders.py)
             }
             "Right" { 
                 "1" { "color" "SS_Edge" "offset" "0 0" } 
