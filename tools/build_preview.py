@@ -736,38 +736,7 @@ def _world(world, notes, data, spray_image):
     on_view(lambda vk: [(vms, "Visible", shown_in(("world", "viewmodels"))(vk))])
     on("viewmodels", lambda v: [(p, "Visible", int(kind == v)) for kind, p in (("Opaque", op), ("Transparent", tr))])
 
-    # Projectiles: a rocket and a sticky, with their trails and colours, on 60% black
-    proj = box("Projectiles", 8, 76, PW - 16, 58, 2, MouseInputEnabled=0, PaintBackground=1,
-               BGColor_Override="0 0 0 153")
-    inner_w = PW - 16 - 16
-
-    def swatch(name, x, y, w, h, colour, round_=False):
-        f = Panel(name, "EditablePanel", x, y, w, h, 1, MouseInputEnabled=0, PaintBackground=1,
-                  BGColor_Override=colour, **({"PaintBackgroundType": 2} if round_ else {}))
-        r = image("Rainbow", 0, 0, "f0", "f0", 1, IMG + "rainbow")
-        f.add(r)
-        return f, r
-
-    rocket_trail = Panel("RocketTrail", "EditablePanel", 52, 14, inner_w - 44 - 28, 3, 1, MouseInputEnabled=0,
-                         PaintBackground=1, BGColor_Override="255 255 255 153")
-    rocket, rocket_rb = swatch("Rocket", 8 + inner_w - 28, 10, 28, 10, "m0reGrey")
-    sticky_trail, trail_rb = swatch("StickyTrail", 52, 40, inner_w - 44 - 16, 3, "m0reRed")
-    sticky, sticky_rb = swatch("Sticky", 8 + inner_w - 16, 34, 16, 16, "m0reRed", round_=True)
-    proj.add(label("RocketLabel", 8, 8, 44, 14, 1, "Rocket", "Menu_Note", "255 255 255 255"),
-             label("StickyLabel", 8, 34, 44, 16, 1, "Sticky", "Menu_Note", "255 255 255 255"),
-             rocket_trail, rocket, sticky_trail, sticky)
-    world.add(proj)
-    on_view(lambda vk: [(proj, "Visible", shown_in(("world", "projectiles"))(vk))])
-    on("rocketTrails", lambda v: [(rocket_trail, "Visible", int(v))])
-    for sid, f, rb, default in (("rocketColor", rocket, rocket_rb, "Grey"), ("stickyColor", sticky, sticky_rb, "Red"),
-                                ("stickyTrailColor", sticky_trail, trail_rb, "Red")):
-        on(sid, lambda v, f=f, rb=rb, default=default: [(f, "BGColor_Override", look(v, default)),
-                                                        (rb, "Visible", int(v == "Rainbow"))])
-
-    vis = full("Visibility", 3)
-    vis.add(note_label("Note", "Needs in-game screenshots", y=(PH - 21) // 2))
-    notes.add(vis)
-    on_view(lambda vk: [(vis, "Visible", shown_in(("world", "visibility"))(vk))])
+    # Projectiles and Visibility: no preview, as in the mockup (68a0a2f)
 
     _sprays(world, data, spray_image)
 

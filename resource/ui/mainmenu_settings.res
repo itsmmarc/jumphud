@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU, built from the jumphud-svelte mockup (jumphud-svelte d23a5b8 (with uncommitted changes)) by tools/build_settings_menu.py.
+// HUD SETTINGS MENU, built from the jumphud-svelte mockup (jumphud-svelte 0b96df0) by tools/build_settings_menu.py.
 // Tune values there or in tools/menu_kit.py, or note hand edits before regenerating.
 // Loaded by mainmenuoverride.res after mainmenu_settings_state.res (its logged files). HUD SETTINGS opens it
 // (cl_mainmenu_safemode 1 shows the SafeMode panel).
@@ -8525,138 +8525,6 @@
 									"drawcolor"	"255 255 255 128"
 								}
 							}
-							"Projectiles"
-							{
-								"ControlName"	"EditablePanel"
-								"XPos"	"8"
-								"YPos"	"76"
-								"ZPos"	"2"
-								"Wide"	"264"
-								"Tall"	"58"
-								"Visible"	"0"
-								"MouseInputEnabled"	"0"
-								"PaintBackground"	"1"
-								"BGColor_Override"	"0 0 0 153"
-								"RocketLabel"
-								{
-									"ControlName"	"CExLabel"
-									"XPos"	"8"
-									"YPos"	"8"
-									"ZPos"	"1"
-									"Wide"	"44"
-									"Tall"	"14"
-									"MouseInputEnabled"	"0"
-									"Font"	"Menu_Note"
-									"LabelText"	"Rocket"
-									"TextAlignment"	"west"
-									"FGColor"	"255 255 255 255"
-								}
-								"StickyLabel"
-								{
-									"ControlName"	"CExLabel"
-									"XPos"	"8"
-									"YPos"	"34"
-									"ZPos"	"1"
-									"Wide"	"44"
-									"Tall"	"16"
-									"MouseInputEnabled"	"0"
-									"Font"	"Menu_Note"
-									"LabelText"	"Sticky"
-									"TextAlignment"	"west"
-									"FGColor"	"255 255 255 255"
-								}
-								"RocketTrail"
-								{
-									"ControlName"	"EditablePanel"
-									"XPos"	"52"
-									"YPos"	"14"
-									"ZPos"	"1"
-									"Wide"	"176"
-									"Tall"	"3"
-									"MouseInputEnabled"	"0"
-									"PaintBackground"	"1"
-									"BGColor_Override"	"255 255 255 153"
-								}
-								"Rocket"
-								{
-									"ControlName"	"EditablePanel"
-									"XPos"	"228"
-									"YPos"	"10"
-									"ZPos"	"1"
-									"Wide"	"28"
-									"Tall"	"10"
-									"MouseInputEnabled"	"0"
-									"PaintBackground"	"1"
-									"BGColor_Override"	"m0reGrey"
-									"Rainbow"
-									{
-										"ControlName"	"ImagePanel"
-										"XPos"	"0"
-										"YPos"	"0"
-										"ZPos"	"1"
-										"Wide"	"f0"
-										"Tall"	"f0"
-										"Visible"	"0"
-										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/rainbow"
-										"ScaleImage"	"1"
-										"ProportionalToParent"	"1"
-									}
-								}
-								"StickyTrail"
-								{
-									"ControlName"	"EditablePanel"
-									"XPos"	"52"
-									"YPos"	"40"
-									"ZPos"	"1"
-									"Wide"	"188"
-									"Tall"	"3"
-									"MouseInputEnabled"	"0"
-									"PaintBackground"	"1"
-									"BGColor_Override"	"m0reRed"
-									"Rainbow"
-									{
-										"ControlName"	"ImagePanel"
-										"XPos"	"0"
-										"YPos"	"0"
-										"ZPos"	"1"
-										"Wide"	"f0"
-										"Tall"	"f0"
-										"Visible"	"0"
-										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/rainbow"
-										"ScaleImage"	"1"
-										"ProportionalToParent"	"1"
-									}
-								}
-								"Sticky"
-								{
-									"ControlName"	"EditablePanel"
-									"XPos"	"240"
-									"YPos"	"34"
-									"ZPos"	"1"
-									"Wide"	"16"
-									"Tall"	"16"
-									"MouseInputEnabled"	"0"
-									"PaintBackground"	"1"
-									"BGColor_Override"	"m0reRed"
-									"PaintBackgroundType"	"2"
-									"Rainbow"
-									{
-										"ControlName"	"ImagePanel"
-										"XPos"	"0"
-										"YPos"	"0"
-										"ZPos"	"1"
-										"Wide"	"f0"
-										"Tall"	"f0"
-										"Visible"	"0"
-										"MouseInputEnabled"	"0"
-										"Image"	"logos/jh/settings/rainbow"
-										"ScaleImage"	"1"
-										"ProportionalToParent"	"1"
-									}
-								}
-							}
 							"Strokes"
 							{
 								"ControlName"	"EditablePanel"
@@ -9769,34 +9637,6 @@
 											"BGColor_Override"	"Button_Panel_Background"
 										}
 									}
-								}
-							}
-							"Visibility"
-							{
-								"ControlName"	"EditablePanel"
-								"XPos"	"0"
-								"YPos"	"0"
-								"ZPos"	"3"
-								"Wide"	"f0"
-								"Tall"	"f0"
-								"Visible"	"0"
-								"MouseInputEnabled"	"0"
-								"ProportionalToParent"	"1"
-								"Note"
-								{
-									"ControlName"	"CExLabel"
-									"XPos"	"78"
-									"YPos"	"94"
-									"ZPos"	"1"
-									"Wide"	"124"
-									"Tall"	"21"
-									"MouseInputEnabled"	"0"
-									"Font"	"Menu_Item"
-									"LabelText"	"Needs in-game screenshots"
-									"TextAlignment"	"center"
-									"FGColor"	"Button_Icon"
-									"PaintBackground"	"1"
-									"BGColor_Override"	"Button_Panel_Background"
 								}
 							}
 						}

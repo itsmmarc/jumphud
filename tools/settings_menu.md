@@ -237,7 +237,7 @@ down to about 0.96 s.
   scroll position.
 - The preview can't read cvars: TF2's crosshair is always the default (its section shows the whole HUD), viewmodels always
   show right-handed, and Draw
-  World settings have only the mockup's "Needs in-game screenshots" note.
+  World settings have no preview. Projectiles and Visibility have none either, as in the mockup (68a0a2f).
 - A rebuild that renames or moves preview panels leaves earlier picks pointing at the old names. Run
   `python tools/refresh_menu_logs.py` (then `hud_reloadscheme`): it finds each jh_m_ log's pick by its control state
   and rewrites it with the current aliases. The running game also keeps the old aliases until `exec jh_settings_menu` (or a

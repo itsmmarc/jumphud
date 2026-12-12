@@ -1,5 +1,5 @@
 {
-  "source": "jumphud-svelte d23a5b8 (with uncommitted changes)",
+  "source": "jumphud-svelte 0b96df0",
   "repo": "D:/Files/_DEV/jumphud-svelte",
   "pages": [
     {
@@ -1447,7 +1447,7 @@
                 {
                   "type": "color",
                   "id": "rocketColor",
-                  "label": "Color",
+                  "label": "Rocket Fire Color",
                   "default": "Default",
                   "extras": [
                     "Default",
@@ -1458,7 +1458,7 @@
                 {
                   "type": "toggle",
                   "id": "rocketTrails",
-                  "label": "Trails",
+                  "label": "Smoke Trail",
                   "default": true
                 }
               ]

@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU: List_world_projectiles, from mainmenu_settings.res (jumphud-svelte d23a5b8 (with uncommitted changes)), made by
+// HUD SETTINGS MENU: List_world_projectiles, from mainmenu_settings.res (jumphud-svelte 0b96df0), made by
 // tools/build_settings_menu.py. #base'd by a logged file (jh_m_view or jh_m_pop) while it shows.
 "world_projectiles.res"
 {
@@ -805,7 +805,7 @@
 										"Tall"	"24"
 										"MouseInputEnabled"	"0"
 										"Font"	"Menu_Label"
-										"LabelText"	"Color"
+										"LabelText"	"Rocket Fire Color"
 										"TextAlignment"	"west"
 										"FGColor"	"Button_Panel_Heading"
 									}
@@ -1092,7 +1092,7 @@
 										"Tall"	"24"
 										"MouseInputEnabled"	"0"
 										"Font"	"Menu_Label"
-										"LabelText"	"Trails"
+										"LabelText"	"Smoke Trail"
 										"TextAlignment"	"west"
 										"FGColor"	"Button_Panel_Heading"
 									}
