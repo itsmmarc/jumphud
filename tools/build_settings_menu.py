@@ -802,27 +802,30 @@ def spray_binds(y):
 
 
 def tempus_spray_binds(y):
-    """TempusSprayBinds.svelte: an sm_spray bind for each spray in jh_spraylist.cfg, 2 columns, each under its 44
-    thumbnail and name. Returns (panel, height)."""
+    """TempusSprayBinds.svelte: an sm_spray bind for each spray in jh_spraylist.cfg, 2 columns of textures: its 44
+    thumbnail and name, then its bind, with its FB and WH binds under it (they share its image). Each row of 2 is as tall
+    as its taller texture. Returns (panel, height)."""
     p = box("TempusSprayBinds", 0, y, LIST_W, 0, 1)
     yy = 2
     text = f"You can use the following commands to spray surfaces on Tempus servers. {CONSOLE_HINT}"
     p.add(wrapped("Text", LABEL_X, yy, TEXT_W, text))
     yy += text_lines(text) * LINE + 4
     col_w = (TEXT_W - 2) // 2
-    entry_h = 44 + 2 + 12
-    names = DATA["tempusSprayNames"]
-    for i, name in enumerate(names):
-        cx, cy = LABEL_X + (i % 2) * (col_w + 2), yy + (i // 2) * (entry_h + 6)
-        thumb = swatch_box(f"Thumb_{name}", cx, cy, 44, spray_image(name))
-        if menu_controls.spray_kind(name):
-            thumb.add(menu_controls.spray_badge("Badge", 44 - 2 - menu_controls.BADGE, 2, 4,
-                                                menu_controls.spray_kind(name)))
-        p.add(thumb,
-              label(f"Name_{name}", cx + 48, cy, col_w - 48, 44, 1, name, "Menu_Item", C_TEXT),
-              command_field(f"Cmd_{name}", cx, cy + 46, col_w, f"sm_spray {name}"))
-    rows = -(-len(names) // 2)
-    yy += rows * entry_h + (rows - 1) * 6
+    fams = menu_controls.spray_families(DATA["tempusSprayNames"])
+    for k in range(0, len(fams), 2):
+        row_h = 0
+        for j, (name, versions) in enumerate(fams[k:k + 2]):
+            cx = LABEL_X + j * (col_w + 2)
+            thumb = swatch_box(f"Thumb_{name}", cx, yy, 44, spray_image(name))
+            if menu_controls.spray_kind(name):
+                thumb.add(menu_controls.spray_badge("Badge", 44 - 2 - menu_controls.BADGE, 2, 4,
+                                                    menu_controls.spray_kind(name)))
+            p.add(thumb, label(f"Name_{name}", cx + 48, yy, col_w - 48, 44, 1, name, "Menu_Item", C_TEXT))
+            for m, bind in enumerate([name] + versions):
+                p.add(command_field(f"Cmd_{bind}", cx, yy + 46 + m * 14, col_w, f"sm_spray {bind}"))
+            row_h = max(row_h, 44 + 2 + (1 + len(versions)) * 14 - 2)
+        yy += row_h + 6
+    yy -= 6 if fams else 0
     p.keys["Tall"] = yy
     return p, yy
 

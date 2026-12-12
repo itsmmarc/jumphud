@@ -821,9 +821,11 @@ def _sprays(world, data, spray_image):
                    [(b, "Visible", int(b.name == f"Badge_{kind}")) for b in badges]
         on(sid, spray_state)
 
-    names = data["tempusSprayNames"]
-    gw = 4 * 36 + 3 * 4
-    binds = box("Binds", (PW - gw) // 2, (PH - gw) // 2, gw, gw, 2, MouseInputEnabled=0)
+    # every spray image the binds can place (the FB and WH sprays share their texture's), 4 a row
+    names = [n for n, _ in menu_controls.spray_families(data["tempusSprayNames"])]
+    rows = -(-len(names) // 4)
+    gw, gh = 4 * 36 + 3 * 4, rows * 36 + (rows - 1) * 4
+    binds = box("Binds", (PW - gw) // 2, (PH - gh) // 2, gw, gh, 2, MouseInputEnabled=0)
     for i, name in enumerate(names):
         t = box(f"Spray{i}", (i % 4) * 40, (i // 4) * 40, 36, 36, 1, MouseInputEnabled=0)
         kind = menu_controls.spray_kind(name)

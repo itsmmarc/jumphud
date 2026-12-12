@@ -602,6 +602,9 @@ def glyphs(menu, name, text, w, y, options, default, font="Crosshair_Size_18", c
 
 SPRAY_SWATCH = 44                    # a spray picker's thumbnail control (SettingRow.svelte's size-44)
 SPRAY_TILE_W, SPRAY_IMG_H, SPRAY_BAR_H = 68, 66, 16   # a spray tile: its image (the frame covers 1 all round) and name
+# an FB or WH tile's image: a strip of its texture's (the mockup's h-18, plus the frame). Short, so the popover (363)
+# fits the list's Content (387) with its shadow
+SPRAY_STRIP_H = 20
 SPRAY_COLUMNS = 4
 # SprayBadge.svelte: a spray that draws unlike the rest gets a 15-unit badge 2 in from its image's top right corner,
 # outlined like a word tag: the Utilities Fullbright icon ("F" in JumpHUDIcons) or the eye ("@" in m0rehud_icons)
@@ -610,8 +613,8 @@ BADGES = {"fullbright": ("F", "Menu_Badge_Icons"), "wallhack": ("@", "Menu_Badge
 
 
 def spray_kind(name):
-    """settings.svelte.ts sprayKind: wallhacklarge and the WH sprays draw through walls, the FB ones without lighting."""
-    return ("wallhack" if name == "wallhacklarge" or name.endswith("WH") else
+    """settings.svelte.ts sprayKind: WallhackLarge and the WH sprays draw through walls, the FB ones without lighting."""
+    return ("wallhack" if name == "WallhackLarge" or name.endswith("WH") else
             "fullbright" if name.endswith("FB") else None)
 
 
@@ -627,21 +630,39 @@ def spray_badges(w, z, kind):
     return [spray_badge(f"Badge_{k}", w - 2 - BADGE, 2, z, k, visible=k == kind) for k in BADGES]
 
 
-def spray_picker_size(count):
-    """A spray picker's popover (width, height): the Default item, the Sprays heading and line, then count tiles."""
-    th = SPRAY_IMG_H + SPRAY_BAR_H
-    rows = -(-count // SPRAY_COLUMNS)
-    return (SPRAY_COLUMNS * SPRAY_TILE_W + (SPRAY_COLUMNS - 1) * 2 + 6,
-            3 + ITEM + 16 + 3 + rows * th + (rows - 1) * 2 + 3)
+def spray_families(names):
+    """settings.svelte.ts sprayFamilies: the sprays with their own image, in order, each with its FB and WH versions
+    (which share it). Returns [(name, [versions])]."""
+    return [(n, [n + v for v in ("FB", "WH") if n + v in names]) for n in names if not n.endswith(("FB", "WH"))]
+
+
+def spray_layout(names, top):
+    """PickerOptions.svelte's spray grid under its Sprays line (top: the first unit under the line): a column per
+    texture, 4 a band, its tile and then its versions' strip tiles under it; each band as tall as its tallest column.
+    Returns ({name: (x, y, is_strip)}, popover width, popover height)."""
+    th, sh = SPRAY_IMG_H + SPRAY_BAR_H, SPRAY_STRIP_H + SPRAY_BAR_H
+    fams = spray_families(names)
+    tiles, y = {}, top + 1
+    for k in range(0, len(fams), SPRAY_COLUMNS):
+        band = fams[k:k + SPRAY_COLUMNS]
+        for j, (n, versions) in enumerate(band):
+            x = 3 + j * (SPRAY_TILE_W + 2)
+            tiles[n] = (x, y, False)
+            for m, v in enumerate(versions):
+                tiles[v] = (x, y + th + 2 + m * (sh + 2), True)
+        y += max(th + len(vs) * (sh + 2) for _, vs in band) + 2
+    return tiles, SPRAY_COLUMNS * SPRAY_TILE_W + (SPRAY_COLUMNS - 1) * 2 + 6, y - 2 + 3
 
 
 def sprays(menu, name, text, w, y, options, default, images, default_text):
     """A spray picker (the mockup's "sprays" control): a 44-unit thumbnail of the pick, two rows tall, and a popover with
-    a Default item (the slot's own decal, named default_text, with its thumbnail) and then the sprays as image tiles, 4 a
-    row, like the colour picker. options[0] is "Default"; images[i]: option i's thumbnail. One Selected layer is pinned
-    to the picked tile, and picking logs the thumbnail's image, so the row shows the pick.
-    The tile names are in the 8 font (Menu_Tag), the size that fits the longest (massiveConcreteFB) on one line in a
-    tile: the mockup wraps its 9, but two-line names would make the popover taller than the list."""
+    a Default item (the slot's own decal, named default_text, with its thumbnail) and then the sprays as image tiles like
+    the colour picker, a column per texture (spray_layout): its tile, then its FB and WH versions as tiles with a strip
+    of its image (the image at full size in a box the strip's height, which clips it). options[0] is "Default";
+    images[i]: option i's thumbnail. A Selected layer for each tile size is pinned to the picked tile, and picking logs
+    the thumbnail's image, so the row shows the pick.
+    The tile names are in the 8 font (Menu_Tag), the size that fits the longest (WallhackLarge) on one line in a tile:
+    the mockup wraps its 9, but two-line names would make the popover taller."""
     assert options[0] == "Default"
     log = LogFile(menu.alias(name))
     h = NOTE_ROW
@@ -658,7 +679,8 @@ def sprays(menu, name, text, w, y, options, default, images, default_text):
     # 1 unit bigger all round, so its hover outline is outside the control (like a colour control's)
     c = click("Click", x - 1, 1, sw + 2, sw + 2, 10, None, hover_image("outline", (sw + 2, sw + 2)), pressed=False)
     row.add(_label(text, w, h=h, z=1), ctl, c)
-    bw, bh = spray_picker_size(len(options) - 1)
+    line_y = 3 + ITEM + 16
+    tiles, bw, bh = spray_layout(options[1:], line_y + 2)
     ox, oy = menu.origin
     b, open_alias = menu.popover(name, ox + x + sw - bw, oy + y + 2 + sw + 2, bw, bh, opened, ctl_h=sw + 2)
     acts = [menu.act(name, o, menu.alias(name, f"o{i}"), close=True) for i, o in enumerate(options)]
@@ -671,33 +693,51 @@ def sprays(menu, name, text, w, y, options, default, images, default_text):
     _repick(child(item, "On"), child(item, "Click"))
     item.add(box("Swatch", 5, 4, 12, 12, 5, MouseInputEnabled=0).add(
         image("Look", 0, 0, 12, 12, 1, images[0]), bordered("Edge", 0, 0, 12, 12, 3, B_SWATCH_SMALL)))
-    line_y = 3 + ITEM + 16
     b.add(item, label("Heading", 5, line_y - 16, bw - 10, 16, 1, "Sprays", "Menu_Option", C_LABEL, "south-west"),
           bordered("Line", 3, line_y, bw - 6, 2, 1, B_LINE_TOP))
-    th = SPRAY_IMG_H + SPRAY_BAR_H
+    tw = SPRAY_TILE_W
     for i, option in enumerate(options[1:], 1):
-        k = i - 1
-        tx, ty = 3 + (k % SPRAY_COLUMNS) * (SPRAY_TILE_W + 2), line_y + 3 + (k // SPRAY_COLUMNS) * (th + 2)
-        t, _, _ = _tile(f"Tile{i}", tx, ty, SPRAY_TILE_W, th, 1, option, "Menu_Tag", SPRAY_BAR_H, "Popover", cmds[i],
-                        False, image("Image", 0, 0, SPRAY_TILE_W, SPRAY_IMG_H, 1, images[i]))
+        tx, ty, strip = tiles[option]
+        ih = SPRAY_STRIP_H if strip else SPRAY_IMG_H
+        # a strip: the image at full size, centred in a box the strip's height, which clips it
+        top = box("Strip", 0, 0, tw, ih, 1, MouseInputEnabled=0).add(
+            image("Image", 0, (ih - SPRAY_IMG_H) // 2, tw, SPRAY_IMG_H, 1, images[i])) if strip else             image("Image", 0, 0, tw, ih, 1, images[i])
+        t, _, _ = _tile(f"Tile{i}", tx, ty, tw, ih + SPRAY_BAR_H, 1, option, "Menu_Tag", SPRAY_BAR_H, "Popover",
+                        cmds[i], False, top)
         if spray_kind(option):
-            t.add(spray_badge("Badge", SPRAY_TILE_W - 2 - BADGE, 2, 4, spray_kind(option)))
-        t.children = [p for p in t.children if p.name != "On"]  # one Selected layer is shared instead
+            t.add(spray_badge("Badge", tw - 2 - BADGE, 2, 4, spray_kind(option)))
+        t.children = [p for p in t.children if p.name != "On"]  # the Selected layers are shared instead
         b.add(t)
-    # the selected tile (like _color_grid's): clicking it picks that spray again, or closes the picker
-    sel = box("Selected", 0, 0, SPRAY_TILE_W, th, 5, visible=d != 0, MouseInputEnabled=1,
-              Pin_To_Sibling=f"Tile{d or 1}", Pin_Corner_To_Sibling="PIN_TOPLEFT", Pin_To_Sibling_Corner="PIN_TOPLEFT")
-    name_bar = selected_button("Name", 0, 0, SPRAY_TILE_W, th, 5, options[d or 1], "Menu_Tag", "bottom_edge",
-                               command=rp["again"] if rp else f"{menu.popup.name}_clear", bar=(SPRAY_IMG_H, SPRAY_BAR_H))
-    sel.add(name_bar, bordered("Frame", 0, 0, SPRAY_TILE_W, th, 6, B_TILE_ON),
-            rounded(SPRAY_TILE_W, th, 7, "Popover", "Lamp_Edge"))
-    b.add(sel)
+
+    # the selected tile (like _color_grid's), one for each tile size: clicking it picks that spray again, or closes the
+    # picker
+    def selected(sel_name, ih, first):
+        th = ih + SPRAY_BAR_H
+        sel = box(sel_name, 0, 0, tw, th, 5, visible=d == first, MouseInputEnabled=1,
+                  Pin_To_Sibling=f"Tile{first}", Pin_Corner_To_Sibling="PIN_TOPLEFT",
+                  Pin_To_Sibling_Corner="PIN_TOPLEFT")
+        bar = selected_button("Name", 0, 0, tw, th, 5, options[first], "Menu_Tag", "bottom_edge",
+                              command=rp["again"] if rp else f"{menu.popup.name}_clear", bar=(ih, SPRAY_BAR_H))
+        sel.add(bar, bordered("Frame", 0, 0, tw, th, 6, B_TILE_ON), rounded(tw, th, 7, "Popover", "Lamp_Edge"))
+        b.add(sel)
+        return sel, bar
+
+    is_strip = [False] + [tiles[o][2] for o in options[1:]]
+    first_tile = next(i for i in range(1, len(options)) if not is_strip[i])
+    first_strip = next(i for i in range(1, len(options)) if is_strip[i])
+    sel_tile, bar_tile = selected("Selected", SPRAY_IMG_H, d if d and not is_strip[d] else first_tile)
+    sel_strip, bar_strip = selected("Selected_Strip", SPRAY_STRIP_H, d if is_strip[d] else first_strip)
+    sel_tile.keys["Visible"] = int(d != 0 and not is_strip[d])
+    sel_strip.keys["Visible"] = int(is_strip[d])
     for i, option in enumerate(options):
-        changes = [(thumb, "Image", images[i]), (sel, "Visible", int(i != 0)), (child(item, "On"), "Visible", int(i == 0))]
+        on_tile, on_strip = int(i != 0 and not is_strip[i]), int(is_strip[i])
+        changes = [(thumb, "Image", images[i]), (sel_tile, "Visible", on_tile), (sel_strip, "Visible", on_strip),
+                   (child(item, "On"), "Visible", int(i == 0))]
         changes += [(b_, "Visible", int(b_.name == f"Badge_{spray_kind(option)}")) for b_ in badges
                     if b_.keys.get("Visible", 1) != int(b_.name == f"Badge_{spray_kind(option)}")]
         if i:
-            changes += [(sel, "Pin_To_Sibling", f"Tile{i}"), (name_bar.text, "LabelText", option)]
+            sel, bar = (sel_strip, bar_strip) if is_strip[i] else (sel_tile, bar_tile)
+            changes += [(sel, "Pin_To_Sibling", f"Tile{i}"), (bar.text, "LabelText", option)]
         log.value(menu.alias(name, f"o{i}"), [] if i == d else changes)
     return row, h
 

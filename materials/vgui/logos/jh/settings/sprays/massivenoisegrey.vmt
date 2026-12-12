@@ -1,6 +1,0 @@
-// HUD Settings menu: the massiveNoiseGrey spray's (materials/massiveNoiseGrey.vmt) thumbnail on the Sprays page. UnlitGeneric, since
-// LightmappedGeneric draws black in vgui. Uses the texture, not the decal material, which the pick overrides.
-"UnlitGeneric"
-{
-	"$basetexture" "noiseGrey"
-}

@@ -1,0 +1,10 @@
+// HUD Settings menu (made by tools/menu_kit.py): a radio tile 68 x 36 units: its frame's hover colour on the top and sides (rounded), and its name bar's hover face and lamp; see-through elsewhere. Scaled.
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/settings/hover_menu/bar_68x36x20x16"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

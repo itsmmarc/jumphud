@@ -1,4 +1,4 @@
-// HUD Settings menu: the massiveDevRed spray's (materials/massiveDevRed.vmt) thumbnail on the Sprays page. UnlitGeneric, since
+// HUD Settings menu: the DevRedWH spray's (materials/DevRedWH.vmt) thumbnail on the Sprays page. UnlitGeneric, since
 // LightmappedGeneric draws black in vgui. Uses the texture, not the decal material, which the pick overrides.
 "UnlitGeneric"
 {

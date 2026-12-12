@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU: List_hud_general, from mainmenu_settings.res (jumphud-svelte 0fb10a3), made by
+// HUD SETTINGS MENU: List_hud_general, from mainmenu_settings.res (jumphud-svelte 0fb10a3 (with uncommitted changes)), made by
 // tools/build_settings_menu.py. #base'd by a logged file (jh_m_view or jh_m_pop) while it shows.
 "hud_general.res"
 {

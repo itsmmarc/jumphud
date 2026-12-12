@@ -106,10 +106,14 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
   height (`hover_image("row", (..., 48))`). So far the builder only builds notes on toggles, and stops on any other
   kind.
 - **Spray pickers** (the mockup's `sprays` control, `menu_controls.sprays`): a 44-unit thumbnail, two rows tall, and a
-  popover with a Default item (the slot's own decal, `tempusSprayDefaults`), then 16 image tiles, 4 a row, sharing one
-  pinned Selected layer like the colour grid. Picking a spray logs the thumbnail's `Image`. The tile names use the 8 font
-  (`Menu_Tag`), which fits massiveConcreteFB on one line. The mockup wraps its 9 instead, but two-line names would make
-  the popover taller than the list. Thumbnails are hand-made VMTs in `materials/vgui/logos/jh/settings/sprays/` (`<name in lower case>.vmt`,
+  popover with a Default item (the slot's own decal, `tempusSprayDefaults`), then a column per texture, 4 a band
+  (`spray_families`, `spray_layout`): its 68 x 82 tile (image and name bar), then its FB and WH versions as tiles
+  with a 20-unit strip of the same image (the full image in a box the strip's height, which clips it) over their name
+  bar. The strips are short so the popover (363) fits the list's Content (387) with its shadow: at 32 it was 411 and
+  sat 32 above the Content's top. Two Selected layers, one per tile size, are pinned to the picked tile; picking logs
+  the thumbnail's `Image`. The tile names use the 8 font (`Menu_Tag`), which fits WallhackLarge on one line. The Spray
+  Binds page shows each texture's thumbnail and name once, with its three binds under it, 2 textures a row, and the
+  preview's grid shows only the 7 sprays with their own image. Thumbnails are hand-made VMTs in `materials/vgui/logos/jh/settings/sprays/` (`<name in lower case>.vmt`,
   `default_<n>.vmt` for a slot's own decal): UnlitGeneric copies of each spray's texture and translucency (untiled),
   since the LightmappedGeneric decals draw black in vgui. They use the textures, not the decal materials, because
   the slot materials are overridden by the pick. `spray_image` falls back to the mockup's `spray-<name>.webp`, then
@@ -120,7 +124,7 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
   text panel, and the copyable panels take the list's scroll wheel (the test bed's Text fields, user-tested
   2026-12-09, results in `settings_test_bed.md`). The alias check skips `+jh_` names, since those are binds the
   buttons print.
-- **Spray badges** (SprayBadge.svelte): fullbright (`FB`) and wallhack (`WH`, wallhacklarge) sprays get a 15-unit
+- **Spray badges** (SprayBadge.svelte): fullbright (`FB`) and wallhack (`WH`, WallhackLarge) sprays get a 15-unit
   badge in their image's top right corner, outlined like a word tag: "F" in `Menu_Badge_Icons` (JumpHUDIcons) or "@" in
   `Menu_Badge_Symbols` (m0rehud_icons), both 10 and hand-written in `fonts_scheme.res`. The popover tiles and the Spray
   Binds thumbnails have theirs built in. A picker's thumbnail has one of each, and the picked spray's log file shows its
