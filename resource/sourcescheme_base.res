@@ -913,7 +913,7 @@
                 "5" { "color" "SS_Rim" "offset" "1 1" } 
                 "6" { "color" "SS_Rim" "offset" "1 1" } 
                 // the plain top, under the caption fill: what an empty cfg/jumphud/jh_frameborder.txt means, so a first launch
-                // looks right before the restart. HUD Settings > General > Window Borders picks a header for the screen height
+                // looks right before the restart. HUD Settings > General > Display > Resolution picks a header for the screen height
                 // (resource/ui/custom/frameborder/, tools/make_frame_borders.py)
             }
             "Right" { 

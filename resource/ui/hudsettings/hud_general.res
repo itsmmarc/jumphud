@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU: List_hud_general, from mainmenu_settings.res (jumphud-svelte 6edf1f3 (with uncommitted changes)), made by
+// HUD SETTINGS MENU: List_hud_general, from mainmenu_settings.res (jumphud-svelte 6d7df11), made by
 // tools/build_settings_menu.py. #base'd by a logged file (jh_m_view or jh_m_pop) while it shows.
 "hud_general.res"
 {
@@ -2597,7 +2597,7 @@
 										}
 									}
 								}
-								"Group_WindowBorders_216"
+								"Group_Display_216"
 								{
 									"ControlName"	"CExLabel"
 									"XPos"	"6"
@@ -2607,7 +2607,7 @@
 									"Tall"	"21"
 									"MouseInputEnabled"	"0"
 									"Font"	"Menu_Group"
-									"LabelText"	"Window Borders"
+									"LabelText"	"Display"
 									"TextAlignment"	"west"
 									"FGColor"	"Button_Icon"
 								}

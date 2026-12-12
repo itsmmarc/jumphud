@@ -1,7 +1,7 @@
 """Builds the first-run resolution prompt: resource/ui/mainmenu_resolution_prompt.res.
 
-A window over the main menu (and the pause menu) that asks for the screen height, for the Window Borders > Resolution
-setting. It's hidden until cfg/jumphud/jh_resprompt.txt shows it: jh_first_run.cfg runs jh_resprompt_show once, and
+A window over the main menu (and the pause menu) that asks for the screen height, for the Display > Resolution
+setting (window borders and the inventory background). It's hidden until cfg/jumphud/jh_resprompt.txt shows it: jh_first_run.cfg runs jh_resprompt_show once, and
 picking a resolution runs the setting's alias, the HUD Settings menu's log alias for it (so the menu shows the pick) and
 jh_resprompt_clear. Skip only hides it, which keeps the plain default borders. The aliases are in
 cfg/customization/jh_tfsettings.cfg.

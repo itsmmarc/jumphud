@@ -1,4 +1,4 @@
-"""Writes FrameBorder's lines for each screen height (the Window Borders > Resolution setting).
+"""Writes FrameBorder's lines for each screen height (the Display > Resolution setting).
 
 Sourcescheme windows are laid out in pixels scaled by QuickPropScale: x1 up to 1080p, x(height / 1080) above it, truncated
 (measured x1.33 at 1440p; Frame::PaintBackground fills the caption from QuickPropScale(5) to QuickPropScale(28), down
@@ -101,7 +101,7 @@ def main():
                          f"                // {rim(h)} px, to meet the caption fill"]
                 body += ["                " + l for l in rows] + ["            }"]
         text = "\n".join([
-            f"// Window Borders > Resolution {h}p: FrameBorder's lines, made by tools/make_frame_borders.py.",
+            f"// Display > Resolution {h}p: FrameBorder's lines, made by tools/make_frame_borders.py.",
             "// #base'd by cfg/jumphud/jh_frameborder.txt, which resource/sourcescheme.res #bases.",
             f'"{h}.res"',
             "{",

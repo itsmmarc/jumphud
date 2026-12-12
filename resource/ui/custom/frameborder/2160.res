@@ -1,4 +1,4 @@
-// Window Borders > Resolution 2160p: FrameBorder's lines, made by tools/make_frame_borders.py.
+// Display > Resolution 2160p: FrameBorder's lines, made by tools/make_frame_borders.py.
 // #base'd by cfg/jumphud/jh_frameborder.txt, which resource/sourcescheme.res #bases.
 "2160.res"
 {

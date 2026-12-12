@@ -66,9 +66,10 @@
             "normalborder_override"         "NoBorder"
         }
     }
-    // The subpages sit in Sheet, whose top is a fixed pixel offset, so their copy of the room can't line up with this
-    // page's at every resolution. These strips draw over Sheet (zpos 1, under the buttons) and hide the bands above
-    // and below it where the two copies would meet. Sides pushed 2 units off screen so only the top/bottom edges show.
+    // The subpages sit in Sheet, whose top is a fixed pixel offset, so their copy of the room only lines up with this
+    // page's once the Resolution setting has moved it (inventorybackground.res, cfg/jumphud/jh_inventorybg.txt). These
+    // strips draw over Sheet (zpos 1, under the buttons) and also hide the bands above and below it where the two copies
+    // meet, so a wrong or unset Resolution doesn't show a seam. Sides pushed 2 units off screen so only the top/bottom edges show.
     // Their edges are panels in units (2-unit edge, 1-unit shine), not the menu's 1-pixel border textures, so they
     // scale with the screen.
     "TopStrip"      // recessed like the HUD Settings section headings: an edge top and bottom, the shine inside its top

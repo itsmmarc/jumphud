@@ -1,4 +1,4 @@
-// Window Borders > Resolution 1440p: FrameBorder's lines, made by tools/make_frame_borders.py.
+// Display > Resolution 1440p: FrameBorder's lines, made by tools/make_frame_borders.py.
 // #base'd by cfg/jumphud/jh_frameborder.txt, which resource/sourcescheme.res #bases.
 "1440.res"
 {

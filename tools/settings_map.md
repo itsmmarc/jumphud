@@ -36,7 +36,7 @@ Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte
 | scoreboardPing | toggle | Cvar `tf_scoreboard_ping_as_text` | | |
 | closedCaptions | toggle | Cvar `closecaption` | | |
 | playerModel | toggle | Cvar `cl_hud_playerclass_use_playermodel` | | |
-| windowResolution | 2160p … 600p | `jh_resolution_{2160\|...\|600}` | `jh_frameborder.txt` | Restart. Sourcescheme window header lines; 1080p and below share the default (empty file), 1200p/1440p/2160p #base `resource/ui/custom/frameborder/<h>.res`. The first-run prompt sets it too. |
+| windowResolution | 2160p … 600p | `jh_resolution_{2160\|...\|600}` | `jh_frameborder.txt`, `jh_inventorybg.txt` | Restart (window borders; the inventory background applies on reload). Sets two fixes. Window borders: `#base resource/ui/custom/frameborder/<h>.res` (1080p and below share 1080.res; empty = the plain top in sourcescheme_base.res). Inventory background: `LoadoutCustomBackground` YPos for the height (empty = -38, 1080p's), #base'd by inventorybackground.res. The first-run prompt sets it too. |
 
 ## World page
 

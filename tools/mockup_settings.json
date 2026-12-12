@@ -1,5 +1,5 @@
 {
-  "source": "jumphud-svelte 6edf1f3 (with uncommitted changes)",
+  "source": "jumphud-svelte 6d7df11",
   "repo": "D:/Files/_DEV/jumphud-svelte",
   "pages": [
     {
@@ -217,7 +217,7 @@
             },
             {
               "id": "windowBorders",
-              "title": "Window Borders",
+              "title": "Display",
               "settings": [
                 {
                   "type": "choice",

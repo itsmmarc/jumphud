@@ -26,7 +26,7 @@ From the HUD root:
 | `resource/ui/mainmenu_settings_state.res`     | `#base` lines for its logged files                                                                 |
 | `cfg/jh_settings_menu.cfg`                    | Its aliases, exec'd by `cfg/jh_setup.cfg`                                                          |
 | `tools/build_resolution_prompt.py`            | The first-run resolution prompt (`resource/ui/mainmenu_resolution_prompt.res`), uses the menu's hover textures |
-| `tools/make_frame_borders.py`                 | Window Borders > Resolution: FrameBorder's header lines per screen height (`resource/ui/custom/frameborder/`) |
+| `tools/make_frame_borders.py`                 | Display > Resolution: FrameBorder's header lines per screen height (`resource/ui/custom/frameborder/`) |
 
 Both `.res` files are `#base`d by `resource/ui/mainmenuoverride.res` **and** `scripts/hudlayout.res`.
 `hud_reloadscheme` rereads hudlayout.res but not mainmenuoverride.res, and the `SafeMode` panel only picks up its
