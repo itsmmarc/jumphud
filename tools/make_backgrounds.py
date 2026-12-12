@@ -1,4 +1,4 @@
-# Makes the main menu and loading screen backgrounds from screenshots, and scripts/chapterbackgrounds.txt.
+# Makes the main menu, loading screen and inventory backgrounds from screenshots, and scripts/chapterbackgrounds.txt.
 #   python tools/make_backgrounds.py
 #
 # The game picks one name from chapterbackgrounds.txt at launch and draws console/<name>_widescreen on a screen 16:10 or
@@ -32,9 +32,12 @@ BACKGROUNDS = {   # background_<name>: its image, in chapterbackgrounds.txt's or
     "wamps": ASSETS / "wamps_bg2.jpg",
     "orbital": SHOTS / "20250620232354_1.jpg",
     "kestrel": SHOTS / "20251204173533_1.jpg",
+    "nautica": SHOTS.parent / "jump_nautica_rc8_2.png",
 }
 LOADING = Path("D:/Marcus/Desktop/bgs/loading")
 LOADING_OLD = ASSETS / "wampsloading_new2.jpg"   # the HUD's earlier loading screen, kept as the first frame
+LOADING_SKIP = {"20250628150518_1.jpg"}   # left out to keep loading_bg.vtf under GitHub's 100 MB file limit (5 frames is 120 MiB)
+ITEMS = Path("D:/Marcus/Desktop/bgs/inventory/stratos.png")   # console/items_bg: the inventory background (inventorybackground_base.res)
 VMT = """"UnlitGeneric"
 {{
 	"$baseTexture" "console/{texture}"
@@ -76,6 +79,13 @@ LOADING_VMT = """// the loading screen: a random frame, picked again for each ma
 """
 
 
+def wide(im):
+    """A centre 16:9 crop of an image wider than 16:9 (lilith.png is 2.1:1), so stretching it to the screen doesn't squash it."""
+    w, h = im.size
+    cw = round(h * 16 / 9)
+    return im.crop(((w - cw) // 2, 0, (w - cw) // 2 + cw, h)) if w > cw + 2 else im
+
+
 def background(name, src):
     for suffix in ("_widescreen", ""):
         (CONSOLE / f"{name}{suffix}.vmt").write_text(VMT.format(texture=name + suffix), encoding="utf-8")
@@ -95,11 +105,16 @@ names = []
 for name, src in BACKGROUNDS.items():
     background(f"background_{name}", src)
     names.append(f"background_{name}")
-loading = [LOADING_OLD] + sorted(p for p in LOADING.iterdir() if p.suffix.lower() in (".jpg", ".jpeg", ".png", ".tga"))
+loading = [LOADING_OLD] + sorted(p for p in LOADING.iterdir()
+                                if p.suffix.lower() in (".jpg", ".jpeg", ".png", ".tga") and p.name not in LOADING_SKIP)
 write_vtf_photo(CONSOLE / "loading_bg.vtf",
-                [Image.open(p).convert("RGB").resize((4096, 2048), Image.LANCZOS) for p in loading])
+                [wide(Image.open(p).convert("RGB")).resize((4096, 2048), Image.LANCZOS) for p in loading])
 (CONSOLE / "loading_bg.vmt").write_text(LOADING_VMT.format(top=len(loading) - 0.001), encoding="utf-8")
 print(f"{', '.join(p.name for p in loading)} -> console/loading_bg, {len(loading)} frames")
+
+write_vtf_photo(CONSOLE / "items_bg.vtf", wide(Image.open(ITEMS).convert("RGB")).resize((4096, 2048), Image.LANCZOS),
+                compress=True)
+print(f"{ITEMS.name} -> console/items_bg")
 
 entries = "".join(f'\t{i}\t"{n}"\n' for i, n in enumerate(names, 1))
 (HUD / "scripts" / "chapterbackgrounds.txt").write_text(

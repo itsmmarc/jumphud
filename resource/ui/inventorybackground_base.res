@@ -24,7 +24,7 @@
 		"Wide"										"1150"
 		"Tall"										"647"
         "ProportionalToParent"						"1"
-		"Visible"									"1"
+		"Visible"									"0"
 		"Enabled"									"1"
         "PaintBackground"							"1"
 		"PaintBackgroundType"						"0"

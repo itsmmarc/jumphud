@@ -5,6 +5,7 @@
 	2	"background_wamps"
 	3	"background_orbital"
 	4	"background_kestrel"
+	5	"background_nautica"
 }
 "BackgroundMaps"
 {
@@ -12,4 +13,5 @@
 	2	"background_wamps"
 	3	"background_orbital"
 	4	"background_kestrel"
+	5	"background_nautica"
 }
