@@ -438,6 +438,16 @@
             "draw_corner_width"         "2"
             "draw_corner_height"        "2"
         }
+        "Menu_Round_Well_Edge"       // rounds a control's corners by 2 over an Inset Well window's well, its edge in the edge colour
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/settings/round/well_edge"
+            "src_corner_width"          "32"
+            "src_corner_height"         "32"
+            "draw_corner_width"         "2"
+            "draw_corner_height"        "2"
+        }
         "Menu_Round_Popover_Lamp"    // rounds a control's corners by 2 over the popover background, its edge in the lamp colour
         {
             "bordertype"                "scalable_image"

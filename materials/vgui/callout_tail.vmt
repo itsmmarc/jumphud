@@ -1,10 +1,10 @@
 "UnlitGeneric"
 {
-        "$basetexture"                  "vgui\callout_tail"
+        "$basetexture"                  "vgui/white"     // flat: the stock tail's texture tinted it
         "$translucent"                  "1"
         "$ignorez"                      "1"
         "$vertexcolor"                  "1"
         "$vertexalpha"                  "1"
-        "$alpha"                        "0.94"
-        "$color"                        "{17 20 20}"
+        "$alpha"                        "1"
+        "$color"                        "{46 47 41}"     // shows 42 43 36, the popup's rim (Button_Panel_Rim), measured at 1440p: {42 43 36} showed 37 39 31
 }

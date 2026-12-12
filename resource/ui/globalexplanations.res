@@ -27,7 +27,7 @@
         "Visible"                       "0"
         "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Background_Darkest"
+        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
         "force_close"                   "1"
         "end_x"                         "r515"
         "end_y"                         "140"
@@ -52,7 +52,7 @@
         "Visible"                       "0"
         "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Background_Darkest"
+        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
         "force_close"                   "1"
         "end_x"                         "r280"
         "end_y"                         "100"
@@ -77,7 +77,7 @@
         "Visible"                       "0"
         "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Background_Darkest"
+        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
         "force_close"                   "1"
         "end_x"                         "r515"
         "end_y"                         "140"
@@ -102,7 +102,7 @@
         "Visible"                       "0"
         "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Background_Darkest"
+        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
         "force_close"                   "1"
         "end_x"                         "r280"
         "end_y"                         "150"
@@ -127,7 +127,7 @@
         "Visible"                       "0"
         "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Background_Darkest"
+        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
         "force_close"                   "1"
         "end_x"                         "r515"
         "end_y"                         "140"
@@ -151,7 +151,7 @@
         "Visible"                       "0"
         "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Background_Darkest"
+        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
         "force_close"                   "0"
         "end_x"                         "r515"
         "end_y"                         "140"
@@ -175,7 +175,7 @@
         "Visible"                       "0"
         "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Background_Darkest"
+        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
         "force_close"                   "1"
         "end_x"                         "r515"
         "end_y"                         "140"
@@ -200,7 +200,7 @@
         "Visible"                       "0"
         "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Background_Darkest"
+        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
         "force_close"                   "1"
         "end_x"                         "r515"
         "end_y"                         "140"
@@ -225,7 +225,7 @@
         "Visible"                       "0"
         "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Background_Darkest"
+        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
         "force_close"                   "1"
         "end_x"                         "r515"
         "end_y"                         "140"
@@ -250,7 +250,7 @@
         "Visible"                       "0"
         "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Background_Darkest"
+        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
         "force_close"                   "1"
         "end_x"                         "r515"
         "end_y"                         "140"
@@ -275,7 +275,7 @@
         "Visible"                       "0"
         "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Background_Darkest"
+        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
         "force_close"                   "1"
         "end_x"                         "r515"
         "end_y"                         "140"
@@ -300,7 +300,7 @@
         "Visible"                       "0"
         "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Background_Darkest"
+        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
         "force_close"                   "1"
         "end_x"                         "r515"
         "end_y"                         "140"
@@ -324,7 +324,7 @@
         "Visible"                       "0"
         "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Background_Darkest"
+        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
         "force_close"                   "1"
         "end_x"                         "r100"
         "end_y"                         "200"
@@ -817,10 +817,9 @@
         "Wide"                          "250"
         "Tall"                          "240"
         "Visible"                       "0"
-        "PaintBackgroundType"           "2"
+        "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Background_Main_Dark"
-        "roundedCorners"                "15"
+        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
         "force_close"                   "0"
         "end_x"                         "c-200"         // 24 right of the menu window (c-300, 136 wide)
         "end_y"                         "20"           // the menu window's top (MenuWindow YPos)
@@ -843,10 +842,9 @@
         "Wide"                          "250"
         "Tall"                          "240"
         "Visible"                       "0"
-        "PaintBackgroundType"           "2"
+        "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Background_Main_Dark"
-        "roundedCorners"                "15"
+        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
         "force_close"                   "0"
         "end_x"                         "c-140"         // 24 right of the menu window (c-300, 136 wide)
         "end_y"                         "110"           // the menu window's top (MenuWindow YPos)
@@ -869,10 +867,9 @@
         "Wide"                          "250"
         "Tall"                          "240"
         "Visible"                       "0"
-        "PaintBackgroundType"           "2"
+        "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Background_Main_Dark"
-        "roundedCorners"                "15"
+        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
         "force_close"                   "0"
         "end_x"                         "c-140"         // 24 right of the menu window (c-300, 136 wide)
         "end_y"                         "170"           // the menu window's top (MenuWindow YPos)
@@ -896,7 +893,7 @@
         "Visible"                       "0"
         "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Background_Darkest"
+        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
         "force_close"                   "0"
         "end_x"                         "r450"
         "end_y"                         "40"
@@ -921,7 +918,7 @@
         "Visible"                       "0"
         "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Background_Darkest"
+        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
         "force_close"                   "0"
         "end_x"                         "r600"
         "end_y"                         "40"

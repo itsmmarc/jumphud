@@ -142,12 +142,13 @@ def main():
             "HUD Settings menu: a raised button's shadow (0 1 1.5 black). 32 px corners drawn 3 units: the box is 2 in.")
     # Rounded corners: the corners outside the radius in the background colour, and the curved edge
     backgrounds = {"section": ((40, 41, 34), (40, 41, 34)), "popover": ((42, 43, 36), (42, 43, 36)),
-                   "header": ((54, 56, 46), (45, 46, 39))}   # the header's gradient where the Close key's corners are
+                   "header": ((54, 56, 46), (45, 46, 39)),   # the header's gradient where the Close key's corners are
+                   "well": ((31, 32, 27), (31, 32, 27))}    # an Inset Well window's well (the first-run resolution prompt)
     arcs = {"edge": (17, 18, 14), "control": (140, 143, 125), "lamp": LAMP}
     for bg, arc, small in (("section", "edge", False), ("section", "control", False), ("section", "lamp", False),
                            ("popover", "edge", False), ("popover", "lamp", False), ("header", "edge", False),
                            ("section", "edge", True), ("section", "control", True), ("section", "lamp_edge", False),
-                           ("popover", "lamp_edge", False), ("section", "none", True), ("popover", "none", False)):
+                           ("popover", "lamp_edge", False), ("section", "none", True), ("popover", "none", False), ("well", "edge", False)):
         name = f"{bg}_{arc}" + ("_small" if small else "")
         if arc == "lamp_edge":  # a selected tile: lit frame on top, the edge below its lamp
             arc_rgb, extra = arcs["lamp"], {"arc_bottom": arcs["edge"]}
