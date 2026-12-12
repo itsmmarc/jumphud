@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU, built from the jumphud-svelte mockup (jumphud-svelte dcaf756) by tools/build_settings_menu.py.
+// HUD SETTINGS MENU, built from the jumphud-svelte mockup (jumphud-svelte dcaf756 (with uncommitted changes)) by tools/build_settings_menu.py.
 // Tune values there or in tools/menu_kit.py, or note hand edits before regenerating.
 // Loaded by mainmenuoverride.res after mainmenu_settings_state.res (its logged files). HUD SETTINGS opens it
 // (cl_mainmenu_safemode 1 shows the SafeMode panel).
@@ -8136,6 +8136,34 @@
 									"ScaleImage"	"1"
 									"ProportionalToParent"	"1"
 								}
+								"exposure"
+								{
+									"ControlName"	"ImagePanel"
+									"XPos"	"0"
+									"YPos"	"0"
+									"ZPos"	"1"
+									"Wide"	"f0"
+									"Tall"	"f0"
+									"Visible"	"0"
+									"MouseInputEnabled"	"0"
+									"Image"	"logos/jh/settings/preview/shader_exposure"
+									"ScaleImage"	"1"
+									"ProportionalToParent"	"1"
+								}
+								"fullbright"
+								{
+									"ControlName"	"ImagePanel"
+									"XPos"	"0"
+									"YPos"	"0"
+									"ZPos"	"1"
+									"Wide"	"f0"
+									"Tall"	"f0"
+									"Visible"	"0"
+									"MouseInputEnabled"	"0"
+									"Image"	"logos/jh/settings/preview/shader_fullbright"
+									"ScaleImage"	"1"
+									"ProportionalToParent"	"1"
+								}
 								"celshade"
 								{
 									"ControlName"	"ImagePanel"
@@ -8175,20 +8203,6 @@
 									"Visible"	"0"
 									"MouseInputEnabled"	"0"
 									"Image"	"logos/jh/settings/preview/shader_psx"
-									"ScaleImage"	"1"
-									"ProportionalToParent"	"1"
-								}
-								"fullbright"
-								{
-									"ControlName"	"ImagePanel"
-									"XPos"	"0"
-									"YPos"	"0"
-									"ZPos"	"1"
-									"Wide"	"f0"
-									"Tall"	"f0"
-									"Visible"	"0"
-									"MouseInputEnabled"	"0"
-									"Image"	"logos/jh/settings/preview/shader_fullbright"
 									"ScaleImage"	"1"
 									"ProportionalToParent"	"1"
 								}

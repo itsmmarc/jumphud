@@ -116,7 +116,7 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "playerModel": cvar("cl_hud_playerclass_use_playermodel"),
         # ------------------------------------------------------------------ World
         # Mirror World is a shader tile; every other tile and None undo it through jh_shader_unmirror (jh_shaders.cfg)
-        "shader": {"None": "jh_shader_none", "Mirror World": "jh_shader_mirrorworld", "Celshade": "jh_shader_celshade",
+        "shader": {"None": "jh_shader_none", "Mirror World": "jh_shader_mirrorworld", "Exposure": "jh_shader_exposure", "Celshade": "jh_shader_celshade",
                    "Oilpaint": "jh_shader_oilpaint", "PSX": "jh_shader_psx", "Fullbright": "jh_shader_fullbright",
                    "Nightmode": "jh_shader_nightmode", "Rain": "jh_shader_rain", "Kitsune": "jh_shader_kitsune",
                    "Red Tint": "jh_shader_redtint", "Notebook": "jh_shader_notebook"},

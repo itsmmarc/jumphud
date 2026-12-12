@@ -1,5 +1,5 @@
 {
-  "source": "jumphud-svelte dcaf756",
+  "source": "jumphud-svelte dcaf756 (with uncommitted changes)",
   "repo": "D:/Files/_DEV/jumphud-svelte",
   "pages": [
     {
@@ -1360,10 +1360,11 @@
                   "options": [
                     "None",
                     "Mirror World",
+                    "Exposure",
+                    "Fullbright",
                     "Celshade",
                     "Oilpaint",
                     "PSX",
-                    "Fullbright",
                     "Nightmode",
                     "Rain",
                     "Kitsune",

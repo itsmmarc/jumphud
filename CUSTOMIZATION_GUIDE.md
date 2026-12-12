@@ -390,9 +390,9 @@ Transparent viewmodels also change some graphics settings, including bloom, HDR,
 | ----------------- | ------------------------------------------------------------------------------------------------------ |
 | Shader Visibility | Enabled, Disabled (default)                                                                            |
 | Mirror World      | On, off. This is the same option as in [Jump Settings](#cvars).                                         |
-| Shader Options    | Celshade, Oilpaint, PSX, Fullbright, Nightmode, Rain, Kitsune, Red Tint, Notebook                      |
+| Shader Options    | Exposure, Fullbright, Celshade, Oilpaint, PSX, Nightmode, Rain, Kitsune, Red Tint, Notebook            |
 
-You can only use one shader at a time, and choosing one turns shaders on. Some are very dark, so try using them with `mat_fullbright 1`.
+You can only use one shader at a time, and choosing one turns shaders on. Some are very dark, so try using them with `mat_fullbright 1`. Exposure brightens the picture without washing out its shadows or colours.
 
 # Pause menu
 

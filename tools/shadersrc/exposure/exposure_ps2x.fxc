@@ -1,0 +1,48 @@
+// Exposure: brightens the frame like raising a camera's exposure, without washing it out.
+// Compile: ShaderCompile2 -ver 20b -shaderpath <this folder> exposure_ps2x.fxc  ->  shaders/fxc/exposure_ps20b.vcs
+//
+// The old fullbright shaders pull every pixel toward a target brightness, which flattens contrast.
+// This one multiplies all of linear light by one gain, so shadows keep their ratio to the lit areas
+// (black stays black), then rolls the highlights off with an extended Reinhard curve whose white point
+// is the gain itself: the frame's white still lands on white, so nothing clips.
+// Colour is scaled by luminance, so hue and saturation are kept instead of drifting to grey.
+
+sampler TexBase : register( s0 );
+const float4 Constants0 : register( c0 );	// x exposure (linear gain), y saturation, z contrast, w strength
+const float4 Constants1 : register( c1 );	// x highlight white point scale (1 = frame white stays white)
+
+struct PS_INPUT
+{
+	float2 uv : TEXCOORD0;
+};
+
+static const float3 LUMA = float3( 0.2126, 0.7152, 0.0722 );
+
+float4 main( PS_INPUT i ) : COLOR
+{
+	float4 src = tex2D( TexBase, i.uv );
+	float3 lin = pow( max( src.rgb, 0.0 ), 2.2 );
+
+	float gain = max( Constants0.x, 1.0 );
+	float Y = dot( lin, LUMA );
+
+	// Extended Reinhard: Yt = x(1 + x/W^2)/(1 + x), with W = gain * white scale.
+	float x = Y * gain;
+	float W = gain * max( Constants1.x, 0.01 );
+	float Yt = x * ( 1.0 + x / ( W * W ) ) / ( 1.0 + x );
+
+	// Contrast around mid grey (0.18 linear), a slope in log space: above 1 deepens shadows and
+	// brightens highlights again after the roll-off flattened them.
+	Yt = saturate( 0.18 * pow( max( Yt, 1e-6 ) / 0.18, max( Constants0.z, 0.5 ) ) );
+
+	float3 col = lin * ( Yt / max( Y, 1e-5 ) );
+
+	// Saturation around the new luminance; then pull overbright channels back without changing hue.
+	col = lerp( Yt.xxx, col, Constants0.y );
+	col = max( col, 0.0 );
+	float peak = max( max( col.r, col.g ), col.b );
+	col /= max( peak, 1.0 );
+
+	float3 outc = pow( col, 1.0 / 2.2 );
+	return float4( lerp( src.rgb, outc, saturate( Constants0.w ) ), src.a );
+}

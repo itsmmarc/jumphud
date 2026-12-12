@@ -1,0 +1,22 @@
+// Exposure (jh_shader_exposure): brightens like raising a camera's exposure, keeping shadows and colour.
+// Source: tools/shadersrc/exposure/exposure_ps2x.fxc
+screenspace_general
+{
+	$pixshader "exposure_ps20"
+	$basetexture "_rt_FullFrameFB1"
+
+	$x360appchooser 1
+	$copyalpha 1
+	$ignorez 1
+
+	$c0_x 8.0    // exposure: linear gain on dark and mid tones (1 = off, 4-8 = clearly brighter)
+	$c0_y 1.05   // saturation (1 = unchanged)
+	$c0_z 1.1    // contrast around mid grey (1 = none; higher = deeper shadows, punchier highlights)
+	$c0_w 1.0    // strength (0 = original, 1 = full effect)
+	$c1_x 1.0    // white point scale (1 = the frame's white stays white; lower = highlights clip sooner)
+
+	"<dx90"
+	{
+		$no_draw 1
+	}
+}
