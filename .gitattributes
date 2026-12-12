@@ -13,3 +13,4 @@ resource/chat_english.txt diff
 .wiki export-ignore
 /screenshots export-ignore
 SHOWCASE.md export-ignore
+/tools export-ignore
