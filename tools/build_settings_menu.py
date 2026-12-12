@@ -37,7 +37,7 @@ import settings_aliases as SA
 from menu_controls import (NOTE_ROW, Menu, _label, color_picker, color_row, cvar_toggle, dropdown, glyphs, grid,
                            linux_stripe, picker_size, reset_control, segments, slider, sprays, tiles, toggle)
 from menu_kit import (B_EDGE, B_SWATCH_SMALL, B_LINE_LEFT, B_LIT_RAISED, B_POPOVER_SHADOW, B_RAISED, B_SECTION_RECESS, B_FOOTER_FRAME, B_COLUMN_LINE, C_DANGER,
-                      C_EDGE, C_LABEL, C_LAMP, C_MENU, C_POPOVER, C_SECTION, C_SELECTED, C_TEXT, COLORS, HUD, IMG, LAMP,
+                      C_EDGE, C_LABEL, C_LAMP, C_MENU, C_POPOVER, C_POPOVER_DIM, C_SECTION, C_SELECTED, C_TEXT, COLORS, HUD, IMG, LAMP,
                       LABEL_X, RIGHT, ROW, SWATCH_W, TAG_PAD, LogFile, Panel, aliases, bordered, box, child, click, fill, grid_lines,
                       hover_image, image, key, key_shadow, label, raised_edge, settings_block, text_width, write_cfg, write_split,
                       write_hover_textures, write_res, write_state)
@@ -215,12 +215,16 @@ class SettingsMenu(Menu):
         if y + h + 3 > self.content_h:
             y = y - ctl_h - h if y - ctl_h - h >= 0 else self.content_h - h - 3
         changes = [(pop, "Visible", 1), (pop, "XPos", x - 8), (pop, "YPos", y - 5), (opens, "Visible", 1),
-                   (self.page_catch, "Visible", 1), (frame_catch, "Visible", 1)]
+                   (self.page_catch, "Visible", 1), (frame_catch, "Visible", 1), (frame_dim, "Visible", 1),
+                   (screen_dim, "Visible", 1)]
         return self.popup.value(alias, changes)
 
     def popover(self, name, x, y, w, h, opens, ctl_h=20):
         if self.page is None:
-            return super().popover(name, x, y, w, h, opens)
+            # a header popover's own Catch dims the frame; the screen around it dims too
+            b, alias = super().popover(name, x, y, w, h, opens)
+            self.popup.values[alias].append((screen_dim, "Visible", 1))
+            return b, alias
         pop, b = self.new_popover(name, w, h)
         return b, self.place(pop, self.alias("open", name), x, y, w, h, opens, ctl_h)
 
@@ -239,6 +243,9 @@ safemode = box("SafeMode", "cs-0.5", "cs-0.5", "f0", "f0", 50, ProportionalToPar
 # behind the menu: the old menu's dimmed screen, and a click there closes an open popover
 safemode.add(fill("Dim", 0, 0, "f0", "f0", 0, "TransparentLightBlack"),
              click("Catch", 0, 0, "f0", "f0", 1, f"{popup.name}_clear", pressed=False, reload=False))
+# and dimmed a bit more while a popover is open, like the menu under it (the Catches' C_POPOVER_DIM)
+screen_dim = fill("PopoverDim", 0, 0, "f0", "f0", 2, C_POPOVER_DIM, visible=False)
+safemode.add(screen_dim)
 # the rim (darker toward the bottom) and its edge, then the well with the grid in it (menu-tiled), like the pause menu
 # window's (build_menu_window.py), whose textures it shares
 frame = box("Menu", "c-292", "c-216", W, H, 10, ProportionalToParent=1, PaintBackground=1,
@@ -258,6 +265,16 @@ menu.origin = (0, 0)
 # the lists (z 30), whose popovers have to stay clickable, and above the header (20) and the preview column (5).
 frame_catch = click("Catch", 0, 0, W, H, 25, f"{popup.name}_clear", pressed=False, visible=False)
 frame.add(frame_catch)
+# and the menu outside the list dims, just under it: the list's own Catch dims the list (the lists are see-through, so
+# dimming the whole frame would dim the list twice). The strips beside and under the list are placed in a box at the
+# list's corner, so their edges meet the list's at every resolution (WELL_X + LIST_W can round 1 px off WELL_X, then LIST_W)
+frame_dim = box("PopoverDim", 0, 0, "f0", "f0", 24, visible=False, MouseInputEnabled=0)
+frame_dim.add(fill("Top", 0, 0, "f0", WELL_Y, 0, C_POPOVER_DIM),
+              fill("Left", 0, WELL_Y, WELL_X, "f0", 0, C_POPOVER_DIM),
+              box("Well", WELL_X, WELL_Y, "f0", "f0", 0, MouseInputEnabled=0).add(
+                  fill("Right", LIST_W, 0, "f0", "f0", 0, C_POPOVER_DIM),
+                  fill("Bottom", 0, LIST_H, LIST_W, "f0", 0, C_POPOVER_DIM)))
+frame.add(frame_dim)
 
 
 def stacked_buttons(s):
@@ -902,7 +919,8 @@ for page in DATA["pages"]:
         panel = scroll_panel(f"List_{short(pid)}_{short(sec['id'])}", False, content_h)
         lists[(pid, sec["id"])] = panel.parent
         # while a popover is open, a click anywhere else in the list only closes it (it covers the whole Content)
-        catch = click("Catch", 0, 0, LIST_W, "f0", 40, f"{popup.name}_clear", pressed=False, visible=False)
+        catch = click("Catch", 0, 0, LIST_W, "f0", 40, f"{popup.name}_clear", pressed=False, visible=False,
+                      dim=C_POPOVER_DIM)
         panel.add(catch)
         menu.page, menu.page_catch, menu.content_h = panel, catch, max(content_h, LIST_H)
         for j, other in enumerate(secs):

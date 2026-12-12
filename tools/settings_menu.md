@@ -69,7 +69,10 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
   kept the grown scroll height after it closed), so one that would go past the `Content`'s end opens up if it fits
   above its control, or else sits at the end. While one is open, two `Catch` areas show: one covering the panel's whole
   content (under the popover) and one over the rest of the menu (under the lists), so a click anywhere else only closes
-  it. Clicking the picked option, colour or glyph picks it again (see below), which closes it too.
+  it. Everything behind it dims (`Menu_Popover_Dim`): the list's Catch paints it, and since the lists are see-through
+  the rest of the menu gets the frame's `PopoverDim` strips around the list instead of a dimmed frame Catch, and the
+  screen around the menu gets SafeMode's `PopoverDim`. A header popover's own full-frame Catch dims the frame. The
+  hotbar's slot lists' Catches dim the same way. Clicking the picked option, colour or glyph picks it again (see below), which closes it too.
 - **Picking the current option again** runs it again, so a player can reapply their font (or anything else) after an
   update changed what it does, without picking something else first. A selected option's On layer takes the mouse,
   so it gets the option's own command (`menu_controls._repick`). The colour grid and the glyph picker have one

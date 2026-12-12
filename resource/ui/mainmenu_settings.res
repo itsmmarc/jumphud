@@ -61,6 +61,20 @@
 				"border_selected"	"NoBorder"
 				"ProportionalToParent"	"1"
 			}
+			"PopoverDim"
+			{
+				"ControlName"	"EditablePanel"
+				"XPos"	"0"
+				"YPos"	"0"
+				"ZPos"	"2"
+				"Wide"	"f0"
+				"Tall"	"f0"
+				"Visible"	"0"
+				"MouseInputEnabled"	"0"
+				"PaintBackground"	"1"
+				"BGColor_Override"	"Menu_Popover_Dim"
+				"ProportionalToParent"	"1"
+			}
 			"Menu"
 			{
 				"ControlName"	"EditablePanel"
@@ -419,6 +433,76 @@
 					"border_default"	"NoBorder"
 					"border_armed"	"NoBorder"
 					"border_selected"	"NoBorder"
+				}
+				"PopoverDim"
+				{
+					"ControlName"	"EditablePanel"
+					"XPos"	"0"
+					"YPos"	"0"
+					"ZPos"	"24"
+					"Wide"	"f0"
+					"Tall"	"f0"
+					"Visible"	"0"
+					"MouseInputEnabled"	"0"
+					"ProportionalToParent"	"1"
+					"Top"
+					{
+						"ControlName"	"EditablePanel"
+						"XPos"	"0"
+						"YPos"	"0"
+						"Wide"	"f0"
+						"Tall"	"42"
+						"MouseInputEnabled"	"0"
+						"PaintBackground"	"1"
+						"BGColor_Override"	"Menu_Popover_Dim"
+						"ProportionalToParent"	"1"
+					}
+					"Left"
+					{
+						"ControlName"	"EditablePanel"
+						"XPos"	"0"
+						"YPos"	"42"
+						"Wide"	"3"
+						"Tall"	"f0"
+						"MouseInputEnabled"	"0"
+						"PaintBackground"	"1"
+						"BGColor_Override"	"Menu_Popover_Dim"
+						"ProportionalToParent"	"1"
+					}
+					"Well"
+					{
+						"ControlName"	"EditablePanel"
+						"XPos"	"3"
+						"YPos"	"42"
+						"Wide"	"f0"
+						"Tall"	"f0"
+						"MouseInputEnabled"	"0"
+						"ProportionalToParent"	"1"
+						"Right"
+						{
+							"ControlName"	"EditablePanel"
+							"XPos"	"298"
+							"YPos"	"0"
+							"Wide"	"f0"
+							"Tall"	"f0"
+							"MouseInputEnabled"	"0"
+							"PaintBackground"	"1"
+							"BGColor_Override"	"Menu_Popover_Dim"
+							"ProportionalToParent"	"1"
+						}
+						"Bottom"
+						{
+							"ControlName"	"EditablePanel"
+							"XPos"	"0"
+							"YPos"	"387"
+							"Wide"	"298"
+							"Tall"	"f0"
+							"MouseInputEnabled"	"0"
+							"PaintBackground"	"1"
+							"BGColor_Override"	"Menu_Popover_Dim"
+							"ProportionalToParent"	"1"
+						}
+					}
 				}
 				"Header"
 				{

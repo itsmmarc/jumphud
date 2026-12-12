@@ -5987,7 +5987,11 @@
                 "LabelText"           ""
                 "Command"             "engine jh_customization_submenu_clear; jh_reload_keepmenu"
                 "ActionSignalLevel"   "2"
-                "PaintBackground"     "0"
+                "PaintBackground"     "1"   // dims the menu behind the open list (Menu_Popover_Dim, as in the HUD Settings menu)
+                "DefaultBGColor_Override" "Menu_Popover_Dim"
+                "ArmedBGColor_Override" "Menu_Popover_Dim"
+                "DepressedBGColor_Override" "Menu_Popover_Dim"
+                "SelectedBGColor_Override" "Menu_Popover_Dim"
                 "PaintBorder"         "0"
                 "ProportionalToParent"   "1"
             }
@@ -7109,7 +7113,11 @@
                 "LabelText"           ""
                 "Command"             "engine jh_customization_submenu_clear; jh_reload_keepmenu"
                 "ActionSignalLevel"   "2"
-                "PaintBackground"     "0"
+                "PaintBackground"     "1"   // dims the menu behind the open list (Menu_Popover_Dim, as in the HUD Settings menu)
+                "DefaultBGColor_Override" "Menu_Popover_Dim"
+                "ArmedBGColor_Override" "Menu_Popover_Dim"
+                "DepressedBGColor_Override" "Menu_Popover_Dim"
+                "SelectedBGColor_Override" "Menu_Popover_Dim"
                 "PaintBorder"         "0"
                 "ProportionalToParent"   "1"
             }

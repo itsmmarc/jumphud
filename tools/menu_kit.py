@@ -50,6 +50,7 @@ BLANK = "logos/jh/blank"
 # Scheme names (resource/scheme/*_scheme.res)
 C_MENU = "Button_Panel_Background"
 C_POPOVER = "Button_Popover_Background"
+C_POPOVER_DIM = "Menu_Popover_Dim"   # over what's behind an open popover that a click closes
 C_LINE = "Button_Panel_Divider"
 C_TEXT = "Button_Icon"
 C_LABEL = "Button_Panel_Heading"
@@ -691,19 +692,20 @@ def _pow2(units):
 
 
 def click(name, x, y, w, h, z, command, image=None, border=None, armed=None, down=B_SUNKEN, reload=True, visible=True,
-          pressed=True, **kw):
+          pressed=True, dim=None, **kw):
     """The click area on top of a control, see-through until hovered. With an image (a hover_image, its lamp drawn in)
     it's an image button like the hotbar's; it has no text, so labels go above it with mouse input off. border, armed and
     down are its borders at rest, hovered and held (drawn over the image). pressed=False keeps it see-through and silent
-    while held, for a full-screen Catch."""
+    while held, for a full-screen Catch. dim: a colour it paints at rest, hovered and held alike (a popover's Catch dims
+    what's behind it with C_POPOVER_DIM)."""
     cmd = f"engine {command}; {RELOAD}" if command and reload else (f"engine {command}" if command else "")
-    held = "Button_Press_Background" if pressed and image else "Blank"
+    held = dim or ("Button_Press_Background" if pressed and image else "Blank")
     p = Panel(name, "CExImageButton" if image else "CExButton", x, y, w, h, z, visible,
               Font="Menu_Option", LabelText="", Command=cmd, ActionSignalLevel="AUTO",
               Sound_Depressed="UI/buttonclick.wav" if pressed else "", PaintBackground=1, PaintBorder=1,
               FGColor="Blank", DefaultFGColor_Override="Blank", ArmedFGColor_Override="Blank",
               DepressedFGColor_Override="Blank", SelectedFGColor_Override="Blank",
-              DefaultBGColor_Override="Blank", ArmedBGColor_Override="Blank",
+              DefaultBGColor_Override=dim or "Blank", ArmedBGColor_Override=dim or "Blank",
               DepressedBGColor_Override=held, SelectedBGColor_Override=held,
               border_default=border or "NoBorder", border_armed=armed or border or "NoBorder",
               border_selected=(down if pressed and down else armed or border or "NoBorder"), **kw)

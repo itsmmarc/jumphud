@@ -8,7 +8,7 @@
 # key doesn't light up, then edges and rounded-corner masks.
 from menu_kit import (settings_block, selected_button, C_HOVER_TEXT, FORCE_HOVER, B_BAR, B_BAR_SHADE, B_RAISED, B_BUTTON_DOWN, B_EDGE, B_EDGES, B_LIT_RAISED,
                       B_LINE_TOP, B_LINE_BOTTOM, B_PANELS_SHADOW, B_POPOVER_SHADOW, B_SUNKEN, B_SWATCH, B_SWATCH_OPEN,
-                      B_SWATCH_SMALL, B_TILE, B_TILE_ON, C_CHECK_OFF, C_CONTROL, C_DANGER, C_EDGE, C_LABEL, C_LAMP,
+                      B_SWATCH_SMALL, B_TILE, B_TILE_ON, C_CHECK_OFF, C_POPOVER_DIM, C_CONTROL, C_DANGER, C_EDGE, C_LABEL, C_LAMP,
                       C_LIT_TEXT, C_MENU, C_POPOVER, C_SECTION, C_SELECTED, C_TEXT, CHECK,
                       COLOR_BAR_H, COLOR_SWATCH_H, COLOR_TILE_W, COLORS, DROPDOWN_W, GLYPH_CELL, IMG, ITEM, LABEL_X,
                       RIGHT, ROW, SWATCH_W, TAG_PAD, TILE, LogFile, Panel, bordered, box, child, click, fill, grid_lines,
@@ -29,11 +29,13 @@ class Menu:
         return "_".join([self.prefix, *parts]).lower()
 
     def popover(self, name, x, y, w, h, opens, ctl_h=20):
-        """A popover's Box at (x, y) in the frame, over a full-size Catch that closes it without flashing, with the
+        """A popover's Box at (x, y) in the frame, over a full-size Catch that closes it without flashing (and dims the
+        frame behind it), with the
         mockup's soft shadow under it. opens: the control's Open layer. ctl_h: the control's height (the HUD Settings
         menu opens a popover above it if it won't fit below). Returns (Box, open alias)."""
         pop = box(f"Pop_{name}", 0, 0, "f0", "f0", 50, visible=False, ProportionalToParent=1)
-        pop.add(click("Catch", 0, 0, "f0", "f0", 0, f"{self.popup.name}_clear", pressed=False, ProportionalToParent=1))
+        pop.add(click("Catch", 0, 0, "f0", "f0", 0, f"{self.popup.name}_clear", pressed=False, dim=C_POPOVER_DIM,
+                      ProportionalToParent=1))
         # 0 3 8 black 50%: 8 units bigger all round, 3 lower
         pop.add(bordered("Shadow", x - 8, y - 5, w + 16, h + 16, 1, B_POPOVER_SHADOW))
         # a panel's border draws after its children, so the edge stays on top of the list items
