@@ -20,7 +20,6 @@
 "#base"         "../../../../cfg/jumphud/jh_m_pipecolor.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_pipeflash.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_scoreboardstyle.txt"
-"#base"         "../../../../cfg/jumphud/jh_m_disguiseposition.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_soldier1.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_soldier2.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_soldier3.txt"

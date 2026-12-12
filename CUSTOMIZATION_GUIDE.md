@@ -380,7 +380,6 @@ Options without a default below use your current TF2 setting.
 | Closed Captions                             | On, off                                  |         |
 | Show Player Model                           | On, off                                  |         |
 | Team Status Style                           | Large, Small                             | Large   |
-| Disguise Status Position (**Casual**)       | Corner, Center                           | Center  |
 
 Transparent viewmodels also change some graphics settings, including bloom, HDR, color correction and motion blur. With this style on, use the HUD's **Draw viewmodel (toggle)** bind to hide viewmodels. Hiding them another way can darken the screen.
 

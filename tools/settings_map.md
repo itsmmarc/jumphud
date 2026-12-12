@@ -34,7 +34,6 @@ Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte
 | scoreboardStyle | Simple, Detailed | `jh_scoreboard_detailed_{off\|on}` | `jh_scoreboard_detailed.txt` | |
 | scoreboardMouse | toggle | Cvar `tf_scoreboard_mouse_mode` | | |
 | scoreboardPing | toggle | Cvar `tf_scoreboard_ping_as_text` | | |
-| disguisePosition | Corner, Center | `jh_disguisestatus_{corner\|center}` | `jh_disguisestatus.txt` | |
 | closedCaptions | toggle | Cvar `closecaption` | | |
 | playerModel | toggle | Cvar `cl_hud_playerclass_use_playermodel` | | |
 

@@ -111,7 +111,6 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "scoreboardStyle": choices(["Simple", "Detailed"], ["jh_scoreboard_detailed_off", "jh_scoreboard_detailed_on"]),
         "scoreboardMouse": cvar("tf_scoreboard_mouse_mode"),
         "scoreboardPing": cvar("tf_scoreboard_ping_as_text"),
-        "disguisePosition": choices(["Corner", "Center"], ["jh_disguisestatus_corner", "jh_disguisestatus_center"]),
         "closedCaptions": cvar("closecaption"),
         "playerModel": cvar("cl_hud_playerclass_use_playermodel"),
         # ------------------------------------------------------------------ World

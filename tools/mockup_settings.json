@@ -406,23 +406,6 @@
                   "default": false
                 }
               ]
-            },
-            {
-              "id": "disguise",
-              "title": "Disguise Status",
-              "settings": [
-                {
-                  "type": "choice",
-                  "control": "buttons",
-                  "id": "disguisePosition",
-                  "label": "Position",
-                  "options": [
-                    "Corner",
-                    "Center"
-                  ],
-                  "default": "Center"
-                }
-              ]
             }
           ]
         }
