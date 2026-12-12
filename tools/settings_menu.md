@@ -190,10 +190,14 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
   positions, sizes, rounded corners, arrow images and labels, so it changes with the HUD's own layout.
 - **Spraypaint strokes** are a circle texture at each end and a fill between, all sized from the stroke's height:
   a rounded background has a fixed corner radius, which broke the ends of the Small and Large strokes.
-- **The Crosshair section** shows one crosshair with the flash and hitmarker blinking every 0.6 s
-  (`scripts/animations/hudanimations_settings.txt`). The section points `jh_m_anim` at `jh_m_anim_on`, which every
-  reload runs (the reload resets the alphas); other sections stop it. `testhudanim` needs `sv_cheats 1`; without it
-  the hit side stays fully shown.
+- **The Crosshair section** shows two crosshairs, 22 units above and below the centre: the static crosshair on top,
+  and below it one with the flash and hitmarker blinking every 0.6 s (`scripts/animations/hudanimations_settings.txt`).
+  With Flash and Hitmarker both off the lower one hides and the static one moves to the centre. A box shows by one
+  setting, so "flash or hit on" is two branches (`If_flashOn`, `If_flashOff > If_hitOn`), each with its own copy of
+  the static and resting crosshairs; the flash and hitmarker stay single panels, since the animation finds them by name. The section points `jh_m_anim` at `jh_m_anim_on`, which every
+  reload runs (the reload resets the alphas); other sections stop it. `testhudanim` needs `sv_cheats 1`: from the main
+  menu's HUD Settings button the menu runs it between two `toggle sv_cheats` (restoring whatever it was); in-game it
+  doesn't touch `sv_cheats`, so without server cheats the hit side stays fully shown.
 - **Textures** are in `materials/vgui/logos/jh/settings/preview/`, from the mockup's background and previews. Photos are
   only converted again when their source is newer. Shaders and texture rows are uncompressed (DXT1 was too blurry at
   the preview's size).

@@ -350,14 +350,32 @@ def _crosshair(screen, notes):
             gb.add(lbl)
             glyphs.append((lbl, "xhair", s))
         else:
-            # the flash and hitmarker blink (scripts/animations/hudanimations_settings.txt): animations find panels
-            # by name in MainMenuOverride, so theirs are unique
-            for name, role, z in [("Rest", "xhair", 1), ("PreviewXhairFlash", "flash", 2),
-                                  ("PreviewXhairHit", "hit", 3)]:
-                lbl = plabel(name, 280, 200, 80, 80, z, "I", "m0reWhite", "center")
+            # Two crosshairs, stacked 22 units above and below the centre (two size-32 glyphs don't touch, and both
+            # stay inside the 96 units the 5x zoom shows): the static crosshair on top, and below it the one the flash
+            # and hitmarker blink over (scripts/animations/hudanimations_settings.txt). With Flash and Hitmarker both
+            # off, the lower one hides and the static one moves to the centre.
+            # A box shows by one setting, so "flash or hit on" is two branches: flash on, or flash off and hit on;
+            # each holds its own copy of the static and resting crosshairs. The flash and hitmarker stay single panels
+            # (animations find them by name in MainMenuOverride) and hide by their own settings.
+            def xlabel(name, y, z, role, parent):
+                lbl = plabel(name, 280, y, 80, 80, z, "I", "m0reWhite", "center")
                 lbl.keys["XPos"] = "cs-0.5"     # centred exactly (a p position truncates)
-                gb.add(lbl)
+                parent.add(lbl)
                 glyphs.append((lbl, role, s))
+
+            up, down, centre = 200 - 22, 200 + 22, 200      # label tops (80 tall, centred on 218 / 262 / 240)
+            flash_on, flash_off = full("If_flashOn", 1), full("If_flashOff", 1)
+            hit_on, hit_off = full("If_hitOn", 1), full("If_hitOff", 1)
+            on("flashVisible", lambda v: [(flash_on, "Visible", int(bool(v))), (flash_off, "Visible", int(not v))])
+            on("hitVisible", lambda v: [(hit_on, "Visible", int(bool(v))), (hit_off, "Visible", int(not v))])
+            for box_, tag in ((flash_on, "A"), (hit_on, "B")):
+                xlabel(f"Static{tag}", up, 1, "xhair", box_)
+                xlabel(f"Rest{tag}", down, 1, "xhair", box_)
+            xlabel("StaticC", centre, 1, "xhair", hit_off)
+            flash_off.add(hit_on), flash_off.add(hit_off)
+            gb.add(flash_on), gb.add(flash_off)
+            xlabel("PreviewXhairFlash", down, 2, "flash", gb)
+            xlabel("PreviewXhairHit", down, 3, "hit", gb)
         screen.add(gb)
     by_role = lambda *roles: [(l, s) for l, r, s in glyphs if r in roles]   # noqa: E731
     on("xhairVisible", lambda v: [(l, "Visible", int(v)) for l, s in by_role("xhair")])
@@ -1070,6 +1088,11 @@ def write_fonts():
     scheme = HUD / "resource/scheme/fonts_scheme.res"
     xhair = (HUD / "resource/scheme/crosshairs_scheme.res").read_text(encoding="utf-8")
     glyph = _block_of(xhair, "Crosshair_Size_10")
+    # leave out its edge keys: clientscheme.res #bases fonts_scheme.res before jh_crosshair_edge.txt, so a copied
+    # "outline" "0" would win over the edge file's "1" (the HUD's own Crosshair_Size_* are in crosshairs_scheme.res,
+    # #based after it)
+    glyph = "\n".join(ln for ln in glyph.splitlines()
+                      if not re.match(r'\s*"(outline|dropshadow)"', ln, re.I))
     chat = ["{", '"name" "Verdana"', '"tall" "0"', '"weight" "400"', '"antialias" "1"', "}"]
     entries = [(f"Preview_Chat_{t}", _retall("\n".join(chat), t, scheme)) for t in by_family.get("Chat", [])]
     entries += [(f"Preview_Glyph_{t}", _retall(glyph, t, scheme)) for t in by_family.get("Glyph", [])]

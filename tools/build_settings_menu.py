@@ -1123,8 +1123,17 @@ preview_lines = (["", "// The preview: reload the speedo previews' materials (su
           "// crosshair section's blink (jh_m_anim runs after each reload; the crosshair section points it at jh_m_anim_on)",
           'alias jh_m_speedo_reload "mat_reloadmaterial logos/jh/custom/speedos; mat_reloadmaterial logos/jh/custom/barspeedos"',
           'alias jh_m_anim ""', 'alias jh_m_anim_stop ""',
-          'alias jh_m_anim_on "testhudanim JH_PreviewHit_Start; alias jh_m_anim_stop jh_m_anim_stop_on"',
-          'alias jh_m_anim_stop_on "testhudanim JH_PreviewHit_Stop; alias jh_m_anim_stop"'])
+          'alias jh_m_anim_on "jh_m_anim_go; alias jh_m_anim_stop jh_m_anim_stop_on"',
+          'alias jh_m_anim_stop_on "jh_m_anim_end; alias jh_m_anim_stop"',
+          "// testhudanim is a cheat. At the main menu (no server) sv_cheats can be flipped: run it, toggle, run it, toggle",
+          "// back, so one of the two runs whatever sv_cheats was, and it ends as it was. The blink then loops without",
+          "// cheats. resource/gamemenu.res points jh_m_anim_go/_end at the _menu pair from the main menu's HUD Settings",
+          "// button and at the plain pair from the in-game one (a server's sv_cheats is never touched).",
+          'alias jh_m_anim_go_plain "testhudanim JH_PreviewHit_Start"',
+          'alias jh_m_anim_end_plain "testhudanim JH_PreviewHit_Stop"',
+          'alias jh_m_anim_go_menu "testhudanim JH_PreviewHit_Start; toggle sv_cheats; testhudanim JH_PreviewHit_Start; toggle sv_cheats"',
+          'alias jh_m_anim_end_menu "testhudanim JH_PreviewHit_Stop; toggle sv_cheats; testhudanim JH_PreviewHit_Stop; toggle sv_cheats"',
+          'alias jh_m_anim_go "jh_m_anim_go_plain"', 'alias jh_m_anim_end "jh_m_anim_end_plain"'])
 body_lines = new_lines + file_lines + color_lines + preview_lines + reset_lines
 for log in LogFile.all:
     body_lines += aliases(log)

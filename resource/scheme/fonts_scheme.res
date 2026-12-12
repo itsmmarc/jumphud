@@ -4228,8 +4228,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"4"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         "Preview_Glyph_5"
@@ -4239,8 +4237,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"5"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         "Preview_Glyph_6"
@@ -4250,8 +4246,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"6"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         "Preview_Glyph_7"
@@ -4261,8 +4255,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"7"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         "Preview_Glyph_8"
@@ -4272,8 +4264,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"8"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         "Preview_Glyph_9"
@@ -4283,8 +4273,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"9"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         "Preview_Glyph_10"
@@ -4294,8 +4282,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"10"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         "Preview_Glyph_11"
@@ -4305,8 +4291,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"11"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         "Preview_Glyph_12"
@@ -4316,8 +4300,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"12"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         "Preview_Glyph_13"
@@ -4327,8 +4309,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"13"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         "Preview_Glyph_14"
@@ -4338,8 +4318,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"14"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         "Preview_Glyph_15"
@@ -4349,8 +4327,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"15"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         "Preview_Glyph_16"
@@ -4360,8 +4336,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"16"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         "Preview_Glyph_17"
@@ -4371,8 +4345,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"17"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         "Preview_Glyph_18"
@@ -4382,8 +4354,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"18"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         "Preview_Glyph_19"
@@ -4393,8 +4363,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"19"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         "Preview_Glyph_20"
@@ -4404,8 +4372,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"20"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         "Preview_Glyph_21"
@@ -4415,8 +4381,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"21"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         "Preview_Glyph_22"
@@ -4426,8 +4390,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"22"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         "Preview_Glyph_23"
@@ -4437,8 +4399,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"23"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         "Preview_Glyph_24"
@@ -4448,8 +4408,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"24"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         "Preview_Glyph_26"
@@ -4459,8 +4417,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"26"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         "Preview_Glyph_28"
@@ -4470,8 +4426,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"28"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         "Preview_Glyph_31"
@@ -4481,8 +4435,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"31"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         "Preview_Glyph_35"
@@ -4492,8 +4444,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"35"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         "Preview_Glyph_39"
@@ -4503,8 +4453,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"39"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         "Preview_Glyph_44"
@@ -4514,8 +4462,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"44"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         "Preview_Glyph_48"
@@ -4525,8 +4471,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"48"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         "Preview_Glyph_52"
@@ -4536,8 +4480,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"52"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         "Preview_Glyph_57"
@@ -4547,8 +4489,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"57"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         "Preview_Glyph_61"
@@ -4558,8 +4498,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"61"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         "Preview_Glyph_66"
@@ -4569,8 +4507,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"66"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         "Preview_Glyph_70"
@@ -4580,8 +4516,6 @@
                 "name"										"TF2Crosshairs_m0re_V3"
                 "Tall"										"70"
                 "antialias"									"1"
-                "outline"									"0"
-                "dropshadow"								"0"
             }
         }
         // <<< HUD Settings preview fonts
