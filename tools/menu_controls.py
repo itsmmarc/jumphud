@@ -630,10 +630,13 @@ def spray_badges(w, z, kind):
     return [spray_badge(f"Badge_{k}", w - 2 - BADGE, 2, z, k, visible=k == kind) for k in BADGES]
 
 
+SPRAY_VERSIONS = ("FB", "WH", "Lg")
+
+
 def spray_families(names):
-    """settings.svelte.ts sprayFamilies: the sprays with their own image, in order, each with its FB and WH versions
-    (which share it). Returns [(name, [versions])]."""
-    return [(n, [n + v for v in ("FB", "WH") if n + v in names]) for n in names if not n.endswith(("FB", "WH"))]
+    """settings.svelte.ts sprayFamilies: the sprays with their own image, in order, each with its FB, WH and Lg (large)
+    versions (which share it). Returns [(name, [versions])]."""
+    return [(n, [n + v for v in SPRAY_VERSIONS if n + v in names]) for n in names if not n.endswith(SPRAY_VERSIONS)]
 
 
 def spray_layout(names, top):
@@ -654,12 +657,13 @@ def spray_layout(names, top):
     return tiles, SPRAY_COLUMNS * SPRAY_TILE_W + (SPRAY_COLUMNS - 1) * 2 + 6, y - 2 + 3
 
 
-def sprays(menu, name, text, w, y, options, default, images, default_text):
+def sprays(menu, name, text, w, y, options, default, images, default_text, strips=None):
     """A spray picker (the mockup's "sprays" control): a 44-unit thumbnail of the pick, two rows tall, and a popover with
     a Default item (the slot's own decal, named default_text, with its thumbnail) and then the sprays as image tiles like
     the colour picker, a column per texture (spray_layout): its tile, then its FB and WH versions as tiles with a strip
     of its image (the image at full size in a box the strip's height, which clips it). options[0] is "Default";
-    images[i]: option i's thumbnail. A Selected layer for each tile size is pinned to the picked tile, and picking logs
+    images[i]: option i's thumbnail; strips[i], if any: a version's own strip image (4:1), shown whole in its strip in
+    place of the clipped thumbnail. A Selected layer for each tile size is pinned to the picked tile, and picking logs
     the thumbnail's image, so the row shows the pick.
     The tile names are in the 8 font (Menu_Tag), the size that fits the longest (WallhackLarge) on one line in a tile:
     the mockup wraps its 9, but two-line names would make the popover taller."""
@@ -699,8 +703,11 @@ def sprays(menu, name, text, w, y, options, default, images, default_text):
     for i, option in enumerate(options[1:], 1):
         tx, ty, strip = tiles[option]
         ih = SPRAY_STRIP_H if strip else SPRAY_IMG_H
-        # a strip: the image at full size, centred in a box the strip's height, which clips it
+        # a strip: the image at full size, centred in a box the strip's height, which clips it; or its own strip image
+        # (4:1), as tall as the strip and centred across it, so the box clips its sides a little
+        strip_img = strips[i] if strips else None
         top = box("Strip", 0, 0, tw, ih, 1, MouseInputEnabled=0).add(
+            image("Image", (tw - ih * 4) // 2, 0, ih * 4, ih, 1, strip_img) if strip_img else
             image("Image", 0, (ih - SPRAY_IMG_H) // 2, tw, SPRAY_IMG_H, 1, images[i])) if strip else             image("Image", 0, 0, tw, ih, 1, images[i])
         t, _, _ = _tile(f"Tile{i}", tx, ty, tw, ih + SPRAY_BAR_H, 1, option, "Menu_Tag", SPRAY_BAR_H, "Popover",
                         cmds[i], False, top)

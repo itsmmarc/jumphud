@@ -1,5 +1,5 @@
 {
-  "source": "jumphud-svelte 0fb10a3 (with uncommitted changes)",
+  "source": "jumphud-svelte d23a5b8 (with uncommitted changes)",
   "repo": "D:/Files/_DEV/jumphud-svelte",
   "pages": [
     {
@@ -1665,7 +1665,9 @@
                     "DevRedFB",
                     "DevRedWH",
                     "WallhackLarge",
-                    "Golly"
+                    "Golly",
+                    "GooseGang",
+                    "GooseGangLg"
                   ],
                   "default": "Default"
                 },
@@ -1692,7 +1694,9 @@
                     "DevRedFB",
                     "DevRedWH",
                     "WallhackLarge",
-                    "Golly"
+                    "Golly",
+                    "GooseGang",
+                    "GooseGangLg"
                   ],
                   "default": "Default"
                 },
@@ -1719,7 +1723,9 @@
                     "DevRedFB",
                     "DevRedWH",
                     "WallhackLarge",
-                    "Golly"
+                    "Golly",
+                    "GooseGang",
+                    "GooseGangLg"
                   ],
                   "default": "Default"
                 }
@@ -1934,7 +1940,9 @@
     "DevRedFB",
     "DevRedWH",
     "WallhackLarge",
-    "Golly"
+    "Golly",
+    "GooseGang",
+    "GooseGangLg"
   ],
   "tempusSprayDefaults": {
     "tempusSpray1": "Blue Circle",

@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU, built from the jumphud-svelte mockup (jumphud-svelte 0fb10a3 (with uncommitted changes)) by tools/build_settings_menu.py.
+// HUD SETTINGS MENU, built from the jumphud-svelte mockup (jumphud-svelte d23a5b8 (with uncommitted changes)) by tools/build_settings_menu.py.
 // Tune values there or in tools/menu_kit.py, or note hand edits before regenerating.
 // Loaded by mainmenuoverride.res after mainmenu_settings_state.res (its logged files). HUD SETTINGS opens it
 // (cl_mainmenu_safemode 1 shows the SafeMode panel).
@@ -9391,6 +9391,66 @@
 										"Tall"	"36"
 										"MouseInputEnabled"	"0"
 										"Image"	"logos/jh/settings/sprays/golly"
+										"ScaleImage"	"1"
+									}
+									"Badge_fullbright"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"19"
+										"YPos"	"2"
+										"ZPos"	"2"
+										"Wide"	"15"
+										"Tall"	"15"
+										"Visible"	"0"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Badge_Icons"
+										"LabelText"	"F"
+										"TextAlignment"	"center"
+										"FGColor"	"Button_Panel_Heading"
+										"PaintBackground"	"1"
+										"BGColor_Override"	"Button_Panel_Background"
+										"PaintBorder"	"1"
+										"border"	"Menu_Tag"
+									}
+									"Badge_wallhack"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"19"
+										"YPos"	"2"
+										"ZPos"	"2"
+										"Wide"	"15"
+										"Tall"	"15"
+										"Visible"	"0"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Badge_Symbols"
+										"LabelText"	"@"
+										"TextAlignment"	"center"
+										"FGColor"	"Button_Panel_Heading"
+										"PaintBackground"	"1"
+										"BGColor_Override"	"Button_Panel_Background"
+										"PaintBorder"	"1"
+										"border"	"Menu_Tag"
+									}
+								}
+								"Spray7"
+								{
+									"ControlName"	"EditablePanel"
+									"XPos"	"120"
+									"YPos"	"40"
+									"ZPos"	"1"
+									"Wide"	"36"
+									"Tall"	"36"
+									"MouseInputEnabled"	"0"
+									"Image"
+									{
+										"ControlName"	"ImagePanel"
+										"XPos"	"0"
+										"YPos"	"0"
+										"ZPos"	"1"
+										"Wide"	"36"
+										"Tall"	"36"
+										"MouseInputEnabled"	"0"
+										"Image"	"logos/jh/settings/sprays/goosegang"
 										"ScaleImage"	"1"
 									}
 									"Badge_fullbright"

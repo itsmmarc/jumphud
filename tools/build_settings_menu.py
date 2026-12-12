@@ -637,8 +637,9 @@ def build_row(sid, s, w, y, broken):
     elif s["control"] == "sprays":
         slot_n = sid[-1]   # tempusSpray<n>: the Default item shows the slot's own decal (sprays/default_<n>)
         images = [spray_image(f"default_{slot_n}" if o == "Default" else o) for o in s["options"]]
+        strips = [spray_strip(o) for o in s["options"]]
         row, h = sprays(menu, sid, s["label"], w, y, s["options"], s["default"], images,
-                        DATA["tempusSprayDefaults"][sid])
+                        DATA["tempusSprayDefaults"][sid], strips)
     else:
         raise ValueError(f"{sid}: no control for {s}")
     if s.get("tags"):
@@ -709,6 +710,13 @@ def spray_image(name):
         _spray_previews[slug] = name
         return f"logos/jh/settings/previews/{slug.replace('-', '_')}"
     return SPRAY_PLACEHOLDER
+
+
+def spray_strip(name):
+    """A version's own image for its slim tile in a spray picker (SprayThumb.svelte's spray-strip-<name>.webp): a 4:1
+    <name>_strip VMT in logos/jh/settings/sprays/, when the middle of its texture isn't the part to show. None: the
+    tile shows the middle of its thumbnail."""
+    return f"{IMG}sprays/{name.lower()}_strip" if (SPRAY_VMTS / f"{name.lower()}_strip.vmt").exists() else None
 
 
 def write_spray_textures():
