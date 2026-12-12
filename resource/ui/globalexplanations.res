@@ -822,12 +822,12 @@
         "BGcolor_Override"              "Background_Main_Dark"
         "roundedCorners"                "15"
         "force_close"                   "0"
-        "end_x"                         "100"
-        "end_y"                         "60"
+        "end_x"                         "c-200"         // 24 right of the menu window (c-300, 136 wide)
+        "end_y"                         "20"           // the menu window's top (MenuWindow YPos)
         "end_wide"                      "250"
         "end_tall"                      "240"
-        "callout_inparents_x"           "165"
-        "callout_inparents_y"           "175"
+        "callout_inparents_x"           "c-282"         // the logo icon's bottom edge (CasualToggle_*_AtMenu), so the tail passes under the title: MenuWindow c-300 + Header 3 + icon 6 + 9; mainmenu_window.res
+        "callout_inparents_y"           "120"           // 110 + 3 + 4 + 15
         "res_file_controls"             "1"
         "explanation_title"             "#TF_FindMatchTip_Title"
         "explanation_body"              "#TF_FindMatchTip_Body"
@@ -848,12 +848,12 @@
         "BGcolor_Override"              "Background_Main_Dark"
         "roundedCorners"                "15"
         "force_close"                   "0"
-        "end_x"                         "cs-0.5-125"
-        "end_y"                         "cs-0.5-40"
+        "end_x"                         "c-140"         // 24 right of the menu window (c-300, 136 wide)
+        "end_y"                         "110"           // the menu window's top (MenuWindow YPos)
         "end_wide"                      "250"
         "end_tall"                      "240"
-        "callout_inparents_x"           "249"
-        "callout_inparents_y"           "240"
+        "callout_inparents_x"           "c-240"         // just after the Settings_AtMenu label (MenuWindow c-300, button y 110 + 70 + 9); mainmenu_window.res
+        "callout_inparents_y"           "189"
         "res_file_controls"             "1"
         "explanation_title"             "#JH_SettingsTip_Title"
         "explanation_body"              "#JH_SettingsTip_Body"
@@ -874,12 +874,12 @@
         "BGcolor_Override"              "Background_Main_Dark"
         "roundedCorners"                "15"
         "force_close"                   "0"
-        "end_x"                         "cs-0.5-125"
-        "end_y"                         "cs-0.5-20"
+        "end_x"                         "c-140"         // 24 right of the menu window (c-300, 136 wide)
+        "end_y"                         "170"           // the menu window's top (MenuWindow YPos)
         "end_wide"                      "250"
         "end_tall"                      "240"
-        "callout_inparents_x"           "276"
-        "callout_inparents_y"           "274"
+        "callout_inparents_x"           "c-220"         // just after the HUDSettings_AtMenu label (button y 110 + 106 + 9)
+        "callout_inparents_y"           "225"
         "res_file_controls"             "1"
         "explanation_title"             "#JH_HudSettingsTip_Title"
         "explanation_body"              "#JH_HudSettingsTip_Body"
