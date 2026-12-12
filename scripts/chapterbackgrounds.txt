@@ -1,0 +1,17 @@
+// the main menu backgrounds: one is picked at launch (made by tools/make_backgrounds.py)
+"chapters"
+{
+	1	"background_ambition"
+	2	"background_wamps"
+	3	"background_orbital"
+	4	"background_kestrel"
+	5	"background_nautica"
+}
+"BackgroundMaps"
+{
+	1	"background_ambition"
+	2	"background_wamps"
+	3	"background_orbital"
+	4	"background_kestrel"
+	5	"background_nautica"
+}

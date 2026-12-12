@@ -1,0 +1,6 @@
+// The game's original hud/obj_circle_blue.vmt (tf2_misc_dir.vpk), the default for Tempus weapon spray 1
+"UnlitGeneric"
+{
+	"$baseTexture" "HUD/obj_circle_blue"
+	"$translucent" 1
+}

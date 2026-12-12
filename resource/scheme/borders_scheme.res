@@ -9,6 +9,525 @@
 			"Top"		{ "1" { "color" "Blank" } }
 			"Bottom"	{ "1" { "color" "Blank" } }
 		}
+        "Toggle_Button_Grid_Round"   // rounds the tile grid's outer corners by 2, like the mockup (the approach of the-finals-hud's RoundedCorners_*).
+        {                            // The colors are in the image, so it's tinted white.
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/hotbar/grid_round"
+            "src_corner_width"          "64"    // pixels in the image
+            "src_corner_height"         "64"
+            "draw_corner_width"         "4"     // on screen, proportional
+            "draw_corner_height"        "4"
+        }
+        "Toggle_Button_Edge"         // Dev Keys' dark grid edge, 1 px all round, drawn above every layer
+        {
+            "Left"      { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
+            "Right"     { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
+            "Top"       { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
+        }
+        // Inset Well panels (the hotbar, the pause menu window; tools/build_menu_window.py makes the textures). 9-slices with
+        // 6 px corners drawn 2 units: 1:1 at 1440p, so their 1 px lines are 1 px there, like the mockup's, and the corners are
+        // clean (a line border is a unit thick and the next line overlaps it).
+        "Button_Panel_Rim_Frame"     // the panel's dark edge, a highlight inside its top and a shadow inside its bottom. See-through inside
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/hotbar/panel_rim"
+            "src_corner_width"          "6"
+            "src_corner_height"         "6"
+            "draw_corner_width"         "2"
+            "draw_corner_height"        "2"
+        }
+        "Button_Panel_Well_Frame"    // the well: the panel colour, the rim's 1-unit shadow along its top and a faint line along its bottom
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/hotbar/panel_well"
+            "src_corner_width"          "6"
+            "src_corner_height"         "6"
+            "draw_corner_width"         "2"
+            "draw_corner_height"        "2"
+        }
+        "Menu_Plate_Frame"           // a title bar on the rim: its dark edge all round and a highlight inside its top. See-through inside
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/window/plate"
+            "src_corner_width"          "6"
+            "src_corner_height"         "6"
+            "draw_corner_width"         "2"
+            "draw_corner_height"        "2"
+        }
+        "Toggle_Button_Bevel"        // the key's 1 px top highlight, just inside the edge. the Cover layer hides it while on.
+        {
+            "Top"
+            {
+                "1" { "color" "Blank" "offset" "0 0" }
+                "2" { "color" "Toggle_Button_Bevel" "offset" "0 0" }   // opaque: the mockup's highlight over the key, since TF2 blends in linear light
+            }
+            "Left"      { "1" { "color" "Blank" } }
+            "Right"     { "1" { "color" "Blank" } }
+            "Bottom"    { "1" { "color" "Blank" } }
+        }
+        "Button_Hover_Lamp"          // the hover lamp, a 2-unit green band along the bottom. A scalable_image, so it scales with the resolution:
+        {                            // only the image's bottom row of pieces is lamp, and draw_corner_height sets the band's height.
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/hotbar/hover_lamp"
+            "src_corner_width"          "32"    // pixels in the image
+            "src_corner_height"         "32"
+            "draw_corner_width"         "2"     // proportional
+            "draw_corner_height"        "2"
+        }
+        "Button_Press"               // shown while the button is held
+        {
+            "Top"
+            {
+                "1" { "color" "0 0 0 200" "offset" "0 0" }
+                "2" { "color" "0 0 0 150" "offset" "0 0" }
+                "3" { "color" "0 0 0 100" "offset" "0 0" }
+                "4" { "color" "0 0 0 60"  "offset" "0 0" }
+                "5" { "color" "0 0 0 30"  "offset" "0 0" }
+            }
+            "Left"
+            {
+                "1" { "color" "0 0 0 120" "offset" "0 0" }
+                "2" { "color" "0 0 0 60"  "offset" "0 0" }
+            }
+            "Right"     { "1" { "color" "Blank" } }
+            "Bottom"    { "1" { "color" "Blank" } }
+        }
+        "Menu_Tag"                   // a tag's outline, such as Jump only
+        {
+            "Left"      { "1" { "color" "Menu_Control" "offset" "0 0" } }
+            "Right"     { "1" { "color" "Menu_Control" "offset" "0 0" } }
+            "Top"       { "1" { "color" "Menu_Control" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Menu_Control" "offset" "0 0" } }
+        }
+        "Menu_Tag_Solid"             // the Restart tag's outline, the colour of its fill
+        {
+            "Left"      { "1" { "color" "Button_Icon" "offset" "0 0" } }
+            "Right"     { "1" { "color" "Button_Icon" "offset" "0 0" } }
+            "Top"       { "1" { "color" "Button_Icon" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Button_Icon" "offset" "0 0" } }
+        }
+        // HUD Settings menu (tools/menu_kit.py, B_*). Lines are a pixel each, so they stay thin at any resolution, like
+        // the mockup's 1 px and 2 px lines. Their colours are opaque, worked out over what they're drawn on (colors_scheme.res).
+        // A key's edges are a border of their own, so keys in a strip share each edge line: a key leaves out its right or
+        // bottom edge when its neighbour draws one. Highlights are the line inside the edge.
+        "Menu_Edge_LT"               // a key's edge on its L, T sides
+        {
+            "Left"      { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
+            "Right"     { "1" { "color" "Blank" } }
+            "Top"       { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Blank" } }
+        }
+        "Menu_Edge_LTR"              // a key's edge on its L, T, R sides
+        {
+            "Left"      { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
+            "Right"     { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
+            "Top"       { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Blank" } }
+        }
+        "Menu_Edge_LTB"              // a key's edge on its L, T, B sides
+        {
+            "Left"      { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
+            "Right"     { "1" { "color" "Blank" } }
+            "Top"       { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
+        }
+        "Menu_Raised"                // a key's highlight and shadow line, inside its top and bottom edges
+        {
+            "Left"      { "1" { "color" "Blank" } }
+            "Right"     { "1" { "color" "Blank" } }
+            "Top"       { "1" { "color" "Blank" "offset" "0 0" } "2" { "color" "Toggle_Button_Bevel" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Blank" "offset" "0 0" } "2" { "color" "Menu_Key_Dark" "offset" "0 0" } }
+        }
+        "Menu_Raised_Open"           // the same for a key with no bottom edge (a grid key above another)
+        {
+            "Left"      { "1" { "color" "Blank" } }
+            "Right"     { "1" { "color" "Blank" } }
+            "Top"       { "1" { "color" "Blank" "offset" "0 0" } "2" { "color" "Toggle_Button_Bevel" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Menu_Key_Dark" "offset" "0 0" } }
+        }
+        "Menu_Raised_Hover"          // a hovered key's highlight. Its lamp covers the shadow line
+        {
+            "Left"      { "1" { "color" "Blank" } }
+            "Right"     { "1" { "color" "Blank" } }
+            "Top"       { "1" { "color" "Blank" "offset" "0 0" } "2" { "color" "Menu_Hover_Bevel" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Blank" } }
+        }
+        "Menu_Button"                // a standalone key: its edge, highlight and shadow line
+        {
+            "Left"      { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
+            "Right"     { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
+            "Top"       { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } "2" { "color" "Toggle_Button_Bevel" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } "2" { "color" "Menu_Key_Dark" "offset" "0 0" } }
+        }
+        "Menu_Button_Hover"          // a hovered button: outlined in the hover colour
+        {
+            "Left"      { "1" { "color" "Menu_Hover_Edge" "offset" "0 0" } }
+            "Right"     { "1" { "color" "Menu_Hover_Edge" "offset" "0 0" } }
+            "Top"       { "1" { "color" "Menu_Hover_Edge" "offset" "0 0" } "2" { "color" "Menu_Hover_Bevel" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Menu_Hover_Edge" "offset" "0 0" } }
+        }
+        "Menu_Danger_Hover"          // a hovered danger key (Reset All, Close, a confirm button): outlined in red
+        {
+            "Left"      { "1" { "color" "Menu_Danger" "offset" "0 0" } }
+            "Right"     { "1" { "color" "Menu_Danger" "offset" "0 0" } }
+            "Top"       { "1" { "color" "Menu_Danger" "offset" "0 0" } "2" { "color" "Menu_Danger_Bevel" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Menu_Danger" "offset" "0 0" } }
+        }
+        "Menu_Button_Down"           // a button sunk in: open, or held
+        {
+            "Left"      { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } "2" { "color" "0 0 0 120" "offset" "0 0" } "3" { "color" "0 0 0 60" "offset" "0 0" } }
+            "Right"     { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
+            "Top"       { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } "2" { "color" "0 0 0 200" "offset" "0 0" } "3" { "color" "0 0 0 150" "offset" "0 0" } "4" { "color" "0 0 0 100" "offset" "0 0" } "5" { "color" "0 0 0 60" "offset" "0 0" } "6" { "color" "0 0 0 30" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
+        }
+        "Menu_Tile"                  // a radio tile's frame: one line all round (2 px at 1080p)
+        {
+            "Left"      { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
+            "Right"     { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
+            "Top"       { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
+        }
+        "Menu_Tile_Hover"            // a hovered tile's frame, lit dimly
+        {
+            "Left"      { "1" { "color" "Menu_Tile_Hover" "offset" "0 0" } }
+            "Right"     { "1" { "color" "Menu_Tile_Hover" "offset" "0 0" } }
+            "Top"       { "1" { "color" "Menu_Tile_Hover" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
+        }
+        "Menu_Tile_Selected"         // the selected tile's frame, lit, with the edge below its lamp
+        {
+            "Left"      { "1" { "color" "Toggle_Button_Lamp_On" "offset" "0 0" } }
+            "Right"     { "1" { "color" "Toggle_Button_Lamp_On" "offset" "0 0" } }
+            "Top"       { "1" { "color" "Toggle_Button_Lamp_On" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
+        }
+        "Menu_Bar_Highlight"         // a tile's name bar: its highlight, above the click (inside the frame's sides). The second line, which is 1 px at 1080p (the hotbar's thin highlight)
+        {
+            "Left"      { "1" { "color" "Blank" } }
+            "Right"     { "1" { "color" "Blank" } }
+            "Top"       { "1" { "color" "Blank" "offset" "0 0" } "2" { "color" "Toggle_Button_Bevel" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Blank" } }
+        }
+        "Menu_Bar_Shade"             // a tile's name bar: its shadow line, below the click so the hover lamp covers it. The first line is under the frame's bottom edge, so the shadow is just above it
+        {
+            "Left"      { "1" { "color" "Blank" } }
+            "Right"     { "1" { "color" "Blank" } }
+            "Top"       { "1" { "color" "Blank" } }
+            "Bottom"    { "1" { "color" "Blank" "offset" "0 0" } "2" { "color" "Menu_Key_Dark" "offset" "0 0" } }
+        }
+        "Menu_Swatch"                // a colour control: a light outline, a highlight and soft shading at the bottom
+        {
+            "Left"      { "1" { "color" "Menu_Control" "offset" "0 0" } }
+            "Right"     { "1" { "color" "Menu_Control" "offset" "0 0" } }
+            "Top"       { "1" { "color" "Menu_Control" "offset" "0 0" } "2" { "color" "Menu_Swatch_Shine" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Menu_Control" "offset" "0 0" } "2" { "color" "Menu_Swatch_Shade" "offset" "0 0" } "3" { "color" "Menu_Swatch_Shade2" "offset" "0 0" } "4" { "color" "Menu_Swatch_Shade3" "offset" "0 0" } }
+        }
+        "Menu_Swatch_Open"           // a colour control while its picker is open: lit outline, sunk in
+        {
+            "Left"      { "1" { "color" "Toggle_Button_Lamp_On" "offset" "0 0" } "2" { "color" "0 0 0 120" "offset" "0 0" } "3" { "color" "0 0 0 60" "offset" "0 0" } }
+            "Right"     { "1" { "color" "Toggle_Button_Lamp_On" "offset" "0 0" } }
+            "Top"       { "1" { "color" "Toggle_Button_Lamp_On" "offset" "0 0" } "2" { "color" "0 0 0 200" "offset" "0 0" } "3" { "color" "0 0 0 150" "offset" "0 0" } "4" { "color" "0 0 0 100" "offset" "0 0" } "5" { "color" "0 0 0 60" "offset" "0 0" } "6" { "color" "0 0 0 30" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Toggle_Button_Lamp_On" "offset" "0 0" } }
+        }
+        "Menu_Swatch_Hover"          // a hovered colour control, on a panel 1 unit bigger: a 1-unit outline and its own line
+        {
+            "Left"      { "1" { "color" "Menu_Hover_Edge" "offset" "0 0" } "2" { "color" "Menu_Hover_Edge" "offset" "0 0" } "3" { "color" "Menu_Hover_Edge" "offset" "0 0" } }
+            "Right"     { "1" { "color" "Menu_Hover_Edge" "offset" "0 0" } "2" { "color" "Menu_Hover_Edge" "offset" "0 0" } "3" { "color" "Menu_Hover_Edge" "offset" "0 0" } }
+            "Top"       { "1" { "color" "Menu_Hover_Edge" "offset" "0 0" } "2" { "color" "Menu_Hover_Edge" "offset" "0 0" } "3" { "color" "Menu_Hover_Edge" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Menu_Hover_Edge" "offset" "0 0" } "2" { "color" "Menu_Hover_Edge" "offset" "0 0" } "3" { "color" "Menu_Hover_Edge" "offset" "0 0" } }
+        }
+        "Menu_Swatch_Small"          // a list item's swatch
+        {
+            "Left"      { "1" { "color" "Button_Panel_Divider" "offset" "0 0" } }
+            "Right"     { "1" { "color" "Button_Panel_Divider" "offset" "0 0" } }
+            "Top"       { "1" { "color" "Button_Panel_Divider" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Button_Panel_Divider" "offset" "0 0" } }
+        }
+        "Menu_Check"                 // an unticked checkbox's outline
+        {
+            "Left"      { "1" { "color" "Menu_Control" "offset" "0 0" } }
+            "Right"     { "1" { "color" "Menu_Control" "offset" "0 0" } }
+            "Top"       { "1" { "color" "Menu_Control" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Menu_Control" "offset" "0 0" } }
+        }
+        "Menu_Lit"                   // a lit key (a confirm button): edge, bright highlight and shadow line
+        {
+            "Left"      { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
+            "Right"     { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
+            "Top"       { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } "2" { "color" "Menu_Lit_Bevel" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } "2" { "color" "Menu_Lit_Dark" "offset" "0 0" } }
+        }
+        "Menu_Lit_Raised"            // a lit key's highlight and shadow line, inside its edge (a separate border above)
+        {
+            "Left"      { "1" { "color" "Blank" } }
+            "Right"     { "1" { "color" "Blank" } }
+            "Top"       { "1" { "color" "Blank" "offset" "0 0" } "2" { "color" "Menu_Lit_Bevel" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Blank" "offset" "0 0" } "2" { "color" "Menu_Lit_Dark" "offset" "0 0" } }
+        }
+        "Menu_Item_Hover"            // a hovered list item or glyph cell: highlight and shadow line
+        {
+            "Left"      { "1" { "color" "Blank" } }
+            "Right"     { "1" { "color" "Blank" } }
+            "Top"       { "1" { "color" "Menu_Hover_Bevel" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Menu_Key_Dark" "offset" "0 0" } }
+        }
+        "Menu_Line_Top"              // a line under a popover's heading
+        {
+            "Left"      { "1" { "color" "Blank" } }
+            "Right"     { "1" { "color" "Blank" } }
+            "Top"       { "1" { "color" "Button_Panel_Divider" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Blank" } }
+        }
+        "Menu_Line_Bottom"           // a list group heading's line, flush with the item below
+        {
+            "Left"      { "1" { "color" "Blank" } }
+            "Right"     { "1" { "color" "Blank" } }
+            "Top"       { "1" { "color" "Blank" } }
+            "Bottom"    { "1" { "color" "Button_Panel_Divider" "offset" "0 0" } }
+        }
+        "Menu_Line_Left"             // the line between the menu's columns
+        {
+            "Left"      { "1" { "color" "Button_Panel_Divider" "offset" "0 0" } }
+            "Right"     { "1" { "color" "Blank" } }
+            "Top"       { "1" { "color" "Blank" } }
+            "Bottom"    { "1" { "color" "Blank" } }
+        }
+        "Menu_Header"                // the menu header: a highlight inside the menu's edge, and an edge below
+        {
+            "Left"      { "1" { "color" "Blank" } }
+            "Right"     { "1" { "color" "Blank" } }
+            "Top"       { "1" { "color" "Blank" "offset" "0 0" } "2" { "color" "Menu_Header_Shine" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
+        }
+        "Menu_Section_Head"          // a section header's highlight
+        {
+            "Left"      { "1" { "color" "Blank" } }
+            "Right"     { "1" { "color" "Blank" } }
+            "Top"       { "1" { "color" "Menu_Section_Shine" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Blank" } }
+        }
+        "Menu_Section_Recess"        // a section header recessed like the title bar (--recess): an edge on its left, top and bottom, the highlight inside its top. A 9-slice like Menu_Plate_Frame
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/settings/section_recess"
+            "src_corner_width"          "6"
+            "src_corner_height"         "6"
+            "draw_corner_width"         "2"
+            "draw_corner_height"        "2"
+        }
+        "Menu_Column_Line"           // the line between the list and the preview column: the edge colour, a texel wide (the mockup's border-l). A 9-slice like Menu_Plate_Frame
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/settings/column_line"
+            "src_corner_width"          "6"
+            "src_corner_height"         "6"
+            "draw_corner_width"         "2"
+            "draw_corner_height"        "2"
+        }
+        "Menu_Footer_Frame"          // the footer's edge all round, like the title bar's. A 9-slice like Menu_Plate_Frame
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/settings/footer_frame"
+            "src_corner_width"          "6"
+            "src_corner_height"         "6"
+            "draw_corner_width"         "2"
+            "draw_corner_height"        "2"
+        }
+        "Menu_Panels_Shadow"         // the shadow line under image tiles' own panels
+        {
+            "Left"      { "1" { "color" "Blank" } }
+            "Right"     { "1" { "color" "Blank" } }
+            "Top"       { "1" { "color" "Menu_Grid_Section_Dark" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Blank" } }
+        }
+        "Menu_Grid_Frame_H"          // a gap between the menu's background panels: dark then light, on a 2-unit panel
+        {
+            "Left"      { "1" { "color" "Blank" } }
+            "Right"     { "1" { "color" "Blank" } }
+            "Top"       { "1" { "color" "Menu_Grid_Frame_Dark" "offset" "0 0" } "2" { "color" "Menu_Grid_Frame_Light" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Blank" } }
+        }
+        "Menu_Grid_Frame_V"          // the same, upright
+        {
+            "Left"      { "1" { "color" "Menu_Grid_Frame_Dark" "offset" "0 0" } "2" { "color" "Menu_Grid_Frame_Light" "offset" "0 0" } }
+            "Right"     { "1" { "color" "Blank" } }
+            "Top"       { "1" { "color" "Blank" } }
+            "Bottom"    { "1" { "color" "Blank" } }
+        }
+        "Menu_Grid_Section_H"        // a gap between an open section's panels: dark then light, on a 2-unit panel
+        {
+            "Left"      { "1" { "color" "Blank" } }
+            "Right"     { "1" { "color" "Blank" } }
+            "Top"       { "1" { "color" "Menu_Grid_Section_Dark" "offset" "0 0" } "2" { "color" "Menu_Grid_Section_Light" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Blank" } }
+        }
+        "Menu_Grid_Section_V"        // the same, upright
+        {
+            "Left"      { "1" { "color" "Menu_Grid_Section_Dark" "offset" "0 0" } "2" { "color" "Menu_Grid_Section_Light" "offset" "0 0" } }
+            "Right"     { "1" { "color" "Blank" } }
+            "Top"       { "1" { "color" "Blank" } }
+            "Bottom"    { "1" { "color" "Blank" } }
+        }
+        // Images drawn as 9-slice borders (make_menu_textures.py), so their corners stay the same size on any panel
+        "Menu_Popover_Shadow"        // a popover's soft shadow, on a panel 8 bigger all round and 3 lower
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/settings/shadow_popover"
+            "src_corner_width"          "64"
+            "src_corner_height"         "64"
+            "draw_corner_width"         "12"
+            "draw_corner_height"        "12"
+        }
+        "Menu_Key_Shadow"            // a raised button's soft shadow, on a panel 2 bigger all round and 1 lower
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/settings/shadow_key"
+            "src_corner_width"          "32"
+            "src_corner_height"         "32"
+            "draw_corner_width"         "3"
+            "draw_corner_height"        "3"
+        }
+        "Menu_Round_Section_Edge"    // rounds a control's corners by 2 over the section background, its edge in the edge colour
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/settings/round/section_edge"
+            "src_corner_width"          "32"
+            "src_corner_height"         "32"
+            "draw_corner_width"         "2"
+            "draw_corner_height"        "2"
+        }
+        "Menu_Round_Section_Control" // rounds a control's corners by 2 over the section background, its edge in the control colour
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/settings/round/section_control"
+            "src_corner_width"          "32"
+            "src_corner_height"         "32"
+            "draw_corner_width"         "2"
+            "draw_corner_height"        "2"
+        }
+        "Menu_Round_Section_Lamp"    // rounds a control's corners by 2 over the section background, its edge in the lamp colour
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/settings/round/section_lamp"
+            "src_corner_width"          "32"
+            "src_corner_height"         "32"
+            "draw_corner_width"         "2"
+            "draw_corner_height"        "2"
+        }
+        "Menu_Round_Popover_Edge"    // rounds a control's corners by 2 over the popover background, its edge in the edge colour
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/settings/round/popover_edge"
+            "src_corner_width"          "32"
+            "src_corner_height"         "32"
+            "draw_corner_width"         "2"
+            "draw_corner_height"        "2"
+        }
+        "Menu_Round_Well_Edge"       // rounds a control's corners by 2 over an Inset Well window's well, its edge in the edge colour
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/settings/round/well_edge"
+            "src_corner_width"          "32"
+            "src_corner_height"         "32"
+            "draw_corner_width"         "2"
+            "draw_corner_height"        "2"
+        }
+        "Menu_Round_Popover_Lamp"    // rounds a control's corners by 2 over the popover background, its edge in the lamp colour
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/settings/round/popover_lamp"
+            "src_corner_width"          "32"
+            "src_corner_height"         "32"
+            "draw_corner_width"         "2"
+            "draw_corner_height"        "2"
+        }
+        "Menu_Round_Header_Edge"     // rounds a control's corners by 2 over the header background, its edge in the edge colour
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/settings/round/header_edge"
+            "src_corner_width"          "32"
+            "src_corner_height"         "32"
+            "draw_corner_width"         "2"
+            "draw_corner_height"        "2"
+        }
+        "Menu_Round_Section_Edge_Small" // rounds a control's corners by 1.5 over the section background, its edge in the edge colour
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/settings/round/section_edge_small"
+            "src_corner_width"          "32"
+            "src_corner_height"         "32"
+            "draw_corner_width"         "2"
+            "draw_corner_height"        "2"
+        }
+        "Menu_Round_Section_Control_Small" // rounds a control's corners by 1.5 over the section background, its edge in the control colour
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/settings/round/section_control_small"
+            "src_corner_width"          "32"
+            "src_corner_height"         "32"
+            "draw_corner_width"         "2"
+            "draw_corner_height"        "2"
+        }
+        "Menu_Round_Section_Lamp_Edge" // rounds a control's corners by 2 over the section background, its edge lamp-coloured at the top and edge-coloured at the bottom (a selected tile)
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/settings/round/section_lamp_edge"
+            "src_corner_width"          "32"
+            "src_corner_height"         "32"
+            "draw_corner_width"         "2"
+            "draw_corner_height"        "2"
+        }
+        "Menu_Round_Popover_Lamp_Edge" // rounds a control's corners by 2 over the popover background, its edge lamp-coloured at the top and edge-coloured at the bottom (a selected tile)
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/settings/round/popover_lamp_edge"
+            "src_corner_width"          "32"
+            "src_corner_height"         "32"
+            "draw_corner_width"         "2"
+            "draw_corner_height"        "2"
+        }
+        "Menu_Round_Section_None_Small" // rounds a control's corners by 1.5 over the section background, with no edge of its own (over a control that draws its own: a checkbox glyph, a hover outline)
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/settings/round/section_none_small"
+            "src_corner_width"          "32"
+            "src_corner_height"         "32"
+            "draw_corner_width"         "2"
+            "draw_corner_height"        "2"
+        }
+        "Menu_Round_Popover_None"    // rounds a control's corners by 2 over the popover background, with no edge of its own (over a control that draws its own: a checkbox glyph, a hover outline)
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/settings/round/popover_none"
+            "src_corner_width"          "32"
+            "src_corner_height"         "32"
+            "draw_corner_width"         "2"
+            "draw_corner_height"        "2"
+        }
         "TransparentWhiteBorder"
 		{
 			"Left"		{ "1" { "color" "TransparentWhite" } }
@@ -64,12 +583,12 @@
 		{
 			"backgroundtype" "0"
 		}
-		"ComboBoxBorder"
+		"ComboBoxBorder"	// a dropdown: the menu's control outline
 		{
-			"Left"		{ "1" { "color" "White" } }
-			"Right"		{ "1" { "color" "White" } }
-			"Top"		{ "1" { "color" "White" } }
-			"Bottom"	{ "1" { "color" "White" } }
+			"Left"		{ "1" { "color" "Menu_Control" } }
+			"Right"		{ "1" { "color" "Menu_Control" } }
+			"Top"		{ "1" { "color" "Menu_Control" } }
+			"Bottom"	{ "1" { "color" "Menu_Control" } }
 		}
 		"DarkComboBoxBorder"
 		{
@@ -156,9 +675,9 @@
 			"Top"		{ "1" { "color" "Background_Main" } }
 			"Bottom"	{ "1" { "color" "Background_Main" } }
 		}
-		"OptionsCategoryBorder"
+		"OptionsCategoryBorder"	// a heading's line in the Advanced Options dialog: the HUD Settings menu's divider
 		{
-			"Bottom"	{ "1" { "color" "White" } }
+			"Bottom"	{ "1" { "color" "Button_Panel_Divider" } }
 		}
 		"GrayDialogBorder"
 		{

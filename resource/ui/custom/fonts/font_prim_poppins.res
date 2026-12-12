@@ -3,43 +3,6 @@
 {
     "Fonts"
     {
-        "Showcase_Speedo_Large"
-        {
-            "1"
-            {
-                "name"              "Poppins Black Italic" [$WINDOWS]
-                "name"              "Poppins" [$LINUX]
-                "tall"              "43"
-                "weight"            "400"
-                "additive"          "0"
-                "antialias"         "1"
-            }
-        }
-        "Showcase_Speedo_Medium"
-        {
-            "1"
-            {
-                "name"              "Poppins Black Italic" [$WINDOWS]
-                "name"              "Poppins" [$LINUX]
-                "tall"              "27"
-                "weight"            "400"
-                "additive"          "0"
-                "antialias"         "1"
-            }
-        }
-        "Showcase_Speedo_Small"
-        {
-            "1"
-            {
-                "name"              "Poppins Black Italic" [$WINDOWS]
-                "name"              "Poppins" [$LINUX]
-                "tall"              "16"
-                "weight"            "0"
-                "additive"          "0"
-                "antialias"         "1"
-                "dropshadow"        "0"
-            }
-        }
         // =================================================================================================
         // JumpHUD Fonts
         // =================================================================================================
@@ -55,7 +18,31 @@
                 "antialias"         "1"
             }
         }
+        "Ingame_Large_Shadow"    // copy of Ingame_Large for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "43"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
         "Ingame_Medium"	// Metal, stickies out, etc
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "27"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Ingame_Medium_Shadow"    // copy of Ingame_Medium for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -137,7 +124,25 @@
                 "antialias"         "1"
             }
         }
+        "Score_Small_Shadow"    // copy of Score_Small for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "renogare_soft_regular"
+                "tall"              "20"
+                "antialias"         "1"
+            }
+        }
         "Score_Medium"
+        {
+            "1"
+            {
+                "name"              "renogare_soft_regular"
+                "tall"              "30"
+                "antialias"         "1"
+            }
+        }
+        "Score_Medium_Shadow"    // copy of Score_Medium for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -155,7 +160,25 @@
                 "antialias"         "1"
             }
         }
+        "Score_Large_Shadow"    // copy of Score_Large for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "renogare_soft_regular"
+                "tall"              "36"
+                "antialias"         "1"
+            }
+        }
         "Score_ExtraLarge"
+        {
+            "1"
+            {
+                "name"              "renogare_soft_regular"
+                "tall"              "48"
+                "antialias"         "1"
+            }
+        }
+        "Score_ExtraLarge_Shadow"    // copy of Score_ExtraLarge for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -201,6 +224,18 @@
             }
         }
         "TeamName"	// team names on scoreboard & win panels
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "27"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "TeamName_Shadow"    // copy of TeamName for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -316,6 +351,16 @@
                 "antialias"         "1"
             }
         }
+        "m0refont12_Shadow"    // copy of m0refont12 for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "16"
+                "antialias"         "1"
+            }
+        }
         "m0refont12Shadow"
         {
             "1"
@@ -328,6 +373,16 @@
             }
         }
         "m0refont14"
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "18"
+                "antialias"         "1"
+            }
+        }
+        "m0refont14_Shadow"    // copy of m0refont14 for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -358,6 +413,16 @@
                 "antialias"         "1"
             }
         }
+        "m0refont16_Shadow"    // copy of m0refont16 for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "21"
+                "antialias"         "1"
+            }
+        }
         "m0refont16Shadow"
         {
             "1"
@@ -370,6 +435,16 @@
             }
         }
         "m0refont18"
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "18"
+                "antialias"         "1"
+            }
+        }
+        "m0refont18_Shadow"    // copy of m0refont18 for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -423,6 +498,16 @@
             }
         }
         "m0refont24"
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "32"
+                "antialias"         "1"
+            }
+        }
+        "m0refont24_Shadow"    // copy of m0refont24 for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -535,6 +620,16 @@
             }
         }
         "Uber_Spec_10"	// SpectatorGUI Health
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Uber_Spec_10_Shadow"    // copy of Uber_Spec_10 for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -675,6 +770,17 @@
                 // "dropshadow"								"1"
             }
         }
+        "TargetID_Shadow"    // copy of TargetID for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "38"
+                "antialias"         "1"
+                // "dropshadow"								"1"
+            }
+        }
         "TargetID_Small"	// Casual mode targetid name, competitive spectator player names
         {
             "1"
@@ -686,7 +792,29 @@
                 // "dropshadow"								"1"
             }
         }
+        "TargetID_Small_Shadow"    // copy of TargetID_Small for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "22"
+                "antialias"         "1"
+                // "dropshadow"								"1"
+            }
+        }
         "TargetID_Medium"	// freezecam player name, winpanel player names
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "24"
+                "antialias"         "1"
+                // "dropshadow"								"1"
+            }
+        }
+        "TargetID_Medium_Shadow"    // copy of TargetID_Medium for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -788,5 +916,175 @@
                 "antialias"         "1"
             }
         }
+        // >>> HUD Settings preview fonts (made by tools/build_preview.py)
+        "Preview_Main_4"
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "4"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_Main_6"
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "6"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_Main_7"
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "7"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_Main_9"
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "9"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_Main_14"
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "14"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_Main_18"
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "18"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_Main_22"
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "22"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_Main_28"
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "28"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_Main_44"
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "44"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_Main_70"
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "70"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_Center_8"
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "8"
+                "weight"            "300"
+                "antialias"         "1"
+                "additive"          "1"
+            }
+        }
+        "Preview_Center_13"
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "13"
+                "weight"            "300"
+                "antialias"         "1"
+                "additive"          "1"
+            }
+        }
+        "Preview_Center_16"
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "16"
+                "weight"            "300"
+                "antialias"         "1"
+                "additive"          "1"
+            }
+        }
+        "Preview_Center_39"
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "39"
+                "weight"            "300"
+                "antialias"         "1"
+                "additive"          "1"
+            }
+        }
+        // <<< HUD Settings preview fonts
     }
 }

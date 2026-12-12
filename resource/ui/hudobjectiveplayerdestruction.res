@@ -101,7 +101,7 @@
 			"Enabled"								"1"
 			"TextAlignment"							"center"
 			"LabelText"								"%flagvalue%"
-			"Font"									"m0refont18"
+			"Font"									"m0refont18_Shadow"
 			"FGColor"								"Main_Shadow_Transparent"
 			"proportionalToParent"					"1"
 
@@ -238,7 +238,7 @@
 				"Enabled"							"1"
 				"TextAlignment"						"east"
 				"LabelText"							"%blue_escrow%"
-				"Font"								"m0refont18"
+				"Font"								"m0refont18_Shadow"
 				"FGColor"							"Main_Shadow_Transparent"
 				"proportionalToParent"				"1"
 
@@ -293,7 +293,7 @@
 				"Enabled"							"1"
 				"TextAlignment"						"west"
 				"LabelText"							"%red_escrow%"
-				"Font"								"m0refont18"
+				"Font"								"m0refont18_Shadow"
 				"FGColor"							"Main_Shadow_Transparent"
 				"proportionalToParent"				"1"
 
@@ -342,7 +342,7 @@
 					"Enabled"						"1"
 					"TextAlignment"					"center"
 					"LabelText"						"WIN:"
-					"Font"							"m0refont12"
+					"Font"							"m0refont12_Shadow"
 					"FGColor"						"Main_Shadow_Transparent"
 					"proportionalToParent"			"1"
 
@@ -378,7 +378,7 @@
 					"Enabled"						"1"
 					"TextAlignment"					"center"
 					"LabelText"						"%victorytime%"
-					"Font"							"m0refont14"
+					"Font"							"m0refont14_Shadow"
 					"FGColor"						"Main_Shadow_Transparent"
 					"proportionalToParent"			"1"
 
@@ -450,7 +450,7 @@
 					"Enabled"						"1"
 					"TextAlignment"					"center"
 					"LabelText"						"WIN:"
-					"Font"							"m0refont12"
+					"Font"							"m0refont12_Shadow"
 					"FGColor"						"Main_Shadow_Transparent"
 					"proportionalToParent"			"1"
 
@@ -486,7 +486,7 @@
 					"Enabled"						"1"
 					"TextAlignment"					"center"
 					"LabelText"						"%victorytime%"
-					"Font"							"m0refont14"
+					"Font"							"m0refont14_Shadow"
 					"FGColor"						"Main_Shadow_Transparent"
 					"proportionalToParent"			"1"
 
@@ -614,7 +614,7 @@
 				"Enabled"							"1"
 				"TextAlignment"						"east"
 				"LabelText"							"%score%"
-				"Font"								"Score_Medium"
+				"Font"								"Score_Medium_Shadow"
 				"FGColor"							"Main_Shadow_Transparent"
 				"proportionalToParent"				"1"
 
@@ -664,7 +664,7 @@
 				"Enabled"							"1"
 				"TextAlignment"						"west"
 				"LabelText"							"%score%"
-				"Font"								"Score_Medium"
+				"Font"								"Score_Medium_Shadow"
 				"FGColor"							"Main_Shadow_Transparent"
 				"proportionalToParent"				"1"
 
@@ -760,7 +760,7 @@
 				"Enabled"							"1"
 				"TextAlignment"						"center"
 				"LabelText"							"%intelvalue%"
-				"Font"								"m0refont16"
+				"Font"								"m0refont16_Shadow"
 				"FGColor"							"Main_Shadow_Transparent"
 				"proportionalToParent"				"1"
 
@@ -856,7 +856,7 @@
 				"Enabled"							"1"
 				"TextAlignment"						"center"
 				"LabelText"							"%intelvalue%"
-				"Font"								"m0refont16"
+				"Font"								"m0refont16_Shadow"
 				"FGColor"							"Main_Shadow_Transparent"
 				"proportionalToParent"				"1"
 
@@ -880,13 +880,8 @@
 		{
 			"ControlName"							"CExLabel"
 			"FieldName"								"CountdownIcon"
-<<<<<<< HEAD
-			"XPos"									"cs-0.5"
-			"YPos"									"cs-0.5"
-=======
 			"XPos"									"cs-0.5-7"
 			"YPos"									"cs-0.5-1"
->>>>>>> origin/dev
 			"ZPos"									"1"
 			"Wide"									"28"
 			"Tall"									"f0"
@@ -911,7 +906,7 @@
 			"Enabled"								"1"
 			"TextAlignment"							"center"
 			"LabelText"								"-"
-			"Font"									"Symbols14"
+			"Font"									"Symbols14_Shadow"
 			"FGColor"								"Main_Shadow_Transparent"
 			"proportionalToParent"					"1"
 			"Pin_To_Sibling"						"CountdownIcon"
@@ -946,7 +941,7 @@
 			"Enabled"								"1"
 			"TextAlignment"							"west"
 			"LabelText"								"%countdowntime%"
-			"Font"									"m0refont16"
+			"Font"									"m0refont16_Shadow"
 			"FGColor"								"Main_Shadow_Transparent"
 			"proportionalToParent"					"1"
 

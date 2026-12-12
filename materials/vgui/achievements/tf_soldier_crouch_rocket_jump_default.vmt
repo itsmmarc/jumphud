@@ -1,0 +1,4 @@
+"patch"
+{
+	"include" "materials/vgui/achievements/tf_soldier_crouch_rocket_jump_orig.vmt"
+}

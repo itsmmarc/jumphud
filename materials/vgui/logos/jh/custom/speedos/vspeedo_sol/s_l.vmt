@@ -1,0 +1,10 @@
+// d_l's shadow, like the HUD's speedo s_l.vmt: the picked font's blurred digits for the Blur shadow
+// style (jh_shadow_speedo.txt logs the sharp ones for Offset), then the default font's (made by tools/build_preview.py)
+"#base"                 "../../../../../../../../../cfg/jumphud/jh_shadow_speedo.txt"
+"#base"                 "../../../../../../../../../cfg/jumphud/jh_font_speedo_blur.txt"
+"#base"                 "../../../../../../speedo/fonts_blur/plexcond.vmt"
+"#base"                 "d_l.vmt"
+
+"UnlitGeneric"
+{
+}

@@ -1,0 +1,10 @@
+// HUD Settings preview: the oilpaint shader (made by tools/build_preview.py). Uncompressed, stretched; the panel scales it back.
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/settings/preview/shader_oilpaint"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

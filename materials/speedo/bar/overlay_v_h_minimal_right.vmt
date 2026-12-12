@@ -1,3 +1,4 @@
+// The vertical speedo bar's 2200 cap on its side, at vspeedo_bar_h's scale: lands where overlay_h_minimal_right does, which Compact Speedo Bars uses
 #base line_h.vmt
 #base ../const/constantNumbers.vmt
 
@@ -8,7 +9,7 @@
     "$speed"		"2200" // line position is based off this
     "$speedScaled"  "0"
 	"$speedMax"		"-1"
-	"$speedScale"	"-0.000285714285714"
+	"$speedScale"	"-0.000227272727273"	// 1 / 4400, as vspeedo_bar_h (Compact Speedo Bars)
 
 	"$center"		"[0.5 0.5]"
 	"$scale"		"[1 1]"

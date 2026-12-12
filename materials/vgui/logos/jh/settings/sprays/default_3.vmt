@@ -1,0 +1,6 @@
+// HUD Settings menu: the Melee Spray's Default (vgui/achievements/tf_soldier_crouch_rocket_jump) thumbnail on the Sprays page. UnlitGeneric, since
+// LightmappedGeneric draws black in vgui. Uses the texture, not the decal material, which the pick overrides.
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/achievements/tf_soldier_crouch_rocket_jump"
+}

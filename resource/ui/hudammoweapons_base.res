@@ -9,8 +9,8 @@
 	{
 		"ControlName"								"Panel"
 		"FieldName"									"AmmoAnchor"
-		"xpos"										"c40"
-		"Xpos_minmode"								"cs-0.5"
+		"xpos"										"cs-0.5"		// centred while health is hidden; custom/health/hudammoweapons.res moves it beside health
+
 		"YPos"										"c66"
 		"ZPos"										"0"
 		"Wide"										"1"
@@ -26,8 +26,8 @@
 	{
 		"ControlName"								"CExLabel"
 		"FieldName"									"AmmoInClip"
-		"XPos"										"-23"
-        "Xpos_minmode"                              "-75"
+		"XPos"										"-75"
+
 		"YPos"										"0"
 		"ZPos"										"5"
 		"Wide"										"150"
@@ -38,8 +38,8 @@
 		"Font"										"Ingame_Large"
 
         "textinsetx"                                "10"
-		"TextAlignment"								"east"
-        "TextAlignment_minmode"						"center"
+		"TextAlignment"								"center"
+
 		"LabelText"									"%Ammo%"
 		"FGColor"									"Ammo_In_Clip"
 
@@ -58,10 +58,10 @@
 		"Tall"										"80"
 		"Visible"									"0"
 		"Enabled"									"1"
-		"Font"										"Ingame_Large"
+		"Font"										"Ingame_Large_Shadow"
         "textinsetx"                                "10"
-		"TextAlignment"								"east"
-        "TextAlignment_minmode"						"center"
+		"TextAlignment"								"center"
+
 		"LabelText"									"%Ammo%"
 		"FGColor"									"Main_Shadow_Transparent"
 
@@ -103,7 +103,7 @@
 		"Tall"										"80"
 		"Visible"									"1"
 		"Enabled"									"0"
-		"Font"										"Ingame_Medium"
+		"Font"										"Ingame_Medium_Shadow"
 		"TextAlignment"								"west"
 		"LabelText"									"%AmmoInReserve%"
 		"FGColor"									"Main_Shadow_Transparent"
@@ -119,8 +119,8 @@
 	{
 		"ControlName"								"CExLabel"
 		"FieldName"									"AmmoNoClip"
-		"XPos"										"-23"
-	    "Xpos_minmode"                              "-75"
+		"XPos"										"-75"
+
 		"YPos"										"0"
 		"ZPos"										"5"
 		"Wide"										"150"
@@ -131,8 +131,8 @@
 		"Font"										"Ingame_Large"
 
         "textinsetx"                                "10"
-		"TextAlignment"								"east"
-        "TextAlignment_minmode"						"center"
+		"TextAlignment"								"center"
+
 		"LabelText"									"%Ammo%"
 		"FGColor"									"Ammo_In_Clip"
 
@@ -151,10 +151,10 @@
 		"Tall"										"80"
 		"Visible"									"0"
 		"Enabled"									"1"
-		"Font"										"Ingame_Large"
+		"Font"										"Ingame_Large_Shadow"
         "textinsetx"                                "10"
-		"TextAlignment"								"east"
-        "TextAlignment_minmode"						"center"
+		"TextAlignment"								"center"
+
 		"LabelText"									"%Ammo%"
 		"FGColor"									"Main_Shadow_Transparent"
 

@@ -1,6 +1,6 @@
 "UnlitGeneric"
 {
-    "$basetexture"	"vgui/damageindicator_white"
+    "$basetexture"	"vgui/logos/jh/damageindicator_white"
     "$color"        "{ 0 0 0 }"
     "$additive" 0
 }

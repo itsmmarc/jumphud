@@ -1,0 +1,10 @@
+// The pause menu window: the notification tag's bell, white, tinted by the button (made by tools/build_menu_window.py).
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/window/bell"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

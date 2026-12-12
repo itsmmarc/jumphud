@@ -41,8 +41,8 @@
 	{
 		"ControlName"								"CExLabel"
 		"FieldName"									"HealthValue"
-		"XPos"										"70"
-		"XPos_Minmode"								"99999"
+		"XPos"										"99999"		// hidden by default; custom/health/hudplayerhealth.res shows it (jh_health_toggle)
+
 		"YPos"										"-1"
 		"ZPos"										"7"
 		"Wide"										"150"
@@ -71,7 +71,7 @@
 		"Enabled"									"1"
 		"LabelText"									"%Health%"
 		"TextAlignment"								"west"
-		"Font"										"Ingame_Large"
+		"Font"										"Ingame_Large_Shadow"
 		"FGColor"									"Main_Shadow_Transparent"
         //"Alpha"                                     "200"
 
@@ -112,7 +112,7 @@
 		"Visible"									"0"
 		"Enabled"									"1"
 		"ScaleImage"								"1"
-		"Image"										"replay/thumbnails/health/fullscreen_overheal"
+		"Image"										"logos/jh/health/fullscreen_overheal"
 		"Alpha"										"0"
 		"DrawColor"									"Health_Buff"
 	}
@@ -128,7 +128,7 @@
 		"Visible"									"0"
 		"Enabled"									"1"
 		"ScaleImage"								"1"
-		"Image"										"replay/thumbnails/health/fullscreen_low"
+		"Image"										"logos/jh/health/fullscreen_low"
 		"Alpha"										"0"
 		"DrawColor"									"Health_Hurt"
 	}

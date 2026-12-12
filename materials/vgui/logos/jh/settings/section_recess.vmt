@@ -1,0 +1,10 @@
+// HUD Settings menu: a section header, recessed like the title bar (--recess). A 9-slice: 6 px corners drawn 2 units.
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/settings/section_recess"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

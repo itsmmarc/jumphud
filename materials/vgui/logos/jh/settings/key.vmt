@@ -1,0 +1,10 @@
+// HUD Settings menu: a key's face (--key). A vertical gradient, scaled.
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/settings/key"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

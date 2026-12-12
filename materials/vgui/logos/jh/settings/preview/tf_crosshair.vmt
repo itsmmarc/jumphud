@@ -1,0 +1,10 @@
+// HUD Settings preview: TF2's default crosshair (made by tools/build_preview.py).
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/settings/preview/tf_crosshair"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

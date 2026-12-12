@@ -1,0 +1,6 @@
+// HUD Settings menu: the DevBluWH spray's (materials/DevBluWH.vmt) thumbnail on the Sprays page. UnlitGeneric, since
+// LightmappedGeneric draws black in vgui. Uses the texture, not the decal material, which the pick overrides.
+"UnlitGeneric"
+{
+	"$basetexture" "customdev/dev_measurewall01blu"
+}

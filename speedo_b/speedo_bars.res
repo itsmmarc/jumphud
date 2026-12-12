@@ -11,5 +11,8 @@
 #base "../../../cfg/jumphud/jh_bspeedo_h_visibility.txt"
 #base "../../../cfg/jumphud/jh_bspeedo_v_visibility.txt"
 
+// COMPACT (HUD Settings). After the visibility files, which win: Horizontal off moves the bar down
+#base "../../../cfg/jumphud/jh_bspeedo_compact.txt"
+
 // BASE SPEEDO BARS
 #base speedo_bars_base.res

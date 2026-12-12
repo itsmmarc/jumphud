@@ -66,12 +66,128 @@
             "normalborder_override"         "NoBorder"
         }
     }
+    // The subpages sit in Sheet, whose top is a fixed pixel offset, so their copy of the room only lines up with this
+    // page's once the Resolution setting has moved it (inventorybackground.res, cfg/jumphud/jh_inventorybg.txt). These
+    // strips draw over Sheet (zpos 1, under the buttons) and also hide the bands above and below it where the two copies
+    // meet, so a wrong or unset Resolution doesn't show a seam. Sides pushed 2 units off screen so only the top/bottom edges show.
+    // Their edges are panels in units (2-unit edge, 1-unit shine), not the menu's 1-pixel border textures, so they
+    // scale with the screen.
+    "TopStrip"      // recessed like the HUD Settings section headings: an edge top and bottom, the shine inside its top
+    {
+        "ControlName"                   "EditablePanel"
+        "FieldName"                     "TopStrip"
+        "XPos"                          "-2"
+        "YPos"                          "0"
+        "ZPos"                          "1"
+        "Wide"                          "f-4"
+        "Tall"                          "40"
+        "Visible"                       "1"
+        "MouseInputEnabled"             "0"
+        "Fill"
+        {
+            "ControlName"               "ImagePanel"
+            "FieldName"                 "Fill"
+            "XPos"                      "0"
+            "YPos"                      "0"
+            "ZPos"                      "0"
+            "Wide"                      "f0"
+            "Tall"                      "f0"
+            "ProportionalToParent"      "1"
+            "MouseInputEnabled"         "0"
+            "Image"                     "logos/jh/settings/section"
+            "ScaleImage"                "1"
+        }
+        "EdgeTop"
+        {
+            "ControlName"               "Panel"
+            "FieldName"                 "EdgeTop"
+            "XPos"                      "0"
+            "YPos"                      "0"
+            "ZPos"                      "2"
+            "Wide"                      "f0"
+            "Tall"                      "2"
+            "ProportionalToParent"      "1"
+            "MouseInputEnabled"         "0"
+            "PaintBackground"           "1"
+            "BGColor_Override"          "Toggle_Button_Edge"
+        }
+        "Shine"
+        {
+            "ControlName"               "Panel"
+            "FieldName"                 "Shine"
+            "XPos"                      "0"
+            "YPos"                      "2"
+            "ZPos"                      "2"
+            "Wide"                      "f0"
+            "Tall"                      "1"
+            "ProportionalToParent"      "1"
+            "MouseInputEnabled"         "0"
+            "PaintBackground"           "1"
+            "BGColor_Override"          "Menu_Section_Shine"
+        }
+        "EdgeBottom"
+        {
+            "ControlName"               "Panel"
+            "FieldName"                 "EdgeBottom"
+            "XPos"                      "0"
+            "YPos"                      "rs1"
+            "ZPos"                      "2"
+            "Wide"                      "f0"
+            "Tall"                      "2"
+            "ProportionalToParent"      "1"
+            "MouseInputEnabled"         "0"
+            "PaintBackground"           "1"
+            "BGColor_Override"          "Toggle_Button_Edge"
+        }
+    }
+    "BottomStrip"   // framed like the HUD Settings footer: an edge all round
+    {
+        "ControlName"                   "EditablePanel"
+        "FieldName"                     "BottomStrip"
+        "XPos"                          "-2"
+        "YPos"                          "r48"
+        "ZPos"                          "1"
+        "Wide"                          "f-4"
+        "Tall"                          "48"
+        "Visible"                       "1"
+        "MouseInputEnabled"             "0"
+        "PaintBackground"               "1"
+        "BGColor_Override"              "Menu_Section_Background"
+        "EdgeTop"
+        {
+            "ControlName"               "Panel"
+            "FieldName"                 "EdgeTop"
+            "XPos"                      "0"
+            "YPos"                      "0"
+            "ZPos"                      "2"
+            "Wide"                      "f0"
+            "Tall"                      "2"
+            "ProportionalToParent"      "1"
+            "MouseInputEnabled"         "0"
+            "PaintBackground"           "1"
+            "BGColor_Override"          "Toggle_Button_Edge"
+        }
+        "EdgeBottom"
+        {
+            "ControlName"               "Panel"
+            "FieldName"                 "EdgeBottom"
+            "XPos"                      "0"
+            "YPos"                      "rs1"
+            "ZPos"                      "2"
+            "Wide"                      "f0"
+            "Tall"                      "2"
+            "ProportionalToParent"      "1"
+            "MouseInputEnabled"         "0"
+            "PaintBackground"           "1"
+            "BGColor_Override"          "Toggle_Button_Edge"
+        }
+    }
     "BackButton"
     {
         "ControlName"                       "CExButton"
         "fieldName"                         "BackButton"
         "xpos"                              "5"
-        "ypos"                              "r45"
+        "ypos"                              "r35"    // centred in BottomStrip (48 tall: 13 above and below)
         "zpos"                              "2"
         "wide"                              "76"
         "tall"                              "22"
@@ -94,7 +210,7 @@
         "ControlName"                       "CExButton"
         "fieldName"                         "CloseButton"
         "xpos"                              "rs1-5"
-        "ypos"                              "r45"
+        "ypos"                              "r35"    // centred in BottomStrip (48 tall: 13 above and below)
         "zpos"                              "2"
         "wide"                              "76"
         "tall"                              "22"

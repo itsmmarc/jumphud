@@ -84,7 +84,7 @@
 		"Enabled"									"1"
 		"TextAlignment"								"center"
 		"LabelText"									"%enemy_count%"
-		"Font"										"m0refont14"
+		"Font"										"m0refont14_Shadow"
 		"FGColor"									"Main_Shadow_Transparent"
 		"Pin_To_Sibling"							"EnemyCount"
 	}

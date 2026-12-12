@@ -8,8 +8,8 @@
 	{
 		"ControlName"								"Panel"
 		"FieldName"									"UberAnchor"
-		"xpos"										"c40"
-		"Xpos_minmode"								"cs-0.5"
+		"xpos"										"cs-0.5"		// centred while health is hidden; custom/health/hudmediccharge.res moves it beside health
+
 		"YPos"										"c66"
 		"ZPos"										"0"
 		"Wide"										"1"
@@ -80,7 +80,7 @@
         "textinsetx"    "10"
 		"labelText"									"#TF_UberchargeMinHUD"
 		"textAlignment"								"east"
-		"font"										"Ingame_Large"
+		"font"										"Ingame_Large_Shadow"
 		"fgcolor"									"Main_Shadow_Transparent"
 
 		"pin_to_sibling"							"ChargeLabelBig"

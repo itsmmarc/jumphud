@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+	"$baseTexture"				"vgui/logos/jh/boss/boss_bar"
+	"$translucent"				"1"
+	"$vertexcolor"				"1"
+	"$color"					"{255 175 0}"
+}

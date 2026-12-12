@@ -1,0 +1,8 @@
+// HUD Settings menu: the GooseGangLg spray's slim tile in the Weapon Sprays pickers, a 4:1 crop of the GooseGang
+// texture (its three faces), since the middle of the whole image isn't the part to show. The decal itself still uses
+// materials/GooseGang.vtf. DXT5, for its alpha.
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/settings/sprays/gooseganglg_strip"
+	"$translucent" "1"
+}

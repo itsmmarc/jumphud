@@ -28,7 +28,7 @@
 		"Tall"										"f0"
 		"Visible"									"1"
 		"Enabled"									"1"
-		"Image"										"../console/loading_bg.vtf"
+		"Image"										"../console/loading_bg"   // its VMT picks a random frame
 		"ScaleImage"								"1"
 	}
 	//=====================================================================================
@@ -82,7 +82,7 @@
 			"Tall"									"0"
 			"Visible"								"0"
 			"Enabled"								"0"
-			"Image"									"replay/thumbnails/panels/blank"
+			"Image"									"logos/jh/panels/blank"
 			"ScaleImage"							"1"
 			"Alpha"									"0"
 		}

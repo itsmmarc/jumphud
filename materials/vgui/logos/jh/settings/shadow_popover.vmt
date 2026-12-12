@@ -1,0 +1,10 @@
+// HUD Settings menu: a popover's shadow (0 3 8 black). 64 px corners drawn 12 units: the box is 8 in.
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/settings/shadow_popover"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

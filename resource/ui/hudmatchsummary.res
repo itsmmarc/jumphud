@@ -189,7 +189,7 @@
 			{
 				"ControlName"						"CExLabel"
 				"FieldName"							"StatsAndMedalsShadow"
-				"Font"								"MatchSummaryStatsAndMedals"
+				"Font"								"MatchSummaryStatsAndMedals_Shadow"
 				"LabelText"							"#TF_StatsAndMedals"
 				"FGColor"							"Main_Shadow_Transparent"
 				"TextAlignment"						"center"
@@ -277,7 +277,7 @@
 					"Tall"							"0"	//36
 					"Visible"						"1"
 					"Enabled"						"1"
-					"Font"							"Score_ExtraLarge"
+					"Font"							"Score_ExtraLarge_Shadow"
 					"FGColor"						"Main_Shadow_Transparent"
 					"LabelText"						"%blueteamscore%"
 					"TextAlignment"					"east"
@@ -319,7 +319,7 @@
 					"Tall"							"0"	//36
 					"Visible"						"1"
 					"Enabled"						"1"
-					"Font"							"TeamName"
+					"Font"							"TeamName_Shadow"
 					"FGColor"						"Main_Shadow_Transparent"
 					"LabelText"						"%blueteamwinner%"
 					"TextAlignment"					"east"
@@ -360,7 +360,7 @@
 					"Tall"							"0"	//20
 					"Visible"						"1"
 					"Enabled"						"1"
-					"Font"							"TeamName"
+					"Font"							"TeamName_Shadow"
 					"LabelText"						"%blueteamname%"
 					"TextAlignment"					"west"
 					"FGColor"						"Main_Shadow_Transparent"
@@ -578,7 +578,7 @@
 					"Tall"							"0"	//36
 					"Visible"						"1"
 					"Enabled"						"1"
-					"Font"							"Score_ExtraLarge"
+					"Font"							"Score_ExtraLarge_Shadow"
 					"FGColor"						"Main_Shadow_Transparent"
 					"LabelText"						"%redteamscore%"
 					"TextAlignment"					"west"
@@ -620,7 +620,7 @@
 					"Tall"							"0"	//36
 					"Visible"						"1"
 					"Enabled"						"1"
-					"Font"							"TeamName"
+					"Font"							"TeamName_Shadow"
 					"FGColor"						"Main_Shadow_Transparent"
 					"LabelText"						"%redteamwinner%"
 					"TextAlignment"					"west"
@@ -661,7 +661,7 @@
 					"Tall"							"0"	//20
 					"Visible"						"1"
 					"Enabled"						"1"
-					"Font"							"TeamName"
+					"Font"							"TeamName_Shadow"
 					"LabelText"						"%redteamname%"
 					"TextAlignment"					"east"
 					"FGColor"						"Main_Shadow_Transparent"

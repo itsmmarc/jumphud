@@ -318,7 +318,7 @@
 		{
 			"ControlName"							"CExLabel"
 			"FieldName"								"LevelLabelDropShadow"
-			"Font"									"HudFontSmallestBold"
+			"Font"									"HudFontSmallestBold_Shadow"
 			"LabelText"								"%level%"
 			"TextAlignment"							"center"
 			"XPos"									"9999"

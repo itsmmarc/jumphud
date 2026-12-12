@@ -1,0 +1,10 @@
+// HUD Settings menu: a lit key: a ticked checkbox, Apply Changes with changes, a confirm button (--lit). A vertical gradient, scaled.
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/settings/lit"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

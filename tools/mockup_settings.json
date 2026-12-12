@@ -1,0 +1,1983 @@
+{
+  "source": "jumphud-svelte 6d7df11",
+  "repo": "D:/Files/_DEV/jumphud-svelte",
+  "pages": [
+    {
+      "id": "hud",
+      "title": "HUD",
+      "sections": [
+        {
+          "id": "fonts",
+          "title": "Fonts",
+          "groups": [
+            {
+              "id": "fonts",
+              "settings": [
+                {
+                  "type": "choice",
+                  "control": "fonts",
+                  "id": "mainFont",
+                  "label": "Main Font",
+                  "options": [
+                    "IBM Plex Sans Condensed",
+                    "Bahnschrift",
+                    "Bebas Neue",
+                    "Chivo Mono",
+                    "Comfortaa",
+                    "Comic Sans",
+                    "Coolvetica Italic",
+                    "Coolvetica Regular Bold",
+                    "Eternal",
+                    "Freeman",
+                    "HandelGothic",
+                    "IBM Plex Mono",
+                    "Inter Tight",
+                    "Kodchasan",
+                    "Minecraft",
+                    "Montserrat",
+                    "NK57",
+                    "Poppins",
+                    "Renogare",
+                    "Roboto",
+                    "Roboto Condensed",
+                    "Sofia Sans Semi Condensed",
+                    "Space Grotesk",
+                    "Square",
+                    "Steelfish",
+                    "Surface",
+                    "TF2"
+                  ],
+                  "default": "IBM Plex Sans Condensed",
+                  "tags": [
+                    "Restart"
+                  ]
+                },
+                {
+                  "type": "choice",
+                  "control": "fonts",
+                  "id": "monoFont",
+                  "label": "Mono Font",
+                  "options": [
+                    "IBM Plex Mono",
+                    "Chivo Mono",
+                    "NK57",
+                    "Bahnschrift",
+                    "Bebas Neue",
+                    "Comfortaa",
+                    "Comic Sans",
+                    "Coolvetica Italic",
+                    "Coolvetica Regular Bold",
+                    "Eternal",
+                    "Freeman",
+                    "HandelGothic",
+                    "IBM Plex Sans Condensed",
+                    "Inter Tight",
+                    "Kodchasan",
+                    "Minecraft",
+                    "Montserrat",
+                    "Poppins",
+                    "Renogare",
+                    "Roboto",
+                    "Roboto Condensed",
+                    "Sofia Sans Semi Condensed",
+                    "Space Grotesk",
+                    "Square",
+                    "Surface",
+                    "TF2"
+                  ],
+                  "default": "IBM Plex Mono",
+                  "optionGroups": [
+                    {
+                      "title": "Monospaced",
+                      "options": [
+                        "IBM Plex Mono",
+                        "Chivo Mono",
+                        "NK57"
+                      ]
+                    },
+                    {
+                      "title": "Other",
+                      "options": [
+                        "Bahnschrift",
+                        "Bebas Neue",
+                        "Comfortaa",
+                        "Comic Sans",
+                        "Coolvetica Italic",
+                        "Coolvetica Regular Bold",
+                        "Eternal",
+                        "Freeman",
+                        "HandelGothic",
+                        "IBM Plex Sans Condensed",
+                        "Inter Tight",
+                        "Kodchasan",
+                        "Minecraft",
+                        "Montserrat",
+                        "Poppins",
+                        "Renogare",
+                        "Roboto",
+                        "Roboto Condensed",
+                        "Sofia Sans Semi Condensed",
+                        "Space Grotesk",
+                        "Square",
+                        "Surface",
+                        "TF2"
+                      ]
+                    }
+                  ],
+                  "tags": [
+                    "Restart"
+                  ]
+                },
+                {
+                  "type": "choice",
+                  "control": "buttons",
+                  "id": "shadowStyle",
+                  "label": "Shadow",
+                  "options": [
+                    "Disabled",
+                    "Offset",
+                    "Blur"
+                  ],
+                  "default": "Blur",
+                  "tags": [
+                    "Restart"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "general",
+          "title": "General",
+          "groups": [
+            {
+              "id": "chat",
+              "title": "Chat",
+              "settings": [
+                {
+                  "type": "choice",
+                  "control": "buttons",
+                  "id": "chatPosition",
+                  "label": "Position",
+                  "options": [
+                    "Top",
+                    "Bottom"
+                  ],
+                  "default": "Top"
+                }
+              ]
+            },
+            {
+              "id": "team",
+              "title": "Team Status",
+              "settings": [
+                {
+                  "type": "choice",
+                  "control": "buttons",
+                  "id": "teamStyle",
+                  "label": "Style",
+                  "options": [
+                    "Large",
+                    "Small"
+                  ],
+                  "default": "Large"
+                }
+              ]
+            },
+            {
+              "id": "chargeBar",
+              "title": "Sticky Charge Bar",
+              "settings": [
+                {
+                  "type": "toggle",
+                  "id": "chargeMarkers",
+                  "label": "Markers",
+                  "default": false
+                }
+              ]
+            },
+            {
+              "id": "misc",
+              "title": "Miscellaneous",
+              "settings": [
+                {
+                  "type": "toggle",
+                  "id": "closedCaptions",
+                  "label": "Closed Captions",
+                  "default": false
+                },
+                {
+                  "type": "toggle",
+                  "id": "playerModel",
+                  "label": "Show Player Model",
+                  "default": true
+                }
+              ]
+            },
+            {
+              "id": "windowBorders",
+              "title": "Display",
+              "settings": [
+                {
+                  "type": "choice",
+                  "control": "dropdown",
+                  "id": "windowResolution",
+                  "label": "Resolution",
+                  "options": [
+                    "2160p",
+                    "1440p",
+                    "1200p",
+                    "1080p",
+                    "1024p",
+                    "900p",
+                    "768p",
+                    "720p",
+                    "664p",
+                    "600p"
+                  ],
+                  "default": "1080p",
+                  "tags": [
+                    "Restart"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "jump",
+          "title": "Jump",
+          "tags": [
+            "Jump only"
+          ],
+          "groups": [
+            {
+              "id": "ammo",
+              "title": "Ammo",
+              "settings": [
+                {
+                  "type": "choice",
+                  "control": "buttons",
+                  "id": "ammoStyle",
+                  "label": "Ammo Style",
+                  "options": [
+                    "Clip Only",
+                    "Clip & Reserve"
+                  ],
+                  "default": "Clip Only"
+                },
+                {
+                  "type": "toggle",
+                  "id": "stickyCount",
+                  "label": "Sticky Count",
+                  "default": true
+                }
+              ]
+            },
+            {
+              "id": "tempus",
+              "title": "Tempus Panels",
+              "settings": [
+                {
+                  "type": "choice",
+                  "control": "grid",
+                  "id": "tempusPosition",
+                  "label": "Position",
+                  "options": [
+                    "Top Left",
+                    "Top Right",
+                    "Middle Left",
+                    "Middle Right",
+                    "Bottom Left",
+                    "Bottom Right"
+                  ],
+                  "default": "Middle Right"
+                },
+                {
+                  "type": "toggle",
+                  "id": "tempusBackground",
+                  "label": "Background",
+                  "default": false,
+                  "tags": [
+                    "Restart"
+                  ]
+                },
+                {
+                  "type": "toggle",
+                  "id": "tempusSpeedoBg",
+                  "label": "Tempus Speedo Background",
+                  "default": false
+                }
+              ]
+            },
+            {
+              "id": "damage",
+              "title": "Damage Indicator",
+              "brokenOnLinux": true,
+              "settings": [
+                {
+                  "type": "color",
+                  "id": "damageColor",
+                  "label": "Color",
+                  "default": "Default",
+                  "extras": [
+                    "Default",
+                    "Rainbow",
+                    "Disabled"
+                  ],
+                  "defaultLook": "bg-m0re-red"
+                }
+              ]
+            },
+            {
+              "id": "input",
+              "title": "Input Display",
+              "settings": [
+                {
+                  "type": "choice",
+                  "control": "buttons",
+                  "id": "inputSize",
+                  "label": "Size",
+                  "options": [
+                    "Small",
+                    "Medium",
+                    "Large"
+                  ],
+                  "default": "Medium"
+                },
+                {
+                  "type": "choice",
+                  "control": "grid",
+                  "id": "inputPosition",
+                  "label": "Position",
+                  "options": [
+                    "Top Left",
+                    "Top Right",
+                    "Bottom Left",
+                    "Bottom Right"
+                  ],
+                  "default": "Bottom Right"
+                },
+                {
+                  "type": "color",
+                  "id": "inputColor",
+                  "label": "Color",
+                  "default": "bg-m0re-white"
+                }
+              ]
+            },
+            {
+              "id": "pipe",
+              "title": "Pipe Timer",
+              "settings": [
+                {
+                  "type": "choice",
+                  "control": "buttons",
+                  "id": "pipeStyle",
+                  "label": "Type",
+                  "options": [
+                    "Disabled",
+                    "Charge Bar",
+                    "Separate Bar"
+                  ],
+                  "default": "Charge Bar"
+                },
+                {
+                  "type": "color",
+                  "id": "pipeColor",
+                  "label": "Main Color",
+                  "default": "bg-m0re-blue"
+                },
+                {
+                  "type": "color",
+                  "id": "pipeFlash",
+                  "label": "Flash Color",
+                  "default": "bg-m0re-green"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "casual",
+          "title": "Casual",
+          "tags": [
+            "Casual only"
+          ],
+          "groups": [
+            {
+              "id": "scoreboard",
+              "title": "Scoreboard",
+              "settings": [
+                {
+                  "type": "choice",
+                  "control": "tiles",
+                  "id": "scoreboardStyle",
+                  "label": "Style",
+                  "options": [
+                    "Simple",
+                    "Detailed"
+                  ],
+                  "default": "Simple"
+                },
+                {
+                  "type": "toggle",
+                  "id": "scoreboardMouse",
+                  "label": "Allow Mouse Input",
+                  "default": false
+                },
+                {
+                  "type": "toggle",
+                  "id": "scoreboardPing",
+                  "label": "Show Ping As Text",
+                  "default": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "speedos",
+      "title": "Speedos",
+      "sections": [
+        {
+          "id": "soldier",
+          "title": "Soldier Speedos",
+          "tags": [
+            "Jump only"
+          ],
+          "hasPreset": true,
+          "groups": [
+            {
+              "id": "soldierSlots",
+              "title": "Speedos",
+              "settings": [
+                {
+                  "type": "choice",
+                  "control": "dropdown",
+                  "id": "soldier1",
+                  "label": "Slot 1",
+                  "options": [
+                    "None",
+                    "Horizontal Speedo",
+                    "Vertical Speedo",
+                    "Absolute Speedo",
+                    "Heighto"
+                  ],
+                  "default": "None"
+                },
+                {
+                  "type": "choice",
+                  "control": "dropdown",
+                  "id": "soldier2",
+                  "label": "Slot 2",
+                  "options": [
+                    "None",
+                    "Horizontal Speedo",
+                    "Vertical Speedo",
+                    "Absolute Speedo",
+                    "Heighto"
+                  ],
+                  "default": "Horizontal Speedo"
+                },
+                {
+                  "type": "choice",
+                  "control": "dropdown",
+                  "id": "soldier3",
+                  "label": "Slot 3",
+                  "options": [
+                    "None",
+                    "Horizontal Speedo",
+                    "Vertical Speedo",
+                    "Absolute Speedo",
+                    "Heighto"
+                  ],
+                  "default": "Heighto"
+                },
+                {
+                  "type": "choice",
+                  "control": "dropdown",
+                  "id": "soldier4",
+                  "label": "Slot 4",
+                  "options": [
+                    "None",
+                    "Horizontal Speedo",
+                    "Vertical Speedo",
+                    "Absolute Speedo",
+                    "Heighto"
+                  ],
+                  "default": "None"
+                }
+              ]
+            },
+            {
+              "id": "soldierStyle",
+              "title": "Style",
+              "settings": [
+                {
+                  "type": "choice",
+                  "control": "buttons",
+                  "id": "soldierSize",
+                  "label": "Size",
+                  "options": [
+                    "Small",
+                    "Medium",
+                    "Large"
+                  ],
+                  "default": "Medium"
+                },
+                {
+                  "type": "toggle",
+                  "id": "soldierRounding",
+                  "label": "Rounding",
+                  "default": true
+                },
+                {
+                  "type": "toggle",
+                  "id": "soldierShadows",
+                  "label": "Shadows",
+                  "default": true
+                },
+                {
+                  "type": "choice",
+                  "control": "buttons",
+                  "id": "heightoUnits",
+                  "label": "Heighto Units",
+                  "options": [
+                    "Height",
+                    "Velocity"
+                  ],
+                  "default": "Height"
+                }
+              ]
+            },
+            {
+              "id": "soldierColors",
+              "title": "Colors",
+              "settings": [
+                {
+                  "type": "speedoColor",
+                  "id": "soldierHorizontalMode",
+                  "label": "Horizontal Speedo",
+                  "brokenOnLinux": true,
+                  "default": "Dynamic",
+                  "colorId": "soldierHorizontalColor",
+                  "dynamicIds": [
+                    "soldierMain",
+                    "soldierClose",
+                    "soldierGood"
+                  ]
+                },
+                {
+                  "type": "speedoColor",
+                  "id": "soldierVerticalMode",
+                  "label": "Vertical Speedo",
+                  "brokenOnLinux": true,
+                  "default": "Dynamic",
+                  "colorId": "soldierVerticalColor",
+                  "dynamicIds": [
+                    "soldierMain",
+                    "soldierClose",
+                    "soldierGood"
+                  ]
+                },
+                {
+                  "type": "speedoColor",
+                  "id": "soldierAbsoluteMode",
+                  "label": "Absolute Speedo",
+                  "brokenOnLinux": true,
+                  "default": "Dynamic",
+                  "colorId": "soldierAbsoluteColor",
+                  "dynamicIds": [
+                    "soldierMain",
+                    "soldierClose",
+                    "soldierGood"
+                  ]
+                },
+                {
+                  "type": "speedoColor",
+                  "id": "soldierHeightoMode",
+                  "label": "Heighto",
+                  "brokenOnLinux": true,
+                  "default": "Dynamic",
+                  "colorId": "soldierHeightoColor",
+                  "dynamicIds": [
+                    "heightoMain",
+                    "heightoDouble",
+                    "heightoTriple",
+                    "heightoMax"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "soldierDynamic",
+              "title": "Dynamic Colors",
+              "brokenOnLinux": true,
+              "settings": [
+                {
+                  "type": "color",
+                  "id": "soldierMain",
+                  "label": "Main Color",
+                  "default": "bg-m0re-white"
+                },
+                {
+                  "type": "color",
+                  "id": "soldierClose",
+                  "label": "Close Color",
+                  "default": "bg-m0re-blue"
+                },
+                {
+                  "type": "color",
+                  "id": "soldierGood",
+                  "label": "Good Color",
+                  "default": "bg-m0re-green"
+                }
+              ]
+            },
+            {
+              "id": "heightoColors",
+              "title": "Heighto Dynamic Colors",
+              "brokenOnLinux": true,
+              "settings": [
+                {
+                  "type": "color",
+                  "id": "heightoMain",
+                  "label": "Main Color",
+                  "default": "bg-m0re-white"
+                },
+                {
+                  "type": "color",
+                  "id": "heightoDouble",
+                  "label": "Re-Double Color",
+                  "default": "bg-m0re-blue"
+                },
+                {
+                  "type": "color",
+                  "id": "heightoTriple",
+                  "label": "Re-Triple Color",
+                  "default": "bg-m0re-green"
+                },
+                {
+                  "type": "color",
+                  "id": "heightoMax",
+                  "label": "Max Velocity Color",
+                  "default": "bg-m0re-yellow"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "demoman",
+          "title": "Demoman Speedos",
+          "tags": [
+            "Jump only"
+          ],
+          "hasPreset": true,
+          "groups": [
+            {
+              "id": "demomanSlots",
+              "title": "Speedos",
+              "settings": [
+                {
+                  "type": "choice",
+                  "control": "dropdown",
+                  "id": "demoman1",
+                  "label": "Slot 1",
+                  "options": [
+                    "None",
+                    "Horizontal Speedo",
+                    "Vertical Speedo",
+                    "Absolute Speedo"
+                  ],
+                  "default": "Horizontal Speedo"
+                },
+                {
+                  "type": "choice",
+                  "control": "dropdown",
+                  "id": "demoman2",
+                  "label": "Slot 2",
+                  "options": [
+                    "None",
+                    "Horizontal Speedo",
+                    "Vertical Speedo",
+                    "Absolute Speedo"
+                  ],
+                  "default": "Vertical Speedo"
+                },
+                {
+                  "type": "choice",
+                  "control": "dropdown",
+                  "id": "demoman3",
+                  "label": "Slot 3",
+                  "options": [
+                    "None",
+                    "Horizontal Speedo",
+                    "Vertical Speedo",
+                    "Absolute Speedo"
+                  ],
+                  "default": "None"
+                }
+              ]
+            },
+            {
+              "id": "demomanStyle",
+              "title": "Style",
+              "settings": [
+                {
+                  "type": "choice",
+                  "control": "buttons",
+                  "id": "demomanSize",
+                  "label": "Size",
+                  "options": [
+                    "Small",
+                    "Medium",
+                    "Large"
+                  ],
+                  "default": "Medium"
+                },
+                {
+                  "type": "toggle",
+                  "id": "demomanRounding",
+                  "label": "Rounding",
+                  "default": true
+                },
+                {
+                  "type": "toggle",
+                  "id": "demomanShadows",
+                  "label": "Shadows",
+                  "default": true
+                }
+              ]
+            },
+            {
+              "id": "demomanColors",
+              "title": "Colors",
+              "settings": [
+                {
+                  "type": "toggle",
+                  "id": "demomanPrecise",
+                  "label": "Precise Horizontal Speedo",
+                  "default": true
+                },
+                {
+                  "type": "speedoColor",
+                  "id": "demomanHorizontalMode",
+                  "label": "Horizontal Speedo",
+                  "brokenOnLinux": true,
+                  "default": "Dynamic",
+                  "colorId": "demomanHorizontalColor",
+                  "dynamicIds": [
+                    "demomanMain",
+                    "demomanClose",
+                    "demomanGood"
+                  ]
+                },
+                {
+                  "type": "speedoColor",
+                  "id": "demomanVerticalMode",
+                  "label": "Vertical Speedo",
+                  "brokenOnLinux": true,
+                  "default": "Dynamic",
+                  "colorId": "demomanVerticalColor",
+                  "dynamicIds": [
+                    "demomanMain",
+                    "demomanClose",
+                    "demomanGood"
+                  ]
+                },
+                {
+                  "type": "speedoColor",
+                  "id": "demomanAbsoluteMode",
+                  "label": "Absolute Speedo",
+                  "brokenOnLinux": true,
+                  "default": "Dynamic",
+                  "colorId": "demomanAbsoluteColor",
+                  "dynamicIds": [
+                    "demomanMain",
+                    "demomanClose",
+                    "demomanGood"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "demomanDynamic",
+              "title": "Dynamic Colors",
+              "brokenOnLinux": true,
+              "settings": [
+                {
+                  "type": "color",
+                  "id": "demomanMain",
+                  "label": "Main Color",
+                  "default": "bg-m0re-white"
+                },
+                {
+                  "type": "color",
+                  "id": "demomanClose",
+                  "label": "Close Color",
+                  "default": "bg-m0re-blue"
+                },
+                {
+                  "type": "color",
+                  "id": "demomanGood",
+                  "label": "Good Color",
+                  "default": "bg-m0re-green"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bars",
+          "title": "Speedo Bars",
+          "tags": [
+            "Jump only"
+          ],
+          "hasPreset": true,
+          "groups": [
+            {
+              "id": "barSpeedos",
+              "title": "Speedos",
+              "settings": [
+                {
+                  "type": "toggle",
+                  "id": "barHorizontal",
+                  "label": "Horizontal Speedo",
+                  "default": true
+                },
+                {
+                  "type": "toggle",
+                  "id": "barVertical",
+                  "label": "Vertical Speedo",
+                  "default": true
+                }
+              ]
+            },
+            {
+              "id": "barOptions",
+              "title": "Style",
+              "settings": [
+                {
+                  "type": "toggle",
+                  "id": "barCompact",
+                  "label": "Compact",
+                  "default": false
+                },
+                {
+                  "type": "toggle",
+                  "id": "barTransparent",
+                  "label": "Transparent",
+                  "default": false,
+                  "brokenOnLinux": true
+                },
+                {
+                  "type": "toggle",
+                  "id": "barMarkers",
+                  "label": "Markers",
+                  "default": true
+                },
+                {
+                  "type": "choice",
+                  "control": "buttons",
+                  "id": "barBorders",
+                  "label": "Borders",
+                  "options": [
+                    "Disabled",
+                    "Minimal",
+                    "Outlined"
+                  ],
+                  "default": "Minimal"
+                }
+              ]
+            },
+            {
+              "id": "barColors",
+              "title": "Colors",
+              "settings": [
+                {
+                  "type": "toggle",
+                  "id": "barPrecise",
+                  "label": "Precise Horizontal Speedo",
+                  "default": true
+                },
+                {
+                  "type": "speedoColor",
+                  "id": "barHorizontalMode",
+                  "label": "Horizontal Speedo",
+                  "brokenOnLinux": true,
+                  "default": "Dynamic",
+                  "colorId": "barHorizontalColor",
+                  "dynamicIds": [
+                    "barMain",
+                    "barClose",
+                    "barGood"
+                  ]
+                },
+                {
+                  "type": "speedoColor",
+                  "id": "barVerticalMode",
+                  "label": "Vertical Speedo",
+                  "brokenOnLinux": true,
+                  "default": "Dynamic",
+                  "colorId": "barVerticalColor",
+                  "dynamicIds": [
+                    "barMain",
+                    "barClose",
+                    "barGood"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "barDynamic",
+              "title": "Dynamic Colors",
+              "brokenOnLinux": true,
+              "settings": [
+                {
+                  "type": "color",
+                  "id": "barMain",
+                  "label": "Main Color",
+                  "default": "bg-m0re-grey"
+                },
+                {
+                  "type": "color",
+                  "id": "barClose",
+                  "label": "Close Color",
+                  "default": "bg-m0re-blue"
+                },
+                {
+                  "type": "color",
+                  "id": "barGood",
+                  "label": "Good Color",
+                  "default": "bg-m0re-green"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crosshair",
+      "title": "Crosshair",
+      "sections": [
+        {
+          "id": "xhair",
+          "title": "HUD Crosshair",
+          "groups": [
+            {
+              "id": "xhair",
+              "settings": [
+                {
+                  "type": "toggle",
+                  "id": "xhairVisible",
+                  "label": "Show Crosshair",
+                  "default": false
+                },
+                {
+                  "type": "choice",
+                  "control": "glyphs",
+                  "id": "xhairStyle",
+                  "label": "Style",
+                  "options": [
+                    "!",
+                    "#",
+                    "$",
+                    "%",
+                    "'",
+                    "(",
+                    ")",
+                    "*",
+                    "+",
+                    ",",
+                    "-",
+                    ".",
+                    "/",
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6",
+                    "7",
+                    "8",
+                    "9",
+                    ":",
+                    "<",
+                    "=",
+                    ">",
+                    "?",
+                    "@",
+                    "A",
+                    "B",
+                    "C",
+                    "D",
+                    "E",
+                    "F",
+                    "G",
+                    "H",
+                    "I",
+                    "J",
+                    "K",
+                    "L",
+                    "M",
+                    "N",
+                    "O",
+                    "P",
+                    "Q",
+                    "R",
+                    "S",
+                    "T",
+                    "U",
+                    "V",
+                    "W",
+                    "X",
+                    "Y",
+                    "Z",
+                    "[",
+                    "]",
+                    "^",
+                    "_",
+                    "`",
+                    "a",
+                    "b",
+                    "c",
+                    "d",
+                    "e",
+                    "f",
+                    "g",
+                    "h",
+                    "i",
+                    "j",
+                    "k",
+                    "l",
+                    "m",
+                    "n",
+                    "o",
+                    "p",
+                    "q",
+                    "r",
+                    "s",
+                    "t",
+                    "u",
+                    "v",
+                    "w",
+                    "x",
+                    "y",
+                    "z",
+                    "|",
+                    "~"
+                  ],
+                  "default": "I"
+                },
+                {
+                  "type": "choice",
+                  "control": "grid",
+                  "id": "xhairSize",
+                  "label": "Size",
+                  "options": [
+                    "10",
+                    "12",
+                    "14",
+                    "16",
+                    "18",
+                    "20",
+                    "22",
+                    "24",
+                    "26",
+                    "28",
+                    "30",
+                    "32"
+                  ],
+                  "default": "18",
+                  "columns": 6
+                },
+                {
+                  "type": "choice",
+                  "control": "buttons",
+                  "id": "xhairEdge",
+                  "label": "Edge",
+                  "options": [
+                    "None",
+                    "Outline",
+                    "Shadow"
+                  ],
+                  "default": "None",
+                  "tags": [
+                    "Restart"
+                  ]
+                },
+                {
+                  "type": "color",
+                  "id": "xhairColor",
+                  "label": "Color",
+                  "default": "bg-m0re-white"
+                }
+              ]
+            },
+            {
+              "id": "flash",
+              "title": "Crosshair Flash",
+              "settings": [
+                {
+                  "type": "toggle",
+                  "id": "flashVisible",
+                  "label": "Show Flash",
+                  "default": false
+                },
+                {
+                  "type": "color",
+                  "id": "flashColor",
+                  "label": "Color",
+                  "default": "bg-m0re-red"
+                }
+              ]
+            },
+            {
+              "id": "hitmarker",
+              "title": "Hitmarker",
+              "settings": [
+                {
+                  "type": "toggle",
+                  "id": "hitVisible",
+                  "label": "Show Hitmarker",
+                  "default": false
+                },
+                {
+                  "type": "choice",
+                  "control": "glyphs",
+                  "id": "hitStyle",
+                  "label": "Style",
+                  "options": [
+                    "!",
+                    "#",
+                    "$",
+                    "%",
+                    "'",
+                    "(",
+                    ")",
+                    "*",
+                    "+",
+                    ",",
+                    "-",
+                    ".",
+                    "/",
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6",
+                    "7",
+                    "8",
+                    "9",
+                    ":",
+                    "<",
+                    "=",
+                    ">",
+                    "?",
+                    "@",
+                    "A",
+                    "B",
+                    "C",
+                    "D",
+                    "E",
+                    "F",
+                    "G",
+                    "H",
+                    "I",
+                    "J",
+                    "K",
+                    "L",
+                    "M",
+                    "N",
+                    "O",
+                    "P",
+                    "Q",
+                    "R",
+                    "S",
+                    "T",
+                    "U",
+                    "V",
+                    "W",
+                    "X",
+                    "Y",
+                    "Z",
+                    "[",
+                    "]",
+                    "^",
+                    "_",
+                    "`",
+                    "a",
+                    "b",
+                    "c",
+                    "d",
+                    "e",
+                    "f",
+                    "g",
+                    "h",
+                    "i",
+                    "j",
+                    "k",
+                    "l",
+                    "m",
+                    "n",
+                    "o",
+                    "p",
+                    "q",
+                    "r",
+                    "s",
+                    "t",
+                    "u",
+                    "v",
+                    "w",
+                    "x",
+                    "y",
+                    "z",
+                    "|",
+                    "~"
+                  ],
+                  "default": "8"
+                },
+                {
+                  "type": "choice",
+                  "control": "grid",
+                  "id": "hitSize",
+                  "label": "Size",
+                  "options": [
+                    "10",
+                    "12",
+                    "14",
+                    "16",
+                    "18",
+                    "20",
+                    "22",
+                    "24",
+                    "26",
+                    "28",
+                    "30",
+                    "32"
+                  ],
+                  "default": "18",
+                  "columns": 6
+                },
+                {
+                  "type": "color",
+                  "id": "hitColor",
+                  "label": "Color",
+                  "default": "bg-m0re-white"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tfXhair",
+          "title": "TF2 Crosshair",
+          "groups": [
+            {
+              "id": "tfXhair",
+              "settings": [
+                {
+                  "type": "toggle",
+                  "id": "tfXhairVisible",
+                  "label": "Show Crosshair",
+                  "default": true
+                },
+                {
+                  "type": "choice",
+                  "control": "tiles",
+                  "id": "tfXhairStyle",
+                  "label": "Style",
+                  "options": [
+                    "Default",
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6",
+                    "7"
+                  ],
+                  "default": "Default"
+                },
+                {
+                  "type": "slider",
+                  "id": "tfXhairSize",
+                  "label": "Size",
+                  "min": 10,
+                  "max": 50,
+                  "default": 32
+                }
+              ]
+            },
+            {
+              "id": "tfXhairColor",
+              "title": "Color",
+              "settings": [
+                {
+                  "type": "slider",
+                  "id": "tfXhairRed",
+                  "label": "Red",
+                  "min": 0,
+                  "max": 255,
+                  "default": 200
+                },
+                {
+                  "type": "slider",
+                  "id": "tfXhairGreen",
+                  "label": "Green",
+                  "min": 0,
+                  "max": 255,
+                  "default": 200
+                },
+                {
+                  "type": "slider",
+                  "id": "tfXhairBlue",
+                  "label": "Blue",
+                  "min": 0,
+                  "max": 255,
+                  "default": 200
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "title": "World",
+      "sections": [
+        {
+          "id": "shaders",
+          "title": "Shaders",
+          "groups": [
+            {
+              "id": "shaders",
+              "settings": [
+                {
+                  "type": "choice",
+                  "control": "tiles",
+                  "id": "shader",
+                  "label": "Shader",
+                  "options": [
+                    "None",
+                    "Mirror World",
+                    "Exposure",
+                    "Fullbright",
+                    "Celshade",
+                    "Oilpaint",
+                    "PSX",
+                    "Nightmode",
+                    "Rain",
+                    "Kitsune",
+                    "Red Tint",
+                    "Notebook"
+                  ],
+                  "default": "None",
+                  "isLabelHidden": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "textures",
+          "title": "Texture Replacements",
+          "groups": [
+            {
+              "id": "textures",
+              "settings": [
+                {
+                  "type": "choice",
+                  "control": "tiles",
+                  "id": "luxels",
+                  "label": "Luxels",
+                  "options": [
+                    "Default",
+                    "Glass",
+                    "Clear"
+                  ],
+                  "default": "Default",
+                  "tags": [
+                    "Jump only"
+                  ],
+                  "brokenOnLinux": true
+                },
+                {
+                  "type": "choice",
+                  "control": "tiles",
+                  "id": "triggers",
+                  "label": "Triggers",
+                  "options": [
+                    "Default",
+                    "Hex"
+                  ],
+                  "default": "Hex",
+                  "tags": [
+                    "Jump only"
+                  ],
+                  "brokenOnLinux": true
+                },
+                {
+                  "type": "choice",
+                  "control": "tiles",
+                  "id": "tools",
+                  "label": "Tools",
+                  "options": [
+                    "Default",
+                    "Tile"
+                  ],
+                  "default": "Default",
+                  "tags": [
+                    "Jump only"
+                  ],
+                  "brokenOnLinux": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "projectiles",
+          "title": "Projectiles",
+          "brokenOnLinux": true,
+          "groups": [
+            {
+              "id": "rockets",
+              "title": "Rockets",
+              "settings": [
+                {
+                  "type": "color",
+                  "id": "rocketColor",
+                  "label": "Rocket Fire Color",
+                  "default": "Default",
+                  "extras": [
+                    "Default",
+                    "Rainbow"
+                  ],
+                  "defaultLook": "bg-m0re-grey"
+                },
+                {
+                  "type": "toggle",
+                  "id": "rocketTrails",
+                  "label": "Smoke Trail",
+                  "default": true
+                }
+              ]
+            },
+            {
+              "id": "stickies",
+              "title": "Stickies",
+              "settings": [
+                {
+                  "type": "color",
+                  "id": "stickyColor",
+                  "label": "Stickybomb Color",
+                  "default": "Default",
+                  "extras": [
+                    "Default",
+                    "Rainbow"
+                  ],
+                  "defaultLook": "bg-m0re-red"
+                },
+                {
+                  "type": "color",
+                  "id": "stickyTrailColor",
+                  "label": "Sticky Trail Color",
+                  "default": "Default",
+                  "extras": [
+                    "Default",
+                    "Rainbow"
+                  ],
+                  "defaultLook": "bg-m0re-red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "visibility",
+          "title": "Visibility",
+          "groups": [
+            {
+              "id": "water",
+              "title": "Water",
+              "settings": [
+                {
+                  "type": "toggle",
+                  "id": "drawWater",
+                  "label": "Draw Water",
+                  "default": true
+                },
+                {
+                  "type": "toggle",
+                  "id": "drawWaterFog",
+                  "label": "Draw Water Fog",
+                  "default": true
+                },
+                {
+                  "type": "toggle",
+                  "id": "drawWaterParticles",
+                  "label": "Draw Water Particles",
+                  "default": true,
+                  "brokenOnLinux": true
+                }
+              ]
+            },
+            {
+              "id": "props",
+              "title": "Props",
+              "settings": [
+                {
+                  "type": "toggle",
+                  "id": "drawStaticProps",
+                  "label": "Draw Static Props",
+                  "default": true
+                },
+                {
+                  "type": "toggle",
+                  "id": "drawDetailProps",
+                  "label": "Draw Detail Props",
+                  "default": true
+                },
+                {
+                  "type": "toggle",
+                  "id": "drawOverlays",
+                  "label": "Draw Overlay Fragments",
+                  "default": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "viewmodels",
+          "title": "Viewmodels",
+          "groups": [
+            {
+              "id": "viewmodels",
+              "settings": [
+                {
+                  "type": "choice",
+                  "control": "tiles",
+                  "id": "viewmodels",
+                  "label": "Style",
+                  "options": [
+                    "Opaque",
+                    "Transparent"
+                  ],
+                  "default": "Opaque"
+                },
+                {
+                  "type": "toggle",
+                  "id": "showViewmodels",
+                  "label": "Show Viewmodels",
+                  "default": true
+                },
+                {
+                  "type": "toggle",
+                  "id": "minViewmodels",
+                  "label": "Minimal Viewmodels",
+                  "default": false
+                },
+                {
+                  "type": "toggle",
+                  "id": "flipViewmodels",
+                  "label": "Flip Viewmodels",
+                  "default": false,
+                  "note": "Only changes while spectating or not on a server"
+                },
+                {
+                  "type": "slider",
+                  "id": "viewmodelFov",
+                  "label": "FOV",
+                  "min": 0,
+                  "max": 150,
+                  "default": 54
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sprays",
+      "title": "Sprays",
+      "sections": [
+        {
+          "id": "spraypaint",
+          "title": "Spraypaint",
+          "tags": [
+            "Jump only"
+          ],
+          "groups": [
+            {
+              "id": "spraypaint",
+              "settings": [
+                {
+                  "type": "choice",
+                  "control": "buttons",
+                  "id": "spraySize",
+                  "label": "Size",
+                  "options": [
+                    "Small",
+                    "Medium",
+                    "Large"
+                  ],
+                  "default": "Medium",
+                  "brokenOnLinux": true
+                }
+              ],
+              "info": "sprayBinds"
+            }
+          ]
+        },
+        {
+          "id": "tempusSprays",
+          "title": "Weapon Sprays",
+          "tags": [
+            "Jump only"
+          ],
+          "groups": [
+            {
+              "id": "tempusSprays",
+              "intro": "/spray (sm_spray) uses one of these depending on which weapon you're holding",
+              "settings": [
+                {
+                  "type": "choice",
+                  "control": "sprays",
+                  "id": "tempusSpray1",
+                  "label": "Primary Spray",
+                  "options": [
+                    "Default",
+                    "Wood",
+                    "WoodFB",
+                    "WoodWH",
+                    "WoodL",
+                    "WoodLFB",
+                    "WoodLWH",
+                    "Concrete",
+                    "ConcreteFB",
+                    "ConcreteWH",
+                    "DevBlu",
+                    "DevBluFB",
+                    "DevBluWH",
+                    "DevRed",
+                    "DevRedFB",
+                    "DevRedWH",
+                    "WallhackLarge",
+                    "Golly",
+                    "GooseGang",
+                    "GooseGangLg"
+                  ],
+                  "default": "Default"
+                },
+                {
+                  "type": "choice",
+                  "control": "sprays",
+                  "id": "tempusSpray2",
+                  "label": "Secondary Spray",
+                  "options": [
+                    "Default",
+                    "Wood",
+                    "WoodFB",
+                    "WoodWH",
+                    "WoodL",
+                    "WoodLFB",
+                    "WoodLWH",
+                    "Concrete",
+                    "ConcreteFB",
+                    "ConcreteWH",
+                    "DevBlu",
+                    "DevBluFB",
+                    "DevBluWH",
+                    "DevRed",
+                    "DevRedFB",
+                    "DevRedWH",
+                    "WallhackLarge",
+                    "Golly",
+                    "GooseGang",
+                    "GooseGangLg"
+                  ],
+                  "default": "Default"
+                },
+                {
+                  "type": "choice",
+                  "control": "sprays",
+                  "id": "tempusSpray3",
+                  "label": "Melee Spray",
+                  "options": [
+                    "Default",
+                    "Wood",
+                    "WoodFB",
+                    "WoodWH",
+                    "WoodL",
+                    "WoodLFB",
+                    "WoodLWH",
+                    "Concrete",
+                    "ConcreteFB",
+                    "ConcreteWH",
+                    "DevBlu",
+                    "DevBluFB",
+                    "DevBluWH",
+                    "DevRed",
+                    "DevRedFB",
+                    "DevRedWH",
+                    "WallhackLarge",
+                    "Golly",
+                    "GooseGang",
+                    "GooseGangLg"
+                  ],
+                  "default": "Default"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sprayBinds",
+          "title": "Spray Binds",
+          "tags": [
+            "Jump only"
+          ],
+          "groups": [
+            {
+              "id": "sprayBinds",
+              "settings": [],
+              "info": "tempusSprayBinds"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hidden": [
+    {
+      "type": "color",
+      "id": "soldierHorizontalColor",
+      "label": "Horizontal Speedo Color",
+      "default": "bg-m0re-white"
+    },
+    {
+      "type": "color",
+      "id": "soldierVerticalColor",
+      "label": "Vertical Speedo Color",
+      "default": "bg-m0re-white"
+    },
+    {
+      "type": "color",
+      "id": "soldierAbsoluteColor",
+      "label": "Absolute Speedo Color",
+      "default": "bg-m0re-white"
+    },
+    {
+      "type": "color",
+      "id": "soldierHeightoColor",
+      "label": "Heighto Color",
+      "default": "bg-m0re-white"
+    },
+    {
+      "type": "color",
+      "id": "demomanHorizontalColor",
+      "label": "Horizontal Speedo Color",
+      "default": "bg-m0re-white"
+    },
+    {
+      "type": "color",
+      "id": "demomanVerticalColor",
+      "label": "Vertical Speedo Color",
+      "default": "bg-m0re-white"
+    },
+    {
+      "type": "color",
+      "id": "demomanAbsoluteColor",
+      "label": "Absolute Speedo Color",
+      "default": "bg-m0re-white"
+    },
+    {
+      "type": "color",
+      "id": "barHorizontalColor",
+      "label": "Horizontal Speedo Color",
+      "default": "bg-m0re-white"
+    },
+    {
+      "type": "color",
+      "id": "barVerticalColor",
+      "label": "Vertical Speedo Color",
+      "default": "bg-m0re-white"
+    }
+  ],
+  "mainFonts": [
+    "IBM Plex Sans Condensed",
+    "Bahnschrift",
+    "Bebas Neue",
+    "Chivo Mono",
+    "Comfortaa",
+    "Comic Sans",
+    "Coolvetica Italic",
+    "Coolvetica Regular Bold",
+    "Eternal",
+    "Freeman",
+    "HandelGothic",
+    "IBM Plex Mono",
+    "Inter Tight",
+    "Kodchasan",
+    "Minecraft",
+    "Montserrat",
+    "NK57",
+    "Poppins",
+    "Renogare",
+    "Roboto",
+    "Roboto Condensed",
+    "Sofia Sans Semi Condensed",
+    "Space Grotesk",
+    "Square",
+    "Steelfish",
+    "Surface",
+    "TF2"
+  ],
+  "monoFonts": [
+    "IBM Plex Mono",
+    "Chivo Mono",
+    "NK57",
+    "Bahnschrift",
+    "Bebas Neue",
+    "Comfortaa",
+    "Comic Sans",
+    "Coolvetica Italic",
+    "Coolvetica Regular Bold",
+    "Eternal",
+    "Freeman",
+    "HandelGothic",
+    "IBM Plex Sans Condensed",
+    "Inter Tight",
+    "Kodchasan",
+    "Minecraft",
+    "Montserrat",
+    "Poppins",
+    "Renogare",
+    "Roboto",
+    "Roboto Condensed",
+    "Sofia Sans Semi Condensed",
+    "Space Grotesk",
+    "Square",
+    "Surface",
+    "TF2"
+  ],
+  "monoFontGroups": [
+    {
+      "title": "Monospaced",
+      "options": [
+        "IBM Plex Mono",
+        "Chivo Mono",
+        "NK57"
+      ]
+    },
+    {
+      "title": "Other",
+      "options": [
+        "Bahnschrift",
+        "Bebas Neue",
+        "Comfortaa",
+        "Comic Sans",
+        "Coolvetica Italic",
+        "Coolvetica Regular Bold",
+        "Eternal",
+        "Freeman",
+        "HandelGothic",
+        "IBM Plex Sans Condensed",
+        "Inter Tight",
+        "Kodchasan",
+        "Minecraft",
+        "Montserrat",
+        "Poppins",
+        "Renogare",
+        "Roboto",
+        "Roboto Condensed",
+        "Sofia Sans Semi Condensed",
+        "Space Grotesk",
+        "Square",
+        "Surface",
+        "TF2"
+      ]
+    }
+  ],
+  "colors": [
+    "bg-m0re-white",
+    "bg-m0re-tan",
+    "bg-m0re-grey",
+    "bg-m0re-black",
+    "bg-m0re-maroon",
+    "bg-m0re-red",
+    "bg-m0re-salmon",
+    "bg-m0re-orange",
+    "bg-m0re-yellow",
+    "bg-m0re-olive",
+    "bg-m0re-green",
+    "bg-m0re-forest",
+    "bg-m0re-teal",
+    "bg-m0re-cyan",
+    "bg-m0re-blue",
+    "bg-m0re-navy",
+    "bg-m0re-purple",
+    "bg-m0re-violet",
+    "bg-m0re-pink",
+    "bg-m0re-magenta"
+  ],
+  "tempusSprayNames": [
+    "Wood",
+    "WoodFB",
+    "WoodWH",
+    "WoodL",
+    "WoodLFB",
+    "WoodLWH",
+    "Concrete",
+    "ConcreteFB",
+    "ConcreteWH",
+    "DevBlu",
+    "DevBluFB",
+    "DevBluWH",
+    "DevRed",
+    "DevRedFB",
+    "DevRedWH",
+    "WallhackLarge",
+    "Golly",
+    "GooseGang",
+    "GooseGangLg"
+  ],
+  "tempusSprayDefaults": {
+    "tempusSpray1": "Blue Circle",
+    "tempusSpray2": "Tools Hint",
+    "tempusSpray3": "Crouch Rocket Jump"
+  },
+  "noReset": [
+    "showViewmodels",
+    "minViewmodels",
+    "flipViewmodels",
+    "viewmodelFov",
+    "scoreboardPing",
+    "scoreboardMouse",
+    "playerModel",
+    "closedCaptions",
+    "tfXhairStyle",
+    "tfXhairSize",
+    "tfXhairRed",
+    "tfXhairGreen",
+    "tfXhairBlue",
+    "drawWater",
+    "drawWaterFog",
+    "drawStaticProps",
+    "drawDetailProps",
+    "drawOverlays"
+  ]
+}

@@ -63,7 +63,7 @@
 			"AllCaps"								"1"
 			"LabelText"								"#Winpanel_PVE_Evil_Wins"
 			"TextAlignment"							"Center"
-			"Font"									"m0refont12"
+			"Font"									"m0refont12_Shadow"
 			"FGColor"								"Main_Shadow_Transparent"
 
 			"Pin_To_Sibling"						"WinningTeamLabel"

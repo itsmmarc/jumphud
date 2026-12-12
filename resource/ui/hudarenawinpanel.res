@@ -273,7 +273,7 @@
 	{
 		"ControlName"								"CExLabel"
 		"FieldName"									"WinningTeamLabelDropshadow"
-		"Font"										"TeamName"
+		"Font"										"TeamName_Shadow"
 		"FGColor"									"Main_Shadow_Transparent"
 		"XPos"										"-1"
 		"YPos"										"-1"
@@ -311,7 +311,7 @@
 	{
 		"ControlName"								"CExLabel"
 		"FieldName"									"LosingTeamLabelDropshadow"
-		"Font"										"TeamName"
+		"Font"										"TeamName_Shadow"
 		"FGColor"									"Main_Shadow_Transparent"
 		"XPos"										"-1"
 		"YPos"										"-1"

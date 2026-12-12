@@ -17,8 +17,8 @@
 		"scaleImage"		"1"
         "alpha"										"175"
 		"teambg_1"		"../hud/color_panel_clear"
-		"teambg_2"		"replay/thumbnails/panels/target_red"
-		"teambg_3"		"replay/thumbnails/panels/target_blue"
+		"teambg_2"		"logos/jh/panels/target_red"
+		"teambg_3"		"logos/jh/panels/target_blue"
 	}
 	"TargetIDBG_Spec_Blue"
 	{
@@ -34,7 +34,7 @@
 		"ScaleImage"								"1"
 		"alpha"										"175"
 
-		"Image"										"replay/thumbnails/panels/target_blue"
+		"Image"										"logos/jh/panels/target_blue"
 		"src_corner_height"							"0"
 		"src_corner_width"							"0"
 		"draw_corner_width"							"0"
@@ -54,7 +54,7 @@
 		"ScaleImage"								"1"
 		"alpha"										"175"
 
-		"Image"										"replay/thumbnails/panels/target_red"
+		"Image"										"logos/jh/panels/target_red"
 		"src_corner_height"							"0"
 		"src_corner_width"							"0"
 		"draw_corner_width"							"0"
@@ -97,7 +97,7 @@
 	{	
 		"ControlName"		"Label"
 		"fieldName"		"TargetNameLabelS"
-		"font"			"TargetID_small"
+		"font"			"TargetID_small_Shadow"
 		"xpos"			"-1"
 		"ypos"			"-1"
 		"zpos"			"1"
@@ -184,7 +184,7 @@
             "textAlignment"								"east"
             "textinsetx"                                "5"
             "labeltext"									"%Health%"
-            "font"										"Ingame_Medium"
+            "font"										"Ingame_Medium_Shadow"
             "fgcolor"									"Main_Shadow_Transparent"
 
             "pin_to_sibling"							"PlayerStatusHealthValueID"
@@ -219,9 +219,9 @@
 		"ControlName"	"ImagePanel"
 		"fieldName"		"KillStreakIcon"
 		"xpos"			"10"
-		"xpos_minmode"	"30"
+
 		"ypos"			"20"
-		"ypos_minmode"	"16"
+
 		"zpos"			"12"
 		"wide"			"0"
 		"tall"			"8"
@@ -344,7 +344,7 @@
 		"ControlName"	"CAvatarImagePanel"
 		"fieldName"		"AvatarImage"
 		"xpos"			"6"
-		"xpos_minmode"	"6"
+
 		"ypos"			"6"	[$WIN32]
 		"ypos"			"0"	[$X360]
 		"zpos"			"99"

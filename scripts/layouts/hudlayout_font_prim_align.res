@@ -3,7 +3,7 @@
     "HudWeaponAmmo"
 	{
 		"xpos"										"0"
-        "xpos_minmode"								"0"
+
 	}
     "CHudAccountPanel"
 	{

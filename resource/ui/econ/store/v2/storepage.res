@@ -402,9 +402,9 @@
 			"all"
 			{
 				"userdata"							"0"
-				"image_default"						"replay/thumbnails/portraits/tflogo_gray"
-				"image_armed"						"replay/thumbnails/portraits/tflogo"
-				"image_selected"					"replay/thumbnails/portraits/tflogo"
+				"image_default"						"logos/jh/portraits/tflogo_gray"
+				"image_armed"						"logos/jh/portraits/tflogo"
+				"image_selected"					"logos/jh/portraits/tflogo"
 				"tooltiptext"						"#TF_Items_All"
 
 				"SubImage"
@@ -415,9 +415,9 @@
 			"scout"
 			{
 				"userdata"							"1"
-				"image_default"						"replay/thumbnails/portraits/scout_gray"
-				"image_armed"						"replay/thumbnails/portraits/scout"
-				"image_selected"					"replay/thumbnails/portraits/scout"
+				"image_default"						"logos/jh/portraits/scout_gray"
+				"image_armed"						"logos/jh/portraits/scout"
+				"image_selected"					"logos/jh/portraits/scout"
 				"tooltiptext"						"#TF_Items_Scout"
 
 				"SubImage"
@@ -428,9 +428,9 @@
 			"soldier"
 			{
 				"userdata"							"3"
-				"image_default"						"replay/thumbnails/portraits/soldier_gray"
-				"image_armed"						"replay/thumbnails/portraits/soldier"
-				"image_selected"					"replay/thumbnails/portraits/soldier"
+				"image_default"						"logos/jh/portraits/soldier_gray"
+				"image_armed"						"logos/jh/portraits/soldier"
+				"image_selected"					"logos/jh/portraits/soldier"
 				"tooltiptext"						"#TF_Items_Soldier"
 
 				"SubImage"
@@ -441,9 +441,9 @@
 			"pyro"
 			{
 				"userdata"							"7"
-				"image_default"						"replay/thumbnails/portraits/pyro_gray"
-				"image_armed"						"replay/thumbnails/portraits/pyro"
-				"image_selected"					"replay/thumbnails/portraits/pyro"
+				"image_default"						"logos/jh/portraits/pyro_gray"
+				"image_armed"						"logos/jh/portraits/pyro"
+				"image_selected"					"logos/jh/portraits/pyro"
 				"tooltiptext"						"#TF_Items_Pyro"
 
 				"SubImage"
@@ -454,9 +454,9 @@
 			"demo"
 			{
 				"userdata"							"4"
-				"image_default"						"replay/thumbnails/portraits/demoman_gray"
-				"image_armed"						"replay/thumbnails/portraits/demoman"
-				"image_selected"					"replay/thumbnails/portraits/demoman"
+				"image_default"						"logos/jh/portraits/demoman_gray"
+				"image_armed"						"logos/jh/portraits/demoman"
+				"image_selected"					"logos/jh/portraits/demoman"
 				"tooltiptext"						"#TF_Items_Demoman"
 
 				"SubImage"
@@ -467,9 +467,9 @@
 			"heavy"
 			{
 				"userdata"							"6"
-				"image_default"						"replay/thumbnails/portraits/heavy_gray"
-				"image_armed"						"replay/thumbnails/portraits/heavy"
-				"image_selected"					"replay/thumbnails/portraits/heavy"
+				"image_default"						"logos/jh/portraits/heavy_gray"
+				"image_armed"						"logos/jh/portraits/heavy"
+				"image_selected"					"logos/jh/portraits/heavy"
 				"tooltiptext"						"#TF_Items_Heavy"
 
 				"SubImage"
@@ -480,9 +480,9 @@
 			"engineer"
 			{
 				"userdata"							"9"
-				"image_default"						"replay/thumbnails/portraits/engineer_gray"
-				"image_armed"						"replay/thumbnails/portraits/engineer"
-				"image_selected"					"replay/thumbnails/portraits/engineer"
+				"image_default"						"logos/jh/portraits/engineer_gray"
+				"image_armed"						"logos/jh/portraits/engineer"
+				"image_selected"					"logos/jh/portraits/engineer"
 				"tooltiptext"						"#TF_Items_Engineer"
 
 				"SubImage"
@@ -493,9 +493,9 @@
 			"medic"
 			{
 				"userdata"							"5"
-				"image_default"						"replay/thumbnails/portraits/medic_gray"
-				"image_armed"						"replay/thumbnails/portraits/medic"
-				"image_selected"					"replay/thumbnails/portraits/medic"
+				"image_default"						"logos/jh/portraits/medic_gray"
+				"image_armed"						"logos/jh/portraits/medic"
+				"image_selected"					"logos/jh/portraits/medic"
 				"tooltiptext"						"#TF_Items_Medic"
 
 				"SubImage"
@@ -506,9 +506,9 @@
 			"sniper"
 			{
 				"userdata"							"2"
-				"image_default"						"replay/thumbnails/portraits/sniper_gray"
-				"image_armed"						"replay/thumbnails/portraits/sniper"
-				"image_selected"					"replay/thumbnails/portraits/sniper"
+				"image_default"						"logos/jh/portraits/sniper_gray"
+				"image_armed"						"logos/jh/portraits/sniper"
+				"image_selected"					"logos/jh/portraits/sniper"
 				"tooltiptext"						"#TF_Items_Sniper"
 
 				"SubImage"
@@ -519,9 +519,9 @@
 			"spy"
 			{
 				"userdata"							"8"
-				"image_default"						"replay/thumbnails/portraits/spy_gray"
-				"image_armed"						"replay/thumbnails/portraits/spy"
-				"image_selected"					"replay/thumbnails/portraits/spy"
+				"image_default"						"logos/jh/portraits/spy_gray"
+				"image_armed"						"logos/jh/portraits/spy"
+				"image_selected"					"logos/jh/portraits/spy"
 				"tooltiptext"						"#TF_Items_Spy"
 
 				"SubImage"

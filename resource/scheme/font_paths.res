@@ -125,6 +125,52 @@
             "Font"          "resource/scheme/fonts/optional/Comic_Sans_MS.ttf"
             "name"          "Comic Sans MS"
         }
+        "34"
+        {
+            "Font"          "resource/scheme/fonts/IBMPlexSansCondensed-Regular.ttf"
+            "name"          "IBM Plex Sans Condensed Regular"
+        }
+        "35"
+        {
+            "Font"          "resource/scheme/fonts/IBMPlexSansCondensed-Medium.ttf"
+            "name"          "IBM Plex Sans Condensed Medium"
+        }
+        "36"
+        {
+            "Font"          "resource/scheme/fonts/IBMPlexSansCondensed-Bold.ttf"
+            "name"          "IBM Plex Sans Condensed Bold" [$WINDOWS]
+            "name"          "IBM Plex Sans Condensed" [$LINUX]
+        }
+        "37"
+        {
+            "Font"          "resource/scheme/fonts/optional/IBMPlexMono-Regular.ttf"
+            "name"          "IBM Plex Mono Regular" [$WINDOWS]
+            "name"          "IBM Plex Mono" [$LINUX]
+        }
+        "38"
+        {
+            "Font"          "resource/scheme/fonts/optional/BebasNeue-Regular.ttf"
+            "name"          "Bebas Neue Regular" [$WINDOWS]
+            "name"          "Bebas Neue" [$LINUX]
+        }
+        "39"
+        {
+            "Font"          "resource/scheme/fonts/optional/InterTight-Bold.ttf"
+            "name"          "Inter Tight Bold" [$WINDOWS]
+            "name"          "Inter Tight" [$LINUX]
+        }
+        "40"
+        {
+            "Font"          "resource/scheme/fonts/optional/RobotoCondensed-Bold.ttf"
+            "name"          "Roboto Condensed Bold" [$WINDOWS]
+            "name"          "Roboto Condensed" [$LINUX]
+        }
+        "41"
+        {
+            "Font"          "resource/scheme/fonts/optional/SofiaSansSemiCondensed-Bold.ttf"
+            "name"          "Sofia Sans Semi Condensed Bold" [$WINDOWS]
+            "name"          "Sofia Sans Semi Condensed" [$LINUX]
+        }
         // icon fonts
         "101"
         {
@@ -145,6 +191,31 @@
         {
             "Font"          "resource/scheme/fonts/jumphud_icons.otf"
             "Name"          "JumpHUDIcons"
+        }
+        "106"   // Main menu hotbar: m0rehud_icons with each tile icon a tile wide and centered
+        {
+            "Font"          "resource/scheme/fonts/jh_tile_icons_m.ttf"
+            "Name"          "JH Tile Icons M"
+        }
+        "107"   // Main menu hotbar: jumphud_icons with each tile icon a tile wide and centered, and fixed vertical metrics
+        {
+            "Font"          "resource/scheme/fonts/jh_tile_icons_j.otf"
+            "Name"          "JH Tile Icons J"
+        }
+        "108"   // Main menu hotbar: tf2_class_icons with the speedo icons (N, R) a tile wide and centered
+        {
+            "Font"          "resource/scheme/fonts/jh_tile_icons_c.ttf"
+            "Name"          "JH Tile Icons C"
+        }
+        "109"   // Main menu hotbar: hypnotize_icons with the save and teleport icons (a, e) a tile wide and centered
+        {
+            "Font"          "resource/scheme/fonts/jh_tile_icons_h.ttf"
+            "Name"          "JH Tile Icons H"
+        }
+        "110"   // Settings menus: the mockup's thin tick, cross and arrows on Marlett's letters (a, r, 6, 4). Made by tools/make_menu_font.py
+        {
+            "Font"          "resource/scheme/fonts/jh_menu_glyphs.ttf"
+            "Name"          "JH Menu Glyphs"
         }
         "105"
         {

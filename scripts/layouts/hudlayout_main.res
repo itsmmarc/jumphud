@@ -15,8 +15,8 @@
         "fieldName"             "HudWeaponAmmo"
         "visible"               "1"
         "enabled"               "1"
-        "xpos"                  "0"
-        "xpos_minmode"          "-1"
+        "xpos"                  "-1"    // while health is hidden; resource/ui/custom/health/hudlayout.res sets 0
+
         "ypos"                  "0"
         "wide"                  "f0"
         "tall"                  "f0"
@@ -155,8 +155,8 @@
     {
         "fieldName"                     "CHudAccountPanel"
         "xpos"                          "cs-0.5-1"
-        "ypos"                          "c80"
-        "ypos_minmode"                  "c104"
+        "ypos"                          "c104"  // while health is hidden; resource/ui/custom/health/hudlayout.res sets c80
+
         "wide"                          "200"
         "tall"                          "80"
         "visible"                       "1"

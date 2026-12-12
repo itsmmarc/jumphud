@@ -1,0 +1,49 @@
+// ===========================================================================================================================
+// HUD SETTINGS PREVIEW
+// The Crosshair section's preview blinks the crosshair flash and hitmarker, as if hitting someone every 0.6 seconds, shown
+// for 0.1 and faded out over 0.1 like CrosshairFlash. The menu runs JH_PreviewHit_Start after each reload while the section is
+// open (jh_m_anim, cfg/jh_settings_menu.cfg) and JH_PreviewHit_Stop when it leaves. The panels are in MainMenuOverride, so
+// the blink runs scoped to it (like hudanimations_holdreset.txt); their names are unique there (tools/build_preview.py).
+// ===========================================================================================================================
+event JH_PreviewHit_Start
+{
+    StopEvent        JH_PreviewHit_Loop      0.0
+    StopEvent        JH_PreviewHit_Loop2     0.0
+    RunEvent         JH_PreviewHit_Loop      0.0001
+}
+
+// two events that run each other: an event that runs itself again doesn't loop
+event JH_PreviewHit_Loop
+{
+    RunEventChild    MainMenuOverride        JH_PreviewHit_Blink    0.0
+    RunEvent         JH_PreviewHit_Loop2     0.6
+}
+
+event JH_PreviewHit_Loop2
+{
+    RunEventChild    MainMenuOverride        JH_PreviewHit_Blink    0.0
+    RunEvent         JH_PreviewHit_Loop      0.6
+}
+
+event JH_PreviewHit_Blink
+{
+    Animate          PreviewXhairFlash       Alpha    255    Linear    0.0    0.00001
+    Animate          PreviewXhairHit         Alpha    255    Linear    0.0    0.00001
+    Animate          PreviewXhairFlash       Alpha    0      Linear    0.10   0.10001
+    Animate          PreviewXhairHit         Alpha    0      Linear    0.10   0.10001
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+event JH_PreviewHit_Stop
+{
+    StopEvent        JH_PreviewHit_Loop      0.0
+    StopEvent        JH_PreviewHit_Loop2     0.0
+    StopEvent        JH_PreviewHit_Blink     0.0    // or a blink's queued fade would hide them again
+    RunEventChild    MainMenuOverride        JH_PreviewHit_Show     0.0001
+}
+
+event JH_PreviewHit_Show
+{
+    Animate          PreviewXhairFlash       Alpha    255    Linear    0.0    0.0
+    Animate          PreviewXhairHit         Alpha    255    Linear    0.0    0.0
+}

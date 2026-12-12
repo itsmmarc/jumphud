@@ -1,0 +1,10 @@
+// HUD Settings menu (made by tools/menu_kit.py): a selected option 0 x 22 units (bottom_edge lamp): lit. Scaled.
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/settings/hover/sel_bottom_edge_0x22_lit"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

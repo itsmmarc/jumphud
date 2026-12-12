@@ -3,9 +3,9 @@
     "PipesPresentPanel"
     {
         "YPos"                  "4"
-        "ypos_minmode"          "4"
+
         "XPos"                  "0"
-        "XPos_minmode"          "0"
+
     }
     "PipeTimerContainer"
     {

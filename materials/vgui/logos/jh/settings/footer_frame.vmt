@@ -1,0 +1,10 @@
+// HUD Settings menu: the footer: its edge all round, like the title bar's. A 9-slice: 6 px corners drawn 2 units.
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/settings/footer_frame"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

@@ -39,7 +39,7 @@
 		"Enabled"									"1"
 		"LabelText"									"%metal%"
 		"TextAlignment"								"center"
-		"Font"										"Ingame_Medium"
+		"Font"										"Ingame_Medium_Shadow"
 		"FGColor"									"Main_Shadow_Transparent"
 
 		"Pin_To_Sibling"							"AccountValue"

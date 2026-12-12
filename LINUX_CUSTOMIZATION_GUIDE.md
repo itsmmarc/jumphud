@@ -35,6 +35,14 @@ jumphud/materials/lights/white008.vmt
 
 jumphud/materials/sprays/spraypaint.vmt
 
+# Weapon Sprays
+
+Uncomment one `"include"` line in each file.
+
+jumphud/materials/hud/obj_circle_blue.vmt (primary)
+jumphud/materials/tools/toolshint.vmt (secondary)
+jumphud/materials/vgui/achievements/tf_soldier_crouch_rocket_jump.vmt (melee)
+
 # Damage Indicators
 
 jumphud/materials/vgui/damageindicator.vmt

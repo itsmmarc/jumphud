@@ -1,0 +1,204 @@
+// Shadow Style: Blur, the default. clientscheme.res #bases this right below cfg/jumphud/jh_shadow_style.txt.
+// Adds blur to the shadow fonts on top of whichever main font is picked. Made by tools/shadow_fonts.py.
+"Scheme"
+{
+    "Fonts"
+    {
+        "ClassSymbols24_Shadow"
+        {
+            "1"
+            {
+                "blur"              "2"
+            }
+        }
+        "ClassSymbols120_Shadow"
+        {
+            "1"
+            {
+                "blur"              "2"
+            }
+        }
+        "HudFontMediumBigBold_Shadow"
+        {
+            "1"
+            {
+                "blur"              "2"
+            }
+        }
+        "HudFontMediumSmallBold_Shadow"
+        {
+            "1"
+            {
+                "blur"              "2"
+            }
+        }
+        "HudFontSmallestBold_Shadow"
+        {
+            "1"
+            {
+                "blur"              "2"
+            }
+        }
+        "HypnotizeIcons80_Shadow"
+        {
+            "1"
+            {
+                "blur"              "2"
+            }
+        }
+        "Ingame_Large_Shadow"
+        {
+            "1"
+            {
+                "blur"              "2"
+            }
+        }
+        "Ingame_Medium_Shadow"
+        {
+            "1"
+            {
+                "blur"              "2"
+            }
+        }
+        "m0refont12_Shadow"
+        {
+            "1"
+            {
+                "blur"              "2"
+            }
+        }
+        "m0refont14_Shadow"
+        {
+            "1"
+            {
+                "blur"              "2"
+            }
+        }
+        "m0refont16_Shadow"
+        {
+            "1"
+            {
+                "blur"              "2"
+            }
+        }
+        "m0refont18_Shadow"
+        {
+            "1"
+            {
+                "blur"              "2"
+            }
+        }
+        "m0refont24_Shadow"
+        {
+            "1"
+            {
+                "blur"              "2"
+            }
+        }
+        "MatchSummaryStatsAndMedals_Shadow"
+        {
+            "1"
+            {
+                "blur"              "2"
+            }
+        }
+        "Score_ExtraLarge_Shadow"
+        {
+            "1"
+            {
+                "blur"              "2"
+            }
+        }
+        "Score_Large_Shadow"
+        {
+            "1"
+            {
+                "blur"              "2"
+            }
+        }
+        "Score_Medium_Shadow"
+        {
+            "1"
+            {
+                "blur"              "2"
+            }
+        }
+        "Score_Small_Shadow"
+        {
+            "1"
+            {
+                "blur"              "2"
+            }
+        }
+        "Symbols14_Shadow"
+        {
+            "1"
+            {
+                "blur"              "2"
+            }
+        }
+        "Symbols16_Shadow"
+        {
+            "1"
+            {
+                "blur"              "2"
+            }
+        }
+        "Symbols20_Shadow"
+        {
+            "1"
+            {
+                "blur"              "2"
+            }
+        }
+        "Symbols24_Shadow"
+        {
+            "1"
+            {
+                "blur"              "2"
+            }
+        }
+        "Symbols28_Shadow"
+        {
+            "1"
+            {
+                "blur"              "2"
+            }
+        }
+        "TargetID_Shadow"
+        {
+            "1"
+            {
+                "blur"              "2"
+            }
+        }
+        "TargetID_Medium_Shadow"
+        {
+            "1"
+            {
+                "blur"              "2"
+            }
+        }
+        "TargetID_Small_Shadow"
+        {
+            "1"
+            {
+                "blur"              "2"
+            }
+        }
+        "TeamName_Shadow"
+        {
+            "1"
+            {
+                "blur"              "2"
+            }
+        }
+        "Uber_Spec_10_Shadow"
+        {
+            "1"
+            {
+                "blur"              "2"
+            }
+        }
+    }
+}

@@ -34,7 +34,7 @@
         "proportionaltoparent"          "1"
         "labelText"                     "%targetname%"
         "textAlignment"                 "center"
-        "font"                          "TargetID"
+        "font"                          "TargetID_Shadow"
         "fgcolor"                       "Main_Shadow_Transparent"
         "pin_to_sibling"                "TargetNameLabelC"
     }
@@ -120,7 +120,7 @@
             "enabled"               "1"
             "textAlignment"         "center"
             "labeltext"             "%Health%"
-            "font"                  "Ingame_Medium"
+            "font"                  "Ingame_Medium_Shadow"
             "fgcolor"               "Main_Shadow_Transparent"
             "pin_to_sibling"        "PlayerStatusHealthValueID"
         }

@@ -150,7 +150,7 @@
 				"Enabled"							"1"
 				"ProportionalToParent"				"1"
 				"ScaleImage"						"0"
-				"Image"								"replay/thumbnails/boss/vsh_bar"
+				"Image"								"logos/jh/boss/vsh_bar"
 			}
 		}
 		"BlueScoreValueContainer"
@@ -196,7 +196,7 @@
 				"Enabled"							"1"
 				"TextAlignment"						"center"
 				"LabelText"							"%score%"
-				"Font"								"m0refont12"
+				"Font"								"m0refont12_Shadow"
 				"FGColor"							"Main_Shadow_Transparent"
 				"proportionalToParent"				"1"
 				"Pin_To_Sibling"					"Score"
@@ -262,7 +262,7 @@
 				"Enabled"							"1"
 				"TextAlignment"						"center"
 				"LabelText"							"%score%"
-				"Font"								"m0refont16"
+				"Font"								"m0refont16_Shadow"
 				"FGColor"							"Main_Shadow_Transparent"
 				"proportionalToParent"				"1"
 				"Pin_To_Sibling"					"Score"

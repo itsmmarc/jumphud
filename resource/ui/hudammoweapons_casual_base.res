@@ -3,19 +3,19 @@
     "AmmoAnchor"
     {
         "xpos"										"c40+13"
-        "Xpos_minmode"								"c40+13"
+
     }
     "AmmoInClip"
 	{
         "xpos"                                      "7"
-        "Xpos_minmode"                              "7"
+
         "TextAlignment"								"east"
-        "TextAlignment_minmode"						"east"
+
     }
     "AmmoInClipShadow"
     {
         "TextAlignment"								"east"
-        "TextAlignment_minmode"						"east"
+
     }
     "AmmoInReserve"
 	{
@@ -29,13 +29,13 @@
     "AmmoNoClip"
     {
         "XPos"										"-14"
-        "Xpos_minmode"                              "-14"
+
         "TextAlignment"								"east"
-        "TextAlignment_minmode"						"east"
+
     }
     "AmmoNoClipShadow"
     {
         "TextAlignment"								"east"
-        "TextAlignment_minmode"						"east"
+
     }
 }

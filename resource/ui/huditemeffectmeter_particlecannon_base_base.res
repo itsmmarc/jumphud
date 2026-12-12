@@ -3,8 +3,8 @@
 	"HudItemEffectMeter"
 	{
         "Xpos"          "cs-0.5"
-        "wide"          "140"
-        "wide_minmode"  "50"
+        "wide"          "50"    // while health is hidden; custom/health/particlecannon.res sets the wide layout
+
 	}
     "ItemEffectMeterLabel"  // disable mangler text
 	{
@@ -21,8 +21,8 @@
 	{
 		"ControlName"								"EditablePanel"
 		"FieldName"									"Panel1"
-		"XPos"				"35"
-        "XPos_minmode"		"12"
+		"XPos"				"12"
+
 		"YPos"										"1"
         "ZPos"                                      "2"
 		"Wide"										"1"
@@ -44,8 +44,8 @@
 	{
 		"ControlName"								"EditablePanel"
 		"FieldName"									"Panel2"
-		"XPos"			    "70"
-        "XPos_minmode"		"25"
+		"XPos"			    "25"
+
 		"YPos"										"1"
         "ZPos"                                      "2"
 		"Wide"										"1"
@@ -67,8 +67,8 @@
 	{
 		"ControlName"								"EditablePanel"
 		"FieldName"									"Panel3"
-		"XPos"			    "105"
-        "XPos_minmode"		"37"
+		"XPos"			    "37"
+
 		"YPos"										"1"
         "ZPos"                                      "2"
 		"Wide"										"1"

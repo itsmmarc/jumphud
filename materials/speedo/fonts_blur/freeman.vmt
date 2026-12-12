@@ -1,0 +1,8 @@
+"UnlitGeneric"
+{
+        "$basetexture"                  "vgui/logos/jh/s/fonts_blur/freeman.vtf"
+        "$translucent"                  "1"
+        "$vertexcolor"                  "1"
+        "$no_fullbright"                "1"
+        "$ignorez"                      "1"
+}

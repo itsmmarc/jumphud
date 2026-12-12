@@ -1,3 +1,12 @@
+// Fired by the game when you damage a player. The crosshair flash and the hitmarker each log their own event
+// (cfg/jumphud/jh_crosshair_onhit.txt, jh_hitmarker_onhit.txt, empty when off), so both can be on.
+// Only the first event of a name counts, so no other file may define DamagedPlayer.
+event DamagedPlayer
+{
+    RunEvent    DamagedPlayerFlash        0.0
+    RunEvent    DamagedPlayerHitmarker    0.0
+}
+
 event CrosshairFlash
 {
     Animate    CustomCrosshair2    Alpha    255    Linear    0.0     0.00001

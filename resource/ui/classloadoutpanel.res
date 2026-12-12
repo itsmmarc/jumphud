@@ -455,7 +455,7 @@
         "pin_corner_to_sibling"             "PIN_TOPRIGHT"
         "pin_to_sibling_corner"             "PIN_TOPLEFT"
         "DefaultFGColor_Override"           "White"
-        "ArmedFGColor_Override"             "Main_Shadow_Transparent"
+        "ArmedFGColor_Override"             "Black"
         "DepressedFGColor_Override"         "Black"
         "DefaultBGColor_Override"           "Button_Bright"
         "ArmedBGColor_Override"             "Button_Hover"

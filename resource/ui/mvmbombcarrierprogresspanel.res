@@ -28,7 +28,7 @@
 		"Visible"									"1"
 		"Enabled"									"1"
 		"ProportionalToParent"						"1"
-		"Image"										"replay/thumbnails/mvm/compass_fix"
+		"Image"										"logos/jh/mvm/compass_fix"
 		"ScaleImage"								"1"
 		"drawcolor"									"28 26 25 255"
 	}

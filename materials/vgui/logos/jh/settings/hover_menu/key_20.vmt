@@ -1,0 +1,10 @@
+// HUD Settings menu (made by tools/menu_kit.py): a key 20 units tall: the hover face with a 2.8-unit lamp. Scaled.
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/settings/hover_menu/key_20"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

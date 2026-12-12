@@ -116,7 +116,7 @@
             "Enabled"                       "1"
             "ProportionalToParent"          "1"
             "LabelText"                     "%killername%"
-            "Font"                          "TargetID_medium"
+            "Font"                          "TargetID_medium_Shadow"
             "TextAlignment"                 "west"
             "FGColor"                       "Main_Shadow_Transparent"
             "alpha"                         "255"

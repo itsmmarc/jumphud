@@ -3,7 +3,7 @@
 // --------------------------------------------------------------
 "#base"                 "../../../../../cfg/jumphud/jh_font_speedo.txt"
 "#base"                 "../../../../../cfg/jumphud/jh_font_width.txt"
-"#base"                 "../fonts/coolvetica_italic.vmt"	// default
+"#base"                 "../fonts/plexcond.vmt"	// default: IBM Plex Sans Condensed (an empty jh_font_speedo.txt)
 // ==============================================================
 // COLORS
 // --------------------------------------------------------------
@@ -13,6 +13,7 @@
 "#base"                 "../../../../cfg/jumphud/jh_heighto_dynclr_double.txt"
 "#base"                 "../../../../cfg/jumphud/jh_heighto_dynclr_triple.txt"
 "#base"                 "../../../../cfg/jumphud/jh_heighto_dynclr_maxvel.txt"
+"#base"                 "../../../../cfg/jumphud/jh_rainbow_heighto.txt"	// this speedo's Rainbow (HUD Settings)
 "#base"                 "../../../../cfg/jumphud/jh_speedorainbow.txt"
 "#base"                 "../colors/heighto_colors_default.vmt"
 // ==============================================================

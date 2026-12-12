@@ -28,7 +28,29 @@
                 "antialias"         "1"
             }
         }
+        "Ingame_Large_Shadow"	// copy of Ingame_Large for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "Coolvetica Italic"
+                "tall"              "32"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
         "Ingame_Medium"	// Metal, stickies out, etc
+        {
+            "1"
+            {
+                "name"              "Coolvetica Italic"
+                "tall"              "20"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Ingame_Medium_Shadow"	// copy of Ingame_Medium for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -116,7 +138,25 @@
                 "antialias"         "1"
             }
         }
+        "Score_Small_Shadow"	// copy of Score_Small for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "renogare_soft_regular"
+                "tall"              "20"
+                "antialias"         "1"
+            }
+        }
         "Score_Medium"
+        {
+            "1"
+            {
+                "name"              "renogare_soft_regular"
+                "tall"              "30"
+                "antialias"         "1"
+            }
+        }
+        "Score_Medium_Shadow"	// copy of Score_Medium for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -134,7 +174,25 @@
                 "antialias"         "1"
             }
         }
+        "Score_Large_Shadow"	// copy of Score_Large for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "renogare_soft_regular"
+                "tall"              "36"
+                "antialias"         "1"
+            }
+        }
         "Score_ExtraLarge"
+        {
+            "1"
+            {
+                "name"              "renogare_soft_regular"
+                "tall"              "48"
+                "antialias"         "1"
+            }
+        }
+        "Score_ExtraLarge_Shadow"	// copy of Score_ExtraLarge for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -177,6 +235,17 @@
             }
         }
         "TeamName"	// team names on scoreboard & win panels
+        {
+            "1"
+            {
+                "name"              "Coolvetica Italic"
+                "tall"              "20"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "TeamName_Shadow"	// copy of TeamName for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -324,6 +393,15 @@
                 "antialias"         "1"
             }
         }
+        "m0refont12_Shadow"	// copy of m0refont12 for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "Coolvetica Italic"
+                "tall"              "12"
+                "antialias"         "1"
+            }
+        }
         "m0refont12Shadow"
         {
             "1"
@@ -335,6 +413,15 @@
             }
         }
         "m0refont14"
+        {
+            "1"
+            {
+                "name"              "Coolvetica Italic"
+                "tall"              "14"
+                "antialias"         "1"
+            }
+        }
+        "m0refont14_Shadow"	// copy of m0refont14 for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -362,6 +449,15 @@
                 "antialias"         "1"
             }
         }
+        "m0refont16_Shadow"	// copy of m0refont16 for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "Coolvetica Italic"
+                "tall"              "16"
+                "antialias"         "1"
+            }
+        }
         "m0refont16Shadow"
         {
             "1"
@@ -373,6 +469,15 @@
             }
         }
         "m0refont18"
+        {
+            "1"
+            {
+                "name"              "Coolvetica Italic"
+                "tall"              "18"
+                "antialias"         "1"
+            }
+        }
+        "m0refont18_Shadow"	// copy of m0refont18 for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -421,6 +526,15 @@
             }
         }
         "m0refont24"
+        {
+            "1"
+            {
+                "name"              "Coolvetica Italic"
+                "tall"              "24"
+                "antialias"         "1"
+            }
+        }
+        "m0refont24_Shadow"	// copy of m0refont24 for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -530,16 +644,16 @@
                 "antialias"         "1"
             }
         }
-        //
-        "VerdanaMenu"	// Create Server Button
+        "Uber_Spec_10_Shadow"	// copy of Uber_Spec_10 for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
-                "name"              "Verdana"
-                "Tall"              "18"
+                "name"              "Coolvetica Italic"
+                "Tall"              "10"
                 "antialias"         "1"
             }
         }
+        //
         "VerdanaSmallest"	// Match Status Names
         {
             "1"
@@ -580,7 +694,27 @@
                 "antialias"         "1"
             }
         }
+        "Symbols14_Shadow"	// copy of Symbols14 for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "m0rehud_icons_v13"
+                "tall"              "14" [$WINDOWS]
+                "tall"              "11" [$LINUX]
+                "antialias"         "1"
+            }
+        }
         "Symbols16"
+        {
+            "1"
+            {
+                "name"              "m0rehud_icons_v13"
+                "tall"              "16" [$WINDOWS]
+                "tall"              "13" [$LINUX]
+                "antialias"         "1"
+            }
+        }
+        "Symbols16_Shadow"	// copy of Symbols16 for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -610,7 +744,27 @@
                 "antialias"         "1"
             }
         }
+        "Symbols20_Shadow"	// copy of Symbols20 for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "m0rehud_icons_v13"
+                "tall"              "20" [$WINDOWS]
+                "tall"              "16" [$LINUX]
+                "antialias"         "1"
+            }
+        }
         "Symbols24"
+        {
+            "1"
+            {
+                "name"              "m0rehud_icons_v13"
+                "tall"              "24" [$WINDOWS]
+                "tall"              "19" [$LINUX]
+                "antialias"         "1"
+            }
+        }
+        "Symbols24_Shadow"	// copy of Symbols24 for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -631,6 +785,16 @@
             }
         }
         "Symbols28"
+        {
+            "1"
+            {
+                "name"              "m0rehud_icons_v13"
+                "tall"              "28" [$WINDOWS]
+                "tall"              "23" [$LINUX]
+                "antialias"         "1"
+            }
+        }
+        "Symbols28_Shadow"	// copy of Symbols28 for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -663,6 +827,16 @@
         // HypnotizeHud Class Symbols
         // ==============================
         "ClassSymbols24"
+        {
+            "1"
+            {
+                "name"              "TF2 Class Icons V3"
+                "tall"              "24" [$WINDOWS]
+                "tall"              "20" [$LINUX]
+                "antialias"         "1"
+            }
+        }
+        "ClassSymbols24_Shadow"	// copy of ClassSymbols24 for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -722,6 +896,16 @@
                 "antialias"         "1"
             }
         }
+        "ClassSymbols120_Shadow"	// copy of ClassSymbols120 for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "TF2 Class Icons V3"
+                "tall"              "120" [$WINDOWS]
+                "tall"              "96" [$LINUX]
+                "antialias"         "1"
+            }
+        }
         // =====================================
         // Hypnotize Icons V8
         // =====================================
@@ -766,6 +950,16 @@
             }
         }
         "HypnotizeIcons80"
+        {
+            "1"
+            {
+                "name"              "Hypnotize Icons V8"
+                "tall"              "80" [$WINDOWS]
+                "tall"              "64" [$LINUX]
+                "antialias"         "1"
+            }
+        }
+        "HypnotizeIcons80_Shadow"	// copy of HypnotizeIcons80 for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -1094,6 +1288,17 @@
                 "antialias"         "1"
             }
         }
+        "HudFontMediumBigBold_Shadow"	// copy of HudFontMediumBigBold for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "coolvetica_rg_bold"
+                "Tall"              "30"
+                "weight"            "500"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
         "HudFontMedium"
         {
             "1"
@@ -1137,6 +1342,17 @@
             }
         }
         "HudFontMediumSmallBold"
+        {
+            "1"
+            {
+                "name"              "coolvetica_rg_bold"
+                "Tall"              "18"
+                "weight"            "500"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "HudFontMediumSmallBold_Shadow"	// copy of HudFontMediumSmallBold for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -1238,6 +1454,17 @@
             }
         }
         "HudFontSmallestBold"
+        {
+            "1"
+            {
+                "name"              "coolvetica_rg_bold"
+                "Tall"              "12"
+                "weight"            "500"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "HudFontSmallestBold_Shadow"	// copy of HudFontSmallestBold for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -1655,15 +1882,435 @@
                 "range"         "0x0000 0x007F"
             }
         }
-        "MarlettSmall"
+        "Button_Icon_M24"	// tile icons from m0rehud_icons, each a tile (30) wide with its ink centered (same size as Symbols24)
         {
             "1"
             {
-                "name"          "Marlett"
-                "Tall"          "14"
-                "weight"        "0"
-                "symbol"        "1"
-                "range"         "0x0000 0x007F"
+                "name"              "JH Tile Icons M"
+                "tall"              "24"
+                "antialias"         "1"
+            }
+        }
+        "Button_Icon_M28"	// the same at 28: the Ammo key's "#", whose diagonal ink is narrower than the others and looked small at 24
+        {
+            "1"
+            {
+                "name"              "JH Tile Icons M"
+                "tall"              "28"
+                "antialias"         "1"
+            }
+        }
+        "Button_Icon_J24"	// tile icons from jumphud_icons, each a tile wide and centered. Its metrics are fixed, so tall 24 = em 24.
+        {
+            "1"
+            {
+                "name"              "JH Tile Icons J"
+                "tall"              "24"
+                "antialias"         "1"
+            }
+        }
+        "Button_Icon_C24"	// tile icons from tf2_class_icons (the speedo keys), each a tile wide with its ink centered
+        {
+            "1"
+            {
+                "name"              "JH Tile Icons C"
+                "tall"              "24"
+                "antialias"         "1"
+            }
+        }
+        "Button_Icon_H24"	// tile icons from hypnotize_icons (save and teleport), each a tile wide with its ink centered
+        {
+            "1"
+            {
+                "name"              "JH Tile Icons H"
+                "tall"              "24"
+                "antialias"         "1"
+            }
+        }
+        "Button_Letter"	// letter icons on a key (the Tempus speedos), like the mockups' bold heading letters
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
+                "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "tall"              "19"
+                "weight"            "700"
+                "antialias"         "1"
+            }
+        }
+        "Button_Dropdown"	// a dropdown's value
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
+                "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "tall"              "14"
+                "weight"            "700"
+                "antialias"         "1"
+            }
+        }
+        "Button_Dropdown_Arrow"	// Marlett "6" is a down arrow
+        {
+            "1"
+            {
+                "name"              "Marlett"
+                "tall"              "16"
+                "weight"            "0"
+                "symbol"            "1"
+                "range"             "0x0000 0x007F"
+                "antialias"         "1"
+            }
+        }
+        "Button_List_Item"	// an item in a dropdown's list
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Medium"
+                "tall"              "13"
+                "weight"            "500"
+                "antialias"         "1"
+            }
+        }
+        "Button_List_Item_Selected"	// the selected item in a dropdown's list
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
+                "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "tall"              "13"
+                "weight"            "700"
+                "antialias"         "1"
+            }
+        }
+        "Button_Panel_Heading"	// the section heading.
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Medium"
+                "Tall"              "11"
+                "weight"            "500"
+                "antialias"         "1"
+            }
+        }
+        "Toggle_Button_Fill"	// Marlett "g" is a filled square (0.75 em, so 33 at 44), used as a background
+        {
+            "1"
+            {
+                "name"              "Marlett"
+                "Tall"              "44"
+                "weight"            "0"
+                "symbol"            "1"
+                "range"             "0x0000 0x007F"
+                "antialias"         "1"
+            }
+        }
+        "Toggle_Button_Shine"	// a big, very blurred square, for the key's gradient (square 75 at 100)
+        {
+            "1"
+            {
+                "name"              "Marlett"
+                "Tall"              "100"
+                "weight"            "0"
+                "symbol"            "1"
+                "range"             "0x0000 0x007F"
+                "blur"              "30"
+                "antialias"         "1"
+            }
+        }
+        "Toggle_Button_Shadow"	// Marlett "g" is a filled square, blurred into a soft shadow
+        {
+            "1"
+            {
+                "name"              "Marlett"
+                "Tall"              "56"
+                "weight"            "0"
+                "symbol"            "1"
+                "range"             "0x0000 0x007F"
+                "blur"              "12"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Title"	// a menu's title. Tall is 1.3 x the mockup's size (24), like the hotbar's fonts
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
+                "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "tall"              "31"
+                "weight"            "700"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Tab"	// a page tab (13)
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Medium"
+                "tall"              "17"
+                "weight"            "500"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Section"	// a section's header (18)
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
+                "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "tall"              "23"
+                "weight"            "700"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Group"	// a group's heading inside a section (14)
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
+                "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "tall"              "18"
+                "weight"            "700"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Label"	// a setting's label (11)
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Regular"
+                "tall"              "14"
+                "weight"            "400"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Option"	// text on a key, a list item, a tile's label (10)
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Medium"
+                "tall"              "13"
+                "weight"            "500"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Option_Small"	// a colour tile's name (9)
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Medium"
+                "tall"              "12"
+                "weight"            "500"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Item"	// a list item in a popover, a dialog's message (10)
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Regular"
+                "tall"              "13"
+                "weight"            "400"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Note"	// a note under a setting's label (9)
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Regular"
+                "tall"              "12"
+                "weight"            "400"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Button"	// a dialog's buttons (11)
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
+                "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "tall"              "14"
+                "weight"            "700"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Info_Heading"	// a note's heading under the preview (11)
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
+                "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "tall"              "14"
+                "weight"            "700"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Info_Value"	// a speedo info value under the preview (10)
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
+                "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "tall"              "13"
+                "weight"            "700"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Tag"	// a tag such as Restart (8)
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Medium"
+                "tall"              "10"
+                "weight"            "500"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Check"	// a checkbox's layers: tick "a", box "n", ring "c", top shadow "i". JH Menu Glyphs: tall is the em size
+        {
+            "1"
+            {
+                "name"              "JH Menu Glyphs"
+                "tall"              "14"
+                "weight"            "0"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Check_Glow"	// a ticked checkbox's glow rings ("o", "p", "q", "h", 1 to 4 units out), in a 22-unit cell around the 14-unit box
+        {
+            "1"
+            {
+                "name"              "JH Menu Glyphs"
+                "tall"              "22"
+                "weight"            "0"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Arrow"	// a dropdown's arrow: "6" down
+        {
+            "1"
+            {
+                "name"              "JH Menu Glyphs"
+                "tall"              "10"
+                "weight"            "0"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Arrow_Large"	// a section's arrow: "6" down (open), "4" right (closed)
+        {
+            "1"
+            {
+                "name"              "JH Menu Glyphs"
+                "tall"              "12"
+                "weight"            "0"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Close"	// a close cross ("r")
+        {
+            "1"
+            {
+                "name"              "JH Menu Glyphs"
+                "tall"              "15"
+                "weight"            "0"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Restart"	// the Restart tag's and notice's circular arrow ("R"), drawn for a 12-unit box
+        {
+            "1"
+            {
+                "name"              "JH Menu Glyphs"
+                "tall"              "12"
+                "weight"            "0"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Badge_Icons"	// a fullbright spray's badge: the Utilities Fullbright icon ("F") at 10, like JumpHUDIcons20's Linux size
+        {
+            "1"
+            {
+                "name"              "JumpHUDIcons"
+                "tall"              "13" [$WINDOWS]
+                "tall"              "10" [$LINUX]
+                "antialias"         "1"
+            }
+        }
+        "Menu_Badge_Symbols"	// a wallhack spray's badge: the eye ("@") at 10
+        {
+            "1"
+            {
+                "name"              "m0rehud_icons_v13"
+                "tall"              "13" [$WINDOWS]
+                "tall"              "10" [$LINUX]
+                "antialias"         "1"
+            }
+        }
+        "Menu_Check_Box"	// Marlett "g" is a filled square (0.75 em, so 14 at 19): a cvar checkbox's outline, drawn by a CvarToggleCheckButton
+        {
+            "1"
+            {
+                "name"              "Marlett"
+                "tall"              "19"
+                "weight"            "0"
+                "symbol"            "1"
+                "range"             "0x0000 0x007F"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Check_Inner"	// the same, 12 at 16: inside a cvar checkbox
+        {
+            "1"
+            {
+                "name"              "Marlett"
+                "tall"              "16"
+                "weight"            "0"
+                "symbol"            "1"
+                "range"             "0x0000 0x007F"
+                "antialias"         "1"
+            }
+        }
+        // The pause menu's window (tools/build_menu_window.py). Tall is 1.3 x the mockup's size, like the menu's other fonts.
+        // Its title is Menu_Group (14) and its Create Server "+" Menu_Tab_Bold (13).
+        "Menu_Window_Item"	// a menu row: Servers, Items, Quit... (11)
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Medium"
+                "tall"              "14"
+                "weight"            "500"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Count"	// the notification tag's count (10)
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
+                "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "tall"              "13"
+                "weight"            "700"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Window_Icon"	// the tool icons above the rows (Symbols18 at 15, as in the mockup)
+        {
+            "1"
+            {
+                "name"              "m0rehud_icons_v13"
+                "tall"              "15" [$WINDOWS]
+                "tall"              "12" [$LINUX]
+                "antialias"         "1"
+            }
+        }
+        "MarlettSmall"	// a "smallcheckimage" check box's font: the box is drawn from "g", "e", "f" and "b", and its "g" sets how far in the text starts. In JH Menu Glyphs those are empty 1 em cells, so the settings menu's cvar checkboxes start their text exactly 14 units in at any resolution with nothing drawn before it (Marlett's "g" doesn't scale in whole units). Its "6" stands in for Marlett's (compstats' sort arrow)
+        {
+            "1"
+            {
+                "name"              "JH Menu Glyphs"
+                "tall"              "14"
+                "weight"            "0"
+                "antialias"         "1"
             }
         }
         "MenuMainTitle"
@@ -1767,8 +2414,8 @@
         {
             "1"
             {
-                "name"              "Verdana"
-                "Tall"              "9"
+                "name"              "IBM Plex Sans Condensed Medium"
+                "Tall"              "10"
                 "weight"            "400"
                 "additive"          "0"
                 "antialias"         "1"
@@ -1939,6 +2586,17 @@
                 "antialias"         "1"
             }
         }
+        "MatchSummaryStatsAndMedals_Shadow"	// copy of MatchSummaryStatsAndMedals for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "coolvetica_rg_bold"
+                "Tall"              "14"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
         "MatchSummaryWinner"
         {
             "1"
@@ -2004,6 +2662,16 @@
                 // "dropshadow"								"1"
             }
         }
+        "TargetID_Shadow"	// copy of TargetID for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "Steelfish"
+                "tall"              "28"
+                "antialias"         "1"
+                // "dropshadow"								"1"
+            }
+        }
         "TargetID_Small"	// Casual mode targetid name, competitive spectator player names
         {
             "1"
@@ -2014,7 +2682,27 @@
                 // "dropshadow"								"1"
             }
         }
+        "TargetID_Small_Shadow"	// copy of TargetID_Small for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "Steelfish"
+                "tall"              "16"
+                "antialias"         "1"
+                // "dropshadow"								"1"
+            }
+        }
         "TargetID_Medium"	// freezecam player name, winpanel player names
+        {
+            "1"
+            {
+                "name"              "Steelfish"
+                "tall"              "18"
+                "antialias"         "1"
+                // "dropshadow"								"1"
+            }
+        }
+        "TargetID_Medium_Shadow"	// copy of TargetID_Medium for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -3223,6 +3911,614 @@
                 "antialias"         "1"
             }
         }
+        // >>> HUD Settings menu fonts
+        // HUD Settings menu fonts (made by tools/build_settings_menu.py): the font list shows each font in
+        // itself, at the list's size (10, so tall 13), from tools/font_list_fonts.res.
+        "Menu_Tab_Bold"	// the current page tab (13)
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
+                "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "tall"              "17"
+                "weight"            "700"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_CoolveticaItalic"	// Coolvetica Italic
+        {
+            "1"
+            {
+                "name"              "Coolvetica Italic"
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_CoolveticaRegularBold"	// Coolvetica Regular Bold
+        {
+            "1"
+            {
+                "name"              "coolvetica_rg_bold"
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_Roboto"	// Roboto
+        {
+            "1"
+            {
+                "name"              "Roboto Black"
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_Renogare"	// Renogare
+        {
+            "1"
+            {
+                "name"              "renogare_soft_regular"
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_Bahnschrift"	// Bahnschrift
+        {
+            "1"
+            {
+                "name"              "Bahnschrift"
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_Montserrat"	// Montserrat
+        {
+            "1"
+            {
+                "name"              "Montserrat"
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_HandelGothic"	// HandelGothic
+        {
+            "1"
+            {
+                "name"              "HandelGothic BT"
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_NK57"	// NK57
+        {
+            "1"
+            {
+                "name"              "NK57 Monospace Sc Rg"
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_Poppins"	// Poppins
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_Surface"	// Surface
+        {
+            "1"
+            {
+                "name"              "Surface"
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_Steelfish"	// Steelfish
+        {
+            "1"
+            {
+                "name"              "Steelfish ExtBd"
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_Square"	// Square
+        {
+            "1"
+            {
+                "name"              "square_edit"
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_Eternal"	// Eternal
+        {
+            "1"
+            {
+                "name"              "Eternal UI 2 Regular" [$WINDOWS]
+                "name"              "Eternal UI 2" [$LINUX]
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_Minecraft"	// Minecraft
+        {
+            "1"
+            {
+                "name"              "Minecraft"
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_TF2"	// TF2
+        {
+            "1"
+            {
+                "name"              "TF2 Build"
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_Freeman"	// Freeman
+        {
+            "1"
+            {
+                "name"              "Freeman Regular" [$WINDOWS]
+                "name"              "Freeman" [$LINUX]
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_Comfortaa"	// Comfortaa
+        {
+            "1"
+            {
+                "name"              "Comfortaa SemiBold"
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_SpaceGrotesk"	// Space Grotesk
+        {
+            "1"
+            {
+                "name"              "Space Grotesk SemiBold"
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_ChivoMono"	// Chivo Mono
+        {
+            "1"
+            {
+                "name"              "Chivo Mono Regular" [$WINDOWS]
+                "name"              "Chivo Mono" [$LINUX]
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_Kodchasan"	// Kodchasan
+        {
+            "1"
+            {
+                "name"              "Kodchasan Bold" [$WINDOWS]
+                "name"              "Kodchasan" [$LINUX]
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_ComicSans"	// Comic Sans
+        {
+            "1"
+            {
+                "name"              "Comic Sans MS"
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_IBMPlexMono"	// IBM Plex Mono
+        {
+            "1"
+            {
+                "name"              "IBM Plex Mono Regular" [$WINDOWS]
+                "name"              "IBM Plex Mono" [$LINUX]
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_BebasNeue"	// Bebas Neue
+        {
+            "1"
+            {
+                "name"              "Bebas Neue Regular" [$WINDOWS]
+                "name"              "Bebas Neue" [$LINUX]
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_IBMPlexSansCondensed"	// IBM Plex Sans Condensed
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
+                "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_InterTight"	// Inter Tight
+        {
+            "1"
+            {
+                "name"              "Inter Tight Bold" [$WINDOWS]
+                "name"              "Inter Tight" [$LINUX]
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_RobotoCondensed"	// Roboto Condensed
+        {
+            "1"
+            {
+                "name"              "Roboto Condensed Bold" [$WINDOWS]
+                "name"              "Roboto Condensed" [$LINUX]
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        "Menu_Font_SofiaSansSemiCondensed"	// Sofia Sans Semi Condensed
+        {
+            "1"
+            {
+                "name"              "Sofia Sans Semi Condensed Bold" [$WINDOWS]
+                "name"              "Sofia Sans Semi Condensed" [$LINUX]
+                "Tall"              "13"
+                "antialias"         "1"
+            }
+        }
+        // <<< HUD Settings menu fonts
+        // >>> HUD Settings preview fonts (made by tools/build_preview.py)
+        "Preview_Chat_3"
+        {
+            "1"
+            {
+                "name" "Verdana"
+                "tall" "3"
+                "weight" "400"
+                "antialias" "1"
+            }
+        }
+        "Preview_Chat_5"
+        {
+            "1"
+            {
+                "name" "Verdana"
+                "tall" "5"
+                "weight" "400"
+                "antialias" "1"
+            }
+        }
+        "Preview_Chat_6"
+        {
+            "1"
+            {
+                "name" "Verdana"
+                "tall" "6"
+                "weight" "400"
+                "antialias" "1"
+            }
+        }
+        "Preview_Chat_16"
+        {
+            "1"
+            {
+                "name" "Verdana"
+                "tall" "16"
+                "weight" "400"
+                "antialias" "1"
+            }
+        }
+        "Preview_Glyph_4"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"4"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_5"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"5"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_6"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"6"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_7"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"7"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_8"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"8"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_9"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"9"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_10"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"10"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_11"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"11"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_12"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"12"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_13"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"13"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_14"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"14"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_15"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"15"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_16"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"16"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_17"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"17"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_18"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"18"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_19"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"19"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_20"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"20"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_21"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"21"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_22"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"22"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_23"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"23"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_24"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"24"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_26"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"26"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_28"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"28"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_31"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"31"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_35"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"35"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_39"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"39"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_44"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"44"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_48"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"48"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_52"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"52"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_57"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"57"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_61"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"61"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_66"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"66"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_70"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"70"
+                "antialias"									"1"
+            }
+        }
+        // <<< HUD Settings preview fonts
     }
     "BitmapFontFiles"
     {

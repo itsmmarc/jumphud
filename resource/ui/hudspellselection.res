@@ -47,7 +47,7 @@
 		"Wide"										"20"
 		"Tall"										"20"
 		"ProportionalToParent"						"1"
-		"Font"										"Ingame_Medium"
+		"Font"										"Ingame_Medium_Shadow"
 		"LabelText"									"%counttext%"
 		"TextAlignment"								"center"
 		"FGColor"									"Main_Shadow_Transparent"

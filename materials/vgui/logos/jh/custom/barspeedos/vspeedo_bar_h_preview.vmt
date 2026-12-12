@@ -1,0 +1,8 @@
+// The HUD Settings preview of Compact Speedo Bars' vertical bar: vspeedo_bar_preview on its side, as the HUD's
+// speedo/bar/vspeedo_bar_h
+"#base"         "vspeedo_bar_preview.vmt"
+"UnlitGeneric"
+{
+    "$rotate"               "-90"	// bottom-to-top fill runs left to right
+    "$speedScale"           "0.000454545"	// 91 long with 1100 in the middle (SpeedoBars.svelte's compactVertical), so 1 / 2200 per speed
+}

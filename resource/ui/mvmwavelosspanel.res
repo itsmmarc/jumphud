@@ -33,7 +33,7 @@
 		"YPos"										"0"
 		"Wide"										"440"
 		"Tall"										"20"
-		"Font"										"m0refont16"
+		"Font"										"m0refont16_Shadow"
 		"LabelText"									"%waveheader%"
 		"TextAlignment"								"center"
 		"FGColor"									"Main_Shadow_Transparent"

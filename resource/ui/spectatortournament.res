@@ -89,7 +89,7 @@
 				"Tall"								"f0"
 				"Visible"							"1"
 				"ProportionalToParent"				"1"
-				"Font"								"TargetID_Small"
+				"Font"								"TargetID_Small_Shadow"
 				"LabelText"							"%playername%"
 				"TextAlignment"						"west"
 				"FGColor"							"Main_Shadow_Transparent"
@@ -181,7 +181,7 @@
 				"Visible"							"1"
 				"ProportionalToParent"				"1"
 				"LabelText"							"%chargeamount%"
-				"Font"								"Uber_Spec_10"
+				"Font"								"Uber_Spec_10_Shadow"
 				"TextAlignment"						"center"
 				"FGColor"							"Main_Shadow_Transparent"
 

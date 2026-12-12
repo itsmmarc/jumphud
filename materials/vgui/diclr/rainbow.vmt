@@ -2,7 +2,7 @@
 
 "UnlitGeneric"
 {
-        "$basetexture"	"vgui/damageindicator_white"
+        "$basetexture"	"vgui/logos/jh/damageindicator_white"
 
         // rainbow color vars
         "$enableRainbow"                        "0"

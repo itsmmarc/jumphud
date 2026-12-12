@@ -44,7 +44,7 @@
 		"labelText"									"%metal%"
 		"textAlignment"								"center"
 		"fgcolor"									"Main_Shadow_Transparent"
-		"font"										"m0refont24"
+		"font"										"m0refont24_Shadow"
 
 		"pin_to_sibling"							"DamageAccountValue"
 	}

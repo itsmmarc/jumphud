@@ -60,7 +60,7 @@
         "ProportionalToParent"          "1"
         "LabelText"                     "%progresscount%"
         "TextAlignment"                 "center"
-        "Font"                          "Ingame_Medium"
+        "Font"                          "Ingame_Medium_Shadow"
         "FGColor"                       "Main_Shadow_Transparent"
         "Pin_To_Sibling"                "ItemEffectMeterCount"
     }
@@ -95,7 +95,7 @@
         "ProportionalToParent"          "1"
         "LabelText"                     "j"
         "TextAlignment"                 "center"
-        "Font"                          "Symbols14"
+        "Font"                          "Symbols14_Shadow"
         "FGColor"                       "Main_Shadow_Transparent"
         "Pin_To_Sibling"                "ItemEffectMeterIcon"
     }
