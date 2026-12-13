@@ -193,14 +193,19 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
   sections show the cycling ones. Shadows are their own materials (`s_l`, `s_r`, `#base`ing the font blur files), so
   Font Shadow's Blur shows. Picking a colour, Main Font or Font Shadow runs `jh_m_speedo_reload`
   (`mat_reloadmaterial` on both folders), which needs `sv_cheats 1`; without it they change at Apply Changes.
-- **Speedo bars** match the real ones' edges and joins (speedo_b/speedo_bars_base.res: a 180 x 180 box, left and bottom
-  at the preview's 275 and 296). The real bars are 180 long and full at 3500; the preview shows their first 91 / 113,
-  so its materials' `$speedScale` is 180 / 3500 / length. The horizontal fill always starts at the box's left edge,
-  as the real one does, and runs under the vertical bar (drawn above it). Apply Changes (`cfg/jh_reloadkeymaterials.cfg`) reloads
-  both preview folders by substring, shadows and still copies included.
-- **Bars Class** (SpeedoBars.svelte, mockup bd91e06): Soldier swaps the fills to `*_sol_preview` (the horizontal bar
-  with Soldier's ranges and 1100 in the middle, full at 2200; the vertical ones with no range, always Main), keeps one
-  horizontal marker at 1100 and hides the vertical markers. The Bars notes have a box per class, swapped by the same log.
+- **Speedo bars** are built from the HUD's own files (`_bars`): `speedo_b/speedo_bars_base.res` and the files the bar
+  settings `#base` over it, merged in `speedo_bars.res`'s order for every combination of Horizontal, Vertical,
+  Compact, Borders, Class and Markers. Each image and painted panel goes where the game puts it in the 180 x 180
+  `barspeedos` box (at the game's 275, 116 on the 640 x 480 screen), as a `CTFImagePanel` with the same material: the
+  overlays, and the markers, which read the Precise range file themselves (`jh_m_speedo_reload` reloads
+  `speedo/bar/sweetspot_h`, so Precise moves them with `sv_cheats 1`, otherwise at Apply Changes). Only the fills
+  differ: theirs read the player's speed, so the preview's copies (`logos/jh/custom/barspeedos/*_preview`, Soldier's
+  `*_sol_preview`) cycle through sample speeds, with the real scales (1 / 3500, Compact's and Soldier's 1 / 4400). A
+  CTFImagePanel stretches its image to the panel (it's a ScalableImagePanel), which is how the 2048 x 4 bar textures
+  and their texture transforms fit. Each part's states are covered by boxes of single-setting conditions
+  (`If_<setting>_<values>`, no overlaps, so see-through parts don't draw twice), shared as a tree inside each
+  container's layer; the layers keep the game's draw order. About 130 panels. A change to `speedo_b/` only needs a
+  rebuild. The Bars notes have a box per Class, swapped by the Class's log.
 - **The input display** is read from the real `resource/ui/skeys_base.res` at build time (`_skeys_keys`): the keys'
   positions, sizes, rounded corners, arrow images and labels, so it changes with the HUD's own layout.
 - **Spraypaint strokes** are a circle texture at each end and a fill between, all sized from the stroke's height:

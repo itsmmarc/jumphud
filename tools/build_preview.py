@@ -565,111 +565,200 @@ def _input_display(screen, hud_view):
                                (pad, "Tall", pf({"Small": 70, "Medium": 90, "Large": 110}[v] / (SH - 10)))])
 
 
+def _kv_parse(path):
+    """A .res file's root block as nested dicts (keys lower case, in file order). Enough for speedo_b/: quoted or bare
+    tokens, braces, // comments."""
+    text = Path(path).read_text(encoding="utf-8")
+    toks = []
+    for m in re.finditer(r'"([^"]*)"|//[^\n]*|[{}]|[^\s{}"]+', text):
+        t = m.group(0)
+        if not t.startswith("//"):
+            toks.append(m.group(1) if t.startswith('"') else t)
+
+    def block(i):
+        out = {}
+        while i < len(toks):
+            t = toks[i]
+            if t == "}":
+                return out, i + 1
+            if t == "#base":
+                i += 2
+                continue
+            nxt = toks[i + 1]
+            if nxt == "{":
+                sub, i = block(i + 2)
+                out.setdefault(t.lower(), sub)
+            else:
+                out.setdefault(t.lower(), nxt)
+                i += 2
+        return out, i
+
+    root, _ = block(0)
+    return next(iter(root.values()))
+
+
+BARS_DIR = HUD / "speedo_b"
+# The bar settings that change speedo_b/'s files, their values and default (cfg/customization/jh_barspeedos.cfg)
+# In the order that shares the most condition boxes (_bars: 131 panels, against 141 in the menu's order)
+BAR_SETTINGS = [("barMarkers", (True, False), True), ("barVertical", (True, False), True),
+                ("barClass", ("Demoman", "Soldier"), "Demoman"), ("barCompact", (False, True), False),
+                ("barHorizontal", (True, False), True), ("barBorders", ("Disabled", "Minimal", "Outlined"), "Minimal")]
+OTYPE = {"Disabled": "otype_none", "Minimal": "otype_min", "Outlined": "otype_ol"}
+# the fills read the player's speed: the preview's copies of their materials cycle through sample speeds instead
+FILLS = {"hspeedo_bar": "hspeedo_bar_preview", "hspeedo_bar_sol": "hspeedo_bar_sol_preview",
+         "vspeedo_bar": "vspeedo_bar_preview", "vspeedo_bar_h": "vspeedo_bar_h_preview"}
+
+
+def _bar_chain(c):
+    """speedo_b/speedo_bars.res's #base order for one combination of the settings (first found wins)."""
+    names = (["soldier"] if c["barClass"] == "Soldier" else []) + ([] if c["barMarkers"] else ["sweetspots_off"]) + \
+            [OTYPE[c["barBorders"]]] + ([] if c["barHorizontal"] else ["h_off"]) + \
+            ([] if c["barVertical"] else ["v_off"]) + (["compact"] if c["barCompact"] else []) + ["base"]
+    return [_kv_parse(BARS_DIR / f"speedo_bars_{n}.res") for n in names]
+
+
+def _coord(v, parent, size):
+    """A position in the parent: a number, rs1[-n] (from the right or bottom edge) or p<fraction>."""
+    v = str(v)
+    m = re.fullmatch(r"rs1([+-]\d+)?", v)
+    if m:
+        return parent - size + int(m.group(1) or 0)
+    return float(v[1:]) * parent if v.startswith("p") else float(v)
+
+
+def _size(v, parent):
+    v = str(v)
+    return parent if v == "f0" else float(v[1:]) * parent if v.startswith("p") else float(v)
+
+
+def _bar_leaves(c):
+    """What the game draws for combination c: (path, x, y, w, h, order, image or colour) for each shown image or painted
+    panel, in the 180 x 180 barspeedos box. order: the draw order (each level's zpos, then file order)."""
+    chain = [f["barspeedos"] for f in _bar_chain(c)]
+    base = chain[-1]
+    out = []
+
+    def walk(node_path, block, x0, y0, pw, ph, order):
+        for i, (name, sub) in enumerate((k, v) for k, v in block.items() if isinstance(v, dict)):
+            path = node_path + (name,)
+
+            def key(k, default=None):
+                for f in chain:
+                    b = f
+                    for p in path:
+                        b = b.get(p) if isinstance(b, dict) else None
+                    if isinstance(b, dict) and k in b:
+                        return b[k]
+                return default
+
+            if str(key("visible", "1")) == "0":
+                continue
+            w, h = _size(key("wide", 0), pw), _size(key("tall", 0), ph)
+            x, y = x0 + _coord(key("xpos", 0), pw, w), y0 + _coord(key("ypos", 0), ph, h)
+            o = order + ((int(key("zpos", 0)), i),)
+            ctl = key("controlname")
+            if ctl == "CTFImagePanel":
+                img = key("image").split("/")[-1]
+                if img in FILLS:
+                    # Class: Soldier's vertical bar has no range (jh_bspeedo_class_v.txt in the real material)
+                    sol = c["barClass"] == "Soldier" and img.startswith("vspeedo")
+                    look = BAR_IMG + FILLS[img].replace("_preview", "_sol_preview" if sol else "_preview")
+                else:
+                    look = key("image")
+                out.append((path, x, y, w, h, o, ("img", look)))
+            elif str(key("paintbackground", "0")) == "1":
+                out.append((path, x, y, w, h, o, ("fill", key("bgcolor_override"))))
+            walk(path, sub, x, y, w, h, o)
+
+    walk((), base, 0, 0, 180, 180, ())
+    return out
+
+
 def _bars(screen, notes):
-    """SpeedoBars.svelte, in the Speedo Bars section: 91 x 113 at 275, 183, the vertical bar on the left and the
-    horizontal one along the bottom, joined at the corner when both show. Compact puts the vertical bar on its side, 2
-    units above the horizontal one (on the bottom row when that's off). The fills are the old menu's preview materials
-    (Transparent: their $prealpha); Compact's is vspeedo_bar_h_preview, the vertical one turned. Every part is placed
-    in the Bars box's units, inside f0 groups (one per setting that shows or hides it), so no p size is a fraction of
-    another p-sized box: those came out misplaced in-game. Settings that combine (Compact with the other two) nest
-    groups that exclude each other, so no part is drawn twice."""
-    bw, bh = 91, 113
+    """The speedo bars, built from the HUD's own files: speedo_b/speedo_bars_base.res and the files the bar settings
+    #base over it, merged in speedo_bars.res's order for every combination of the settings (_bar_chain). Each image
+    and painted panel goes where the game puts it in the 180 x 180 barspeedos box, with the same materials (the
+    overlays, and the markers, whose Precise range they read themselves), except the fills, which read the player's
+    speed: theirs are the preview's copies with the same scale (logos/jh/custom/barspeedos). The box sits where the
+    game puts it on a 640 x 480 screen (cs-0.5+45, cs-0.5-34), a few units taller at the top for vspeedo_overlay_right's
+    ypos -5. A part that a setting changes is copied once per combination of the settings it depends on, inside a box
+    per value (f0, so no p size is a fraction of another p-sized box); runs of parts with the same settings share
+    boxes, in draw order."""
+    import itertools
+    names = [s for s, _, _ in BAR_SETTINGS]
+    combos = [dict(zip(names, vals)) for vals in itertools.product(*(v for _, v, _ in BAR_SETTINGS))]
+    default = {s: d for s, _, d in BAR_SETTINGS}
+    states = {}     # leaf path -> {combo index: state}
+    orders = {}
+    for ci, c in enumerate(combos):
+        for path, x, y, w, h, o, look in _bar_leaves(c):
+            states.setdefault(path, {})[ci] = (round(x, 3), round(y, 3), round(w, 3), round(h, 3), look)
+            orders[path] = o
+    top = max(0.0, -min(st[1] for d in states.values() for st in d.values()))
+    bw, bh = 180, 180 + top
     par = (bw, bh)
-    view = pbox("Bars", 275, 183, bw, bh, 5)
+    view = pbox("Bars", 275, 116 - top, bw, bh, 5)
 
-    def group(name, z=1):
-        return full(name, z, ProportionalToParent=1)
+    def index(c):
+        return combos.index(c)
 
-    def bar_parts(kind, start=0, y=bh - 5):
-        """Bg and fill, then the markers, caps and outline groups of one bar. kind: "h" horizontal, "v" upright
-        vertical, "c" Compact's vertical on its side, at y. start: where an L's horizontal bar's parts begin, after
-        the corner."""
-        if kind == "h":
-            x0, y0, w, h = start, bh - 5, bw - start, 5
-            img = "hspeedo_bar_preview"
-            mk = [pline(f"M{i}", mx, bh - 5, 5, 1, False, par) for i, mx in enumerate((43.7, 46.3))]
-            cp = [pline("L", 0, bh - 5, 5, 1, False, par), pline("R", bw - 1, bh - 5, 5, 1, False, par)]
-            ol = [pline("T", start, bh - 5, bw - start, 1, True, par), pline("B", 0, bh - 1, bw, 1, True, par)]
-        elif kind == "c":
-            # 1100 in the middle; the second marker is 0.67 wide, so it starts just before it (compactVertical)
-            x0, y0, w, h = 0, y, bw, 5
-            img = "vspeedo_bar_h_preview"
-            mk = [pline(f"M{i}", mx, y, 5, 1, False, par) for i, mx in enumerate((18.6, 45.17))]
-            cp = [pline("L", 0, y, 5, 1, False, par), pline("R", bw - 1, y, 5, 1, False, par)]
-            ol = [pline("T", 0, y, bw, 1, True, par), pline("B", 0, y + 4, bw, 1, True, par)]
-        else:
-            x0, y0, w, h = 0, 0, 5, bh
-            img = "vspeedo_bar_preview"
-            mk = [pline(f"M{i}", 0, bh - my - 1, 5, 1, True, par) for i, my in enumerate((23.1, 56.6))]
-            cp = [pline("T", 0, 0, 5, 1, True, par), pline("B", 0, bh - 1, 5, 1, True, par)]
-            ol = [pline("L", 0, 0, bh, 1, False, par)]
-        # the fill starts at the left even in an L, under the vertical bar (speedo_bars_base.res: hspeedo fills its
-        # f0 container, vspeedo_container is drawn above); only the background starts after the corner
-        fx, fw = (x0, w) if kind == "v" else (0, bw)
-        parts = [pfill("Bg", x0, y0, w, h, 1, BLACK_25, par), pimage("Fill", fx, y0, fw, h, 2, BAR_IMG + img, par)]
-        # Class: Soldier (SpeedoBars.svelte's bars.soldier): Soldier's materials; the horizontal bar has 1100 in the
-        # middle, like Compact's vertical bar, so one marker there (at its second marker's place); the vertical bar
-        # has no range, so no markers
-        sol = [(parts[1], "Image", BAR_IMG + img.replace("_preview", "_sol_preview"))]
-        if kind == "h":
-            sol += [(mk[0], "Visible", 0), (mk[1], "XPos", pline("M", 45.17, bh - 5, 5, 1, False, par).keys["XPos"])]
-        else:
-            sol += [(m, "Visible", 0) for m in mk]
-        demo = [(pn, key, pn.keys[key]) for pn, key, _ in sol]
-        on("barClass", lambda v, sol=sol, demo=demo: sol if v == "Soldier" else demo)
-        groups = []
-        for gname, lines in (("Markers", mk), ("Caps", cp), ("Outline", ol)):
-            g = group(gname, 3)
-            g.add(*lines)
-            groups.append(g)
-        return parts, groups
+    def place(name, st, z):
+        x, y, w, h, (kind, look) = st
+        y += top
+        if kind == "img":
+            return frac(name, "CTFImagePanel", x, y, w, h, z, par, image=look)
+        return pfill(name, x, y, w, h, z, look, par)
 
-    marks, caps, outlines = [], [], []
+    values_of = {s: v for s, v, _ in BAR_SETTINGS}
 
-    def bar(g, *args):
-        parts, (m, c, o) = bar_parts(*args)
-        g.add(*parts, m, c, o)
-        marks.append(m), caps.append(c), outlines.append(o)
-        return o
+    def cover(cis):
+        """Splits a set of combinations into boxes that don't overlap (each a set of values per setting, all their
+        combinations in the set), greedily, so each box can be shown by one chain of single-setting conditions. They
+        mustn't overlap, or a see-through part would draw twice."""
+        left, boxes = set(cis), []
+        while left:
+            c = combos[min(left)]
+            box_ = {s: [c[s]] for s in names}
+            for s in names:
+                for v in values_of[s]:
+                    if v in box_[s]:
+                        continue
+                    trial = {**box_, s: box_[s] + [v]}
+                    if all(index(dict(zip(names, vals))) in left for vals in itertools.product(*(trial[n] for n in names))):
+                        box_ = trial
+            for vals in itertools.product(*(box_[n] for n in names)):
+                left.discard(index(dict(zip(names, vals))))
+            boxes.append(tuple((s, tuple(v for v in values_of[s] if v in box_[s])) for s in names
+                               if len(box_[s]) < len(values_of[s])))
+        return boxes
 
-    def compact_split(name, z=1):
-        """Two groups under one: Upright shown without Compact, Compact with it."""
-        box, up, side = group(name, z), group("Upright"), group("Compact")
-        box.add(up, side)
-        on("barCompact", lambda val: [(up, "Visible", int(not val)), (side, "Visible", int(bool(val)))])
-        return box, up, side
-
-    hbox, h_up, h_side = compact_split("H")
-    for name, start in (("Joined", 5), ("Alone", 0)):
-        g = group(name)
-        bar(g, "h", start)
-        h_up.add(g)
-        on("barVertical", lambda val, g=g, joined=start == 5: [(g, "Visible", int(val == joined))])
-    bar(h_side, "h", 0)     # Compact: never joined
-    vbox, v_up, v_side = compact_split("V", 2)    # above the horizontal bar, whose fill runs under the corner
-    o = bar(v_up, "v")
-    # the outline's right line stops at the corner in an L, so it goes around the whole L
-    right = {k: group(f"Right_{k}") for k in ("Joined", "Alone")}
-    right["Joined"].add(pline("R", 4, 0, bh - 5, 1, False, par))
-    right["Alone"].add(pline("R", 4, 0, bh, 1, False, par))
-    o.add(*right.values())
-    on("barHorizontal", lambda val: [(right["Joined"], "Visible", int(bool(val))),
-                                     (right["Alone"], "Visible", int(not val))])
-    # Compact: 2 units above the horizontal bar, or on the bottom row without it
-    rows = {"Above": group("Above"), "Bottom": group("Bottom")}
-    bar(rows["Above"], "c", 0, bh - 12)
-    bar(rows["Bottom"], "c", 0, bh - 5)
-    v_side.add(*rows.values())
-    on("barHorizontal", lambda val: [(rows["Above"], "Visible", int(bool(val))),
-                                     (rows["Bottom"], "Visible", int(not val))])
-    view.add(vbox, hbox)
+    # Each panel's siblings (one container's images) are a layer, in the game's draw order; inside one, the order
+    # doesn't matter (they're lines and markers at different places), so their condition boxes are shared as a tree
+    layers = {}
+    for path in sorted(states, key=lambda p: orders[p]):
+        layers.setdefault(orders[path][:-1], []).append(path)
+    for r, (_, paths) in enumerate(sorted(layers.items())):
+        root = full(f"L{r}", r + 1, ProportionalToParent=1)
+        view.add(root)
+        nodes = {(): root}
+        for z, path in enumerate(paths):
+            by_state = {}
+            for ci, st in states[path].items():
+                by_state.setdefault(st, []).append(ci)
+            for st, cis in by_state.items():
+                for conds in cover(cis):
+                    for k in range(len(conds)):
+                        key_ = conds[:k + 1]
+                        if key_ not in nodes:
+                            s_, vals = conds[k]
+                            # shown while the setting has one of vals
+                            g = full(f"If_{s_}_{'_'.join(str(v).lower() for v in vals)}", ProportionalToParent=1)
+                            on(s_, lambda v, g=g, vals=vals: [(g, "Visible", int(v in vals))])
+                            nodes[conds[:k]].add(g)
+                            nodes[key_] = g
+                    nodes[conds].add(place("_".join(path), st, z + 1))
     screen.add(view)
     on_view(lambda vk: [(view, "Visible", int(vk == ("hud", "bars")))])
-    on("barHorizontal", lambda v: [(hbox, "Visible", int(v))])
-    on("barVertical", lambda v: [(vbox, "Visible", int(v))])
-    on("barMarkers", lambda v: [(p, "Visible", int(v)) for p in marks])
-    on("barBorders", lambda v: [(p, "Visible", int(v != "Disabled")) for p in caps] +
-                               [(p, "Visible", int(v == "Outlined")) for p in outlines])
     _note_nest(notes, "BarsOff", "Both speedo bars are off", ("hud", "bars"),
                [("barHorizontal", lambda v: not v), ("barVertical", lambda v: not v)])
 

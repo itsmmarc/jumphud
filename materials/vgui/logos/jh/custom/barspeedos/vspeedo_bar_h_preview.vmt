@@ -4,5 +4,5 @@
 "UnlitGeneric"
 {
     "$rotate"               "-90"	// bottom-to-top fill runs left to right
-    "$speedScale"           "0.000454545"	// 91 long with 1100 in the middle (SpeedoBars.svelte's compactVertical), so 1 / 2200 per speed
+    "$speedScale"           "0.000227272727273"	// the real Compact bar's scale (speedo/bar/vspeedo_bar_h): 1 / 4400, so 1100 is in the middle
 }

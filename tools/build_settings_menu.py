@@ -1217,9 +1217,10 @@ for f in (HUD / "cfg").rglob("*.cfg"):
     existing |= set(re.findall(r'(?m)^\s*alias\s+"?([\w.]+)"?', f.read_text(encoding="utf-8", errors="replace")))
 clash = [n for n in SA.NEW_ALIASES if n in existing]
 assert not clash, f"NEW_ALIASES already defined in cfg/: {clash}"
-preview_lines = (["", "// The preview: reload the speedo previews' materials (substring: every material under those folders), and the",
+preview_lines = (["", "// The preview: reload the speedo previews' materials (substring: every material under those folders, and the bars'",
+          "// real horizontal markers, which the preview uses and Precise moves), and the",
           "// crosshair section's blink (jh_m_anim runs after each reload; the crosshair section points it at jh_m_anim_on)",
-          'alias jh_m_speedo_reload "mat_reloadmaterial logos/jh/custom/speedos; mat_reloadmaterial logos/jh/custom/barspeedos"',
+          'alias jh_m_speedo_reload "mat_reloadmaterial logos/jh/custom/speedos; mat_reloadmaterial logos/jh/custom/barspeedos; mat_reloadmaterial speedo/bar/sweetspot_h"',
           'alias jh_m_anim ""', 'alias jh_m_anim_stop ""',
           'alias jh_m_anim_on "jh_m_anim_go; alias jh_m_anim_stop jh_m_anim_stop_on"',
           'alias jh_m_anim_stop_on "jh_m_anim_end; alias jh_m_anim_stop"',

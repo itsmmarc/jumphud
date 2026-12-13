@@ -31,7 +31,7 @@
     "$speed"                "0"
     "$speedScaled"          "0"
     "$speedMax"             "1"
-    "$speedScale"           "0.000455120"	// the real bar is 180 long and full at 3500; the preview shows its first 113 (SpeedoBars.svelte), so 180 / 3500 / 113 per speed
+    "$speedScale"           "0.000285714285714"	// the real bar's scale (vspeedo_bar_math): 1 / 3500 of its 180-unit panel
     "$center"               "[0.5 0.5]"
     "$scale"                "[1 1]"
     "$rotate"               "0"

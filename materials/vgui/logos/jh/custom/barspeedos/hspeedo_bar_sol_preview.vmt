@@ -32,7 +32,7 @@
     "$speed"                "0"
     "$speedScaled"          "0"
     "$speedMax"             "-1"
-    "$speedScale"           "-0.000454545"	// 91 long with 1100 in the middle (SpeedoBars.svelte's soldierHorizontal), so 1 / 2200 per speed
+    "$speedScale"           "-0.000227272727273"	// the real Soldier bar's scale (speedo/bar/hspeedo_bar_sol): 1 / 4400, so 1100 is in the middle and 2200 at the cap
     "$center"               "[0.5 0.5]"
     "$scale"                "[1 1]"
     "$rotate"               "0"
