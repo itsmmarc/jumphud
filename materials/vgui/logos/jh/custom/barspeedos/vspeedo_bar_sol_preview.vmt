@@ -1,0 +1,13 @@
+// The HUD Settings preview of the vertical bar with Class: Soldier: Soldier's vertical speed has no range, so it's
+// always Main, like the Soldier speedos' Vertical Speedo
+"#base"         "vspeedo_bar_preview.vmt"
+"UnlitGeneric"
+{
+    // no range: always Main
+    "$closeMin"             "99999"
+    "$closeMax"             "99999"
+    "$goodMin"              "99999"
+    "$goodMax"              "99999"
+    "$closeMinB"            "99999"
+    "$closeMaxB"            "99999"
+}

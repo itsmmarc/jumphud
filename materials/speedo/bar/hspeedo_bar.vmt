@@ -9,7 +9,7 @@
 // ==============================================================
 // COLORS
 // --------------------------------------------------------------
-"#base"                 "../colors/ranges/hspeedo_demo.vmt"
+"#base"                 "../colors/ranges/hspeedo_bar.vmt"	// its own Precise (HUD Settings), not Demoman's
 "#base"                 "../../../../cfg/jumphud/jh_color_bspeedo_h.txt"
 "#base"                 "../../../../cfg/jumphud/jh_bspeedo_dynclr_main.txt"
 "#base"                 "../../../../cfg/jumphud/jh_bspeedo_dynclr_close.txt"

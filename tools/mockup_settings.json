@@ -1,5 +1,5 @@
 {
-  "source": "jumphud-svelte 6d7df11",
+  "source": "jumphud-svelte bd91e06",
   "repo": "D:/Files/_DEV/jumphud-svelte",
   "pages": [
     {
@@ -845,6 +845,17 @@
               "title": "Speedos",
               "settings": [
                 {
+                  "type": "choice",
+                  "control": "buttons",
+                  "id": "barClass",
+                  "label": "Class",
+                  "options": [
+                    "Demoman",
+                    "Soldier"
+                  ],
+                  "default": "Demoman"
+                },
+                {
                   "type": "toggle",
                   "id": "barHorizontal",
                   "label": "Horizontal Speedo",
@@ -903,7 +914,11 @@
                   "type": "toggle",
                   "id": "barPrecise",
                   "label": "Precise Horizontal Speedo",
-                  "default": true
+                  "default": true,
+                  "shownWhen": {
+                    "id": "barClass",
+                    "value": "Demoman"
+                  }
                 },
                 {
                   "type": "speedoColor",

@@ -154,7 +154,8 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "demomanShadows": toggle("jh_speedo_d_shadows_on", "jh_speedo_d_shadows_off"),
         "heightoUnits": choices(["Height", "Velocity"], ["jh_heighto_mode_height", "jh_heighto_mode_velocity"]),
         "demomanPrecise": toggle("jh_demo_hspeedo_range_precise", "jh_demo_hspeedo_range_def"),
-        "barPrecise": toggle("jh_bspeedo_precise_on", "jh_bspeedo_precise_off"),      # NEW
+        "barPrecise": toggle("jh_bspeedo_precise_on", "jh_bspeedo_precise_off"),
+        "barClass": choices(["Demoman", "Soldier"], ["jh_bspeedo_class_demo", "jh_bspeedo_class_sol"]),
         "barHorizontal": toggle("jh_bspeedo_h_visible", "jh_bspeedo_h_invisible"),
         "barVertical": toggle("jh_bspeedo_v_visible", "jh_bspeedo_v_invisible"),
         "barCompact": toggle("jh_bspeedo_compact_on", "jh_bspeedo_compact_off"),
@@ -204,8 +205,6 @@ NEW_ALIASES = {
     "jh_tools_default": "jh_toolsblack_default; jh_toolswhite_default",
     "jh_tools_tile": "jh_toolsblack_tile; jh_toolswhite_tile",
     "jh_xhair_edge_none": "jh_xhair_edge_clear",
-    "jh_bspeedo_precise_on": "new:jh_bspeedo_precise:on",
-    "jh_bspeedo_precise_off": "clear:jh_bspeedo_precise",
     # Rainbow logs $enableRainbow 1 into the speedo's own file, #based by its HUD material (materials/speedo/*/main.vmt,
     # bar/*speedo_bar.vmt) and by the menu's preview
     **{f"jh_rainbow_{k}": f"rainbow:jh_rainbow_{k}" for k in

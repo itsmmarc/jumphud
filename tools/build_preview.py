@@ -607,6 +607,16 @@ def _bars(screen, notes):
         # f0 container, vspeedo_container is drawn above); only the background starts after the corner
         fx, fw = (x0, w) if kind == "v" else (0, bw)
         parts = [pfill("Bg", x0, y0, w, h, 1, BLACK_25, par), pimage("Fill", fx, y0, fw, h, 2, BAR_IMG + img, par)]
+        # Class: Soldier (SpeedoBars.svelte's bars.soldier): Soldier's materials; the horizontal bar has 1100 in the
+        # middle, like Compact's vertical bar, so one marker there (at its second marker's place); the vertical bar
+        # has no range, so no markers
+        sol = [(parts[1], "Image", BAR_IMG + img.replace("_preview", "_sol_preview"))]
+        if kind == "h":
+            sol += [(mk[0], "Visible", 0), (mk[1], "XPos", pline("M", 45.17, bh - 5, 5, 1, False, par).keys["XPos"])]
+        else:
+            sol += [(m, "Visible", 0) for m in mk]
+        demo = [(pn, key, pn.keys[key]) for pn, key, _ in sol]
+        on("barClass", lambda v, sol=sol, demo=demo: sol if v == "Soldier" else demo)
         groups = []
         for gname, lines in (("Markers", mk), ("Caps", cp), ("Outline", ol)):
             g = group(gname, 3)

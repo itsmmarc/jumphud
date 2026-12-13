@@ -10,7 +10,7 @@
 // ==============================================================
 // COLORS
 // --------------------------------------------------------------
-"#base"         "../../../../../speedo/colors/ranges/hspeedo_demo.vmt"
+"#base"         "../../../../../speedo/colors/ranges/hspeedo_bar.vmt"	// the bars' own Precise
 "#base"         "../../../../../../../../cfg/jumphud/jh_color_bspeedo_h.txt"
 "#base"         "../../../../../../../../cfg/jumphud/jh_bspeedo_dynclr_main.txt"
 "#base"         "../../../../../../../../cfg/jumphud/jh_bspeedo_dynclr_close.txt"

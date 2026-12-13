@@ -1,0 +1,12 @@
+// vspeedo_bar_h_preview with Class: Soldier (no range: always Main)
+"#base"         "vspeedo_bar_h_preview.vmt"
+"UnlitGeneric"
+{
+    // no range: always Main
+    "$closeMin"             "99999"
+    "$closeMax"             "99999"
+    "$goodMin"              "99999"
+    "$goodMax"              "99999"
+    "$closeMinB"            "99999"
+    "$closeMaxB"            "99999"
+}

@@ -1,3 +1,5 @@
+// Demoman's horizontal speedo ranges: jh_hspeedo_demo_range.txt (Precise Horizontal Speedo) is empty for Precise, the
+// default, or #bases hspeedo_demo_base.vmt for the standard range (jh_demo_hspeedo_range_def)
 #base ../../../../../../../../cfg/jumphud/jh_hspeedo_demo_range.txt
-#base hspeedo_demo_base.vmt
+#base hspeedo_demo_precise.vmt
 "UnlitGeneric" {}

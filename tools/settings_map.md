@@ -89,8 +89,9 @@ The Spraypaint section's bind list (`SprayBinds`) and the Spray Binds section (`
 | soldierHeightoMode + Color | Dynamic, Rainbow, Static colour | `jh_color_heighto_{dynamic\|<color>}` | `jh_color_heighto.txt` | Linux. **NEW**: Rainbow |
 | {owner}{Main,Close,Good} | colours | `jh_speedo_{s\|d}_dynclr_{main\|cl\|good}_<color>`, `jh_bspeedo_dynclr_*` | `jh_*_dynclr_{main\|close\|good}.txt` | Linux |
 | heighto{Main,Double,Triple,Max} | colours | `jh_heighto_dynclr_{main\|dbl\|trpl\|max}_<color>` | `jh_heighto_dynclr_*.txt` | Linux |
-| demomanPrecise | toggle | `jh_demo_hspeedo_range_{precise\|def}` | `jh_hspeedo_demo_range.txt` | |
-| barPrecise | toggle | | | **NEW** |
+| demomanPrecise | toggle | `jh_demo_hspeedo_range_{precise\|def}` | `jh_hspeedo_demo_range.txt` | `#base`d by `ranges/hspeedo_demo.vmt`. Empty is Precise (the default, also what reset sets); `_def` logs `hspeedo_demo_base.vmt`. Only Demoman's speedos: the bars have their own |
+| barPrecise | toggle | `jh_bspeedo_precise_{on\|off}` | `jh_bspeedo_range.txt` | `#base`d by `ranges/hspeedo_bar.vmt` (the horizontal bar and its `sweetspot_h_*` markers). Empty is Precise; off logs `hspeedo_demo_base.vmt`. Hidden while Class is Soldier (the mockup's `shownWhen`, `hide_row` in the builder) |
+| barClass | Demoman, Soldier | `jh_bspeedo_class_{demo\|sol}` | `jh_bspeedo_class.txt`, `jh_bspeedo_class_v.txt` | Soldier: `speedo_b/speedo_bars_soldier.res` (the horizontal fill is `speedo/bar/hspeedo_bar_sol`: Soldier's ranges, 1 / 4400 so 1100 is in the middle; one marker, `sweetspot_v_h_1`; no vertical markers) and `ranges/none.vmt` for `vspeedo_bar.vmt` (always Main, Compact's sideways bar too) |
 | barHorizontal / barVertical | toggle | `jh_bspeedo_{h\|v}_{visible\|invisible}` | `jh_bspeedo_{h\|v}_visibility.txt` | |
 | barCompact | toggle | `jh_bspeedo_compact_{on\|off}` | `jh_bspeedo_compact.txt` | `#base`s `speedo_b/speedo_bars_compact.res` (after the visibility files: `speedo_bars_h_off.res` moves the sideways bar to the bottom row). The fill is `speedo/bar/vspeedo_bar_h` (`vspeedo_bar` with `$rotate -90`, 1/4400 per speed: 1100 in the middle, 2200 at the right cap); the markers are `sweetspot_v_h_*`, the caps and outline reuse the horizontal bar's. |
 | barTransparent | toggle | `jh_bspeedo_trans_{on\|opaque}` | `jh_barspeedo_transparency.txt` | Linux |

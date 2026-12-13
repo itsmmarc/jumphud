@@ -1,6 +1,9 @@
 // MOVE NUMBER SPEEDOS TO LEFT OF VERTICAL SPEEDOBAR TO AVOID OVERLAPPING HORIZONTAL BAR
 #base speedo_numbers_centerleft.res
 
+// CLASS (HUD Settings): Soldier's horizontal bar and markers
+#base "../../../cfg/jumphud/jh_bspeedo_class.txt"
+
 // SWEETSPOTS
 #base "../../../cfg/jumphud/jh_barspeedo_sweetspots.txt"
 

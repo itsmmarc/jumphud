@@ -451,6 +451,9 @@ SPEEDO_NOTES = {
         ("Horizontal", [("850-900", GOOD)], "Uncharged horizontal airpogo range"),
         ("Vertical", [("1100", GOOD)], AIRPOGO_V),
         ("", [("450", None)], "Downair timing")])],
+    # the bars with Class: Soldier (SpeedoInfo.svelte's soldierBars)
+    "bars_soldier": [("Sweetspots", "u/s", [
+        ("Horizontal", [("1100", GOOD)], "Rocket projectile speed")])],
 }
 # (page, or None for any page; section) -> the panel jh_m_view shows while that section is open
 section_notes = {(None, "jump"): notes_panel("Notes_jump", lambda c, y: info_notes(c, [
@@ -458,8 +461,26 @@ section_notes = {(None, "jump"): notes_panel("Notes_jump", lambda c, y: info_not
                        "your inputs to be displayed."]),
     ("Pipe Timer", ["Attack must be bound to +jh_attack, and weapon slots to jh_slot1-3 so the bar activates when "
                     "holding your grenade launcher."])], y))}
+
+
+def class_notes(c, y):
+    """The bars' notes follow their Class: a box for each, which the Class's log swaps (CLASS_NOTES)."""
+    tall = 0
+    for name, key in (("Demoman", "bars"), ("Soldier", "bars_soldier")):
+        b = box(name, 0, 0, PREVIEW_W, 0, 1, visible=name == "Demoman")
+        b.keys["Tall"] = speedo_info(b, SPEEDO_NOTES[key], y)
+        c.add(b)
+        tall = max(tall, b.keys["Tall"])
+    return tall
+
+
 for sid, blocks in SPEEDO_NOTES.items():
-    section_notes[("speedos", sid)] = notes_panel(f"Notes_{sid}", lambda c, y, b=blocks: speedo_info(c, b, y))
+    if sid == "bars_soldier":
+        continue
+    fill_ = class_notes if sid == "bars" else (lambda c, y, b=blocks: speedo_info(c, b, y))
+    section_notes[("speedos", sid)] = notes_panel(f"Notes_{sid}", fill_)
+_bars_notes = child(section_notes[("speedos", "bars")], "Content")
+CLASS_NOTES = {"Soldier": [(child(_bars_notes, "Demoman"), "Visible", 0), (child(_bars_notes, "Soldier"), "Visible", 1)]}
 shader_notes = box("Notes_shaders", 0, 0, PREVIEW_W, "f0", 1, visible=False)
 mirror_note = box("MirrorWorld", 0, 0, PREVIEW_W, "f0", 1, visible=False)
 info_notes(mirror_note, [("Mirror World", [
@@ -599,7 +620,53 @@ def shared_color(sid, s, w, y):
     color_lines.extend(chain(f"jh_m_{short(sid)}_b", binds))
     c.keys["Command"] = (f"engine jh_m_{short(sid)}_b; {open_alias}; jh_m_c{k}s_{default[:4].lower()}; "
                          f"exec jumphud/{word}.txt; {RELOAD}")
+    # for a shownWhen row above it: where the picker goes and what opens it, so a copy can open higher (hide_row)
+    color_opens[sid] = dict(pop=pop, x=ox + x + SWATCH_W - bw, y=oy + y + 22, w=bw, h=bh, opened=opened, click=c,
+                            alias=open_alias)
     return row, ROW
+
+
+color_opens = {}     # colour setting id -> its picker's place and its row's click (shared_color)
+
+
+def hide_row(s, row, ry, rh, body, cont, later, content, content_h, top, bh):
+    """The mockup's shownWhen: the row only shows while another setting has a value. Every other value's log hides it
+    and moves what's under it up by its height: the rest of the section's body, the section's and body's heights, the
+    sections after it and the Content's end. A colour row under it gets a copy of its click that opens its picker that
+    much higher (a logged value can't hold a command, which has spaces), and the log swaps the clicks. Returns the
+    log's changes."""
+    ch = [(row, "Visible", 0)]
+    for c in body.children:
+        cy = c.keys.get("YPos")
+        if isinstance(cy, int) and cy >= ry + rh:
+            ch.append((c, "YPos", cy - rh))
+        elif c.name in ("Backdrop", "SinkLeft"):
+            ch.append((c, "Tall", bh - rh))
+        if isinstance(cy, int) and cy >= ry + rh and c.name in color_opens:
+            o = color_opens[c.name]
+            saved = menu.section, menu.content_h
+            menu.section = (top, top + SECTION + bh - rh)
+            menu.content_h = max(content_h - rh, LIST_H)
+            alias = menu.place(o["pop"], menu.alias("opens", c.name), o["x"], o["y"] - rh, o["w"], o["h"], o["opened"])
+            menu.section, menu.content_h = saved
+            old = o["click"]
+            new = Panel(old.name + "_S", old.keys["ControlName"], visible=False)
+            new.keys.update({k: v for k, v in old.keys.items() if k not in ("FieldName", "Visible")})
+            new.keys["Command"] = old.keys["Command"].replace(o["alias"] + ";", alias + ";")
+            assert new.keys["Command"] != old.keys["Command"], c.name
+            for sub in old.children:
+                new.add(Panel(sub.name, sub.keys["ControlName"], **{k: v for k, v in sub.keys.items()
+                                                                    if k not in ("ControlName", "FieldName")}))
+            old.parent.add(new)
+            ch += [(old, "Visible", 0), (new, "Visible", 1)]
+        elif isinstance(cy, int) and cy >= ry + rh:
+            # other popovers (lists, glyphs, sprays) would need the same copy
+            kind = SETTINGS.get(c.name, {}).get("control")
+            assert kind not in ("dropdown", "fonts", "glyphs", "sprays"), f"{s['id']} hides a row above {c.name}'s popover"
+    ch += [(body, "Tall", bh - rh), (cont, "Tall", SECTION + bh - rh)]
+    ch += [(sec_box, "YPos", sec_box.keys["YPos"] - rh) for sec_box in later]
+    ch += [(content, "Tall", max(content_h - rh, LIST_H)), (child(content, "Drop"), "YPos", content_h - rh)]
+    return ch
 
 
 def build_row(sid, s, w, y, broken):
@@ -914,6 +981,7 @@ def section_header(sec, k, top, body_h=None):
 lists = {}          # (page id, open section id or None) -> its scroll panel
 sections = {}       # (page id, section id) -> the open section's parts
 openers, closers = [], []
+shown_when = []     # (the mockup's shownWhen, what hiding its row changes)
 for page in DATA["pages"]:
     pid = page["id"]
     secs = page["sections"]
@@ -934,12 +1002,15 @@ for page in DATA["pages"]:
                       dim=C_POPOVER_DIM)
         panel.add(catch)
         menu.page, menu.page_catch, menu.content_h = panel, catch, max(content_h, LIST_H)
+        later = []
         for j, other in enumerate(secs):
             if j == k:
                 continue
             cont, c = section_header(other, j, j * SECTION + (bh if j > k else 0))
             panel.add(cont)
             openers.append((c, pid, other["id"]))
+            if j > k:
+                later.append(cont)
         top = k * SECTION
         cont, c = section_header(sec, k, top, bh)
         closers.append((c, pid))
@@ -952,6 +1023,7 @@ for page in DATA["pages"]:
         menu.origin = (0, top + SECTION)
         menu.section = (top, top + SECTION + bh)
         y = 0
+        conditional = []
         for g in sec["groups"]:
             if g.get("title"):
                 group_heading(body, y, LIST_W, g["title"], g.get("tags"))
@@ -963,6 +1035,8 @@ for page in DATA["pages"]:
                 broken = bool(sec.get("brokenOnLinux") or g.get("brokenOnLinux") or s.get("brokenOnLinux"))
                 row, h = build_row(s["id"], s, LIST_W, y, broken)
                 body.add(row)
+                if s.get("shownWhen"):
+                    conditional.append((s, row, y, h))
                 y += h
             if g.get("info"):
                 info, h = INFO[g["info"]](y)
@@ -970,6 +1044,10 @@ for page in DATA["pages"]:
                 y += h
         assert y + 4 == bh, (sec["id"], y + 4, bh)
         cont.add(body)
+        # one per section: two would move the same panels, by different amounts
+        assert len(conditional) <= 1, f"{sec['id']}: more than one shownWhen row"
+        for s, row, ry, rh in conditional:
+            shown_when.append((s["shownWhen"], hide_row(s, row, ry, rh, body, cont, later, panel, content_h, top, bh)))
         if sec.get("hasPreset"):
             # SectionAccordion.svelte: a Reset beside the arrow, only while open
             menu.origin = (0, top)
@@ -1071,6 +1149,15 @@ for sid, by_value in preview.rules.items():
             continue
         assert log_owner[alias].values[alias], f"preview: {sid} {value!r} is the default, but changes the preview"
         log_owner[alias].values[alias].extend(changes)
+
+for v, changes in CLASS_NOTES.items():
+    log_owner[PICKS[("barClass", v)]].values[PICKS[("barClass", v)]].extend(changes)
+# shownWhen rows: every other value of the setting they follow hides them (hide_row)
+for cond, changes in shown_when:
+    assert SETTINGS[cond["id"]]["default"] == cond["value"], f"{cond}: a row hidden by default isn't built yet"
+    for v in SETTINGS[cond["id"]]["options"]:
+        if v != cond["value"]:
+            log_owner[PICKS[(cond["id"], v)]].values[PICKS[(cond["id"], v)]].extend(changes)
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Reset All and section Resets

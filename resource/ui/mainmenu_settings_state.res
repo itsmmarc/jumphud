@@ -53,6 +53,7 @@
 "#base"         "../../../../cfg/jumphud/jh_m_demomanmain.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_demomanclose.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_demomangood.txt"
+"#base"         "../../../../cfg/jumphud/jh_m_barclass.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_barhorizontal.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_barvertical.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_barcompact.txt"

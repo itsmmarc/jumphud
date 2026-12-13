@@ -149,6 +149,12 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
   the grid. So the list is 298 wide, not 304.
 - **Group intro and info.** A group's `intro` is a wrapped label above its settings. Its `info` (`sprayBinds`,
   `tempusSprayBinds`) is a block after them (`INFO` in the builder). A section can have only info (Spray Binds).
+- **Rows shown only for one value** (the mockup's `shownWhen`, `hide_row`): every other value of the setting they
+  follow logs the row's `Visible 0` and moves everything under it up by its height (the rest of the body, the
+  section's, body's and grid's heights, the sections after it, the Content's end and its `Drop`). A colour row under it
+  gets a hidden copy of its click (`Click_S`) whose command opens its picker that much higher (`jh_m_opens_<id>`), and
+  the log swaps the two, since a logged value can't hold a command. One per section, shown by default, and only colour
+  popovers under it so far: the builder stops otherwise. Speedo Bars' Precise follows Class (Demoman).
 - **Speedo swatches** show their owner's dynamic colours: each dynamic colour's file also recolours those stripes.
 - **Reset All** runs `jh_customization_reset`, then every setting's default command (except the mockup's `noReset`: TF2's own cvars and crosshair, which are the player's config), then clears every
   `jh_m_*` file and runs `jh_reloadkeymaterials`, so the speedos (real and preview) drop the old colours and font. A
@@ -192,6 +198,9 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
   so its materials' `$speedScale` is 180 / 3500 / length. The horizontal fill always starts at the box's left edge,
   as the real one does, and runs under the vertical bar (drawn above it). Apply Changes (`cfg/jh_reloadkeymaterials.cfg`) reloads
   both preview folders by substring, shadows and still copies included.
+- **Bars Class** (SpeedoBars.svelte, mockup bd91e06): Soldier swaps the fills to `*_sol_preview` (the horizontal bar
+  with Soldier's ranges and 1100 in the middle, full at 2200; the vertical ones with no range, always Main), keeps one
+  horizontal marker at 1100 and hides the vertical markers. The Bars notes have a box per class, swapped by the same log.
 - **The input display** is read from the real `resource/ui/skeys_base.res` at build time (`_skeys_keys`): the keys'
   positions, sizes, rounded corners, arrow images and labels, so it changes with the HUD's own layout.
 - **Spraypaint strokes** are a circle texture at each end and a fill between, all sized from the stroke's height:
