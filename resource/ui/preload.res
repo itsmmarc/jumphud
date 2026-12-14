@@ -1,3 +1,10 @@
+// Preloads the HUD's own VMTs that sit outside materials/vgui/logos/ and vgui/replay/thumbnails/. On sv_pure servers
+// (Valve casual) such a VMT only works if it was loaded before joining; loaded for the first time on the server, it
+// draws as the missing texture (tested 2026-12-14 with a grid of test materials). A panel that exists from startup
+// (hudlayout) counts as loaded, so this lists what can first load later: options that swap speedos and bars in
+// (every variant), and panels that don't load their images before joining (the scoreboard's map time).
+// Not here: VMTs in exempt folders (they always load), and VMTs whose own VTF is outside them (sv_pure blocks the VTF
+// whatever loads it, so a preload can't help). Stock icons the HUD overrides are in ../dev/texture_preload.res.
 "Resource/UI/MainMenuOverride.res"
 {
     "JumpHUDPreloadPanel"
@@ -523,6 +530,15 @@
                 "enabled"               "1"
                 "image"                 "../speedo/bar/hspeedo_bar"
             }
+            "hspeedo_bar_sol"     // the soldier speedo bars option (speedo_b/speedo_bars_soldier.res)
+            {
+                "ControlName"           "ImagePanel"
+                "fieldName"             "hspeedo_bar_sol"
+                "xpos"                  "9999"
+                "visible"               "1"
+                "enabled"               "1"
+                "image"                 "../speedo/bar/hspeedo_bar_sol"
+            }
             "hspeedo_sweetspot_1"
             {
                 "ControlName"           "ImagePanel"
@@ -540,94 +556,6 @@
                 "visible"               "1"
                 "enabled"               "1"
                 "image"                 "../speedo/bar/sweetspot_h_2"
-            }
-        }
-        "Skeys"
-        {
-            "ControlName"           "EditablePanel"
-            "fieldName"             "Skeys"
-            "xpos"                  "0"
-            "ypos"                  "0"
-            "zpos"                  "0"
-            "wide"                  "0"
-            "tall"                  "0"
-            "visible"               "1"
-            "enabled"               "1"
-            "Up"
-            {
-                "ControlName"           "ImagePanel"
-                "fieldName"             "Up"
-                "xpos"                  "9999"
-                "visible"               "1"
-                "enabled"               "1"
-                "Image"                 "logos/jh/skeys/arrow_up"
-            }
-            "Down"
-            {
-                "ControlName"           "ImagePanel"
-                "fieldName"             "Down"
-                "xpos"                  "9999"
-                "visible"               "1"
-                "enabled"               "1"
-                "Image"                 "logos/jh/skeys/arrow_down"
-            }
-            "Left"
-            {
-                "ControlName"           "ImagePanel"
-                "fieldName"             "Left"
-                "xpos"                  "9999"
-                "visible"               "1"
-                "enabled"               "1"
-                "Image"                 "logos/jh/skeys/arrow_left"
-            }
-            "Right"
-            {
-                "ControlName"           "ImagePanel"
-                "fieldName"             "Right"
-                "xpos"                  "9999"
-                "visible"               "1"
-                "enabled"               "1"
-                "Image"                 "logos/jh/skeys/arrow_right"
-            }
-        }
-
-        "CustomizationMenuPL"
-        {
-            "ControlName"           "EditablePanel"
-            "fieldName"             "CustomizationMenuPL"
-            "xpos"                  "0"
-            "ypos"                  "0"
-            "zpos"                  "0"
-            "wide"                  "0"
-            "tall"                  "0"
-            "visible"               "1"
-            "enabled"               "1"
-            "SpraypaintPL"
-            {
-                "ControlName"           "ImagePanel"
-                "fieldName"             "SpraypaintPL"
-                "xpos"                  "9999"
-                "visible"               "1"
-                "enabled"               "1"
-                "image"                 "../sprays/spraypaint"
-            }
-            "SpraypaintPreviewPL"
-            {
-                "ControlName"           "ImagePanel"
-                "fieldName"             "SpraypaintPreviewPL"
-                "xpos"                  "9999"
-                "visible"               "1"
-                "enabled"               "1"
-                "image"                 "logos/jh/custom/sprays/spraypaint_preview"
-            }
-            "VSpeedoBarPL"
-            {
-                "ControlName"           "ImagePanel"
-                "fieldName"             "VSpeedoBarPL"
-                "xpos"                  "9999"
-                "visible"               "1"
-                "enabled"               "1"
-                "image"			    	"logos/jh/custom/barspeedos/vspeedo_bar_preview"
             }
         }
     }
