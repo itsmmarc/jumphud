@@ -1,5 +1,5 @@
 {
-  "source": "jumphud-svelte bd91e06",
+  "source": "jumphud-svelte 5a5c5fd",
   "repo": "D:/Files/_DEV/jumphud-svelte",
   "pages": [
     {
@@ -212,6 +212,12 @@
                   "id": "playerModel",
                   "label": "Show Player Model",
                   "default": true
+                },
+                {
+                  "type": "toggle",
+                  "id": "consoleLog",
+                  "label": "Write console logs to tf/console.log",
+                  "default": false
                 }
               ]
             },

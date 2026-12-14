@@ -113,6 +113,7 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "scoreboardPing": cvar("tf_scoreboard_ping_as_text"),
         "closedCaptions": cvar("closecaption"),
         "playerModel": cvar("cl_hud_playerclass_use_playermodel"),
+        "consoleLog": toggle("jh_conlog_on", "jh_conlog_off"),
         "windowResolution": {r: f"jh_resolution_{r[:-1]}" for r in
                              ["2160p", "1440p", "1200p", "1080p", "1024p", "900p", "768p", "720p", "664p", "600p"]},
         # ------------------------------------------------------------------ World

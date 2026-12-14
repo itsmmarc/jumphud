@@ -36,6 +36,7 @@ Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte
 | scoreboardPing | toggle | Cvar `tf_scoreboard_ping_as_text` | | |
 | closedCaptions | toggle | Cvar `closecaption` | | |
 | playerModel | toggle | Cvar `cl_hud_playerclass_use_playermodel` | | |
+| consoleLog | toggle | `jh_conlog_{on\|off}` | `jh_conlog_state.txt` | Off by default. Points `console_unlog` (`cfg/jh_aliases.cfg`), which every logging alias ends with, at `con_logfile console.log` or at `exec jh_console_nolog` (`con_logfile ""`, a file since quotes can't nest in an alias). Startup restores it through `jh_state.cfg`. |
 | windowResolution | 2160p … 600p | `jh_resolution_{2160\|...\|600}` | `jh_frameborder.txt`, `jh_inventorybg.txt` | Restart (window borders; the inventory background applies on reload). Sets two fixes. Window borders: `#base resource/ui/custom/frameborder/<h>.res` (1080p and below share 1080.res; empty = the plain top in sourcescheme_base.res). Inventory background: `LoadoutCustomBackground` YPos for the height (empty = -38, 1080p's), #base'd by inventorybackground.res. The first-run prompt sets it too. |
 
 ## World page
