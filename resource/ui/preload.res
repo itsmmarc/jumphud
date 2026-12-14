@@ -203,6 +203,36 @@
                 "image"                 "../speedo/heighto/s_r"
             }
         }
+        "MapTime"     // the scoreboard's map time (scoreboard_base.res); it has no shadows, so no s_l/s_r
+        {
+            "ControlName"           "EditablePanel"
+            "fieldName"             "MapTime"
+            "xpos"                  "0"
+            "ypos"                  "0"
+            "zpos"                  "0"
+            "wide"                  "0"
+            "tall"                  "0"
+            "visible"               "1"
+            "enabled"               "1"
+            "d_l"
+            {
+                "ControlName"           "ImagePanel"
+                "fieldName"             "d_l"
+                "xpos"                  "9999"
+                "visible"               "1"
+                "enabled"               "1"
+                "image"                 "../speedo/time/d_l"
+            }
+            "d_r"
+            {
+                "ControlName"           "ImagePanel"
+                "fieldName"             "d_r"
+                "xpos"                  "9999"
+                "visible"               "1"
+                "enabled"               "1"
+                "image"                 "../speedo/time/d_r"
+            }
+        }
         "Hspeedo_Demo"
         {
             "ControlName"           "EditablePanel"
