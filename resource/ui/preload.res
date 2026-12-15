@@ -3,8 +3,10 @@
 // draws as the missing texture (tested 2026-12-14 with a grid of test materials). A panel that exists from startup
 // (hudlayout) counts as loaded, so this lists what can first load later: options that swap speedos and bars in
 // (every variant), and panels that don't load their images before joining (the scoreboard's map time).
-// Not here: VMTs in exempt folders (they always load), and VMTs whose own VTF is outside them (sv_pure blocks the VTF
-// whatever loads it, so a preload can't help). Stock icons the HUD overrides are in ../dev/texture_preload.res.
+// Also the HUD Settings menu's spray thumbnails whose textures are the HUD's own VTFs in materials/ (concrete, golly,
+// GooseGang): the menu needs them preloaded (user-tested). Concrete's FB and WH thumbnails share its texture.
+// Not here: other VMTs in exempt folders (they always load). Stock icons the HUD overrides are in
+// ../dev/texture_preload.res.
 "Resource/UI/MainMenuOverride.res"
 {
     "JumpHUDPreloadPanel"
@@ -556,6 +558,45 @@
                 "visible"               "1"
                 "enabled"               "1"
                 "image"                 "../speedo/bar/sweetspot_h_2"
+            }
+        }
+        "SprayPreviews"     // the HUD Settings menu's spray thumbnails (hudsettings/sprays_*.res)
+        {
+            "ControlName"           "EditablePanel"
+            "fieldName"             "SprayPreviews"
+            "xpos"                  "0"
+            "ypos"                  "0"
+            "zpos"                  "0"
+            "wide"                  "0"
+            "tall"                  "0"
+            "visible"               "1"
+            "enabled"               "1"
+            "concrete"
+            {
+                "ControlName"           "ImagePanel"
+                "fieldName"             "concrete"
+                "xpos"                  "9999"
+                "visible"               "1"
+                "enabled"               "1"
+                "image"                 "logos/jh/settings/sprays/concrete"
+            }
+            "golly"
+            {
+                "ControlName"           "ImagePanel"
+                "fieldName"             "golly"
+                "xpos"                  "9999"
+                "visible"               "1"
+                "enabled"               "1"
+                "image"                 "logos/jh/settings/sprays/golly"
+            }
+            "goosegang"
+            {
+                "ControlName"           "ImagePanel"
+                "fieldName"             "goosegang"
+                "xpos"                  "9999"
+                "visible"               "1"
+                "enabled"               "1"
+                "image"                 "logos/jh/settings/sprays/goosegang"
             }
         }
     }
