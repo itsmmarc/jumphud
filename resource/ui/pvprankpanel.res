@@ -150,8 +150,6 @@
 					"loop"							"0"
 				}
 			}
-
-			"PaintBackground"						"1"
 		}
 		"MedalButton"
 		{

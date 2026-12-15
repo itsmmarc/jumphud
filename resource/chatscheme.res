@@ -108,7 +108,6 @@
         "FrameSystemButton.Icon"                                ""
         "FrameSystemButton.DisabledIcon"                        ""
         "FrameTitleBar.Font"                                    "UiBold"
-        "FrameTitleBar.Font"                                    "DefaultLarge"
         "FrameTitleBar.TextColor"                               "White"
         "FrameTitleBar.BgColor"                                 "Blank"
         "FrameTitleBar.DisabledTextColor"                       "255 255 255 192"

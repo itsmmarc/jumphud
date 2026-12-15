@@ -3352,7 +3352,6 @@
             "1"
             {
                 "name"              "OCR A Extended"
-                "name"              "coolvetica_rg_bold"
                 "Tall"              "10"
                 "weight"            "400"
                 "yres"              "480 599"
@@ -3362,7 +3361,6 @@
             "2"
             {
                 "name"              "OCR A Extended"
-                "name"              "coolvetica_rg_bold"
                 "Tall"              "14"
                 "weight"            "400"
                 "additive"          "0"
@@ -3372,7 +3370,6 @@
             "3"
             {
                 "name"              "OCR A Extended"
-                "name"              "coolvetica_rg_bold"
                 "Tall"              "18"
                 "weight"            "400"
                 "additive"          "0"
@@ -3385,7 +3382,6 @@
             "1"
             {
                 "name"              "OCR A Extended"
-                "name"              "coolvetica_rg_bold"
                 "Tall"              "10"
                 "weight"            "800"
                 "yres"              "480 599"
@@ -3395,7 +3391,6 @@
             "2"
             {
                 "name"              "OCR A Extended"
-                "name"              "coolvetica_rg_bold"
                 "Tall"              "14"
                 "weight"            "800"
                 "additive"          "0"
@@ -3405,7 +3400,6 @@
             "3"
             {
                 "name"              "OCR A Extended"
-                "name"              "coolvetica_rg_bold"
                 "Tall"              "18"
                 "weight"            "800"
                 "additive"          "0"
@@ -3418,7 +3412,6 @@
             "1"
             {
                 "name"              "OCR A Extended"
-                "name"              "coolvetica_rg_bold"
                 "Tall"              "16"
                 "weight"            "400"
                 "additive"          "0"

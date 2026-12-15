@@ -35,7 +35,6 @@
 		"Visible"									"0"
 		"ProportionalToParent"						"1"
 		"Command"									"nav_to"
-		"LabelText"									">"
 		"RoundedCorners"							"0"
 
 		"TextAlignment"								"center"

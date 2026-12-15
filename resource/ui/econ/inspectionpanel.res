@@ -623,7 +623,7 @@
             "PaintBorder"                       "0"
             "DefaultFGColor_Override"           "White"
             "ArmedFGColor_Override"             "White"
-            "DepressedBGColor_Override"         "White"
+            "DepressedFGColor_Override"         "White"
             "DefaultBGColor_Override"           "Button_Green"
             "ArmedBGColor_Override"             "Button_Green_Hover"
             "DepressedBGColor_Override"         "Button_Green_Hover"

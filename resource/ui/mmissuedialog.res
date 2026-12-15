@@ -85,7 +85,6 @@
 		"Enabled"									"1"
 		"proportionalToParent"						"1"
 		"LabelText"									"%url%"
-		"TextAlignment"								"west"
 		"URLText"									"https://"
 		"Font"										"HudFontSmallest"
 		"FGColor"									"HUDBlueTeamSolid"

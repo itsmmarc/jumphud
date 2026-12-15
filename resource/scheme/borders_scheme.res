@@ -604,11 +604,6 @@
 			"Top"		{ "1" { "color" "SaleGreen" } }
 			"Bottom"	{ "1" { "color" "SaleGreen" } }
 		}
-		"SalePriceBorder"
-		{
-			"Left"		{ "1" { "color" "Background_Main" } }
-			"Right"		{ "1" { "color" "Background_Main" } }
-		}
 		"CrosshatchedBackground"
 		{
 			"Image" "White" "color" "Background_Main" "bordertype" "scalable_image"

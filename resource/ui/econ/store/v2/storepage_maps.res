@@ -32,10 +32,6 @@
 	{
 		"Visible"									"0"
 	}
-	"ClassFilterLabel"
-	{
-		"Visible"									"0"
-	}
 	"NameFilterLabel"
 	{
 		"Visible"									"0"
