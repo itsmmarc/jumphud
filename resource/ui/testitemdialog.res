@@ -1,5 +1,3 @@
-#base "../dev/reload_scheme.res"
-
 "Resource/UI/TestItemDialog.res"
 {
 	"TestItemDialog"

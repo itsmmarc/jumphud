@@ -1,5 +1,3 @@
-#base "../../../../dev/reload_scheme.res"
-
 "Resource/UI/Econ/Store/V2/StoreViewCartPanel.res"
 {
 	"store_viewcart_panel"

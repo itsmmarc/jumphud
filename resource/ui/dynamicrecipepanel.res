@@ -1,5 +1,3 @@
-#base "../dev/reload_scheme.res"
-
 "Resource/UI/DynamicRecipePanel.res"
 {
 	"Dynamic_Recipe_Panel"

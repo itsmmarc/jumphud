@@ -1,5 +1,3 @@
-#base "../dev/reload_scheme.res"
-
 "Resource/SteamWorkshopItem.res"
 {
 	"SteamWorkshopItem"

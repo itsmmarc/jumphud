@@ -1,4 +1,3 @@
-#base "../dev/reload_scheme.res"
 #base "inventorybackground.res"
 
 "Resource/UI/CharInfoArmorySubPanel.res"
