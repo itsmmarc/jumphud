@@ -120,6 +120,6 @@ The Spraypaint section's bind list (`SprayBinds`) and the Spray Binds section (`
 
 | Mockup feature | HUD | Notes |
 | --- | --- | --- |
-| Reset All | `jh_customization_reset` | It doesn't reset every setting. Add the missing ones. **Existing bug**: `jh_ammo_reset` calls `jh_ammo_enable`, which doesn't exist. It should be `jh_ammo_minimal`. |
+| Reset All | `jh_customization_reset` | Covers every alias-based setting (checked 2026-12-16) except consoleLog, which it leaves alone. Cvar settings are not reset. |
 | Apply Changes | `jh_reloadkeymaterials` + `hud_reloadscheme` | Plus a new *pending* log file. |
 | Old menu state | `jh_custom_*`, `jh_font_*_sel_*`, `jh_slotN_*_select_menu_*`, `jh_custom_confirm_*` | They write into the old `SafeMode` paths. Replace them with the new menu's state, then delete them at cutover. |
