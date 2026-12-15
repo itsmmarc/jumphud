@@ -18,7 +18,7 @@
 	"Proxies"
 	{
 		"CurrentTime"		{ "resultVar" "$now" }
-		"UniformNoise"		{ "minVal" "0" "maxVal" "3.999" "resultVar" "$noise" }
+		"UniformNoise"		{ "minVal" "0" "maxVal" "2.999" "resultVar" "$noise" }
 		"LessOrEqual"		{ "srcVar1" "$now" "srcVar2" "$one" "lessEqualVar" "$last" "greaterVar" "$zero" "resultVar" "$was" }	// $was: $last if time is under 1 s now, else 0
 		"LessOrEqual"		{ "srcVar1" "$was" "srcVar2" "$one" "lessEqualVar" "$pick" "greaterVar" "$noise" "resultVar" "$pick" }	// it just dropped under 1 s: a new load, pick again
 		"Equals"			{ "srcVar1" "$now" "resultVar" "$last" }

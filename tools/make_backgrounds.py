@@ -36,7 +36,8 @@ BACKGROUNDS = {   # background_<name>: its image, in chapterbackgrounds.txt's or
 }
 LOADING = Path("D:/Marcus/Desktop/bgs/loading")
 LOADING_OLD = ASSETS / "wampsloading_new2.jpg"   # the HUD's earlier loading screen, kept as the first frame
-LOADING_SKIP = {"20250628150518_1.jpg"}   # left out to keep loading_bg.vtf under GitHub's 100 MB file limit (5 frames is 120 MiB)
+LOADING_SKIP = {"20250628150518_1.jpg",   # left out to keep loading_bg.vtf under GitHub's 100 MB file limit (5 frames is 120 MiB)
+                "lilith.png"}             # removed 2026-12-15
 ITEMS = Path("D:/Marcus/Desktop/bgs/inventory/stratos.png")   # console/items_bg: the inventory background (inventorybackground_base.res)
 VMT = """"UnlitGeneric"
 {{
