@@ -6,7 +6,8 @@
 		{
 			"1"
 			{
-				"name"		"Chivo Mono Regular"
+				"name"		"Chivo Mono Regular" [$WINDOWS]
+				"name"		"Chivo Mono" [$LINUX]
 				"tall"		"22"
 				"weight"	"200"
 			}

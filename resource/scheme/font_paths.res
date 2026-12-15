@@ -50,6 +50,11 @@
             "Font"          "resource/scheme/fonts/coolvetica_italic_mono.otf"
             "name"          "coolvetica_italic_mono"
         }
+        "14"    // Settings menus and chat: Windows has it, Linux doesn't
+        {
+            "Font"          "resource/scheme/fonts/marlett.ttf"
+            "name"          "Marlett"
+        }
         // OPTIONAL FONTS
         "20"
         {

@@ -17,7 +17,7 @@
 	{
 		"3"	// main hud font
 		{
-			"Font"		"resource/scheme/fonts/optional/resource/ui/custom/fonts/font_ss_eternal.res"
+			"Font"		"resource/scheme/fonts/optional/freeman-regular.ttf"
 			"name"		"Freeman Regular" [$WINDOWS]
 			"name"		"Freeman" [$LINUX]
 		}

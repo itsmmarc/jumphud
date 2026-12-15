@@ -6,7 +6,8 @@
 		{
 			"1"
 			{
-				"name"		"Kodchasan Bold"
+				"name"		"Kodchasan Bold" [$WINDOWS]
+				"name"		"Kodchasan" [$LINUX]
 				"tall"		"22"
 				"weight"	"200"
 			}
