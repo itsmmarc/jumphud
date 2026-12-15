@@ -31,7 +31,7 @@
     {
         "4"
         {
-            "Font"          "resource/scheme/fonts/optional/RobotoCondensed-Bold.ttf"
+            "Font"          "resource/scheme/fonts/optional/robotocondensed-bold.ttf"
             "name"          "Roboto Condensed Bold" [$WINDOWS]
             "name"          "Roboto Condensed" [$LINUX]
         }

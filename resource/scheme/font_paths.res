@@ -53,23 +53,23 @@
         // OPTIONAL FONTS
         "20"
         {
-            "Font"          "resource/scheme/fonts/optional/BAHNSCHRIFT.TTF"
+            "Font"          "resource/scheme/fonts/optional/bahnschrift.ttf"
             "name"          "Bahnschrift"
         }
         "21"
         {
-            "Font"          "resource/scheme/fonts/optional/Montserrat.ttf"
+            "Font"          "resource/scheme/fonts/optional/montserrat.ttf"
             "name"          "Montserrat"
         }
         "22"
         {
-            "Font"          "resource/scheme/fonts/optional/EternalUi2Regular-rglwx.ttf"
+            "Font"          "resource/scheme/fonts/optional/eternalui2regular-rglwx.ttf"
             "name"          "Eternal UI 2 Regular" [$WINDOWS]
             "name"          "Eternal UI 2" [$LINUX]
         }
         "23"
         {
-            "Font"          "resource/scheme/fonts/optional/Roboto-Black.ttf"
+            "Font"          "resource/scheme/fonts/optional/roboto-black.ttf"
             "name"          "Roboto Black"
         }
         "24"	// Quake Font
@@ -84,7 +84,7 @@
         }
         "26"
         {
-            "Font"          "resource/scheme/fonts/optional/1_Minecraft-Regular.otf"
+            "Font"          "resource/scheme/fonts/optional/1_minecraft-regular.otf"
             "name"          "Minecraft"
         }
         "27"
@@ -94,80 +94,81 @@
         }
         "28"
         {
-            "Font"          "resource/scheme/fonts/optional/Freeman-Regular.ttf"
+            "Font"          "resource/scheme/fonts/optional/freeman-regular.ttf"
             "name"          "Freeman Regular" [$WINDOWS]
             "name"          "Freeman" [$LINUX]
         }
         "29"
         {
-            "Font"          "resource/scheme/fonts/optional/Comfortaa-SemiBold.ttf"
+            "Font"          "resource/scheme/fonts/optional/comfortaa-semibold.ttf"
             "name"          "Comfortaa SemiBold"
         }
         "30"
         {
-            "Font"          "resource/scheme/fonts/optional/SpaceGrotesk-SemiBold.ttf"
+            "Font"          "resource/scheme/fonts/optional/spacegrotesk-semibold.ttf"
             "name"          "Space Grotesk SemiBold"
         }
         "31"
         {
-            "Font"          "resource/scheme/fonts/optional/ChivoMono-Regular.ttf"
+            "Font"          "resource/scheme/fonts/optional/chivomono-regular.ttf"
             "name"          "Chivo Mono Regular" [$WINDOWS]
             "name"          "Chivo Mono" [$LINUX]
         }
         "32"
         {
-            "Font"          "resource/scheme/fonts/optional/Kodchasan-Bold.ttf"
+            "Font"          "resource/scheme/fonts/optional/kodchasan-bold.ttf"
             "name"          "Kodchasan Bold" [$WINDOWS]
             "name"          "Kodchasan" [$LINUX]
         }
         "33"
         {
-            "Font"          "resource/scheme/fonts/optional/Comic_Sans_MS.ttf"
+            "Font"          "resource/scheme/fonts/optional/comic_sans_ms.ttf"
             "name"          "Comic Sans MS"
         }
         "34"
         {
-            "Font"          "resource/scheme/fonts/IBMPlexSansCondensed-Regular.ttf"
-            "name"          "IBM Plex Sans Condensed Regular"
+            "Font"          "resource/scheme/fonts/ibmplexsanscondensed-regular.ttf"
+            "name"          "IBM Plex Sans Condensed Regular" [$WINDOWS]
+            "name"          "IBM Plex Sans Condensed" [$LINUX]
         }
         "35"
         {
-            "Font"          "resource/scheme/fonts/IBMPlexSansCondensed-Medium.ttf"
+            "Font"          "resource/scheme/fonts/ibmplexsanscondensed-medium.ttf"
             "name"          "IBM Plex Sans Condensed Medium"
         }
         "36"
         {
-            "Font"          "resource/scheme/fonts/IBMPlexSansCondensed-Bold.ttf"
+            "Font"          "resource/scheme/fonts/ibmplexsanscondensed-bold.ttf"
             "name"          "IBM Plex Sans Condensed Bold" [$WINDOWS]
             "name"          "IBM Plex Sans Condensed" [$LINUX]
         }
         "37"
         {
-            "Font"          "resource/scheme/fonts/optional/IBMPlexMono-Regular.ttf"
+            "Font"          "resource/scheme/fonts/optional/ibmplexmono-regular.ttf"
             "name"          "IBM Plex Mono Regular" [$WINDOWS]
             "name"          "IBM Plex Mono" [$LINUX]
         }
         "38"
         {
-            "Font"          "resource/scheme/fonts/optional/BebasNeue-Regular.ttf"
+            "Font"          "resource/scheme/fonts/optional/bebasneue-regular.ttf"
             "name"          "Bebas Neue Regular" [$WINDOWS]
             "name"          "Bebas Neue" [$LINUX]
         }
         "39"
         {
-            "Font"          "resource/scheme/fonts/optional/InterTight-Bold.ttf"
+            "Font"          "resource/scheme/fonts/optional/intertight-bold.ttf"
             "name"          "Inter Tight Bold" [$WINDOWS]
             "name"          "Inter Tight" [$LINUX]
         }
         "40"
         {
-            "Font"          "resource/scheme/fonts/optional/RobotoCondensed-Bold.ttf"
+            "Font"          "resource/scheme/fonts/optional/robotocondensed-bold.ttf"
             "name"          "Roboto Condensed Bold" [$WINDOWS]
             "name"          "Roboto Condensed" [$LINUX]
         }
         "41"
         {
-            "Font"          "resource/scheme/fonts/optional/SofiaSansSemiCondensed-Bold.ttf"
+            "Font"          "resource/scheme/fonts/optional/sofiasanssemicondensed-bold.ttf"
             "name"          "Sofia Sans Semi Condensed Bold" [$WINDOWS]
             "name"          "Sofia Sans Semi Condensed" [$LINUX]
         }

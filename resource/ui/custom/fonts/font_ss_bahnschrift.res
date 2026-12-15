@@ -17,7 +17,7 @@
     {
 		"3"    // main hud font
         {
-            "Font"      "resource/scheme/fonts/optional/BAHNSCHRIFT.TTF"
+            "Font"      "resource/scheme/fonts/optional/bahnschrift.ttf"
             "name"      "Bahnschrift"
         }
     }

@@ -71,7 +71,7 @@ def main():
     colors = scheme_colors()
     canvas = Image.new("RGBA", (854 * scale, 480 * scale), (60, 70, 80, 255))
     draw = ImageDraw.Draw(canvas)
-    try: font = ImageFont.truetype(str(HUD / "resource/scheme/fonts/IBMPlexSansCondensed-Medium.ttf"), 10 * scale)
+    try: font = ImageFont.truetype(str(HUD / "resource/scheme/fonts/ibmplexsanscondensed-medium.ttf"), 10 * scale)
     except OSError: font = ImageFont.load_default()
 
     def col(name):

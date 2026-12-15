@@ -31,7 +31,7 @@
     {
         "4"
         {
-            "Font"          "resource/scheme/fonts/optional/SofiaSansSemiCondensed-Bold.ttf"
+            "Font"          "resource/scheme/fonts/optional/sofiasanssemicondensed-bold.ttf"
             "name"          "Sofia Sans Semi Condensed Bold" [$WINDOWS]
             "name"          "Sofia Sans Semi Condensed" [$LINUX]
         }

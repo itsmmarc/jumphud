@@ -18,7 +18,7 @@
     {
 		"3"    // main hud font
         {
-            "Font"      "resource/scheme/fonts/optional/InterTight-Bold.ttf"
+            "Font"      "resource/scheme/fonts/optional/intertight-bold.ttf"
             "name"      "Inter Tight Bold" [$WINDOWS]
             "name"      "Inter Tight" [$LINUX]
         }

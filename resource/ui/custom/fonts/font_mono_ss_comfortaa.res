@@ -29,7 +29,7 @@
     {
         "4"
         {
-            "Font"          "resource/scheme/fonts/optional/Comfortaa-SemiBold.ttf"
+            "Font"          "resource/scheme/fonts/optional/comfortaa-semibold.ttf"
             "name"          "Comfortaa SemiBold"
         }
     }

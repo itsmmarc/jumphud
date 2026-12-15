@@ -8,6 +8,7 @@
 			{
 				"name"		"IBM Plex Sans Condensed Bold" [$WINDOWS]
 				"name"		"IBM Plex Sans Condensed" [$LINUX]
+				"weight"		"700" [$LINUX]   // Linux picks the Bold file by weight
 				"tall"		"20"
 				"weight"	"700"
 			}
@@ -18,7 +19,7 @@
     {
 		"3"    // main hud font
         {
-            "Font"      "resource/scheme/fonts/IBMPlexSansCondensed-Bold.ttf"
+            "Font"      "resource/scheme/fonts/ibmplexsanscondensed-bold.ttf"
             "name"      "IBM Plex Sans Condensed Bold" [$WINDOWS]
             "name"      "IBM Plex Sans Condensed" [$LINUX]
         }

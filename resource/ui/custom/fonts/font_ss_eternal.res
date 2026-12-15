@@ -17,7 +17,7 @@
 	{
 		"3"	// main hud font
 		{
-			"Font"		"resource/scheme/fonts/optional/EternalUi2Regular-rglwx.ttf"
+			"Font"		"resource/scheme/fonts/optional/eternalui2regular-rglwx.ttf"
             "name"          "Eternal UI 2 Regular" [$WINDOWS]
             "name"          "Eternal UI 2" [$LINUX]
 		}

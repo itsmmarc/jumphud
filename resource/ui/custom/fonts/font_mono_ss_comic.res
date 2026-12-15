@@ -29,7 +29,7 @@
     {
         "4"
         {
-            "Font"          "resource/scheme/fonts/optional/Comic_Sans_MS.ttf"
+            "Font"          "resource/scheme/fonts/optional/comic_sans_ms.ttf"
             "name"          "Comic Sans MS"
         }
     }

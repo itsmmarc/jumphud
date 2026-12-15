@@ -971,7 +971,7 @@
         }
         "99"
         {
-            "Font"      "resource/scheme/fonts/IBMPlexSansCondensed-Regular.ttf"
+            "Font"      "resource/scheme/fonts/ibmplexsanscondensed-regular.ttf"
             "name"      "IBM Plex Sans Condensed Regular" [$WINDOWS]
             "name"      "IBM Plex Sans Condensed" [$LINUX]
         }

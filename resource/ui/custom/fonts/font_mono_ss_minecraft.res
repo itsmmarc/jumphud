@@ -29,7 +29,7 @@
     {
         "4"
         {
-            "Font"          "resource/scheme/fonts/optional/1_Minecraft-Regular.otf"
+            "Font"          "resource/scheme/fonts/optional/1_minecraft-regular.otf"
             "name"          "Minecraft"
         }
     }

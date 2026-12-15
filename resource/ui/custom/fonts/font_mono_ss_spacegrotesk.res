@@ -29,7 +29,7 @@
     {
         "4"
         {
-            "Font"          "resource/scheme/fonts/optional/SpaceGrotesk-SemiBold.ttf"
+            "Font"          "resource/scheme/fonts/optional/spacegrotesk-semibold.ttf"
             "name"          "Space Grotesk SemiBold"
         }
     }

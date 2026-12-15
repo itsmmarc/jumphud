@@ -31,7 +31,7 @@
     {
         "4"
         {
-            "Font"          "resource/scheme/fonts/optional/Kodchasan-Bold.ttf"
+            "Font"          "resource/scheme/fonts/optional/kodchasan-bold.ttf"
             "name"          "Kodchasan Bold" [$WINDOWS]
             "name"          "Kodchasan" [$LINUX]
        }

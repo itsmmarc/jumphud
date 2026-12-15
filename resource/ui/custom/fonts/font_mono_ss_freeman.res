@@ -31,7 +31,7 @@
     {
         "4"
         {
-            "Font"          "resource/scheme/fonts/optional/Freeman-Regular.ttf"
+            "Font"          "resource/scheme/fonts/optional/freeman-regular.ttf"
             "name"          "Freeman Regular" [$WINDOWS]
             "name"          "Freeman" [$LINUX]
        }

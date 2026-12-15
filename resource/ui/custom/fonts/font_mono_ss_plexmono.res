@@ -31,7 +31,7 @@
     {
         "4"
         {
-            "Font"          "resource/scheme/fonts/optional/IBMPlexMono-Regular.ttf"
+            "Font"          "resource/scheme/fonts/optional/ibmplexmono-regular.ttf"
             "name"          "IBM Plex Mono Regular" [$WINDOWS]
             "name"          "IBM Plex Mono" [$LINUX]
         }

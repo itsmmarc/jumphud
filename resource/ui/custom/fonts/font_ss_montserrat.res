@@ -17,7 +17,7 @@
     {
 		"3"    // main hud font
         {
-            "Font"      "resource/scheme/fonts/optional/Montserrat.ttf"
+            "Font"      "resource/scheme/fonts/optional/montserrat.ttf"
             "name"      "Montserrat"
         }
     }

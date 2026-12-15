@@ -11,6 +11,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "32"
                 "weight"            "400"
                 "additive"          "0"
@@ -23,6 +24,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "32"
                 "weight"            "400"
                 "additive"          "0"
@@ -35,6 +37,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "20"
                 "weight"            "400"
                 "additive"          "0"
@@ -47,6 +50,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "20"
                 "weight"            "400"
                 "additive"          "0"
@@ -59,6 +63,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "16"
                 "weight"            "400"
                 "additive"          "0"
@@ -71,6 +76,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "12"
                 "weight"            "400"
                 "additive"          "0"
@@ -83,6 +89,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "8"
                 "weight"            "0"
                 "additive"          "0"
@@ -96,6 +103,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "6"
                 "weight"            "0"
                 "additive"          "0"
@@ -109,6 +117,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "16"
                 "antialias"         "1"
                 "dropshadow"        "1"
@@ -120,6 +129,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "20"
                 "antialias"         "1"
             }
@@ -130,6 +140,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "20"
                 "antialias"         "1"
             }
@@ -140,6 +151,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "30"
                 "antialias"         "1"
             }
@@ -150,6 +162,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "30"
                 "antialias"         "1"
             }
@@ -160,6 +173,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "36"
                 "antialias"         "1"
             }
@@ -170,6 +184,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "36"
                 "antialias"         "1"
             }
@@ -180,6 +195,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "48"
                 "antialias"         "1"
             }
@@ -190,6 +206,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "48"
                 "antialias"         "1"
             }
@@ -200,6 +217,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "20"
                 "weight"            "400"
                 "additive"          "0"
@@ -212,6 +230,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "Tall"              "16"
                 "weight"            "500"
                 "additive"          "0"
@@ -224,6 +243,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "10"
                 "weight"            "400"
                 "additive"          "0"
@@ -236,6 +256,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "20"
                 "weight"            "400"
                 "additive"          "0"
@@ -248,6 +269,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "20"
                 "weight"            "400"
                 "additive"          "0"
@@ -260,6 +282,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "10"
                 "weight"            "0"
                 "additive"          "0"
@@ -273,6 +296,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "11"
                 "weight"            "400"
                 "additive"          "0"
@@ -286,6 +310,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "20"
                 "weight"            "400"
                 "additive"          "0"
@@ -302,6 +327,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "9"
                 "antialias"         "1"
             }
@@ -312,6 +338,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "10"
                 "antialias"         "1"
             }
@@ -322,6 +349,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "10"
                 "antialias"         "1"
                 "dropshadow"        "1"
@@ -333,6 +361,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "11"
                 "antialias"         "1"
             }
@@ -343,6 +372,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "11"
                 "antialias"         "1"
                 "dropshadow"        "1"
@@ -354,6 +384,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "12"
                 "antialias"         "1"
             }
@@ -364,6 +395,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "12"
                 "antialias"         "1"
             }
@@ -374,6 +406,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "12"
                 "antialias"         "1"
                 "dropshadow"        "1"
@@ -385,6 +418,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "14"
                 "antialias"         "1"
             }
@@ -395,6 +429,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "14"
                 "antialias"         "1"
             }
@@ -405,6 +440,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "14"
                 "antialias"         "1"
                 "dropshadow"        "1"
@@ -416,6 +452,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "16"
                 "antialias"         "1"
             }
@@ -426,6 +463,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "16"
                 "antialias"         "1"
             }
@@ -436,6 +474,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "16"
                 "antialias"         "1"
                 "dropshadow"        "1"
@@ -447,6 +486,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "18"
                 "antialias"         "1"
             }
@@ -457,6 +497,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "18"
                 "antialias"         "1"
             }
@@ -467,6 +508,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "18"
                 "antialias"         "1"
                 "dropshadow"        "1"
@@ -478,6 +520,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "18"
                 "antialias"         "1"
                 "outline"           "1"
@@ -489,6 +532,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "18"
                 "antialias"         "1"
                 "outline"           "1"
@@ -500,6 +544,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "20"
                 "antialias"         "1"
             }
@@ -510,6 +555,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "24"
                 "antialias"         "1"
             }
@@ -520,6 +566,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "24"
                 "antialias"         "1"
             }
@@ -530,6 +577,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "24"
                 "antialias"         "1"
                 "dropshadow"        "1"
@@ -541,6 +589,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "26"
                 "antialias"         "1"
             }
@@ -551,6 +600,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "30"
                 "antialias"         "1"
             }
@@ -561,6 +611,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "32"
                 "antialias"         "1"
             }
@@ -571,6 +622,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "36"
                 "antialias"         "1"
             }
@@ -581,6 +633,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "48"
                 "antialias"         "1"
             }
@@ -591,6 +644,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "58"
                 "antialias"         "1"
             }
@@ -602,6 +656,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "Tall"              "7"
                 "antialias"         "1"
             }
@@ -612,6 +667,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "Tall"              "8"
                 "antialias"         "1"
             }
@@ -622,6 +678,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "Tall"              "9"
                 "antialias"         "1"
             }
@@ -632,6 +689,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "Tall"              "10"
                 "antialias"         "1"
             }
@@ -642,6 +700,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "Tall"              "10"
                 "antialias"         "1"
             }
@@ -655,6 +714,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "18"
                 "weight"            "300"
                 "antialias"         "1"
@@ -667,6 +727,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "Tall"              "8"
                 "weight"            "0"
                 "antialias"         "1"
@@ -678,6 +739,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "Tall"              "8"
                 "weight"            "0"
                 "antialias"         "1"
@@ -689,6 +751,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "Tall"              "8"
                 "weight"            "0"
                 "antialias"         "1"
@@ -700,6 +763,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "Tall"              "7"
                 "weight"            "0"
                 "antialias"         "1"
@@ -711,6 +775,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "Tall"              "8"
                 "weight"            "500"
                 "additive"          "0"
@@ -723,6 +788,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "Tall"              "9"
                 "weight"            "500"
                 "additive"          "0"
@@ -735,6 +801,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "Tall"              "12"
                 "weight"            "500"
                 "additive"          "0"
@@ -747,6 +814,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "Tall"              "18"
                 "weight"            "500"
                 "additive"          "0"
@@ -759,6 +827,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "20"
                 "weight"            "500"
                 "range"             "0x0000 0x007F"
@@ -772,6 +841,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "28"
                 "antialias"         "1"
                 // "dropshadow"								"1"
@@ -783,6 +853,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "28"
                 "antialias"         "1"
                 // "dropshadow"								"1"
@@ -794,6 +865,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "16"
                 "antialias"         "1"
                 // "dropshadow"								"1"
@@ -805,6 +877,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "16"
                 "antialias"         "1"
                 // "dropshadow"								"1"
@@ -816,6 +889,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "18"
                 "antialias"         "1"
                 // "dropshadow"								"1"
@@ -827,6 +901,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "18"
                 "antialias"         "1"
                 // "dropshadow"								"1"
@@ -838,6 +913,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "16"
                 "antialias"         "1"
                 "dropshadow"        "1"
@@ -849,6 +925,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "13"
                 "antialias"         "1"
                 "dropshadow"        "1"
@@ -860,6 +937,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "28"
                 "antialias"         "1"
                 // "dropshadow"								"1"
@@ -871,6 +949,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "Tall"              "28"
                 "antialias"         "1"
                 "dropshadow"        "1"
@@ -882,6 +961,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "Tall"              "28"
                 "antialias"         "1"
                 "dropshadow"        "1"
@@ -893,6 +973,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "Tall"              "36"
                 "weight"            "500"
                 "additive"          "0"
@@ -905,6 +986,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "Tall"              "42"
                 "weight"            "600"
                 "additive"          "0"
@@ -917,6 +999,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "Tall"              "24"
                 "weight"            "600"
                 "additive"          "0"
@@ -930,6 +1013,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "4"
                 "weight"            "400"
                 "additive"          "0"
@@ -942,6 +1026,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "6"
                 "weight"            "400"
                 "additive"          "0"
@@ -954,6 +1039,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "7"
                 "weight"            "400"
                 "additive"          "0"
@@ -966,6 +1052,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "9"
                 "weight"            "400"
                 "additive"          "0"
@@ -978,6 +1065,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "14"
                 "weight"            "400"
                 "additive"          "0"
@@ -990,6 +1078,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "18"
                 "weight"            "400"
                 "additive"          "0"
@@ -1002,6 +1091,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "22"
                 "weight"            "400"
                 "additive"          "0"
@@ -1014,6 +1104,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "28"
                 "weight"            "400"
                 "additive"          "0"
@@ -1026,6 +1117,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "44"
                 "weight"            "400"
                 "additive"          "0"
@@ -1038,6 +1130,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "70"
                 "weight"            "400"
                 "additive"          "0"
@@ -1050,6 +1143,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "8"
                 "weight"            "300"
                 "antialias"         "1"
@@ -1062,6 +1156,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "13"
                 "weight"            "300"
                 "antialias"         "1"
@@ -1074,6 +1169,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "16"
                 "weight"            "300"
                 "antialias"         "1"
@@ -1086,6 +1182,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
                 "tall"              "39"
                 "weight"            "300"
                 "antialias"         "1"

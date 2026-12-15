@@ -29,7 +29,7 @@
     {
         "4"
         {
-            "Font"          "resource/scheme/fonts/optional/Roboto-Black.ttf"
+            "Font"          "resource/scheme/fonts/optional/roboto-black.ttf"
             "name"          "Roboto Black"
         }
     }

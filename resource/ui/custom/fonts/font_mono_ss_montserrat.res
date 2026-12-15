@@ -29,7 +29,7 @@
     {
         "4"
         {
-            "Font"          "resource/scheme/fonts/optional/Montserrat.ttf"
+            "Font"          "resource/scheme/fonts/optional/montserrat.ttf"
             "name"          "Montserrat"
         }
     }

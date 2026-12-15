@@ -31,7 +31,7 @@
     {
         "4"
         {
-            "Font"          "resource/scheme/fonts/optional/ChivoMono-Regular.ttf"
+            "Font"          "resource/scheme/fonts/optional/chivomono-regular.ttf"
             "name"          "Chivo Mono Regular" [$WINDOWS]
             "name"          "Chivo Mono" [$LINUX]
        }

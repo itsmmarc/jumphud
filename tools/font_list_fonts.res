@@ -223,6 +223,7 @@
             {
             "name"          "IBM Plex Sans Condensed Bold" [$WINDOWS]
             "name"          "IBM Plex Sans Condensed" [$LINUX]
+            "weight"        "700" [$LINUX]   // Linux picks the Bold file by weight
                "Tall"              "28"
                 "antialias"         "1"
             }

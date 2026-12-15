@@ -29,7 +29,7 @@
     {
         "4"
         {
-            "Font"          "resource/scheme/fonts/optional/BAHNSCHRIFT.TTF"
+            "Font"          "resource/scheme/fonts/optional/bahnschrift.ttf"
             "name"          "Bahnschrift"
         }
     }

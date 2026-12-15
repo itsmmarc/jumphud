@@ -31,7 +31,7 @@
     {
         "4"
         {
-            "Font"          "resource/scheme/fonts/optional/BebasNeue-Regular.ttf"
+            "Font"          "resource/scheme/fonts/optional/bebasneue-regular.ttf"
             "name"          "Bebas Neue Regular" [$WINDOWS]
             "name"          "Bebas Neue" [$LINUX]
         }

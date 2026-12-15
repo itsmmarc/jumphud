@@ -170,7 +170,7 @@ def text_width(text, weight, tall):
     """A text's width in units, in IBM Plex Sans Condensed (Regular, Medium or Bold) at a scheme font's tall. In TF2, tall
     is the font's cell height (ascent + descent), 1.31 em for this font."""
     from PIL import ImageFont
-    font = ImageFont.truetype(str(HUD / f"resource/scheme/fonts/IBMPlexSansCondensed-{weight}.ttf"), 100)
+    font = ImageFont.truetype(str(HUD / f"resource/scheme/fonts/ibmplexsanscondensed-{weight.lower()}.ttf"), 100)
     ascent, descent = font.getmetrics()
     return round(font.getlength(text) / 100 * tall * 100 / (ascent + descent))
 
