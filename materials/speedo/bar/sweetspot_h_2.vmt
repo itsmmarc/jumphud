@@ -1,6 +1,6 @@
 #base line_h.vmt
 #base ../const/constantNumbers.vmt
-#base ../../../../cfg/jumphud/jh_bspeedo_range.txt
+#base ../../../../../cfg/jumphud/jh_bspeedo_range.txt
 #base ../colors/ranges/hspeedo_bar.vmt
 
 "UnlitGeneric" {

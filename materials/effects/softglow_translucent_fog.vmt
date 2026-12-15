@@ -1,5 +1,5 @@
 // "#base"                 "../vgui/logos/jh/blank.vmt"	// testing
-"#base"                 "../../../cfg/jumphud/jh_rocketrails.txt"
+"#base"                 "../../../../cfg/jumphud/jh_rocketrails.txt"
 "#base"                 "softglow_translucent_fog_base.vmt"
 "UnlitGeneric"
 {

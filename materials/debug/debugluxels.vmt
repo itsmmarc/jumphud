@@ -4,7 +4,7 @@
 // #base glass.vmt
 // #base glassclear.vmt
 /////////////////////////////////////////////////////////////////////////////////////
-"#base"         "../../../cfg/jumphud/jh_luxels.txt"
+"#base"         "../../../../cfg/jumphud/jh_luxels.txt"
 "#base"         "debugluxels_default.vmt"
 "UnlitGeneric"
 {

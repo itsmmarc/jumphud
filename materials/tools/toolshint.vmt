@@ -7,7 +7,7 @@
 // LINUX CUSTOMIZATION - Weapon Spray 2
 // uncomment (remove the '//' from the start of the line) the spray you want to use
 /////////////////////////////////////////////////////////////////////////////////////
-#base ../../../cfg/jumphud/jh_tspray2.txt
+#base ../../../../cfg/jumphud/jh_tspray2.txt
 #base toolshint_default.vmt
 
 "patch"

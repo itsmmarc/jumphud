@@ -23,7 +23,7 @@
 // #base strail/m0reMagenta.vmt
 // #base strail/rainbow.vmt
 /////////////////////////////////////////////////////////////////////////////////////
-#base ../../../cfg/jumphud/jh_stickytrails.txt
+#base ../../../../cfg/jumphud/jh_stickytrails.txt
 #base circle2_stickypulse_blue_def.vmt
 "UnlitGeneric"
 {}

@@ -1,5 +1,5 @@
 // "#base"                 "../../vgui/logos/jh/blank.vmt"	// testing
-"#base"                 "../../../../cfg/jumphud/jh_water_particles.txt"
+"#base"                 "../../../../../cfg/jumphud/jh_water_particles.txt"
 "#base"                 "drink_goop3_base.vmt"
 "SpriteCard"
 {

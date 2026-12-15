@@ -24,7 +24,7 @@
 // #base diclr/rainbow.vmt
 // #base diclr/none.vmt
 /////////////////////////////////////////////////////////////////////////////////////
-#base ../../../cfg/jumphud/jh_damageindicator_clr.txt
+#base ../../../../cfg/jumphud/jh_damageindicator_clr.txt
 #base damageindicator_default.vmt
 
 "UnlitGeneric"

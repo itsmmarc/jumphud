@@ -5,7 +5,7 @@
 // #base spraypaint_size_medium.vmt
 // #base spraypaint_size_large.vmt
 /////////////////////////////////////////////////////////////////////////////////////
-"#base"                 "../../../cfg/jumphud/jh_spraypaint_size.txt"
+"#base"                 "../../../../cfg/jumphud/jh_spraypaint_size.txt"
 "#base"                 "spraypaint_size_medium.vmt"
 "#base"                 "color/m0reBlue.vmt"
 "LightMappedGeneric"

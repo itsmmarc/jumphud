@@ -23,7 +23,7 @@
 // #base rfclr/m0reMagenta.vmt
 // #base rfclr/rainbow.vmt
 /////////////////////////////////////////////////////////////////////////////////////
-#base ../../../cfg/jumphud/jh_rocketfiretrails.txt
+#base ../../../../cfg/jumphud/jh_rocketfiretrails.txt
 #base brightglow_y_nomodel_default.vmt
 "UnlitGeneric"
 {}

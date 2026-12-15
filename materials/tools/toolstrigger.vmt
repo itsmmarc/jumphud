@@ -3,7 +3,7 @@
 // uncomment (remove the '//' from the start of the line) the option you want to use
 // #base toolstrigger_hex.vmt
 /////////////////////////////////////////////////////////////////////////////////////
-#base ../../../cfg/jumphud/jh_triggers.txt
+#base ../../../../cfg/jumphud/jh_triggers.txt
 #base toolstrigger_default.vmt
 
 "LightmappedGeneric"

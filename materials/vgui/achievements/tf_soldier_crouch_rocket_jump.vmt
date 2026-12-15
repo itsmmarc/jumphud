@@ -7,7 +7,7 @@
 // LINUX CUSTOMIZATION - Weapon Spray 3
 // uncomment (remove the '//' from the start of the line) the spray you want to use
 /////////////////////////////////////////////////////////////////////////////////////
-#base ../../../../cfg/jumphud/jh_tspray3.txt
+#base ../../../../../cfg/jumphud/jh_tspray3.txt
 #base tf_soldier_crouch_rocket_jump_default.vmt
 
 "patch"
