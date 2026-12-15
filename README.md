@@ -29,6 +29,10 @@ A Team Fortress 2 HUD packed with features designed for use on Tempus jump serve
 
 8. If you experience issues after updating the HUD from a previous version, reset your HUD config by deleting the `jumphud` folder from `tf/cfg/`
 
+## Tempus Map Loading Screen Images Add-On
+
+For loading screen images for every map on Tempus, download [this addon](https://github.com/itsmmarc/jumphud-tempus-map-images)
+
 ## Troubleshooting
 
 #### When I click the _X_ button nothing happens.
