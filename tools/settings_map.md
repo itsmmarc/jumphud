@@ -8,7 +8,6 @@ Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte
 
 - **NEW**: the mockup has the option but the HUD doesn't. Gets a menu row, alias and log file, but nothing reads the log file yet.
 - **GAP**: the feature exists but needs a small new alias.
-- **Linux**: marked `brokenOnLinux` in the mockup, so it gets the Linux stripe.
 
 ## HUD page
 
@@ -88,8 +87,8 @@ The Spraypaint section's bind list (`SprayBinds`) and the Spray Binds section (`
 | heightoUnits | Height, Velocity | `jh_heighto_mode_{height\|velocity}` | `jh_heighto_mode.txt` | |
 | {owner}{H,V,A}Mode + Color | Dynamic, Rainbow, Static colour | `jh_color_speedos_{s\|d}_{h\|v\|a}_{dynamic\|<color>}`, `jh_color_bspeedo_{h\|v}_*` | `jh_color_speedos_*.txt`, `jh_color_bspeedo_*.txt` | **NEW**: per-speedo Rainbow. Today's Rainbow is the global `jh_speedorainbow` (`jh_speedorainbow.txt`). |
 | soldierHeightoMode + Color | Dynamic, Rainbow, Static colour | `jh_color_heighto_{dynamic\|<color>}` | `jh_color_heighto.txt` | **NEW**: Rainbow |
-| {owner}{Main,Close,Good} | colours | `jh_speedo_{s\|d}_dynclr_{main\|cl\|good}_<color>`, `jh_bspeedo_dynclr_*` | `jh_*_dynclr_{main\|close\|good}.txt` | Linux: broken. The logged `#base` points into a `$colorMain`-style folder, and on Linux a `$` in a nested `#base` folder name doesn't load (tested 2026-12-16; the same file in a plain folder works). |
-| heighto{Main,Double,Triple,Max} | colours | `jh_heighto_dynclr_{main\|dbl\|trpl\|max}_<color>` | `jh_heighto_dynclr_*.txt` | Linux: broken. The logged `#base` points into a `$colorMain`-style folder, and on Linux a `$` in a nested `#base` folder name doesn't load (tested 2026-12-16; the same file in a plain folder works). |
+| {owner}{Main,Close,Good} | colours | `jh_speedo_{s\|d}_dynclr_{main\|cl\|good}_<color>`, `jh_bspeedo_dynclr_*` | `jh_*_dynclr_{main\|close\|good}.txt` | The colour files are in lower-case folders (`speedo/colors/colormain/` etc.): on Linux a capital letter in a folder of a logged `#base` path doesn't load. |
+| heighto{Main,Double,Triple,Max} | colours | `jh_heighto_dynclr_{main\|dbl\|trpl\|max}_<color>` | `jh_heighto_dynclr_*.txt` | The colour files are in lower-case folders (`speedo/colors/colormain/` etc.): on Linux a capital letter in a folder of a logged `#base` path doesn't load. |
 | demomanPrecise | toggle | `jh_demo_hspeedo_range_{precise\|def}` | `jh_hspeedo_demo_range.txt` | `#base`d by `ranges/hspeedo_demo.vmt`. Empty is Precise (the default, also what reset sets); `_def` logs `hspeedo_demo_base.vmt`. Only Demoman's speedos: the bars have their own |
 | barPrecise | toggle | `jh_bspeedo_precise_{on\|off}` | `jh_bspeedo_range.txt` | `#base`d by `ranges/hspeedo_bar.vmt` (the horizontal bar and its `sweetspot_h_*` markers). Empty is Precise; off logs `hspeedo_demo_base.vmt`. Hidden while Class is Soldier (the mockup's `shownWhen`, `hide_row` in the builder) |
 | barClass | Demoman, Soldier | `jh_bspeedo_class_{demo\|sol}` | `jh_bspeedo_class.txt`, `jh_bspeedo_class_v.txt` | Soldier: `speedo_b/speedo_bars_soldier.res` (the horizontal fill is `speedo/bar/hspeedo_bar_sol`: Soldier's ranges, 1 / 4400 so 1100 is in the middle; one marker, `sweetspot_v_h_1`; no vertical markers) and `ranges/none.vmt` for `vspeedo_bar.vmt` (always Main, Compact's sideways bar too) |

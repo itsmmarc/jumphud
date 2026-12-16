@@ -339,15 +339,34 @@ preview_box = box("Preview", 0, 0, PREVIEW_W, PREVIEW_H, 1, MouseInputEnabled=0,
                   BGColor_Override="Button_Popover_Background", PaintBorder=1, border="InnerShadowBorder")
 pv.add(bordered("Line", 0, 0, 2, LIST_H, 9, B_COLUMN_LINE),   # a texel wide, the edge colour, like the mockup's border-l
        preview_box, fill("PreviewEdge", 0, PREVIEW_H, PREVIEW_W, 1, 2, C_EDGE))
-note = box("LinuxNote", 0, PREVIEW_H + 1, PREVIEW_W, 30, 2, visible=[(0, "[!$LINUX]"), (1, "[$LINUX]")],
-           MouseInputEnabled=0)
-note.add(fill("Stripe", 6, 6, 2, 13, 1, C_DANGER),
-         label("Text", 14, 6, PREVIEW_W - 20, 13, 1, "Marked settings may be broken on Linux.", "Menu_Item", C_LABEL))
-pv.add(note)
+
+
+def _any_broken(o):
+    """Whether the mockup marks any setting, group or section brokenOnLinux."""
+    if isinstance(o, dict):
+        return bool(o.get("brokenOnLinux")) or any(_any_broken(v) for v in o.values())
+    return isinstance(o, list) and any(_any_broken(v) for v in o)
+
+
+# the Linux note shows only on Linux, and only while some setting is marked
+LINUX_NOTE = _any_broken(DATA["pages"])
+
+
+def linux_shift(y):
+    """y, moved down 25 on Linux to make room for the Linux note while it's there."""
+    return [(y, "[!$LINUX]"), (y + 25, "[$LINUX]")] if LINUX_NOTE else y
+
+
+if LINUX_NOTE:
+    note = box("LinuxNote", 0, PREVIEW_H + 1, PREVIEW_W, 30, 2, visible=[(0, "[!$LINUX]"), (1, "[$LINUX]")],
+               MouseInputEnabled=0)
+    note.add(fill("Stripe", 6, 6, 2, 13, 1, C_DANGER),
+             label("Text", 14, 6, PREVIEW_W - 20, 13, 1, "Marked settings may be broken on Linux.", "Menu_Item",
+                   C_LABEL))
+    pv.add(note)
 # the Sprays page explains the badges on its spray images (PreviewColumn.svelte), under the Linux note when it shows
 LEGEND_Y = PREVIEW_H + 1
-legend = box("SprayLegend", 0, [(LEGEND_Y, "[!$LINUX]"), (LEGEND_Y + 25, "[$LINUX]")], PREVIEW_W, 46, 2,
-             visible=False, MouseInputEnabled=0)
+legend = box("SprayLegend", 0, linux_shift(LEGEND_Y), PREVIEW_W, 46, 2, visible=False, MouseInputEnabled=0)
 for i, (kind, text) in enumerate([("fullbright", "Fullbright"), ("wallhack", "Wallhack")]):
     ly = 6 + i * (menu_controls.BADGE + 4)
     legend.add(menu_controls.spray_badge(f"Badge_{kind}", 6, ly, 1, kind),
@@ -357,7 +376,7 @@ pv.add(legend)
 
 # Notes about the open section, under the preview (PreviewColumn.svelte's Info, SpeedoInfo.svelte). The Notes box
 # reaches the footer, and the restart log shrinks it to end above the restart notice. Inside it, the Linux note's room
-# is a static [$LINUX] key, since a logged value can't hold one. Each note set is its own scroll panel (the mockup's
+# (while there is one) is a static [$LINUX] key, since a logged value can't hold one. Each note set is its own scroll panel (the mockup's
 # area scrolls when they don't fit), shown by jh_m_view. Mirror World's note shows only while its tile is picked too:
 # its box is inside one jh_m_view shows, and the shader's log shows the note itself.
 NOTES_Y = PREVIEW_H + 1
@@ -370,8 +389,8 @@ pv.add(grid_lines("Backdrop", 0, NOTES_Y, PREVIEW_W, NOTES_H, 0, "frame", 36),
        image("Sink", 0, NOTES_Y, PREVIEW_W, SINK, 1, IMG + "shadow_sink"),
        image("SinkLeft", 0, NOTES_Y, SINK_LEFT, NOTES_H, 1, IMG + "shadow_sink_left"))
 notes_box = box("Notes", 0, NOTES_Y, PREVIEW_W, NOTES_H, 2)
-notes_in = box("Inner", 0, [(0, "[!$LINUX]"), (25, "[$LINUX]")], "f0", [("f0", "[!$LINUX]"), ("f25", "[$LINUX]")], 1,
-               ProportionalToParent=1)
+notes_tall = [("f0", "[!$LINUX]"), ("f25", "[$LINUX]")] if LINUX_NOTE else "f0"
+notes_in = box("Inner", 0, linux_shift(0), "f0", notes_tall, 1, ProportionalToParent=1)
 notes_box.add(notes_in)
 pv.add(notes_box)
 

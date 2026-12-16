@@ -618,7 +618,6 @@
             {
               "id": "soldierDynamic",
               "title": "Dynamic Colors",
-              "brokenOnLinux": true,
               "settings": [
                 {
                   "type": "color",
@@ -643,7 +642,6 @@
             {
               "id": "heightoColors",
               "title": "Heighto Dynamic Colors",
-              "brokenOnLinux": true,
               "settings": [
                 {
                   "type": "color",
@@ -807,7 +805,6 @@
             {
               "id": "demomanDynamic",
               "title": "Dynamic Colors",
-              "brokenOnLinux": true,
               "settings": [
                 {
                   "type": "color",
@@ -947,7 +944,6 @@
             {
               "id": "barDynamic",
               "title": "Dynamic Colors",
-              "brokenOnLinux": true,
               "settings": [
                 {
                   "type": "color",

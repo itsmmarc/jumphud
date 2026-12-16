@@ -3862,20 +3862,6 @@
 											"ProportionalToParent"	"1"
 										}
 									}
-									"Linux"
-									{
-										"ControlName"	"EditablePanel"
-										"XPos"	"6"
-										"YPos"	"0"
-										"ZPos"	"20"
-										"Wide"	"2"
-										"Tall"	"24"
-										"Visible"	"0" [!$LINUX]
-										"Visible"	"1" [$LINUX]
-										"MouseInputEnabled"	"0"
-										"PaintBackground"	"1"
-										"BGColor_Override"	"Menu_Danger"
-									}
 								}
 								"demomanClose"
 								{
@@ -4041,20 +4027,6 @@
 											"ProportionalToParent"	"1"
 										}
 									}
-									"Linux"
-									{
-										"ControlName"	"EditablePanel"
-										"XPos"	"6"
-										"YPos"	"0"
-										"ZPos"	"20"
-										"Wide"	"2"
-										"Tall"	"24"
-										"Visible"	"0" [!$LINUX]
-										"Visible"	"1" [$LINUX]
-										"MouseInputEnabled"	"0"
-										"PaintBackground"	"1"
-										"BGColor_Override"	"Menu_Danger"
-									}
 								}
 								"demomanGood"
 								{
@@ -4219,20 +4191,6 @@
 											"ScaleImage"	"1"
 											"ProportionalToParent"	"1"
 										}
-									}
-									"Linux"
-									{
-										"ControlName"	"EditablePanel"
-										"XPos"	"6"
-										"YPos"	"0"
-										"ZPos"	"20"
-										"Wide"	"2"
-										"Tall"	"24"
-										"Visible"	"0" [!$LINUX]
-										"Visible"	"1" [$LINUX]
-										"MouseInputEnabled"	"0"
-										"PaintBackground"	"1"
-										"BGColor_Override"	"Menu_Danger"
 									}
 								}
 							}

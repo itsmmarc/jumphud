@@ -10198,50 +10198,11 @@
 						"PaintBackground"	"1"
 						"BGColor_Override"	"Toggle_Button_Edge"
 					}
-					"LinuxNote"
-					{
-						"ControlName"	"EditablePanel"
-						"XPos"	"0"
-						"YPos"	"211"
-						"ZPos"	"2"
-						"Wide"	"280"
-						"Tall"	"30"
-						"Visible"	"0" [!$LINUX]
-						"Visible"	"1" [$LINUX]
-						"MouseInputEnabled"	"0"
-						"Stripe"
-						{
-							"ControlName"	"EditablePanel"
-							"XPos"	"6"
-							"YPos"	"6"
-							"ZPos"	"1"
-							"Wide"	"2"
-							"Tall"	"13"
-							"MouseInputEnabled"	"0"
-							"PaintBackground"	"1"
-							"BGColor_Override"	"Menu_Danger"
-						}
-						"Text"
-						{
-							"ControlName"	"CExLabel"
-							"XPos"	"14"
-							"YPos"	"6"
-							"ZPos"	"1"
-							"Wide"	"260"
-							"Tall"	"13"
-							"MouseInputEnabled"	"0"
-							"Font"	"Menu_Item"
-							"LabelText"	"Marked settings may be broken on Linux."
-							"TextAlignment"	"west"
-							"FGColor"	"Button_Panel_Heading"
-						}
-					}
 					"SprayLegend"
 					{
 						"ControlName"	"EditablePanel"
 						"XPos"	"0"
-						"YPos"	"211" [!$LINUX]
-						"YPos"	"236" [$LINUX]
+						"YPos"	"211"
 						"ZPos"	"2"
 						"Wide"	"280"
 						"Tall"	"46"
@@ -10513,12 +10474,10 @@
 						{
 							"ControlName"	"EditablePanel"
 							"XPos"	"0"
-							"YPos"	"0" [!$LINUX]
-							"YPos"	"25" [$LINUX]
+							"YPos"	"0"
 							"ZPos"	"1"
 							"Wide"	"f0"
-							"Tall"	"f0" [!$LINUX]
-							"Tall"	"f25" [$LINUX]
+							"Tall"	"f0"
 							"ProportionalToParent"	"1"
 							"Notes_jump"
 							{

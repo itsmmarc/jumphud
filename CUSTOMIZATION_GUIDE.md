@@ -40,9 +40,8 @@ The menu uses these markers:
 | **Jump only** tag           | Only affects Jump Mode                                                                    |
 | **Casual only** tag         | Only affects Casual Mode                                                                  |
 | Restart arrow               | Restart the game to fully apply the option. "Restart game to apply all changes" shows above Apply Changes after you change one |
-| Stripe at the left of a row | May not work on Linux (shown on Linux only)                                               |
 
-In this guide, **Restart**, **Jump**, **Casual** and **No Linux** stand for these markers.
+In this guide, **Restart**, **Jump** and **Casual** stand for these markers.
 
 Your choices are saved in `tf/cfg/jumphud/`, separate from the HUD's own files.
 
@@ -144,8 +143,8 @@ Each speedo section has a **Reset** button that puts that section back to JumpHU
 | Style > Shadows    | On, off                                                                     | On                              |
 | Style > Heighto Units | Height, Velocity                                                         | Height                          |
 | Colors             | Horizontal, Vertical, Absolute and Heighto: Dynamic, Rainbow or Static                | Dynamic               |
-| Dynamic Colors     | Main, Close and Good colors: standard colors (**No Linux**)                 | White, light blue, bright green |
-| Heighto Dynamic Colors | Main, Re-Double, Re-Triple and Max Velocity colors: standard colors (**No Linux**) | White, light blue, bright green, gold |
+| Dynamic Colors     | Main, Close and Good colors: standard colors                                | White, light blue, bright green |
+| Heighto Dynamic Colors | Main, Re-Double, Re-Triple and Max Velocity colors: standard colors                | White, light blue, bright green, gold |
 
 The default dynamic colors (apart from white) aren't standard colors. To get them back, use the section's **Reset**, which also resets the rest of the section.
 
@@ -159,7 +158,7 @@ The default dynamic colors (apart from white) aren't standard colors. To get the
 | Style > Shadows              | On, off                                                              | On                              |
 | Colors > Precise Horizontal Speedo | On (860-890 u/s sweetspot), off (850-900 u/s)                  | Off                             |
 | Colors                       | Horizontal, Vertical and Absolute: Dynamic, Rainbow or Static                | Dynamic                 |
-| Dynamic Colors               | Main, Close and Good colors: standard colors (**No Linux**)          | White, light blue, bright green |
+| Dynamic Colors               | Main, Close and Good colors: standard colors                         | White, light blue, bright green |
 
 ## Speedo Bars
 
@@ -174,7 +173,7 @@ These speedos are designed to help with demoman airpogo.
 | Style > Markers            | On, off                                                     | On                             |
 | Style > Borders            | Disabled, Minimal, Outlined                                 | Minimal                        |
 | Colors                     | Horizontal and Vertical: Dynamic, Rainbow or Static                | Dynamic                 |
-| Dynamic Colors             | Main, Close and Good colors: standard colors (**No Linux**) | Grey, light blue, bright green |
+| Dynamic Colors             | Main, Close and Good colors: standard colors                | Grey, light blue, bright green |
 
 The bars' **Precise Horizontal Speedo** option doesn't do anything yet.
 
