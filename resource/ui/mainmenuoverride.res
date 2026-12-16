@@ -17,6 +17,7 @@
 "#base"         "mainmenu_settings_test_state.res"     // HUD Settings control test bed (temporary): its logged files, then its panels
 "#base"         "mainmenu_settings_test.res"
 "#base"         "mainmenu_hotbar.res"
+"#base"         "../../../../cfg/jumphud/jh_friends.txt"     // Friends List: shows the friends window in mainmenu_window.res
 "#base"         "mainmenu_window.res"     // the pause menu window (tools/build_menu_window.py), after jh_mmoverride_casual.txt so Casual Mode can change it
 "#base"         "mainmenu_window_tag.res"     // its notification tag: here only, since hud_reloadscheme would reset its count text
 "#base"         "mainmenuoverride_base.res"

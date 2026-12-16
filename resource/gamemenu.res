@@ -22,6 +22,11 @@
         "Command"           "engine"
         "OnlyAtMenu"        "1"
     }
+    "FriendsList"	// the friends list window, at the main menu and in-game (shown by its setting, jh_friends.txt)
+    {
+        "label"             "."
+        "Command"           "engine"
+    }
     "CasualToggle_Jump"
     {
         "label"             " "

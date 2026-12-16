@@ -27,6 +27,7 @@
 "#base"         "../resource/ui/mainmenu_settings_state.res"     // the HUD Settings menu: its logged files, then its panels (hud_reloadscheme rereads this file, not mainmenuoverride.res)
 "#base"         "../resource/ui/mainmenu_settings.res"
 "#base"         "../resource/ui/mainmenu_hotbar.res"     // the complete hotbar, after its logged files and jh_customization_submenu.txt so they win
+"#base"         "../../../cfg/jumphud/jh_friends.txt"     // Friends List: shows the friends window in mainmenu_window.res
 "#base"         "../resource/ui/mainmenu_window.res"     // the pause menu window, after jh_mmoverride_casual.txt so Casual Mode can change it
 "#base"         "../../../cfg/jumphud/jh_resprompt.txt"     // the first-run resolution prompt: its logged file, then the prompt (hidden by default)
 "#base"         "../resource/ui/mainmenu_resolution_prompt.res"

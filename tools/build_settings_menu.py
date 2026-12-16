@@ -1296,6 +1296,7 @@ def write_fonts():
             "        {", '            "1"', "            {",
             '                "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]',
             '                "name"              "IBM Plex Sans Condensed" [$LINUX]',
+            '                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight',
             '                "tall"          "17"', '                "weight"        "700"', '                "antialias"     "1"',
             "            }", "        }"]
     for font, key_ in SHOWCASE.items():

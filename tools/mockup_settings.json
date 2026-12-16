@@ -1,5 +1,5 @@
 {
-  "source": "jumphud-svelte bb708fd",
+  "source": "jumphud-svelte dc9ebff",
   "repo": "D:/Files/_DEV/jumphud-svelte",
   "pages": [
     {
@@ -212,6 +212,13 @@
                   "id": "playerModel",
                   "label": "Show Player Model",
                   "default": true
+                },
+                {
+                  "type": "toggle",
+                  "id": "friendsList",
+                  "label": "Friends List",
+                  "default": false,
+                  "note": "May cause performance issues"
                 },
                 {
                   "type": "toggle",

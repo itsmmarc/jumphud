@@ -113,6 +113,7 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "scoreboardPing": cvar("tf_scoreboard_ping_as_text"),
         "closedCaptions": cvar("closecaption"),
         "playerModel": cvar("cl_hud_playerclass_use_playermodel"),
+        "friendsList": toggle("jh_friends_on", "jh_friends_off"),
         "consoleLog": toggle("jh_conlog_on", "jh_conlog_off"),
         "windowResolution": {"None": "jh_resolution_reset",     # no header lines: what the HUD has before the first-run prompt
                              **{r: f"jh_resolution_{r[:-1]}" for r in

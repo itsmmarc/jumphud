@@ -2,7 +2,8 @@
 // PAUSE MENU WINDOW, built by tools/build_menu_window.py from the jumphud-svelte mockup (the Header Bell layout, Inset Well panels).
 // Tune values there, or note hand edits before regenerating.
 // Loaded by mainmenuoverride.res and scripts/hudlayout.res, after jh_mmoverride_casual.txt: mainmenuoverride_casual.res
-// changes a few keys here in Casual Mode. The notification tag is in mainmenu_window_tag.res.
+// changes a few keys here in Casual Mode. The notification tag is in mainmenu_window_tag.res. The friends list's
+// window is in resource/ui/custom/friends/friends.res, loaded only while its setting is on; this file hides it.
 // ==================================================================================================================================================
 "Resource/UI/MainMenuOverride.res"
 {
@@ -1770,6 +1771,21 @@
 						"ProportionalToParent"	"1"
 					}
 				}
+			}
+		}
+		"FriendsList"
+		{
+			"ControlName"	"EditablePanel"
+			"XPos"	"c164"
+			"YPos"	"110"
+			"ZPos"	"15"
+			"Wide"	"136"
+			"Tall"	"200"
+			"ProportionalToParent"	"1"
+			"FriendsWindow"
+			{
+				"ControlName"	"EditablePanel"
+				"Visible"	"0"
 			}
 		}
 	}

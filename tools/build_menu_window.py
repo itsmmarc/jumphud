@@ -241,6 +241,57 @@ def layout(name, at_menu):
 window = box("MenuWindow", X, Y, W, H, 15)
 window.add(layout("Window_InGame", False), layout("Window_AtMenu", True))
 
+
+# ---------------------------------------------------------------------------------------------------------------------
+# The friends list (HUD Settings > HUD > General > Miscellaneous > Friends List): a window like the menu
+# window, mirrored on the right, the Steam friends list in its well, as tall as the in-game menu window (at the main menu
+# too). FriendsList is a gamemenu.res entry with no SubButton and no OnlyInGame/OnlyAtMenu, so it shows in both.
+# The list costs performance, so the window is only loaded while the setting is on: it's in its own file
+# (resource/ui/custom/friends/friends.res), which jh_friends_on (cfg/customization/jh_tfsettings.cfg) logs as the #base of
+# cfg/jumphud/jh_friends.txt. mainmenu_window.res keeps a stub of it, hidden: TF2 keeps a panel it made once, with its last
+# settings, after its block stops loading, so turning it off would otherwise leave it showing until a restart.
+# ---------------------------------------------------------------------------------------------------------------------
+FRIEND_H, FRIEND_GAP = ROW, 2      # steamfriendpanel.res's rows (its layout follows the row's size): a menu row tall
+SCROLL_W = 4
+FRIENDS_X = f"c{300 - W}"          # its right edge as far from the middle as the menu window's left
+FRIENDS_WELL_H, FRIENDS_H = WELL_H, H      # the in-game menu window's: 8 rows show
+
+
+def friends():
+    entry_ = box("FriendsList", FRIENDS_X, Y, W, FRIENDS_H, 15)
+    # Visible written out (as a list, which the writer doesn't drop as a default), or the stub's 0 would show through
+    win = box("FriendsWindow", 0, 0, W, FRIENDS_H, 1, visible=[(1, None)], PaintBackground=1,
+              BGColor_Override="Button_Panel_Rim")
+    win.add(image("Shade", 0, 0, W, FRIENDS_H, 1, "logos/jh/hotbar/panel_shade"),
+            bordered("Rim", 0, 0, W, FRIENDS_H, 2, "Button_Panel_Rim_Frame"),
+            bordered("Well", WELL_X, WELL_Y, WELL_W, FRIENDS_WELL_H, 2, "Button_Panel_Well_Frame"))
+    header = box("Header", RIM, RIM, WELL_W, HEADER, 3, MouseInputEnabled=0)
+    header.add(image("Face", 0, 0, WELL_W, HEADER, 1, IMG + "header"),
+               bordered("Plate", 0, 0, WELL_W, HEADER, 2, "Menu_Plate_Frame"),
+               label("Title", 6, 0, WELL_W - 12, HEADER, 3, "Friends", "Menu_Group", C_TEXT))
+    win.add(header)
+    # the list fills the well's padding box; rows leave room for the scroll bar (restrict_width 0: TF2 would narrow them
+    # by its width anyway, shown or not)
+    list_w, list_h = WELL_W - 2 * PAD, FRIENDS_WELL_H - 2 * PAD
+    container = box("FriendsContainer", WELL_X + PAD, WELL_Y + PAD, list_w, list_h, 4)
+    friends_list = Panel("SteamFriendsList", "CSteamFriendsListPanel", 0, 0, "f0", "f0", 1, PaintBackground=0,
+                         columns_count=1, inset_x=0, inset_y=0, row_gap=FRIEND_GAP, column_gap=0, restrict_width=0)
+    friends_list.add(menu_kit.settings_block("FriendPanel_KV", Wide=list_w - SCROLL_W - 2, Tall=FRIEND_H),
+                     menu_kit.settings_block("ScrollBar", XPos="rs1", YPos=0, Wide=SCROLL_W,
+                                             Tall="f0", ZPos=1000, ProportionalToParent=1, nobuttons=1).add(
+                         menu_kit.settings_block("Slider", PaintBackgroundType=0,
+                                                 FGColor_Override="Button_Panel_Divider")))
+    container.add(friends_list)
+    win.add(container)
+    return entry_.add(win)
+
+
+def friends_stub():
+    """The setting's off state, in mainmenu_window.res: FriendsWindow hidden (friends.res, loaded first, outranks it)."""
+    stub = Panel("FriendsWindow", "EditablePanel")
+    stub.keys = {"ControlName": "EditablePanel", "Visible": 0}
+    return box("FriendsList", FRIENDS_X, Y, W, FRIENDS_H, 15).add(stub)
+
 # ---------------------------------------------------------------------------------------------------------------------
 # TF2's notification button, as the title bar's tag (mainmenuoverride_base.res no longer has it). Its own file, #based
 # only by mainmenuoverride.res: hud_reloadscheme (every hotbar click) reapplying LabelText "%noticount%" showed "%" until
@@ -339,9 +390,17 @@ def write(path, about, body):
 
 body = []
 _write_panel(window, 2, body)
+_write_panel(friends_stub(), 2, body)
 write("resource/ui/mainmenu_window.res",
       ["// Loaded by mainmenuoverride.res and scripts/hudlayout.res, after jh_mmoverride_casual.txt: mainmenuoverride_casual.res",
-       "// changes a few keys here in Casual Mode. The notification tag is in mainmenu_window_tag.res."], body)
+       "// changes a few keys here in Casual Mode. The notification tag is in mainmenu_window_tag.res. The friends list's",
+       "// window is in resource/ui/custom/friends/friends.res, loaded only while its setting is on; this file hides it."], body)
+body = []
+_write_panel(friends(), 2, body)
+(HUD / "resource/ui/custom/friends").mkdir(exist_ok=True)
+write("resource/ui/custom/friends/friends.res",
+      ["// The friends list's window (HUD Settings > HUD > General > Miscellaneous > Friends List). #based by",
+       "// cfg/jumphud/jh_friends.txt only while the setting is on (jh_friends_on), since the list costs performance."], body)
 write("resource/ui/mainmenu_window_tag.res",
       ["// The notification tag in the window's title bar: TF2's Notifications_ShowButtonPanel. Loaded only by mainmenuoverride.res,",
        "// because hud_reloadscheme reapplying its %noticount% text shows \"%\" until the next notification change."],

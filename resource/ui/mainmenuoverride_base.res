@@ -285,7 +285,7 @@
         "pin_to_sibling_corner"         "PIN_TOPLEFT"
     }
     // ==================================================================================================================================================
-    // FRIENDS LIST
+    // MOTD (the friends list is in mainmenu_window.res, tools/build_menu_window.py)
     // ==================================================================================================================================================
     "MOTD_Panel"	// disabled
     {
@@ -297,123 +297,6 @@
         "Wide"                  "110"
         "Tall"                  "214"
         "Visible"               "0"
-    }
-    "NotMOTD_Panel"
-    {
-        "ControlName"           "EditablePanel"
-        "FieldName"             "NotMOTD_Panel"
-        "XPos"                  "c150"
-        "YPos"                  "cs-0.5"
-        "ZPos"                  "11"
-        "Wide"                  "110"
-        "Tall"                  "214"
-        "Visible"               "0"     // the friends list: the pause menu window leaves it out (it costs performance in-game)
-        "CloseButton"	// disabled
-        {
-            "ControlName"                       "CExImageButton"
-            "FieldName"                         "CloseButton"
-            "XPos"                              "rs1"
-            "YPos"                              "0"
-            "ZPos"                              "1"
-            "Wide"                              "16"
-            "Tall"                              "16"
-            "Visible"                           "0"
-            "Enabled"                           "0"
-            "ProportionalToParent"              "1"
-            "Font"                              "Symbols18"
-            "TextAlignment"                     "center"
-            "LabelText"                         "X"
-            "AllCaps"                           "1"
-            "Command"                           "motd_hide"
-            "ActionSignalLevel"                 "2"
-            "Sound_Depressed"                   "UI/buttonclick.wav"
-            "PaintBackground"                   "1"
-            "RoundedCorners"                    "0"
-            "DefaultBGColor_Override"           "TransparentLightBlack"
-            "ArmedBGColor_Override"             "TransparentLightBlack"
-            "DepressedBGColor_Override"         "TransparentLightBlack"
-            "DefaultFGColor_Override"           "White"
-            "ArmedFGColor_Override"             "Menu_Accent"
-            "DepressedFGColor_Override"         "Menu_Accent"
-        }
-        "FriendsContainer"
-        {
-            "ControlName"                   "EditablePanel"
-            "FieldName"                     "FriendsContainer"
-            "XPos"                          "cs-0.5"
-            "YPos"                          "cs-0.5"
-            "ZPos"                          "0"
-            "Wide"                          "f0"
-            "Tall"                          "f0"
-            "Visible"                       "1"
-            "ProportionalToParent"          "1"
-            "PaintBackground"               "1"
-            "PaintBackgroundType"           "0"
-            "BGColor_Override"              "TransparentLightBlack"
-            "TitleLabel"
-            {
-                "ControlName"                       "CExLabel"
-                "FieldName"                         "TitleLabel"
-                "XPos"                              "0"
-                "YPos"                              "0"
-                "Wide"                              "f0"
-                "Tall"                              "16"
-                "Visible"                           "1"
-                "Enabled"                           "1"
-                "ProportionalToParent"              "1"
-                "Use_Proportional_Insets"           "1"
-                "Font"                              "Menu_Small"
-                "LabelText"                         "#TF_Competitive_Friends"
-                "TextAlignment"                     "west"
-                "TextInsetX"                        "3"
-                "FGColor"                           "White"
-                "PaintBackground"                   "1"
-                "PaintBackgroundType"               "0"
-                "BGColor_Override"                  "TransparentLightBlack"
-            }
-            "SteamFriendsList"
-            {
-                "ControlName"                   "CSteamFriendsListPanel"
-                "FieldName"                     "SteamFriendsList"
-                "XPos"                          "rs1"
-                "YPos"                          "rs1-2"
-                "ZPos"                          "500"
-                "Wide"                          "f2"
-                "Tall"                          "f20"
-                "Visible"                       "1"
-                "ProportionalToParent"          "1"
-                "PaintBackground"               "0"
-                "PaintBackgroundType"           "0"
-                "BGColor_Override"              "0 0 0 255"
-                "columns_count"                 "1"
-                "inset_x"                       "0"
-                "inset_y"                       "0"
-                "row_gap"                       "2"
-                "column_gap"                    "0"
-                "restrict_width"                "0"
-                "FriendPanel_KV"
-                {
-                    "Wide"          "104"
-                    "Tall"          "20"
-                }
-                "ScrollBar"
-                {
-                    "ControlName"                   "ScrollBar"
-                    "FieldName"                     "ScrollBar"
-                    "XPos"                          "rs1"
-                    "YPos"                          "0"
-                    "Tall"                          "f0"
-                    "Wide"                          "4"
-                    "ZPos"                          "1000"
-                    "nobuttons"                     "1"
-                    "ProportionalToParent"          "1"
-                    "Slider"
-                    {
-                        "FGColor_Override"          "ScrollBar"
-                    }
-                }
-            }
-        }
     }
     // ==================================================================================================================================================
     // NOTIFICATIONS PANEL
