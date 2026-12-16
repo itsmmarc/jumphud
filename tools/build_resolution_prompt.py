@@ -14,6 +14,8 @@ textures. Their corners are rounded over the well by Menu_Round_Well_Edge (tools
 
 Usage, from the HUD root: python tools/build_resolution_prompt.py
 """
+import json
+
 import menu_kit
 from menu_kit import (HUD, IMG, ROW, C_LABEL, C_POPOVER_DIM, C_TEXT, B_POPOVER_SHADOW, box, bordered, image, key,
                       key_shadow, label, rounded, wrap_lines, tracks, write_res)
@@ -22,6 +24,10 @@ from menu_controls import tag_label
 menu_kit.HOVER_DIR = "hover_menu"     # the HUD Settings menu's hover textures
 
 RESOLUTIONS = ["2160p", "1440p", "1200p", "1080p", "1024p", "900p", "768p", "720p", "664p", "600p"]
+# the HUD Settings menu's Resolution options (None first), whose item numbers its log aliases use
+MENU_OPTIONS = next(s["options"] for p in json.loads((HUD / "tools/mockup_settings.json").read_text(encoding="utf-8"))["pages"]
+                    for sec in p["sections"] for g in sec["groups"] for s in g["settings"] if s["id"] == "windowResolution")
+assert set(RESOLUTIONS) <= set(MENU_OPTIONS), "a prompt key isn't in the menu's Resolution options"
 COLUMNS = 5
 COL = 52                              # a column; the outer two keys are 2 narrower (tracks)
 RIM, HEADER = 3, 24                   # the menu window's
@@ -91,7 +97,9 @@ def main():
         edges = "LT" + ("R" if c == COLUMNS - 1 else "") + ("B" if r == rows - 1 else "")
         kx, ky = col_starts[c], row_starts[r]
         last_col, last_row = c == COLUMNS - 1, r == rows - 1
-        command = f"jh_resolution_{res[:-1]}; jh_m_windowresolution_o{i}; jh_m_restart_on; jh_resprompt_clear"
+        # the menu's item for res: its place in the dropdown's options, which start with None
+        item = MENU_OPTIONS.index(res)
+        command = f"jh_resolution_{res[:-1]}; jh_m_windowresolution_o{item}; jh_m_restart_on; jh_resprompt_clear"
         strip.add(key(f"Res{res[:-1]}", kx, ky, col_sizes[c], row_sizes[r], 2, res, command, edges=edges,
                       wide=f"f{kx}" if kx and last_col else None, tall=f"f{ky}" if ky and last_row else None))
     strip.add(rounded(grid_w, grid_h, 20, "Well"))

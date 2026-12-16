@@ -1,5 +1,5 @@
 {
-  "source": "jumphud-svelte 5a5c5fd",
+  "source": "jumphud-svelte bb708fd",
   "repo": "D:/Files/_DEV/jumphud-svelte",
   "pages": [
     {
@@ -231,6 +231,7 @@
                   "id": "windowResolution",
                   "label": "Resolution",
                   "options": [
+                    "None",
                     "2160p",
                     "1440p",
                     "1200p",
@@ -242,7 +243,7 @@
                     "664p",
                     "600p"
                   ],
-                  "default": "1080p",
+                  "default": "None",
                   "tags": [
                     "Restart"
                   ]

@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU: List_world_viewmodels, from mainmenu_settings.res (jumphud-svelte 5a5c5fd), made by
+// HUD SETTINGS MENU: List_world_viewmodels, from mainmenu_settings.res (jumphud-svelte bb708fd), made by
 // tools/build_settings_menu.py. #base'd by a logged file (jh_m_view or jh_m_pop) while it shows.
 "world_viewmodels.res"
 {
