@@ -200,22 +200,26 @@
         }
         "106"   // Main menu hotbar: m0rehud_icons with each tile icon a tile wide and centered
         {
-            "Font"          "resource/scheme/fonts/jh_tile_icons_m.ttf"
+            "Font"          "resource/scheme/fonts/jh_tile_icons_m.ttf" [$WINDOWS]
+            "Font"          "resource/scheme/fonts/jh_tile_icons_m_linux.ttf" [$LINUX]   // its bbox spans the win metrics, so Linux sizes it as Windows does (tools/make_linux_tile_fonts.py)
             "Name"          "JH Tile Icons M"
         }
         "107"   // Main menu hotbar: jumphud_icons with each tile icon a tile wide and centered, and fixed vertical metrics
         {
-            "Font"          "resource/scheme/fonts/jh_tile_icons_j.otf"
+            "Font"          "resource/scheme/fonts/jh_tile_icons_j.otf" [$WINDOWS]
+            "Font"          "resource/scheme/fonts/jh_tile_icons_j_linux.otf" [$LINUX]   // its bbox spans the win metrics, so Linux sizes it as Windows does (tools/make_linux_tile_fonts.py)
             "Name"          "JH Tile Icons J"
         }
         "108"   // Main menu hotbar: tf2_class_icons with the speedo icons (N, R) a tile wide and centered
         {
-            "Font"          "resource/scheme/fonts/jh_tile_icons_c.ttf"
+            "Font"          "resource/scheme/fonts/jh_tile_icons_c.ttf" [$WINDOWS]
+            "Font"          "resource/scheme/fonts/jh_tile_icons_c_linux.ttf" [$LINUX]   // its bbox spans the win metrics, so Linux sizes it as Windows does (tools/make_linux_tile_fonts.py)
             "Name"          "JH Tile Icons C"
         }
         "109"   // Main menu hotbar: hypnotize_icons with the save and teleport icons (a, e) a tile wide and centered
         {
-            "Font"          "resource/scheme/fonts/jh_tile_icons_h.ttf"
+            "Font"          "resource/scheme/fonts/jh_tile_icons_h.ttf" [$WINDOWS]
+            "Font"          "resource/scheme/fonts/jh_tile_icons_h_linux.ttf" [$LINUX]   // its bbox spans the win metrics, so Linux sizes it as Windows does (tools/make_linux_tile_fonts.py)
             "Name"          "JH Tile Icons H"
         }
         "110"   // Settings menus: the mockup's thin tick, cross and arrows on Marlett's letters (a, r, 6, 4). Made by tools/make_menu_font.py
