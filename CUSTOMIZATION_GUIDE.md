@@ -2,7 +2,7 @@
 
 This guide lists the customization options in JumpHUD and where to find them.
 
-For binds and config files, see the [config guide](CONFIG_GUIDE.md). For options that don't work from the menu on Linux, see the [Linux customization guide](LINUX_CUSTOMIZATION_GUIDE.md).
+For binds and config files, see the [config guide](CONFIG_GUIDE.md).
 
 ## Contents
 
@@ -106,7 +106,7 @@ Team Status only shows in Casual Mode by default.
 | Tempus Panels > Position            | Top left, top right, middle left, middle right, bottom left, bottom right | Middle right |
 | Tempus Panels > Background          | On, off (**Restart**)                                           | Off          |
 | Tempus Panels > Tempus Speedo Background | On, off                                                    | Off          |
-| Damage Indicator > Color            | Default, Rainbow, Disabled, standard colors (**No Linux**)      | Default      |
+| Damage Indicator > Color            | Default, Rainbow, Disabled, standard colors                     | Default      |
 | Input Display > Size                | Small, Medium, Large                                            | Medium       |
 | Input Display > Position            | Top left, top right, bottom left, bottom right                  | Bottom right |
 | Input Display > Color               | Standard colors                                                 | White        |
@@ -143,7 +143,7 @@ Each speedo section has a **Reset** button that puts that section back to JumpHU
 | Style > Rounding   | On, off                                                                     | On                              |
 | Style > Shadows    | On, off                                                                     | On                              |
 | Style > Heighto Units | Height, Velocity                                                         | Height                          |
-| Colors             | Horizontal, Vertical, Absolute and Heighto: Dynamic, Rainbow or Static (**No Linux**) | Dynamic               |
+| Colors             | Horizontal, Vertical, Absolute and Heighto: Dynamic, Rainbow or Static                | Dynamic               |
 | Dynamic Colors     | Main, Close and Good colors: standard colors (**No Linux**)                 | White, light blue, bright green |
 | Heighto Dynamic Colors | Main, Re-Double, Re-Triple and Max Velocity colors: standard colors (**No Linux**) | White, light blue, bright green, gold |
 
@@ -158,7 +158,7 @@ The default dynamic colors (apart from white) aren't standard colors. To get the
 | Style > Rounding             | On, off                                                              | On                              |
 | Style > Shadows              | On, off                                                              | On                              |
 | Colors > Precise Horizontal Speedo | On (860-890 u/s sweetspot), off (850-900 u/s)                  | Off                             |
-| Colors                       | Horizontal, Vertical and Absolute: Dynamic, Rainbow or Static (**No Linux**) | Dynamic                 |
+| Colors                       | Horizontal, Vertical and Absolute: Dynamic, Rainbow or Static                | Dynamic                 |
 | Dynamic Colors               | Main, Close and Good colors: standard colors (**No Linux**)          | White, light blue, bright green |
 
 ## Speedo Bars
@@ -170,10 +170,10 @@ These speedos are designed to help with demoman airpogo.
 | Speedos > Horizontal Speedo | On, off                                                    | On                             |
 | Speedos > Vertical Speedo  | On, off                                                     | On                             |
 | Style > Compact            | On, off. Turns the vertical bar sideways, under the horizontal one | Off                     |
-| Style > Transparent        | On, off (**No Linux**)                                      | Off                            |
+| Style > Transparent        | On, off                                                     | Off                            |
 | Style > Markers            | On, off                                                     | On                             |
 | Style > Borders            | Disabled, Minimal, Outlined                                 | Minimal                        |
-| Colors                     | Horizontal and Vertical: Dynamic, Rainbow or Static (**No Linux**) | Dynamic                 |
+| Colors                     | Horizontal and Vertical: Dynamic, Rainbow or Static                | Dynamic                 |
 | Dynamic Colors             | Main, Close and Good colors: standard colors (**No Linux**) | Grey, light blue, bright green |
 
 The bars' **Precise Horizontal Speedo** option doesn't do anything yet.
@@ -275,7 +275,7 @@ You can only use one shader at a time. Some are very dark, so try using them wit
 
 ## Texture Replacements
 
-**Jump, No Linux**
+**Jump.**
 
 | Option   | Choices              | Default |
 | -------- | -------------------- | ------- |
@@ -288,8 +288,6 @@ You can only use one shader at a time. Some are very dark, so try using them wit
 Custom trigger and tools textures don't work on maps that include their own versions. After leaving one of these maps, click **Apply Changes** to get your textures back. They can also cause errors when packing a map in Hammer. See the known issues in the [README](README.md) for a fix.
 
 ## Projectiles
-
-**No Linux**
 
 | Option                       | Choices                           | Default |
 | ---------------------------- | --------------------------------- | ------- |
@@ -304,7 +302,7 @@ Custom trigger and tools textures don't work on maps that include their own vers
 | ------------------------------ | --------------------------------------- |
 | Water > Draw Water             | `mat_drawwater`                         |
 | Water > Draw Water Fog         | `fog_enable_water_fog`                  |
-| Water > Draw Water Particles   | Water particles (**No Linux**)          |
+| Water > Draw Water Particles   | Water particles                         |
 | Props > Draw Static Props      | `r_drawstaticprops`                     |
 | Props > Draw Detail Props      | `r_drawdetailprops`                     |
 | Props > Draw Overlay Fragments | `r_renderoverlayfragment`               |
@@ -331,7 +329,7 @@ Transparent viewmodels also change some graphics settings, including bloom, HDR,
 
 | Option | Choices                             | Default |
 | ------ | ----------------------------------- | ------- |
-| Size   | Small, Medium, Large (**No Linux**) | Medium  |
+| Size   | Small, Medium, Large                | Medium  |
 
 Each spraypaint color has its own bind: `+jh_spraypaint_rainbow`, or `+jh_spraypaint_<color>` with a standard color in lowercase, for example `bind t +jh_spraypaint_blue`. The section lists them all. Click one to show it in the console, where you can copy it.
 
@@ -418,8 +416,8 @@ These options aren't in the menu. Replace `<color>` with a standard color in low
 
 | Command                                              | What it does                                                   |
 | ---------------------------------------------------- | -------------------------------------------------------------- |
-| `jh_toolsblack_default`, `jh_toolsblack_tile`        | Changes only toolsblack (**No Linux**)                         |
-| `jh_toolswhite_default`, `jh_toolswhite_tile`        | Changes only toolswhite (**No Linux**)                         |
+| `jh_toolsblack_default`, `jh_toolsblack_tile`        | Changes only toolsblack                                        |
+| `jh_toolswhite_default`, `jh_toolswhite_tile`        | Changes only toolswhite                                        |
 | `jh_speedorainbow`                                   | Turns rainbow on or off for every speedo at once               |
 | `jh_xhair_preset_itsame`                             | Applies a preset for the HUD crosshair                         |
 | `jh_hud_preset_itsame`                               | Resets the HUD, then applies a preset for the whole HUD        |

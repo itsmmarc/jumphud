@@ -1762,20 +1762,6 @@
 										"PaintBorder"	"1"
 										"border"	"Menu_Tag"
 									}
-									"Linux"
-									{
-										"ControlName"	"EditablePanel"
-										"XPos"	"6"
-										"YPos"	"0"
-										"ZPos"	"20"
-										"Wide"	"2"
-										"Tall"	"96"
-										"Visible"	"0" [!$LINUX]
-										"Visible"	"1" [$LINUX]
-										"MouseInputEnabled"	"0"
-										"PaintBackground"	"1"
-										"BGColor_Override"	"Menu_Danger"
-									}
 								}
 								"triggers"
 								{
@@ -2475,20 +2461,6 @@
 										"PaintBorder"	"1"
 										"border"	"Menu_Tag"
 									}
-									"Linux"
-									{
-										"ControlName"	"EditablePanel"
-										"XPos"	"6"
-										"YPos"	"0"
-										"ZPos"	"20"
-										"Wide"	"2"
-										"Tall"	"96"
-										"Visible"	"0" [!$LINUX]
-										"Visible"	"1" [$LINUX]
-										"MouseInputEnabled"	"0"
-										"PaintBackground"	"1"
-										"BGColor_Override"	"Menu_Danger"
-									}
 								}
 								"tools"
 								{
@@ -3187,20 +3159,6 @@
 										"BGColor_Override"	"Blank"
 										"PaintBorder"	"1"
 										"border"	"Menu_Tag"
-									}
-									"Linux"
-									{
-										"ControlName"	"EditablePanel"
-										"XPos"	"6"
-										"YPos"	"0"
-										"ZPos"	"20"
-										"Wide"	"2"
-										"Tall"	"96"
-										"Visible"	"0" [!$LINUX]
-										"Visible"	"1" [$LINUX]
-										"MouseInputEnabled"	"0"
-										"PaintBackground"	"1"
-										"BGColor_Override"	"Menu_Danger"
 									}
 								}
 							}

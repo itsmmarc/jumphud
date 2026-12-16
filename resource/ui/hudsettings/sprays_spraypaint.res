@@ -1161,20 +1161,6 @@
 											"border"	"Menu_Round_Section_Edge"
 										}
 									}
-									"Linux"
-									{
-										"ControlName"	"EditablePanel"
-										"XPos"	"6"
-										"YPos"	"0"
-										"ZPos"	"20"
-										"Wide"	"2"
-										"Tall"	"24"
-										"Visible"	"0" [!$LINUX]
-										"Visible"	"1" [$LINUX]
-										"MouseInputEnabled"	"0"
-										"PaintBackground"	"1"
-										"BGColor_Override"	"Menu_Danger"
-									}
 								}
 								"SprayBinds"
 								{

@@ -321,7 +321,6 @@
             {
               "id": "damage",
               "title": "Damage Indicator",
-              "brokenOnLinux": true,
               "settings": [
                 {
                   "type": "color",
@@ -569,7 +568,6 @@
                   "type": "speedoColor",
                   "id": "soldierHorizontalMode",
                   "label": "Horizontal Speedo",
-                  "brokenOnLinux": true,
                   "default": "Dynamic",
                   "colorId": "soldierHorizontalColor",
                   "dynamicIds": [
@@ -582,7 +580,6 @@
                   "type": "speedoColor",
                   "id": "soldierVerticalMode",
                   "label": "Vertical Speedo",
-                  "brokenOnLinux": true,
                   "default": "Dynamic",
                   "colorId": "soldierVerticalColor",
                   "dynamicIds": [
@@ -595,7 +592,6 @@
                   "type": "speedoColor",
                   "id": "soldierAbsoluteMode",
                   "label": "Absolute Speedo",
-                  "brokenOnLinux": true,
                   "default": "Dynamic",
                   "colorId": "soldierAbsoluteColor",
                   "dynamicIds": [
@@ -608,7 +604,6 @@
                   "type": "speedoColor",
                   "id": "soldierHeightoMode",
                   "label": "Heighto",
-                  "brokenOnLinux": true,
                   "default": "Dynamic",
                   "colorId": "soldierHeightoColor",
                   "dynamicIds": [
@@ -775,7 +770,6 @@
                   "type": "speedoColor",
                   "id": "demomanHorizontalMode",
                   "label": "Horizontal Speedo",
-                  "brokenOnLinux": true,
                   "default": "Dynamic",
                   "colorId": "demomanHorizontalColor",
                   "dynamicIds": [
@@ -788,7 +782,6 @@
                   "type": "speedoColor",
                   "id": "demomanVerticalMode",
                   "label": "Vertical Speedo",
-                  "brokenOnLinux": true,
                   "default": "Dynamic",
                   "colorId": "demomanVerticalColor",
                   "dynamicIds": [
@@ -801,7 +794,6 @@
                   "type": "speedoColor",
                   "id": "demomanAbsoluteMode",
                   "label": "Absolute Speedo",
-                  "brokenOnLinux": true,
                   "default": "Dynamic",
                   "colorId": "demomanAbsoluteColor",
                   "dynamicIds": [
@@ -890,8 +882,7 @@
                   "type": "toggle",
                   "id": "barTransparent",
                   "label": "Transparent",
-                  "default": false,
-                  "brokenOnLinux": true
+                  "default": false
                 },
                 {
                   "type": "toggle",
@@ -931,7 +922,6 @@
                   "type": "speedoColor",
                   "id": "barHorizontalMode",
                   "label": "Horizontal Speedo",
-                  "brokenOnLinux": true,
                   "default": "Dynamic",
                   "colorId": "barHorizontalColor",
                   "dynamicIds": [
@@ -944,7 +934,6 @@
                   "type": "speedoColor",
                   "id": "barVerticalMode",
                   "label": "Vertical Speedo",
-                  "brokenOnLinux": true,
                   "default": "Dynamic",
                   "colorId": "barVerticalColor",
                   "dynamicIds": [
@@ -1431,8 +1420,7 @@
                   "default": "Default",
                   "tags": [
                     "Jump only"
-                  ],
-                  "brokenOnLinux": true
+                  ]
                 },
                 {
                   "type": "choice",
@@ -1446,8 +1434,7 @@
                   "default": "Hex",
                   "tags": [
                     "Jump only"
-                  ],
-                  "brokenOnLinux": true
+                  ]
                 },
                 {
                   "type": "choice",
@@ -1461,8 +1448,7 @@
                   "default": "Default",
                   "tags": [
                     "Jump only"
-                  ],
-                  "brokenOnLinux": true
+                  ]
                 }
               ]
             }
@@ -1471,7 +1457,6 @@
         {
           "id": "projectiles",
           "title": "Projectiles",
-          "brokenOnLinux": true,
           "groups": [
             {
               "id": "rockets",
@@ -1550,8 +1535,7 @@
                   "type": "toggle",
                   "id": "drawWaterParticles",
                   "label": "Draw Water Particles",
-                  "default": true,
-                  "brokenOnLinux": true
+                  "default": true
                 }
               ]
             },
@@ -1656,8 +1640,7 @@
                     "Medium",
                     "Large"
                   ],
-                  "default": "Medium",
-                  "brokenOnLinux": true
+                  "default": "Medium"
                 }
               ],
               "info": "sprayBinds"

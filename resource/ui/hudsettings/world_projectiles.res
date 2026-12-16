@@ -968,20 +968,6 @@
 											"ProportionalToParent"	"1"
 										}
 									}
-									"Linux"
-									{
-										"ControlName"	"EditablePanel"
-										"XPos"	"6"
-										"YPos"	"0"
-										"ZPos"	"20"
-										"Wide"	"2"
-										"Tall"	"24"
-										"Visible"	"0" [!$LINUX]
-										"Visible"	"1" [$LINUX]
-										"MouseInputEnabled"	"0"
-										"PaintBackground"	"1"
-										"BGColor_Override"	"Menu_Danger"
-									}
 								}
 								"rocketTrails"
 								{
@@ -1313,20 +1299,6 @@
 											"FGColor"	"Menu_Lit_Text"
 										}
 									}
-									"Linux"
-									{
-										"ControlName"	"EditablePanel"
-										"XPos"	"6"
-										"YPos"	"0"
-										"ZPos"	"20"
-										"Wide"	"2"
-										"Tall"	"24"
-										"Visible"	"0" [!$LINUX]
-										"Visible"	"1" [$LINUX]
-										"MouseInputEnabled"	"0"
-										"PaintBackground"	"1"
-										"BGColor_Override"	"Menu_Danger"
-									}
 								}
 								"Group_Stickies_72"
 								{
@@ -1523,20 +1495,6 @@
 											"ProportionalToParent"	"1"
 										}
 									}
-									"Linux"
-									{
-										"ControlName"	"EditablePanel"
-										"XPos"	"6"
-										"YPos"	"0"
-										"ZPos"	"20"
-										"Wide"	"2"
-										"Tall"	"24"
-										"Visible"	"0" [!$LINUX]
-										"Visible"	"1" [$LINUX]
-										"MouseInputEnabled"	"0"
-										"PaintBackground"	"1"
-										"BGColor_Override"	"Menu_Danger"
-									}
 								}
 								"stickyTrailColor"
 								{
@@ -1718,20 +1676,6 @@
 											"ScaleImage"	"1"
 											"ProportionalToParent"	"1"
 										}
-									}
-									"Linux"
-									{
-										"ControlName"	"EditablePanel"
-										"XPos"	"6"
-										"YPos"	"0"
-										"ZPos"	"20"
-										"Wide"	"2"
-										"Tall"	"24"
-										"Visible"	"0" [!$LINUX]
-										"Visible"	"1" [$LINUX]
-										"MouseInputEnabled"	"0"
-										"PaintBackground"	"1"
-										"BGColor_Override"	"Menu_Danger"
 									}
 								}
 							}

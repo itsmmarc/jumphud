@@ -25,7 +25,7 @@ Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte
 | inputColor | colours | `jh_color_skeys_<color>` | `jh_color_skeys.txt` | |
 | pipeStyle | Disabled, Charge Bar, Separate Bar | `jh_pipetimer_type_{off\|charge\|center}` | `jh_pipetimer_type.txt` | Separate Bar = `center` (`pipetimer_center.res`). An empty file means Disabled, but the default is Charge Bar, which first run and the preset set. |
 | pipeColor / pipeFlash | colours | `jh_color_pipetimer_{main\|flsh}_<color>` | `jh_color_pipetimer_{main\|flash}.txt` | |
-| damageColor | Default, Rainbow, Disabled, colours | `jh_damage_i_{default\|rainbow\|none\|<color>}` | `jh_damageindicator_clr.txt` | Linux |
+| damageColor | Default, Rainbow, Disabled, colours | `jh_damage_i_{default\|rainbow\|none\|<color>}` | `jh_damageindicator_clr.txt` | |
 | tempusPosition | 6 positions | `jh_tempus_sidepanel_{tl\|tr\|ml\|mr\|bl\|br}` | `jh_tempus_sidepanel_position.txt` | Middle Right is the default (`def`). |
 | tempusBackground | toggle | `jh_tempusbg_{enable\|disable}` | `jh_tempusbg_scheme.txt`, `jh_tempusbg_panel.txt` | Restart |
 | tempusSpeedoBg | toggle | `jh_tempusspeedobg_{on\|off}` | `jh_tempusspeedobg.txt` | |
@@ -44,16 +44,16 @@ Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte
 | Mockup id | Options | Alias | Log file | Notes |
 | --- | --- | --- | --- | --- |
 | shader | None, Mirror World, Exposure + 9 | `jh_shader_{none\|mirrorworld\|exposure\|celshade\|...\|redtint}` | `jh_shader.txt`, `jh_shader_visiblity.txt` | Mirror World is a tile (mockup e1b7a4f): `jh_shader_mirrorworld` logs `#base shader_mirrorworld.res` into `jh_shader.txt` and runs `jh_mirrorworld_on` (mouse, keys, main menu flip). Every other tile and None run `jh_shader_unmirror` first, which `jh_mirrorworld.cfg` points at `jh_mirrorworld_off` and `jh_mirrorworld_off.cfg` empties (both run at startup through `jh_mirrorworld_config.txt`). None turns visibility off. Each log also sets the pause menu's overlay (`MainMenuOverride > CustomShaderOverlay > SubButton`, in-game only), so every shader shows there; `hudlayout_customization.res` leaves its image and visible to `shader.res`. `jh_shader_mirrorworld.txt` and `jh_shader_mirrorworld_menu.txt` are no longer read. Exposure is the HUD's own shader (`shaders/fxc/exposure_ps20b.vcs`, source and build line in `tools/shadersrc/exposure/`); its tile image `shader-exposure.webp` was made by running the shader's maths on `shader-none.webp`. |
-| luxels | Default, Glass, Clear | `jh_luxels_{default\|glass\|glassclear}` | `jh_luxels.txt` | Linux |
-| triggers | Default, Hex | `jh_triggers_{default\|hex}` | `jh_triggers.txt` | Linux |
-| tools | Default, Tile | `jh_toolsblack_*` + `jh_toolswhite_*` | `jh_toolsblack.txt`, `jh_toolswhite.txt` | Linux. **GAP**: needs one alias that sets both. |
-| rocketColor | Default, Rainbow, colours | `jh_rocket_fire_{default\|rainbow\|<color>}` | `jh_rocketfiretrails.txt` | Linux (whole section) |
-| rocketTrails | toggle | `jh_rocket_trails_{on\|off}` | `jh_rocketrails.txt` | Linux |
-| stickyColor | Default, Rainbow, colours | `jh_stickybomb_*` | `jh_stickybombs.txt` | Linux. The aliases exist; only the menu row is new. |
-| stickyTrailColor | Default, Rainbow, colours | `jh_stickytrail_*` | `jh_stickytrails.txt` | Linux. Same as above. |
+| luxels | Default, Glass, Clear | `jh_luxels_{default\|glass\|glassclear}` | `jh_luxels.txt` | |
+| triggers | Default, Hex | `jh_triggers_{default\|hex}` | `jh_triggers.txt` | |
+| tools | Default, Tile | `jh_toolsblack_*` + `jh_toolswhite_*` | `jh_toolsblack.txt`, `jh_toolswhite.txt` | **GAP**: needs one alias that sets both. |
+| rocketColor | Default, Rainbow, colours | `jh_rocket_fire_{default\|rainbow\|<color>}` | `jh_rocketfiretrails.txt` | |
+| rocketTrails | toggle | `jh_rocket_trails_{on\|off}` | `jh_rocketrails.txt` | |
+| stickyColor | Default, Rainbow, colours | `jh_stickybomb_*` | `jh_stickybombs.txt` | The aliases exist; only the menu row is new. |
+| stickyTrailColor | Default, Rainbow, colours | `jh_stickytrail_*` | `jh_stickytrails.txt` | Same as above. |
 | drawWater | toggle | Cvar `mat_drawwater` | | |
 | drawWaterFog | toggle | Cvar `fog_enable_water_fog` | | |
-| drawWaterParticles | toggle | `jh_water_particles_{on\|off}` | `jh_water_particles*.txt` | Linux |
+| drawWaterParticles | toggle | `jh_water_particles_{on\|off}` | `jh_water_particles*.txt` | |
 | drawStaticProps | toggle | Cvar `r_drawstaticprops` | | |
 | drawDetailProps | toggle | Cvar `r_drawdetailprops` | | |
 | drawOverlays | toggle | Cvar `r_renderoverlayfragment` | | |
@@ -69,8 +69,8 @@ The page's sections are Spraypaint, Weapon Sprays and Spray Binds. The mockup dr
 
 | Mockup id | Options | Alias | Log file | Notes |
 | --- | --- | --- | --- | --- |
-| spraySize | Small, Medium, Large | `jh_sprayp_size_{small\|default\|large}` | `jh_spraypaint_size.txt` | Medium → `default` (clears the file). Linux |
-| tempusSpray1-3 | Default, the 19 `jh_spraylist.cfg` names | `jh_tspray<n>_{default\|<name in lower case>}` | `jh_tspray<n>.txt` | Not tagged Linux in the mockup (untested there; the VMTs have commented include lines as the fallback). The Tempus plugin's three decals (1 `hud/obj_circle_blue.vmt`, 2 `tools/toolshint.vmt`, 3 `vgui/achievements/tf_soldier_crouch_rocket_jump.vmt`) are **patch** materials: they `#base` the log file, then `<name>_default.vmt`, whose `include` is `<name>_orig.vmt` (the game's original). Picking a spray logs `x { include materials/<Name>.vmt }`, so the spray's own shader is used (the FB and WH ones and WallhackLarge are UnlitGeneric; the WH ones add `$ignorez`). All but WallhackLarge and Golly are 4096 units across (texture width x `$decalscale`: 4 for the 1024 textures, 8 for the 512 dev ones), tiled at `scale` = 2 x `$decalscale`. Aliases in `cfg/customization/jh_jumpsettings.cfg`; applied by `jh_reloadkeymaterials` (tested on the main menu 2026-12-09 with ImagePanels showing the three materials). |
+| spraySize | Small, Medium, Large | `jh_sprayp_size_{small\|default\|large}` | `jh_spraypaint_size.txt` | Medium → `default` (clears the file). |
+| tempusSpray1-3 | Default, the 19 `jh_spraylist.cfg` names | `jh_tspray<n>_{default\|<name in lower case>}` | `jh_tspray<n>.txt` | Works on Linux (tested 2026-12-16). The Tempus plugin's three decals (1 `hud/obj_circle_blue.vmt`, 2 `tools/toolshint.vmt`, 3 `vgui/achievements/tf_soldier_crouch_rocket_jump.vmt`) are **patch** materials: they `#base` the log file, then `<name>_default.vmt`, whose `include` is `<name>_orig.vmt` (the game's original). Picking a spray logs `x { include materials/<Name>.vmt }`, so the spray's own shader is used (the FB and WH ones and WallhackLarge are UnlitGeneric; the WH ones add `$ignorez`). All but WallhackLarge and Golly are 4096 units across (texture width x `$decalscale`: 4 for the 1024 textures, 8 for the 512 dev ones), tiled at `scale` = 2 x `$decalscale`. Aliases in `cfg/customization/jh_jumpsettings.cfg`; applied by `jh_reloadkeymaterials` (tested on the main menu 2026-12-09 with ImagePanels showing the three materials). |
 
 The Spraypaint section's bind list (`SprayBinds`) and the Spray Binds section (`TempusSprayBinds`) have no settings. They're the mockup's group `info` blocks: the commands, as buttons that print them to the console and open it (`build_settings_menu.spray_binds`, `tempus_spray_binds`).
 
@@ -86,16 +86,16 @@ The Spraypaint section's bind list (`SprayBinds`) and the Spray Binds section (`
 | {soldier,demoman}Rounding | toggle | `jh_speedo_{s\|d}_round_{always\|never}` | `jh_speedo_{s\|d}_rounding.txt` | |
 | {soldier,demoman}Shadows | toggle | `jh_speedo_{s\|d}_shadows_{on\|off}` | `jh_speedo_{s\|d}_shadows.txt` | |
 | heightoUnits | Height, Velocity | `jh_heighto_mode_{height\|velocity}` | `jh_heighto_mode.txt` | |
-| {owner}{H,V,A}Mode + Color | Dynamic, Rainbow, Static colour | `jh_color_speedos_{s\|d}_{h\|v\|a}_{dynamic\|<color>}`, `jh_color_bspeedo_{h\|v}_*` | `jh_color_speedos_*.txt`, `jh_color_bspeedo_*.txt` | Linux. **NEW**: per-speedo Rainbow. Today's Rainbow is the global `jh_speedorainbow` (`jh_speedorainbow.txt`). |
-| soldierHeightoMode + Color | Dynamic, Rainbow, Static colour | `jh_color_heighto_{dynamic\|<color>}` | `jh_color_heighto.txt` | Linux. **NEW**: Rainbow |
-| {owner}{Main,Close,Good} | colours | `jh_speedo_{s\|d}_dynclr_{main\|cl\|good}_<color>`, `jh_bspeedo_dynclr_*` | `jh_*_dynclr_{main\|close\|good}.txt` | Linux |
-| heighto{Main,Double,Triple,Max} | colours | `jh_heighto_dynclr_{main\|dbl\|trpl\|max}_<color>` | `jh_heighto_dynclr_*.txt` | Linux |
+| {owner}{H,V,A}Mode + Color | Dynamic, Rainbow, Static colour | `jh_color_speedos_{s\|d}_{h\|v\|a}_{dynamic\|<color>}`, `jh_color_bspeedo_{h\|v}_*` | `jh_color_speedos_*.txt`, `jh_color_bspeedo_*.txt` | **NEW**: per-speedo Rainbow. Today's Rainbow is the global `jh_speedorainbow` (`jh_speedorainbow.txt`). |
+| soldierHeightoMode + Color | Dynamic, Rainbow, Static colour | `jh_color_heighto_{dynamic\|<color>}` | `jh_color_heighto.txt` | **NEW**: Rainbow |
+| {owner}{Main,Close,Good} | colours | `jh_speedo_{s\|d}_dynclr_{main\|cl\|good}_<color>`, `jh_bspeedo_dynclr_*` | `jh_*_dynclr_{main\|close\|good}.txt` | Linux: broken. The logged `#base` points into a `$colorMain`-style folder, and on Linux a `$` in a nested `#base` folder name doesn't load (tested 2026-12-16; the same file in a plain folder works). |
+| heighto{Main,Double,Triple,Max} | colours | `jh_heighto_dynclr_{main\|dbl\|trpl\|max}_<color>` | `jh_heighto_dynclr_*.txt` | Linux: broken. The logged `#base` points into a `$colorMain`-style folder, and on Linux a `$` in a nested `#base` folder name doesn't load (tested 2026-12-16; the same file in a plain folder works). |
 | demomanPrecise | toggle | `jh_demo_hspeedo_range_{precise\|def}` | `jh_hspeedo_demo_range.txt` | `#base`d by `ranges/hspeedo_demo.vmt`. Empty is Precise (the default, also what reset sets); `_def` logs `hspeedo_demo_base.vmt`. Only Demoman's speedos: the bars have their own |
 | barPrecise | toggle | `jh_bspeedo_precise_{on\|off}` | `jh_bspeedo_range.txt` | `#base`d by `ranges/hspeedo_bar.vmt` (the horizontal bar and its `sweetspot_h_*` markers). Empty is Precise; off logs `hspeedo_demo_base.vmt`. Hidden while Class is Soldier (the mockup's `shownWhen`, `hide_row` in the builder) |
 | barClass | Demoman, Soldier | `jh_bspeedo_class_{demo\|sol}` | `jh_bspeedo_class.txt`, `jh_bspeedo_class_v.txt` | Soldier: `speedo_b/speedo_bars_soldier.res` (the horizontal fill is `speedo/bar/hspeedo_bar_sol`: Soldier's ranges, 1 / 4400 so 1100 is in the middle; one marker, `sweetspot_v_h_1`; no vertical markers) and `ranges/none.vmt` for `vspeedo_bar.vmt` (always Main, Compact's sideways bar too) |
 | barHorizontal / barVertical | toggle | `jh_bspeedo_{h\|v}_{visible\|invisible}` | `jh_bspeedo_{h\|v}_visibility.txt` | |
 | barCompact | toggle | `jh_bspeedo_compact_{on\|off}` | `jh_bspeedo_compact.txt` | `#base`s `speedo_b/speedo_bars_compact.res` (after the visibility files: `speedo_bars_h_off.res` moves the sideways bar to the bottom row). The fill is `speedo/bar/vspeedo_bar_h` (`vspeedo_bar` with `$rotate -90`, 1/4400 per speed: 1100 in the middle, 2200 at the right cap); the markers are `sweetspot_v_h_*`, the caps and outline reuse the horizontal bar's. |
-| barTransparent | toggle | `jh_bspeedo_trans_{on\|opaque}` | `jh_barspeedo_transparency.txt` | Linux |
+| barTransparent | toggle | `jh_bspeedo_trans_{on\|opaque}` | `jh_barspeedo_transparency.txt` | |
 | barMarkers | toggle | `jh_bspeedo_ss_{on\|off}` | `jh_barspeedo_sweetspots.txt` | |
 | barBorders | Disabled, Minimal, Outlined | `jh_bspeedo_otype_{none\|min\|outline}` | `jh_barspeedo_otype.txt` | Exists already, despite the TODO in the mockup. |
 | Section Reset | | `jh_speedos_s_preset_jumphud`, `jh_speedos_d_preset_jumphud`, `jh_bspeedos_preset_jumphud` | | |

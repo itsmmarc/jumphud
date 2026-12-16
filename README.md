@@ -86,7 +86,7 @@ After leaving a map using packed textures you must click the `Apply Changes` but
 
 Custom tool textures cause errors when packing textures for map in Hammer. You can fix this by temporarily removing jumphud from your custom folder.
 
-Some customization options are not supported on Linux. HUD Settings marks these options with a stripe when running the HUD on a Linux system. Many of them can be enabled by hand, see the [Linux customization guide](LINUX_CUSTOMIZATION_GUIDE.md).
+Speedo dynamic colors (the Dynamic Colors and Heighto Dynamic Colors sections) don't work on Linux yet. HUD Settings marks them with a stripe when running the HUD on a Linux system.
 
 Mirror world does not flip the game's audio, damage indicators, or damage numbers.
 

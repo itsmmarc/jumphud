@@ -3,32 +3,10 @@
 // A patch material: jh_tspray3.txt (HUD Settings > Sprays) logs the "include" of the picked spray,
 // so the spray's own shader is used (LightmappedGeneric, or UnlitGeneric for the FB ones).
 // Empty means tf_soldier_crouch_rocket_jump_default.vmt, the game's original material.
-//
-// LINUX CUSTOMIZATION - Weapon Spray 3
-// uncomment (remove the '//' from the start of the line) the spray you want to use
 /////////////////////////////////////////////////////////////////////////////////////
 #base ../../../../../cfg/jumphud/jh_tspray3.txt
 #base tf_soldier_crouch_rocket_jump_default.vmt
 
 "patch"
 {
-	// "include" "materials/Wood.vmt"
-	// "include" "materials/WoodFB.vmt"
-	// "include" "materials/WoodWH.vmt"
-	// "include" "materials/WoodL.vmt"
-	// "include" "materials/WoodLFB.vmt"
-	// "include" "materials/WoodLWH.vmt"
-	// "include" "materials/Concrete.vmt"
-	// "include" "materials/ConcreteFB.vmt"
-	// "include" "materials/ConcreteWH.vmt"
-	// "include" "materials/DevBlu.vmt"
-	// "include" "materials/DevBluFB.vmt"
-	// "include" "materials/DevBluWH.vmt"
-	// "include" "materials/DevRed.vmt"
-	// "include" "materials/DevRedFB.vmt"
-	// "include" "materials/DevRedWH.vmt"
-	// "include" "materials/WallhackLarge.vmt"
-	// "include" "materials/Golly.vmt"
-	// "include" "materials/GooseGang.vmt"
-	// "include" "materials/GooseGangLg.vmt"
 }
