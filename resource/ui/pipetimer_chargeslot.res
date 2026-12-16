@@ -7,7 +7,7 @@
         "wide" "140"
         "tall" "4"
         "xpos" "cs-0.5"
-        "ypos" "r168"
+        "ypos" "r167"
         "alpha" "0"
 
         "paintBackground"   "0"
