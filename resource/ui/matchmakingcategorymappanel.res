@@ -13,21 +13,30 @@
 	}
 	"MapCheckbutton"
 	{
+		// text-less small checkbox: its box is MarlettSmall's, its text "d" the hover outline while unticked (CheckButton.HighlightFGColor, textinsetx 0)
 		"ControlName"								"CExCheckButton"
 		"FieldName"									"MapCheckbutton"
 		"XPos"										"5"
-		"YPos"										"-2"
+		"YPos"										"0"
 		"ZPos"										"3"
 		"Wide"										"f0"
-		"Tall"										"20"
+		"Tall"										"18"
 		"ProportionalToParent"						"1"
-		"LabelText"									""
+		"LabelText"									"d"
 		"TextAlignment"								"west"
-		"Font"										"FontStorePrice"
+		"Font"										"Menu_Check"
 		"SmallCheckImage"							"1"
 
 		"Sound_Depressed"							"UI/buttonclickrelease.wav"
 		"button_activation_type"					"1"
+		"TextInsetX"								"0"
+		"FGColor"									"Blank"
+		"FGColor_Override"							"Blank"
+		"defaultFgColor_override"					"Blank"
+		"selectedFgColor_override"					"Blank"
+		"depressedFgColor_override"					"Blank"
+		"disabledFgColor_override"					"Blank"
+		"disabledFgColor2_override"					"Blank"
 	}
 	"MapNameLabel"
 	{

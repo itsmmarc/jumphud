@@ -91,22 +91,22 @@ def contour(pen, points, clockwise):
     pen.closePath()
 
 
-def box_cell(units):
-    """The 14-unit box in a cell `units` tall, in font units: (x0, y0, x1, y1, one unit)."""
+def box_cell(units, box=14):
+    """The `box`-unit box in a cell `units` tall, in font units: (x0, y0, x1, y1, one unit)."""
     u = 1000 / units
-    m = (units - 14) / 2 * u
+    m = (units - box) / 2 * u
     return m, -DESCENT + m, 1000 - m, ASCENT - m, u
 
 
-def check_fill(pen):
+def check_fill(pen, box=14):
     # half a ring inside the box, so its anti-aliased edge is under the ring and none of its colour shows outside it
-    x0, y0, x1, y1, u = box_cell(14)
+    x0, y0, x1, y1, u = box_cell(14, box)
     t = RING / 2 * u
     contour(pen, rounded_rect(x0 + t, y0 + t, x1 - t, y1 - t, (BOX_RADIUS - RING / 2) * u), True)
 
 
-def check_ring(pen):
-    x0, y0, x1, y1, u = box_cell(14)
+def check_ring(pen, box=14):
+    x0, y0, x1, y1, u = box_cell(14, box)
     t = RING * u
     contour(pen, rounded_rect(x0, y0, x1, y1, BOX_RADIUS * u), True)
     contour(pen, rounded_rect(x0 + t, y0 + t, x1 - t, y1 - t, (BOX_RADIUS - RING) * u), False)
@@ -176,13 +176,66 @@ def empty(pen):
     pass
 
 
+# MarlettSmall's check box: a "smallcheckimage" CheckButton draws "g" (CheckButton.BgColor), "e" (.Border1) and "f"
+# (.Border2) 1 px below its text and, when ticked, "b" (.Check) 2 px below (vgui CheckImage::Paint), in raw pixels. Each is
+# raised by that much at 1080p, so the box lines up with text in Menu_Check there and is a third of a pixel off at 720p
+# and 1440p.
+PX_1080 = 1000 / 14 * 480 / 1080  # 1 px at 1080p, in font units of the 14-tall MarlettSmall
+# The box is 11 units, from 1.5 units left of its cell to 9.5 in (SMALL_DX moves it 3 units left of the cell's middle).
+# A CheckButton draws its box image 6 raw px in from its left edge (CHECK_INSET), and textinsetx moves only the text, so:
+# - the settings menu's and hotbar's cvar checkbox layers (textinsetx -6, text exactly 14 units in, clipped left of it)
+#   show the last 6 px of the image cell. 6 px is at most 4 units (at 720p), so ink must end 10 units in.
+# - the overhang stays inside the checkbox: 6 px is at least 2 units up to 1440p.
+# It's also a unit or more from the cell's top and bottom: a glyph that fills the cell loses its bottom row in TF2.
+SMALL_BOX = 11
+SMALL_DX = -3 * 1000 / 14
+
+
+class Shifted:
+    """A pen that moves everything drawn through it by (dx, dy) font units."""
+    def __init__(self, pen, dx, dy, k=1):
+        self.pen, self.dx, self.dy, self.k = pen, dx, dy, k
+
+    def _p(self, p):  # scaled by k about the cell's middle (500, 300), then moved
+        return (round(500 + (p[0] - 500) * self.k + self.dx), round(300 + (p[1] - 300) * self.k + self.dy))
+
+    def moveTo(self, p):
+        self.pen.moveTo(self._p(p))
+
+    def lineTo(self, p):
+        self.pen.lineTo(self._p(p))
+
+    def closePath(self):
+        self.pen.closePath()
+
+
+def shifted(draw, dx, dy, k=1):
+    return lambda pen: draw(Shifted(pen, dx, dy, k))
+
+
+def hover_ring(pen):
+    """A hovered checkbox's outline ("d"), a checkbox's own text coloured CheckButton.HighlightFGColor: one em left of
+    its cell, so text that starts right after the box (textinsetx 0) draws it over the box ("e"). Only an unticked
+    checkbox shows it: a ticked one's text is always its selected colour, hovered or not. A quarter of a ring thicker inside and
+    out, so it covers "e" at resolutions where the two are a fraction of a pixel apart."""
+    x0, y0, x1, y1, u = box_cell(14, SMALL_BOX)
+    k = RING * u / 4
+    x0, x1 = x0 - 1000 + SMALL_DX, x1 - 1000 + SMALL_DX
+    contour(pen, rounded_rect(x0 - k, y0 - k, x1 + k, y1 + k, BOX_RADIUS * u + k), True)
+    contour(pen, rounded_rect(x0 + RING * u + k, y0 + RING * u + k, x1 - RING * u - k, y1 - RING * u - k,
+                              (BOX_RADIUS - RING) * u - k), False)
+
+
 def main():
-    # b, e, f and g are left empty (1 em wide, no ink): a CheckButton draws its own check box from them in
-    # MarlettSmall, which fonts_scheme.res makes this font, so a cvar checkbox's own box is there but draws nothing
+    # b, e, f and g are MarlettSmall's check box (fonts_scheme.res makes MarlettSmall this font): fill, outline, nothing
+    # (Border2) and tick, each 1 em wide, so a "smallcheckimage" checkbox's text starts exactly 14 units in
     glyphs = {"a": tick, "r": cross, "6": down, "4": right, "n": check_fill, "c": check_ring, "i": check_shadow,
               "o": glow_ring(1), "p": glow_ring(2), "q": glow_ring(3), "h": glow_ring(4),
               "j": lit_band(0), "k": lit_band(1), "l": lit_band(2), "m": lit_band(3), "R": restart,
-              "b": empty, "e": empty, "f": empty, "g": empty}
+              "d": hover_ring,
+              "b": shifted(tick, SMALL_DX, 2 * PX_1080, SMALL_BOX / 14),
+              "e": shifted(lambda pen: check_ring(pen, SMALL_BOX), SMALL_DX, PX_1080), "f": empty,
+              "g": shifted(lambda pen: check_fill(pen, SMALL_BOX), SMALL_DX, PX_1080)}
     names = [".notdef", "space"] + [f"g_{c}" for c in glyphs]
     fb = FontBuilder(1000, isTTF=True)
     fb.setupGlyphOrder(names)

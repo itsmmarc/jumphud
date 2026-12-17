@@ -140,6 +140,7 @@
 	}
 	"SupportCommunityMapMakersCheckButton"
 	{
+		// text-less small checkbox: its box is MarlettSmall's, its text "d" the hover outline while unticked (CheckButton.HighlightFGColor, textinsetx 0)
 		"ControlName"								"CheckButton"
 		"FieldName"									"SupportCommunityMapMakersCheckButton"
 		"XPos"										"rs1+1"
@@ -147,11 +148,19 @@
 		"ZPos"										"5"
 		"Wide"										"20"
 		"Tall"										"25"
-		"Font"										"HudFontSmall"
-		"LabelText"									""
+		"Font"										"Menu_Check"
+		"LabelText"									"d"
 		"Visible"									"0"
 		"smallcheckimage"							"1"
 		"ProportionalToParent"						"1"
+		"TextInsetX"								"0"
+		"FGColor"									"Blank"
+		"FGColor_Override"							"Blank"
+		"defaultFgColor_override"					"Blank"
+		"selectedFgColor_override"					"Blank"
+		"depressedFgColor_override"					"Blank"
+		"disabledFgColor_override"					"Blank"
+		"disabledFgColor2_override"					"Blank"
 	}
 	"SupportCommunityMapMakersLabel"
 	{

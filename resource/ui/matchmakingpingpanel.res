@@ -129,6 +129,7 @@
 	}
 	"IgnorePartyInvites"
 	{
+		// text-less small checkbox: its box is MarlettSmall's, its text "d" the hover outline while unticked (CheckButton.HighlightFGColor, textinsetx 0)
 		"ControlName"								"CvarToggleCheckButton"
 		"FieldName"									"IgnorePartyInvites"
 		"XPos"										"5"
@@ -137,21 +138,45 @@
 		"Wide"										"f16"
 		"Tall"										"20"
 		"ProportionalToParent"						"1"
-		"LabelText"									"#TF_MM_IgnoreInvites"
+		"LabelText"									"d"
 		"TextAlignment"								"west"
-		"Font"										"HudFontSmallest"
+		"Font"										"Menu_Check"
 		"AllCaps"									"1"
 		"SmallCheckImage"							"1"
-		"FGColor"									"White"
-		"FGColor_Override"							"White"
+		"FGColor"									"Blank"
+		"FGColor_Override"							"Blank"
 
 		"Sound_Depressed"							"UI/buttonclickrelease.wav"
 		"button_activation_type"					"1"
 
 		"cvar_name"									"tf_party_ignore_invites"
+		"TextInsetX"								"0"
+		"defaultFgColor_override"					"Blank"
+		"selectedFgColor_override"					"Blank"
+		"depressedFgColor_override"					"Blank"
+		"disabledFgColor_override"					"Blank"
+		"disabledFgColor2_override"					"Blank"
+	}
+	"IgnorePartyInvitesLabel"	// IgnorePartyInvites' text, moved out so its checkbox's text can be the hover outline
+	{
+		"ControlName"								"CExLabel"
+		"FieldName"									"IgnorePartyInvitesLabel"
+		"XPos"										"24"
+		"YPos"										"64"
+		"ZPos"										"3"
+		"Wide"										"f16"
+		"Tall"										"20"
+		"ProportionalToParent"						"1"
+		"AllCaps"									"1"
+		"LabelText"									"#TF_MM_IgnoreInvites"
+		"TextAlignment"								"west"
+		"Font"										"HudFontSmallest"
+		"FGColor"									"White"
+		"MouseInputEnabled"							"0"
 	}
 	"KeepPartyOnSameTeam"
 	{
+		// text-less small checkbox: its box is MarlettSmall's, its text "d" the hover outline while unticked (CheckButton.HighlightFGColor, textinsetx 0)
 		"ControlName"								"CvarToggleCheckButton"
 		"FieldName"									"KeepPartyOnSameTeam"
 		"XPos"										"5"
@@ -160,17 +185,23 @@
 		"Wide"										"f16"
 		"Tall"										"20"
 		"ProportionalToParent"						"1"
-		"LabelText"									""
+		"LabelText"									"d"
 		"TextAlignment"								"west"
-		"Font"										"HudFontSmallest"
+		"Font"										"Menu_Check"
 		"SmallCheckImage"							"1"
 		"AllCaps"									"1"
 		"Enabled"									"0"
-		"FGColor"									"White"
-		"FGColor_Override"							"White"
+		"FGColor"									"Blank"
+		"FGColor_Override"							"Blank"
 
 		"Sound_Depressed"							"UI/buttonclickrelease.wav"
 		"button_activation_type"					"1"
+		"TextInsetX"								"0"
+		"defaultFgColor_override"					"Blank"
+		"selectedFgColor_override"					"Blank"
+		"depressedFgColor_override"					"Blank"
+		"disabledFgColor_override"					"Blank"
+		"disabledFgColor2_override"					"Blank"
 	}
 	"KeepPartyOnSameTeamLabel"
 	{
@@ -195,6 +226,7 @@
 	}
 	"CustomPingCheckButton"
 	{
+		// text-less small checkbox: its box is MarlettSmall's, its text "d" the hover outline while unticked (CheckButton.HighlightFGColor, textinsetx 0)
 		"ControlName"								"CvarToggleCheckButton"
 		"FieldName"									"CustomPingCheckButton"
 		"XPos"										"5"
@@ -203,19 +235,25 @@
 		"Wide"										"f16"
 		"Tall"										"20"
 		"ProportionalToParent"						"1"
-		"LabelText"									""
+		"LabelText"									"d"
 		"TextAlignment"								"west"
-		"Font"										"HudFontSmallest"
+		"Font"										"Menu_Check"
 		"AllCaps"									"1"
 		"SmallCheckImage"							"1"
 		"ActionSignalLevel"							"1"
-		"FGColor"									"White"
-		"FGColor_Override"							"White"
+		"FGColor"									"Blank"
+		"FGColor_Override"							"Blank"
 
 		"Sound_Depressed"							"UI/buttonclickrelease.wav"
 		"button_activation_type"					"1"
 
 		"cvar_name"									"tf_mm_custom_ping_enabled"
+		"TextInsetX"								"0"
+		"defaultFgColor_override"					"Blank"
+		"selectedFgColor_override"					"Blank"
+		"depressedFgColor_override"					"Blank"
+		"disabledFgColor_override"					"Blank"
+		"disabledFgColor2_override"					"Blank"
 	}
 	"CheckLabel"
 	{

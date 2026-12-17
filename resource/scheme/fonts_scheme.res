@@ -2316,7 +2316,7 @@
                 "antialias"         "1"
             }
         }
-        "MarlettSmall"	// a "smallcheckimage" check box's font: the box is drawn from "g", "e", "f" and "b", and its "g" sets how far in the text starts. In JH Menu Glyphs those are empty 1 em cells, so the settings menu's cvar checkboxes start their text exactly 14 units in at any resolution with nothing drawn before it (Marlett's "g" doesn't scale in whole units). Its "6" stands in for Marlett's (compstats' sort arrow)
+        "MarlettSmall"	// a "smallcheckimage" check box's font: the box is drawn from "g" (fill), "e" (outline), "f" (empty) and "b" (tick), and its "g" sets how far in the text starts. In JH Menu Glyphs each is a 1 em cell, so the settings menu's cvar checkboxes start their text exactly 14 units in at any resolution (Marlett's "g" doesn't scale in whole units). Stock small checkboxes get the HUD Settings menu's box (an 11-unit box drawn from 1.5 units left of the cell, so the settings layers' visible 6 px of it stay empty: see tools/make_menu_font.py); a text-less one with Menu_Check, LabelText "d" and textinsetx 0 also lights its outline on hover while unticked (CheckButton.HighlightFGColor). Its "6" stands in for Marlett's (compstats' sort arrow)
         {
             "1"
             {

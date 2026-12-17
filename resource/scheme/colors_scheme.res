@@ -379,7 +379,7 @@
         "CheckButton.Border1"                                   "Menu_Control"
         "CheckButton.Border2"                                   "Menu_Control"
         "CheckButton.Check"                                     "Toggle_Button_Lamp_On"
-        "CheckButton.HighlightFGColor"                          "White"
+        "CheckButton.HighlightFGColor"                          "Menu_Hover_Edge"	// a hovered checkbox's text: the hover outline ("d" in Menu_Check) of text-less small checkboxes. The only hover color a CheckButton has (armedFgColor_override is ignored)
         "ComboBoxButton.ArrowColor"                             "Button_Panel_Heading"
         "ComboBoxButton.ArmedArrowColor"                        "Toggle_Button_Icon_On"
         "ComboBoxButton.BGColor"                                "Blank"
