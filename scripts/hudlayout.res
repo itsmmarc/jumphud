@@ -14,6 +14,9 @@
 // =========================================================
 "#base"         "../../../cfg/jumphud/jh_saveloc_selected.txt"
 "#base"         "../../../cfg/jumphud/jh_teleloc_selected.txt"
+"#base"         "../../../cfg/jumphud/jh_largesaves.txt"     // Use Large Saveloc Hotbar: sizes the large bar and trims the hotbar, so before both
+"#base"         "../../../cfg/jumphud/jh_lsave_sel.txt"     // the large bar's selected slots
+"#base"         "../../../cfg/jumphud/jh_ltele_sel.txt"
 "#base"         "../../../cfg/jumphud/jh_hotbar_soldier.txt"     // Main menu hotbar: which logged toggles show as on
 "#base"         "../../../cfg/jumphud/jh_hotbar_demo.txt"
 "#base"         "../../../cfg/jumphud/jh_hotbar_bars.txt"
@@ -27,6 +30,7 @@
 "#base"         "../resource/ui/mainmenu_settings_state.res"     // the HUD Settings menu: its logged files, then its panels (hud_reloadscheme rereads this file, not mainmenuoverride.res)
 "#base"         "../resource/ui/mainmenu_settings.res"
 "#base"         "../resource/ui/mainmenu_hotbar.res"     // the complete hotbar, after its logged files and jh_customization_submenu.txt so they win
+"#base"         "../resource/ui/mainmenu_largesaves.res"     // the large saveloc bar (hidden unless jh_largesaves.txt sizes it)
 "#base"         "../../../cfg/jumphud/jh_friends.txt"     // Friends List: shows the friends window in mainmenu_window.res
 "#base"         "../resource/ui/mainmenu_window.res"     // the pause menu window, after jh_mmoverride_casual.txt so Casual Mode can change it
 "#base"         "../../../cfg/jumphud/jh_resprompt.txt"     // the first-run resolution prompt: its logged file, then the prompt (hidden by default)

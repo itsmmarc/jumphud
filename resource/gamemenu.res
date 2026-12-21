@@ -342,6 +342,182 @@
         "tooltip"           "Select Teleport Slot"
         "OnlyInGame"        "1"	// TEMP: test the hotbar at the main menu
     }
+    // Large saveloc bar (resource/ui/mainmenu_largesaves.res, HUD Settings > Jump > Hotbar > Use Large Saveloc Hotbar)
+    "LargeSaves"
+    {
+        "label"             ""
+        "Command"           "engine"
+        "tooltip"           ""
+        "OnlyInGame"        "1"
+    }
+    "LS0_Click"
+    {
+        "label"             "0"
+        "Command"           "engine jh_save_0; jh_reload_keepmenu"
+        "tooltip"           "Select Save 0"
+        "OnlyInGame"        "1"
+    }
+    "LS1_Click"
+    {
+        "label"             "1"
+        "Command"           "engine jh_save_1; jh_reload_keepmenu"
+        "tooltip"           "Select Save 1"
+        "OnlyInGame"        "1"
+    }
+    "LS2_Click"
+    {
+        "label"             "2"
+        "Command"           "engine jh_save_2; jh_reload_keepmenu"
+        "tooltip"           "Select Save 2"
+        "OnlyInGame"        "1"
+    }
+    "LS3_Click"
+    {
+        "label"             "3"
+        "Command"           "engine jh_save_3; jh_reload_keepmenu"
+        "tooltip"           "Select Save 3"
+        "OnlyInGame"        "1"
+    }
+    "LS4_Click"
+    {
+        "label"             "4"
+        "Command"           "engine jh_save_4; jh_reload_keepmenu"
+        "tooltip"           "Select Save 4"
+        "OnlyInGame"        "1"
+    }
+    "LS5_Click"
+    {
+        "label"             "5"
+        "Command"           "engine jh_save_5; jh_reload_keepmenu"
+        "tooltip"           "Select Save 5"
+        "OnlyInGame"        "1"
+    }
+    "LS6_Click"
+    {
+        "label"             "6"
+        "Command"           "engine jh_save_6; jh_reload_keepmenu"
+        "tooltip"           "Select Save 6"
+        "OnlyInGame"        "1"
+    }
+    "LS7_Click"
+    {
+        "label"             "7"
+        "Command"           "engine jh_save_7; jh_reload_keepmenu"
+        "tooltip"           "Select Save 7"
+        "OnlyInGame"        "1"
+    }
+    "LS8_Click"
+    {
+        "label"             "8"
+        "Command"           "engine jh_save_8; jh_reload_keepmenu"
+        "tooltip"           "Select Save 8"
+        "OnlyInGame"        "1"
+    }
+    "LS9_Click"
+    {
+        "label"             "9"
+        "Command"           "engine jh_save_9; jh_reload_keepmenu"
+        "tooltip"           "Select Save 9"
+        "OnlyInGame"        "1"
+    }
+    "LS10_Click"
+    {
+        "label"             "10"
+        "Command"           "engine jh_save_10; jh_reload_keepmenu"
+        "tooltip"           "Select Save 10"
+        "OnlyInGame"        "1"
+    }
+    "LSave_Click"
+    {
+        "label"             "a"
+        "Command"           "engine jh_saveloc"
+        "tooltip"           "Save Current Location"
+        "OnlyInGame"        "1"
+    }
+    "LT0_Click"
+    {
+        "label"             "0"
+        "Command"           "engine jh_tele_0; jh_reload_keepmenu"
+        "tooltip"           "Select Teleport 0"
+        "OnlyInGame"        "1"
+    }
+    "LT1_Click"
+    {
+        "label"             "1"
+        "Command"           "engine jh_tele_1; jh_reload_keepmenu"
+        "tooltip"           "Select Teleport 1"
+        "OnlyInGame"        "1"
+    }
+    "LT2_Click"
+    {
+        "label"             "2"
+        "Command"           "engine jh_tele_2; jh_reload_keepmenu"
+        "tooltip"           "Select Teleport 2"
+        "OnlyInGame"        "1"
+    }
+    "LT3_Click"
+    {
+        "label"             "3"
+        "Command"           "engine jh_tele_3; jh_reload_keepmenu"
+        "tooltip"           "Select Teleport 3"
+        "OnlyInGame"        "1"
+    }
+    "LT4_Click"
+    {
+        "label"             "4"
+        "Command"           "engine jh_tele_4; jh_reload_keepmenu"
+        "tooltip"           "Select Teleport 4"
+        "OnlyInGame"        "1"
+    }
+    "LT5_Click"
+    {
+        "label"             "5"
+        "Command"           "engine jh_tele_5; jh_reload_keepmenu"
+        "tooltip"           "Select Teleport 5"
+        "OnlyInGame"        "1"
+    }
+    "LT6_Click"
+    {
+        "label"             "6"
+        "Command"           "engine jh_tele_6; jh_reload_keepmenu"
+        "tooltip"           "Select Teleport 6"
+        "OnlyInGame"        "1"
+    }
+    "LT7_Click"
+    {
+        "label"             "7"
+        "Command"           "engine jh_tele_7; jh_reload_keepmenu"
+        "tooltip"           "Select Teleport 7"
+        "OnlyInGame"        "1"
+    }
+    "LT8_Click"
+    {
+        "label"             "8"
+        "Command"           "engine jh_tele_8; jh_reload_keepmenu"
+        "tooltip"           "Select Teleport 8"
+        "OnlyInGame"        "1"
+    }
+    "LT9_Click"
+    {
+        "label"             "9"
+        "Command"           "engine jh_tele_9; jh_reload_keepmenu"
+        "tooltip"           "Select Teleport 9"
+        "OnlyInGame"        "1"
+    }
+    "LT10_Click"
+    {
+        "label"             "10"
+        "Command"           "engine jh_tele_10; jh_reload_keepmenu"
+        "tooltip"           "Select Teleport 10"
+        "OnlyInGame"        "1"
+    }
+    "LTele_Click"
+    {
+        "label"             "e"
+        "Command"           "engine jh_tele"
+        "tooltip"           "Teleport to Saved Location"
+        "OnlyInGame"        "1"
+    }
     // ====================================================================================================================================================
     // TOOLS BAR - from m0rehud 6.5 classic
     // ====================================================================================================================================================

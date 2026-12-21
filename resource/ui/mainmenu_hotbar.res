@@ -28,6 +28,7 @@
 // - Saves: the save and teleport keys, each with a slot dropdown (SaveSlot, TeleSlot). A dropdown opens its slot list (SaveMenu, TeleMenu, at the
 //   bottom of this file) through the shared submenu file, so only one list (or HUD settings list) is open at a time. The selected slot is logged
 //   by jh_save_sel_N and jh_tele_sel_N (cfg/jh_aliases.cfg): the dropdown's text, and the list's Selected marker.
+//   Use Large Saveloc Hotbar (resource/ui/custom/largesaves/largesaves_on.res) hides this Saves group and narrows this bar, and shows the large bar (mainmenu_largesaves.res).
 // - The panel is the mockup's Inset Well: a 3-unit rim a shade lighter (Button_Panel_Rim) around a well in the usual panel colour. Their lines
 //   are 9-slice textures (Rim, Well; made by tools/build_menu_window.py, shared with the pause menu window): 1 px lines and a 1-unit well
 //   shadow, crisp at the corners, where border lines would be a unit thick and overlap. The rim is darker toward the bottom (Shade, panel_shade); the
@@ -50,7 +51,7 @@
         {
             "ControlName"            "EditablePanel"
             "FieldName"              "Hotbar"
-            "XPos"                   "c-200"
+            "XPos"                   "cs-0.5"
             "YPos"                   "382"
             "ZPos"                   "15"
             "Wide"                   "400"
@@ -273,7 +274,7 @@
                         "Image"                   "logos/jh/settings/key"
                         "ScaleImage"              "1"
                         "ProportionalToParent"    "1"
-                    }
+                    }
                     "Soldier_Bevel"
                     {
                         "ControlName"            "EditablePanel"
@@ -563,7 +564,7 @@
                         "Image"                   "logos/jh/settings/key"
                         "ScaleImage"              "1"
                         "ProportionalToParent"    "1"
-                    }
+                    }
                     "Demo_Bevel"
                     {
                         "ControlName"            "EditablePanel"
@@ -853,7 +854,7 @@
                         "Image"                   "logos/jh/settings/key"
                         "ScaleImage"              "1"
                         "ProportionalToParent"    "1"
-                    }
+                    }
                     "Bars_Bevel"
                     {
                         "ControlName"            "EditablePanel"
@@ -1143,7 +1144,7 @@
                         "Image"                   "logos/jh/settings/key"
                         "ScaleImage"              "1"
                         "ProportionalToParent"    "1"
-                    }
+                    }
                     "HudOff_Bevel"
                     {
                         "ControlName"            "EditablePanel"
@@ -1335,7 +1336,7 @@
                         "Image"                   "logos/jh/settings/key"
                         "ScaleImage"              "1"
                         "ProportionalToParent"    "1"
-                    }
+                    }
                     "HSpeedo_Bevel"
                     {
                         "ControlName"            "EditablePanel"
@@ -1527,7 +1528,7 @@
                         "Image"                   "logos/jh/settings/key"
                         "ScaleImage"              "1"
                         "ProportionalToParent"    "1"
-                    }
+                    }
                     "VSpeedo_Bevel"
                     {
                         "ControlName"            "EditablePanel"
@@ -1719,7 +1720,7 @@
                         "Image"                   "logos/jh/settings/key"
                         "ScaleImage"              "1"
                         "ProportionalToParent"    "1"
-                    }
+                    }
                     "ASpeedo_Bevel"
                     {
                         "ControlName"            "EditablePanel"
@@ -1911,7 +1912,7 @@
                         "Image"                   "logos/jh/settings/key"
                         "ScaleImage"              "1"
                         "ProportionalToParent"    "1"
-                    }
+                    }
                     "TempusOff_Bevel"
                     {
                         "ControlName"            "EditablePanel"
@@ -2161,7 +2162,7 @@
                         "Image"                   "logos/jh/settings/key"
                         "ScaleImage"              "1"
                         "ProportionalToParent"    "1"
-                    }
+                    }
                     "MapText_Bevel"
                     {
                         "ControlName"            "EditablePanel"
@@ -2451,7 +2452,7 @@
                         "Image"                   "logos/jh/settings/key"
                         "ScaleImage"              "1"
                         "ProportionalToParent"    "1"
-                    }
+                    }
                     "Health_Bevel"
                     {
                         "ControlName"            "EditablePanel"
@@ -2741,7 +2742,7 @@
                         "Image"                   "logos/jh/settings/key"
                         "ScaleImage"              "1"
                         "ProportionalToParent"    "1"
-                    }
+                    }
                     "Ammo_Bevel"
                     {
                         "ControlName"            "EditablePanel"
@@ -3031,7 +3032,7 @@
                         "Image"                   "logos/jh/settings/key"
                         "ScaleImage"              "1"
                         "ProportionalToParent"    "1"
-                    }
+                    }
                     "Inputs_Bevel"
                     {
                         "ControlName"            "EditablePanel"
@@ -3321,7 +3322,7 @@
                         "Image"                   "logos/jh/settings/key"
                         "ScaleImage"              "1"
                         "ProportionalToParent"    "1"
-                    }
+                    }
                     "TempusHud_Bevel"
                     {
                         "ControlName"            "EditablePanel"
@@ -3658,7 +3659,7 @@
                             "depressedFgColor_override"   "Toggle_Button_On4"
                             "ProportionalToParent"        "1"
                         }
-                    }
+                    }
                     "Luxels_Bevel"
                     {
                         "ControlName"            "EditablePanel"
@@ -4061,7 +4062,7 @@
                             "depressedFgColor_override"   "Toggle_Button_On4"
                             "ProportionalToParent"        "1"
                         }
-                    }
+                    }
                     "Fullbright_Bevel"
                     {
                         "ControlName"            "EditablePanel"
@@ -4464,7 +4465,7 @@
                             "depressedFgColor_override"   "Toggle_Button_On4"
                             "ProportionalToParent"        "1"
                         }
-                    }
+                    }
                     "Clips_Bevel"
                     {
                         "ControlName"            "EditablePanel"
@@ -4722,7 +4723,7 @@
                         "Image"                   "logos/jh/settings/key"
                         "ScaleImage"              "1"
                         "ProportionalToParent"    "1"
-                    }
+                    }
                     "Triggers_Bevel"
                     {
                         "ControlName"            "EditablePanel"
@@ -4914,7 +4915,7 @@
                         "Image"                   "logos/jh/settings/key"
                         "ScaleImage"              "1"
                         "ProportionalToParent"    "1"
-                    }
+                    }
                     "Sprays_Bevel"
                     {
                         "ControlName"            "EditablePanel"
@@ -5175,7 +5176,7 @@
                             "Image"                   "logos/jh/settings/key"
                             "ScaleImage"              "1"
                             "ProportionalToParent"    "1"
-                        }
+                        }
                         "Save_Bevel"
                         {
                             "ControlName"            "EditablePanel"
@@ -5367,7 +5368,7 @@
                             "Image"                   "logos/jh/settings/key"
                             "ScaleImage"              "1"
                             "ProportionalToParent"    "1"
-                        }
+                        }
                         "Tele_Bevel"
                         {
                             "ControlName"            "EditablePanel"
@@ -5560,7 +5561,7 @@
                         "Image"                   "logos/jh/settings/key"
                         "ScaleImage"              "1"
                         "ProportionalToParent"    "1"
-                    }
+                    }
                     "SaveSlot_Bevel"
                     {
                         "ControlName"            "EditablePanel"
@@ -5756,7 +5757,7 @@
                         "Image"                   "logos/jh/settings/key"
                         "ScaleImage"              "1"
                         "ProportionalToParent"    "1"
-                    }
+                    }
                     "TeleSlot_Bevel"
                     {
                         "ControlName"            "EditablePanel"

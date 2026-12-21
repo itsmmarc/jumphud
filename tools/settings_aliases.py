@@ -98,6 +98,7 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "inputColor": color("jh_color_skeys_"),
         "pipeStyle": choices(["Disabled", "Charge Bar", "Separate Bar"],
                              ["jh_pipetimer_type_off", "jh_pipetimer_type_charge", "jh_pipetimer_type_center"]),
+        "largeSaveloc": toggle("jh_largesaves_on", "jh_largesaves_off"),   # the large saveloc bar (resource/ui/mainmenu_largesaves.res)
         "pipeColor": color("jh_color_pipetimer_main_"),
         "pipeFlash": color("jh_color_pipetimer_flsh_"),
         "damageColor": color("jh_damage_i_", Default="jh_damage_i_default", Rainbow="jh_damage_i_rainbow",

@@ -1,5 +1,5 @@
 {
-  "source": "jumphud-svelte ce7b2aa",
+  "source": "jumphud-svelte 6be9840 (with uncommitted changes)",
   "repo": "D:/Files/_DEV/jumphud-svelte",
   "pages": [
     {
@@ -407,6 +407,18 @@
                   "id": "pipeFlash",
                   "label": "Flash Color",
                   "default": "bg-m0re-green"
+                }
+              ]
+            },
+            {
+              "id": "hotbar",
+              "title": "Hotbar",
+              "settings": [
+                {
+                  "type": "toggle",
+                  "id": "largeSaveloc",
+                  "label": "Use Large Saveloc Hotbar",
+                  "default": false
                 }
               ]
             }

@@ -1939,6 +1939,27 @@
                 "antialias"         "1"
             }
         }
+        "Button_Icon_H22"	// Button_Icon_H24 at 90%: the large saveloc bar's 27-unit tiles (Save and Teleport)
+        {
+            "1"
+            {
+                "name"              "JH Tile Icons H"
+                "tall"              "22"
+                "antialias"         "1"
+            }
+        }
+        "Button_Letter_17"	// Button_Letter at 90%: the large saveloc bar's slot numbers
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
+                "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
+                "tall"              "17"
+                "weight"            "700"
+                "antialias"         "1"
+            }
+        }
         "Button_Dropdown"	// a dropdown's value
         {
             "1"

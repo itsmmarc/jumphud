@@ -56,6 +56,12 @@
             "wide"              "0"
             "tall"              "0"
         }
+        "LargeSaves"	// the large saveloc bar: a gamemenu entry, so the game sets its Visible
+        {
+            "xpos"              "99999"
+            "wide"              "0"
+            "tall"              "0"
+        }
         "MMDashboard"	// a child of MainMenuOverride, so it can be reached here (its own matchmakingdashboard.res isn't reread by hud_reloadscheme)
         {
             "Visible"                       "1"
