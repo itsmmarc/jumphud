@@ -212,8 +212,55 @@ def frames():
         texture(name, 16, 16, [[pixel(x, y) for x in range(16)] for y in range(16)],
                 f"HUD Settings menu: {what}. A 9-slice: 6 px corners drawn 2 units.")
 
+# The pause menu's tooltip (TooltipPanel in mainmenuoverride_base.res, border Menu_Tooltip): the mockup's 1c Lifted, a
+# 20-unit box with a 1-unit edge, a highlight inside its top, a gradient face, and a soft shadow (0 2 4 black 55%).
+# TF2 sizes TooltipPanel from TipLabel (auto_wide_tocontents), so the shadow has to fit inside the panel: TipLabel's
+# xpos and ypos leave TOOLTIP_SIDE and TOOLTIP_END units round the box, plus its 6-unit padding. The image is the whole
+# panel's height (32 units, two 16-unit corners), so the face's gradient never stretches; only its middle columns do.
+TOOLTIP_SIDE, TOOLTIP_END, TOOLTIP_BOX = 4, 6, 20
+TOOLTIP_PX = 3                    # pixels a unit: 1:1 at 1440p, so the highlight is a texel, like the title bar's lines
+
+
+def tooltip():
+    import math
+    corner_w, corner_h, mid = 12, TOOLTIP_END + TOOLTIP_BOX // 2, 4     # corners in units, the middle in pixels
+    tall = 2 * TOOLTIP_END + TOOLTIP_BOX
+    wide = 100                     # any panel wider than both corners: the middle columns are inside the box
+    face_top, face_bottom, shine = (42, 43, 36), (31, 32, 27), (59, 60, 54)   # #2a2b24 to --color-dev-bg; white 8%
+
+    def cover(p, a, b, sigma=2.0):  # a blurred box's cover along one axis (CSS blur 4 is sigma 2)
+        k = sigma * math.sqrt(2)
+        return 0.5 * (math.erf((p - a) / k) - math.erf((p - b) / k))
+
+    def pixel(x, y):
+        left, right, top, bottom = TOOLTIP_SIDE, wide - TOOLTIP_SIDE, TOOLTIP_END, TOOLTIP_END + TOOLTIP_BOX
+        if left <= x < right and top <= y < bottom:
+            if x < left + 1 or x >= right - 1 or y < top + 1 or y >= bottom - 1:
+                return EDGE
+            if y < top + 1 + 1 / TOOLTIP_PX:
+                return (*shine, 255)
+            return (*lerp(face_top, face_bottom, (y - top - 1) / (TOOLTIP_BOX - 2)), 255)
+        a = 0.55 * cover(x, left, right) * cover(y, top + 2, bottom + 2)
+        return (0, 0, 0, round(255 * (1 - (1 - a) ** LINEAR_LIGHT)))   # TF2 blends in linear light
+
+    cw, ch = corner_w * TOOLTIP_PX, corner_h * TOOLTIP_PX
+    width, height = 2 * cw + mid, 2 * ch + mid
+
+    def unit(p, corner, size, panel):  # an image pixel's position in the panel, in units
+        if p < corner:
+            return (p + 0.5) / TOOLTIP_PX
+        if p >= size - corner:
+            return panel - (size - p - 0.5) / TOOLTIP_PX
+        return panel / 2
+    rows = [[pixel(unit(x, cw, width, wide), unit(y, ch, height, tall)) for x in range(width)] for y in range(height)]
+    texture("tooltip", width, height, rows,
+            f"The pause menu's tooltip (border Menu_Tooltip): its box, edge, highlight and shadow. A 9-slice: "
+            f"{cw} x {ch} px corners drawn {corner_w} x {corner_h} units.")
+    return cw, ch, corner_w, corner_h
+
 
 if __name__ == "__main__":
     main()
     soft_edges()
     frames()
+    tooltip()

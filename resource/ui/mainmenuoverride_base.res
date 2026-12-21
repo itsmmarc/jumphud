@@ -398,13 +398,12 @@
         "XPos"                          "0"
         "YPos"                          "0"
         "ZPos"                          "10000"
-        "Wide"                          "140"
-        "Tall"                          "20"
+        "Wide"                          "160"   // TF2 sizes it from TipLabel: its wide + 2 x xpos, tall + 2 x ypos
+        "Tall"                          "32"
         "Visible"                       "0"
-        "PaintBackground"               "1"
-        "PaintBackgroundType"           "0"
-        "BGColor_Override"              "TransparentBlack"
-        "TipSubLabel"
+        "PaintBackground"               "0"
+        "Border"                        "Menu_Tooltip"  // the box and its shadow, which has to fit inside the panel
+        "TipSubLabel"                   // TF2 always empties %tipsubtext%, so this never has text and doesn't count toward the size
         {
             "ControlName"                   "CExLabel"
             "FieldName"                     "TipSubLabel"
@@ -426,19 +425,18 @@
         {
             "ControlName"                   "CExLabel"
             "FieldName"                     "TipLabel"
-            "XPos"                          "0"
-            "YPos"                          "0"
+            "XPos"                          "10"    // the shadow's 4 units, then 6 of padding inside the box
+            "YPos"                          "6"     // the shadow's 6 units: the box is 20 tall
             "ZPos"                          "2"
-            "Wide"                          "f0"
-            "Tall"                          "f0"
+            "Wide"                          "140"
+            "Tall"                          "20"
             "Visible"                       "1"
             "Enabled"                       "1"
-            "ProportionalToParent"          "1"
-            "AllCaps"                       "1"
-            "Font"                          "HudFontSmallestBold"
+            "auto_wide_tocontents"          "1"     // fits the box to the text
+            "Font"                          "Menu_Option_Small"
             "LabelText"                     "%tiptext%"
-            "TextAlignment"                 "center"
-            "FGColor"                       "White"
+            "TextAlignment"                 "west"
+            "FGColor"                       "Button_Icon"
         }
     }
     "MouseOverItemPanel"

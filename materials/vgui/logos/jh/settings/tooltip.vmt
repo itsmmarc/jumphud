@@ -1,0 +1,10 @@
+// The pause menu's tooltip (border Menu_Tooltip): its box, edge, highlight and shadow. A 9-slice: 36 x 48 px corners drawn 12 x 16 units.
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/settings/tooltip"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

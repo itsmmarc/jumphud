@@ -670,6 +670,16 @@
 			"Top"		{ "1" { "color" "Background_Main" } }
 			"Bottom"	{ "1" { "color" "Background_Main" } }
 		}
+		"Menu_Tooltip"	// the pause menu's tooltip (TooltipPanel): its box, edge, highlight and soft shadow, from tools/make_menu_textures.py (tooltip).
+		{				// The image is the panel's whole 32-unit height, so only its middle columns stretch with the text.
+			"bordertype"				"scalable_image"
+			"color"						"White"
+			"image"						"logos/jh/settings/tooltip"
+			"src_corner_width"			"36"	// pixels in the image
+			"src_corner_height"			"48"
+			"draw_corner_width"			"12"	// proportional
+			"draw_corner_height"		"16"
+		}
 		"OptionsCategoryBorder"	// a heading's line in the Advanced Options dialog: the HUD Settings menu's divider
 		{
 			"Bottom"	{ "1" { "color" "Button_Panel_Divider" } }
