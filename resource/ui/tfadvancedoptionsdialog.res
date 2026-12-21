@@ -98,11 +98,11 @@
 			"XPos"	"10"
 			"YPos"	"0"
 			"ZPos"	"3"
-			"Wide"	"188"
+			"Wide"	"200"
 			"Tall"	"36"
 			"MouseInputEnabled"	"0"
 			"Font"	"Menu_Title"
-			"LabelText"	"Advanced Options"
+			"LabelText"	"Advanced Settings"
 			"TextAlignment"	"west"
 			"FGColor"	"Button_Icon"
 		}
@@ -671,24 +671,23 @@
 		"Wide"	"240"
 		"Tall"	"50"
 		"Visible"	"0"
-		"PaintBackground"	"1"
-		"BGColor_Override"	"Button_Popover_Background"
+		"PaintBackground"	"0"
 		"PaintBorder"	"1"
-		"border"	"Toggle_Button_Edge"
-		"TipLabel"
+		"border"	"Menu_Tooltip"	// the main menu's tooltip: its box and shadow, which has to fit inside the panel
+		"TipLabel"	// TF2 sizes TooltipPanel from it: its wide + 2 x xpos, tall + 2 x ypos
 		{
 			"ControlName"	"CExLabel"
-			"XPos"	"10"
-			"YPos"	"6"
+			"XPos"	"10"	// the shadow's 4 units, then 6 of padding inside the box
+			"YPos"	"10"	// the shadow's 6 units, then 4 of padding inside the box
 			"ZPos"	"2"
 			"Wide"	"220"
-			"Tall"	"38"
+			"Tall"	"38"	// ignored: TF2 sizes the label to its wrapped text. One line + 2 x ypos clears the border's 32-unit corners
 			"MouseInputEnabled"	"0"
-			"Font"	"Menu_Item"
+			"Font"	"Menu_Option_Small"
 			"LabelText"	"%tiptext%"
-			"TextAlignment"	"center"
-			"FGColor"	"Button_Panel_Heading"
-			"CenterWrap"	"1"
+			"TextAlignment"	"west"
+			"FGColor"	"Button_Icon"
+			"wrap"	"1"
 		}
 	}
 }
