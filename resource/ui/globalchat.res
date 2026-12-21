@@ -1,3 +1,5 @@
+// The party chat on the main menu, styled like the console window: an Inset Well panel (Button_Panel_Rim_Frame) with the
+// log and the entry sunk into the well (Menu_Field), cream text and the mono font ("Default" follows the Mono Font setting).
 "Resource/UI/GlobalChat.res"
 {
 	"PartyChat"
@@ -13,52 +15,73 @@
 		"ProportionalToParent"						"1"
 		"KeyboardInputEnabled"						"1"
 		"MouseInputEnabled"							"1"
-		"Border"									"NoBorder"
-		"BGColor_Override"							"Background_Main"
+		"PaintBorder"								"1"
+		"Border"									"Button_Panel_Rim_Frame"
+		"BGColor_Override"							"Button_Panel_Background"
 
-		"log_font_small"							"HudFontSmallest"
-		"log_font_medium"							"HudFontSmallest"
-		"log_font_large"							"HudFontSmallest"
+		"log_font_small"							"Default"
+		"log_font_medium"							"Default"
+		"log_font_large"							"Default"
 
-		"chat_color_default"						"White"
-		"chat_color_player_name"					"255 255 0 255"
-		"chat_color_chat_text"						"White"
-		"chat_color_party_event"					"Orange"
+		"chat_color_default"						"Button_Icon"
+		"chat_color_player_name"					"Highlight_Color_Bright"
+		"chat_color_chat_text"						"Button_Icon"
+		"chat_color_party_event"					"Button_Panel_Heading"
 
 		"Collapsed_Height"							"0"
 		"Expanded_Height"							"140"
 		"Resize_Time"								"0.3"
 		"invalidate_parent_on_resize"				"0"
 	}
+	"ChatLogBox"	// the console's text area
+	{
+		"ControlName"								"Panel"
+		"FieldName"									"ChatLogBox"
+		"XPos"										"3"
+		"YPos"										"3"
+		"ZPos"										"0"
+		"Wide"										"f6"
+		"Tall"										"f23"
+		"Visible"									"1"
+		"ProportionalToParent"						"1"
+		"KeyboardInputEnabled"						"0"
+		"MouseInputEnabled"							"0"
+		"PaintBackground"							"1"
+		"BGColor_Override"							"Menu_Grid_Frame_Dark"
+		"PaintBorder"								"1"
+		"Border"									"Menu_Field"
+		"RoundedCorners"							"0"
+	}
 	"ChatLog"
 	{
 		"FieldName"									"ChatLog"
-		"XPos"										"cs-0.5"
+		"XPos"										"6"
 		"YPos"										"5"
 		"ZPos"										"1"
-		"Wide"										"f0"
-		"Tall"										"f20"
+		"Wide"										"f10"
+		"Tall"										"f27"
 		"Visible"									"1"
 		"ProportionalToParent"						"1"
 		"RoundedCorners"							"0"
-		"Font"										"HudFontSmallest"
+		"Font"										"Default"
 
 		"PaintBackground"							"0"
+		"PaintBorder"								"0"
 
 		"ScrollBar"
 		{
 			"FieldName"								"ScrollBar"
-			"XPos"									"rs1-1"
+			"XPos"									"rs1"
 			"YPos"									"0"
 			"Tall"									"f0"
-			"Wide"									"5"
+			"Wide"									"4"
 			"ZPos"									"1000"
 			"nobuttons"								"1"
 			"ProportionalToParent"					"1"
 
 			"Slider"
 			{
-				"FGColor_Override"					"White"
+				"FGColor_Override"					"Menu_Control"
 			}
 			"UpButton"
 			{
@@ -74,26 +97,42 @@
 			}
 		}
 	}
-	"ChatEntry"
+	"ChatEntryBox"	// the console's input line
 	{
-		"FieldName"									"ChatEntry"
-		"XPos"										"0"
-		"YPos"										"1"
-		"ZPos"										"1"
-		"Wide"										"f0"
+		"ControlName"								"Panel"
+		"FieldName"									"ChatEntryBox"
+		"XPos"										"3"
+		"YPos"										"rs1-3"
+		"ZPos"										"0"
+		"Wide"										"f6"
 		"Tall"										"15"
 		"Visible"									"1"
 		"ProportionalToParent"						"1"
-		"BGColor_Override"							"Background_Bright"
-		"FGColor_Override"							"White"
+		"KeyboardInputEnabled"						"0"
+		"MouseInputEnabled"							"0"
+		"PaintBackground"							"1"
+		"BGColor_Override"							"Toggle_Button_Edge"
+		"PaintBorder"								"1"
+		"Border"									"Menu_Field"
 		"RoundedCorners"							"0"
-		"Font"										"HudFontSmallest"
+	}
+	"ChatEntry"
+	{
+		"FieldName"									"ChatEntry"
+		"XPos"										"5"
+		"YPos"										"rs1-3"
+		"ZPos"										"1"
+		"Wide"										"f10"
+		"Tall"										"15"
+		"Visible"									"1"
+		"ProportionalToParent"						"1"
+		"PaintBackground"							"0"
+		"PaintBorder"								"0"
+		"FGColor_Override"							"Button_Icon"
+		"RoundedCorners"							"0"
+		"Font"										"Default"
 		"Alpha"										"0"
 		"MouseInputEnabled"							"0"
-
-		"Pin_To_Sibling"							"chatlog"
-		"Pin_Corner_To_Sibling"						"PIN_TOPLEFT"
-		"Pin_To_Sibling_Corner"						"PIN_BOTTOMLEFT"
 	}
 	"EntryShadow"
 	{

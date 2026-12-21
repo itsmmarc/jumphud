@@ -1,0 +1,10 @@
+// The in-game chat's window frame at 600p: an Inset Well 9-slice, 5 px corners drawn 4 units. (made by tools/make_chat_frame.py)
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/chat/frame_600"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

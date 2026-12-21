@@ -16,16 +16,16 @@
         "paintborder"			"0"
 		"border"				"NoBorder"
         "RoundedCorners"                            "0"
-		"BGColor_Override"							"Black"
+		"BGColor_Override"							"Black"	// ignored: the game uses chatscheme's DullWhite (the console's well colour), its alpha faded 0-127
 	}
 
 	"ChatInputLine"
 	{
 		"ControlName"								"EditablePanel"
 		"FieldName"									"ChatInputLine"
-		"XPos"										"5"
+		"XPos"										"4"
 		"YPos"										"rs1-2"
-		"Wide"										"f30"
+		"Wide"										"f8"
 		"Tall"										"2"
 		"Visible"									"1"
 		"Enabled"									"1"
@@ -33,41 +33,42 @@
 		"ProportionalToParent"						"1"
 	}
 
-	"ChatFiltersButton"
-	{
+	"ChatFiltersButton"	// the filters don't work, so the button is the chat's background instead: the game fades it in with typing (alpha up to 254)
+	{						// and out after, unlike HudChat's own background, which never goes past half see-through. Mouse input off, so clicks don't open the filters
 		"ControlName"								"Button"
 		"FieldName"									"ChatFiltersButton"
-		"XPos"										"rs1-2"
-		"YPos"										"rs1-2"
-		"ZPos"										"1"
-		"Wide"										"15"
-		"Tall"										"15"
+		"XPos"										"0"
+		"YPos"										"0"
+		"ZPos"										"-1"
+		"Wide"										"f0"
+		"Tall"										"f0"
 		"Visible"									"1"
 		"Enabled"									"1"
+		"MouseInputEnabled"							"0"
+		"KeyboardInputEnabled"						"0"
 		"ProportionalToParent"						"1"
-		"LabelText"									"o"
-		"TextAlignment"								"center"
-		"Font"										"Filters_Icon"
+		"LabelText"									""
 
 		"PaintBackground"							"1"
-		"PaintBorder"								"0"
+		"PaintBorder"								"1"	// chatscheme ButtonBorder: the console window's frame and its well, a 9-slice that paints
+												// before the background, so the background is Blank (tools/make_chat_frame.py)
 
-		"DefaultBGColor_Override"					"0 0 0 125"
-		"ArmedBGColor_Override"						"0 0 0 200"
-		"DepressedBGColor_Override"					"0 0 0 200"
+		"DefaultBGColor_Override"					"Blank"
+		"ArmedBGColor_Override"						"Blank"
+		"DepressedBGColor_Override"					"Blank"
 
-		"DefaultFGColor_Override"					"White"
-		"ArmedFGColor_Override"						"White"
-		"DepressedFGColor_Override"					"White"
+		"DefaultFGColor_Override"					"Blank"
+		"ArmedFGColor_Override"						"Blank"
+		"DepressedFGColor_Override"					"Blank"
 	}
 
 	"HudChatHistory"
 	{
 		"ControlName"								"RichText"
 		"FieldName"									"HudChatHistory"
-		"XPos"										"0"
-		"YPos"										"0"
-		"Wide"										"f0"
+		"XPos"										"4"
+		"YPos"										"4"
+		"Wide"										"f8"
 		"Tall"										"75"
 		"Wrap"										"1"
 		"Visible"									"1"
@@ -77,9 +78,8 @@
 		"Font"										"DefaultVerySmall"
 		"maxchars"									"-1"
 		"ProportionalToParent"						"1"
-		"PaintBackgroundType"						"2"
-        "paintborder"			"0"
-		"border"				"NoBorder"
+		"PaintBackgroundType"						"0"
+		"border"				"HistoryBorder"	// sunk in like the console\'s text area; the game draws it only while typing, and fills it black at up to half alpha
         "RoundedCorners"                            "0"
 	}
 }

@@ -186,6 +186,13 @@
             "Top"       { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } "2" { "color" "0 0 0 200" "offset" "0 0" } "3" { "color" "0 0 0 150" "offset" "0 0" } "4" { "color" "0 0 0 100" "offset" "0 0" } "5" { "color" "0 0 0 60" "offset" "0 0" } "6" { "color" "0 0 0 30" "offset" "0 0" } }
             "Bottom"    { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
         }
+        "Menu_Field"                 // a text box or log sunk into a well, like the console's (sourcescheme DepressedBorder): edge, inner shadow along its top and left
+        {
+            "Left"      { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } "2" { "color" "0 0 0 120" "offset" "0 0" } "3" { "color" "0 0 0 60" "offset" "0 0" } }
+            "Right"     { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
+            "Top"       { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } "2" { "color" "0 0 0 120" "offset" "0 0" } "3" { "color" "0 0 0 60" "offset" "0 0" } "4" { "color" "0 0 0 30" "offset" "0 0" } }
+            "Bottom"    { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
+        }
         "Menu_Tile"                  // a radio tile's frame: one line all round (2 px at 1080p)
         {
             "Left"      { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
