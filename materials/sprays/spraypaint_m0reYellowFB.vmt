@@ -1,0 +1,6 @@
+// Fullbright Yellow spraypaint: unlit, so it ignores the map's lighting. Shader set here, since a #base can't change it.
+"#base"         "color/m0reYellow.vmt"
+"#base"         "spraypaint.vmt"
+"UnlitGeneric"
+{
+}

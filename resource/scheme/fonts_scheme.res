@@ -2279,6 +2279,26 @@
                 "antialias"         "1"
             }
         }
+        "Menu_Badge_Icons_Small"	// the compact fullbright badge (beside a command field): "F" at 8, scaled from Menu_Badge_Icons
+        {
+            "1"
+            {
+                "name"              "JumpHUDIcons"
+                "tall"              "10" [$WINDOWS]
+                "tall"              "8" [$LINUX]
+                "antialias"         "1"
+            }
+        }
+        "Menu_Badge_Symbols_Small"	// the compact wallhack badge: the eye ("@") at 8
+        {
+            "1"
+            {
+                "name"              "m0rehud_icons_v13"
+                "tall"              "10" [$WINDOWS]
+                "tall"              "8" [$LINUX]
+                "antialias"         "1"
+            }
+        }
         "Menu_Check_Box"	// Marlett "g" is a filled square (0.75 em, so 14 at 19): a cvar checkbox's outline, drawn by a CvarToggleCheckButton
         {
             "1"

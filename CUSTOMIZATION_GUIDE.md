@@ -330,7 +330,7 @@ Transparent viewmodels also change some graphics settings, including bloom, HDR,
 | ------ | ----------------------------------- | ------- |
 | Size   | Small, Medium, Large                | Medium  |
 
-Each spraypaint color has its own bind: `+jh_spraypaint_rainbow`, or `+jh_spraypaint_<color>` with a standard color in lowercase, for example `bind t +jh_spraypaint_blue`. The section lists them all. Click one to show it in the console, where you can copy it.
+Each spraypaint color has its own bind: `+jh_spraypaint_rainbow`, or `+jh_spraypaint_<color>` with a standard color in lowercase, for example `bind t +jh_spraypaint_blue`. Add `FB` for a fullbright version (unlit, so it ignores the map's lighting) or `WH` for a wallhack version (also drawn through walls), for example `+jh_spraypaint_blueFB` or `+jh_spraypaint_rainbowWH`. The section lists them all. Click one to show it in the console, where you can copy it.
 
 ## Weapon Sprays
 

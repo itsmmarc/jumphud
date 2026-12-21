@@ -1,0 +1,823 @@
+// ===========================================================================================================================
+// SPRAY PAINT FULLBRIGHT (unlit, so it ignores the map's lighting)
+// ===========================================================================================================================
+// White
+event SprayPaintFB_On_White
+{
+    RunEventChild    MainMenuOverride           SprayPaintFB_Loop_White            0.0001
+}
+
+event SprayPaintFB_Loop_White
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reWhiteFB"
+    RunEvent         SprayPaintFB_Loop_White    0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Tan
+event SprayPaintFB_On_Tan
+{
+    RunEventChild    MainMenuOverride           SprayPaintFB_Loop_Tan              0.0001
+}
+
+event SprayPaintFB_Loop_Tan
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reTanFB"
+    RunEvent         SprayPaintFB_Loop_Tan      0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Grey
+event SprayPaintFB_On_Grey
+{
+    RunEventChild    MainMenuOverride           SprayPaintFB_Loop_Grey             0.0001
+}
+
+event SprayPaintFB_Loop_Grey
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reGreyFB"
+    RunEvent         SprayPaintFB_Loop_Grey     0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Black
+event SprayPaintFB_On_Black
+{
+    RunEventChild    MainMenuOverride           SprayPaintFB_Loop_Black            0.0001
+}
+
+event SprayPaintFB_Loop_Black
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reBlackFB"
+    RunEvent         SprayPaintFB_Loop_Black    0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Maroon
+event SprayPaintFB_On_Maroon
+{
+    RunEventChild    MainMenuOverride           SprayPaintFB_Loop_Maroon           0.0001
+}
+
+event SprayPaintFB_Loop_Maroon
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reMaroonFB"
+    RunEvent         SprayPaintFB_Loop_Maroon   0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Red
+event SprayPaintFB_On_Red
+{
+    RunEventChild    MainMenuOverride           SprayPaintFB_Loop_Red              0.0001
+}
+
+event SprayPaintFB_Loop_Red
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reRedFB"
+    RunEvent         SprayPaintFB_Loop_Red      0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Salmon
+event SprayPaintFB_On_Salmon
+{
+    RunEventChild    MainMenuOverride           SprayPaintFB_Loop_Salmon           0.0001
+}
+
+event SprayPaintFB_Loop_Salmon
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reSalmonFB"
+    RunEvent         SprayPaintFB_Loop_Salmon   0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Orange
+event SprayPaintFB_On_Orange
+{
+    RunEventChild    MainMenuOverride           SprayPaintFB_Loop_Orange           0.0001
+}
+
+event SprayPaintFB_Loop_Orange
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reOrangeFB"
+    RunEvent         SprayPaintFB_Loop_Orange   0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Yellow
+event SprayPaintFB_On_Yellow
+{
+    RunEventChild    MainMenuOverride           SprayPaintFB_Loop_Yellow           0.0001
+}
+
+event SprayPaintFB_Loop_Yellow
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reYellowFB"
+    RunEvent         SprayPaintFB_Loop_Yellow   0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Olive
+event SprayPaintFB_On_Olive
+{
+    RunEventChild    MainMenuOverride           SprayPaintFB_Loop_Olive            0.0001
+}
+
+event SprayPaintFB_Loop_Olive
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reOliveFB"
+    RunEvent         SprayPaintFB_Loop_Olive    0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Green
+event SprayPaintFB_On_Green
+{
+    RunEventChild    MainMenuOverride           SprayPaintFB_Loop_Green            0.0001
+}
+
+event SprayPaintFB_Loop_Green
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reGreenFB"
+    RunEvent         SprayPaintFB_Loop_Green    0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Forest
+event SprayPaintFB_On_Forest
+{
+    RunEventChild    MainMenuOverride           SprayPaintFB_Loop_Forest           0.0001
+}
+
+event SprayPaintFB_Loop_Forest
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reForestFB"
+    RunEvent         SprayPaintFB_Loop_Forest   0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Teal
+event SprayPaintFB_On_Teal
+{
+    RunEventChild    MainMenuOverride           SprayPaintFB_Loop_Teal             0.0001
+}
+
+event SprayPaintFB_Loop_Teal
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reTealFB"
+    RunEvent         SprayPaintFB_Loop_Teal     0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Cyan
+event SprayPaintFB_On_Cyan
+{
+    RunEventChild    MainMenuOverride           SprayPaintFB_Loop_Cyan             0.0001
+}
+
+event SprayPaintFB_Loop_Cyan
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reCyanFB"
+    RunEvent         SprayPaintFB_Loop_Cyan     0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Blue
+event SprayPaintFB_On_Blue
+{
+    RunEventChild    MainMenuOverride           SprayPaintFB_Loop_Blue             0.0001
+}
+
+event SprayPaintFB_Loop_Blue
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reBlueFB"
+    RunEvent         SprayPaintFB_Loop_Blue     0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Navy
+event SprayPaintFB_On_Navy
+{
+    RunEventChild    MainMenuOverride           SprayPaintFB_Loop_Navy             0.0001
+}
+
+event SprayPaintFB_Loop_Navy
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reNavyFB"
+    RunEvent         SprayPaintFB_Loop_Navy     0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Purple
+event SprayPaintFB_On_Purple
+{
+    RunEventChild    MainMenuOverride           SprayPaintFB_Loop_Purple           0.0001
+}
+
+event SprayPaintFB_Loop_Purple
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0rePurpleFB"
+    RunEvent         SprayPaintFB_Loop_Purple   0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Violet
+event SprayPaintFB_On_Violet
+{
+    RunEventChild    MainMenuOverride           SprayPaintFB_Loop_Violet           0.0001
+}
+
+event SprayPaintFB_Loop_Violet
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reVioletFB"
+    RunEvent         SprayPaintFB_Loop_Violet   0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Pink
+event SprayPaintFB_On_Pink
+{
+    RunEventChild    MainMenuOverride           SprayPaintFB_Loop_Pink             0.0001
+}
+
+event SprayPaintFB_Loop_Pink
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0rePinkFB"
+    RunEvent         SprayPaintFB_Loop_Pink     0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Magenta
+event SprayPaintFB_On_Magenta
+{
+    RunEventChild    MainMenuOverride           SprayPaintFB_Loop_Magenta          0.0001
+}
+
+event SprayPaintFB_Loop_Magenta
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reMagentaFB"
+    RunEvent         SprayPaintFB_Loop_Magenta  0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Rainbow FB
+event SprayPaintRFB_On
+{
+    RunEventChild    MainMenuOverride           SprayPaintRFB_Salmon               0.0001
+}
+
+event SprayPaintRFB_Salmon
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reSalmonFB"
+    RunEvent         SprayPaintRFB_Maroon       0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+event SprayPaintRFB_Maroon
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reMaroonFB"
+    RunEvent         SprayPaintRFB_Red          0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+event SprayPaintRFB_Red
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reRedFB"
+    RunEvent         SprayPaintRFB_Orange       0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+event SprayPaintRFB_Orange
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reOrangeFB"
+    RunEvent         SprayPaintRFB_Yellow       0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+event SprayPaintRFB_Yellow
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reYellowFB"
+    RunEvent         SprayPaintRFB_Olive        0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+event SprayPaintRFB_Olive
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reOliveFB"
+    RunEvent         SprayPaintRFB_Green        0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+event SprayPaintRFB_Green
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reGreenFB"
+    RunEvent         SprayPaintRFB_Forest       0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+event SprayPaintRFB_Forest
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reForestFB"
+    RunEvent         SprayPaintRFB_Teal         0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+event SprayPaintRFB_Teal
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reTealFB"
+    RunEvent         SprayPaintRFB_Cyan         0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+event SprayPaintRFB_Cyan
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reCyanFB"
+    RunEvent         SprayPaintRFB_Blue         0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+event SprayPaintRFB_Blue
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reBlueFB"
+    RunEvent         SprayPaintRFB_Navy         0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+event SprayPaintRFB_Navy
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reNavyFB"
+    RunEvent         SprayPaintRFB_Purple       0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+event SprayPaintRFB_Purple
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0rePurpleFB"
+    RunEvent         SprayPaintRFB_Violet       0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+event SprayPaintRFB_Violet
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reVioletFB"
+    RunEvent         SprayPaintRFB_Pink         0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+event SprayPaintRFB_Pink
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0rePinkFB"
+    RunEvent         SprayPaintRFB_Magenta      0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+event SprayPaintRFB_Magenta
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reMagentaFB"
+    RunEvent         SprayPaintRFB_Maroon       0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Stops every FB loop, rainbow included
+event SprayPaintFB_Off
+{
+    RunEventChild    MainMenuOverride           SprayPaintFB_Stop                  0.0001
+}
+
+event SprayPaintFB_Stop
+{
+    StopEvent        SprayPaintFB_Loop_White    0.0
+    StopEvent        SprayPaintFB_Loop_Tan      0.0
+    StopEvent        SprayPaintFB_Loop_Grey     0.0
+    StopEvent        SprayPaintFB_Loop_Black    0.0
+    StopEvent        SprayPaintFB_Loop_Maroon   0.0
+    StopEvent        SprayPaintFB_Loop_Red      0.0
+    StopEvent        SprayPaintFB_Loop_Salmon   0.0
+    StopEvent        SprayPaintFB_Loop_Orange   0.0
+    StopEvent        SprayPaintFB_Loop_Yellow   0.0
+    StopEvent        SprayPaintFB_Loop_Olive    0.0
+    StopEvent        SprayPaintFB_Loop_Green    0.0
+    StopEvent        SprayPaintFB_Loop_Forest   0.0
+    StopEvent        SprayPaintFB_Loop_Teal     0.0
+    StopEvent        SprayPaintFB_Loop_Cyan     0.0
+    StopEvent        SprayPaintFB_Loop_Blue     0.0
+    StopEvent        SprayPaintFB_Loop_Navy     0.0
+    StopEvent        SprayPaintFB_Loop_Purple   0.0
+    StopEvent        SprayPaintFB_Loop_Violet   0.0
+    StopEvent        SprayPaintFB_Loop_Pink     0.0
+    StopEvent        SprayPaintFB_Loop_Magenta  0.0
+    StopEvent        SprayPaintRFB_Salmon       0.0
+    StopEvent        SprayPaintRFB_Maroon       0.0
+    StopEvent        SprayPaintRFB_Red          0.0
+    StopEvent        SprayPaintRFB_Orange       0.0
+    StopEvent        SprayPaintRFB_Yellow       0.0
+    StopEvent        SprayPaintRFB_Olive        0.0
+    StopEvent        SprayPaintRFB_Green        0.0
+    StopEvent        SprayPaintRFB_Forest       0.0
+    StopEvent        SprayPaintRFB_Teal         0.0
+    StopEvent        SprayPaintRFB_Cyan         0.0
+    StopEvent        SprayPaintRFB_Blue         0.0
+    StopEvent        SprayPaintRFB_Navy         0.0
+    StopEvent        SprayPaintRFB_Purple       0.0
+    StopEvent        SprayPaintRFB_Violet       0.0
+    StopEvent        SprayPaintRFB_Pink         0.0
+    StopEvent        SprayPaintRFB_Magenta      0.0
+}
+
+// ===========================================================================================================================
+// SPRAY PAINT WALLHACK (unlit and drawn through walls ($ignorez))
+// ===========================================================================================================================
+// White
+event SprayPaintWH_On_White
+{
+    RunEventChild    MainMenuOverride           SprayPaintWH_Loop_White            0.0001
+}
+
+event SprayPaintWH_Loop_White
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reWhiteWH"
+    RunEvent         SprayPaintWH_Loop_White    0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Tan
+event SprayPaintWH_On_Tan
+{
+    RunEventChild    MainMenuOverride           SprayPaintWH_Loop_Tan              0.0001
+}
+
+event SprayPaintWH_Loop_Tan
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reTanWH"
+    RunEvent         SprayPaintWH_Loop_Tan      0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Grey
+event SprayPaintWH_On_Grey
+{
+    RunEventChild    MainMenuOverride           SprayPaintWH_Loop_Grey             0.0001
+}
+
+event SprayPaintWH_Loop_Grey
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reGreyWH"
+    RunEvent         SprayPaintWH_Loop_Grey     0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Black
+event SprayPaintWH_On_Black
+{
+    RunEventChild    MainMenuOverride           SprayPaintWH_Loop_Black            0.0001
+}
+
+event SprayPaintWH_Loop_Black
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reBlackWH"
+    RunEvent         SprayPaintWH_Loop_Black    0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Maroon
+event SprayPaintWH_On_Maroon
+{
+    RunEventChild    MainMenuOverride           SprayPaintWH_Loop_Maroon           0.0001
+}
+
+event SprayPaintWH_Loop_Maroon
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reMaroonWH"
+    RunEvent         SprayPaintWH_Loop_Maroon   0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Red
+event SprayPaintWH_On_Red
+{
+    RunEventChild    MainMenuOverride           SprayPaintWH_Loop_Red              0.0001
+}
+
+event SprayPaintWH_Loop_Red
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reRedWH"
+    RunEvent         SprayPaintWH_Loop_Red      0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Salmon
+event SprayPaintWH_On_Salmon
+{
+    RunEventChild    MainMenuOverride           SprayPaintWH_Loop_Salmon           0.0001
+}
+
+event SprayPaintWH_Loop_Salmon
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reSalmonWH"
+    RunEvent         SprayPaintWH_Loop_Salmon   0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Orange
+event SprayPaintWH_On_Orange
+{
+    RunEventChild    MainMenuOverride           SprayPaintWH_Loop_Orange           0.0001
+}
+
+event SprayPaintWH_Loop_Orange
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reOrangeWH"
+    RunEvent         SprayPaintWH_Loop_Orange   0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Yellow
+event SprayPaintWH_On_Yellow
+{
+    RunEventChild    MainMenuOverride           SprayPaintWH_Loop_Yellow           0.0001
+}
+
+event SprayPaintWH_Loop_Yellow
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reYellowWH"
+    RunEvent         SprayPaintWH_Loop_Yellow   0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Olive
+event SprayPaintWH_On_Olive
+{
+    RunEventChild    MainMenuOverride           SprayPaintWH_Loop_Olive            0.0001
+}
+
+event SprayPaintWH_Loop_Olive
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reOliveWH"
+    RunEvent         SprayPaintWH_Loop_Olive    0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Green
+event SprayPaintWH_On_Green
+{
+    RunEventChild    MainMenuOverride           SprayPaintWH_Loop_Green            0.0001
+}
+
+event SprayPaintWH_Loop_Green
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reGreenWH"
+    RunEvent         SprayPaintWH_Loop_Green    0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Forest
+event SprayPaintWH_On_Forest
+{
+    RunEventChild    MainMenuOverride           SprayPaintWH_Loop_Forest           0.0001
+}
+
+event SprayPaintWH_Loop_Forest
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reForestWH"
+    RunEvent         SprayPaintWH_Loop_Forest   0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Teal
+event SprayPaintWH_On_Teal
+{
+    RunEventChild    MainMenuOverride           SprayPaintWH_Loop_Teal             0.0001
+}
+
+event SprayPaintWH_Loop_Teal
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reTealWH"
+    RunEvent         SprayPaintWH_Loop_Teal     0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Cyan
+event SprayPaintWH_On_Cyan
+{
+    RunEventChild    MainMenuOverride           SprayPaintWH_Loop_Cyan             0.0001
+}
+
+event SprayPaintWH_Loop_Cyan
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reCyanWH"
+    RunEvent         SprayPaintWH_Loop_Cyan     0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Blue
+event SprayPaintWH_On_Blue
+{
+    RunEventChild    MainMenuOverride           SprayPaintWH_Loop_Blue             0.0001
+}
+
+event SprayPaintWH_Loop_Blue
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reBlueWH"
+    RunEvent         SprayPaintWH_Loop_Blue     0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Navy
+event SprayPaintWH_On_Navy
+{
+    RunEventChild    MainMenuOverride           SprayPaintWH_Loop_Navy             0.0001
+}
+
+event SprayPaintWH_Loop_Navy
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reNavyWH"
+    RunEvent         SprayPaintWH_Loop_Navy     0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Purple
+event SprayPaintWH_On_Purple
+{
+    RunEventChild    MainMenuOverride           SprayPaintWH_Loop_Purple           0.0001
+}
+
+event SprayPaintWH_Loop_Purple
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0rePurpleWH"
+    RunEvent         SprayPaintWH_Loop_Purple   0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Violet
+event SprayPaintWH_On_Violet
+{
+    RunEventChild    MainMenuOverride           SprayPaintWH_Loop_Violet           0.0001
+}
+
+event SprayPaintWH_Loop_Violet
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reVioletWH"
+    RunEvent         SprayPaintWH_Loop_Violet   0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Pink
+event SprayPaintWH_On_Pink
+{
+    RunEventChild    MainMenuOverride           SprayPaintWH_Loop_Pink             0.0001
+}
+
+event SprayPaintWH_Loop_Pink
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0rePinkWH"
+    RunEvent         SprayPaintWH_Loop_Pink     0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Magenta
+event SprayPaintWH_On_Magenta
+{
+    RunEventChild    MainMenuOverride           SprayPaintWH_Loop_Magenta          0.0001
+}
+
+event SprayPaintWH_Loop_Magenta
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reMagentaWH"
+    RunEvent         SprayPaintWH_Loop_Magenta  0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Rainbow WH
+event SprayPaintRWH_On
+{
+    RunEventChild    MainMenuOverride           SprayPaintRWH_Salmon               0.0001
+}
+
+event SprayPaintRWH_Salmon
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reSalmonWH"
+    RunEvent         SprayPaintRWH_Maroon       0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+event SprayPaintRWH_Maroon
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reMaroonWH"
+    RunEvent         SprayPaintRWH_Red          0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+event SprayPaintRWH_Red
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reRedWH"
+    RunEvent         SprayPaintRWH_Orange       0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+event SprayPaintRWH_Orange
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reOrangeWH"
+    RunEvent         SprayPaintRWH_Yellow       0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+event SprayPaintRWH_Yellow
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reYellowWH"
+    RunEvent         SprayPaintRWH_Olive        0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+event SprayPaintRWH_Olive
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reOliveWH"
+    RunEvent         SprayPaintRWH_Green        0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+event SprayPaintRWH_Green
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reGreenWH"
+    RunEvent         SprayPaintRWH_Forest       0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+event SprayPaintRWH_Forest
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reForestWH"
+    RunEvent         SprayPaintRWH_Teal         0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+event SprayPaintRWH_Teal
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reTealWH"
+    RunEvent         SprayPaintRWH_Cyan         0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+event SprayPaintRWH_Cyan
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reCyanWH"
+    RunEvent         SprayPaintRWH_Blue         0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+event SprayPaintRWH_Blue
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reBlueWH"
+    RunEvent         SprayPaintRWH_Navy         0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+event SprayPaintRWH_Navy
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reNavyWH"
+    RunEvent         SprayPaintRWH_Purple       0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+event SprayPaintRWH_Purple
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0rePurpleWH"
+    RunEvent         SprayPaintRWH_Violet       0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+event SprayPaintRWH_Violet
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reVioletWH"
+    RunEvent         SprayPaintRWH_Pink         0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+event SprayPaintRWH_Pink
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0rePinkWH"
+    RunEvent         SprayPaintRWH_Magenta      0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+event SprayPaintRWH_Magenta
+{
+    FireCommand      0.0                        "engine cmd sm_spray sprays/spraypaint_m0reMagentaWH"
+    RunEvent         SprayPaintRWH_Maroon       0.03 // spray speed, setting this too fast will kick you from most servers
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Stops every WH loop, rainbow included
+event SprayPaintWH_Off
+{
+    RunEventChild    MainMenuOverride           SprayPaintWH_Stop                  0.0001
+}
+
+event SprayPaintWH_Stop
+{
+    StopEvent        SprayPaintWH_Loop_White    0.0
+    StopEvent        SprayPaintWH_Loop_Tan      0.0
+    StopEvent        SprayPaintWH_Loop_Grey     0.0
+    StopEvent        SprayPaintWH_Loop_Black    0.0
+    StopEvent        SprayPaintWH_Loop_Maroon   0.0
+    StopEvent        SprayPaintWH_Loop_Red      0.0
+    StopEvent        SprayPaintWH_Loop_Salmon   0.0
+    StopEvent        SprayPaintWH_Loop_Orange   0.0
+    StopEvent        SprayPaintWH_Loop_Yellow   0.0
+    StopEvent        SprayPaintWH_Loop_Olive    0.0
+    StopEvent        SprayPaintWH_Loop_Green    0.0
+    StopEvent        SprayPaintWH_Loop_Forest   0.0
+    StopEvent        SprayPaintWH_Loop_Teal     0.0
+    StopEvent        SprayPaintWH_Loop_Cyan     0.0
+    StopEvent        SprayPaintWH_Loop_Blue     0.0
+    StopEvent        SprayPaintWH_Loop_Navy     0.0
+    StopEvent        SprayPaintWH_Loop_Purple   0.0
+    StopEvent        SprayPaintWH_Loop_Violet   0.0
+    StopEvent        SprayPaintWH_Loop_Pink     0.0
+    StopEvent        SprayPaintWH_Loop_Magenta  0.0
+    StopEvent        SprayPaintRWH_Salmon       0.0
+    StopEvent        SprayPaintRWH_Maroon       0.0
+    StopEvent        SprayPaintRWH_Red          0.0
+    StopEvent        SprayPaintRWH_Orange       0.0
+    StopEvent        SprayPaintRWH_Yellow       0.0
+    StopEvent        SprayPaintRWH_Olive        0.0
+    StopEvent        SprayPaintRWH_Green        0.0
+    StopEvent        SprayPaintRWH_Forest       0.0
+    StopEvent        SprayPaintRWH_Teal         0.0
+    StopEvent        SprayPaintRWH_Cyan         0.0
+    StopEvent        SprayPaintRWH_Blue         0.0
+    StopEvent        SprayPaintRWH_Navy         0.0
+    StopEvent        SprayPaintRWH_Purple       0.0
+    StopEvent        SprayPaintRWH_Violet       0.0
+    StopEvent        SprayPaintRWH_Pink         0.0
+    StopEvent        SprayPaintRWH_Magenta      0.0
+}

@@ -1,5 +1,5 @@
 {
-  "source": "jumphud-svelte 6be9840 (with uncommitted changes)",
+  "source": "jumphud-svelte a8cbab7",
   "repo": "D:/Files/_DEV/jumphud-svelte",
   "pages": [
     {
@@ -1671,7 +1671,7 @@
           "groups": [
             {
               "id": "tempusSprays",
-              "intro": "/spray (sm_spray) uses one of these depending on which weapon you're holding",
+              "intro": "/spray (sm_spray) uses one of these depending on which weapon you're holding.",
               "settings": [
                 {
                   "type": "choice",

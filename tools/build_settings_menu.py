@@ -841,9 +841,6 @@ def wrapped(name, x, y, w, text, colour=C_LABEL):
     return label(name, x, y, w, text_lines(text, w) * LINE, 1, text, "Menu_Item", colour, "north-west", wrap=1)
 
 
-CONSOLE_HINT = "Click one to show it in the console, where you can copy it."
-
-
 def command_field(name, x, y, w, command):
     """A command (CommandField.svelte), 12 tall, in the scheme's Default font, which the Mono Font setting sets
     (resource/ui/custom/fonts/font_mono_cs_*.res), so it's in the HUD's mono font like the mockup's.
@@ -877,7 +874,7 @@ def spray_binds(y):
     with its colour, under an example bind. Returns (panel, height)."""
     p = box("SprayBinds", 0, y, LIST_W, 0, 1)
     yy = 2
-    text = f"Bind a key to one of the following. {CONSOLE_HINT}"
+    text = "Bind a key to one of the following."  # SprayBinds.svelte's text
     p.add(wrapped("Text", LABEL_X, yy, TEXT_W, text))
     yy += text_lines(text) * LINE + 4
     p.add(label("Example", LABEL_X, yy, 70, LINE, 1, "For example:", "Menu_Item", C_LABEL),
@@ -890,7 +887,18 @@ def spray_binds(y):
         p.add(swatch_box(f"Swatch_{look}", cx, cy, 12, look),
               command_field(f"Cmd_{look}", cx + 15, cy, col_w - 15, f"+jh_spraypaint_{look.lower()}"))
     rows = -(-len(looks) // 2)
-    yy += rows * 12 + (rows - 1) * 2
+    yy += rows * 12 + (rows - 1) * 2 + 4
+    # the FB and WH versions (jh_aliases.cfg): a compact badge before each example, 2 units apart like the mockup
+    text = "You can also bind fullbright and wallhack sprays as follows."
+    p.add(wrapped("AltText", LABEL_X, yy, TEXT_W, text))
+    yy += text_lines(text) * LINE + 4
+    bw = menu_controls.BADGE_COMPACT
+    fw = (TEXT_W - 2 * bw - 3 * 2) // 2
+    for j, (kind, suffix) in enumerate((("fullbright", "FB"), ("wallhack", "WH"))):
+        bx = LABEL_X + j * (bw + 2 + fw + 2)
+        p.add(menu_controls.spray_badge(f"AltBadge_{suffix}", bx, yy, 1, kind, compact=True),
+              command_field(f"AltCmd_{suffix}", bx + bw + 2, yy, fw, f"+jh_spraypaint_blue{suffix}"))
+    yy += 12
     p.keys["Tall"] = yy
     return p, yy
 
@@ -901,7 +909,7 @@ def tempus_spray_binds(y):
     as its taller texture. Returns (panel, height)."""
     p = box("TempusSprayBinds", 0, y, LIST_W, 0, 1)
     yy = 2
-    text = f"You can use the following commands to spray surfaces on Tempus servers. {CONSOLE_HINT}"
+    text = "Commands to spray surfaces on Tempus servers."  # TempusSprayBinds.svelte's text
     p.add(wrapped("Text", LABEL_X, yy, TEXT_W, text))
     yy += text_lines(text) * LINE + 4
     col_w = (TEXT_W - 2) // 2
@@ -916,7 +924,12 @@ def tempus_spray_binds(y):
                                                     menu_controls.spray_kind(name)))
             p.add(thumb, label(f"Name_{name}", cx + 48, yy, col_w - 48, 44, 1, name, "Menu_Item", C_TEXT))
             for m, bind in enumerate([name] + versions):
-                p.add(command_field(f"Cmd_{bind}", cx, yy + 46 + m * 14, col_w, f"sm_spray {bind}"))
+                by, kind = yy + 46 + m * 14, menu_controls.spray_kind(bind) if m else None
+                bw = menu_controls.BADGE_COMPACT + 2 if kind else 0  # a version's compact badge after its field
+                p.add(command_field(f"Cmd_{bind}", cx, by, col_w - bw, f"sm_spray {bind}"))
+                if kind:
+                    p.add(menu_controls.spray_badge(f"Badge_{bind}", cx + col_w - menu_controls.BADGE_COMPACT, by, 1,
+                                                    kind, compact=True))
             row_h = max(row_h, 44 + 2 + (1 + len(versions)) * 14 - 2)
         yy += row_h + 6
     yy -= 6 if fams else 0

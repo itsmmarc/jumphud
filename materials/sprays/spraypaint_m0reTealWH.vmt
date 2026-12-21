@@ -1,0 +1,7 @@
+// Wallhack Teal spraypaint: unlit and drawn through walls ($ignorez). Shader set here, since a #base can't change it.
+"#base"         "color/m0reTeal.vmt"
+"#base"         "spraypaint.vmt"
+"UnlitGeneric"
+{
+        "$ignorez"      "1"
+}

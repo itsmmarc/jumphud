@@ -610,6 +610,7 @@ SPRAY_COLUMNS = 4
 # outlined like a word tag: the Utilities Fullbright icon ("F" in JumpHUDIcons) or the eye ("@" in m0rehud_icons)
 BADGE = 15
 BADGES = {"fullbright": ("F", "Menu_Badge_Icons"), "wallhack": ("@", "Menu_Badge_Symbols")}
+BADGE_COMPACT = 12  # SprayBadge's compact size, to sit beside a 12-tall command field; its fonts are 8 (*_Small)
 
 
 def spray_kind(name):
@@ -618,9 +619,11 @@ def spray_kind(name):
             "fullbright" if name.endswith("FB") else None)
 
 
-def spray_badge(name, x, y, z, kind, visible=True):
+def spray_badge(name, x, y, z, kind, visible=True, compact=False):
     glyph, font = BADGES[kind]
-    return label(name, x, y, BADGE, BADGE, z, glyph, font, C_LABEL, "center", visible=visible, PaintBackground=1,
+    size = BADGE_COMPACT if compact else BADGE
+    font += "_Small" if compact else ""
+    return label(name, x, y, size, size, z, glyph, font, C_LABEL, "center", visible=visible, PaintBackground=1,
                  BGColor_Override=C_MENU, PaintBorder=1, border="Menu_Tag")
 
 

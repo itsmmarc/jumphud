@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU: List_sprays_tsprays, from mainmenu_settings.res (jumphud-svelte 6be9840 (with uncommitted changes)), made by
+// HUD SETTINGS MENU: List_sprays_tsprays, from mainmenu_settings.res (jumphud-svelte a8cbab7), made by
 // tools/build_settings_menu.py. #base'd by a logged file (jh_m_view or jh_m_pop) while it shows.
 "sprays_tsprays.res"
 {
@@ -628,7 +628,7 @@
 									"Tall"	"26"
 									"MouseInputEnabled"	"0"
 									"Font"	"Menu_Item"
-									"LabelText"	"/spray (sm_spray) uses one of these depending on which weapon you're holding"
+									"LabelText"	"/spray (sm_spray) uses one of these depending on which weapon you're holding."
 									"TextAlignment"	"north-west"
 									"FGColor"	"Button_Panel_Heading"
 									"wrap"	"1"

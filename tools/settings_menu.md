@@ -132,7 +132,8 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
   `Menu_Badge_Symbols` (m0rehud_icons), both 10 and hand-written in `fonts_scheme.res`. The popover tiles and the Spray
   Binds thumbnails have theirs built in. A picker's thumbnail has one of each, and the picked spray's log file shows its
   kind's. The Sprays page shows a legend under the preview (`SprayLegend`, moved down under the Linux note on Linux),
-  shown by `jh_m_view`.
+  shown by `jh_m_view`. Beside a command field the badge is compact (12, fonts `*_Small` at 8): Spray Binds' FB/WH
+  example row, and after each FB/WH version's bind in Tempus Spray Binds.
 - **Section notes** (PreviewColumn.svelte's Info, SpeedoInfo.svelte) sit under the preview, in a `Notes` box that
   reaches the footer. `jh_m_restart_on` shrinks it to end above the restart notice. Its `Inner` box leaves room for
   the Linux note with a static `[$LINUX]` key, since a logged value can't carry one. Each note set (Jump, and the
