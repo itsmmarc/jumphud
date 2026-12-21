@@ -421,6 +421,10 @@
         {
             "backgroundtype"    "0"
         }
+        "ScrollBarSliderBorder"       // the history's scrollbar nob: nothing, just its SS_ScrollBar fill. Missing, the nob falls back to
+        {                             // ButtonBorder and draws the chat window's 9-slice frame squeezed into the bar
+            "backgroundtype"    "0"
+        }
         "ButtonBorder"                // the chat window's frame: only the filter button uses it, stretched behind the chat as its background
         {                             // (basechat_base.res). The console's FrameBorder as a 9-slice (tools/make_chat_frame.py): the 1440p set,
                                       // and the Resolution setting picks another (resource/ui/custom/chatframe/). Line borders here are a
