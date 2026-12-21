@@ -215,16 +215,16 @@
                 },
                 {
                   "type": "toggle",
+                  "id": "consoleLog",
+                  "label": "Write console logs to tf/console.log",
+                  "default": false
+                },
+                {
+                  "type": "toggle",
                   "id": "friendsList",
                   "label": "Friends List",
                   "default": false,
                   "note": "May cause performance issues"
-                },
-                {
-                  "type": "toggle",
-                  "id": "consoleLog",
-                  "label": "Write console logs to tf/console.log",
-                  "default": false
                 }
               ]
             },
