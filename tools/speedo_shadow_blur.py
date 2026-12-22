@@ -1,4 +1,4 @@
-"""Make the blurred speedo digit textures the Blur shadow style draws under the speedos and the map time.
+"""Make the blurred speedo digit textures the Blur shadow style draws under the speedos.
 
 The digit textures (materials/vgui/logos/jh/s/fonts/<font>.vtf) come from the speedo digit generator, which has no blur.
 This reads each one and writes a copy to logos/jh/s/fonts_blur/<font>.vtf: the glyphs moved by the shadow's 1-unit offset,
@@ -8,11 +8,11 @@ then their alpha blurred like a "blur" "2" font. It also writes materials/speedo
 The copies keep the originals' layout (256 x 64, 111 frames, DXT5, the same header and flags), so the digit maths
 ($width, $translate, $frame) works on them unchanged.
 
-Why the offset is in the texture: each shadow panel is clipped to its slot (slot_N_container, or Time for the map time),
+Why the offset is in the texture: each shadow panel is clipped to its slot (slot_N_container),
 which is exactly the size of the digit frame. Moved 1 unit like the offset shadow, the texture's own edge would cut the
 blur inside the slot. With the offset in the texture, the Blur style puts Shadows_Container at 0 0
 (resource/ui/custom/shadow/speedo_blur.res), so the texture's edges are the slot's and the blur is only cut where the slot
-cuts it. The offset is 1 unit at Medium size (and the map time); it scales with Small and Large like the digits.
+cuts it. The offset is 1 unit at Medium size; it scales with Small and Large like the digits.
 
 How strong: the label shadows' fonts get "blur" "2" (resource/ui/custom/shadow/blur.res). TF2 scales a proportional
 font's blur with the screen like its tall, so that's 2 units, and the font blur (vgui_surfacelib, as reimplemented in
@@ -37,7 +37,7 @@ DST = ROOT / "materials/vgui/logos/jh/s/fonts_blur"
 VMT_SRC = ROOT / "materials/speedo/fonts"
 VMT_DST = ROOT / "materials/speedo/fonts_blur"
 
-TEXELS_PER_UNIT = 256 / 72   # the digits draw a 256-texel frame 72 units wide (Medium speedos, the map time)
+TEXELS_PER_UNIT = 256 / 72   # the digits draw a 256-texel frame 72 units wide (Medium speedos)
 BLUR_UNITS = 2               # the label fonts' "blur"
 OFFSET_UNITS = 1             # the offset shadow's xpos / ypos, now in the texture
 SIGMA = BLUR_UNITS / 2 * TEXELS_PER_UNIT    # 3.56 texels

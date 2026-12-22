@@ -66,11 +66,6 @@
 // =========================================================
 "#base"         "../../../cfg/jumphud/jh_transparent_viewmodels.txt"
 // =========================================================
-// CURRENT TIME
-// =========================================================
-"#base"         "../../../cfg/jumphud/jh_shadow_speedo_res.txt"     // Shadow style: Offset logs speedo_offset.res here
-"#base"         "../resource/ui/custom/shadow/speedo_blur.res"      // default Blur: the map time's shadow panel at 0 0
-// =========================================================
 // SPEEDOS
 // =========================================================
 "#base"         "../resource/ui/speedo.res"
