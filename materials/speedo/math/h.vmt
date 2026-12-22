@@ -16,9 +16,7 @@
         "$is3Digit"                             "0"
         "$is2Digit"                             "0"
         "$is1Digit"                             "0"
-        "$is1DigitAndLeft"                      "0"
         "$is1DigitAndRight"                     "0"
-        "$is2DigitAndLeft"                      "0"
         "$is2DigitAndRight"                     "0"
         "$is3DigitAndLeft"                      "0"
         "$is3DigitAndRight"                     "0"
@@ -40,9 +38,8 @@
         "$framerate"                            "30"
         "$fullframe"                            "0"
         "$time"                                 "0"
-        "$oldtime"                              "0"
-        "$interval"                             "0"
-        "$const_interval"                       "0"
+        "$tick"                                 "0.0"
+        "$oldtick"                              "0.0"
         "$update"                               "0"
         // ==============================================================
         // SPEEDO CALCULATION VARIABLES
@@ -75,6 +72,9 @@
         "$number"                               "0.0"
         "$sqrt"                                 "0.0"
         "$timer_delay"                          "0.1"
+        "$window"                               "0.0"
+        "$oldwindow"                            "0.0"
+        "$window_end"                           "0.0"
         "$tmp"                                  "0.0"
         "$eps"                                  "0.001953125"
         "$value"                                "0.0"
@@ -90,61 +90,93 @@
         "$rbA"                                  "0"
         "$rbB"                                  "0"
         "$rbC"                                  "0"
+        // ==============================================================
+        // SPEED CORRECTION VARIABLES (see MARK: SPEED CORRECTION)
+        // ==============================================================
+        "$sp_x0"                                "0.0"
+        "$sp_y0"                                "0.0"
+        "$sp_z0"                                "0.0"
+        "$sp_dx"                                "0.0"
+        "$sp_dy"                                "0.0"
+        "$sp_dz"                                "0.0"
+        "$sp_t0"                                "0.0"
+        "$sp_dt"                                "0.0"
+        "$sp_sample"                            "0.0"
+        "$sp_tick"                              "0.0"
+        "$sp_oldTick"                           "0.0"
+        "$sp_num"                               "0.0"
+        "$sp_dxy"                               "0.0"
+        "$sp_dist"                              "0.0"
+        "$sp_raw"                               "0.0"
+        "$sp_tol"                               "0.0"
+        "$sp_miss"                              "0.0"
+        "$sp_score"                             "0.0"
+        "$sp_active"                            "0.0"
+        "$sp_a"                                 "0.0"
+        "$sp_b"                                 "0.0"
+        "$sp_share"                             "0.0"
+        "$sp_spec"                              "0.0"
+        "$sp_vSum"                              "0.0"
+        "$sp_vCount"                            "0.0"
+        "$sp_long"                              "0.0"
+        "$sp_interval"                          "0.04"
+        "$sp_near"                              "0.05"
+        "$sp_tolScale"                          "0.15"
+        "$sp_tolMin"                            "30.0"
+        "$sp_decay"                             "0.9"
+        "$sp_limit"                             "2.5"
+        "$sp_limitOn"                           "2.5"
+        "$sp_limitOff"                          "0.5"
+        "$sp_smooth"                            "0.25"
+        "$sp_tolTime"                           "0.000005"
+        "$sp_longTime"                          "4096.0"	// 1h08m, CurrentTime steps of 0.5 ms
         "Proxies"
         {
                 // ==============================================================
                 // MARK: UPDATE RATE
                 // ==============================================================
-                // get const_interval
-                // const_interval = 1/framerate
-                "Divide"
-                {
-                        "srcVar1"                       "$1"
-                        "srcVar2"                       "$framerate"
-                        "resultVar"                     "$const_interval"
-                }
-                // Reset oldtime on new map
-                // if(oldtime>time){oldtime=0}
-                "LessOrEqual"
-                {
-                        "srcVar1"                       "$oldtime"
-                        "srcVar2"                       "$time"
-                        "resultVar"                     "$oldtime"
-                        "greaterVar"                    "$0"
-                        "lessEqualVar"                  "$oldtime"
-                }
                 // Get current time
                 "CurrentTime"
                 {
                         "resultVar"                     "$time"
                 }
-                // Calculate current interval
-                // interval = time - oldtime
-                "Subtract"
+                // The left and right digits (and their shadows) are separate materials that each run this, so the update times come from
+                // the game clock, not from when this material last updated: that way they always update on the same frame.
+                // tick = int(time * framerate). if(tick!=oldtick){update=1}
+                "Multiply"
                 {
                         "srcVar1"                       "$time"
-                        "srcVar2"                       "$oldtime"
-                        "resultVar"                     "$interval"
+                        "srcVar2"                       "$framerate"
+                        "resultVar"                     "$tick"
                 }
-                // Sets $update to 1 if it's time to update
-                // if(interval>const_interval){update=1}
+                "Int"
+                {
+                        "srcVar1"                       "$tick"
+                        "resultVar"                     "$tick"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$tick"
+                        "srcVar2"                       "$oldtick"
+                        "resultVar"                     "$temp"
+                }
+                "Abs"
+                {
+                        "srcVar1"                       "$temp"
+                        "resultVar"                     "$temp"
+                }
                 "LessOrEqual"
                 {
-                        "srcVar1"                       "$interval"
-                        "srcVar2"                       "$const_interval"
+                        "srcVar1"                       "$temp"
+                        "srcVar2"                       "$0"
                         "resultVar"                     "$update"
                         "greaterVar"                    "$1"
                         "lessEqualVar"                  "$0"
                 }
-                // Save current time if updating
-                // if(update==1){oldtime=time}
-                "LessOrEqual"
+                "Equals"
                 {
-                        "srcVar1"                       "$update"
-                        "srcVar2"                       "$0"
-                        "resultVar"                     "$oldtime"
-                        "greaterVar"                    "$time"
-                        "lessEqualVar"                  "$oldtime"
+                        "srcVar1"                       "$tick"
+                        "resultVar"                     "$oldtick"
                 }
                 // ==============================================================
                 // MARK: HORIZONTAL SPEED
@@ -181,11 +213,6 @@
                 {
                         "scale"                         "1"
                         "resultVar"                     "$v"
-                }
-                // get game time
-                "CurrentTime"
-                {
-                        "resultVar"                     "$time"
                 }
                 // dx = x - prev_x, dy = y - prev_y, dz = z - prev_z, dt = t - prev_t, dv = abs(v - prev_v)
                 "Subtract"
@@ -432,41 +459,77 @@
                         "greaterVar"                    "$speedo_value"
                         "resultVar"                     "$speedo"
                 }
-                // if (timer >= 0.01):
+                // a new window every timer_delay seconds of the game clock, so both digit materials start theirs on the same frame
+                // window = int(time / timer_delay). if (window != oldwindow):
+                "Divide"
+                {
+                        "srcVar1"                       "$time"
+                        "srcVar2"                       "$timer_delay"
+                        "resultVar"                     "$window"
+                }
+                "Int"
+                {
+                        "srcVar1"                       "$window"
+                        "resultVar"                     "$window"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$window"
+                        "srcVar2"                       "$oldwindow"
+                        "resultVar"                     "$tmp"
+                }
+                "Abs"
+                {
+                        "srcVar1"                       "$tmp"
+                        "resultVar"                     "$tmp"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$tmp"
+                        "srcVar2"                       "$0"
+                        "resultVar"                     "$window_end"
+                        "greaterVar"                    "$1"
+                        "lessEqualVar"                  "$0"
+                }
+                "Equals"
+                {
+                        "srcVar1"                       "$window"
+                        "resultVar"                     "$oldwindow"
+                }
                 // prev_timer = timer
                 "LessOrEqual"
                 {
-                        "srcVar1"                       "$timer_delay"
-                        "srcVar2"                       "$timer"
-                        "lessEqualVar"                  "$timer"
-                        "greaterVar"                    "$prev_timer"
+                        "srcVar1"                       "$window_end"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$prev_timer"
+                        "greaterVar"                    "$timer"
                         "resultVar"                     "$prev_timer"
                 }
                 // prev_total_dist = total_dist
                 "LessOrEqual"
                 {
-                        "srcVar1"                       "$timer_delay"
-                        "srcVar2"                       "$timer"
-                        "lessEqualVar"                  "$total_dist"
-                        "greaterVar"                    "$prev_total_dist"
+                        "srcVar1"                       "$window_end"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$prev_total_dist"
+                        "greaterVar"                    "$total_dist"
                         "resultVar"                     "$prev_total_dist"
                 }
                 // total_dist = 0.0
                 "LessOrEqual"
                 {
-                        "srcVar1"                       "$timer_delay"
-                        "srcVar2"                       "$timer"
-                        "lessEqualVar"                  "$0"
-                        "greaterVar"                    "$total_dist"
+                        "srcVar1"                       "$window_end"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$total_dist"
+                        "greaterVar"                    "$0"
                         "resultVar"                     "$total_dist"
                 }
                 // timer = 0.0
                 "LessOrEqual"
                 {
-                        "srcVar1"                       "$timer_delay"
-                        "srcVar2"                       "$timer"
-                        "lessEqualVar"                  "$0"
-                        "greaterVar"                    "$timer"
+                        "srcVar1"                       "$window_end"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$timer"
+                        "greaterVar"                    "$0"
                         "resultVar"                     "$timer"
                 }
                 // if (dz <= 0.0009):
@@ -523,6 +586,505 @@
                         "min"                           "0"
                         "max"                           "3500"
                         "srcVar1"                       "$value"
+                        "resultVar"                     "$speed"
+                }
+                // ==============================================================
+                // MARK: SPEED CORRECTION
+                // ==============================================================
+                // Speeds worked out from PlayerPosition and CurrentTime go wrong in two cases. PlayerSpeed is right on average in both, so this uses it
+                // for the size of the speed, and the position only for this speedo's share of the movement:
+                // 1. Spectating: the position hops between the target's position from the server and the client's delayed copy of it. The hops
+                //    are along the direction of travel. PlayerSpeed hops too, between the server's value and the client's jittery estimate, so
+                //    the result is smoothed. Used when the position keeps disagreeing with PlayerSpeed.
+                // 2. A map that has run for hours: CurrentTime is a 32-bit float, so its steps grow (1 ms from 2h16m, 2 ms from 4h33m) and
+                //    the time between two updates (40 ms) gets inexact. Used after $sp_longTime seconds.
+                // The same block, less what each speedo has already or doesn't need, is in math/h.vmt, math/v.vmt, bar/hspeedo_bar_math.vmt
+                // and bar/vspeedo_bar_math.vmt.
+                // new map: if(t0>t){t0=0}
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$sp_t0"
+                        "srcVar2"                       "$time"
+                        "lessEqualVar"                  "$sp_t0"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$sp_t0"
+                }
+                // dt = t - t0. sample = the first frame of each interval of the game clock, so the left and right digits sample together
+                "Subtract"
+                {
+                        "srcVar1"                       "$time"
+                        "srcVar2"                       "$sp_t0"
+                        "resultVar"                     "$sp_dt"
+                }
+                "Divide"
+                {
+                        "srcVar1"                       "$time"
+                        "srcVar2"                       "$sp_interval"
+                        "resultVar"                     "$sp_tick"
+                }
+                "Int"
+                {
+                        "srcVar1"                       "$sp_tick"
+                        "resultVar"                     "$sp_tick"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$sp_tick"
+                        "srcVar2"                       "$sp_oldTick"
+                        "resultVar"                     "$sp_a"
+                }
+                "Abs"
+                {
+                        "srcVar1"                       "$sp_a"
+                        "resultVar"                     "$sp_a"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$sp_a"
+                        "srcVar2"                       "$0"
+                        "resultVar"                     "$sp_sample"
+                        "greaterVar"                    "$1"
+                        "lessEqualVar"                  "$0"
+                }
+                "Equals"
+                {
+                        "srcVar1"                       "$sp_tick"
+                        "resultVar"                     "$sp_oldTick"
+                }
+                // movement since the last sample
+                "Subtract"
+                {
+                        "srcVar1"                       "$x"
+                        "srcVar2"                       "$sp_x0"
+                        "resultVar"                     "$sp_dx"
+                }
+                "Abs"
+                {
+                        "srcVar1"                       "$sp_dx"
+                        "resultVar"                     "$sp_dx"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$y"
+                        "srcVar2"                       "$sp_y0"
+                        "resultVar"                     "$sp_dy"
+                }
+                "Abs"
+                {
+                        "srcVar1"                       "$sp_dy"
+                        "resultVar"                     "$sp_dy"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$z"
+                        "srcVar2"                       "$sp_z0"
+                        "resultVar"                     "$sp_dz"
+                }
+                "Abs"
+                {
+                        "srcVar1"                       "$sp_dz"
+                        "resultVar"                     "$sp_dz"
+                }
+                // dxy = sqrt(dx^2 + dy^2), by Newton's method
+                "Multiply"
+                {
+                        "srcVar1"                       "$sp_dx"
+                        "srcVar2"                       "$sp_dx"
+                        "resultVar"                     "$sp_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$sp_dy"
+                        "srcVar2"                       "$sp_dy"
+                        "resultVar"                     "$sp_b"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$sp_a"
+                        "srcVar2"                       "$sp_b"
+                        "resultVar"                     "$sp_num"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$sp_dx"
+                        "srcVar2"                       "$sp_dy"
+                        "resultVar"                     "$sp_dxy"
+                }
+                "Divide"
+                {
+                        "srcVar1"                       "$sp_num"
+                        "srcVar2"                       "$sp_dxy"
+                        "resultVar"                     "$sp_a"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$sp_a"
+                        "srcVar2"                       "$sp_dxy"
+                        "resultVar"                     "$sp_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$sp_a"
+                        "srcVar2"                       "$0.5"
+                        "resultVar"                     "$sp_dxy"
+                }
+                "Divide"
+                {
+                        "srcVar1"                       "$sp_num"
+                        "srcVar2"                       "$sp_dxy"
+                        "resultVar"                     "$sp_a"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$sp_a"
+                        "srcVar2"                       "$sp_dxy"
+                        "resultVar"                     "$sp_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$sp_a"
+                        "srcVar2"                       "$0.5"
+                        "resultVar"                     "$sp_dxy"
+                }
+                "Divide"
+                {
+                        "srcVar1"                       "$sp_num"
+                        "srcVar2"                       "$sp_dxy"
+                        "resultVar"                     "$sp_a"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$sp_a"
+                        "srcVar2"                       "$sp_dxy"
+                        "resultVar"                     "$sp_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$sp_a"
+                        "srcVar2"                       "$0.5"
+                        "resultVar"                     "$sp_dxy"
+                }
+                // dist = sqrt(dx^2 + dy^2 + dz^2)
+                "Multiply"
+                {
+                        "srcVar1"                       "$sp_dz"
+                        "srcVar2"                       "$sp_dz"
+                        "resultVar"                     "$sp_a"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$sp_num"
+                        "srcVar2"                       "$sp_a"
+                        "resultVar"                     "$sp_num"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$sp_dx"
+                        "srcVar2"                       "$sp_dy"
+                        "resultVar"                     "$sp_dist"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$sp_dist"
+                        "srcVar2"                       "$sp_dz"
+                        "resultVar"                     "$sp_dist"
+                }
+                "Divide"
+                {
+                        "srcVar1"                       "$sp_num"
+                        "srcVar2"                       "$sp_dist"
+                        "resultVar"                     "$sp_a"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$sp_a"
+                        "srcVar2"                       "$sp_dist"
+                        "resultVar"                     "$sp_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$sp_a"
+                        "srcVar2"                       "$0.5"
+                        "resultVar"                     "$sp_dist"
+                }
+                "Divide"
+                {
+                        "srcVar1"                       "$sp_num"
+                        "srcVar2"                       "$sp_dist"
+                        "resultVar"                     "$sp_a"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$sp_a"
+                        "srcVar2"                       "$sp_dist"
+                        "resultVar"                     "$sp_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$sp_a"
+                        "srcVar2"                       "$0.5"
+                        "resultVar"                     "$sp_dist"
+                }
+                "Divide"
+                {
+                        "srcVar1"                       "$sp_num"
+                        "srcVar2"                       "$sp_dist"
+                        "resultVar"                     "$sp_a"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$sp_a"
+                        "srcVar2"                       "$sp_dist"
+                        "resultVar"                     "$sp_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$sp_a"
+                        "srcVar2"                       "$0.5"
+                        "resultVar"                     "$sp_dist"
+                }
+                // miss = abs(dist / dt - v) > v * (tolScale + t * tolTime) + tolMin
+                "Divide"
+                {
+                        "srcVar1"                       "$sp_dist"
+                        "srcVar2"                       "$sp_dt"
+                        "resultVar"                     "$sp_raw"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$sp_raw"
+                        "srcVar2"                       "$v"
+                        "resultVar"                     "$sp_raw"
+                }
+                "Abs"
+                {
+                        "srcVar1"                       "$sp_raw"
+                        "resultVar"                     "$sp_raw"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$time"
+                        "srcVar2"                       "$sp_tolTime"
+                        "resultVar"                     "$sp_tol"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$sp_tol"
+                        "srcVar2"                       "$sp_tolScale"
+                        "resultVar"                     "$sp_tol"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$v"
+                        "srcVar2"                       "$sp_tol"
+                        "resultVar"                     "$sp_tol"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$sp_tol"
+                        "srcVar2"                       "$sp_tolMin"
+                        "resultVar"                     "$sp_tol"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$sp_raw"
+                        "srcVar2"                       "$sp_tol"
+                        "lessEqualVar"                  "$0"
+                        "greaterVar"                    "$1"
+                        "resultVar"                     "$sp_miss"
+                }
+                // on a sample: score = score * decay + miss. A blast or a teleport is one or two misses, which stays under the limit
+                "Multiply"
+                {
+                        "srcVar1"                       "$sp_score"
+                        "srcVar2"                       "$sp_decay"
+                        "resultVar"                     "$sp_a"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$sp_a"
+                        "srcVar2"                       "$sp_miss"
+                        "resultVar"                     "$sp_a"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$sp_sample"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$sp_score"
+                        "greaterVar"                    "$sp_a"
+                        "resultVar"                     "$sp_score"
+                }
+                // active = score > limitOn, and then until score <= limitOff
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$sp_active"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$sp_limitOn"
+                        "greaterVar"                    "$sp_limitOff"
+                        "resultVar"                     "$sp_limit"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$sp_score"
+                        "srcVar2"                       "$sp_limit"
+                        "lessEqualVar"                  "$0"
+                        "greaterVar"                    "$1"
+                        "resultVar"                     "$sp_active"
+                }
+                // share of the movement, or the last one if it didn't move
+                "Divide"
+                {
+                        "srcVar1"                       "$sp_dxy"
+                        "srcVar2"                       "$sp_dist"
+                        "resultVar"                     "$sp_a"
+                }
+                "Clamp"
+                {
+                        "srcVar1"                       "$sp_a"
+                        "min"                           "0"
+                        "max"                           "1"
+                        "resultVar"                     "$sp_a"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$sp_dist"
+                        "srcVar2"                       "$sp_near"
+                        "lessEqualVar"                  "$sp_share"
+                        "greaterVar"                    "$sp_a"
+                        "resultVar"                     "$sp_share"
+                }
+                // average speed since the last sample. On a sample: long = average * share, and start a new average
+                "Add"
+                {
+                        "srcVar1"                       "$sp_vSum"
+                        "srcVar2"                       "$v"
+                        "resultVar"                     "$sp_vSum"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$sp_vCount"
+                        "srcVar2"                       "$1"
+                        "resultVar"                     "$sp_vCount"
+                }
+                "Divide"
+                {
+                        "srcVar1"                       "$sp_vSum"
+                        "srcVar2"                       "$sp_vCount"
+                        "resultVar"                     "$sp_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$sp_a"
+                        "srcVar2"                       "$sp_share"
+                        "resultVar"                     "$sp_a"
+                }
+                "Clamp"
+                {
+                        "srcVar1"                       "$sp_a"
+                        "min"                           "0"
+                        "max"                           "3500"
+                        "resultVar"                     "$sp_a"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$sp_sample"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$sp_long"
+                        "greaterVar"                    "$sp_a"
+                        "resultVar"                     "$sp_long"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$sp_sample"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$sp_vSum"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$sp_vSum"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$sp_sample"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$sp_vCount"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$sp_vCount"
+                }
+                // on a sample: spec += (long - spec) * smooth
+                "Subtract"
+                {
+                        "srcVar1"                       "$sp_long"
+                        "srcVar2"                       "$sp_spec"
+                        "resultVar"                     "$sp_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$sp_a"
+                        "srcVar2"                       "$sp_smooth"
+                        "resultVar"                     "$sp_a"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$sp_spec"
+                        "srcVar2"                       "$sp_a"
+                        "resultVar"                     "$sp_a"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$sp_sample"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$sp_spec"
+                        "greaterVar"                    "$sp_a"
+                        "resultVar"                     "$sp_spec"
+                }
+                // on a sample: keep this position and time
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$sp_sample"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$sp_x0"
+                        "greaterVar"                    "$x"
+                        "resultVar"                     "$sp_x0"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$sp_sample"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$sp_y0"
+                        "greaterVar"                    "$y"
+                        "resultVar"                     "$sp_y0"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$sp_sample"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$sp_z0"
+                        "greaterVar"                    "$z"
+                        "resultVar"                     "$sp_z0"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$sp_sample"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$sp_t0"
+                        "greaterVar"                    "$time"
+                        "resultVar"                     "$sp_t0"
+                }
+                // if(t > longTime){speed = long}
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$time"
+                        "srcVar2"                       "$sp_longTime"
+                        "lessEqualVar"                  "$speed"
+                        "greaterVar"                    "$sp_long"
+                        "resultVar"                     "$speed"
+                }
+                // if(active){speed = spec}
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$sp_active"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$speed"
+                        "greaterVar"                    "$sp_spec"
                         "resultVar"                     "$speed"
                 }
                 // ==============================================================
@@ -917,27 +1479,12 @@
                         "srcVar2"                       "$isRight"
                         "resultVar"                     "$leadingZero"
                 }
-                /////////////////////////////////////////////////////////////
-                // if (is1Digit && isLeft) is1DigitAndLeft = 1;
-                "Multiply"
-                {
-                        "srcVar1"                       "$is1Digit"
-                        "srcVar2"                       "$isLeft"
-                        "resultVar"                     "$is1DigitAndLeft"
-                }
                 // if (is1Digit && !isLeft) is1DigitAndRight = 1;
                 "Multiply"
                 {
                         "srcVar1"                       "$is1Digit"
                         "srcVar2"                       "$isRight"
                         "resultVar"                     "$is1DigitAndRight"
-                }
-                // if (is2Digit && isLeft) is2DigitAndLeft = 1;
-                "Multiply"
-                {
-                        "srcVar1"                       "$is2Digit"
-                        "srcVar2"                       "$isLeft"
-                        "resultVar"                     "$is2DigitAndLeft"
                 }
                 // if (is2Digit && !isLeft) is2DigitAndRight = 1;
                 "Multiply"

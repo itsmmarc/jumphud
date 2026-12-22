@@ -1,3 +1,4 @@
+// The menu previews' digits, shared by the h, v and a speedos (heighto has its own). Each main.vmt sets the speeds that differ.
 "UnlitGeneric"
 {
         // MARK: Variables
@@ -41,12 +42,12 @@
         "$index"                                "0"
         "$frameRate"                            "4"
         "$numFrames"                            "7"
-        "$frame0"                               "300"
+        "$frame0"                               "240"
         "$frame1"                               "600"
         "$frame2"                               "900"	// close
         "$frame3"                               "1100"	// good
         "$frame4"                               "1200"	// close
-        "$frame5"                               "1400"
+        "$frame5"                               "1300"
         "$frame6"                               "3495"	// max
         // ==============================================================
         // COLOR VARIABLES

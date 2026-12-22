@@ -16,9 +16,7 @@
         "$is3Digit"                             "0"
         "$is2Digit"                             "0"
         "$is1Digit"                             "0"
-        "$is1DigitAndLeft"                      "0"
         "$is1DigitAndRight"                     "0"
-        "$is2DigitAndLeft"                      "0"
         "$is2DigitAndRight"                     "0"
         "$is3DigitAndLeft"                      "0"
         "$is3DigitAndRight"                     "0"
@@ -41,44 +39,101 @@
         "$framerate"                            "30"
         "$fullframe"                            "0"
         "$time"                                 "0"
-        "$oldtime"                              "0"
-        "$interval"                             "0"
-        "$const_interval"                       "0"
+        "$tick"                                 "0.0"
+        "$oldtick"                              "0.0"
         "$update"                               "0"
         // ==============================================================
         // HEIGHTO CALCULATION VARIABLES
         // ==============================================================
-        "$heighto"                              "0"
-        "$const_eps"                            "0.009765625"
+        "$heighto"                              "0.0"
         "$pos"                                  "[ 0 0 0 ]"
-        "$bottom"                               "0.0"
         "$top"                                  "0.0"
-        "$upwards_timer"                        "0.0"
-        "$downwards_timer"                      "0.0"
-        "$standing_timer"                       "0.0"
-        "$upwards_delay"                        "0.01"
-        "$downwards_delay"                      "0.05"
-        "$standing_delay"                       "0.1"
-        "$t"                                    "0.0"
-        "$prev_t"                               "0.0"
-        "$x"                                    "0.0"
-        "$y"                                    "0.0"
-        "$z"                                    "0.0"
-        "$prev_z"                               "0.0"
-        "$prev_update_z"                        "0.0"
-        "$tmp"                                  "0.0"
-        "$tmp2"                                 "0.0"
-        "$tmp3"                                 "0.0"
-        "$gravity"                              "800.0"
-        "$dt"                                   "0.0"
-        "$dz"                                   "0.0"
-        "$vertical_speed"                       "0.0"
-        "$top_value"                            "0.0"
-        //
-        "$tickbuffer"                           "100"
-        "$max_speed"                            "0"
-        "$prev_vertical_speed"                  "0"
+        "$bottom"                               "0.0"
+        "$max_speed"                            "0.0"
         "$useVelocity"                          "0"
+        // the prediction (see MARK: HEIGHTO)
+        "$h_x"                                  "0.0"
+        "$h_y"                                  "0.0"
+        "$h_z"                                  "0.0"
+        "$h_v"                                  "0.0"
+        "$h_t0"                                 "0.0"
+        "$h_prevT"                              "0.0"
+        "$h_dt"                                 "0.0"
+        "$h_prevZ"                              "0.0"
+        "$h_dz"                                 "0.0"
+        "$h_a"                                  "0.0"
+        "$h_isUp"                               "0.0"
+        "$h_isDown"                             "0.0"
+        "$h_isStill"                            "0.0"
+        "$h_up"                                 "0.0"
+        "$h_b"                                  "0.0"
+        "$h_down"                               "0.0"
+        "$h_still"                              "0.0"
+        "$h_prevV"                              "0.0"
+        "$h_vSum"                               "0.0"
+        "$h_vCount"                             "0.0"
+        "$h_sdt"                                "0.0"
+        "$h_sample"                             "0.0"
+        "$h_x0"                                 "0.0"
+        "$h_dx"                                 "0.0"
+        "$h_y0"                                 "0.0"
+        "$h_dy"                                 "0.0"
+        "$h_z0"                                 "0.0"
+        "$h_num"                                "0.0"
+        "$h_dist"                               "0.0"
+        "$h_miss"                               "0.0"
+        "$h_score"                              "0.0"
+        "$h_spec"                               "0.0"
+        "$h_avgZ"                               "0.0"
+        "$h_upN"                                "0.0"
+        "$h_downN"                              "0.0"
+        "$h_rising"                             "0.0"
+        "$h_wasRising"                          "0.0"
+        "$h_goUp"                               "0.0"
+        "$h_goDown"                             "0.0"
+        "$h_stand"                              "0.0"
+        "$h_launch"                             "0.0"
+        "$h_fall"                               "0.0"
+        "$h_count"                              "0.0"
+        "$h_base"                               "0.0"
+        "$h_lastPeak"                           "0.0"
+        "$h_share"                              "0.0"
+        "$h_vz"                                 "0.0"
+        "$h_peak"                               "0.0"
+        "$h_tol"                                "0.0"
+        "$h_avgPeak"                            "0.0"
+        "$h_near"                               "0.0"
+        "$h_again"                              "0.0"
+        "$h_use"                                "0.0"
+        "$h_ok"                                 "0.0"
+        "$h_restart"                            "0.0"
+        "$h_lastZ0"                             "0.0"
+        "$h_show"                               "0.0"
+        "$h_root"                               "0.0"
+        "$h_landed"                             "0.0"
+        "$h_landTime"                           "0.0"
+        "$h_eps"                                "0.009765625"
+        "$h_interval"                           "0.03"
+        "$h_tolTime"                            "0.000005"
+        "$h_tolScale"                           "0.15"
+        "$h_tolMin"                             "30.0"
+        "$h_decay"                              "0.9"
+        "$h_limitOn"                            "2.5"
+        "$h_limitOff"                           "0.5"
+        "$h_smoothZ"                            "0.3"
+        "$h_specEps"                            "0.5"
+        "$h_upDelay"                            "0.02"
+        "$h_downDelay"                          "0.05"
+        "$h_stillDelay"                         "0.1"
+        "$h_blastDelay"                         "0.15"
+        "$h_farPeak"                            "-100000.0"
+        "$h_tickGravity"                        "6.0"
+        "$h_gravity2"                           "1600.0"
+        "$h_peakTolScale"                       "0.02"
+        "$h_peakTolMin"                         "15.0"
+        "$h_countMax"                           "4.0"
+        "$h_minHeight"                          "40.0"
+        "$h_resetDelay"                         "0.0"
         // ==============================================================
         // COLOR VARIABLES
         // ==============================================================
@@ -95,61 +150,58 @@
                 // ==============================================================
                 // MARK: UPDATE RATE
                 // ==============================================================
-                // get const_interval
-                // const_interval = 1/framerate
-                "Divide"
-                {
-                        "srcVar1"                       "$1"
-                        "srcVar2"                       "$framerate"
-                        "resultVar"                     "$const_interval"
-                }
-                // Reset oldtime on new map
-                // if(oldtime>time){oldtime=0}
-                "LessOrEqual"
-                {
-                        "srcVar1"                       "$oldtime"
-                        "srcVar2"                       "$time"
-                        "resultVar"                     "$oldtime"
-                        "greaterVar"                    "$0"
-                        "lessEqualVar"                  "$oldtime"
-                }
                 // Get current time
                 "CurrentTime"
                 {
                         "resultVar"                     "$time"
                 }
-                // Calculate current interval
-                // interval = time - oldtime
-                "Subtract"
+                // The left and right digits (and their shadows) are separate materials that each run this, so the update times come from
+                // the game clock, not from when this material last updated: that way they always update on the same frame.
+                // tick = int(time * framerate). if(tick!=oldtick){update=1}
+                "Multiply"
                 {
                         "srcVar1"                       "$time"
-                        "srcVar2"                       "$oldtime"
-                        "resultVar"                     "$interval"
+                        "srcVar2"                       "$framerate"
+                        "resultVar"                     "$tick"
                 }
-                // Sets $update to 1 if it's time to update
-                // if(interval>const_interval){update=1}
+                "Int"
+                {
+                        "srcVar1"                       "$tick"
+                        "resultVar"                     "$tick"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$tick"
+                        "srcVar2"                       "$oldtick"
+                        "resultVar"                     "$temp"
+                }
+                "Abs"
+                {
+                        "srcVar1"                       "$temp"
+                        "resultVar"                     "$temp"
+                }
                 "LessOrEqual"
                 {
-                        "srcVar1"                       "$interval"
-                        "srcVar2"                       "$const_interval"
+                        "srcVar1"                       "$temp"
+                        "srcVar2"                       "$0"
                         "resultVar"                     "$update"
                         "greaterVar"                    "$1"
                         "lessEqualVar"                  "$0"
                 }
-                // Save current time if updating
-                // if(update==1){oldtime=time}
-                "LessOrEqual"
+                "Equals"
                 {
-                        "srcVar1"                       "$update"
-                        "srcVar2"                       "$0"
-                        "resultVar"                     "$oldtime"
-                        "greaterVar"                    "$time"
-                        "lessEqualVar"                  "$oldtime"
+                        "srcVar1"                       "$tick"
+                        "resultVar"                     "$oldtick"
                 }
                 // ==============================================================
                 // MARK: HEIGHTO
                 // ==============================================================
-                // Get player position
+                // The height of the predicted peak above the last low point. Set on the way up, and kept until the next jump or blast, or $h_resetDelay after landing.
+                // +10: in the air a crouched player's feet are 10 units further from the centre of the player than PlayerPosition's rise shows.
+                // The peak: z + vz^2 / 2g, the same all the way up. vz = PlayerSpeed * the vertical share of the movement, not distance / time,
+                // because CurrentTime gets inexact on a map that has run for hours, and crouching moves PlayerPosition 10 units in one tick.
+                // Spectating: position and speed hop between the server's values and the client's delayed copy, but both follow the same arc.
+                // read position, speed and time
                 "PlayerPosition"
                 {
                         "scale"                         "1"
@@ -160,287 +212,1256 @@
                         "srcVar1"                       "$0"
                         "min"                           "$pos[0]"
                         "max"                           "$pos[0]"
-                        "resultVar"                     "$x"
+                        "resultVar"                     "$h_x"
                 }
                 "Clamp"
                 {
                         "srcVar1"                       "$0"
                         "min"                           "$pos[1]"
                         "max"                           "$pos[1]"
-                        "resultVar"                     "$y"
+                        "resultVar"                     "$h_y"
                 }
                 "Clamp"
                 {
                         "srcVar1"                       "$0"
                         "min"                           "$pos[2]"
                         "max"                           "$pos[2]"
-                        "resultVar"                     "$z"
+                        "resultVar"                     "$h_z"
                 }
-                // Get game time
-                "CurrentTime"
+                "PlayerSpeed"
                 {
-                        "resultVar"                     "$t"
+                        "scale"                         "1"
+                        "resultVar"                     "$h_v"
                 }
-                // increment timer only while player is moving vertically
-                // dt = t - prev_t
+                // new map: if(t0>t){t0=t; prevT=t}
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_t0"
+                        "srcVar2"                       "$time"
+                        "lessEqualVar"                  "$h_t0"
+                        "greaterVar"                    "$time"
+                        "resultVar"                     "$h_t0"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_prevT"
+                        "srcVar2"                       "$time"
+                        "lessEqualVar"                  "$h_prevT"
+                        "greaterVar"                    "$time"
+                        "resultVar"                     "$h_prevT"
+                }
+                // up/down: how long z has kept going up or down. still: how long it hasn't moved
                 "Subtract"
                 {
-                        "srcVar1"                       "$t"
-                        "srcVar2"                       "$prev_t"
-                        "resultVar"                     "$dt"
+                        "srcVar1"                       "$time"
+                        "srcVar2"                       "$h_prevT"
+                        "resultVar"                     "$h_dt"
                 }
-                // if prev_z != z:
-                // upwards_timer += dt
-                // downwards_timer += dt
                 "Subtract"
                 {
-                        "srcVar1"                       "$prev_z"
-                        "srcVar2"                       "$z"
-                        "resultVar"                     "$tmp"
+                        "srcVar1"                       "$h_z"
+                        "srcVar2"                       "$h_prevZ"
+                        "resultVar"                     "$h_dz"
                 }
                 "Abs"
                 {
-                        "srcVar1"                       "$tmp"
-                        "resultVar"                     "$tmp"
-                }
-                "Multiply"
-                {
-                        "srcVar1"                       "$tmp"
-                        "srcVar2"                       "$-1"
-                        "resultVar"                     "$tmp2"
+                        "srcVar1"                       "$h_dz"
+                        "resultVar"                     "$h_a"
                 }
                 "LessOrEqual"
                 {
-                        "srcVar1"                       "$tmp"
-                        "srcVar2"                       "$tmp2"
+                        "srcVar1"                       "$h_dz"
+                        "srcVar2"                       "$0"
                         "lessEqualVar"                  "$0"
-                        "greaterVar"                    "$dt"
-                        "resultVar"                     "$tmp2"
+                        "greaterVar"                    "$1"
+                        "resultVar"                     "$h_isUp"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$0"
+                        "srcVar2"                       "$h_dz"
+                        "lessEqualVar"                  "$0"
+                        "greaterVar"                    "$1"
+                        "resultVar"                     "$h_isDown"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_eps"
+                        "lessEqualVar"                  "$1"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$h_isStill"
                 }
                 "Add"
                 {
-                        "srcVar1"                       "$upwards_timer"
-                        "srcVar2"                       "$tmp2"
-                        "resultVar"                     "$upwards_timer"
+                        "srcVar1"                       "$h_up"
+                        "srcVar2"                       "$h_dt"
+                        "resultVar"                     "$h_b"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_isUp"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_up"
+                        "greaterVar"                    "$h_b"
+                        "resultVar"                     "$h_up"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_isDown"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_up"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$h_up"
                 }
                 "Add"
                 {
-                        "srcVar1"                       "$downwards_timer"
-                        "srcVar2"                       "$tmp2"
-                        "resultVar"                     "$downwards_timer"
+                        "srcVar1"                       "$h_down"
+                        "srcVar2"                       "$h_dt"
+                        "resultVar"                     "$h_b"
                 }
-                // if abs(prev_z - z) <= eps
-                // standing_timer += dt
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_isDown"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_down"
+                        "greaterVar"                    "$h_b"
+                        "resultVar"                     "$h_down"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_isUp"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_down"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$h_down"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_still"
+                        "srcVar2"                       "$h_dt"
+                        "resultVar"                     "$h_b"
+                }
                 "Multiply"
                 {
-                        "srcVar1"                       "$standing_timer"
+                        "srcVar1"                       "$h_b"
+                        "srcVar2"                       "$h_isStill"
+                        "resultVar"                     "$h_still"
+                }
+                // average speed since the last sample
+                "Add"
+                {
+                        "srcVar1"                       "$h_v"
+                        "srcVar2"                       "$h_prevV"
+                        "resultVar"                     "$h_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$0.5"
+                        "resultVar"                     "$h_a"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_vSum"
+                        "srcVar2"                       "$h_a"
+                        "resultVar"                     "$h_vSum"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_vCount"
+                        "srcVar2"                       "$1"
+                        "resultVar"                     "$h_vCount"
+                }
+                // sample = (t - t0 > interval)
+                "Subtract"
+                {
+                        "srcVar1"                       "$time"
+                        "srcVar2"                       "$h_t0"
+                        "resultVar"                     "$h_sdt"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_sdt"
+                        "srcVar2"                       "$h_interval"
+                        "lessEqualVar"                  "$0"
+                        "greaterVar"                    "$1"
+                        "resultVar"                     "$h_sample"
+                }
+                // movement since the last sample
+                "Subtract"
+                {
+                        "srcVar1"                       "$h_x"
+                        "srcVar2"                       "$h_x0"
+                        "resultVar"                     "$h_dx"
+                }
+                "Abs"
+                {
+                        "srcVar1"                       "$h_dx"
+                        "resultVar"                     "$h_dx"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$h_y"
+                        "srcVar2"                       "$h_y0"
+                        "resultVar"                     "$h_dy"
+                }
+                "Abs"
+                {
+                        "srcVar1"                       "$h_dy"
+                        "resultVar"                     "$h_dy"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$h_z"
+                        "srcVar2"                       "$h_z0"
+                        "resultVar"                     "$h_dz"
+                }
+                "Abs"
+                {
+                        "srcVar1"                       "$h_dz"
+                        "resultVar"                     "$h_dz"
+                }
+                // dist = sqrt(dx^2 + dy^2 + dz^2), by Newton's method
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_dx"
+                        "srcVar2"                       "$h_dx"
+                        "resultVar"                     "$h_num"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_dy"
+                        "srcVar2"                       "$h_dy"
+                        "resultVar"                     "$h_a"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_num"
+                        "srcVar2"                       "$h_a"
+                        "resultVar"                     "$h_num"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_dz"
+                        "srcVar2"                       "$h_dz"
+                        "resultVar"                     "$h_a"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_num"
+                        "srcVar2"                       "$h_a"
+                        "resultVar"                     "$h_num"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_dx"
+                        "srcVar2"                       "$h_dy"
+                        "resultVar"                     "$h_dist"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_dist"
+                        "srcVar2"                       "$h_dz"
+                        "resultVar"                     "$h_dist"
+                }
+                "Divide"
+                {
+                        "srcVar1"                       "$h_num"
+                        "srcVar2"                       "$h_dist"
+                        "resultVar"                     "$h_a"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_dist"
+                        "resultVar"                     "$h_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$0.5"
+                        "resultVar"                     "$h_dist"
+                }
+                "Divide"
+                {
+                        "srcVar1"                       "$h_num"
+                        "srcVar2"                       "$h_dist"
+                        "resultVar"                     "$h_a"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_dist"
+                        "resultVar"                     "$h_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$0.5"
+                        "resultVar"                     "$h_dist"
+                }
+                "Divide"
+                {
+                        "srcVar1"                       "$h_num"
+                        "srcVar2"                       "$h_dist"
+                        "resultVar"                     "$h_a"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_dist"
+                        "resultVar"                     "$h_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$0.5"
+                        "resultVar"                     "$h_dist"
+                }
+                // spec: the position keeps disagreeing with PlayerSpeed (spectating), as active in math/h.vmt
+                "Divide"
+                {
+                        "srcVar1"                       "$h_dist"
+                        "srcVar2"                       "$h_sdt"
+                        "resultVar"                     "$h_a"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_v"
+                        "resultVar"                     "$h_a"
+                }
+                "Abs"
+                {
+                        "srcVar1"                       "$h_a"
+                        "resultVar"                     "$h_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$time"
+                        "srcVar2"                       "$h_tolTime"
+                        "resultVar"                     "$h_b"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_b"
+                        "srcVar2"                       "$h_tolScale"
+                        "resultVar"                     "$h_b"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_v"
+                        "srcVar2"                       "$h_b"
+                        "resultVar"                     "$h_b"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_b"
+                        "srcVar2"                       "$h_tolMin"
+                        "resultVar"                     "$h_b"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_b"
+                        "lessEqualVar"                  "$0"
+                        "greaterVar"                    "$1"
+                        "resultVar"                     "$h_miss"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_score"
+                        "srcVar2"                       "$h_decay"
+                        "resultVar"                     "$h_a"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_miss"
+                        "resultVar"                     "$h_a"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_sample"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_score"
+                        "greaterVar"                    "$h_a"
+                        "resultVar"                     "$h_score"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_spec"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_limitOn"
+                        "greaterVar"                    "$h_limitOff"
+                        "resultVar"                     "$h_a"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_score"
+                        "srcVar2"                       "$h_a"
+                        "lessEqualVar"                  "$0"
+                        "greaterVar"                    "$1"
+                        "resultVar"                     "$h_spec"
+                }
+                // spectating: up or down comes from the smoothed height instead, two samples in a row
+                "Subtract"
+                {
+                        "srcVar1"                       "$h_z"
+                        "srcVar2"                       "$h_avgZ"
+                        "resultVar"                     "$h_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_smoothZ"
+                        "resultVar"                     "$h_a"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_avgZ"
+                        "srcVar2"                       "$h_a"
+                        "resultVar"                     "$h_b"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_specEps"
+                        "lessEqualVar"                  "$0"
+                        "greaterVar"                    "$1"
+                        "resultVar"                     "$h_isUp"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_a"
                         "srcVar2"                       "$-1"
-                        "resultVar"                     "$tmp2"
+                        "resultVar"                     "$h_a"
                 }
                 "LessOrEqual"
                 {
-                        "srcVar1"                       "$tmp"
-                        "srcVar2"                       "$const_eps"
-                        "lessEqualVar"                  "$dt"
-                        "greaterVar"                    "$tmp2"
-                        "resultVar"                     "$tmp3"
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_specEps"
+                        "lessEqualVar"                  "$0"
+                        "greaterVar"                    "$1"
+                        "resultVar"                     "$h_isDown"
                 }
                 "Add"
                 {
-                        "srcVar1"                       "$standing_timer"
-                        "srcVar2"                       "$tmp3"
-                        "resultVar"                     "$standing_timer"
-                }
-                // reset upwards_timer
-                // if prev_z > z:
-                // upwards_timer = 0
-                "LessOrEqual"
-                {
-                        "srcVar1"                       "$prev_z"
-                        "srcVar2"                       "$z"
-                        "lessEqualVar"                  "$upwards_timer"
-                        "greaterVar"                    "$0"
-                        "resultVar"                     "$upwards_timer"
-                }
-                // prev_update_z = z
-                "LessOrEqual"
-                {
-                        "srcVar1"                       "$prev_z"
-                        "srcVar2"                       "$z"
-                        "lessEqualVar"                  "$prev_update_z"
-                        "greaterVar"                    "$z"
-                        "resultVar"                     "$prev_update_z"
-                }
-                // reset downwards_timer
-                // if prev_z < z:
-                // downwards_timer = 0
-                "LessOrEqual"
-                {
-                        "srcVar1"                       "$z"
-                        "srcVar2"                       "$prev_z"
-                        "lessEqualVar"                  "$downwards_timer"
-                        "greaterVar"                    "$0"
-                        "resultVar"                     "$downwards_timer"
-                }
-                // top calculation
-                // dz = z - prev_update_z
-                "Subtract"
-                {
-                        "srcVar1"                       "$z"
-                        "srcVar2"                       "$prev_update_z"
-                        "resultVar"                     "$dz"
-                }
-                // vertical_speed = dz / upwards_timer - g*upwards_timer/2
-                "Multiply"
-                {
-                        "srcVar1"                       "$gravity"
-                        "srcVar2"                       "$upwards_timer"
-                        "resultVar"                     "$tmp"
-                }
-                "Divide"
-                {
-                        "srcVar1"                       "$tmp"
-                        "srcVar2"                       "$2"
-                        "resultVar"                     "$tmp"
-                }
-                "Divide"
-                {
-                        "srcVar1"                       "$dz"
-                        "srcVar2"                       "$upwards_timer"
-                        "resultVar"                     "$tmp2"
-                }
-                "Subtract"
-                {
-                        "srcVar1"                       "$tmp2"
-                        "srcVar2"                       "$tmp"
-                        "resultVar"                     "$vertical_speed"
-                }
-                // top_value = z + vertical_speed^2 / (2 * g)
-                "Multiply"
-                {
-                        "srcVar1"                       "$gravity"
-                        "srcVar2"                       "$2"
-                        "resultVar"                     "$tmp"
+                        "srcVar1"                       "$h_upN"
+                        "srcVar2"                       "$1"
+                        "resultVar"                     "$h_a"
                 }
                 "Multiply"
                 {
-                        "srcVar1"                       "$vertical_speed"
-                        "srcVar2"                       "$vertical_speed"
-                        "resultVar"                     "$tmp2"
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_isUp"
+                        "resultVar"                     "$h_a"
                 }
-                "Divide"
+                "LessOrEqual"
                 {
-                        "srcVar1"                       "$tmp2"
-                        "srcVar2"                       "$tmp"
-                        "resultVar"                     "$tmp"
+                        "srcVar1"                       "$h_sample"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_upN"
+                        "greaterVar"                    "$h_a"
+                        "resultVar"                     "$h_upN"
                 }
                 "Add"
                 {
-                        "srcVar1"                       "$z"
-                        "srcVar2"                       "$tmp"
-                        "resultVar"                     "$top_value"
+                        "srcVar1"                       "$h_downN"
+                        "srcVar2"                       "$1"
+                        "resultVar"                     "$h_a"
                 }
-                // Trigger top update
-                // if upwards_timer >= 0.1:
-                // top = top_value
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_isDown"
+                        "resultVar"                     "$h_a"
+                }
                 "LessOrEqual"
                 {
-                        "srcVar1"                       "$upwards_delay"
-                        "srcVar2"                       "$upwards_timer"
-                        "lessEqualVar"                  "$top_value"
-                        "greaterVar"                    "$top"
+                        "srcVar1"                       "$h_sample"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_downN"
+                        "greaterVar"                    "$h_a"
+                        "resultVar"                     "$h_downN"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_spec"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_z"
+                        "greaterVar"                    "$h_b"
+                        "resultVar"                     "$h_b"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_sample"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_avgZ"
+                        "greaterVar"                    "$h_b"
+                        "resultVar"                     "$h_avgZ"
+                }
+                // rising: 1 on the way up, 0 on the way down or standing
+                "Equals"
+                {
+                        "srcVar1"                       "$h_rising"
+                        "resultVar"                     "$h_wasRising"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_upDelay"
+                        "srcVar2"                       "$h_up"
+                        "lessEqualVar"                  "$1"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$h_a"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$2"
+                        "srcVar2"                       "$h_upN"
+                        "lessEqualVar"                  "$1"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$h_b"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_spec"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_a"
+                        "greaterVar"                    "$h_b"
+                        "resultVar"                     "$h_goUp"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_downDelay"
+                        "srcVar2"                       "$h_down"
+                        "lessEqualVar"                  "$1"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$h_a"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$2"
+                        "srcVar2"                       "$h_downN"
+                        "lessEqualVar"                  "$1"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$h_b"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_spec"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_a"
+                        "greaterVar"                    "$h_b"
+                        "resultVar"                     "$h_goDown"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_stillDelay"
+                        "srcVar2"                       "$h_still"
+                        "lessEqualVar"                  "$1"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$h_stand"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_goDown"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_rising"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$h_rising"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_goUp"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_rising"
+                        "greaterVar"                    "$1"
+                        "resultVar"                     "$h_rising"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_stand"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_rising"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$h_rising"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_rising"
+                        "srcVar2"                       "$h_wasRising"
+                        "lessEqualVar"                  "$0"
+                        "greaterVar"                    "$1"
+                        "resultVar"                     "$h_launch"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_wasRising"
+                        "srcVar2"                       "$h_rising"
+                        "lessEqualVar"                  "$0"
+                        "greaterVar"                    "$1"
+                        "resultVar"                     "$h_fall"
+                }
+                // low point: the lowest z on the way down, or z when standing
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_fall"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$bottom"
+                        "greaterVar"                    "$h_z"
+                        "resultVar"                     "$bottom"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_z"
+                        "srcVar2"                       "$bottom"
+                        "lessEqualVar"                  "$h_z"
+                        "greaterVar"                    "$bottom"
+                        "resultVar"                     "$h_a"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_rising"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_a"
+                        "greaterVar"                    "$bottom"
+                        "resultVar"                     "$bottom"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_stand"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$bottom"
+                        "greaterVar"                    "$h_z"
+                        "resultVar"                     "$bottom"
+                }
+                // on a launch: forget the last jump's peak and start a new sample
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_launch"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_count"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$h_count"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_launch"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_sample"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$h_sample"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_launch"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_base"
+                        "greaterVar"                    "$bottom"
+                        "resultVar"                     "$h_base"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_launch"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_lastPeak"
+                        "greaterVar"                    "$h_farPeak"
+                        "resultVar"                     "$h_lastPeak"
+                }
+                // vz = average speed * share + 6 * share^2: PlayerSpeed is from the end of the tick being drawn, half a tick of gravity (6 u/s) on
+                "Divide"
+                {
+                        "srcVar1"                       "$h_dz"
+                        "srcVar2"                       "$h_dist"
+                        "resultVar"                     "$h_share"
+                }
+                "Clamp"
+                {
+                        "srcVar1"                       "$h_share"
+                        "min"                           "0"
+                        "max"                           "1"
+                        "resultVar"                     "$h_share"
+                }
+                "Divide"
+                {
+                        "srcVar1"                       "$h_vSum"
+                        "srcVar2"                       "$h_vCount"
+                        "resultVar"                     "$h_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_tickGravity"
+                        "srcVar2"                       "$h_share"
+                        "resultVar"                     "$h_b"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_b"
+                        "resultVar"                     "$h_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_share"
+                        "resultVar"                     "$h_vz"
+                }
+                // peak = middle of the movement + vz^2 / 2g
+                "Add"
+                {
+                        "srcVar1"                       "$h_z"
+                        "srcVar2"                       "$h_z0"
+                        "resultVar"                     "$h_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$0.5"
+                        "resultVar"                     "$h_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_vz"
+                        "srcVar2"                       "$h_vz"
+                        "resultVar"                     "$h_b"
+                }
+                "Divide"
+                {
+                        "srcVar1"                       "$h_b"
+                        "srcVar2"                       "$h_gravity2"
+                        "resultVar"                     "$h_b"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_b"
+                        "resultVar"                     "$h_peak"
+                }
+                // near = it agrees with the average peak. again = it agrees with the last sample, so if not near, there was a blast
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_v"
+                        "srcVar2"                       "$h_peakTolScale"
+                        "resultVar"                     "$h_tol"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_tol"
+                        "srcVar2"                       "$h_peakTolMin"
+                        "resultVar"                     "$h_tol"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$h_peak"
+                        "srcVar2"                       "$h_avgPeak"
+                        "resultVar"                     "$h_a"
+                }
+                "Abs"
+                {
+                        "srcVar1"                       "$h_a"
+                        "resultVar"                     "$h_a"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_tol"
+                        "lessEqualVar"                  "$1"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$h_near"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$h_peak"
+                        "srcVar2"                       "$h_lastPeak"
+                        "resultVar"                     "$h_a"
+                }
+                "Abs"
+                {
+                        "srcVar1"                       "$h_a"
+                        "resultVar"                     "$h_a"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_tol"
+                        "lessEqualVar"                  "$1"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$h_again"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_count"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$0"
+                        "greaterVar"                    "$h_near"
+                        "resultVar"                     "$h_near"
+                }
+                // use = a sample while rising
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_sample"
+                        "srcVar2"                       "$h_rising"
+                        "resultVar"                     "$h_use"
+                }
+                // near: count += 1, up to countMax. First sample or a blast: count = 1. Otherwise ignore the sample
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_use"
+                        "srcVar2"                       "$h_near"
+                        "resultVar"                     "$h_ok"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$1"
+                        "srcVar2"                       "$h_near"
+                        "resultVar"                     "$h_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_again"
+                        "resultVar"                     "$h_a"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_count"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$1"
+                        "greaterVar"                    "$h_a"
+                        "resultVar"                     "$h_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_use"
+                        "resultVar"                     "$h_restart"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_count"
+                        "srcVar2"                       "$1"
+                        "resultVar"                     "$h_a"
+                }
+                "Clamp"
+                {
+                        "srcVar1"                       "$h_a"
+                        "min"                           "1"
+                        "max"                           "$h_countMax"
+                        "resultVar"                     "$h_a"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_ok"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_count"
+                        "greaterVar"                    "$h_a"
+                        "resultVar"                     "$h_count"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$h_peak"
+                        "srcVar2"                       "$h_avgPeak"
+                        "resultVar"                     "$h_a"
+                }
+                "Divide"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_count"
+                        "resultVar"                     "$h_a"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_avgPeak"
+                        "srcVar2"                       "$h_a"
+                        "resultVar"                     "$h_a"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_ok"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_avgPeak"
+                        "greaterVar"                    "$h_a"
+                        "resultVar"                     "$h_avgPeak"
+                }
+                // a blast on the way up: its speed counts from where the last sample started. Not just after a launch, when crouching can look like one
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_up"
+                        "srcVar2"                       "$h_blastDelay"
+                        "lessEqualVar"                  "$0"
+                        "greaterVar"                    "$h_restart"
+                        "resultVar"                     "$h_a"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_base"
+                        "greaterVar"                    "$h_lastZ0"
+                        "resultVar"                     "$h_base"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_restart"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_avgPeak"
+                        "greaterVar"                    "$h_peak"
+                        "resultVar"                     "$h_avgPeak"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_restart"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_count"
+                        "greaterVar"                    "$1"
+                        "resultVar"                     "$h_count"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_use"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_lastPeak"
+                        "greaterVar"                    "$h_peak"
+                        "resultVar"                     "$h_lastPeak"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_sample"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_lastZ0"
+                        "greaterVar"                    "$h_z0"
+                        "resultVar"                     "$h_lastZ0"
+                }
+                // top = the average peak, and never below z
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_rising"
+                        "srcVar2"                       "$h_count"
+                        "resultVar"                     "$h_a"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$top"
+                        "greaterVar"                    "$h_avgPeak"
                         "resultVar"                     "$top"
                 }
-                // Reset timer
-                // prev_update_z = z
                 "LessOrEqual"
                 {
-                        "srcVar1"                       "$upwards_delay"
-                        "srcVar2"                       "$upwards_timer"
-                        "lessEqualVar"                  "$z"
-                        "greaterVar"                    "$prev_update_z"
-                        "resultVar"                     "$prev_update_z"
+                        "srcVar1"                       "$h_z"
+                        "srcVar2"                       "$top"
+                        "lessEqualVar"                  "$top"
+                        "greaterVar"                    "$h_z"
+                        "resultVar"                     "$top"
                 }
-                // upwards_timer = 0
-                "LessOrEqual"
+                // start the next sample
+                "Add"
                 {
-                        "srcVar1"                       "$upwards_delay"
-                        "srcVar2"                       "$upwards_timer"
-                        "lessEqualVar"                  "$0"
-                        "greaterVar"                    "$upwards_timer"
-                        "resultVar"                     "$upwards_timer"
-                }
-                // Trigger bottom update
-                // if downwards_timer >= 0.1:
-                // bottom = z
-                "LessOrEqual"
-                {
-                        "srcVar1"                       "$downwards_delay"
-                        "srcVar2"                       "$downwards_timer"
-                        "lessEqualVar"                  "$z"
-                        "greaterVar"                    "$bottom"
-                        "resultVar"                     "$bottom"
-                }
-                // if standing_timer >= 0.1:
-                // trigger bottom update
-                "LessOrEqual"
-                {
-                        "srcVar1"                       "$standing_delay"
-                        "srcVar2"                       "$standing_timer"
-                        "lessEqualVar"                  "$z"
-                        "greaterVar"                    "$bottom"
-                        "resultVar"                     "$bottom"
-                }
-                // reset upwards timer
-                "LessOrEqual"
-                {
-                        "srcVar1"                       "$standing_delay"
-                        "srcVar2"                       "$standing_timer"
-                        "lessEqualVar"                  "$z"
-                        "greaterVar"                    "$prev_update_z"
-                        "resultVar"                     "$prev_update_z"
+                        "srcVar1"                       "$h_sample"
+                        "srcVar2"                       "$h_launch"
+                        "resultVar"                     "$h_a"
                 }
                 "LessOrEqual"
                 {
-                        "srcVar1"                       "$standing_delay"
-                        "srcVar2"                       "$standing_timer"
-                        "lessEqualVar"                  "$0"
-                        "greaterVar"                    "$upwards_timer"
-                        "resultVar"                     "$upwards_timer"
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_x0"
+                        "greaterVar"                    "$h_x"
+                        "resultVar"                     "$h_x0"
                 }
-                // reset downwards timer
                 "LessOrEqual"
                 {
-                        "srcVar1"                       "$standing_delay"
-                        "srcVar2"                       "$standing_timer"
-                        "lessEqualVar"                  "$0"
-                        "greaterVar"                    "$downwards_timer"
-                        "resultVar"                     "$downwards_timer"
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_y0"
+                        "greaterVar"                    "$h_y"
+                        "resultVar"                     "$h_y0"
                 }
-                // prev_z = z
-                // prev_t = t
-                "Equals"
+                "LessOrEqual"
                 {
-                        "srcVar1"                       "$z"
-                        "resultVar"                     "$prev_z"
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_z0"
+                        "greaterVar"                    "$h_z"
+                        "resultVar"                     "$h_z0"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_t0"
+                        "greaterVar"                    "$time"
+                        "resultVar"                     "$h_t0"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_vSum"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$h_vSum"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_vCount"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$h_vCount"
                 }
                 "Equals"
                 {
-                        "srcVar1"                       "$t"
-                        "resultVar"                     "$prev_t"
+                        "srcVar1"                       "$h_z"
+                        "resultVar"                     "$h_prevZ"
                 }
-                // display (top - bottom + 10)
+                "Equals"
+                {
+                        "srcVar1"                       "$time"
+                        "resultVar"                     "$h_prevT"
+                }
+                "Equals"
+                {
+                        "srcVar1"                       "$h_v"
+                        "resultVar"                     "$h_prevV"
+                }
+                // show = rising, with a peak at least $h_minHeight above the low point, so standing up from a crouch doesn't replace the last jump
                 "Subtract"
                 {
                         "srcVar1"                       "$top"
                         "srcVar2"                       "$bottom"
-                        "resultVar"                     "$tmp"
+                        "resultVar"                     "$h_a"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_minHeight"
+                        "lessEqualVar"                  "$0"
+                        "greaterVar"                    "$1"
+                        "resultVar"                     "$h_show"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_show"
+                        "srcVar2"                       "$h_rising"
+                        "resultVar"                     "$h_show"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_count"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$0"
+                        "greaterVar"                    "$h_show"
+                        "resultVar"                     "$h_show"
+                }
+                // Units: Velocity. The speed of the launch or blast: sqrt(2g * (top - base))
+                "Subtract"
+                {
+                        "srcVar1"                       "$top"
+                        "srcVar2"                       "$h_base"
+                        "resultVar"                     "$h_a"
+                }
+                "Clamp"
+                {
+                        "srcVar1"                       "$h_a"
+                        "min"                           "0"
+                        "max"                           "10000"
+                        "resultVar"                     "$h_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_gravity2"
+                        "resultVar"                     "$h_num"
+                }
+                "Equals"
+                {
+                        "srcVar1"                       "$1000"
+                        "resultVar"                     "$h_root"
+                }
+                "Divide"
+                {
+                        "srcVar1"                       "$h_num"
+                        "srcVar2"                       "$h_root"
+                        "resultVar"                     "$h_a"
                 }
                 "Add"
                 {
-                        "srcVar1"                       "$tmp"
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_root"
+                        "resultVar"                     "$h_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$0.5"
+                        "resultVar"                     "$h_root"
+                }
+                "Divide"
+                {
+                        "srcVar1"                       "$h_num"
+                        "srcVar2"                       "$h_root"
+                        "resultVar"                     "$h_a"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_root"
+                        "resultVar"                     "$h_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$0.5"
+                        "resultVar"                     "$h_root"
+                }
+                "Divide"
+                {
+                        "srcVar1"                       "$h_num"
+                        "srcVar2"                       "$h_root"
+                        "resultVar"                     "$h_a"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_root"
+                        "resultVar"                     "$h_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$0.5"
+                        "resultVar"                     "$h_root"
+                }
+                "Divide"
+                {
+                        "srcVar1"                       "$h_num"
+                        "srcVar2"                       "$h_root"
+                        "resultVar"                     "$h_a"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_root"
+                        "resultVar"                     "$h_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$0.5"
+                        "resultVar"                     "$h_root"
+                }
+                "Divide"
+                {
+                        "srcVar1"                       "$h_num"
+                        "srcVar2"                       "$h_root"
+                        "resultVar"                     "$h_a"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_root"
+                        "resultVar"                     "$h_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$0.5"
+                        "resultVar"                     "$h_root"
+                }
+                "Divide"
+                {
+                        "srcVar1"                       "$h_num"
+                        "srcVar2"                       "$h_root"
+                        "resultVar"                     "$h_a"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_root"
+                        "resultVar"                     "$h_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$0.5"
+                        "resultVar"                     "$h_root"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_show"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$max_speed"
+                        "greaterVar"                    "$h_root"
+                        "resultVar"                     "$max_speed"
+                }
+                // Units: Height (top - bottom + 10)
+                "Subtract"
+                {
+                        "srcVar1"                       "$top"
+                        "srcVar2"                       "$bottom"
+                        "resultVar"                     "$h_a"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_a"
                         "srcVar2"                       "$10"
+                        "resultVar"                     "$h_a"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_show"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$heighto"
+                        "greaterVar"                    "$h_a"
                         "resultVar"                     "$heighto"
+                }
+                // landed = stood still in height since the last jump. After $h_resetDelay seconds of that, both units go back to 0
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_stand"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_landed"
+                        "greaterVar"                    "$1"
+                        "resultVar"                     "$h_landed"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_show"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_landed"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$h_landed"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_landTime"
+                        "srcVar2"                       "$h_dt"
+                        "resultVar"                     "$h_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_landed"
+                        "resultVar"                     "$h_landTime"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_landTime"
+                        "srcVar2"                       "$h_resetDelay"
+                        "lessEqualVar"                  "$heighto"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$heighto"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_landTime"
+                        "srcVar2"                       "$h_resetDelay"
+                        "lessEqualVar"                  "$max_speed"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$max_speed"
                 }
                 "Clamp"
                 {
@@ -625,42 +1646,6 @@
                 // ==============================================================
                 // VELOCITY HEIGHTO
                 // ==============================================================
-                // if(vertical_speed > (prev_vertical_speed + 30)) { max_speed = vertical_speed }
-                "Add"
-                {
-                        "srcVar1"                       "$prev_vertical_speed"
-                        "srcVar2"                       "$tickbuffer"
-                        "resultVar"                     "$tmp"
-                }
-                "LessOrEqual"
-                {
-                        "srcVar1"                       "$vertical_speed"
-                        "srcVar2"                       "$tmp"
-                        "resultVar"                     "$max_speed"
-                        "greaterVar"                    "$vertical_speed"
-                        "lessEqualVar"                  "$max_speed"
-                }
-                // if(vertical_speed <= (prev_vertical_speed - 30)) { max_speed = vertical_speed }
-                "Subtract"
-                {
-                        "srcVar1"                       "$prev_vertical_speed"
-                        "srcVar2"                       "$tickbuffer"
-                        "resultVar"                     "$tmp"
-                }
-                "LessOrEqual"
-                {
-                        "srcVar1"                       "$vertical_speed"
-                        "srcVar2"                       "$tmp"
-                        "resultVar"                     "$max_speed"
-                        "greaterVar"                    "$max_speed"
-                        "lessEqualVar"                  "$vertical_speed"
-                }
-                // prev_vertical_speed = vertical_speed
-                "Equals"
-                {
-                        "srcVar1"                       "$vertical_speed"
-                        "resultVar"                     "$prev_vertical_speed"
-                }
                 // frame = max_speed
                 "LessOrEqual"
                 {
@@ -883,27 +1868,12 @@
                         "srcVar2"                       "$isRight"
                         "resultVar"                     "$leadingZero"
                 }
-                /////////////////////////////////////////////////////////////
-                // if (is1Digit && isLeft) is1DigitAndLeft = 1;
-                "Multiply"
-                {
-                        "srcVar1"                       "$is1Digit"
-                        "srcVar2"                       "$isLeft"
-                        "resultVar"                     "$is1DigitAndLeft"
-                }
                 // if (is1Digit && !isLeft) is1DigitAndRight = 1;
                 "Multiply"
                 {
                         "srcVar1"                       "$is1Digit"
                         "srcVar2"                       "$isRight"
                         "resultVar"                     "$is1DigitAndRight"
-                }
-                // if (is2Digit && isLeft) is2DigitAndLeft = 1;
-                "Multiply"
-                {
-                        "srcVar1"                       "$is2Digit"
-                        "srcVar2"                       "$isLeft"
-                        "resultVar"                     "$is2DigitAndLeft"
                 }
                 // if (is2Digit && !isLeft) is2DigitAndRight = 1;
                 "Multiply"

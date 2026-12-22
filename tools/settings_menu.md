@@ -187,6 +187,7 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
   key: where both decide whether something shows, they're nested boxes. The "nothing selected" notes (No Soldier
   speedos, both bars off, the HUD crosshair off) are a box per setting, nested, so the note shows only when all agree.
 - **Speedos and bars** use the old menu's proxy materials (`materials/vgui/logos/jh/custom/speedos/`, `barspeedos/`):
+  the h, v and a digits share `speedos/math.vmt` and each `main.vmt` sets the speeds that differ (heighto has its own maths);
   sample speeds cycled through the colour ranges. They `#base` the same files as the HUD's own speedo materials
   (static and dynamic colours, rounding, heighto mode and units, transparency, Rainbow, whose random walk is copied
   from the real maths), plus each speedo's `jh_rainbow_<k>.txt` (per-speedo Rainbow, which the HUD's own speedo materials read too).

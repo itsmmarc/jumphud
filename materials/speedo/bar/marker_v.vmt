@@ -1,0 +1,39 @@
+// Moves a line or outline to $speed along the vertical axis. The sweetspot_* and overlay_* materials #base this and set $speed.
+#base ../const/constantNumbers.vmt
+
+"UnlitGeneric" {
+    "$speed"        "0"     // where the marker sits
+    "$speedScaled"  "0"
+    "$speedMax"     "1"
+    "$speedScale"   "0.000285714285714"  // 1 / 3500
+
+    "$center"       "[0.5 0.5]"
+    "$scale"        "[1 1]"
+    "$rotate"       "0"
+    "$translate"    "[0.0 0.0]"
+
+    "Proxies" {
+        // one of each proxy: a file that #bases this can change a key by naming the proxy (sweetspot_h_*.vmt)
+        "Multiply"
+        {
+            "srcVar1"       "$speed"
+            "srcVar2"       "$speedScale"
+            "resultVar"     "$speedScaled"
+        }
+        "Clamp"
+        {
+            "min"           "$0"
+            "max"           "$speedMax"
+            "srcVar1"       "$speedScaled"
+            "resultVar"     "$translate[1]"
+        }
+        "TextureTransform"
+        {
+            "centerVar"     "$center"
+            "scaleVar"      "$scale"
+            "rotateVar"     "$rotate"
+            "translateVar"  "$translate"
+            "resultVar"     "$basetexturetransform"
+        }
+    }
+}

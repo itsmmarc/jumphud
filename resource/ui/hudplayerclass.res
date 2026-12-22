@@ -1,4 +1,3 @@
-"#base"         "speedo.res"
 "#base"         "skeys.res"
 "#base"         "holdreset.res"
 "Resource/UI/HudPlayerClass_Base.res"

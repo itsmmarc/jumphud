@@ -25,7 +25,9 @@
 // ==============================================================
 // SPEEDO CALCULATION, ROUNDING, & COLORS
 // --------------------------------------------------------------
-"#base"                 "math.vmt"
+"#base"                 "../math.vmt"
 "UnlitGeneric"
 {
+        // the speeds it cycles through, where they differ from ../math.vmt
+        "$frame0"                               "300"
 }
