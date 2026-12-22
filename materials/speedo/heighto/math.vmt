@@ -16,9 +16,7 @@
         "$is3Digit"                             "0"
         "$is2Digit"                             "0"
         "$is1Digit"                             "0"
-        "$is1DigitAndLeft"                      "0"
         "$is1DigitAndRight"                     "0"
-        "$is2DigitAndLeft"                      "0"
         "$is2DigitAndRight"                     "0"
         "$is3DigitAndLeft"                      "0"
         "$is3DigitAndRight"                     "0"
@@ -59,7 +57,6 @@
         "$h_y"                                  "0.0"
         "$h_z"                                  "0.0"
         "$h_v"                                  "0.0"
-        "$h_t"                                  "0.0"
         "$h_t0"                                 "0.0"
         "$h_prevT"                              "0.0"
         "$h_dt"                                 "0.0"
@@ -245,31 +242,27 @@
                         "scale"                         "1"
                         "resultVar"                     "$h_v"
                 }
-                "CurrentTime"
-                {
-                        "resultVar"                     "$h_t"
-                }
                 // new map: if(t0>t){t0=t; prevT=t}
                 "LessOrEqual"
                 {
                         "srcVar1"                       "$h_t0"
-                        "srcVar2"                       "$h_t"
+                        "srcVar2"                       "$time"
                         "lessEqualVar"                  "$h_t0"
-                        "greaterVar"                    "$h_t"
+                        "greaterVar"                    "$time"
                         "resultVar"                     "$h_t0"
                 }
                 "LessOrEqual"
                 {
                         "srcVar1"                       "$h_prevT"
-                        "srcVar2"                       "$h_t"
+                        "srcVar2"                       "$time"
                         "lessEqualVar"                  "$h_prevT"
-                        "greaterVar"                    "$h_t"
+                        "greaterVar"                    "$time"
                         "resultVar"                     "$h_prevT"
                 }
                 // up/down: how long z has kept going up or down. still: how long it hasn't moved
                 "Subtract"
                 {
-                        "srcVar1"                       "$h_t"
+                        "srcVar1"                       "$time"
                         "srcVar2"                       "$h_prevT"
                         "resultVar"                     "$h_dt"
                 }
@@ -392,7 +385,7 @@
                 // sample = (t - t0 > interval)
                 "Subtract"
                 {
-                        "srcVar1"                       "$h_t"
+                        "srcVar1"                       "$time"
                         "srcVar2"                       "$h_t0"
                         "resultVar"                     "$h_sdt"
                 }
@@ -535,24 +528,6 @@
                         "srcVar2"                       "$0.5"
                         "resultVar"                     "$h_dist"
                 }
-                "Divide"
-                {
-                        "srcVar1"                       "$h_num"
-                        "srcVar2"                       "$h_dist"
-                        "resultVar"                     "$h_a"
-                }
-                "Add"
-                {
-                        "srcVar1"                       "$h_a"
-                        "srcVar2"                       "$h_dist"
-                        "resultVar"                     "$h_a"
-                }
-                "Multiply"
-                {
-                        "srcVar1"                       "$h_a"
-                        "srcVar2"                       "$0.5"
-                        "resultVar"                     "$h_dist"
-                }
                 // spec: the position keeps disagreeing with PlayerSpeed (spectating), as active in math/h.vmt
                 "Divide"
                 {
@@ -573,7 +548,7 @@
                 }
                 "Multiply"
                 {
-                        "srcVar1"                       "$h_t"
+                        "srcVar1"                       "$time"
                         "srcVar2"                       "$h_tolTime"
                         "resultVar"                     "$h_b"
                 }
@@ -1227,7 +1202,7 @@
                         "srcVar1"                       "$h_a"
                         "srcVar2"                       "$0"
                         "lessEqualVar"                  "$h_t0"
-                        "greaterVar"                    "$h_t"
+                        "greaterVar"                    "$time"
                         "resultVar"                     "$h_t0"
                 }
                 "LessOrEqual"
@@ -1253,7 +1228,7 @@
                 }
                 "Equals"
                 {
-                        "srcVar1"                       "$h_t"
+                        "srcVar1"                       "$time"
                         "resultVar"                     "$h_prevT"
                 }
                 "Equals"
@@ -1902,27 +1877,12 @@
                         "srcVar2"                       "$isRight"
                         "resultVar"                     "$leadingZero"
                 }
-                /////////////////////////////////////////////////////////////
-                // if (is1Digit && isLeft) is1DigitAndLeft = 1;
-                "Multiply"
-                {
-                        "srcVar1"                       "$is1Digit"
-                        "srcVar2"                       "$isLeft"
-                        "resultVar"                     "$is1DigitAndLeft"
-                }
                 // if (is1Digit && !isLeft) is1DigitAndRight = 1;
                 "Multiply"
                 {
                         "srcVar1"                       "$is1Digit"
                         "srcVar2"                       "$isRight"
                         "resultVar"                     "$is1DigitAndRight"
-                }
-                // if (is2Digit && isLeft) is2DigitAndLeft = 1;
-                "Multiply"
-                {
-                        "srcVar1"                       "$is2Digit"
-                        "srcVar2"                       "$isLeft"
-                        "resultVar"                     "$is2DigitAndLeft"
                 }
                 // if (is2Digit && !isLeft) is2DigitAndRight = 1;
                 "Multiply"

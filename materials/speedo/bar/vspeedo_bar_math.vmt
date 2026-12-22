@@ -54,10 +54,8 @@
         // ==============================================================
         // SPEED CORRECTION VARIABLES (see MARK: SPEED CORRECTION)
         // ==============================================================
-        "$sp_pos"                               "[0.0 0.0 0.0]"
         "$sp_x"                                 "0.0"
         "$sp_y"                                 "0.0"
-        "$sp_z"                                 "0.0"
         "$sp_x0"                                "0.0"
         "$sp_y0"                                "0.0"
         "$sp_z0"                                "0.0"
@@ -65,12 +63,10 @@
         "$sp_dy"                                "0.0"
         "$sp_dz"                                "0.0"
         "$sp_v"                                 "0.0"
-        "$sp_t"                                 "0.0"
         "$sp_t0"                                "0.0"
         "$sp_dt"                                "0.0"
         "$sp_sample"                            "0.0"
         "$sp_num"                               "0.0"
-        "$sp_dxy"                               "0.0"
         "$sp_dist"                              "0.0"
         "$sp_raw"                               "0.0"
         "$sp_tol"                               "0.0"
@@ -215,48 +211,33 @@
                 //    the result is smoothed. Used when the position keeps disagreeing with PlayerSpeed.
                 // 2. A map that has run for hours: CurrentTime is a 32-bit float, so its steps grow (1 ms from 2h16m, 2 ms from 4h33m) and
                 //    the time between two updates (40 ms) gets inexact. Used after $sp_longTime seconds.
-                // The same block is in math/h.vmt, math/v.vmt, bar/hspeedo_bar_math.vmt and bar/vspeedo_bar_math.vmt.
+                // The same block, less what each speedo has already or doesn't need, is in math/h.vmt, math/v.vmt, bar/hspeedo_bar_math.vmt
+                // and bar/vspeedo_bar_math.vmt.
                 // read position, speed and time
-                "PlayerPosition"
-                {
-                        "scale"                         "1"
-                        "resultVar"                     "$sp_pos"
-                }
                 "Clamp"
                 {
                         "srcVar1"                       "$0"
-                        "min"                           "$sp_pos[0]"
-                        "max"                           "$sp_pos[0]"
+                        "min"                           "$pos[0]"
+                        "max"                           "$pos[0]"
                         "resultVar"                     "$sp_x"
                 }
                 "Clamp"
                 {
                         "srcVar1"                       "$0"
-                        "min"                           "$sp_pos[1]"
-                        "max"                           "$sp_pos[1]"
+                        "min"                           "$pos[1]"
+                        "max"                           "$pos[1]"
                         "resultVar"                     "$sp_y"
-                }
-                "Clamp"
-                {
-                        "srcVar1"                       "$0"
-                        "min"                           "$sp_pos[2]"
-                        "max"                           "$sp_pos[2]"
-                        "resultVar"                     "$sp_z"
                 }
                 "PlayerSpeed"
                 {
                         "scale"                         "1"
                         "resultVar"                     "$sp_v"
                 }
-                "CurrentTime"
-                {
-                        "resultVar"                     "$sp_t"
-                }
                 // new map: if(t0>t){t0=0}
                 "LessOrEqual"
                 {
                         "srcVar1"                       "$sp_t0"
-                        "srcVar2"                       "$sp_t"
+                        "srcVar2"                       "$time"
                         "lessEqualVar"                  "$sp_t0"
                         "greaterVar"                    "$0"
                         "resultVar"                     "$sp_t0"
@@ -264,7 +245,7 @@
                 // sample = (t - t0 > interval)
                 "Subtract"
                 {
-                        "srcVar1"                       "$sp_t"
+                        "srcVar1"                       "$time"
                         "srcVar2"                       "$sp_t0"
                         "resultVar"                     "$sp_dt"
                 }
@@ -301,7 +282,7 @@
                 }
                 "Subtract"
                 {
-                        "srcVar1"                       "$sp_z"
+                        "srcVar1"                       "$posz"
                         "srcVar2"                       "$sp_z0"
                         "resultVar"                     "$sp_dz"
                 }
@@ -328,84 +309,6 @@
                         "srcVar1"                       "$sp_a"
                         "srcVar2"                       "$sp_b"
                         "resultVar"                     "$sp_num"
-                }
-                "Add"
-                {
-                        "srcVar1"                       "$sp_dx"
-                        "srcVar2"                       "$sp_dy"
-                        "resultVar"                     "$sp_dxy"
-                }
-                "Divide"
-                {
-                        "srcVar1"                       "$sp_num"
-                        "srcVar2"                       "$sp_dxy"
-                        "resultVar"                     "$sp_a"
-                }
-                "Add"
-                {
-                        "srcVar1"                       "$sp_a"
-                        "srcVar2"                       "$sp_dxy"
-                        "resultVar"                     "$sp_a"
-                }
-                "Multiply"
-                {
-                        "srcVar1"                       "$sp_a"
-                        "srcVar2"                       "$0.5"
-                        "resultVar"                     "$sp_dxy"
-                }
-                "Divide"
-                {
-                        "srcVar1"                       "$sp_num"
-                        "srcVar2"                       "$sp_dxy"
-                        "resultVar"                     "$sp_a"
-                }
-                "Add"
-                {
-                        "srcVar1"                       "$sp_a"
-                        "srcVar2"                       "$sp_dxy"
-                        "resultVar"                     "$sp_a"
-                }
-                "Multiply"
-                {
-                        "srcVar1"                       "$sp_a"
-                        "srcVar2"                       "$0.5"
-                        "resultVar"                     "$sp_dxy"
-                }
-                "Divide"
-                {
-                        "srcVar1"                       "$sp_num"
-                        "srcVar2"                       "$sp_dxy"
-                        "resultVar"                     "$sp_a"
-                }
-                "Add"
-                {
-                        "srcVar1"                       "$sp_a"
-                        "srcVar2"                       "$sp_dxy"
-                        "resultVar"                     "$sp_a"
-                }
-                "Multiply"
-                {
-                        "srcVar1"                       "$sp_a"
-                        "srcVar2"                       "$0.5"
-                        "resultVar"                     "$sp_dxy"
-                }
-                "Divide"
-                {
-                        "srcVar1"                       "$sp_num"
-                        "srcVar2"                       "$sp_dxy"
-                        "resultVar"                     "$sp_a"
-                }
-                "Add"
-                {
-                        "srcVar1"                       "$sp_a"
-                        "srcVar2"                       "$sp_dxy"
-                        "resultVar"                     "$sp_a"
-                }
-                "Multiply"
-                {
-                        "srcVar1"                       "$sp_a"
-                        "srcVar2"                       "$0.5"
-                        "resultVar"                     "$sp_dxy"
                 }
                 // dist = sqrt(dx^2 + dy^2 + dz^2)
                 "Multiply"
@@ -486,24 +389,6 @@
                         "srcVar2"                       "$0.5"
                         "resultVar"                     "$sp_dist"
                 }
-                "Divide"
-                {
-                        "srcVar1"                       "$sp_num"
-                        "srcVar2"                       "$sp_dist"
-                        "resultVar"                     "$sp_a"
-                }
-                "Add"
-                {
-                        "srcVar1"                       "$sp_a"
-                        "srcVar2"                       "$sp_dist"
-                        "resultVar"                     "$sp_a"
-                }
-                "Multiply"
-                {
-                        "srcVar1"                       "$sp_a"
-                        "srcVar2"                       "$0.5"
-                        "resultVar"                     "$sp_dist"
-                }
                 // miss = abs(dist / dt - v) > v * (tolScale + t * tolTime) + tolMin
                 "Divide"
                 {
@@ -524,7 +409,7 @@
                 }
                 "Multiply"
                 {
-                        "srcVar1"                       "$sp_t"
+                        "srcVar1"                       "$time"
                         "srcVar2"                       "$sp_tolTime"
                         "resultVar"                     "$sp_tol"
                 }
@@ -719,7 +604,7 @@
                         "srcVar1"                       "$sp_sample"
                         "srcVar2"                       "$0"
                         "lessEqualVar"                  "$sp_z0"
-                        "greaterVar"                    "$sp_z"
+                        "greaterVar"                    "$posz"
                         "resultVar"                     "$sp_z0"
                 }
                 "LessOrEqual"
@@ -727,13 +612,13 @@
                         "srcVar1"                       "$sp_sample"
                         "srcVar2"                       "$0"
                         "lessEqualVar"                  "$sp_t0"
-                        "greaterVar"                    "$sp_t"
+                        "greaterVar"                    "$time"
                         "resultVar"                     "$sp_t0"
                 }
                 // if(t > longTime){speed = long}
                 "LessOrEqual"
                 {
-                        "srcVar1"                       "$sp_t"
+                        "srcVar1"                       "$time"
                         "srcVar2"                       "$sp_longTime"
                         "lessEqualVar"                  "$speed"
                         "greaterVar"                    "$sp_long"
