@@ -2,6 +2,29 @@
 {
         // MARK: Variables
         // ==============================================================
+        // CONSTANTS
+        // ==============================================================
+        // Only the ones used here, instead of const/constantNumbers.vmt. A material can hold about 190 of its own variables. One more and
+        // the game loses them all ("proxy unable to initialize" for every proxy), so keep well under that
+        "$0"                                    "0.0"
+        "$0.5"                                  "0.5"
+        "$1"                                    "1.0"
+        "$1.5"                                  "1.5"
+        "$-0.5"                                 "-0.5"
+        "$-1"                                   "-1.0"
+        "$10"                                   "10.0"
+        "$100"                                  "100.0"
+        "$1000"                                 "1000.0"
+        "$10000"                                "10000.0"
+        "$2"                                    "2"
+        "$3"                                    "3"
+        "$5"                                    "5"
+        "$9"                                    "9"
+        "$99"                                   "99"
+        "$999"                                  "999"
+        "$9999"                                 "9999"
+        "$109"                                  "109"
+        // ==============================================================
         // DIGIT SEPERATION VARIABLES
         // ==============================================================
         "$debugSpeed"                           "0"
@@ -10,7 +33,6 @@
         "$isRight"                              "0"
         "$offset"                               "0"
         "$modulus"                              "0"
-        "$numDigits"                            "0"
         "$temp"                                 "0"
         "$is4Digit"                             "0"
         "$is3Digit"                             "0"
@@ -108,8 +130,21 @@
         "$h_ok"                                 "0.0"
         "$h_restart"                            "0.0"
         "$h_lastZ0"                             "0.0"
+        "$h_lastZ1"                             "0.0"
+        "$h_falling"                            "0.0"
+        "$h_fallPeak"                           "0.0"
+        "$h_fallPeak0"                          "0.0"
+        "$h_fallV"                              "0.0"
+        "$h_fallV0"                             "0.0"
+        "$h_fallT"                              "0.0"
+        "$h_fallT0"                             "0.0"
+        "$h_fallGood"                           "0.0"
+        "$h_fallOff"                            "0.0"
+        "$h_slowed"                             "0.0"
+        "$h_left"                               "0.0"
+        "$h_fastFall"                           "0.0"
+        "$h_from"                               "0.0"
         "$h_show"                               "0.0"
-        "$h_root"                               "0.0"
         "$h_landed"                             "0.0"
         "$h_landTime"                           "0.0"
         "$h_eps"                                "0.009765625"
@@ -120,12 +155,18 @@
         "$h_decay"                              "0.9"
         "$h_limitOn"                            "2.5"
         "$h_limitOff"                           "0.5"
+        "$h_limitFall"                          "4.0"
         "$h_smoothZ"                            "0.3"
         "$h_specEps"                            "0.5"
         "$h_upDelay"                            "0.02"
         "$h_downDelay"                          "0.05"
         "$h_stillDelay"                         "0.1"
         "$h_blastDelay"                         "0.15"
+        "$h_blastTime"                          "0.15"
+        "$h_blastMin"                           "20.0"
+        "$h_fallTolScale"                       "0.05"
+        "$h_pushMin"                            "40.0"
+        "$h_fastFallMin"                        "250.0"
         "$h_farPeak"                            "-100000.0"
         "$h_tickGravity"                        "6.0"
         "$h_gravity2"                           "1600.0"
@@ -142,9 +183,6 @@
         // rainbow color vars
         "$enableRainbow"                        "0"
         "$rainbowColor"                         "[1 1 1]"
-        "$rbA"                                  "0"
-        "$rbB"                                  "0"
-        "$rbC"                                  "0"
         "Proxies"
         {
                 // ==============================================================
@@ -196,7 +234,7 @@
                 // ==============================================================
                 // MARK: HEIGHTO
                 // ==============================================================
-                // The height of the predicted peak above the last low point. Set on the way up, and kept until the next jump or blast, or $h_resetDelay after landing.
+                // The height of the predicted peak above the last low point, or above where the last blast on the way up hit. Set on the way up, and kept until the next jump or blast, or $h_resetDelay after landing.
                 // +10: in the air a crouched player's feet are 10 units further from the centre of the player than PlayerPosition's rise shows.
                 // The peak: z + vz^2 / 2g, the same all the way up. vz = PlayerSpeed * the vertical share of the movement, not distance / time,
                 // because CurrentTime gets inexact on a map that has run for hours, and crouching moves PlayerPosition 10 units in one tick.
@@ -866,6 +904,14 @@
                 {
                         "srcVar1"                       "$h_launch"
                         "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_from"
+                        "greaterVar"                    "$bottom"
+                        "resultVar"                     "$h_from"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_launch"
+                        "srcVar2"                       "$0"
                         "lessEqualVar"                  "$h_lastPeak"
                         "greaterVar"                    "$h_farPeak"
                         "resultVar"                     "$h_lastPeak"
@@ -1085,13 +1131,49 @@
                         "greaterVar"                    "$h_a"
                         "resultVar"                     "$h_avgPeak"
                 }
-                // a blast on the way up: its speed counts from where the last sample started. Not just after a launch, when crouching can look like one
+                // a blast on the way up: speed counts from where the last sample started. Not just after a launch, when crouching can look like one,
+                // and only if the peak jumps up by more than vz * $h_blastTime + $h_blastMin: on a ramp it climbs a little every sample
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_vz"
+                        "srcVar2"                       "$h_blastTime"
+                        "resultVar"                     "$h_b"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_b"
+                        "srcVar2"                       "$h_blastMin"
+                        "resultVar"                     "$h_b"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_b"
+                        "srcVar2"                       "$h_avgPeak"
+                        "resultVar"                     "$h_b"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_peak"
+                        "srcVar2"                       "$h_b"
+                        "lessEqualVar"                  "$0"
+                        "greaterVar"                    "$h_restart"
+                        "resultVar"                     "$h_a"
+                }
                 "LessOrEqual"
                 {
                         "srcVar1"                       "$h_up"
                         "srcVar2"                       "$h_blastDelay"
                         "lessEqualVar"                  "$0"
-                        "greaterVar"                    "$h_restart"
+                        "greaterVar"                    "$h_a"
+                        "resultVar"                     "$h_a"
+                }
+                // not the first sample after a launch: there is no peak to compare with yet
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_count"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$0"
+                        "greaterVar"                    "$h_a"
                         "resultVar"                     "$h_a"
                 }
                 "LessOrEqual"
@@ -1101,6 +1183,27 @@
                         "lessEqualVar"                  "$h_base"
                         "greaterVar"                    "$h_lastZ0"
                         "resultVar"                     "$h_base"
+                }
+                // the hit is noticed two samples late, so it was between the starts of the last two. Height counts from the middle of them
+                "Add"
+                {
+                        "srcVar1"                       "$h_lastZ0"
+                        "srcVar2"                       "$h_lastZ1"
+                        "resultVar"                     "$h_b"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_b"
+                        "srcVar2"                       "$0.5"
+                        "resultVar"                     "$h_b"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_from"
+                        "greaterVar"                    "$h_b"
+                        "resultVar"                     "$h_from"
                 }
                 "LessOrEqual"
                 {
@@ -1125,6 +1228,14 @@
                         "lessEqualVar"                  "$h_lastPeak"
                         "greaterVar"                    "$h_peak"
                         "resultVar"                     "$h_lastPeak"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_sample"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_lastZ1"
+                        "greaterVar"                    "$h_lastZ0"
+                        "resultVar"                     "$h_lastZ1"
                 }
                 "LessOrEqual"
                 {
@@ -1156,6 +1267,367 @@
                         "lessEqualVar"                  "$top"
                         "greaterVar"                    "$h_z"
                         "resultVar"                     "$top"
+                }
+                // slowed: a blast on the way down that doesn't stop the fall. The peak (the height of the arc) stays the same while falling, and such a blast
+                // lowers it. Three samples in a row have to be off, because crouching in the air upsets one or two.
+                // falling: from $h_downDelay of going down until rising or standing. Not "going down now": the server decides a blast's push, so when it
+                // arrives PlayerPosition snaps up by push * ping in one frame, and that mustn't end the fall
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_downDelay"
+                        "srcVar2"                       "$h_down"
+                        "lessEqualVar"                  "$1"
+                        "greaterVar"                    "$h_falling"
+                        "resultVar"                     "$h_falling"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_rising"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_falling"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$h_falling"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_stand"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_falling"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$h_falling"
+                }
+                // off = samples in a row that disagree with fallPeak
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_vz"
+                        "srcVar2"                       "$h_fallTolScale"
+                        "resultVar"                     "$h_tol"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$h_peak"
+                        "srcVar2"                       "$h_fallPeak"
+                        "resultVar"                     "$h_a"
+                }
+                "Abs"
+                {
+                        "srcVar1"                       "$h_a"
+                        "resultVar"                     "$h_a"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_tol"
+                        "lessEqualVar"                  "$0"
+                        "greaterVar"                    "$1"
+                        "resultVar"                     "$h_near"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_fallOff"
+                        "srcVar2"                       "$1"
+                        "resultVar"                     "$h_b"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_b"
+                        "srcVar2"                       "$h_near"
+                        "resultVar"                     "$h_b"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_sample"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_fallOff"
+                        "greaterVar"                    "$h_b"
+                        "resultVar"                     "$h_fallOff"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_fallOff"
+                        "srcVar2"                       "$h_falling"
+                        "resultVar"                     "$h_fallOff"
+                }
+                // b = 3 off. slowed = b, and at least 2 samples during this fall agreed with fallPeak
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$3"
+                        "srcVar2"                       "$h_fallOff"
+                        "lessEqualVar"                  "$1"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$h_b"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$2"
+                        "srcVar2"                       "$h_fallGood"
+                        "lessEqualVar"                  "$h_b"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$h_slowed"
+                }
+                // and the peak went down since the sample before fallPeak's: a crouch can upset fallPeak a little, but not the one before
+                "Add"
+                {
+                        "srcVar1"                       "$h_peak"
+                        "srcVar2"                       "$h_tol"
+                        "resultVar"                     "$h_a"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_fallPeak0"
+                        "lessEqualVar"                  "$h_slowed"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$h_slowed"
+                }
+                // not while spectating. A few blasts in a row can look like that for a moment, so the limit is higher than for $h_spec
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_score"
+                        "srcVar2"                       "$h_limitFall"
+                        "lessEqualVar"                  "$h_slowed"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$h_slowed"
+                }
+                // landing stops the fall too, but then the height doesn't move
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_still"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_slowed"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$h_slowed"
+                }
+                // push = the speed the blast took off the fall: the speed before it + 800 * the time since - the speed now
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_sdt"
+                        "srcVar2"                       "$0.5"
+                        "resultVar"                     "$h_num"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_t0"
+                        "srcVar2"                       "$h_num"
+                        "resultVar"                     "$h_num"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$h_num"
+                        "srcVar2"                       "$h_fallT0"
+                        "resultVar"                     "$h_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_gravity2"
+                        "resultVar"                     "$h_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$0.5"
+                        "resultVar"                     "$h_a"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_fallV0"
+                        "resultVar"                     "$h_a"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_vz"
+                        "resultVar"                     "$h_a"
+                }
+                // less than $h_pushMin isn't a blast
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_pushMin"
+                        "lessEqualVar"                  "$0"
+                        "greaterVar"                    "$h_slowed"
+                        "resultVar"                     "$h_slowed"
+                }
+                // left = the fall speed right after the blast: the speed now - 800 * the time since. The blast hit about a sample after fallT
+                "Subtract"
+                {
+                        "srcVar1"                       "$h_num"
+                        "srcVar2"                       "$h_fallT"
+                        "resultVar"                     "$h_a"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_sdt"
+                        "resultVar"                     "$h_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_gravity2"
+                        "resultVar"                     "$h_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$0.5"
+                        "resultVar"                     "$h_a"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$h_vz"
+                        "srcVar2"                       "$h_a"
+                        "resultVar"                     "$h_left"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_left"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$0"
+                        "greaterVar"                    "$h_left"
+                        "resultVar"                     "$h_left"
+                }
+                // follow the peak when a sample agrees, after 3 that didn't, and whenever not falling
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_fallOff"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$1"
+                        "greaterVar"                    "$h_b"
+                        "resultVar"                     "$h_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_sample"
+                        "resultVar"                     "$h_a"
+                }
+                // the speed and time ($h_num) of the same two samples
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_fallV0"
+                        "greaterVar"                    "$h_fallV"
+                        "resultVar"                     "$h_fallV0"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_fallV"
+                        "greaterVar"                    "$h_vz"
+                        "resultVar"                     "$h_fallV"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_fallT0"
+                        "greaterVar"                    "$h_fallT"
+                        "resultVar"                     "$h_fallT0"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_fallT"
+                        "greaterVar"                    "$h_num"
+                        "resultVar"                     "$h_fallT"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_fallPeak0"
+                        "greaterVar"                    "$h_fallPeak"
+                        "resultVar"                     "$h_fallPeak0"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_fallPeak"
+                        "greaterVar"                    "$h_peak"
+                        "resultVar"                     "$h_fallPeak"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_fallGood"
+                        "srcVar2"                       "$1"
+                        "resultVar"                     "$h_b"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_fallOff"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_b"
+                        "greaterVar"                    "$h_fallGood"
+                        "resultVar"                     "$h_b"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_sample"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_fallGood"
+                        "greaterVar"                    "$h_b"
+                        "resultVar"                     "$h_fallGood"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_fallGood"
+                        "srcVar2"                       "$h_falling"
+                        "resultVar"                     "$h_fallGood"
+                }
+                // 3 off: start counting again
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$3"
+                        "srcVar2"                       "$h_fallOff"
+                        "lessEqualVar"                  "$0"
+                        "greaterVar"                    "$h_fallGood"
+                        "resultVar"                     "$h_fallGood"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$3"
+                        "srcVar2"                       "$h_fallOff"
+                        "lessEqualVar"                  "$0"
+                        "greaterVar"                    "$h_fallOff"
+                        "resultVar"                     "$h_fallOff"
+                }
+                // fastFall: fell fast since last standing, so any rise after it is a blast, not standing up from a crouch
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_vz"
+                        "srcVar2"                       "$h_fastFallMin"
+                        "lessEqualVar"                  "$h_fastFall"
+                        "greaterVar"                    "$1"
+                        "resultVar"                     "$h_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_sample"
+                        "srcVar2"                       "$h_falling"
+                        "resultVar"                     "$h_b"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_b"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_fastFall"
+                        "greaterVar"                    "$h_a"
+                        "resultVar"                     "$h_fastFall"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_stand"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_fastFall"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$h_fastFall"
                 }
                 // start the next sample
                 "Add"
@@ -1227,7 +1699,15 @@
                         "srcVar1"                       "$h_v"
                         "resultVar"                     "$h_prevV"
                 }
-                // show = rising, with a peak at least $h_minHeight above the low point, so standing up from a crouch doesn't replace the last jump
+                // show = rising, with a peak at least $h_minHeight above the low point, so standing up from a crouch doesn't replace the last jump. After a fast fall every rise counts
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_fastFall"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_minHeight"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$h_b"
+                }
                 "Subtract"
                 {
                         "srcVar1"                       "$top"
@@ -1237,7 +1717,7 @@
                 "LessOrEqual"
                 {
                         "srcVar1"                       "$h_a"
-                        "srcVar2"                       "$h_minHeight"
+                        "srcVar2"                       "$h_b"
                         "lessEqualVar"                  "$0"
                         "greaterVar"                    "$1"
                         "resultVar"                     "$h_show"
@@ -1279,135 +1759,143 @@
                 "Equals"
                 {
                         "srcVar1"                       "$1000"
-                        "resultVar"                     "$h_root"
+                        "resultVar"                     "$h_dist"
                 }
                 "Divide"
                 {
                         "srcVar1"                       "$h_num"
-                        "srcVar2"                       "$h_root"
+                        "srcVar2"                       "$h_dist"
                         "resultVar"                     "$h_a"
                 }
                 "Add"
                 {
                         "srcVar1"                       "$h_a"
-                        "srcVar2"                       "$h_root"
+                        "srcVar2"                       "$h_dist"
                         "resultVar"                     "$h_a"
                 }
                 "Multiply"
                 {
                         "srcVar1"                       "$h_a"
                         "srcVar2"                       "$0.5"
-                        "resultVar"                     "$h_root"
+                        "resultVar"                     "$h_dist"
                 }
                 "Divide"
                 {
                         "srcVar1"                       "$h_num"
-                        "srcVar2"                       "$h_root"
+                        "srcVar2"                       "$h_dist"
                         "resultVar"                     "$h_a"
                 }
                 "Add"
                 {
                         "srcVar1"                       "$h_a"
-                        "srcVar2"                       "$h_root"
+                        "srcVar2"                       "$h_dist"
                         "resultVar"                     "$h_a"
                 }
                 "Multiply"
                 {
                         "srcVar1"                       "$h_a"
                         "srcVar2"                       "$0.5"
-                        "resultVar"                     "$h_root"
+                        "resultVar"                     "$h_dist"
                 }
                 "Divide"
                 {
                         "srcVar1"                       "$h_num"
-                        "srcVar2"                       "$h_root"
+                        "srcVar2"                       "$h_dist"
                         "resultVar"                     "$h_a"
                 }
                 "Add"
                 {
                         "srcVar1"                       "$h_a"
-                        "srcVar2"                       "$h_root"
+                        "srcVar2"                       "$h_dist"
                         "resultVar"                     "$h_a"
                 }
                 "Multiply"
                 {
                         "srcVar1"                       "$h_a"
                         "srcVar2"                       "$0.5"
-                        "resultVar"                     "$h_root"
+                        "resultVar"                     "$h_dist"
                 }
                 "Divide"
                 {
                         "srcVar1"                       "$h_num"
-                        "srcVar2"                       "$h_root"
+                        "srcVar2"                       "$h_dist"
                         "resultVar"                     "$h_a"
                 }
                 "Add"
                 {
                         "srcVar1"                       "$h_a"
-                        "srcVar2"                       "$h_root"
+                        "srcVar2"                       "$h_dist"
                         "resultVar"                     "$h_a"
                 }
                 "Multiply"
                 {
                         "srcVar1"                       "$h_a"
                         "srcVar2"                       "$0.5"
-                        "resultVar"                     "$h_root"
+                        "resultVar"                     "$h_dist"
                 }
                 "Divide"
                 {
                         "srcVar1"                       "$h_num"
-                        "srcVar2"                       "$h_root"
+                        "srcVar2"                       "$h_dist"
                         "resultVar"                     "$h_a"
                 }
                 "Add"
                 {
                         "srcVar1"                       "$h_a"
-                        "srcVar2"                       "$h_root"
+                        "srcVar2"                       "$h_dist"
                         "resultVar"                     "$h_a"
                 }
                 "Multiply"
                 {
                         "srcVar1"                       "$h_a"
                         "srcVar2"                       "$0.5"
-                        "resultVar"                     "$h_root"
+                        "resultVar"                     "$h_dist"
                 }
                 "Divide"
                 {
                         "srcVar1"                       "$h_num"
-                        "srcVar2"                       "$h_root"
+                        "srcVar2"                       "$h_dist"
                         "resultVar"                     "$h_a"
                 }
                 "Add"
                 {
                         "srcVar1"                       "$h_a"
-                        "srcVar2"                       "$h_root"
+                        "srcVar2"                       "$h_dist"
                         "resultVar"                     "$h_a"
                 }
                 "Multiply"
                 {
                         "srcVar1"                       "$h_a"
                         "srcVar2"                       "$0.5"
-                        "resultVar"                     "$h_root"
+                        "resultVar"                     "$h_dist"
                 }
                 "LessOrEqual"
                 {
                         "srcVar1"                       "$h_show"
                         "srcVar2"                       "$0"
                         "lessEqualVar"                  "$max_speed"
-                        "greaterVar"                    "$h_root"
+                        "greaterVar"                    "$h_dist"
                         "resultVar"                     "$max_speed"
                 }
-                // Units: Height (top - bottom + 10)
+                // Units: Height (top - from, + 10 from a low point. A blast in the air hits an already crouched player)
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_from"
+                        "srcVar2"                       "$bottom"
+                        "lessEqualVar"                  "$10"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$h_b"
+                }
                 "Subtract"
                 {
                         "srcVar1"                       "$top"
-                        "srcVar2"                       "$bottom"
+                        "srcVar2"                       "$h_from"
                         "resultVar"                     "$h_a"
                 }
                 "Add"
                 {
                         "srcVar1"                       "$h_a"
-                        "srcVar2"                       "$10"
+                        "srcVar2"                       "$h_b"
                         "resultVar"                     "$h_a"
                 }
                 "LessOrEqual"
@@ -1417,6 +1905,35 @@
                         "lessEqualVar"                  "$heighto"
                         "greaterVar"                    "$h_a"
                         "resultVar"                     "$heighto"
+                }
+                // slowed: still falling. Show the vertical speed right after the blast, as for a blast that ends the fall, and the height for that speed
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_left"
+                        "srcVar2"                       "$h_left"
+                        "resultVar"                     "$h_a"
+                }
+                "Divide"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_gravity2"
+                        "resultVar"                     "$h_a"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_slowed"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$heighto"
+                        "greaterVar"                    "$h_a"
+                        "resultVar"                     "$heighto"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_slowed"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$max_speed"
+                        "greaterVar"                    "$h_left"
+                        "resultVar"                     "$max_speed"
                 }
                 // landed = stood still in height since the last jump. After $h_resetDelay seconds of that, both units go back to 0
                 "LessOrEqual"
@@ -1430,6 +1947,15 @@
                 "LessOrEqual"
                 {
                         "srcVar1"                       "$h_show"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_landed"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$h_landed"
+                }
+                // also after a blast that only slows the fall: stepping off a ledge leaves landed at 1, which would keep both units at 0
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_slowed"
                         "srcVar2"                       "$0"
                         "lessEqualVar"                  "$h_landed"
                         "greaterVar"                    "$0"
@@ -1666,39 +2192,39 @@
                         "sineperiod"                    "11.3"
                         "sinemin"                       "0.2"
                         "sinemax"                       "0.8"
-                        "resultVar"                     "$rbA"
+                        "resultVar"                     "$h_a"
                 }
                 "Sine"
                 {
                         "sineperiod"                    "17.9"
                         "sinemin"                       "-0.3"
                         "sinemax"                       "0.3"
-                        "resultVar"                     "$rbB"
+                        "resultVar"                     "$h_b"
                 }
                 "Sine"
                 {
                         "sineperiod"                    "27.7"
                         "sinemin"                       "-0.3"
                         "sinemax"                       "0.3"
-                        "resultVar"                     "$rbC"
+                        "resultVar"                     "$h_num"
                 }
                 "Add"
                 {
-                        "srcVar1"                       "$rbA"
-                        "srcVar2"                       "$rbB"
-                        "resultVar"                     "$rbA"
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_b"
+                        "resultVar"                     "$h_a"
                 }
                 "Add"
                 {
-                        "srcVar1"                       "$rbA"
-                        "srcVar2"                       "$rbC"
-                        "resultVar"                     "$rbA"
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_num"
+                        "resultVar"                     "$h_a"
                 }
                 "Clamp"
                 {
                         "min"                           "$0"
                         "max"                           "$1"
-                        "srcVar1"                       "$rbA"
+                        "srcVar1"                       "$h_a"
                         "resultVar"                     "$rainbowColor[0]"
                 }
                 // GREEN: sum of three sines on game time, clamped to 0-1
@@ -1707,39 +2233,39 @@
                         "sineperiod"                    "12.7"
                         "sinemin"                       "0.2"
                         "sinemax"                       "0.8"
-                        "resultVar"                     "$rbA"
+                        "resultVar"                     "$h_a"
                 }
                 "Sine"
                 {
                         "sineperiod"                    "19.9"
                         "sinemin"                       "-0.3"
                         "sinemax"                       "0.3"
-                        "resultVar"                     "$rbB"
+                        "resultVar"                     "$h_b"
                 }
                 "Sine"
                 {
                         "sineperiod"                    "31.1"
                         "sinemin"                       "-0.3"
                         "sinemax"                       "0.3"
-                        "resultVar"                     "$rbC"
+                        "resultVar"                     "$h_num"
                 }
                 "Add"
                 {
-                        "srcVar1"                       "$rbA"
-                        "srcVar2"                       "$rbB"
-                        "resultVar"                     "$rbA"
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_b"
+                        "resultVar"                     "$h_a"
                 }
                 "Add"
                 {
-                        "srcVar1"                       "$rbA"
-                        "srcVar2"                       "$rbC"
-                        "resultVar"                     "$rbA"
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_num"
+                        "resultVar"                     "$h_a"
                 }
                 "Clamp"
                 {
                         "min"                           "$0"
                         "max"                           "$1"
-                        "srcVar1"                       "$rbA"
+                        "srcVar1"                       "$h_a"
                         "resultVar"                     "$rainbowColor[1]"
                 }
                 // BLUE: sum of three sines on game time, clamped to 0-1
@@ -1748,39 +2274,39 @@
                         "sineperiod"                    "14.3"
                         "sinemin"                       "0.2"
                         "sinemax"                       "0.8"
-                        "resultVar"                     "$rbA"
+                        "resultVar"                     "$h_a"
                 }
                 "Sine"
                 {
                         "sineperiod"                    "23.3"
                         "sinemin"                       "-0.3"
                         "sinemax"                       "0.3"
-                        "resultVar"                     "$rbB"
+                        "resultVar"                     "$h_b"
                 }
                 "Sine"
                 {
                         "sineperiod"                    "37.9"
                         "sinemin"                       "-0.3"
                         "sinemax"                       "0.3"
-                        "resultVar"                     "$rbC"
+                        "resultVar"                     "$h_num"
                 }
                 "Add"
                 {
-                        "srcVar1"                       "$rbA"
-                        "srcVar2"                       "$rbB"
-                        "resultVar"                     "$rbA"
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_b"
+                        "resultVar"                     "$h_a"
                 }
                 "Add"
                 {
-                        "srcVar1"                       "$rbA"
-                        "srcVar2"                       "$rbC"
-                        "resultVar"                     "$rbA"
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_num"
+                        "resultVar"                     "$h_a"
                 }
                 "Clamp"
                 {
                         "min"                           "$0"
                         "max"                           "$1"
-                        "srcVar1"                       "$rbA"
+                        "srcVar1"                       "$h_a"
                         "resultVar"                     "$rainbowColor[2]"
                 }
                 // ==============================================================
