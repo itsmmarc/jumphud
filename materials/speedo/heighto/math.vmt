@@ -114,6 +114,8 @@
         "$h_lastZ0"                             "0.0"
         "$h_show"                               "0.0"
         "$h_root"                               "0.0"
+        "$h_landed"                             "0.0"
+        "$h_landTime"                           "0.0"
         "$h_eps"                                "0.009765625"
         "$h_interval"                           "0.03"
         "$h_tolTime"                            "0.000005"
@@ -135,6 +137,7 @@
         "$h_peakTolMin"                         "15.0"
         "$h_countMax"                           "4.0"
         "$h_minHeight"                          "40.0"
+        "$h_resetDelay"                         "0.0"
         // ==============================================================
         // COLOR VARIABLES
         // ==============================================================
@@ -205,7 +208,7 @@
                 // ==============================================================
                 // MARK: HEIGHTO
                 // ==============================================================
-                // The height of the predicted peak above the last low point. Set on the way up, and kept until the next jump or blast.
+                // The height of the predicted peak above the last low point. Set on the way up, and kept until the next jump or blast, or $h_resetDelay after landing.
                 // +10: in the air a crouched player's feet are 10 units further from the centre of the player than PlayerPosition's rise shows.
                 // The peak: z + vz^2 / 2g, the same all the way up. vz = PlayerSpeed * the vertical share of the movement, not distance / time,
                 // because CurrentTime gets inexact on a map that has run for hours, and crouching moves PlayerPosition 10 units in one tick.
@@ -1448,6 +1451,51 @@
                         "lessEqualVar"                  "$heighto"
                         "greaterVar"                    "$h_a"
                         "resultVar"                     "$heighto"
+                }
+                // landed = stood still in height since the last jump. After $h_resetDelay seconds of that, both units go back to 0
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_stand"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_landed"
+                        "greaterVar"                    "$1"
+                        "resultVar"                     "$h_landed"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_show"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_landed"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$h_landed"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$h_landTime"
+                        "srcVar2"                       "$h_dt"
+                        "resultVar"                     "$h_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_landed"
+                        "resultVar"                     "$h_landTime"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_landTime"
+                        "srcVar2"                       "$h_resetDelay"
+                        "lessEqualVar"                  "$heighto"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$heighto"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_landTime"
+                        "srcVar2"                       "$h_resetDelay"
+                        "lessEqualVar"                  "$max_speed"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$max_speed"
                 }
                 "Clamp"
                 {
