@@ -65,7 +65,7 @@
         "$rbB"                                  "0"
         "$rbC"                                  "0"
         // ==============================================================
-        // SPECTATOR CORRECTION VARIABLES (see MARK: SPECTATOR CORRECTION)
+        // SPEED CORRECTION VARIABLES (see MARK: SPEED CORRECTION)
         // ==============================================================
         "$sp_pos"                               "[0.0 0.0 0.0]"
         "$sp_x"                                 "0.0"
@@ -92,8 +92,12 @@
         "$sp_active"                            "0.0"
         "$sp_a"                                 "0.0"
         "$sp_b"                                 "0.0"
+        "$sp_share"                             "0.0"
         "$sp_ratio"                             "0.0"
         "$sp_out"                               "0.0"
+        "$sp_vSum"                              "0.0"
+        "$sp_vCount"                            "0.0"
+        "$sp_long"                              "0.0"
         "$sp_interval"                          "0.04"
         "$sp_near"                              "0.05"
         "$sp_tolScale"                          "0.15"
@@ -103,6 +107,8 @@
         "$sp_limitOn"                           "2.5"
         "$sp_limitOff"                          "0.5"
         "$sp_smooth"                            "0.35"
+        "$sp_tolTime"                           "0.000005"
+        "$sp_longTime"                          "8192.0"	// 2h16m, CurrentTime steps of 1 ms
         "Proxies"
         {
                 // ==============================================================
@@ -220,11 +226,14 @@
                         "resultVar"                     "$speed"
                 }
                 // ==============================================================
-                // MARK: SPECTATOR CORRECTION
+                // MARK: SPEED CORRECTION
                 // ==============================================================
-                // While spectating, PlayerPosition hops between the target's position from the server and the client's delayed copy of it,
-                // so a speed worked out from it is wrong. PlayerSpeed stays right, and the hops are along the direction of travel. So when
-                // the position keeps disagreeing with PlayerSpeed: speed = PlayerSpeed * (this speedo's share of the movement).
+                // Speeds worked out from PlayerPosition and CurrentTime go wrong in two cases. PlayerSpeed stays right in both, so this uses it
+                // for the size of the speed, and the position only for this speedo's share of the movement:
+                // 1. Spectating: the position hops between the target's position from the server and the client's delayed copy of it. The hops
+                //    are along the direction of travel. Used when the position keeps disagreeing with PlayerSpeed.
+                // 2. A map that has run for hours: CurrentTime is a 32-bit float, so its steps grow (1 ms from 2h16m, 2 ms from 4h33m) and
+                //    the time between two updates (40 ms) gets inexact. Used after $sp_longTime seconds.
                 // The same block is in math/h.vmt, math/v.vmt, bar/hspeedo_bar_math.vmt and bar/vspeedo_bar_math.vmt.
                 // read position, speed and time
                 "PlayerPosition"
@@ -514,7 +523,7 @@
                         "srcVar2"                       "$0.5"
                         "resultVar"                     "$sp_dist"
                 }
-                // miss = abs(dist / dt - v) > v * tolScale + tolMin
+                // miss = abs(dist / dt - v) > v * (tolScale + t * tolTime) + tolMin
                 "Divide"
                 {
                         "srcVar1"                       "$sp_dist"
@@ -534,8 +543,20 @@
                 }
                 "Multiply"
                 {
-                        "srcVar1"                       "$sp_v"
+                        "srcVar1"                       "$sp_t"
+                        "srcVar2"                       "$sp_tolTime"
+                        "resultVar"                     "$sp_tol"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$sp_tol"
                         "srcVar2"                       "$sp_tolScale"
+                        "resultVar"                     "$sp_tol"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$sp_v"
+                        "srcVar2"                       "$sp_tol"
                         "resultVar"                     "$sp_tol"
                 }
                 "Add"
@@ -590,16 +611,25 @@
                         "greaterVar"                    "$1"
                         "resultVar"                     "$sp_active"
                 }
-                // on a sample, if it moved: ratio += (share of the movement - ratio) * smooth
+                // share of the movement, or the last ratio if it didn't move
                 "Divide"
                 {
                         "srcVar1"                       "$sp_dz"
                         "srcVar2"                       "$sp_dist"
-                        "resultVar"                     "$sp_a"
+                        "resultVar"                     "$sp_share"
                 }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$sp_dist"
+                        "srcVar2"                       "$sp_near"
+                        "lessEqualVar"                  "$sp_ratio"
+                        "greaterVar"                    "$sp_share"
+                        "resultVar"                     "$sp_share"
+                }
+                // on a sample: ratio += (share - ratio) * smooth
                 "Subtract"
                 {
-                        "srcVar1"                       "$sp_a"
+                        "srcVar1"                       "$sp_share"
                         "srcVar2"                       "$sp_ratio"
                         "resultVar"                     "$sp_a"
                 }
@@ -617,14 +647,6 @@
                 }
                 "LessOrEqual"
                 {
-                        "srcVar1"                       "$sp_dist"
-                        "srcVar2"                       "$sp_near"
-                        "lessEqualVar"                  "$sp_ratio"
-                        "greaterVar"                    "$sp_a"
-                        "resultVar"                     "$sp_a"
-                }
-                "LessOrEqual"
-                {
                         "srcVar1"                       "$sp_sample"
                         "srcVar2"                       "$0"
                         "lessEqualVar"                  "$sp_ratio"
@@ -637,6 +659,62 @@
                         "min"                           "0"
                         "max"                           "1"
                         "resultVar"                     "$sp_ratio"
+                }
+                // average speed since the last sample. On a sample: long = average * share, and start a new average
+                "Add"
+                {
+                        "srcVar1"                       "$sp_vSum"
+                        "srcVar2"                       "$sp_v"
+                        "resultVar"                     "$sp_vSum"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$sp_vCount"
+                        "srcVar2"                       "$1"
+                        "resultVar"                     "$sp_vCount"
+                }
+                "Divide"
+                {
+                        "srcVar1"                       "$sp_vSum"
+                        "srcVar2"                       "$sp_vCount"
+                        "resultVar"                     "$sp_a"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$sp_a"
+                        "srcVar2"                       "$sp_share"
+                        "resultVar"                     "$sp_a"
+                }
+                "Clamp"
+                {
+                        "srcVar1"                       "$sp_a"
+                        "min"                           "0"
+                        "max"                           "3500"
+                        "resultVar"                     "$sp_a"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$sp_sample"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$sp_long"
+                        "greaterVar"                    "$sp_a"
+                        "resultVar"                     "$sp_long"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$sp_sample"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$sp_vSum"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$sp_vSum"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$sp_sample"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$sp_vCount"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$sp_vCount"
                 }
                 // on a sample: keep this position and time
                 "LessOrEqual"
@@ -670,6 +748,15 @@
                         "lessEqualVar"                  "$sp_t0"
                         "greaterVar"                    "$sp_t"
                         "resultVar"                     "$sp_t0"
+                }
+                // if(t > longTime){speed = long}
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$sp_t"
+                        "srcVar2"                       "$sp_longTime"
+                        "lessEqualVar"                  "$speed"
+                        "greaterVar"                    "$sp_long"
+                        "resultVar"                     "$speed"
                 }
                 // if(active){speed = v * ratio}
                 "Multiply"
