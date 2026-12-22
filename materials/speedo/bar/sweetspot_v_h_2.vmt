@@ -1,47 +1,7 @@
-// The vertical speedo bar's markers on its side, for Compact Speedo Bars (vspeedo_bar_h's scale)
 #base line_h.vmt
-#base ../const/constantNumbers.vmt
+#base marker_h.vmt
 
 "UnlitGeneric" {
-    //==============================================================
-    // TEXTURE TRANSFORMATION VARIABLES
-    //==============================================================
-    "$speed"		"450"
-    "$speedScaled"  "0"
-	"$speedMax"		"-1"
-	"$speedScale"	"-0.000227272727273"	// 1 / 4400, as vspeedo_bar_h (Compact Speedo Bars)
-
-	"$center"		"[0.5 0.5]"
-	"$scale"		"[1 1]"
-	"$rotate"		"0"
-	"$translate"	"[0.0 0.0]"
-
-    "Proxies" {
-    //==============================================================
-    // TRANSFORM TEXTURE
-    //==============================================================
-        Multiply
-		{
-			srcVar1		"$speed"
-			srcVar2		"$speedScale"
-			resultVar	"$speedScaled"
-		}
-
-		Clamp
-		{
-			min			"$0"
-			max			"$speedMax"
-			srcVar1		"$speedScaled"
-			resultVar	"$translate[0]"
-		}
-
-		TextureTransform
-		{
-			centerVar		"$center"
-			scaleVar		"$scale"
-			rotateVar		"$rotate"
-			translateVar	"$translate"
-			resultVar		"$basetexturetransform"
-		}
-    }
+    "$speed"        "450"
+    "$speedScale"   "-0.000227272727273"	// 1 / 4400, as vspeedo_bar_h (Compact Speedo Bars)
 }
