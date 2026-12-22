@@ -48,7 +48,6 @@
         // ==============================================================
         // HEIGHTO CALCULATION VARIABLES
         // ==============================================================
-        "$tmp"                                  "0.0"
         "$heighto"                              "0.0"
         "$pos"                                  "[ 0 0 0 ]"
         "$top"                                  "0.0"
@@ -113,6 +112,7 @@
         "$h_ok"                                 "0.0"
         "$h_restart"                            "0.0"
         "$h_lastZ0"                             "0.0"
+        "$h_show"                               "0.0"
         "$h_root"                               "0.0"
         "$h_eps"                                "0.009765625"
         "$h_interval"                           "0.03"
@@ -134,6 +134,7 @@
         "$h_peakTolScale"                       "0.02"
         "$h_peakTolMin"                         "15.0"
         "$h_countMax"                           "4.0"
+        "$h_minHeight"                          "40.0"
         // ==============================================================
         // COLOR VARIABLES
         // ==============================================================
@@ -204,7 +205,7 @@
                 // ==============================================================
                 // MARK: HEIGHTO
                 // ==============================================================
-                // Rising: the height of the predicted peak above the last low point. Falling: how far below the peak you are.
+                // The height of the predicted peak above the last low point. Set on the way up, and kept until the next jump or blast.
                 // +10: in the air a crouched player's feet are 10 units further from the centre of the player than PlayerPosition's rise shows.
                 // The peak: z + vz^2 / 2g, the same all the way up. vz = PlayerSpeed * the vertical share of the movement, not distance / time,
                 // because CurrentTime gets inexact on a map that has run for hours, and crouching moves PlayerPosition 10 units in one tick.
@@ -1257,6 +1258,35 @@
                         "srcVar1"                       "$h_v"
                         "resultVar"                     "$h_prevV"
                 }
+                // show = rising, with a peak at least $h_minHeight above the low point, so standing up from a crouch doesn't replace the last jump
+                "Subtract"
+                {
+                        "srcVar1"                       "$top"
+                        "srcVar2"                       "$bottom"
+                        "resultVar"                     "$h_a"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_minHeight"
+                        "lessEqualVar"                  "$0"
+                        "greaterVar"                    "$1"
+                        "resultVar"                     "$h_show"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_show"
+                        "srcVar2"                       "$h_rising"
+                        "resultVar"                     "$h_show"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_count"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$0"
+                        "greaterVar"                    "$h_show"
+                        "resultVar"                     "$h_show"
+                }
                 // Units: Velocity. The speed of the launch or blast: sqrt(2g * (top - base))
                 "Subtract"
                 {
@@ -1392,31 +1422,31 @@
                 }
                 "LessOrEqual"
                 {
-                        "srcVar1"                       "$h_rising"
+                        "srcVar1"                       "$h_show"
                         "srcVar2"                       "$0"
                         "lessEqualVar"                  "$max_speed"
                         "greaterVar"                    "$h_root"
-                        "resultVar"                     "$h_a"
-                }
-                "LessOrEqual"
-                {
-                        "srcVar1"                       "$h_count"
-                        "srcVar2"                       "$0"
-                        "lessEqualVar"                  "$max_speed"
-                        "greaterVar"                    "$h_a"
                         "resultVar"                     "$max_speed"
                 }
-                // display (top - bottom + 10)
+                // Units: Height (top - bottom + 10)
                 "Subtract"
                 {
                         "srcVar1"                       "$top"
                         "srcVar2"                       "$bottom"
-                        "resultVar"                     "$tmp"
+                        "resultVar"                     "$h_a"
                 }
                 "Add"
                 {
-                        "srcVar1"                       "$tmp"
+                        "srcVar1"                       "$h_a"
                         "srcVar2"                       "$10"
+                        "resultVar"                     "$h_a"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_show"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$heighto"
+                        "greaterVar"                    "$h_a"
                         "resultVar"                     "$heighto"
                 }
                 "Clamp"
