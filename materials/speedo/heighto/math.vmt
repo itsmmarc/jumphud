@@ -39,9 +39,8 @@
         "$framerate"                            "30"
         "$fullframe"                            "0"
         "$time"                                 "0"
-        "$oldtime"                              "0"
-        "$interval"                             "0"
-        "$const_interval"                       "0"
+        "$tick"                                 "0.0"
+        "$oldtick"                              "0.0"
         "$update"                               "0"
         // ==============================================================
         // HEIGHTO CALCULATION VARIABLES
@@ -151,56 +150,48 @@
                 // ==============================================================
                 // MARK: UPDATE RATE
                 // ==============================================================
-                // get const_interval
-                // const_interval = 1/framerate
-                "Divide"
-                {
-                        "srcVar1"                       "$1"
-                        "srcVar2"                       "$framerate"
-                        "resultVar"                     "$const_interval"
-                }
-                // Reset oldtime on new map
-                // if(oldtime>time){oldtime=0}
-                "LessOrEqual"
-                {
-                        "srcVar1"                       "$oldtime"
-                        "srcVar2"                       "$time"
-                        "resultVar"                     "$oldtime"
-                        "greaterVar"                    "$0"
-                        "lessEqualVar"                  "$oldtime"
-                }
                 // Get current time
                 "CurrentTime"
                 {
                         "resultVar"                     "$time"
                 }
-                // Calculate current interval
-                // interval = time - oldtime
-                "Subtract"
+                // The left and right digits (and their shadows) are separate materials that each run this, so the update times come from
+                // the game clock, not from when this material last updated: that way they always update on the same frame.
+                // tick = int(time * framerate). if(tick!=oldtick){update=1}
+                "Multiply"
                 {
                         "srcVar1"                       "$time"
-                        "srcVar2"                       "$oldtime"
-                        "resultVar"                     "$interval"
+                        "srcVar2"                       "$framerate"
+                        "resultVar"                     "$tick"
                 }
-                // Sets $update to 1 if it's time to update
-                // if(interval>const_interval){update=1}
+                "Int"
+                {
+                        "srcVar1"                       "$tick"
+                        "resultVar"                     "$tick"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$tick"
+                        "srcVar2"                       "$oldtick"
+                        "resultVar"                     "$temp"
+                }
+                "Abs"
+                {
+                        "srcVar1"                       "$temp"
+                        "resultVar"                     "$temp"
+                }
                 "LessOrEqual"
                 {
-                        "srcVar1"                       "$interval"
-                        "srcVar2"                       "$const_interval"
+                        "srcVar1"                       "$temp"
+                        "srcVar2"                       "$0"
                         "resultVar"                     "$update"
                         "greaterVar"                    "$1"
                         "lessEqualVar"                  "$0"
                 }
-                // Save current time if updating
-                // if(update==1){oldtime=time}
-                "LessOrEqual"
+                "Equals"
                 {
-                        "srcVar1"                       "$update"
-                        "srcVar2"                       "$0"
-                        "resultVar"                     "$oldtime"
-                        "greaterVar"                    "$time"
-                        "lessEqualVar"                  "$oldtime"
+                        "srcVar1"                       "$tick"
+                        "resultVar"                     "$oldtick"
                 }
                 // ==============================================================
                 // MARK: HEIGHTO

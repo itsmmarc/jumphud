@@ -38,9 +38,8 @@
         "$framerate"                            "30"
         "$fullframe"                            "0"
         "$time"                                 "0"
-        "$oldtime"                              "0"
-        "$interval"                             "0"
-        "$const_interval"                       "0"
+        "$tick"                                 "0.0"
+        "$oldtick"                              "0.0"
         "$update"                               "0"
         // ==============================================================
         // SPEEDO CALCULATION VARIABLES
@@ -73,6 +72,9 @@
         "$number"                               "0.0"
         "$sqrt"                                 "0.0"
         "$timer_delay"                          "0.1"
+        "$window"                               "0.0"
+        "$oldwindow"                            "0.0"
+        "$window_end"                           "0.0"
         "$tmp"                                  "0.0"
         "$eps"                                  "0.001953125"
         "$value"                                "0.0"
@@ -100,6 +102,8 @@
         "$sp_t0"                                "0.0"
         "$sp_dt"                                "0.0"
         "$sp_sample"                            "0.0"
+        "$sp_tick"                              "0.0"
+        "$sp_oldTick"                           "0.0"
         "$sp_num"                               "0.0"
         "$sp_dxy"                               "0.0"
         "$sp_dist"                              "0.0"
@@ -131,56 +135,48 @@
                 // ==============================================================
                 // MARK: UPDATE RATE
                 // ==============================================================
-                // get const_interval
-                // const_interval = 1/framerate
-                "Divide"
-                {
-                        "srcVar1"                       "$1"
-                        "srcVar2"                       "$framerate"
-                        "resultVar"                     "$const_interval"
-                }
-                // Reset oldtime on new map
-                // if(oldtime>time){oldtime=0}
-                "LessOrEqual"
-                {
-                        "srcVar1"                       "$oldtime"
-                        "srcVar2"                       "$time"
-                        "resultVar"                     "$oldtime"
-                        "greaterVar"                    "$0"
-                        "lessEqualVar"                  "$oldtime"
-                }
                 // Get current time
                 "CurrentTime"
                 {
                         "resultVar"                     "$time"
                 }
-                // Calculate current interval
-                // interval = time - oldtime
-                "Subtract"
+                // The left and right digits (and their shadows) are separate materials that each run this, so the update times come from
+                // the game clock, not from when this material last updated: that way they always update on the same frame.
+                // tick = int(time * framerate). if(tick!=oldtick){update=1}
+                "Multiply"
                 {
                         "srcVar1"                       "$time"
-                        "srcVar2"                       "$oldtime"
-                        "resultVar"                     "$interval"
+                        "srcVar2"                       "$framerate"
+                        "resultVar"                     "$tick"
                 }
-                // Sets $update to 1 if it's time to update
-                // if(interval>const_interval){update=1}
+                "Int"
+                {
+                        "srcVar1"                       "$tick"
+                        "resultVar"                     "$tick"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$tick"
+                        "srcVar2"                       "$oldtick"
+                        "resultVar"                     "$temp"
+                }
+                "Abs"
+                {
+                        "srcVar1"                       "$temp"
+                        "resultVar"                     "$temp"
+                }
                 "LessOrEqual"
                 {
-                        "srcVar1"                       "$interval"
-                        "srcVar2"                       "$const_interval"
+                        "srcVar1"                       "$temp"
+                        "srcVar2"                       "$0"
                         "resultVar"                     "$update"
                         "greaterVar"                    "$1"
                         "lessEqualVar"                  "$0"
                 }
-                // Save current time if updating
-                // if(update==1){oldtime=time}
-                "LessOrEqual"
+                "Equals"
                 {
-                        "srcVar1"                       "$update"
-                        "srcVar2"                       "$0"
-                        "resultVar"                     "$oldtime"
-                        "greaterVar"                    "$time"
-                        "lessEqualVar"                  "$oldtime"
+                        "srcVar1"                       "$tick"
+                        "resultVar"                     "$oldtick"
                 }
                 // ==============================================================
                 // MARK: HORIZONTAL SPEED
@@ -463,41 +459,77 @@
                         "greaterVar"                    "$speedo_value"
                         "resultVar"                     "$speedo"
                 }
-                // if (timer >= 0.01):
+                // a new window every timer_delay seconds of the game clock, so both digit materials start theirs on the same frame
+                // window = int(time / timer_delay). if (window != oldwindow):
+                "Divide"
+                {
+                        "srcVar1"                       "$time"
+                        "srcVar2"                       "$timer_delay"
+                        "resultVar"                     "$window"
+                }
+                "Int"
+                {
+                        "srcVar1"                       "$window"
+                        "resultVar"                     "$window"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$window"
+                        "srcVar2"                       "$oldwindow"
+                        "resultVar"                     "$tmp"
+                }
+                "Abs"
+                {
+                        "srcVar1"                       "$tmp"
+                        "resultVar"                     "$tmp"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$tmp"
+                        "srcVar2"                       "$0"
+                        "resultVar"                     "$window_end"
+                        "greaterVar"                    "$1"
+                        "lessEqualVar"                  "$0"
+                }
+                "Equals"
+                {
+                        "srcVar1"                       "$window"
+                        "resultVar"                     "$oldwindow"
+                }
                 // prev_timer = timer
                 "LessOrEqual"
                 {
-                        "srcVar1"                       "$timer_delay"
-                        "srcVar2"                       "$timer"
-                        "lessEqualVar"                  "$timer"
-                        "greaterVar"                    "$prev_timer"
+                        "srcVar1"                       "$window_end"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$prev_timer"
+                        "greaterVar"                    "$timer"
                         "resultVar"                     "$prev_timer"
                 }
                 // prev_total_dist = total_dist
                 "LessOrEqual"
                 {
-                        "srcVar1"                       "$timer_delay"
-                        "srcVar2"                       "$timer"
-                        "lessEqualVar"                  "$total_dist"
-                        "greaterVar"                    "$prev_total_dist"
+                        "srcVar1"                       "$window_end"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$prev_total_dist"
+                        "greaterVar"                    "$total_dist"
                         "resultVar"                     "$prev_total_dist"
                 }
                 // total_dist = 0.0
                 "LessOrEqual"
                 {
-                        "srcVar1"                       "$timer_delay"
-                        "srcVar2"                       "$timer"
-                        "lessEqualVar"                  "$0"
-                        "greaterVar"                    "$total_dist"
+                        "srcVar1"                       "$window_end"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$total_dist"
+                        "greaterVar"                    "$0"
                         "resultVar"                     "$total_dist"
                 }
                 // timer = 0.0
                 "LessOrEqual"
                 {
-                        "srcVar1"                       "$timer_delay"
-                        "srcVar2"                       "$timer"
-                        "lessEqualVar"                  "$0"
-                        "greaterVar"                    "$timer"
+                        "srcVar1"                       "$window_end"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$timer"
+                        "greaterVar"                    "$0"
                         "resultVar"                     "$timer"
                 }
                 // if (dz <= 0.0009):
@@ -577,20 +609,47 @@
                         "greaterVar"                    "$0"
                         "resultVar"                     "$sp_t0"
                 }
-                // sample = (t - t0 > interval)
+                // dt = t - t0. sample = the first frame of each interval of the game clock, so the left and right digits sample together
                 "Subtract"
                 {
                         "srcVar1"                       "$time"
                         "srcVar2"                       "$sp_t0"
                         "resultVar"                     "$sp_dt"
                 }
+                "Divide"
+                {
+                        "srcVar1"                       "$time"
+                        "srcVar2"                       "$sp_interval"
+                        "resultVar"                     "$sp_tick"
+                }
+                "Int"
+                {
+                        "srcVar1"                       "$sp_tick"
+                        "resultVar"                     "$sp_tick"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$sp_tick"
+                        "srcVar2"                       "$sp_oldTick"
+                        "resultVar"                     "$sp_a"
+                }
+                "Abs"
+                {
+                        "srcVar1"                       "$sp_a"
+                        "resultVar"                     "$sp_a"
+                }
                 "LessOrEqual"
                 {
-                        "srcVar1"                       "$sp_dt"
-                        "srcVar2"                       "$sp_interval"
-                        "lessEqualVar"                  "$0"
-                        "greaterVar"                    "$1"
+                        "srcVar1"                       "$sp_a"
+                        "srcVar2"                       "$0"
                         "resultVar"                     "$sp_sample"
+                        "greaterVar"                    "$1"
+                        "lessEqualVar"                  "$0"
+                }
+                "Equals"
+                {
+                        "srcVar1"                       "$sp_tick"
+                        "resultVar"                     "$sp_oldTick"
                 }
                 // movement since the last sample
                 "Subtract"

@@ -40,7 +40,8 @@
         "$time"                                 "0"
         "$oldtime"                              "0"
         "$interval"                             "0"
-        "$const_interval"                       "0"
+        "$tick"                                 "0.0"
+        "$oldtick"                              "0.0"
         "$update"                               "0"
         // ==============================================================
         // SPEEDO CALCULATION VARIABLES
@@ -77,6 +78,8 @@
         "$sp_t0"                                "0.0"
         "$sp_dt"                                "0.0"
         "$sp_sample"                            "0.0"
+        "$sp_tick"                              "0.0"
+        "$sp_oldTick"                           "0.0"
         "$sp_num"                               "0.0"
         "$sp_dist"                              "0.0"
         "$sp_raw"                               "0.0"
@@ -107,13 +110,48 @@
                 // ==============================================================
                 // MARK: UPDATE RATE
                 // ==============================================================
-                // get const_interval
-                // const_interval = 1/framerate
-                "Divide"
+                // Get current time
+                "CurrentTime"
                 {
-                        "srcVar1"                       "$1"
+                        "resultVar"                     "$time"
+                }
+                // The left and right digits (and their shadows) are separate materials that each run this, so the update times come from
+                // the game clock, not from when this material last updated: that way they always update on the same frame.
+                // tick = int(time * framerate). if(tick!=oldtick){update=1}
+                "Multiply"
+                {
+                        "srcVar1"                       "$time"
                         "srcVar2"                       "$framerate"
-                        "resultVar"                     "$const_interval"
+                        "resultVar"                     "$tick"
+                }
+                "Int"
+                {
+                        "srcVar1"                       "$tick"
+                        "resultVar"                     "$tick"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$tick"
+                        "srcVar2"                       "$oldtick"
+                        "resultVar"                     "$temp"
+                }
+                "Abs"
+                {
+                        "srcVar1"                       "$temp"
+                        "resultVar"                     "$temp"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$temp"
+                        "srcVar2"                       "$0"
+                        "resultVar"                     "$update"
+                        "greaterVar"                    "$1"
+                        "lessEqualVar"                  "$0"
+                }
+                "Equals"
+                {
+                        "srcVar1"                       "$tick"
+                        "resultVar"                     "$oldtick"
                 }
                 // Reset oldtime on new map
                 // if(oldtime>time){oldtime=0}
@@ -125,28 +163,13 @@
                         "greaterVar"                    "$0"
                         "lessEqualVar"                  "$oldtime"
                 }
-                // Get current time
-                "CurrentTime"
-                {
-                        "resultVar"                     "$time"
-                }
-                // Calculate current interval
+                // Time since the last update
                 // interval = time - oldtime
                 "Subtract"
                 {
                         "srcVar1"                       "$time"
                         "srcVar2"                       "$oldtime"
                         "resultVar"                     "$interval"
-                }
-                // Sets $update to 1 if it's time to update
-                // if(interval>const_interval){update=1}
-                "LessOrEqual"
-                {
-                        "srcVar1"                       "$interval"
-                        "srcVar2"                       "$const_interval"
-                        "resultVar"                     "$update"
-                        "greaterVar"                    "$1"
-                        "lessEqualVar"                  "$0"
                 }
                 // Save current time if updating
                 // if(update==1){oldtime=time}
@@ -259,20 +282,47 @@
                         "greaterVar"                    "$0"
                         "resultVar"                     "$sp_t0"
                 }
-                // sample = (t - t0 > interval)
+                // dt = t - t0. sample = the first frame of each interval of the game clock, so the left and right digits sample together
                 "Subtract"
                 {
                         "srcVar1"                       "$time"
                         "srcVar2"                       "$sp_t0"
                         "resultVar"                     "$sp_dt"
                 }
+                "Divide"
+                {
+                        "srcVar1"                       "$time"
+                        "srcVar2"                       "$sp_interval"
+                        "resultVar"                     "$sp_tick"
+                }
+                "Int"
+                {
+                        "srcVar1"                       "$sp_tick"
+                        "resultVar"                     "$sp_tick"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$sp_tick"
+                        "srcVar2"                       "$sp_oldTick"
+                        "resultVar"                     "$sp_a"
+                }
+                "Abs"
+                {
+                        "srcVar1"                       "$sp_a"
+                        "resultVar"                     "$sp_a"
+                }
                 "LessOrEqual"
                 {
-                        "srcVar1"                       "$sp_dt"
-                        "srcVar2"                       "$sp_interval"
-                        "lessEqualVar"                  "$0"
-                        "greaterVar"                    "$1"
+                        "srcVar1"                       "$sp_a"
+                        "srcVar2"                       "$0"
                         "resultVar"                     "$sp_sample"
+                        "greaterVar"                    "$1"
+                        "lessEqualVar"                  "$0"
+                }
+                "Equals"
+                {
+                        "srcVar1"                       "$sp_tick"
+                        "resultVar"                     "$sp_oldTick"
                 }
                 // movement since the last sample
                 "Subtract"
