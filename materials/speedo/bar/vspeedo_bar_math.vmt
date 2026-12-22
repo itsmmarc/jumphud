@@ -14,19 +14,20 @@
         "$left_factor3"                         "0"
         "$lt"                                   "9999"
         "$gt"                                   "-1"
-        "$const_interval"                       "0.03"	// update interval
+        "$const_interval"                       "0.03"	// time between the positions the speed is measured from
         "$value"                                "0"
         "$value_digit"                          "0"
         "$time"                                 "0.0"
         "$interval"                             "0.0"
         "$update"                               "0"
         "$oldtime"                              "0.0"
+        "$prevtime"                             "0.0"
+        "$prevposz"                             "0.0"
+        "$sp_frame"                             "0.0"
         "$pos"                                  "[0.0 0.0 0.0]"
         "$posz"                                 "0.0"
         "$dz"                                   "0.0"
         "$oldposz"                              "0.0"
-        "$vd"                                   "0.0"
-        "$vspeed"                               "0.0"
         // ==============================================================
         // TEXTURE TRANSFORMATION VARIABLES
         // ==============================================================
@@ -66,6 +67,8 @@
         "$sp_t0"                                "0.0"
         "$sp_dt"                                "0.0"
         "$sp_sample"                            "0.0"
+        "$sp_tick"                              "0.0"
+        "$sp_oldTick"                           "0.0"
         "$sp_num"                               "0.0"
         "$sp_dist"                              "0.0"
         "$sp_raw"                               "0.0"
@@ -88,7 +91,9 @@
         "$sp_limit"                             "2.5"
         "$sp_limitOn"                           "2.5"
         "$sp_limitOff"                          "0.5"
-        "$sp_smooth"                            "0.25"
+        "$sp_glide"                             "0.0"
+        "$sp_specRate"                          "7.2"	// spectating: lower is steadier but lags more. The same smoothing as $sp_smooth in math/h.vmt
+        "$sp_glideRate"                         "30.0"	// long maps: about 1/30 s behind
         "$sp_tolTime"                           "0.000005"
         "$sp_longTime"                          "8192.0"	// 2h16m, CurrentTime steps of 1 ms
         "Proxies"
@@ -96,44 +101,39 @@
                 // ==============================================================
                 // VERTICAL SPEED
                 // ==============================================================
-                // Reset oldtime on new map
-                "LessOrEqual"
+                "Equals"
                 {
-                        "lessEqualVar"                  "$oldtime"
-                        "greaterVar"                    "$0"
-                        "srcVar1"                       "$oldtime"
-                        "srcVar2"                       "$time"
-                        "resultVar"                     "$oldtime"
+                        "srcVar1"                       "$time"
+                        "resultVar"                     "$sp_frame"
                 }
                 // Get current time
                 "CurrentTime"
                 {
                         "resultVar"                     "$time"
                 }
-                // Calculate current interval
+                // Time since the last frame, for the glide in SPEED CORRECTION
                 "Subtract"
                 {
                         "srcVar1"                       "$time"
-                        "srcVar2"                       "$oldtime"
-                        "resultVar"                     "$interval"
+                        "srcVar2"                       "$sp_frame"
+                        "resultVar"                     "$sp_frame"
                 }
-                // Sets $update to 1 if it's time to update
+                // Reset the stored times on new map
                 "LessOrEqual"
                 {
-                        "lessEqualVar"                  "$0"
-                        "greaterVar"                    "$1"
-                        "srcVar1"                       "$interval"
-                        "srcVar2"                       "$const_interval"
-                        "resultVar"                     "$update"
-                }
-                // Save current time if updating
-                "LessOrEqual"
-                {
+                        "srcVar1"                       "$oldtime"
+                        "srcVar2"                       "$time"
                         "lessEqualVar"                  "$oldtime"
-                        "greaterVar"                    "$time"
-                        "srcVar1"                       "$update"
-                        "srcVar2"                       "$0"
+                        "greaterVar"                    "$0"
                         "resultVar"                     "$oldtime"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$prevtime"
+                        "srcVar2"                       "$time"
+                        "lessEqualVar"                  "$prevtime"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$prevtime"
                 }
                 // Get player's position
                 "PlayerPosition"
@@ -148,49 +148,78 @@
                         "max"                           "$pos[2]"
                         "resultVar"                     "$posz"
                 }
-                // Calculate displacement
+                // The bar moves every frame, but one frame is too short to measure a speed over without flicker. So keep the last two positions,
+                // const_interval apart, and measure from the older one: always over 1 to 2 intervals.
+                // if(time - oldtime > const_interval){prev = old; old = current}
+                "Subtract"
+                {
+                        "srcVar1"                       "$time"
+                        "srcVar2"                       "$oldtime"
+                        "resultVar"                     "$interval"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$interval"
+                        "srcVar2"                       "$const_interval"
+                        "lessEqualVar"                  "$0"
+                        "greaterVar"                    "$1"
+                        "resultVar"                     "$update"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$update"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$prevtime"
+                        "greaterVar"                    "$oldtime"
+                        "resultVar"                     "$prevtime"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$update"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$prevposz"
+                        "greaterVar"                    "$oldposz"
+                        "resultVar"                     "$prevposz"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$update"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$oldtime"
+                        "greaterVar"                    "$time"
+                        "resultVar"                     "$oldtime"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$update"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$oldposz"
+                        "greaterVar"                    "$posz"
+                        "resultVar"                     "$oldposz"
+                }
+                // Calculate vertical speed
+                // value = abs(posz - prevposz) / (time - prevtime)
                 "Subtract"
                 {
                         "srcVar1"                       "$posz"
-                        "srcVar2"                       "$oldposz"
+                        "srcVar2"                       "$prevposz"
                         "resultVar"                     "$dz"
                 }
-                // Store current position if updating
-                // Save current time if updating
-                "LessOrEqual"
-                {
-                        "lessEqualVar"                  "$oldposz"
-                        "greaterVar"                    "$posz"
-                        "srcVar1"                       "$update"
-                        "srcVar2"                       "$0"
-                        "resultVar"                     "$oldposz"
-                }
-                // Set vertical displacement
-                "Equals"
-                {
-                        "srcVar1"                       "$dz"
-                        "resultVar"                     "$vd"
-                }
-                // Get absolute value
                 "Abs"
                 {
-                        "srcVar1"                       "$vd"
-                        "resultVar"                     "$vd"
+                        "srcVar1"                       "$dz"
+                        "resultVar"                     "$dz"
                 }
-                // Calculate horizontal speed
+                "Subtract"
+                {
+                        "srcVar1"                       "$time"
+                        "srcVar2"                       "$prevtime"
+                        "resultVar"                     "$interval"
+                }
                 "Divide"
                 {
-                        "srcVar1"                       "$vd"
+                        "srcVar1"                       "$dz"
                         "srcVar2"                       "$interval"
-                        "resultVar"                     "$vspeed"
-                }
-                // Change display value if updating
-                "LessOrEqual"
-                {
-                        "lessEqualVar"                  "$value"
-                        "greaterVar"                    "$vspeed"
-                        "srcVar1"                       "$update"
-                        "srcVar2"                       "$0"
                         "resultVar"                     "$value"
                 }
                 // clamp speed
@@ -242,20 +271,47 @@
                         "greaterVar"                    "$0"
                         "resultVar"                     "$sp_t0"
                 }
-                // sample = (t - t0 > interval)
+                // dt = t - t0. sample = the first frame of each interval of the game clock, so the left and right digits sample together
                 "Subtract"
                 {
                         "srcVar1"                       "$time"
                         "srcVar2"                       "$sp_t0"
                         "resultVar"                     "$sp_dt"
                 }
+                "Divide"
+                {
+                        "srcVar1"                       "$time"
+                        "srcVar2"                       "$sp_interval"
+                        "resultVar"                     "$sp_tick"
+                }
+                "Int"
+                {
+                        "srcVar1"                       "$sp_tick"
+                        "resultVar"                     "$sp_tick"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$sp_tick"
+                        "srcVar2"                       "$sp_oldTick"
+                        "resultVar"                     "$sp_a"
+                }
+                "Abs"
+                {
+                        "srcVar1"                       "$sp_a"
+                        "resultVar"                     "$sp_a"
+                }
                 "LessOrEqual"
                 {
-                        "srcVar1"                       "$sp_dt"
-                        "srcVar2"                       "$sp_interval"
-                        "lessEqualVar"                  "$0"
-                        "greaterVar"                    "$1"
+                        "srcVar1"                       "$sp_a"
+                        "srcVar2"                       "$0"
                         "resultVar"                     "$sp_sample"
+                        "greaterVar"                    "$1"
+                        "lessEqualVar"                  "$0"
+                }
+                "Equals"
+                {
+                        "srcVar1"                       "$sp_tick"
+                        "resultVar"                     "$sp_oldTick"
                 }
                 // movement since the last sample
                 "Subtract"
@@ -555,7 +611,21 @@
                         "greaterVar"                    "$0"
                         "resultVar"                     "$sp_vCount"
                 }
-                // on a sample: spec += (long - spec) * smooth
+                // Unlike the digits, the bars glide to each new sample, so they move every frame: x += (long - x) * rate * frame time
+                // spectating
+                "Multiply"
+                {
+                        "srcVar1"                       "$sp_frame"
+                        "srcVar2"                       "$sp_specRate"
+                        "resultVar"                     "$sp_b"
+                }
+                "Clamp"
+                {
+                        "srcVar1"                       "$sp_b"
+                        "min"                           "0"
+                        "max"                           "1"
+                        "resultVar"                     "$sp_b"
+                }
                 "Subtract"
                 {
                         "srcVar1"                       "$sp_long"
@@ -565,22 +635,46 @@
                 "Multiply"
                 {
                         "srcVar1"                       "$sp_a"
-                        "srcVar2"                       "$sp_smooth"
+                        "srcVar2"                       "$sp_b"
                         "resultVar"                     "$sp_a"
                 }
                 "Add"
                 {
                         "srcVar1"                       "$sp_spec"
                         "srcVar2"                       "$sp_a"
+                        "resultVar"                     "$sp_spec"
+                }
+                // a map that has run for hours
+                "Multiply"
+                {
+                        "srcVar1"                       "$sp_frame"
+                        "srcVar2"                       "$sp_glideRate"
+                        "resultVar"                     "$sp_b"
+                }
+                "Clamp"
+                {
+                        "srcVar1"                       "$sp_b"
+                        "min"                           "0"
+                        "max"                           "1"
+                        "resultVar"                     "$sp_b"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$sp_long"
+                        "srcVar2"                       "$sp_glide"
                         "resultVar"                     "$sp_a"
                 }
-                "LessOrEqual"
+                "Multiply"
                 {
-                        "srcVar1"                       "$sp_sample"
-                        "srcVar2"                       "$0"
-                        "lessEqualVar"                  "$sp_spec"
-                        "greaterVar"                    "$sp_a"
-                        "resultVar"                     "$sp_spec"
+                        "srcVar1"                       "$sp_a"
+                        "srcVar2"                       "$sp_b"
+                        "resultVar"                     "$sp_a"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$sp_glide"
+                        "srcVar2"                       "$sp_a"
+                        "resultVar"                     "$sp_glide"
                 }
                 // on a sample: keep this position and time
                 "LessOrEqual"
@@ -615,13 +709,13 @@
                         "greaterVar"                    "$time"
                         "resultVar"                     "$sp_t0"
                 }
-                // if(t > longTime){speed = long}
+                // if(t > longTime){speed = glide}
                 "LessOrEqual"
                 {
                         "srcVar1"                       "$time"
                         "srcVar2"                       "$sp_longTime"
                         "lessEqualVar"                  "$speed"
-                        "greaterVar"                    "$sp_long"
+                        "greaterVar"                    "$sp_glide"
                         "resultVar"                     "$speed"
                 }
                 // if(active){speed = spec}
