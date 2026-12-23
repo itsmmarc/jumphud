@@ -20,7 +20,7 @@
     }
     "CHealthAccountPanel"
     {
-        "xpos"                  "c-118"    // heal numbers: above health, right of the killstreak
+        "xpos"                  "c-124"    // heal numbers: above health, right of the killstreak
         "ypos"                  "c66"
     }
 }
