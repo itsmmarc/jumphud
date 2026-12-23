@@ -80,6 +80,42 @@
             "FGColor"                       "Main_Shadow_Transparent"
             "Pin_To_Sibling"                "NumPipesLabel"
         }
+        // only shown by custom/rayslike/pipes.res
+        "PipesIcon"
+        {
+            "ControlName"                    "CExLabel"
+            "FieldName"                      "PipesIcon"
+            "XPos"                           "c118"
+            "YPos"                           "c19"
+            "ZPos"                           "2"
+            "Wide"                           "15"
+            "Tall"                           "15"
+            "Visible"                        "0"
+            "Enabled"                        "1"
+            "ProportionalToParent"           "1"
+            "LabelText"                      "d"
+            "TextAlignment"                  "east"
+            "Font"                           "Symbols14"
+            "FGColor"                        "Button_Panel_Heading"
+        }
+        "PipesIconShadow"
+        {
+            "ControlName"                    "CExLabel"
+            "FieldName"                      "PipesIconShadow"
+            "XPos"                           "-1"
+            "YPos"                           "-1"
+            "ZPos"                           "1"
+            "Wide"                           "15"
+            "Tall"                           "15"
+            "Visible"                        "0"
+            "Enabled"                        "1"
+            "ProportionalToParent"           "1"
+            "LabelText"                      "d"
+            "TextAlignment"                  "east"
+            "Font"                           "Symbols14_Shadow"
+            "FGColor"                        "Main_Shadow_Transparent"
+            "Pin_To_Sibling"                 "PipesIcon"
+        }
         "PipeIcon"
         {
             "ControlName"           "CTFImagePanel"

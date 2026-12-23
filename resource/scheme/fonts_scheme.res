@@ -28,12 +28,34 @@
                 "antialias"         "1"
             }
         }
-        "Ingame_Large_Shadow"	// copy of Ingame_Large for shadow labels, made by tools/shadow_fonts.py
+        "Ingame_Large_Shadow"    // copy of Ingame_Large for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
                 "name"              "Coolvetica Italic"
                 "tall"              "32"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Ingame_Huge"	// Health, ammo, etc in the new casual layout: 56/32 of Ingame_Large
+        {
+            "1"
+            {
+                "name"              "Coolvetica Italic"
+                "tall"              "56"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Ingame_Huge_Shadow"    // copy of Ingame_Huge for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "Coolvetica Italic"
+                "tall"              "56"
                 "weight"            "400"
                 "additive"          "0"
                 "antialias"         "1"
@@ -50,7 +72,7 @@
                 "antialias"         "1"
             }
         }
-        "Ingame_Medium_Shadow"	// copy of Ingame_Medium for shadow labels, made by tools/shadow_fonts.py
+        "Ingame_Medium_Shadow"    // copy of Ingame_Medium for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -138,7 +160,7 @@
                 "antialias"         "1"
             }
         }
-        "Score_Small_Shadow"	// copy of Score_Small for shadow labels, made by tools/shadow_fonts.py
+        "Score_Small_Shadow"    // copy of Score_Small for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -156,7 +178,7 @@
                 "antialias"         "1"
             }
         }
-        "Score_Medium_Shadow"	// copy of Score_Medium for shadow labels, made by tools/shadow_fonts.py
+        "Score_Medium_Shadow"    // copy of Score_Medium for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -174,7 +196,7 @@
                 "antialias"         "1"
             }
         }
-        "Score_Large_Shadow"	// copy of Score_Large for shadow labels, made by tools/shadow_fonts.py
+        "Score_Large_Shadow"    // copy of Score_Large for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -192,7 +214,7 @@
                 "antialias"         "1"
             }
         }
-        "Score_ExtraLarge_Shadow"	// copy of Score_ExtraLarge for shadow labels, made by tools/shadow_fonts.py
+        "Score_ExtraLarge_Shadow"    // copy of Score_ExtraLarge for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -245,7 +267,7 @@
                 "antialias"         "1"
             }
         }
-        "TeamName_Shadow"	// copy of TeamName for shadow labels, made by tools/shadow_fonts.py
+        "TeamName_Shadow"    // copy of TeamName for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -393,7 +415,7 @@
                 "antialias"         "1"
             }
         }
-        "m0refont12_Shadow"	// copy of m0refont12 for shadow labels, made by tools/shadow_fonts.py
+        "m0refont12_Shadow"    // copy of m0refont12 for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -421,7 +443,7 @@
                 "antialias"         "1"
             }
         }
-        "m0refont14_Shadow"	// copy of m0refont14 for shadow labels, made by tools/shadow_fonts.py
+        "m0refont14_Shadow"    // copy of m0refont14 for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -449,7 +471,7 @@
                 "antialias"         "1"
             }
         }
-        "m0refont16_Shadow"	// copy of m0refont16 for shadow labels, made by tools/shadow_fonts.py
+        "m0refont16_Shadow"    // copy of m0refont16 for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -477,7 +499,7 @@
                 "antialias"         "1"
             }
         }
-        "m0refont18_Shadow"	// copy of m0refont18 for shadow labels, made by tools/shadow_fonts.py
+        "m0refont18_Shadow"    // copy of m0refont18 for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -534,7 +556,7 @@
                 "antialias"         "1"
             }
         }
-        "m0refont24_Shadow"	// copy of m0refont24 for shadow labels, made by tools/shadow_fonts.py
+        "m0refont24_Shadow"    // copy of m0refont24 for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -644,7 +666,7 @@
                 "antialias"         "1"
             }
         }
-        "Uber_Spec_10_Shadow"	// copy of Uber_Spec_10 for shadow labels, made by tools/shadow_fonts.py
+        "Uber_Spec_10_Shadow"    // copy of Uber_Spec_10 for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -694,7 +716,7 @@
                 "antialias"         "1"
             }
         }
-        "Symbols14_Shadow"	// copy of Symbols14 for shadow labels, made by tools/shadow_fonts.py
+        "Symbols14_Shadow"    // copy of Symbols14 for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -714,7 +736,7 @@
                 "antialias"         "1"
             }
         }
-        "Symbols16_Shadow"	// copy of Symbols16 for shadow labels, made by tools/shadow_fonts.py
+        "Symbols16_Shadow"    // copy of Symbols16 for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -744,7 +766,7 @@
                 "antialias"         "1"
             }
         }
-        "Symbols20_Shadow"	// copy of Symbols20 for shadow labels, made by tools/shadow_fonts.py
+        "Symbols20_Shadow"    // copy of Symbols20 for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -764,7 +786,7 @@
                 "antialias"         "1"
             }
         }
-        "Symbols24_Shadow"	// copy of Symbols24 for shadow labels, made by tools/shadow_fonts.py
+        "Symbols24_Shadow"    // copy of Symbols24 for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -794,7 +816,7 @@
                 "antialias"         "1"
             }
         }
-        "Symbols28_Shadow"	// copy of Symbols28 for shadow labels, made by tools/shadow_fonts.py
+        "Symbols28_Shadow"    // copy of Symbols28 for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -836,7 +858,7 @@
                 "antialias"         "1"
             }
         }
-        "ClassSymbols24_Shadow"	// copy of ClassSymbols24 for shadow labels, made by tools/shadow_fonts.py
+        "ClassSymbols24_Shadow"    // copy of ClassSymbols24 for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -896,7 +918,7 @@
                 "antialias"         "1"
             }
         }
-        "ClassSymbols120_Shadow"	// copy of ClassSymbols120 for shadow labels, made by tools/shadow_fonts.py
+        "ClassSymbols120_Shadow"    // copy of ClassSymbols120 for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -959,7 +981,7 @@
                 "antialias"         "1"
             }
         }
-        "HypnotizeIcons80_Shadow"	// copy of HypnotizeIcons80 for shadow labels, made by tools/shadow_fonts.py
+        "HypnotizeIcons80_Shadow"    // copy of HypnotizeIcons80 for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -1288,7 +1310,7 @@
                 "antialias"         "1"
             }
         }
-        "HudFontMediumBigBold_Shadow"	// copy of HudFontMediumBigBold for shadow labels, made by tools/shadow_fonts.py
+        "HudFontMediumBigBold_Shadow"    // copy of HudFontMediumBigBold for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -1352,7 +1374,7 @@
                 "antialias"         "1"
             }
         }
-        "HudFontMediumSmallBold_Shadow"	// copy of HudFontMediumSmallBold for shadow labels, made by tools/shadow_fonts.py
+        "HudFontMediumSmallBold_Shadow"    // copy of HudFontMediumSmallBold for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -1464,7 +1486,7 @@
                 "antialias"         "1"
             }
         }
-        "HudFontSmallestBold_Shadow"	// copy of HudFontSmallestBold for shadow labels, made by tools/shadow_fonts.py
+        "HudFontSmallestBold_Shadow"    // copy of HudFontSmallestBold for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -2640,7 +2662,7 @@
                 "antialias"         "1"
             }
         }
-        "MatchSummaryStatsAndMedals_Shadow"	// copy of MatchSummaryStatsAndMedals for shadow labels, made by tools/shadow_fonts.py
+        "MatchSummaryStatsAndMedals_Shadow"    // copy of MatchSummaryStatsAndMedals for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -2716,7 +2738,7 @@
                 // "dropshadow"								"1"
             }
         }
-        "TargetID_Shadow"	// copy of TargetID for shadow labels, made by tools/shadow_fonts.py
+        "TargetID_Shadow"    // copy of TargetID for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -2736,7 +2758,7 @@
                 // "dropshadow"								"1"
             }
         }
-        "TargetID_Small_Shadow"	// copy of TargetID_Small for shadow labels, made by tools/shadow_fonts.py
+        "TargetID_Small_Shadow"    // copy of TargetID_Small for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -2756,7 +2778,7 @@
                 // "dropshadow"								"1"
             }
         }
-        "TargetID_Medium_Shadow"	// copy of TargetID_Medium for shadow labels, made by tools/shadow_fonts.py
+        "TargetID_Medium_Shadow"    // copy of TargetID_Medium for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {

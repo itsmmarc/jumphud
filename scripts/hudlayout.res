@@ -6,7 +6,7 @@
 // =========================================================
 // CASUAL MAIN MENU
 // =========================================================
-// casual buttons, dashboard and hidden hotbar, so the logo toggle only needs hud_reloadscheme. Before the menus below so
+// casual buttons, dashboard and the hotbar with only its HUD speedo keys, so the logo toggle only needs hud_reloadscheme. Before the menus below so
 // it beats mainmenu_hotbar.res (as in mainmenuoverride.res); mainmenuoverride_jump.res, the jump fallback, is under JUMP/CASUAL
 "#base"         "../../../cfg/jumphud/jh_mmoverride_casual.txt"
 // =========================================================

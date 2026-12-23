@@ -30,6 +30,7 @@ Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte
 | tempusSpeedoBg | toggle | `jh_tempusspeedobg_{on\|off}` | `jh_tempusspeedobg.txt` | |
 | chatPosition | Top, Bottom | `jh_chat_position_{top\|bot}` | `jh_chat_position.txt` | |
 | teamStyle | Large, Small | `jh_teamstatus_{large\|small}` | `jh_teamstatus.txt` | |
+| newCasualLayout | toggle | `jh_rayslike_{on\|off}` | `jh_rl_<part>.txt` (12) | Beta, off by default; planned as the default later. Files in `resource/ui/custom/rayslike/`, one per part, read only in Casual Mode (`<file>_casual.res` #bases the log above `<file>_casual_base.res`, the current layout). Needs a restart only after updating (the `Ingame_Huge` fonts). |
 | scoreboardStyle | Simple, Detailed | `jh_scoreboard_detailed_{off\|on}` | `jh_scoreboard_detailed.txt` | |
 | scoreboardMouse | toggle | Cvar `tf_scoreboard_mouse_mode` | | |
 | scoreboardPing | toggle | Cvar `tf_scoreboard_ping_as_text` | | |

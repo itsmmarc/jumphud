@@ -31,6 +31,32 @@
                 "antialias"         "1"
             }
         }
+        "Ingame_Huge"	// Health, ammo, etc in the new casual layout: 56/32 of Ingame_Large
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
+                "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
+                "tall"              "56"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Ingame_Huge_Shadow"    // copy of Ingame_Huge for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
+                "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
+                "tall"              "56"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
         "Ingame_Medium"	// Metal, stickies out, etc
         {
             "1"

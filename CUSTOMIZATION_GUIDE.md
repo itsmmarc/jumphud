@@ -23,7 +23,7 @@ For binds and config files, see the [config guide](CONFIG_GUIDE.md).
 
 ## Jump Mode and Casual Mode
 
-Click the JumpHUD logo at the top of the menu to switch to Casual Mode. Click the TF2 logo to switch back to Jump Mode. Switching to Casual Mode turns off the HUD speedos and input display, and hides the hotbar.
+Click the JumpHUD logo at the top of the menu to switch to Casual Mode. Click the TF2 logo to switch back to Jump Mode. Switching to Casual Mode turns off the HUD speedos and input display. The hotbar then only has the HUD speedo buttons, so you can turn them back on.
 
 Each mode has its own config files. See the [config guide](CONFIG_GUIDE.md).
 
@@ -123,6 +123,7 @@ The input display and pipe timer only work with the HUD's binds (see [Binds](#bi
 
 | Option                         | Choices                 | Default |
 | ------------------------------ | ----------------------- | ------- |
+| BETA: New casual HUD layout    | On, off                 | Off     |
 | Scoreboard > Style             | Simple, Detailed        | Simple  |
 | Scoreboard > Allow Mouse Input | On, off (TF2 setting)   |         |
 | Scoreboard > Show Ping As Text | On, off (TF2 setting)   |         |

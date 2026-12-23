@@ -20,7 +20,7 @@ import sys
 
 FONTS = """
 ClassSymbols24 ClassSymbols120 HudFontMediumBigBold HudFontMediumSmallBold HudFontSmallestBold HypnotizeIcons80
-Ingame_Large Ingame_Medium m0refont12 m0refont14 m0refont16 m0refont18 m0refont24 MatchSummaryStatsAndMedals
+Ingame_Huge Ingame_Large Ingame_Medium m0refont12 m0refont14 m0refont16 m0refont18 m0refont24 MatchSummaryStatsAndMedals
 Score_ExtraLarge Score_Large Score_Medium Score_Small Symbols14 Symbols16 Symbols20 Symbols24 Symbols28 TargetID TargetID_Medium TargetID_Small
 TeamName Uber_Spec_10
 """.split()

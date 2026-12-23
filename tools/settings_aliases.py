@@ -109,6 +109,7 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "tempusSpeedoBg": toggle("jh_tempusspeedobg_on", "jh_tempusspeedobg_off"),
         "chatPosition": choices(["Top", "Bottom"], ["jh_chat_position_top", "jh_chat_position_bot"]),
         "teamStyle": choices(["Large", "Small"], ["jh_teamstatus_large", "jh_teamstatus_small"]),
+        "newCasualLayout": toggle("jh_rayslike_on", "jh_rayslike_off"),   # resource/ui/custom/rayslike/
         "scoreboardStyle": choices(["Simple", "Detailed"], ["jh_scoreboard_detailed_off", "jh_scoreboard_detailed_on"]),
         "scoreboardMouse": cvar("tf_scoreboard_mouse_mode"),
         "scoreboardPing": cvar("tf_scoreboard_ping_as_text"),

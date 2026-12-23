@@ -1,7 +1,9 @@
 // Casual Mode's main menu and matchmaking dashboard. #based (through jh_mmoverride_casual.txt) from mainmenuoverride.res and from scripts/hudlayout.res,
 // nested under MainMenuOverride so hud_reloadscheme reapplies it (like mainmenu_hotbar.res). mainmenuoverride_jump.res puts these keys back in Jump Mode.
 // - MenuWindow: only the keys that differ, in both of its layouts (Window_InGame, Window_AtMenu). mainmenu_window.res, the complete window, is #based after this file in both chains, so the rest merges in.
-// - Hotbar, MMDashboard: every top-level key (from matchmakingdashboard_base.res for MMDashboard), since hudlayout's pass doesn't load the base
+// - Hotbar: only the keys that differ, like MenuWindow: mainmenu_hotbar.res, the complete hotbar, is also #based after this file. These win over the
+//   large saveloc option's (largesaves_on.res), which is #based after this file too.
+// - MMDashboard: every top-level key (from matchmakingdashboard_base.res), since hudlayout's pass doesn't load the base
 //   files and keys left out aren't kept, e.g. a missing Pin_To_Sibling unpins the panel.
 "Resource/UI/mainmenuoverride_casual.res"
 {
@@ -47,14 +49,92 @@
                 }
             }
         }
-        "Hotbar"
+        "Hotbar"	// only the HUD speedo keys: one row of the Speedos group, so 30 shorter, and ending 6 after the group (6 + 121 + 6 = 133). Its bottom stays put
         {
-            "Visible"           "0"
-            "enabled"           "0"
-            "xpos"              "99999"
-            "ypos"              "99999"
-            "wide"              "0"
-            "tall"              "0"
+            "ypos"              "412"
+            "wide"              "133"
+            "tall"              "57"
+            "Shade"
+            {
+                "wide"              "133"
+                "tall"              "57"
+            }
+            "Rim"
+            {
+                "wide"              "133"
+                "tall"              "57"
+            }
+            "Well"
+            {
+                "wide"              "127"
+                "tall"              "51"
+            }
+            "Divider1"
+            {
+                "Visible"           "0"
+                "Wide"              "0"
+            }
+            "Divider2"
+            {
+                "Visible"           "0"
+                "Wide"              "0"
+            }
+            "UtilitiesHeading"
+            {
+                "Visible"           "0"
+                "Wide"              "0"
+            }
+            "SavesHeading"
+            {
+                "Visible"           "0"
+                "Wide"              "0"
+            }
+            "Utilities"
+            {
+                "Visible"           "0"
+                "Wide"              "0"
+            }
+            "Saves"
+            {
+                "Visible"           "0"
+                "Wide"              "0"
+            }
+            "Speedos"
+            {
+                "tall"              "31"
+                "GridRound"
+                {
+                    "tall"              "31"
+                }
+                "GridEdgeR"
+                {
+                    "tall"              "31"
+                }
+                "GridEdgeB"
+                {
+                    "ypos"              "30"
+                }
+                "HSpeedo"
+                {
+                    "Visible"           "0"
+                    "Wide"              "0"
+                }
+                "VSpeedo"
+                {
+                    "Visible"           "0"
+                    "Wide"              "0"
+                }
+                "ASpeedo"
+                {
+                    "Visible"           "0"
+                    "Wide"              "0"
+                }
+                "TempusOff"
+                {
+                    "Visible"           "0"
+                    "Wide"              "0"
+                }
+            }
         }
         "LargeSaves"	// the large saveloc bar: a gamemenu entry, so the game sets its Visible
         {
