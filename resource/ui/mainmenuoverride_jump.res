@@ -14,10 +14,10 @@
             "YPos"                          "0"
             "ZPos"                          "10001"
             "Wide"                          "f0"
-            "Tall"                          "26"
+            "Tall"                          "29"
             "KeyboardInputEnabled"          "0"
             "Collapsed_Height"              "0"
-            "Expanded_Height"               "26"
+            "Expanded_Height"               "29"
             "Resize_Time"                   "0"
         }
     }
