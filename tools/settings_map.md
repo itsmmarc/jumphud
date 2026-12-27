@@ -25,12 +25,13 @@ Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte
 | inputColor | colours | `jh_color_skeys_<color>` | `jh_color_skeys.txt` | |
 | rocketTimer | toggle | `jh_rockettimer_{visible\|invisible}` | `jh_rockettimer_visible.txt` | On by default (empty). Also switched per class by `jh_rockettimer_{on\|off}` in `cfg/#jump_class_config`: both must be on. |
 | rocketTimerStyle | Horizontal, Vertical | `jh_rockettimer_{horizontal\|vertical}` | `jh_rockettimer_style.txt` | An empty file means Horizontal. Vertical is `resource/ui/custom/rockettimer/vertical.res` |
-| rocketTimerColor / rocketTimerOutline | colours | `jh_color_rtimer_{main\|line}_<color>` | `jh_color_rtimer_{main\|line}.txt` | The fill, and the lines at its ends |
+| rocketTimerColor / rocketTimerFlash / rocketTimerOutline | colours | `jh_color_rtimer_{main\|flash\|line}_<color>` | `jh_color_rtimer_{main\|flash\|line}.txt` | The fill, its color for the last 0.15 seconds, and the lines at its ends |
 | stickyTimer | toggle | `jh_stickytimer_{visible\|invisible}` | `jh_stickytimer_visible.txt` | On by default (empty). Also switched per class by `jh_stickytimer_{on\|off}` in `cfg/#jump_class_config`: both must be on. |
 | stickyTimerStyle | Horizontal, Vertical | `jh_stickytimer_{horizontal\|vertical}` | `jh_stickytimer_style.txt` | An empty file means Horizontal. Vertical is `resource/ui/custom/stickytimer/vertical.res` |
-| stickyTimerColor / stickyTimerOutline | colours | `jh_color_stimer_{main\|line}_<color>` | `jh_color_stimer_{main\|line}.txt` | The fill, and the lines at its ends |
-| pipeStyle | Disabled, Charge Bar, Separate Bar | `jh_pipetimer_type_{off\|charge\|center}` | `jh_pipetimer_type.txt` | Separate Bar = `center` (`pipetimer_center.res`). An empty file means Disabled, but the default is Charge Bar, which first run and the preset set. |
-| pipeColor / pipeFlash | colours | `jh_color_pipetimer_{main\|flsh}_<color>` | `jh_color_pipetimer_{main\|flash}.txt` | |
+| stickyTimerColor / stickyTimerFlash / stickyTimerOutline | colours | `jh_color_stimer_{main\|flash\|line}_<color>` | `jh_color_stimer_{main\|flash\|line}.txt` | The fill, its color for the last 0.15 seconds, and the lines at its ends |
+| pipeTimer | toggle | `jh_pipetimer_{visible\|invisible}` | `jh_pipetimer_visible.txt` | On by default (empty). |
+| pipeStyle | Crosshair Bar, Charge Bar, Separate Bar | `jh_pipetimer_type_{crosshair\|charge\|center}` | `jh_pipetimer_type.txt` | An empty file means Crosshair Bar (`pipetimer_base.res`). Charge Bar = `pipetimer_chargeslot.res`, Separate Bar = `pipetimer_center.res`, which hide it |
+| pipeColor / pipeFlash / pipeOutline | colours | `jh_color_pipetimer_{main\|flsh\|line}_<color>` | `jh_color_pipetimer_{main\|flash\|line}.txt` | Outline (Crosshair Bar's end lines) only shows in the menu for Crosshair Bar |
 | damageColor | Default, Rainbow, Disabled, colours | `jh_damage_i_{default\|rainbow\|none\|<color>}` | `jh_damageindicator_clr.txt` | |
 | tempusPosition | 6 positions | `jh_tempus_sidepanel_{tl\|tr\|ml\|mr\|bl\|br}` | `jh_tempus_sidepanel_position.txt` | Middle Right is the default (`def`). |
 | tempusBackground | toggle | `jh_tempusbg_{enable\|disable}` | `jh_tempusbg_scheme.txt`, `jh_tempusbg_panel.txt` | Restart |

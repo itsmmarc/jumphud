@@ -2,7 +2,7 @@
 
 A rebuild that renames or moves preview panels, or moves a setting to another section, leaves old picks pointing at panels that no longer exist, so the preview
 shows defaults until each setting is picked again. This finds, for every jh_m_<setting>.txt, the pick alias in
-cfg/jh_settings_menu.cfg whose output has the same control state (the part before the preview's keys), and writes what
+cfg/jh_settings_menu*.cfg whose output has the same control state (the part before the preview's keys), and writes what
 that alias writes now. The game isn't needed (RCON can't log anyway: echo output goes to the RCON client); run
 hud_reloadscheme afterwards. Only the menu's own jh_m_ files are written, never the HUD's settings.
 
@@ -14,11 +14,11 @@ from pathlib import Path
 
 HUD = Path(__file__).resolve().parent.parent
 LOGS = HUD.parent.parent / "cfg" / "jumphud"
-CFG = HUD / "cfg" / "jh_settings_menu.cfg"
+CFGS = [HUD / "cfg" / "jh_settings_menu.cfg", HUD / "cfg" / "jh_settings_menu_logs.cfg"]
 SKIP = {"jh_m_view", "jh_m_pop"}     # the open section and popover: rewritten by every click
 
 aliases = {}
-for m in re.finditer(r'(?m)^alias\s+"?([\w.]+)"?\s+"(.*)"', CFG.read_text(encoding="utf-8")):
+for m in re.finditer(r'(?m)^alias\s+"?([\w.]+)"?\s+"(.*)"', "\n".join(c.read_text(encoding="utf-8") for c in CFGS)):
     aliases.setdefault(m.group(1), m.group(2))
 log_of = {}     # jh_m_x_log -> its file
 for name, body in aliases.items():

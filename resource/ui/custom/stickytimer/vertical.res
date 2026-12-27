@@ -15,6 +15,14 @@
         {
             "visible"                   "1"
         }
+        "StickyTimer_Flash"
+        {
+            "visible"                   "0"
+        }
+        "StickyTimer_FlashVertical"
+        {
+            "visible"                   "1"
+        }
         // The end lines: Left goes on top, Right at the bottom
         "StickyTimer_Left"
         {

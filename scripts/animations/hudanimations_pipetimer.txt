@@ -1,56 +1,50 @@
 // ===========================================================================================================================
-// DEMO PIPE TIMER
+// PIPE TIMER
 // ===========================================================================================================================
+// The bar is full 2.15 seconds after a pipe is fired.
+// "PIPETIMER" in cfg/jh_aliases.cfg runs these
+
+// A pipe was fired. Firing another one runs this again, which drops everything still queued here and restarts the bar.
 event DemoPipeTimerStart
 {
-    StopEvent    DemoPipeTimerMain               0.01
-    StopEvent    DemoPipeTimerFlash              0.01
-    StopEvent    DemoPipeTimerEnd                0.01
-    Animate      DemoPipeTimerBar                Wide     0      Linear    0.0    0.1
-    Animate      DemoPipeTimerBarFlash           Wide     0      Linear    0.0    0.1
-    Animate      DemoPipeTimerBarFlash           Alpha    0      Linear    0.0    0.1
-    Animate      DemoPipeTimerBar_Charge         Wide     0      Linear    0.0    0.1
-    Animate      DemoPipeTimerBarFlash_Charge    Wide     0      Linear    0.0    0.1
-    Animate      DemoPipeTimerBarFlash_Charge    Alpha    0      Linear    0.0    0.1
-    RunEvent     DemoPipeTimerMain               0.1
+    // Type: Crosshair Bar (resource/ui/pipetimer_base.res)
+    Animate          PipeTimer                       Alpha    255       Linear    0.0     0.0
+    Animate          PipeTimer_Fill                  Wide     0         Linear    0.0     0.0
+    Animate          PipeTimer_Fill                  Wide     22        Linear    0.0     2.15
+    // The flash: a second fill on top in its own color, moving with the first and shown for the last 0.15 seconds
+    Animate          PipeTimer_Flash                 Alpha    0         Linear    0.0     0.0
+    Animate          PipeTimer_Flash                 Wide     0         Linear    0.0     0.0
+    Animate          PipeTimer_Flash                 Wide     22        Linear    0.0     2.15
+    Animate          PipeTimer_Flash                 Alpha    255       Linear    2.0     0.0
+    Animate          PipeTimer                       Alpha    0         Linear    2.15    0.0
+    // Type: Separate Bar (resource/ui/pipetimer_center.res)
+    Animate          DemoPipeTimerBar                Wide     0         Linear    0.0     0.0
+    Animate          DemoPipeTimerBar                Wide     91        Linear    0.0     2.15
+    Animate          DemoPipeTimerBarFlash           Alpha    0         Linear    0.0     0.0
+    Animate          DemoPipeTimerBarFlash           Wide     0         Linear    0.0     0.0
+    Animate          DemoPipeTimerBarFlash           Wide     91        Linear    0.0     2.15
+    Animate          DemoPipeTimerBarFlash           Alpha    255       Linear    2.0     0.0
+    // Type: Charge Bar (resource/ui/pipetimer_chargeslot.res)
+    Animate          DemoPipeTimerBar_Charge         Wide     0         Linear    0.0     0.0
+    Animate          DemoPipeTimerBar_Charge         Wide     140       Linear    0.0     2.15
+    Animate          DemoPipeTimerBarFlash_Charge    Alpha    0         Linear    0.0     0.0
+    Animate          DemoPipeTimerBarFlash_Charge    Wide     0         Linear    0.0     0.0
+    Animate          DemoPipeTimerBarFlash_Charge    Wide     140       Linear    0.0     2.15
+    Animate          DemoPipeTimerBarFlash_Charge    Alpha    255       Linear    2.0     0.0
+    // Empty again. These two keep their background, so their fills are cleared instead of hiding the whole bar
+    Animate          DemoPipeTimerBar                Wide     0         Linear    2.15    0.0
+    Animate          DemoPipeTimerBarFlash           Alpha    0         Linear    2.15    0.0
+    Animate          DemoPipeTimerBar_Charge         Wide     0         Linear    2.15    0.0
+    Animate          DemoPipeTimerBarFlash_Charge    Alpha    0         Linear    2.15    0.0
 }
 
-event DemoPipeTimerMain
-{
-    Animate      DemoPipeTimerBar                Wide     91     Linear    0.0    2.05
-    Animate      DemoPipeTimerBarFlash           Wide     91     Linear    0.0    2.05
-    Animate      DemoPipeTimerBar_Charge         Wide     140    Linear    0.0    2.05
-    Animate      DemoPipeTimerBarFlash_Charge    Wide     140    Linear    0.0    2.05
-    RunEvent     DemoPipeTimerFlash              1.8
-}
-
-event DemoPipeTimerFlash
-{
-    Animate      DemoPipeTimerBarFlash           Alpha    255    Linear    0.0    0.01
-    Animate      DemoPipeTimerBarFlash_Charge    Alpha    255    Linear    0.0    0.01
-    RunEvent     DemoPipeTimerEnd                0.3
-}
-
-event DemoPipeTimerEnd
-{
-    StopEvent    DemoPipeTimerMain               0.01
-    Animate      DemoPipeTimerBar                Wide     0      Linear    0.0    0.01
-    Animate      DemoPipeTimerBarFlash           Wide     0      Linear    0.0    0.01
-    Animate      DemoPipeTimerBarFlash           Alpha    0      Linear    0.0    0.01
-    Animate      DemoPipeTimerBar_Charge         Wide     0      Linear    0.0    0.01
-    Animate      DemoPipeTimerBarFlash_Charge    Wide     0      Linear    0.0    0.01
-    Animate      DemoPipeTimerBarFlash_Charge    Alpha    0      Linear    0.0    0.01
-}
-
-// ===========================================================================================================================
-// HIDE/SHOW DEMO PIPE TIMER
-// ===========================================================================================================================
-event DemoPipeTimerHide
-{
-    Animate      PipeTimerContainer_Charge       Alpha    0      Linear    0.0    0.01
-}
-
+// Charge Bar shares its spot with the sticky charge meter, so it only shows on the primary slot
 event DemoPipeTimerShow
 {
-    Animate      PipeTimerContainer_Charge       Alpha    255    Linear    0.0    0.01
+    Animate          PipeTimerContainer_Charge       Alpha    255       Linear    0.0     0.0
+}
+
+event DemoPipeTimerHide
+{
+    Animate          PipeTimerContainer_Charge       Alpha    0         Linear    0.0     0.0
 }

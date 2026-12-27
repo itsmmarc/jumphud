@@ -7,6 +7,10 @@
         "XPos"                  "0"
 
     }
+    "PipeTimer"
+    {
+        "visible"           "0"
+    }
     "PipeTimerContainer"
     {
         "visible"           "0"

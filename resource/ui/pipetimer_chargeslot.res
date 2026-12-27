@@ -1,4 +1,9 @@
 "speedo_base.res"{
+    // hides the Crosshair Bar type (pipetimer_base.res)
+    "PipeTimer"
+    {
+        "visible" "0"
+    }
     "PipeTimerContainer_Charge"
     {
         "controlName" "EditablePanel"

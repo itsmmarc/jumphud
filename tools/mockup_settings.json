@@ -412,6 +412,12 @@
                 },
                 {
                   "type": "color",
+                  "id": "rocketTimerFlash",
+                  "label": "Flash Color",
+                  "default": "bg-m0re-green"
+                },
+                {
+                  "type": "color",
                   "id": "rocketTimerOutline",
                   "label": "Outline Color",
                   "default": "bg-m0re-white"
@@ -486,6 +492,12 @@
                 },
                 {
                   "type": "color",
+                  "id": "stickyTimerFlash",
+                  "label": "Flash Color",
+                  "default": "bg-m0re-green"
+                },
+                {
+                  "type": "color",
                   "id": "stickyTimerOutline",
                   "label": "Outline Color",
                   "default": "bg-m0re-white"
@@ -497,16 +509,22 @@
               "title": "Pipe Timer",
               "settings": [
                 {
+                  "type": "toggle",
+                  "id": "pipeTimer",
+                  "label": "Show Pipe Timer",
+                  "default": true
+                },
+                {
                   "type": "choice",
                   "control": "buttons",
                   "id": "pipeStyle",
                   "label": "Type",
                   "options": [
-                    "Disabled",
+                    "Crosshair Bar",
                     "Charge Bar",
                     "Separate Bar"
                   ],
-                  "default": "Charge Bar"
+                  "default": "Crosshair Bar"
                 },
                 {
                   "type": "color",
@@ -519,6 +537,16 @@
                   "id": "pipeFlash",
                   "label": "Flash Color",
                   "default": "bg-m0re-green"
+                },
+                {
+                  "type": "color",
+                  "id": "pipeOutline",
+                  "label": "Outline Color",
+                  "default": "bg-m0re-white",
+                  "shownWhen": {
+                    "id": "pipeStyle",
+                    "value": "Crosshair Bar"
+                  }
                 }
               ]
             }

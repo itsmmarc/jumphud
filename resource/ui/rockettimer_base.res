@@ -57,6 +57,38 @@
             "proportionaltoparent"      "1"
             "paintBackground"           "1"
         }
+        "RocketTimer_Flash"
+        {
+            "controlName"               "EditablePanel"
+            "fieldName"                 "RocketTimer_Flash"
+            "visible"                   "1"
+            "enabled"                   "1"
+            "xpos"                      "0"
+            "ypos"                      "0"
+            "zpos"                      "1"
+            "alpha"                     "0"	// animated, shown just before the bar is full
+            "wide"                      "0"	// animated
+            "tall"                      "f0"
+            "bgcolor_override"          "m0reGreen"
+            "proportionaltoparent"      "1"
+            "paintBackground"           "1"
+        }
+        "RocketTimer_FlashVertical"
+        {
+            "controlName"               "EditablePanel"
+            "fieldName"                 "RocketTimer_FlashVertical"
+            "visible"                   "0"	// shown by custom/rockettimer/vertical.res
+            "enabled"                   "1"
+            "xpos"                      "0"
+            "ypos"                      "22"	// animated: slides up from below the bar, which clips it
+            "zpos"                      "1"
+            "alpha"                     "0"	// animated, shown just before the bar is full
+            "wide"                      "f0"
+            "tall"                      "f0"
+            "bgcolor_override"          "m0reGreen"
+            "proportionaltoparent"      "1"
+            "paintBackground"           "1"
+        }
         "RocketTimer_Left"
         {
             "controlName"               "EditablePanel"
@@ -65,7 +97,7 @@
             "enabled"                   "1"
             "xpos"                      "0"
             "ypos"                      "0"
-            "zpos"                      "1"
+            "zpos"                      "2"
             "wide"                      "1"
             "tall"                      "f0"
             "bgcolor_override"          "m0reWhite"
@@ -80,7 +112,7 @@
             "enabled"                   "1"
             "xpos"                      "rs1"
             "ypos"                      "0"
-            "zpos"                      "1"
+            "zpos"                      "2"
             "wide"                      "1"
             "tall"                      "f0"
             "bgcolor_override"          "m0reWhite"

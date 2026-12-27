@@ -15,6 +15,14 @@
         {
             "visible"                   "1"
         }
+        "RocketTimer_Flash"
+        {
+            "visible"                   "0"
+        }
+        "RocketTimer_FlashVertical"
+        {
+            "visible"                   "1"
+        }
         // The end lines: Left goes on top, Right at the bottom
         "RocketTimer_Left"
         {

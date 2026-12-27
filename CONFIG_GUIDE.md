@@ -28,6 +28,8 @@ The rocket firing speed timer is turned on for Soldier and off for Demoman this 
 
 The sticky arm timer is the other way around: on for Demoman and off for Soldier, with `jh_stickytimer_on` and `jh_stickytimer_off`. These also switch the sticky count's arming color.
 
+If you keep your own copies of the class configs in another `tf/custom` folder, they replace the HUD's, so add these lines to both the Soldier and Demoman files. Otherwise the rocket firing speed timer also runs on Demoman's primary.
+
 # BINDS
 
 A full list of the binds added to the settings menu can be seen in `jumphud/scripts/kb_act.lst`

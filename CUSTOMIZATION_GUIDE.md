@@ -122,6 +122,7 @@ The input display only works with the HUD's binds (see [Binds](#binds)). To chan
 | Rocket Firing Speed Timer > Show Rocket Firing Speed Timer | On, off                                                         | On           |
 | Rocket Firing Speed Timer > Style   | Horizontal, Vertical                                            | Horizontal   |
 | Rocket Firing Speed Timer > Main Color | Standard colors                                                 | Blue         |
+| Rocket Firing Speed Timer > Flash Color | Standard colors                                                 | Green        |
 | Rocket Firing Speed Timer > Outline Color | Standard colors                                                 | White        |
 
 The rocket firing speed timer only works with the HUD's binds (see [Binds](#binds)).
@@ -138,10 +139,15 @@ The rocket firing speed timer only works with the HUD's binds (see [Binds](#bind
 | Sticky Arm Timer > Show Sticky Arm Timer | On, off                                                         | On           |
 | Sticky Arm Timer > Style            | Horizontal, Vertical                                            | Horizontal   |
 | Sticky Arm Timer > Main Color       | Standard colors                                                 | Blue         |
+| Sticky Arm Timer > Flash Color      | Standard colors                                                 | Green        |
 | Sticky Arm Timer > Outline Color    | Standard colors                                                 | White        |
-| Pipe Timer > Type                   | Disabled, Charge Bar, Separate Bar                              | Charge Bar   |
+| Pipe Timer > Show Pipe Timer        | On, off                                                         | On           |
+| Pipe Timer > Type                   | Crosshair Bar, Charge Bar, Separate Bar                         | Crosshair Bar |
 | Pipe Timer > Main Color             | Standard colors                                                 | Blue         |
 | Pipe Timer > Flash Color            | Standard colors                                                 | Green        |
+| Pipe Timer > Outline Color          | Standard colors (only with the Crosshair Bar type)              | White        |
+
+The pipe timer's types are Crosshair Bar (just below the sticky arm timer, in the same style), Charge Bar (in the sticky charge bar's spot) and Separate Bar (its own bar below the crosshair).
 
 The sticky arm timer, pipe timer and Sticky Arming Color only work with the HUD's binds (see [Binds](#binds)).
 

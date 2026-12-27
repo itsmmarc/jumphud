@@ -347,18 +347,32 @@ def _hud(screen, notes):
         on(f"{sid}Color", lambda v, fills=timer_fills: [(p, "BGColor_Override", look(v, "Blue")) for p in fills])
         on(f"{sid}Outline", lambda v, lines=timer_lines: [(p, "BGColor_Override", look(v, "White")) for p in lines])
 
-    # the pipe timer's Separate Bar: 91 x 4 at 275, 303, 86% full in the Jump Demoman section
+    # the pipe timer, 86% full in the Jump Demoman section. Separate Bar: 91 x 4 at 275, 303. Crosshair Bar: 22 x 2 at
+    # 309, 257, 4 below the sticky timer. Charge Bar isn't shown
     pipe_view = pbox("Pipe", 0, 0, SW, SH, 3)
+    pipe_show = full("Show", 1)
     pipe = pbox("Bar", 275, 303, 91, 4, 1)
     pipe_jump = pbox("Jump", 0, 0, 91, 4, 1, par=(91, 4))
     pipe_fill = pfill("Fill", 0, 0, 91 * 0.86, 4, 1, "m0reBlue", par=(91, 4))
     pipe_jump.add(pipe_fill)
     pipe.add(pfill("Bg", 0, 0, 91, 4, 0, BLACK_25, par=(91, 4)), pipe_jump)
-    pipe_view.add(pipe)
+    pipe_xhair_view = full("CrosshairView", 1)
+    pipe_xhair = pbox("CrosshairBar", 309, 257, 22, 2, 1)
+    pipe_xhair_fill = pfill("Fill", 0, 0, 22 * 0.86, 2, 1, "m0reBlue", par=(22, 2))
+    pipe_lines = [pline("Start", 0, 0, 2, 2, False, (22, 2), "m0reWhite"),
+                  pline("End", 21, 0, 2, 2, False, (22, 2), "m0reWhite")]
+    pipe_xhair.add(pfill("Bg", 0, 0, 22, 2, 0, BLACK_40, par=(22, 2)), pipe_xhair_fill, *pipe_lines)
+    pipe_xhair_view.add(pipe_xhair)
+    pipe_show.add(pipe, pipe_xhair_view)
+    pipe_view.add(pipe_show)
     screen.add(pipe_view)
-    on_view(lambda vk: [(pipe_view, "Visible", int(demo_view(vk))), (pipe_jump, "Visible", int(hud_view(vk, "jumpDemoman")))])
-    on("pipeStyle", lambda v: [(pipe, "Visible", int(v == "Separate Bar"))])
-    on("pipeColor", lambda v: [(pipe_fill, "BGColor_Override", look(v, "Blue"))])
+    on_view(lambda vk: [(pipe_view, "Visible", int(demo_view(vk))), (pipe_jump, "Visible", int(hud_view(vk, "jumpDemoman"))),
+                        (pipe_xhair_view, "Visible", int(hud_view(vk, "jumpDemoman")))])
+    on("pipeTimer", lambda v: [(pipe_show, "Visible", int(v))])
+    on("pipeStyle", lambda v: [(pipe, "Visible", int(v == "Separate Bar")),
+                               (pipe_xhair, "Visible", int(v == "Crosshair Bar"))])
+    on("pipeColor", lambda v: [(p, "BGColor_Override", look(v, "Blue")) for p in (pipe_fill, pipe_xhair_fill)])
+    on("pipeOutline", lambda v: [(p, "BGColor_Override", look(v, "White")) for p in pipe_lines])
 
     _input_display(screen, hud_view)
     _bars(screen, notes)

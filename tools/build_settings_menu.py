@@ -10,7 +10,8 @@
 #   resource/ui/mainmenu_settings.res        the menu (MainMenuOverride's SafeMode panel, which HUD SETTINGS opens)
 #   resource/ui/hudsettings/                 each open section's list and each popover, #base'd only while shown
 #   resource/ui/mainmenu_settings_state.res  #base lines for its logged files, loaded before the panels
-#   cfg/jh_settings_menu.cfg                 its aliases (exec'd by cfg/jh_setup.cfg)
+#   cfg/jh_settings_menu.cfg                 its aliases (exec'd by cfg/jh_setup.cfg), and the settings' own in
+#   cfg/jh_settings_menu_logs.cfg            this one: TF2 won't exec a file over 1 MB
 #   materials/vgui/logos/jh/settings/previews/  tile images, from the mockup's previews
 #   resource/scheme/fonts_scheme.res         the font list's fonts (a block between markers)
 #   the preview (build_preview.py): its textures in materials/vgui/logos/jh/settings/preview/, and Preview_* fonts in
@@ -1253,7 +1254,7 @@ for f in [*new_files, *word_files.values()]:
 # ---------------------------------------------------------------------------------------------------------------------
 existing = set()
 for f in (HUD / "cfg").rglob("*.cfg"):
-    if f.name == "jh_settings_menu.cfg":
+    if f.name in ("jh_settings_menu.cfg", "jh_settings_menu_logs.cfg"):
         continue
     existing |= set(re.findall(r'(?m)^\s*alias\s+"?([\w.]+)"?', f.read_text(encoding="utf-8", errors="replace")))
 clash = [n for n in SA.NEW_ALIASES if n in existing]
@@ -1447,15 +1448,26 @@ for panel, path in splits:
 # files (the first value found wins). jh_m_pop before jh_m_view, so an open popover outranks its stub in the list's file.
 write_state(HUD / "resource/ui/mainmenu_settings_state.res",
             [log for log in LogFile.all if log not in (popup, view)] + [popup, view], "../../../../cfg/jumphud/")
-write_cfg(HUD / "cfg/jh_settings_menu.cfg", [
+# two files: TF2 won't exec one over 1 MB ("file size larger than 1 MB!"), and then none of its aliases exist
+CFG_MAX = 1024 * 1024
+menu_header = [
     "=" * 100,
     f"HUD SETTINGS MENU (resource/ui/mainmenu_settings.res). Made by tools/build_settings_menu.py from {DATA['source']}.",
     "Exec'd by jh_setup.cfg. Don't edit: change tools/settings_aliases.py or the builder and rebuild.",
     "=" * 100,
-], ["// Aliases the menu adds: GAP ones over the HUD's own, NEW ones log files nothing reads yet (the feature isn't built)"]
-   + new_lines + file_lines + ["", "// Colour pickers (shared_color)"] + color_lines
-   + preview_lines
-   + ["", "// Reset All and the sections' Resets"] + reset_lines + ["", "// The menu's logged files"]
-   + [line for log in LogFile.all for line in aliases(log) + [""]])
+]
+menu_cfgs = {
+    "jh_settings_menu.cfg":
+        ["// Aliases the menu adds: GAP ones over the HUD's own, NEW ones log files nothing reads yet (the feature isn't built)"]
+        + new_lines + file_lines + ["", "// Colour pickers (shared_color)"] + color_lines
+        + preview_lines
+        + ["", "// Reset All and the sections' Resets"] + reset_lines,
+    "jh_settings_menu_logs.cfg":
+        ["// The menu's logged files"] + [line for log in LogFile.all for line in aliases(log) + [""]],
+}
+for name, body in menu_cfgs.items():
+    write_cfg(HUD / "cfg" / name, menu_header, body)
+    size = (HUD / "cfg" / name).stat().st_size
+    assert size < CFG_MAX, f"{name} is {size} bytes: TF2 won't exec more than {CFG_MAX}, split it further"
 write_hover_textures()
 print(f"{len(LogFile.all)} logged files, {len(_previews)} tile images; {DATA['source']}")

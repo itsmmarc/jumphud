@@ -1,5 +1,6 @@
 #base "../../../../cfg/jumphud/jh_rockettimer_visible.txt"
 #base "../../../../cfg/jumphud/jh_color_rtimer_main.txt"
+#base "../../../../cfg/jumphud/jh_color_rtimer_flash.txt"
 #base "../../../../cfg/jumphud/jh_color_rtimer_line.txt"
 #base "../../../../cfg/jumphud/jh_rockettimer_style.txt"
 #base "rockettimer_base.res"
