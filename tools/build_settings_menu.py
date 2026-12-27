@@ -481,7 +481,7 @@ section_notes = {(None, "jump"): notes_panel("Notes_jump", lambda c, y: info_not
     ("Rocket Timer", ["Attack must be bound to +jh_attack, and weapon slots to jh_slot1-3 so the bar activates when "
                       "holding your rocket launcher."]),
     ("Sticky Timer", ["Attack must be bound to +jh_attack, and weapon slots to jh_slot1-3 so the bar activates when "
-                      "holding your sticky launcher."]),
+                      "holding your sticky launcher.", "The sticky count's arming color needs these binds too."]),
     ("Pipe Timer", ["Attack must be bound to +jh_attack, and weapon slots to jh_slot1-3 so the bar activates when "
                     "holding your grenade launcher."])], y))}
 

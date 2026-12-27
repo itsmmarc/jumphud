@@ -286,6 +286,12 @@
                   "id": "stickyCount",
                   "label": "Sticky Count",
                   "default": true
+                },
+                {
+                  "type": "color",
+                  "id": "stickyArmColor",
+                  "label": "Sticky Arming Color",
+                  "default": "bg-m0re-grey"
                 }
               ]
             },

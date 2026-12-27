@@ -40,12 +40,12 @@
 						"XPos"	"0"
 						"ZPos"	"1"
 						"Wide"	"298"
-						"Tall"	"884"
+						"Tall"	"908"
 						"Drop"
 						{
 							"ControlName"	"ImagePanel"
 							"XPos"	"0"
-							"YPos"	"884"
+							"YPos"	"908"
 							"Wide"	"298"
 							"Tall"	"6"
 							"MouseInputEnabled"	"0"
@@ -300,7 +300,7 @@
 						{
 							"ControlName"	"EditablePanel"
 							"XPos"	"0"
-							"YPos"	"856"
+							"YPos"	"880"
 							"ZPos"	"13"
 							"Wide"	"298"
 							"Tall"	"28"
@@ -438,7 +438,7 @@
 							"YPos"	"56"
 							"ZPos"	"12"
 							"Wide"	"298"
-							"Tall"	"800"
+							"Tall"	"824"
 							"Head"
 							{
 								"ControlName"	"ImagePanel"
@@ -562,7 +562,7 @@
 								"YPos"	"28"
 								"ZPos"	"1"
 								"Wide"	"298"
-								"Tall"	"772"
+								"Tall"	"796"
 								"PaintBackground"	"1"
 								"BGColor_Override"	"Menu_Section_Background"
 								"Backdrop"
@@ -571,7 +571,7 @@
 									"XPos"	"0"
 									"YPos"	"0"
 									"Wide"	"298"
-									"Tall"	"772"
+									"Tall"	"796"
 									"MouseInputEnabled"	"0"
 									"V0"
 									{
@@ -580,7 +580,7 @@
 										"YPos"	"0"
 										"ZPos"	"1"
 										"Wide"	"2"
-										"Tall"	"772"
+										"Tall"	"796"
 										"MouseInputEnabled"	"0"
 										"PaintBackground"	"0"
 										"PaintBorder"	"1"
@@ -593,7 +593,7 @@
 										"YPos"	"0"
 										"ZPos"	"1"
 										"Wide"	"2"
-										"Tall"	"772"
+										"Tall"	"796"
 										"MouseInputEnabled"	"0"
 										"PaintBackground"	"0"
 										"PaintBorder"	"1"
@@ -606,7 +606,7 @@
 										"YPos"	"0"
 										"ZPos"	"1"
 										"Wide"	"2"
-										"Tall"	"772"
+										"Tall"	"796"
 										"MouseInputEnabled"	"0"
 										"PaintBackground"	"0"
 										"PaintBorder"	"1"
@@ -619,7 +619,7 @@
 										"YPos"	"0"
 										"ZPos"	"1"
 										"Wide"	"2"
-										"Tall"	"772"
+										"Tall"	"796"
 										"MouseInputEnabled"	"0"
 										"PaintBackground"	"0"
 										"PaintBorder"	"1"
@@ -632,7 +632,7 @@
 										"YPos"	"0"
 										"ZPos"	"1"
 										"Wide"	"2"
-										"Tall"	"772"
+										"Tall"	"796"
 										"MouseInputEnabled"	"0"
 										"PaintBackground"	"0"
 										"PaintBorder"	"1"
@@ -781,6 +781,19 @@
 										"PaintBorder"	"1"
 										"border"	"Menu_Grid_Section_H"
 									}
+									"H11"
+									{
+										"ControlName"	"EditablePanel"
+										"XPos"	"0"
+										"YPos"	"792"
+										"ZPos"	"1"
+										"Wide"	"298"
+										"Tall"	"2"
+										"MouseInputEnabled"	"0"
+										"PaintBackground"	"0"
+										"PaintBorder"	"1"
+										"border"	"Menu_Grid_Section_H"
+									}
 								}
 								"Sink"
 								{
@@ -801,7 +814,7 @@
 									"YPos"	"0"
 									"ZPos"	"90"
 									"Wide"	"4"
-									"Tall"	"772"
+									"Tall"	"796"
 									"MouseInputEnabled"	"0"
 									"Image"	"logos/jh/settings/shadow_sink_left"
 									"ScaleImage"	"1"
@@ -1532,11 +1545,176 @@
 										}
 									}
 								}
-								"Group_TempusPanels_72"
+								"stickyArmColor"
+								{
+									"ControlName"	"EditablePanel"
+									"XPos"	"0"
+									"YPos"	"72"
+									"ZPos"	"1"
+									"Wide"	"298"
+									"Tall"	"24"
+									"Label"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"14"
+										"YPos"	"0"
+										"ZPos"	"1"
+										"Wide"	"284"
+										"Tall"	"24"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Label"
+										"LabelText"	"Sticky Arming Color"
+										"TextAlignment"	"west"
+										"FGColor"	"Button_Panel_Heading"
+									}
+									"Control"
+									{
+										"ControlName"	"EditablePanel"
+										"XPos"	"224"
+										"YPos"	"2"
+										"ZPos"	"2"
+										"Wide"	"68"
+										"Tall"	"20"
+										"Colour"
+										{
+											"ControlName"	"EditablePanel"
+											"XPos"	"0"
+											"YPos"	"0"
+											"ZPos"	"3"
+											"Wide"	"68"
+											"Tall"	"20"
+											"MouseInputEnabled"	"0"
+											"PaintBackground"	"1"
+											"BGColor_Override"	"m0reGrey"
+										}
+										"Rainbow"
+										{
+											"ControlName"	"ImagePanel"
+											"XPos"	"0"
+											"YPos"	"0"
+											"ZPos"	"4"
+											"Wide"	"68"
+											"Tall"	"20"
+											"Visible"	"0"
+											"MouseInputEnabled"	"0"
+											"Image"	"logos/jh/settings/rainbow"
+											"ScaleImage"	"1"
+										}
+										"Edge"
+										{
+											"ControlName"	"EditablePanel"
+											"XPos"	"0"
+											"YPos"	"0"
+											"ZPos"	"6"
+											"Wide"	"68"
+											"Tall"	"20"
+											"MouseInputEnabled"	"0"
+											"PaintBackground"	"0"
+											"PaintBorder"	"1"
+											"border"	"Menu_Swatch"
+										}
+										"Round"
+										{
+											"ControlName"	"EditablePanel"
+											"XPos"	"0"
+											"YPos"	"0"
+											"ZPos"	"7"
+											"Wide"	"68"
+											"Tall"	"20"
+											"MouseInputEnabled"	"0"
+											"PaintBackground"	"0"
+											"PaintBorder"	"1"
+											"border"	"Menu_Round_Section_Control"
+										}
+										"Open"
+										{
+											"ControlName"	"EditablePanel"
+											"XPos"	"0"
+											"YPos"	"0"
+											"ZPos"	"12"
+											"Wide"	"68"
+											"Tall"	"20"
+											"Visible"	"0"
+											"MouseInputEnabled"	"0"
+											"Edge"
+											{
+												"ControlName"	"EditablePanel"
+												"XPos"	"0"
+												"YPos"	"0"
+												"ZPos"	"1"
+												"Wide"	"68"
+												"Tall"	"20"
+												"MouseInputEnabled"	"0"
+												"PaintBackground"	"0"
+												"PaintBorder"	"1"
+												"border"	"Menu_Swatch_Open"
+											}
+											"Round"
+											{
+												"ControlName"	"EditablePanel"
+												"XPos"	"0"
+												"YPos"	"0"
+												"ZPos"	"2"
+												"Wide"	"68"
+												"Tall"	"20"
+												"MouseInputEnabled"	"0"
+												"PaintBackground"	"0"
+												"PaintBorder"	"1"
+												"border"	"Menu_Round_Section_Lamp"
+											}
+										}
+									}
+									"Click"
+									{
+										"ControlName"	"CExImageButton"
+										"XPos"	"223"
+										"YPos"	"1"
+										"ZPos"	"10"
+										"Wide"	"70"
+										"Tall"	"22"
+										"Font"	"Menu_Option"
+										"LabelText"	""
+										"Command"	"engine jh_m_stickyarmcolor_b; jh_m_open_stickyarmcolor; jh_m_c0s_grey; exec jumphud/jh_m_stickyarmcolor_o.txt; hud_reloadscheme; jh_m_anim"
+										"ActionSignalLevel"	"8"
+										"Sound_Depressed"	""
+										"PaintBackground"	"1"
+										"PaintBorder"	"1"
+										"FGColor"	"Blank"
+										"DefaultFGColor_Override"	"Blank"
+										"ArmedFGColor_Override"	"Blank"
+										"DepressedFGColor_Override"	"Blank"
+										"SelectedFGColor_Override"	"Blank"
+										"DefaultBGColor_Override"	"Blank"
+										"ArmedBGColor_Override"	"Blank"
+										"DepressedBGColor_Override"	"Blank"
+										"SelectedBGColor_Override"	"Blank"
+										"border_default"	"NoBorder"
+										"border_armed"	"NoBorder"
+										"border_selected"	"NoBorder"
+										"image_drawcolor"	"255 255 255 255"
+										"image_armedcolor"	"255 255 255 255"
+										"image_default"	"logos/jh/blank"
+										"image_armed"	"logos/jh/settings/hover_menu/outline_70x22"
+										"image_selected"	"logos/jh/blank"
+										"SubImage"
+										{
+											"ControlName"	"ImagePanel"
+											"XPos"	"0"
+											"YPos"	"0"
+											"ZPos"	"-1"
+											"Wide"	"f0"
+											"Tall"	"f0"
+											"MouseInputEnabled"	"0"
+											"ScaleImage"	"1"
+											"ProportionalToParent"	"1"
+										}
+									}
+								}
+								"Group_TempusPanels_96"
 								{
 									"ControlName"	"CExLabel"
 									"XPos"	"6"
-									"YPos"	"75"
+									"YPos"	"99"
 									"ZPos"	"1"
 									"Wide"	"286"
 									"Tall"	"21"
@@ -1550,7 +1728,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"96"
+									"YPos"	"120"
 									"ZPos"	"1"
 									"Wide"	"298"
 									"Tall"	"72"
@@ -2600,7 +2778,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"168"
+									"YPos"	"192"
 									"ZPos"	"1"
 									"Wide"	"298"
 									"Tall"	"24"
@@ -2949,7 +3127,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"192"
+									"YPos"	"216"
 									"ZPos"	"1"
 									"Wide"	"298"
 									"Tall"	"24"
@@ -3276,11 +3454,11 @@
 										}
 									}
 								}
-								"Group_DamageIndicator_216"
+								"Group_DamageIndicator_240"
 								{
 									"ControlName"	"CExLabel"
 									"XPos"	"6"
-									"YPos"	"219"
+									"YPos"	"243"
 									"ZPos"	"1"
 									"Wide"	"286"
 									"Tall"	"21"
@@ -3294,7 +3472,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"240"
+									"YPos"	"264"
 									"ZPos"	"1"
 									"Wide"	"298"
 									"Tall"	"24"
@@ -3453,7 +3631,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_damagecolor_b; jh_m_open_damagecolor; jh_m_c0s_defa; exec jumphud/jh_m_damagecolor_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_damagecolor_b; jh_m_open_damagecolor; jh_m_c1s_defa; exec jumphud/jh_m_damagecolor_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -3489,11 +3667,11 @@
 										}
 									}
 								}
-								"Group_InputDisplay_264"
+								"Group_InputDisplay_288"
 								{
 									"ControlName"	"CExLabel"
 									"XPos"	"6"
-									"YPos"	"267"
+									"YPos"	"291"
 									"ZPos"	"1"
 									"Wide"	"286"
 									"Tall"	"21"
@@ -3507,7 +3685,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"288"
+									"YPos"	"312"
 									"ZPos"	"1"
 									"Wide"	"298"
 									"Tall"	"24"
@@ -4053,7 +4231,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"312"
+									"YPos"	"336"
 									"ZPos"	"1"
 									"Wide"	"298"
 									"Tall"	"48"
@@ -4768,7 +4946,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"360"
+									"YPos"	"384"
 									"ZPos"	"1"
 									"Wide"	"298"
 									"Tall"	"24"
@@ -4893,7 +5071,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_inputcolor_b; jh_m_open_inputcolor; jh_m_c1s_whit; exec jumphud/jh_m_inputcolor_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_inputcolor_b; jh_m_open_inputcolor; jh_m_c0s_whit; exec jumphud/jh_m_inputcolor_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -4929,11 +5107,11 @@
 										}
 									}
 								}
-								"Group_RocketTimer_384"
+								"Group_RocketTimer_408"
 								{
 									"ControlName"	"CExLabel"
 									"XPos"	"6"
-									"YPos"	"387"
+									"YPos"	"411"
 									"ZPos"	"1"
 									"Wide"	"286"
 									"Tall"	"21"
@@ -4947,7 +5125,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"408"
+									"YPos"	"432"
 									"ZPos"	"1"
 									"Wide"	"298"
 									"Tall"	"24"
@@ -5278,7 +5456,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"432"
+									"YPos"	"456"
 									"ZPos"	"1"
 									"Wide"	"298"
 									"Tall"	"24"
@@ -5657,7 +5835,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"456"
+									"YPos"	"480"
 									"ZPos"	"1"
 									"Wide"	"298"
 									"Tall"	"24"
@@ -5782,7 +5960,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_rockettimercolor_b; jh_m_open_rockettimercolor; jh_m_c1s_blue; exec jumphud/jh_m_rockettimercolor_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_rockettimercolor_b; jh_m_open_rockettimercolor; jh_m_c0s_blue; exec jumphud/jh_m_rockettimercolor_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -5822,7 +6000,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"480"
+									"YPos"	"504"
 									"ZPos"	"1"
 									"Wide"	"298"
 									"Tall"	"24"
@@ -5947,7 +6125,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_rockettimeroutline_b; jh_m_open_rockettimeroutline; jh_m_c1s_whit; exec jumphud/jh_m_rockettimeroutline_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_rockettimeroutline_b; jh_m_open_rockettimeroutline; jh_m_c0s_whit; exec jumphud/jh_m_rockettimeroutline_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -5983,11 +6161,11 @@
 										}
 									}
 								}
-								"Group_StickyTimer_504"
+								"Group_StickyTimer_528"
 								{
 									"ControlName"	"CExLabel"
 									"XPos"	"6"
-									"YPos"	"507"
+									"YPos"	"531"
 									"ZPos"	"1"
 									"Wide"	"286"
 									"Tall"	"21"
@@ -6001,7 +6179,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"528"
+									"YPos"	"552"
 									"ZPos"	"1"
 									"Wide"	"298"
 									"Tall"	"24"
@@ -6332,7 +6510,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"552"
+									"YPos"	"576"
 									"ZPos"	"1"
 									"Wide"	"298"
 									"Tall"	"24"
@@ -6711,7 +6889,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"576"
+									"YPos"	"600"
 									"ZPos"	"1"
 									"Wide"	"298"
 									"Tall"	"24"
@@ -6836,7 +7014,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_stickytimercolor_b; jh_m_open_stickytimercolor; jh_m_c1s_blue; exec jumphud/jh_m_stickytimercolor_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_stickytimercolor_b; jh_m_open_stickytimercolor; jh_m_c0s_blue; exec jumphud/jh_m_stickytimercolor_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -6876,7 +7054,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"600"
+									"YPos"	"624"
 									"ZPos"	"1"
 									"Wide"	"298"
 									"Tall"	"24"
@@ -7001,7 +7179,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_stickytimeroutline_b; jh_m_open_stickytimeroutline; jh_m_c1s_whit; exec jumphud/jh_m_stickytimeroutline_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_stickytimeroutline_b; jh_m_open_stickytimeroutline; jh_m_c0s_whit; exec jumphud/jh_m_stickytimeroutline_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -7037,11 +7215,11 @@
 										}
 									}
 								}
-								"Group_PipeTimer_624"
+								"Group_PipeTimer_648"
 								{
 									"ControlName"	"CExLabel"
 									"XPos"	"6"
-									"YPos"	"627"
+									"YPos"	"651"
 									"ZPos"	"1"
 									"Wide"	"286"
 									"Tall"	"21"
@@ -7055,7 +7233,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"648"
+									"YPos"	"672"
 									"ZPos"	"1"
 									"Wide"	"298"
 									"Tall"	"24"
@@ -7601,7 +7779,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"672"
+									"YPos"	"696"
 									"ZPos"	"1"
 									"Wide"	"298"
 									"Tall"	"24"
@@ -7726,7 +7904,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_pipecolor_b; jh_m_open_pipecolor; jh_m_c1s_blue; exec jumphud/jh_m_pipecolor_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_pipecolor_b; jh_m_open_pipecolor; jh_m_c0s_blue; exec jumphud/jh_m_pipecolor_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -7766,7 +7944,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"696"
+									"YPos"	"720"
 									"ZPos"	"1"
 									"Wide"	"298"
 									"Tall"	"24"
@@ -7891,7 +8069,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_pipeflash_b; jh_m_open_pipeflash; jh_m_c1s_gree; exec jumphud/jh_m_pipeflash_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_pipeflash_b; jh_m_open_pipeflash; jh_m_c0s_gree; exec jumphud/jh_m_pipeflash_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -7927,11 +8105,11 @@
 										}
 									}
 								}
-								"Group_Hotbar_720"
+								"Group_Hotbar_744"
 								{
 									"ControlName"	"CExLabel"
 									"XPos"	"6"
-									"YPos"	"723"
+									"YPos"	"747"
 									"ZPos"	"1"
 									"Wide"	"286"
 									"Tall"	"21"
@@ -7945,7 +8123,7 @@
 								{
 									"ControlName"	"EditablePanel"
 									"XPos"	"0"
-									"YPos"	"744"
+									"YPos"	"768"
 									"ZPos"	"1"
 									"Wide"	"298"
 									"Tall"	"24"

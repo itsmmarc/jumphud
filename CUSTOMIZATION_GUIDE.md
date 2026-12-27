@@ -102,6 +102,7 @@ Team Status only shows in Casual Mode by default.
 | ----------------------------------- | --------------------------------------------------------------- | ------------ |
 | Ammo > Ammo Style                   | Clip Only, Clip & Reserve                                       | Clip Only    |
 | Ammo > Sticky Count                 | On, off                                                         | On           |
+| Ammo > Sticky Arming Color          | Standard colors                                                 | Grey         |
 | Tempus Panels > Position            | Top left, top right, middle left, middle right, bottom left, bottom right | Middle right |
 | Tempus Panels > Background          | On, off (**Restart**)                                           | Off          |
 | Tempus Panels > Tempus Speedo Background | On, off                                                    | Off          |
@@ -123,7 +124,7 @@ Team Status only shows in Casual Mode by default.
 
 To show or hide the ammo, input display and health value, use the hotbar on the [pause menu](#pause-menu). Ammo Style is kept while the ammo is hidden.
 
-The input display, rocket timer, sticky timer and pipe timer only work with the HUD's binds (see [Binds](#binds)). The sticky timer uses the arm time of the stock Stickybomb Launcher and the Sticky Jumper (0.8 seconds), so it's wrong for the Quickiebomb Launcher and the Scottish Resistance. To change the color and height of the Tempus speedo, see [Files you can edit](#files-you-can-edit).
+The input display, rocket timer, sticky timer and pipe timer only work with the HUD's binds (see [Binds](#binds)). Sticky Arming Color is the color of the sticky count while a sticky arms (white otherwise, so pick White to turn it off). It needs the same binds and has the sticky timer's timing, even if the timer is hidden. The sticky timer uses the arm time of the stock Stickybomb Launcher and the Sticky Jumper (0.8 seconds), so it's wrong for the Quickiebomb Launcher and the Scottish Resistance. To change the color and height of the Tempus speedo, see [Files you can edit](#files-you-can-edit).
 
 ## Casual
 

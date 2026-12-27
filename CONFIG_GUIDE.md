@@ -26,7 +26,7 @@ These function like normal class config files except the files in `#jump_class_c
 
 The rocket timer is turned on for Soldier and off for Demoman this way. Add `jh_rockettimer_on` or `jh_rockettimer_off` to a class's file in `#jump_class_config/` to change it. Without class configs it runs for every class.
 
-The sticky timer is the other way around: on for Demoman and off for Soldier, with `jh_stickytimer_on` and `jh_stickytimer_off`.
+The sticky timer is the other way around: on for Demoman and off for Soldier, with `jh_stickytimer_on` and `jh_stickytimer_off`. These also switch the sticky count's arming color.
 
 # BINDS
 

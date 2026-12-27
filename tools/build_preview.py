@@ -304,6 +304,8 @@ def _hud(screen, notes):
     screen.add(sticky_view)
     on_view(lambda vk: [(sticky_view, "Visible", int(hud_view(vk, "jump")))])
     on("stickyCount", lambda v: [(sticky, "Visible", int(v))])
+    # shown as while a sticky arms, like the sticky timer below
+    on("stickyArmColor", lambda v: [(sticky, "FGColor", look(v, "Grey"))])
 
     # Demoman's charge meter: 140 x 4 at 250, 359, a third full in General and Jump, with the markers
     # (siblings, not children of a painted panel: children of the painted background came out thinner in-game)

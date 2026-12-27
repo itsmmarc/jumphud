@@ -11,6 +11,7 @@
     // ===============================================================
     "file"          "../../cfg/jumphud/jh_crosshair_onhit.txt"
     "file"          "../../cfg/jumphud/jh_hitmarker_onhit.txt"
+    "file"          "../../cfg/jumphud/jh_color_stickycount.txt"
     // ===============================================================
     // HEALTH-AMMO-UBER DEFAULT ANIMATIONS
     // ===============================================================

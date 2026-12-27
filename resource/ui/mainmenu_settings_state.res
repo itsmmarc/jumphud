@@ -12,6 +12,7 @@
 "#base"         "../../../../cfg/jumphud/jh_m_windowresolution.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_ammostyle.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_stickycount.txt"
+"#base"         "../../../../cfg/jumphud/jh_m_stickyarmcolor.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_tempusposition.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_tempusbackground.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_tempusspeedobg.txt"

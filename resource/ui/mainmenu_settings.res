@@ -6675,7 +6675,7 @@
 										"ProportionalToParent"	"1"
 										"LabelText"	"3"
 										"TextAlignment"	"center"
-										"FGColor"	"255 255 255 255"
+										"FGColor"	"m0reGrey"
 										"Font"	"Preview_Main_9"
 									}
 								}
@@ -10808,7 +10808,7 @@
 									"XPos"	"0"
 									"ZPos"	"1"
 									"Wide"	"280"
-									"Tall"	"225"
+									"Tall"	"242"
 									"Title0"
 									{
 										"ControlName"	"CExLabel"
@@ -10896,11 +10896,26 @@
 										"FGColor"	"Button_Panel_Heading"
 										"wrap"	"1"
 									}
+									"Text2_1"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"6"
+										"YPos"	"162"
+										"ZPos"	"1"
+										"Wide"	"268"
+										"Tall"	"13"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Item"
+										"LabelText"	"The sticky count's arming color needs these binds too."
+										"TextAlignment"	"north-west"
+										"FGColor"	"Button_Panel_Heading"
+										"wrap"	"1"
+									}
 									"Title3"
 									{
 										"ControlName"	"CExLabel"
 										"XPos"	"6"
-										"YPos"	"168"
+										"YPos"	"185"
 										"ZPos"	"1"
 										"Wide"	"268"
 										"Tall"	"14"
@@ -10914,7 +10929,7 @@
 									{
 										"ControlName"	"CExLabel"
 										"XPos"	"6"
-										"YPos"	"186"
+										"YPos"	"203"
 										"ZPos"	"1"
 										"Wide"	"268"
 										"Tall"	"39"
