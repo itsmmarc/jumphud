@@ -1,5 +1,5 @@
 {
-  "source": "jumphud-svelte fb7a5aa (with uncommitted changes)",
+  "source": "jumphud-svelte dd6b88f (with uncommitted changes)",
   "repo": "D:/Files/_DEV/jumphud-svelte",
   "pages": [
     {
@@ -353,12 +353,6 @@
                   "tags": [
                     "Restart"
                   ]
-                },
-                {
-                  "type": "toggle",
-                  "id": "tempusSpeedoBg",
-                  "label": "Tempus Speedo Background",
-                  "default": false
                 }
               ]
             },
@@ -1120,6 +1114,87 @@
                   "id": "barGood",
                   "label": "Good Color",
                   "default": "bg-m0re-green"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tempusSpeedo",
+          "title": "Tempus Speedo",
+          "tags": [
+            "Jump only"
+          ],
+          "hasPreset": true,
+          "groups": [
+            {
+              "id": "tempusSpeedo",
+              "settings": [
+                {
+                  "type": "slider",
+                  "id": "tempusSpeedoYoff",
+                  "label": "Vertical Position",
+                  "min": 0,
+                  "max": 1,
+                  "default": 0.67,
+                  "step": 0.01,
+                  "isStepped": true,
+                  "note": "/speedo_yoff",
+                  "appliesNow": true
+                },
+                {
+                  "type": "color",
+                  "id": "tempusSpeedoColor",
+                  "label": "Color",
+                  "default": "bg-m0re-white",
+                  "extras": [
+                    "Rainbow"
+                  ],
+                  "appliesNow": true
+                }
+              ]
+            },
+            {
+              "id": "tempusSpeedoBackground",
+              "title": "Background",
+              "settings": [
+                {
+                  "type": "toggle",
+                  "id": "tempusSpeedoBg",
+                  "label": "Tempus Speedo Background",
+                  "default": false
+                },
+                {
+                  "type": "choice",
+                  "control": "buttons",
+                  "id": "tempusSpeedoLines",
+                  "label": "Height",
+                  "options": [
+                    "1 Speedo",
+                    "2 Speedos",
+                    "3 Speedos"
+                  ],
+                  "default": "1 Speedo"
+                },
+                {
+                  "type": "toggle",
+                  "id": "tempusSpeedoRounded",
+                  "label": "Rounded Corners",
+                  "default": true
+                },
+                {
+                  "type": "choice",
+                  "control": "opacity",
+                  "id": "tempusSpeedoOpacity",
+                  "label": "Opacity",
+                  "options": [
+                    "TransparentLightestBlack",
+                    "TransparentLightBlack",
+                    "TransparentMediumBlack",
+                    "TransparentBlack",
+                    "Black"
+                  ],
+                  "default": "TransparentBlack"
                 }
               ]
             }

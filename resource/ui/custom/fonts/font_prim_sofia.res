@@ -1074,7 +1074,7 @@
             {
                 "name"              "Sofia Sans Semi Condensed Bold" [$WINDOWS]
                 "name"              "Sofia Sans Semi Condensed" [$LINUX]
-                "tall"              "8"
+                "tall"              "9"
                 "weight"            "300"
                 "antialias"         "1"
                 "additive"          "1"
@@ -1086,7 +1086,7 @@
             {
                 "name"              "Sofia Sans Semi Condensed Bold" [$WINDOWS]
                 "name"              "Sofia Sans Semi Condensed" [$LINUX]
-                "tall"              "13"
+                "tall"              "15"
                 "weight"            "300"
                 "antialias"         "1"
                 "additive"          "1"
@@ -1098,7 +1098,7 @@
             {
                 "name"              "Sofia Sans Semi Condensed Bold" [$WINDOWS]
                 "name"              "Sofia Sans Semi Condensed" [$LINUX]
-                "tall"              "16"
+                "tall"              "19"
                 "weight"            "300"
                 "antialias"         "1"
                 "additive"          "1"
@@ -1110,7 +1110,7 @@
             {
                 "name"              "Sofia Sans Semi Condensed Bold" [$WINDOWS]
                 "name"              "Sofia Sans Semi Condensed" [$LINUX]
-                "tall"              "39"
+                "tall"              "46"
                 "weight"            "300"
                 "antialias"         "1"
                 "additive"          "1"

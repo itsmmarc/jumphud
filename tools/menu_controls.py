@@ -322,6 +322,62 @@ def slider(menu, name, text, w, y, cvar, low, high):
     return row, h
 
 
+STEP_W, STEP_VALUE_W = 28, 30          # StepperRow.svelte: four 28 x 20 keys, 2 apart, round the 30-wide value
+
+
+def stepper(name, text, w, y, value, steps, note=None):
+    """A number that isn't a cvar (StepperRow.svelte), so it can't be dragged: two keys that lower it, the value, two that
+    raise it. value: "0.67". steps: (key text, command) for the four. Returns (row, height, digits), digits: the value's
+    three digit labels. TF2 reads a value like 0.67 as a float and shows 0.670000, so each digit is a label of its own (the
+    font's digits are all as wide), and the keys' texts have a space on each side."""
+    row = box(name, 0, y, w, NOTE_ROW, 1)
+    x, cy = w - RIGHT - (4 * STEP_W + STEP_VALUE_W + 4 * 2), (NOTE_ROW - 20) // 2
+    row.add(*_labels(text, w, note, z=1)) if note else row.add(_label(text, w, h=NOTE_ROW, z=1))
+    digits = []
+    for i, (key_label, command) in enumerate(steps):
+        if i == 2:
+            val = box("Value", x, cy, STEP_VALUE_W, 20, 2, MouseInputEnabled=0)
+            # centred on 5.6, 11.3 (the point), 16.9 and 24.3: the digits are 7.4 wide and the point 3.9
+            digits = [label(f"D{j}", dx, 0, dw, 20, 1, value[at], "Menu_Value", C_TEXT, "center")
+                      for j, (dx, dw, at) in enumerate(((0, 11, 0), (12, 10, 2), (19, 11, 3)))]
+            row.add(val.add(*digits, label("Point", 8, 0, 7, 20, 1, ".", "Menu_Value", C_TEXT, "center")))
+            x += STEP_VALUE_W + 2
+        row.add(key_shadow(f"Shadow{i}", x, cy, STEP_W, 20, 2),
+                key(f"Step{i}", x, cy, STEP_W, 20, 3, f" {key_label} ", command, kind="button", round_bg="Section"))
+        x += STEP_W + 2
+    return row, NOTE_ROW, digits
+
+
+OPACITY_W, THUMB_W, THUMB_PAD = 140, 8, 2     # OpacitySlider.svelte; the thumb's image has THUMB_PAD round it for its shadow
+
+
+def opacity_slider(menu, name, text, w, y, options, default, captions):
+    """A slider with a step per option (OpacitySlider.svelte): a see-through button each, which logs where the thumb goes.
+    captions: the texts under its first and last steps."""
+    log = LogFile(menu.alias(name))
+    row = box(name, 0, y, w, NOTE_ROW, 1)
+    ctl = box("Control", w - RIGHT - OPACITY_W, (NOTE_ROW - 34) // 2, OPACITY_W, 34, 2)
+    n = len(options)
+    # each step's 1-unit mark. The thumb is centred on its middle, half a unit in, which is drawn into the thumb's image
+    centers = [round(THUMB_W / 2 + (OPACITY_W - THUMB_W - 1) / (n - 1) * i) for i in range(n)]
+    edges = [0] + [(a + b) // 2 for a, b in zip(centers, centers[1:])] + [OPACITY_W]
+    # the track's image is a unit taller, for the light line under it
+    ctl.add(image("Track", 0, 6, OPACITY_W, 5, 1, IMG + "step_track"))
+    thumb = image("Thumb", centers[options.index(default)] - THUMB_W // 2 - THUMB_PAD, -1, THUMB_W + 2 * THUMB_PAD + 1, 21, 12,
+                  IMG + "step_thumb")
+    for i, (option, cx) in enumerate(zip(options, centers)):
+        x0, x1 = edges[i], edges[i + 1]
+        alias = log.value(menu.alias(name, f"o{i}"),
+                          [] if option == default else [(thumb, "XPos", cx - THUMB_W // 2 - THUMB_PAD)])
+        ctl.add(fill(f"Mark{i}", cx, 14, 1, 5, 2, C_LABEL),
+                click(f"Click{i}", x0, 0, x1 - x0, 34, 10, menu.act(name, option, alias),
+                      hover_image("step", (x1 - x0, 34, cx - x0, 14, 5)), pressed=False))
+    ctl.add(thumb, label("Low", 0, 21, 40, 12, 3, captions[0], "Menu_Note", C_LABEL),
+            label("High", OPACITY_W - 40, 21, 40, 12, 3, captions[1], "Menu_Note", C_LABEL, "east"))
+    row.add(_label(text, w, h=NOTE_ROW, z=1), ctl)
+    return row, NOTE_ROW
+
+
 def _control_key(name, x, y, w, h, command=None, danger=False):
     """A button that opens a popover (a dropdown, the glyph picker, Reset): a raised key, its click, and an Open layer
     that sinks it while its popover is open. Labels added to it go above the Open layer (z 13), so they still show. Returns (key, open layer,

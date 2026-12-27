@@ -3983,6 +3983,18 @@
         // >>> HUD Settings menu fonts
         // HUD Settings menu fonts (made by tools/build_settings_menu.py): the font list shows each font in
         // itself, at the list's size (10, so tall 13), from tools/font_list_fonts.res.
+        "Menu_Value"	// a stepper's number (14)
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
+                "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
+                "tall"              "18"
+                "weight"            "700"
+                "antialias"         "1"
+            }
+        }
         "Menu_Tab_Bold"	// the current page tab (13)
         {
             "1"

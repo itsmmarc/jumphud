@@ -35,7 +35,6 @@ Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte
 | damageColor | Default, Rainbow, Disabled, colours | `jh_damage_i_{default\|rainbow\|none\|<color>}` | `jh_damageindicator_clr.txt` | |
 | tempusPosition | 6 positions | `jh_tempus_sidepanel_{tl\|tr\|ml\|mr\|bl\|br}` | `jh_tempus_sidepanel_position.txt` | Middle Right is the default (`def`). |
 | tempusBackground | toggle | `jh_tempusbg_{enable\|disable}` | `jh_tempusbg_scheme.txt`, `jh_tempusbg_panel.txt` | Restart |
-| tempusSpeedoBg | toggle | `jh_tempusspeedobg_{on\|off}` | `jh_tempusspeedobg.txt` | |
 | chatPosition | Top, Bottom | `jh_chat_position_{top\|bot}` | `jh_chat_position.txt` | |
 | teamStyle | Large, Small | `jh_teamstatus_{large\|small}` | `jh_teamstatus.txt` | |
 | newCasualLayout | toggle | `jh_rayslike_{on\|off}` | `jh_rl_<part>.txt` (12) | Beta, off by default; planned as the default later. Files in `resource/ui/custom/rayslike/`, one per part, read only in Casual Mode (`<file>_casual.res` #bases the log above `<file>_casual_base.res`, the current layout). Needs a restart only after updating (the `Ingame_Huge` fonts). |
@@ -107,6 +106,12 @@ The Spraypaint section's bind list (`SprayBinds`) and the Spray Binds section (`
 | barTransparent | toggle | `jh_bspeedo_trans_{on\|opaque}` | `jh_barspeedo_transparency.txt` | |
 | barMarkers | toggle | `jh_bspeedo_ss_{on\|off}` | `jh_barspeedo_sweetspots.txt` | |
 | barBorders | Disabled, Minimal, Outlined | `jh_bspeedo_otype_{none\|min\|outline}` | `jh_barspeedo_otype.txt` | Exists already, despite the TODO in the mockup. |
+| tempusSpeedoYoff | 0.00 to 1.00 in 0.01 steps | `jh_tspeedo_yp_<0-100>` | `jh_tspeedo_y.txt`, `jh_tspeedobg_y.txt` | The first file holds `jh_tspeedo_y_<n>`, which only runs `sm_speedo_yoff`, and `jh_tempusspeedo_apply` execs it (class configs, `#tempus_speedo_config.cfg`). The second moves the background. Empty is 0.67. Made by `tools/build_tempus_speedo.py`. |
+| tempusSpeedoColor | Rainbow, colours | `jh_tspeedo_cp_{rainbow\|<color>}` | `jh_tspeedo_c.txt` | Holds `jh_tspeedo_c_<color>`. Empty is White. Rainbow runs `sm_speedocustom` first, as `sm_speedorainbow` only toggles |
+| tempusSpeedoBg | toggle | `jh_tempusspeedobg_{on\|off}` | `jh_tempusspeedobg.txt` | Shows `tempusspeedobg_base.res`, which `scripts/hudlayout.res` always loads |
+| tempusSpeedoLines | 1, 2, 3 Speedos | `jh_tspeedobg_lines_{1\|2\|3}` | `jh_tspeedobg_lines.txt` | A panel per height (`Lines1` to `Lines3`), since how low each can go depends on its height |
+| tempusSpeedoRounded | toggle | `jh_tspeedobg_round_{on\|off}` | `jh_tspeedobg_round.txt` | `PaintBackgroundType` |
+| tempusSpeedoOpacity | 5 blacks | `jh_tspeedobg_alpha_{lightest\|light\|medium\|dark\|black}` | `jh_tspeedobg_alpha.txt` | `bgcolor_override`. Empty is `TransparentBlack` |
 | Section Reset | | `jh_speedos_s_preset_jumphud`, `jh_speedos_d_preset_jumphud`, `jh_bspeedos_preset_jumphud` | | |
 
 ## Crosshair page

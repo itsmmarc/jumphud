@@ -73,7 +73,7 @@ Swap the HUD into Casual Mode by clicking the logo on the main menu
 
 Click **HUD Settings** in the menu for options for speedos, fonts, crosshairs, shaders, sprays, and more.
 
-Modify the Tempus speedo colour & position in `cfg/#tempus_speedo_config.cfg`
+Modify the Tempus speedo colour & position in HUD Settings > Speedos > Tempus Speedo
 
 Adjust the highlight ranges of HUD speedo's dynamic colors in `jumphud/materials/speedo/colors/ranges/`
 

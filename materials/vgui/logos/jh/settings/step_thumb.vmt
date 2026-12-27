@@ -1,0 +1,10 @@
+// HUD Settings menu: a stepped slider's thumb and its shadow (made by tools/build_settings_menu.py). In a 13 x 21 panel, 2.5 left of and 1 above the thumb.
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/settings/step_thumb"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

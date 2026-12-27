@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU: Pop_Picker8, from mainmenu_settings.res (jumphud-svelte fb7a5aa (with uncommitted changes)), made by
+// HUD SETTINGS MENU: Pop_Picker8, from mainmenu_settings.res (jumphud-svelte dd6b88f (with uncommitted changes)), made by
 // tools/build_settings_menu.py. #base'd by a logged file (jh_m_view or jh_m_pop) while it shows.
 "speedos_demoman_picker8.res"
 {

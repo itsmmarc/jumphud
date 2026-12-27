@@ -32,11 +32,12 @@ import re
 from pathlib import Path
 
 import build_preview
+import build_tempus_speedo as TS
 import menu_controls
 import menu_kit
 import settings_aliases as SA
 from menu_controls import (NOTE_ROW, Menu, _label, color_picker, color_row, cvar_toggle, dropdown, glyphs, grid,
-                           linux_stripe, picker_size, reset_control, segments, slider, sprays, tiles, toggle)
+                           linux_stripe, opacity_slider, picker_size, reset_control, segments, slider, sprays, stepper, tiles, toggle)
 from menu_kit import (B_EDGE, B_SWATCH_SMALL, B_LINE_LEFT, B_LIT_RAISED, B_POPOVER_SHADOW, B_RAISED, B_SECTION_RECESS, B_FOOTER_FRAME, B_COLUMN_LINE, C_DANGER,
                       C_EDGE, C_LABEL, C_LAMP, C_MENU, C_POPOVER, C_POPOVER_DIM, C_SECTION, C_SELECTED, C_TEXT, COLORS, HUD, IMG, LAMP,
                       LABEL_X, RIGHT, ROW, SWATCH_W, TAG_PAD, LogFile, Panel, aliases, bordered, box, child, click, fill, grid_lines,
@@ -91,7 +92,9 @@ SHORT_MAX = 18
 _shorts = {}
 
 
-SHORT_NAMES = {"tempusSprays": "tsprays"}   # jh_m_view_sprays_tempussprays was over the limit
+# over the limits: jh_m_view_sprays_tempussprays, jh_m_view_speedos_tempusspeedo and the section's longer settings
+SHORT_NAMES = {"tempusSprays": "tsprays", "tempusSpeedo": "tspeedo",
+               **{f"tempusSpeedo{k}": f"tspeedo{k.lower()}" for k in ("Yoff", "Color", "Lines", "Rounded", "Opacity")}}
 
 
 def short(name):
@@ -137,13 +140,17 @@ def default_command(sid):
         return real_command(sid, s["default"])
     if s["type"] == "color":
         return real_command(sid, colour_name(s["default"]))
+    if s.get("isStepped"):   # also what its four keys do next
+        return f"{real_command(sid, TS.value(TS.DEFAULT))}; jh_m_ty_s{TS.DEFAULT}"
     return real_command(sid, s["default"])
 
 
 # Settings whose picks change the speedo previews' materials (they #base the HUD's speedo files): picking one reloads
 # them, so the preview shows it straight away
-SPEEDO_RELOAD = {s["id"] for p in DATA["pages"] if p["id"] == "speedos" for sec in p["sections"] for g in sec["groups"]
-                 for s in g["settings"]} | {"mainFont", "shadowStyle"}
+SPEEDO_RELOAD = {s["id"] for p in DATA["pages"] if p["id"] == "speedos" for sec in p["sections"]
+                 if sec["id"] != "tempusSpeedo" for g in sec["groups"] for s in g["settings"]} | {"mainFont", "shadowStyle"}
+# The mockup's appliesNow: picking one runs its command straight away, so it doesn't light Apply Changes
+APPLIES_NOW = {sid for sid, s in SETTINGS.items() if s.get("appliesNow")}
 
 # (setting id, value) -> the alias that logs picking it, so the preview's changes can be added to that log
 PICKS = {}
@@ -168,7 +175,7 @@ class SettingsMenu(Menu):
             PICKS[(name, value)] = alias      # the preview's changes are logged with it (build_preview)
         cmds = [c for c in (real_command(name, value), alias) if c]
         cvar_only = isinstance(SPECS.get(name), dict) and SPECS[name].get("kind") == "cvar"
-        if not cvar_only:
+        if not cvar_only and name not in APPLIES_NOW:
             cmds.append("jh_m_pending_on")
         if name in RESTART_IDS:
             cmds.append("jh_m_restart_on")
@@ -492,6 +499,13 @@ section_notes = {
 }
 
 
+section_notes[("speedos", "tempusSpeedo")] = notes_panel("Notes_tempusSpeedo", lambda c, y: info_notes(c, [
+    ("Vertical Position", [
+        "Click the preview to move the speedo, use the buttons to adjust it.",
+        "The selected value is run on spawn, when the Tempus speedo hotbar buttons are pressed, and to align the HUD's "
+        "Tempus speedo background"])], y))
+
+
 def class_notes(c, y):
     """The bars' notes follow their Class: a box for each, which the Class's log swaps (CLASS_NOTES)."""
     tall = 0
@@ -529,6 +543,22 @@ notice.add(label("Icon", 6, (NOTICE_H - 12) // 2, 12, 12, 1, menu_controls.RESTA
                  "center"),
            label("Text", 24, 0, PREVIEW_W - 30, NOTICE_H, 1, "Restart game to apply all changes", "Menu_Item", C_LABEL))
 pv.add(notice)
+# Over the preview in the Tempus Speedo section (PositionPicker.svelte): a see-through button per 0.01 that lights up under
+# the mouse and centres a one-line background on it. Placed in fractions of the preview, whose whole 480-tall screen shows
+# there. Each is a unit of that screen taller than its 0.01, so no pixel is left between two. Its own file, #based by
+# jh_m_view only while the section is open (split).
+position_picker = box("PositionPicker", 0, 0, PREVIEW_W, PREVIEW_H, 3, visible=False)
+for v in range(101):
+    mid = TS.top(v) + TS.BG_TALL[1] / 2
+    y0, y1 = max(mid - 2.4, 0) if v else 0, min(mid + 2.4, 480)
+    if y0 >= 480:
+        break      # below the screen: only the row's keys reach these
+    strip = click(f"Y{v}", 0, build_preview.pf(y0 / 480), "f0", build_preview.pf(min(y1 - y0 + 1, 480 - y0) / 480), 1,
+                  f"jh_m_ty_p{v}", pressed=False)
+    strip.keys.update(ArmedBGColor_Override="143 195 31 153", DepressedBGColor_Override="143 195 31 153",
+                      SelectedBGColor_Override="143 195 31 153")
+    position_picker.add(strip)
+pv.add(position_picker)
 # the footer: one panel the size of the whole footer (its gaps along its top and left, inside the column's lines), an
 # edge above it
 foot = box("Footer", 0, LIST_H - FOOTER, PREVIEW_W, FOOTER, 3, PaintBackground=1, BGColor_Override=C_SECTION)
@@ -643,7 +673,7 @@ def shared_color(sid, s, w, y):
         PICKS[(sid, v)] = log_alias
         pick = f"jh_m_{short(sid)}_p_{v4}"
         cmds = [real_command(sid, v), log_alias, f"{word}_clear", f"{word}_log", f"echo jh_m_c{k}s_{v4}", "console_unlog",
-                "jh_m_pending_on", f"{popup.name}_clear"] + (["jh_m_speedo_reload"] if sid in SPEEDO_RELOAD else [])
+                "" if sid in APPLIES_NOW else "jh_m_pending_on", f"{popup.name}_clear"] + (["jh_m_speedo_reload"] if sid in SPEEDO_RELOAD else [])
         color_lines.extend(chain(pick, [cm for cm in cmds if cm]))
         binds.append(f"alias jh_m_c{k}_{v4} {pick}")
     color_lines.extend(chain(f"jh_m_{short(sid)}_b", binds))
@@ -698,17 +728,47 @@ def hide_row(s, row, ry, rh, body, cont, later, content, content_h, top, bh):
     return ch
 
 
+def position_row(sid, s, w, y):
+    """The Tempus speedo's position (the mockup's isStepped slider). jh_m_ty_p<n> picks a position: it runs the HUD's alias,
+    logs the row and the preview, and saves jh_m_ty_s<n>, which points the row's four keys (jh_m_ty_k<i>) at the positions
+    they'd go to. The preview's strips run the same aliases. The saved one is exec'd with this menu's cfg, so the keys are
+    right after a restart, without sending the server anything."""
+    row, h, digits = stepper(sid, s["label"], w, y, TS.value(TS.DEFAULT),
+                          [(t, f"jh_m_ty_k{i}") for i, t in enumerate(("-.10", "-.01", "+.01", "+.10"))], s.get("note"))
+    log = LogFile(menu.alias(sid))
+    word = word_files[sid] = f"jh_m_{short(sid)}_o"
+    for v in range(101):
+        alias = log.value(menu.alias(sid, str(v)), [] if v == TS.DEFAULT else [
+            (d, "LabelText", c) for d, c in zip(digits, TS.value(v).replace(".", ""))])
+        PICKS[(sid, TS.value(v))] = alias
+        color_lines.append(f'alias jh_m_ty_s{v} "' + "; ".join(
+            f"alias jh_m_ty_k{i} jh_m_ty_p{min(max(v + d, 0), 100)}" for i, d in enumerate((-10, -1, 1, 10))) + '"')
+        color_lines.extend(chain(f"jh_m_ty_p{v}", [
+            real_command(sid, TS.value(v)), alias, f"{word}_clear", f"{word}_log", f"echo jh_m_ty_s{v}", "console_unlog",
+            f"jh_m_ty_s{v}", f"{popup.name}_clear"]))
+    color_lines.extend(f'alias jh_m_ty_k{i} ""' for i in range(4))      # defined for the checks; the next lines set them
+    startup_lines.extend([f"jh_m_ty_s{TS.DEFAULT}", f"exec jumphud/{word}.txt"])
+    return row, h
+
+
+startup_lines = []   # run at the end of jh_settings_menu.cfg
+
+
 def build_row(sid, s, w, y, broken):
     """One setting's row. Returns (row, height)."""
     spec = SPECS[sid]
     kind = s["type"]
-    # a note (a second line under the label) is only built for toggles so far
-    assert not s.get("note") or kind == "toggle", f"{sid}: a note on a {kind} row isn't built yet"
+    # a note (a second line under the label) is only built for toggles and the stepper so far
+    assert not s.get("note") or kind == "toggle" or s.get("isStepped"), f"{sid}: a note on a {kind} row isn't built yet"
     if kind == "toggle":
         if spec.get("kind") == "cvar":
             row, h = cvar_toggle(menu, sid, s["label"], w, y, spec["cvar"], note=s.get("note"))
         else:
             row, h = toggle(menu, sid, s["label"], w, y, default=s["default"], note=s.get("note"))
+    elif s.get("isStepped"):
+        row, h = position_row(sid, s, w, y)
+    elif s.get("control") == "opacity":
+        row, h = opacity_slider(menu, sid, s["label"], w, y, s["options"], s["default"], ("20%", "100%"))
     elif kind == "slider":
         row, h = slider(menu, sid, s["label"], w, y, spec["cvar"], s["min"], s["max"])
     elif kind in ("color", "speedoColor"):
@@ -973,8 +1033,8 @@ def section_height(sec):
         for s in g["settings"]:
             y += {"tiles": (0 if s.get("isLabelHidden") else ROW) + -(-len(s.get("options", [])) // 4) * 72,
                   "grid": -(-len(s.get("options", [])) // s.get("columns", 2)) * ROW,
-                  "sprays": NOTE_ROW}.get(s.get("control"), None) or (
-                NOTE_ROW if s.get("note") else
+                  "sprays": NOTE_ROW, "opacity": NOTE_ROW}.get(s.get("control"), None) or (
+                NOTE_ROW if s.get("note") or s.get("isStepped") else
                 ROW + 10 if s["type"] == "slider" else
                 ROW * 2 if s.get("control") == "buttons" and stacked_buttons(s) else ROW)
         y += info_height(g)
@@ -1128,6 +1188,8 @@ def view_changes(pid, open_sid):
     note = section_notes.get((pid, open_sid)) or section_notes.get((None, open_sid))
     if note:
         ch.append((note, "Visible", 1))
+    if (pid, open_sid) == ("speedos", "tempusSpeedo"):
+        ch.append((position_picker, "Visible", 1))
     return ch
 
 
@@ -1315,6 +1377,13 @@ def write_fonts():
     show = (HUD / "tools/font_list_fonts.res").read_text(encoding="utf-8")
     out = ["        // HUD Settings menu fonts (made by tools/build_settings_menu.py): the font list shows each font in",
            "        // itself, at the list's size (10, so tall 13), from tools/font_list_fonts.res."]
+    out += ['        "Menu_Value"\t// a stepper\'s number (14)',
+            "        {", '            "1"', "            {",
+            '                "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]',
+            '                "name"              "IBM Plex Sans Condensed" [$LINUX]',
+            '                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight',
+            '                "tall"          "18"', '                "weight"        "700"', '                "antialias"     "1"',
+            "            }", "        }"]
     out += ['        "Menu_Tab_Bold"\t// the current page tab (13)',
             "        {", '            "1"', "            {",
             '                "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]',
@@ -1343,6 +1412,50 @@ def write_fonts():
     p.write_bytes(t.encode("utf-8"))
 
 
+def write_step_slider():
+    """The opacity slider's images (themes.css, .step-slider): a track cut into the panel, and a light thumb."""
+    import math
+    dark = lambda a: 1 - (1 - a) ** 2.2      # black at a, for TF2's linear light (make_menu_textures.LINEAR_LIGHT)   # noqa: E731
+    th = 64
+    rows = []
+    for py in range(th):                     # 5 units: the 4 of the track, then a 1 px light line at 1080p
+        u = (py + 0.5) / th * 5
+        if u < 4:
+            shade = 0.7 * 0.5 * (1 - math.erf((u - 1) / math.sqrt(2)))      # inset 0 1 2 black 70%
+            rows.append(tuple(round(c * (1 - shade)) for c in lerp((15, 16, 12), (28, 29, 23), u / 4)) + (255,))
+        else:
+            rows.append((255, 255, 255, 8 if u < 4 + 1 / 2.25 else 0))
+    texture("step_track", 4, th, [[r] * 4 for r in rows],
+            "HUD Settings menu: a stepped slider's track (made by tools/build_settings_menu.py). In a 5-unit panel, scaled.")
+    w_u, h_u, pad, px_u = 13, 21, 2.5, 1 / 2.25   # the 8 x 16 thumb at (2.5, 1), and room for its shadow (0 1.5 2 black 50%)
+    w, h, n = 64, 64, 4
+    face0, face1, edge = (243, 242, 230), (185, 184, 166), menu_kit.EDGE_RGB
+    half = lambda p, a, b: 0.5 * (math.erf((p - a) / math.sqrt(2)) - math.erf((p - b) / math.sqrt(2)))   # noqa: E731
+
+    def at(x, y):
+        d = menu_kit.rounded_sdf(x, y, pad, 1, pad + 8, 17, 1.5)
+        if d > 0:
+            return (0, 0, 0), dark(0.5 * half(x, pad, pad + 8) * half(y, 2.5, 18.5))
+        if d > -px_u:
+            return edge, 1
+        c = lerp(face0, face1, (y - 1) / 16)
+        if x < pad + 2 * px_u or y < 1 + 2 * px_u:
+            c = lerp(c, (255, 255, 255), 0.8)
+        elif x > pad + 8 - 2 * px_u or y > 17 - px_u - 1:
+            c = lerp(c, (0, 0, 0), 0.25)
+        return c, 1
+    rows = []
+    for py in range(h):
+        row = []
+        for px in range(w):
+            got = [at((px + (i + 0.5) / n) * w_u / w, (py + (j + 0.5) / n) * h_u / h) for i in range(n) for j in range(n)]
+            a = sum(g[1] for g in got) / len(got)
+            row.append(tuple(round(sum(g[0][k] * g[1] for g in got) / (a * len(got))) if a else 0 for k in range(3)) + (round(255 * a),))
+        rows.append(row)
+    texture("step_thumb", w, h, rows, "HUD Settings menu: a stepped slider's thumb and its shadow (made by "
+            "tools/build_settings_menu.py). In a 13 x 21 panel, 2.5 left of and 1 above the thumb.")
+
+
 def write_textures():
     # a tab's hover: the header's gradient lit green towards the bottom, and a dim lamp (themes.css .menu-tab:hover),
     # opaque since TF2 blends in linear light; drawn on the tab's 1080p pixel grid
@@ -1369,6 +1482,7 @@ def write_textures():
             for py in range(hp_tab)]
     texture("tab_on", 4, th, [[rows[int((y + 0.5) * hp_tab / th)]] * 4 for y in range(th)],
             "HUD Settings menu: the current tab's glow and lamp (made by tools/build_settings_menu.py).")
+    write_step_slider()
     # Apply Changes while lit and hovered: the brighter lit gradient, a 1 px highlight, a 1 px shadow line
     ap = 36 * 2.25
     hp = int(ap)
@@ -1412,6 +1526,7 @@ for (pid, sid), lst in lists.items():
         split_popovers(child(lst, "Content"), name + "_")   # first, so the list's file has their stubs
         split(lst, name + ".res")
 split_popovers(frame, "")
+split(position_picker, "speedos_tspeedo_position.res")
 
 
 
@@ -1461,7 +1576,8 @@ menu_cfgs = {
         ["// Aliases the menu adds: GAP ones over the HUD's own, NEW ones log files nothing reads yet (the feature isn't built)"]
         + new_lines + file_lines + ["", "// Colour pickers (shared_color)"] + color_lines
         + preview_lines
-        + ["", "// Reset All and the sections' Resets"] + reset_lines,
+        + ["", "// Reset All and the sections' Resets"] + reset_lines
+        + ["", "// What the Tempus speedo's position keys do: the default's, then the saved position's (position_row)"] + startup_lines,
     "jh_settings_menu_logs.cfg":
         ["// The menu's logged files"] + [line for log in LogFile.all for line in aliases(log) + [""]],
 }

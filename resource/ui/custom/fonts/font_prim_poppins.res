@@ -1067,7 +1067,7 @@
             {
                 "name"              "Poppins Black Italic" [$WINDOWS]
                 "name"              "Poppins" [$LINUX]
-                "tall"              "8"
+                "tall"              "11"
                 "weight"            "300"
                 "antialias"         "1"
                 "additive"          "1"
@@ -1079,7 +1079,7 @@
             {
                 "name"              "Poppins Black Italic" [$WINDOWS]
                 "name"              "Poppins" [$LINUX]
-                "tall"              "13"
+                "tall"              "17"
                 "weight"            "300"
                 "antialias"         "1"
                 "additive"          "1"
@@ -1091,7 +1091,7 @@
             {
                 "name"              "Poppins Black Italic" [$WINDOWS]
                 "name"              "Poppins" [$LINUX]
-                "tall"              "16"
+                "tall"              "21"
                 "weight"            "300"
                 "antialias"         "1"
                 "additive"          "1"
@@ -1103,7 +1103,7 @@
             {
                 "name"              "Poppins Black Italic" [$WINDOWS]
                 "name"              "Poppins" [$LINUX]
-                "tall"              "39"
+                "tall"              "52"
                 "weight"            "300"
                 "antialias"         "1"
                 "additive"          "1"

@@ -19,6 +19,7 @@ import math
 import re
 from pathlib import Path
 
+import build_tempus_speedo as TS
 import menu_controls
 from menu_kit import C_MENU, C_TEXT, COLORS, HUD, IMG, Panel, box, image, label, text_width
 from vtf import texture
@@ -35,7 +36,7 @@ HUD_PAGES = ("hud", "speedos", "crosshair")
 VIEWS = {None: ("soldier", 1, 240), "fonts": ("soldier", 1.6, 330), "general": ("demoman", 1, 240),
          "jump": ("demoman", 1, 240), "jumpSoldier": ("soldier", 1, 240),
          "jumpDemoman": ("demoman", 1, 240), "soldier": ("soldier", 2, 300), "demoman": ("demoman", 2, 300),
-         "bars": ("demoman", 2, 270), "xhair": ("soldier", 5, 240)}
+         "bars": ("demoman", 2, 270), "tempusSpeedo": ("soldier", 1, 240), "xhair": ("soldier", 5, 240)}
 # TF2 Crosshair shows the overview (the user's choice: the menu can't read TF2's crosshair cvars, so there's nothing to
 # zoom in on)
 CROSSHAIR_VIEWS = ("xhair",)
@@ -156,10 +157,14 @@ def option_values(s):
         return [True, False]
     if s["type"] == "color":
         return [*(s.get("extras") or []), *COLORS]
+    if s.get("isStepped"):       # the Tempus speedo's position
+        return [TS.value(v) for v in range(101)]
     return list(s["options"])
 
 
 def default_value(s):
+    if s.get("isStepped"):
+        return TS.value(TS.DEFAULT)
     return colour_name(s["default"]) if s["type"] == "color" else s["default"]
 
 
@@ -263,12 +268,31 @@ def _hud(screen, notes):
     screen.add(centre)
     on("tempusBackground", lambda v: [(side_bg, "Visible", int(v)), (centre_bg, "Visible", int(v))])
 
-    # the Tempus speedo's background (tempusspeedobg.res): 80 x 24, 91 below the middle, rounded, 0 0 0 200
-    sbg = pfill("TempusSpeedoBg", 280, 319, 80, 24, 3, "0 0 0 200", PaintBackgroundType=2)
-    # in CenterPrintText, like the real one (in the font files, so it follows Main Font)
-    sbg.add(text(plabel("Speed", 0, 0, 80, 24, 1, "520", WHITE, "center", par=(80, 24)), "Center", T_SPEEDOBG))
-    screen.add(sbg)
-    on("tempusSpeedoBg", lambda v: [(sbg, "Visible", int(v))])
+    # the Tempus plugin's speedo, only in its own section: 1 to 3 speeds, in CenterPrintText like the real one (it's in the
+    # font files, so it follows Main Font), 3 below the top of the background (tempusspeedobg_base.res). A group per
+    # height, as each stops at the bottom of the screen at its own position. The speeds are one label, too narrow for two
+    # on a line, so each font's own line height spaces them.
+    ts_view = full("TempusSpeedo", 3)
+    screen.add(ts_view)
+    on_view(lambda vk: [(ts_view, "Visible", int(hud_view(vk, "tempusSpeedo")))])
+    ts_bgs, ts_texts = {}, {}
+    for n, tall in TS.BG_TALL.items():
+        group, show = full(f"Lines{n}", 1), full("Bg", 1)
+        ts_bgs[n] = pfill("Fill", 280, 319, 80, tall, 1, "TransparentBlack", PaintBackgroundType=2)
+        ts_texts[n] = text(plabel("Speeds", 300, 322, 40, 24 * n, 2, " ".join(("520", "390", "650")[:n]), "m0reWhite",
+                                  "north", CenterWrap=1), "Center", T_SPEEDOBG)
+        group.add(show.add(ts_bgs[n]), ts_texts[n])
+        ts_view.add(group)
+        on("tempusSpeedoBg", lambda v, show=show: [(show, "Visible", int(v))])
+        on("tempusSpeedoLines", lambda v, group=group, n=n: [(group, "Visible", int(v.startswith(str(n))))])
+
+    def ts_position(v):
+        at = {n: TS.bg_top(round(float(v) * 100), n) for n in TS.BG_TALL}
+        return [c for n, y in at.items() for c in ((ts_bgs[n], "YPos", pf(y / SH)), (ts_texts[n], "YPos", pf((y + 3) / SH)))]
+    on("tempusSpeedoYoff", ts_position)
+    on("tempusSpeedoColor", lambda v: [(t, "FGColor", look(v, "White")) for t in ts_texts.values()])   # Rainbow shows white
+    on("tempusSpeedoRounded", lambda v: [(b, "PaintBackgroundType", 2 if v else 0) for b in ts_bgs.values()])
+    on("tempusSpeedoOpacity", lambda v: [(b, "BGColor_Override", v) for b in ts_bgs.values()])
 
     # TF2's crosshair, while the HUD's is off (not in the crosshair sections). Always the default style and size: the
     # menu can't read TF2's crosshair cvars.
@@ -485,6 +509,7 @@ def _speedo_material(cls, kind):
 def _speedos(screen, notes, cls):
     """SpeedoStack.svelte: the class's slots, 18 tall and 72 wide at Medium, centred 54 below the middle (the HUD's
     speedos panel). Each slot holds every speedo it can show, the picked one shown, as CTFImagePanels like the HUD's.
+    Hidden in the Tempus Speedo section, so only the plugin's speedo shows there (the user's choice, not in the mockup).
     Two copies: still (the 4th sample speed, d_l_still) and moving, which only the speedo sections show. The shadows
     are s_l / s_r, which #base the HUD's shadow style files (Blur's blurred digits, offset 0; Offset's sharp ones, 1 down
     and right), in Main_Shadow like the HUD's."""
@@ -527,7 +552,7 @@ def _speedos(screen, notes, cls):
         screen.add(view)
         stacks.append(stack)
         on_view(lambda vk, view=view, moving=moving: [(view, "Visible", int(
-            vk[0] == "hud" and cls_of(vk) == cls and vk[1] not in ("bars", *CROSSHAIR_VIEWS)
+            vk[0] == "hud" and cls_of(vk) == cls and vk[1] not in ("bars", "tempusSpeedo", *CROSSHAIR_VIEWS)
             and (vk[1] in MOVING_VIEWS) == moving))])
     for n, copies in slot_kinds.items():
         on(f"{cls}{n}", lambda v, copies=copies: [(p, "Visible", int(k == v)) for shown in copies
@@ -1196,7 +1221,9 @@ def write_fonts():
             entries = []
             for family, source in sources:
                 block = _block_of(src, source)
-                entries += [(f"Preview_{family}_{t}", _retall(block, t, path)) for t in by_family.get(family, [])]
+                # CenterPrintText is taller in some fonts (Poppins 24, not 18), and its lines are spaced by that
+                k = int(re.search(r'"tall"\s+"(\d+)"', block, re.I).group(1)) / T_SPEEDOBG if family == "Center" else 1
+                entries += [(f"Preview_{family}_{t}", _retall(block, round(t * k), path)) for t in by_family.get(family, [])]
             _put_block(path, entries, "        ")
     scheme = HUD / "resource/scheme/fonts_scheme.res"
     xhair = (HUD / "resource/scheme/crosshairs_scheme.res").read_text(encoding="utf-8")

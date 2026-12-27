@@ -106,8 +106,17 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
   `#base`d after each logged font file (clientscheme, sourcescheme, the speedo `main.vmt` files, the alignment files).
 - **Notes.** A setting with the mockup's `note` gets a 48-tall row: the label, then the note in `Menu_Note` (9) under
   it, centred as one block, with the checkbox centred too (`menu_controls._labels`). Its hover image is made at that
-  height (`hover_image("row", (..., 48))`). So far the builder only builds notes on toggles, and stops on any other
-  kind.
+  height (`hover_image("row", (..., 48))`). So far the builder only builds notes on toggles and the stepper, and
+  stops on any other kind.
+- **Tempus Speedo** (`position_row`, `menu_controls.stepper`, `opacity_slider`). The position isn't a cvar, so it can't be
+  dragged. `jh_m_ty_p<n>` picks one: the HUD's alias, the row's and preview's log, then `jh_m_ty_s<n>`, which points the
+  four keys (`jh_m_ty_k0` to `k3`) at the positions they'd go to. `jh_m_tspeedoyoff_o.txt` holds that alias's name, and
+  `jh_settings_menu.cfg` execs it at its end, so a restart keeps it without sending the server a command. The strips over
+  the preview (`position_picker`) run the same aliases, and are in their own split file. TF2 reads
+  a text like `0.67` as a float and shows `0.670000`, so the value is a label per digit. The opacity slider is a button per
+  step that logs the thumb's `XPos`. Settings with the mockup's `appliesNow` leave out `jh_m_pending_on`. In the preview,
+  the speeds are one wrapped label, so each Main Font's own line height spaces them, and Rainbow shows white. The HUD's
+  aliases are made by `python tools/build_tempus_speedo.py`, which also holds the background's positions.
 - **Spray pickers** (the mockup's `sprays` control, `menu_controls.sprays`): a 44-unit thumbnail, two rows tall, and a
   popover with a Default item (the slot's own decal, `tempusSprayDefaults`), then a column per texture, 4 a band
   (`spray_families`, `spray_layout`): its 68 x 82 tile (image and name bar), then its FB and WH versions as tiles
@@ -137,7 +146,7 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
 - **Section notes** (PreviewColumn.svelte's Info, SpeedoInfo.svelte) sit under the preview, in a `Notes` box that
   reaches the footer. `jh_m_restart_on` shrinks it to end above the restart notice. Its `Inner` box leaves room for
   the Linux note with a static `[$LINUX]` key, since a logged value can't carry one. Each note set (the three Jump sections, and the
-  Soldier, Demoman and Bars speedo sections) is its own scroll panel, shown by `jh_m_view`. Mirror World's note is
+  Soldier, Demoman, Bars and Tempus speedo sections) is its own scroll panel, shown by `jh_m_view`. Mirror World's note is
   inside `Notes_shaders`, which `jh_m_view` shows, and the shader's log shows the note itself (`TILE_EXTRAS`), so it
   needs both. The headings and values use `Menu_Info_Heading` / `Menu_Info_Value`, written by hand in `fonts_scheme.res`.
 - **Depth** (themes.css, mockup 4f39c73 and a2c55bf): section headings are recessed (`Menu_Section_Recess`: an edge on

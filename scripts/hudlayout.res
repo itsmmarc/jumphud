@@ -46,8 +46,13 @@
 "#base"         "../../../cfg/jumphud/jh_tempus_sidepanel_position.txt"
 // active shader
 "#base"         "../resource/ui/shader.res"
-// tempus speedo bg
+// tempus speedo bg: its position, height, corners and opacity, whether it shows, then the background itself
+"#base"         "../../../cfg/jumphud/jh_tspeedobg_y.txt"
+"#base"         "../../../cfg/jumphud/jh_tspeedobg_lines.txt"
+"#base"         "../../../cfg/jumphud/jh_tspeedobg_round.txt"
+"#base"         "../../../cfg/jumphud/jh_tspeedobg_alpha.txt"
 "#base"         "../../../cfg/jumphud/jh_tempusspeedobg.txt"
+"#base"         "../resource/ui/tempusspeedobg_base.res"
 
 // =========================================================
 // JUMP/CASUAL

@@ -11,6 +11,7 @@
 # Sizes are in the mockup's units (TF2's 480-tall proportional units). Tunable values are constants at the top, so a value
 # found by testing in-game can be set here instead of in the generated file.
 import os
+import re
 from pathlib import Path
 
 HUD = Path(__file__).resolve().parent.parent
@@ -244,6 +245,7 @@ def image(name, x, y, w, h, z, img, **kw):
 
 
 def label(name, x, y, w, h, z, text, font, color, align="west", inset=0, **kw):
+    assert not re.fullmatch(r"\s*[-+]?(\d+\.\d*|\.\d+)", str(text)), f"{name}: TF2 reads {text!r} as a float, and shows 6 decimals"
     keys = dict(MouseInputEnabled=0, Font=font, LabelText=vgui_text(text), TextAlignment=align, FGColor=color)
     if "&" in str(text) and "wrap" not in kw:
         # TF2 cuts off text with an & ("Clip & Res..."), however wide the label: TextImage::GetTextSize skips both
@@ -295,7 +297,8 @@ def hover_image(kind, size):
     the mockup's outline round the 2-rounded control, and covering the control's own edge (outline_texture)
     "row" ((w, check_x, check_y, glow[, h])): a toggle row's hover gradient with its checkbox's hover ring drawn in at
     (check_x, check_y), see-through inside the ring (row_hover_texture). glow: also the ticked checkbox's glow. h: the
-    row's height, if not ROW (a row with a note)"""
+    row's height, if not ROW (a row with a note)
+    "step" ((w, h, mark_x, mark_y, mark_h)): a step of a stepped slider: its 1-unit mark lit, see-through elsewhere"""
     if kind == "row":
         w, cx, cy, glow = size[:4]
         name = f"row_{w}x{cx}x{cy}" + ("_on" if glow else "") + (f"_h{size[4]}" if size[4:] else "")
@@ -367,6 +370,12 @@ def write_hover_textures():
             w, h, rows, what = list_texture(*size)
         elif kind == "sel":
             w, h, rows, what = selected_texture(*size)
+        elif kind == "step":
+            w_u, h_u, mx, my, mh = size
+            w, h = _pow2(w_u), _pow2(h_u)
+            rows = [[LAMP_ON_RGB if mx <= (px + 0.5) * w_u / w <= mx + 1 and my <= (py + 0.5) * h_u / h <= my + mh
+                     else (*LAMP_ON_RGB[:3], 0) for px in range(w)] for py in range(h)]
+            what = f"a step of a stepped slider, {w_u} x {h_u} units: its mark lit"
         else:
             units, lamp = lamps[kind]
             w, h = 4, 64

@@ -10,6 +10,8 @@
 #   speedo("prefix_", rainbow)           a speedo's colour: prefix + dynamic or a colour name; rainbow: Rainbow's alias
 # A command can be "" (the option only changes the menu, like a default with nothing to clear) or several commands.
 
+from build_tempus_speedo import OPACITIES
+
 COLOR_NAMES = ["White", "Tan", "Grey", "Black", "Maroon", "Red", "Salmon", "Orange", "Yellow", "Olive", "Green", "Forest",
                "Teal", "Cyan", "Blue", "Navy", "Purple", "Violet", "Pink", "Magenta"]
 
@@ -120,6 +122,12 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
                                   [f"jh_tempus_sidepanel_{p}" for p in ("tl", "tr", "ml", "def", "bl", "br")]),
         "tempusBackground": toggle("jh_tempusbg_enable", "jh_tempusbg_disable"),
         "tempusSpeedoBg": toggle("jh_tempusspeedobg_on", "jh_tempusspeedobg_off"),
+        # the Tempus plugin's own speedo (cfg/customization/jh_tempusspeedo.cfg, tools/build_tempus_speedo.py)
+        "tempusSpeedoYoff": {f"{v / 100:.2f}": f"jh_tspeedo_yp_{v}" for v in range(101)},
+        "tempusSpeedoColor": color("jh_tspeedo_cp_", Rainbow="jh_tspeedo_cp_rainbow"),
+        "tempusSpeedoLines": choices(["1 Speedo", "2 Speedos", "3 Speedos"], [f"jh_tspeedobg_lines_{n}" for n in (1, 2, 3)]),
+        "tempusSpeedoRounded": toggle("jh_tspeedobg_round_on", "jh_tspeedobg_round_off"),
+        "tempusSpeedoOpacity": {c: f"jh_tspeedobg_alpha_{k}" for k, c in OPACITIES.items()},
         "chatPosition": choices(["Top", "Bottom"], ["jh_chat_position_top", "jh_chat_position_bot"]),
         "teamStyle": choices(["Large", "Small"], ["jh_teamstatus_large", "jh_teamstatus_small"]),
         "newCasualLayout": toggle("jh_rayslike_on", "jh_rayslike_off"),   # resource/ui/custom/rayslike/

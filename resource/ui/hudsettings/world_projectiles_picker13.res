@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU: Pop_Picker13, from mainmenu_settings.res (jumphud-svelte fb7a5aa (with uncommitted changes)), made by
+// HUD SETTINGS MENU: Pop_Picker13, from mainmenu_settings.res (jumphud-svelte dd6b88f (with uncommitted changes)), made by
 // tools/build_settings_menu.py. #base'd by a logged file (jh_m_view or jh_m_pop) while it shows.
 "world_projectiles_picker13.res"
 {
@@ -227,7 +227,7 @@
 											"Tall"	"12"
 											"MouseInputEnabled"	"0"
 											"PaintBackground"	"1"
-											"BGColor_Override"	"m0reRed"
+											"BGColor_Override"	"m0reGrey"
 										}
 										"Edge"
 										{

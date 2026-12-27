@@ -106,12 +106,11 @@ Team Status only shows in Casual Mode by default.
 | Input Display > Color               | Standard colors                                                 | White        |
 | Tempus Panels > Position            | Top left, top right, middle left, middle right, bottom left, bottom right | Middle right |
 | Tempus Panels > Background          | On, off (**Restart**)                                           | Off          |
-| Tempus Panels > Tempus Speedo Background | On, off                                                    | Off          |
 | Hotbar > Use Large Saveloc Hotbar   | On, off                                                         | Off          |
 
 To show or hide the ammo, input display and health value, use the hotbar on the [pause menu](#pause-menu). Ammo Style is kept while the ammo is hidden.
 
-The input display only works with the HUD's binds (see [Binds](#binds)). To change the color and height of the Tempus speedo, see [Files you can edit](#files-you-can-edit).
+The input display only works with the HUD's binds (see [Binds](#binds)). The Tempus speedo's options are in [Tempus Speedo](#tempus-speedo).
 
 ## Jump Soldier
 
@@ -221,6 +220,23 @@ The markers show:
 | Horizontal | 850-900 u/s | Uncharged horizontal airpogo     |
 | Vertical   | 1100 u/s    | Crouched vertical airpogo timing |
 | Vertical   | 450 u/s     | Downair timing                   |
+
+## Tempus Speedo
+
+These change the Tempus plugin's own speedo, which you turn on with the Tempus speedo keys on the [hotbar](#hotbar).
+
+| Option                              | Choices                                                         | Default      |
+| ----------------------------------- | --------------------------------------------------------------- | ------------ |
+| Vertical Position                   | 0.00 (top of the screen) to 1.00 (bottom)                       | 0.67         |
+| Color                               | Rainbow, standard colors                                        | White        |
+| Background > Tempus Speedo Background | On, off                                                       | Off          |
+| Background > Height                 | 1 Speedo, 2 Speedos, 3 Speedos                                  | 1 Speedo     |
+| Background > Rounded Corners        | On, off                                                         | On           |
+| Background > Opacity                | 20% to 100%, in five steps                                      | 78%          |
+
+Click the preview to move the speedo, or use the buttons for smaller steps. The background moves with it.
+
+Position and color apply as soon as you pick them. They're applied again when you use the Tempus speedo keys, and when you spawn if you've set up the class configs in the [config guide](CONFIG_GUIDE.md).
 
 # Dynamic color ranges
 
@@ -431,7 +447,7 @@ Back up these files before updating the HUD, as an update can replace them.
 
 | File or folder                                              | What you can change                                                       |
 | ----------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `cfg/#tempus_speedo_config.cfg`                             | Tempus speedo color and height                                            |
+| `cfg/#tempus_speedo_config.cfg`                             | A Tempus speedo color or position that isn't in the menu                  |
 | `cfg/#thirdperson_camera.cfg`                               | Thirdperson camera. Remove `//` from the start of a line to use it.       |
 | `cfg/#jumpconfig.cfg`, `cfg/#casualconfig.cfg`              | Settings and binds for each mode                                          |
 | `cfg/#jump_class_config/`, `cfg/#casual_class_config/`      | Settings and binds for each class in each mode                            |
@@ -439,10 +455,10 @@ Back up these files before updating the HUD, as an update can replace them.
 
 The class configs need some extra setup, which is covered in the [config guide](CONFIG_GUIDE.md).
 
-In `#tempus_speedo_config.cfg`:
+The Tempus speedo's color and position are in [HUD Settings](#tempus-speedo). To use others, remove the `//` from these lines in `#tempus_speedo_config.cfg`:
 
 - `sm_speedocustom 255 255 255` sets the color using red, green and blue values. The default is white.
-- `sm_speedo_yoff 0.55` sets the height: `0` is the top of the screen, `0.5` is the middle and `1` is the bottom.
+- `sm_speedo_yoff 0.67` sets the height: `0` is the top of the screen, `0.5` is the middle and `1` is the bottom.
 
 These apply when you use the Tempus speedo keys on the hotbar. The Tempus HUD sometimes goes back to its normal color. Turning it off and on again usually fixes this.
 
