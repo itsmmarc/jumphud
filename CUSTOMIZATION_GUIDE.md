@@ -113,13 +113,17 @@ Team Status only shows in Casual Mode by default.
 | Rocket Timer > Style                | Horizontal, Vertical                                            | Horizontal   |
 | Rocket Timer > Main Color           | Standard colors                                                 | Blue         |
 | Rocket Timer > Outline Color        | Standard colors                                                 | White        |
+| Sticky Timer > Show Sticky Timer    | On, off                                                         | On           |
+| Sticky Timer > Style                | Horizontal, Vertical                                            | Horizontal   |
+| Sticky Timer > Main Color           | Standard colors                                                 | Blue         |
+| Sticky Timer > Outline Color        | Standard colors                                                 | White        |
 | Pipe Timer > Type                   | Disabled, Charge Bar, Separate Bar                              | Charge Bar   |
 | Pipe Timer > Main Color             | Standard colors                                                 | Blue         |
 | Pipe Timer > Flash Color            | Standard colors                                                 | Green        |
 
 To show or hide the ammo, input display and health value, use the hotbar on the [pause menu](#pause-menu). Ammo Style is kept while the ammo is hidden.
 
-The input display, rocket timer and pipe timer only work with the HUD's binds (see [Binds](#binds)). To change the color and height of the Tempus speedo, see [Files you can edit](#files-you-can-edit).
+The input display, rocket timer, sticky timer and pipe timer only work with the HUD's binds (see [Binds](#binds)). The sticky timer uses the arm time of the stock Stickybomb Launcher and the Sticky Jumper (0.8 seconds), so it's wrong for the Quickiebomb Launcher and the Scottish Resistance. To change the color and height of the Tempus speedo, see [Files you can edit](#files-you-can-edit).
 
 ## Casual
 
@@ -379,7 +383,7 @@ Notes:
 
 # Binds
 
-JumpHUD adds its own binds to TF2's keyboard settings (**Settings > Keyboard**). Input display, rocket timer, pipe timer and Mirror World only work if you use the binds under **REBIND (SKEYS, PIPETIMER, MIRROR WORLD)** at the top of the list.
+JumpHUD adds its own binds to TF2's keyboard settings (**Settings > Keyboard**). Input display, rocket timer, sticky timer, pipe timer and Mirror World only work if you use the binds under **REBIND (SKEYS, PIPETIMER, MIRROR WORLD)** at the top of the list.
 
 You can also bind:
 

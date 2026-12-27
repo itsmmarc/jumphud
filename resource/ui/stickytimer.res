@@ -1,0 +1,5 @@
+#base "../../../../cfg/jumphud/jh_stickytimer_visible.txt"
+#base "../../../../cfg/jumphud/jh_color_stimer_main.txt"
+#base "../../../../cfg/jumphud/jh_color_stimer_line.txt"
+#base "../../../../cfg/jumphud/jh_stickytimer_style.txt"
+#base "stickytimer_base.res"

@@ -42,6 +42,7 @@
     "file"          "scripts/animations/hudanimations_spraypaint_alt.txt"
     "file"          "scripts/animations/hudanimations_holdreset.txt"
     "file"          "scripts/animations/hudanimations_rockettimer.txt"
+    "file"          "scripts/animations/hudanimations_stickytimer.txt"
     "file"          "scripts/animations/hudanimations_settings.txt"
     // ===============================================================
     // OTHER ANIMATIONS

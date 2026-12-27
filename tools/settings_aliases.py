@@ -100,6 +100,10 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "rocketTimerStyle": choices(["Horizontal", "Vertical"], ["jh_rockettimer_horizontal", "jh_rockettimer_vertical"]),
         "rocketTimerColor": color("jh_color_rtimer_main_"),
         "rocketTimerOutline": color("jh_color_rtimer_line_"),
+        "stickyTimer": toggle("jh_stickytimer_visible", "jh_stickytimer_invisible"),
+        "stickyTimerStyle": choices(["Horizontal", "Vertical"], ["jh_stickytimer_horizontal", "jh_stickytimer_vertical"]),
+        "stickyTimerColor": color("jh_color_stimer_main_"),
+        "stickyTimerOutline": color("jh_color_stimer_line_"),
         "pipeStyle": choices(["Disabled", "Charge Bar", "Separate Bar"],
                              ["jh_pipetimer_type_off", "jh_pipetimer_type_charge", "jh_pipetimer_type_center"]),
         "largeSaveloc": toggle("jh_largesaves_on", "jh_largesaves_off"),   # the large saveloc bar (resource/ui/mainmenu_largesaves.res)

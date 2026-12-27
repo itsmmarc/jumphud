@@ -25,6 +25,9 @@ Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte
 | rocketTimer | toggle | `jh_rockettimer_{visible\|invisible}` | `jh_rockettimer_visible.txt` | On by default (empty). Also switched per class by `jh_rockettimer_{on\|off}` in `cfg/#jump_class_config`: both must be on. |
 | rocketTimerStyle | Horizontal, Vertical | `jh_rockettimer_{horizontal\|vertical}` | `jh_rockettimer_style.txt` | An empty file means Horizontal. Vertical is `resource/ui/custom/rockettimer/vertical.res` |
 | rocketTimerColor / rocketTimerOutline | colours | `jh_color_rtimer_{main\|line}_<color>` | `jh_color_rtimer_{main\|line}.txt` | The fill, and the lines at its ends |
+| stickyTimer | toggle | `jh_stickytimer_{visible\|invisible}` | `jh_stickytimer_visible.txt` | On by default (empty). Also switched per class by `jh_stickytimer_{on\|off}` in `cfg/#jump_class_config`: both must be on. |
+| stickyTimerStyle | Horizontal, Vertical | `jh_stickytimer_{horizontal\|vertical}` | `jh_stickytimer_style.txt` | An empty file means Horizontal. Vertical is `resource/ui/custom/stickytimer/vertical.res` |
+| stickyTimerColor / stickyTimerOutline | colours | `jh_color_stimer_{main\|line}_<color>` | `jh_color_stimer_{main\|line}.txt` | The fill, and the lines at its ends |
 | pipeStyle | Disabled, Charge Bar, Separate Bar | `jh_pipetimer_type_{off\|charge\|center}` | `jh_pipetimer_type.txt` | Separate Bar = `center` (`pipetimer_center.res`). An empty file means Disabled, but the default is Charge Bar, which first run and the preset set. |
 | pipeColor / pipeFlash | colours | `jh_color_pipetimer_{main\|flsh}_<color>` | `jh_color_pipetimer_{main\|flash}.txt` | |
 | damageColor | Default, Rainbow, Disabled, colours | `jh_damage_i_{default\|rainbow\|none\|<color>}` | `jh_damageindicator_clr.txt` | |

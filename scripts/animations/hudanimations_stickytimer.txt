@@ -1,0 +1,51 @@
+// ===========================================================================================================================
+// STICKY TIMER
+// ===========================================================================================================================
+// Stickies arm 0.8 seconds after they're fired, which is 0.81 on a 66 tick server (54 ticks). That's the stock launcher and
+// the Sticky Jumper: the Quickiebomb Launcher takes 0.6 and the Scottish Resistance 1.6.
+// The launcher fires when attack is released, or by itself after charging for 4 seconds, and can fire again 0.6 seconds later.
+// The state (sticky ready, attack held) is kept in aliases: "STICKY TIMER" in cfg/jh_aliases.cfg
+
+// A sticky was fired. Firing another one runs this again, which drops everything still queued here and restarts the bar.
+event StickyTimer_Fill
+{
+    StopEvent        StickyTimer_Watch   0.0
+    Animate          StickyTimer         Alpha                  255       Linear    0.0     0.0
+    Animate          StickyTimer_Fill    Wide                   0         Linear    0.0     0.0
+    Animate          StickyTimer_Fill    Wide                   22        Linear    0.0     0.81
+    // Style: Vertical's fill (resource/ui/custom/stickytimer/vertical.res)
+    Animate          StickyTimer_FillVertical    YPos           22        Linear    0.0     0.0
+    Animate          StickyTimer_FillVertical    YPos           0         Linear    0.0     0.81
+    // The launcher can fire again before the sticky is armed
+    StopEvent        StickyTimer_Watch   0.6
+    RunEventChild    MainMenuOverride    StickyTimer_Ready      0.6
+    Animate          StickyTimer         Alpha                  0         Linear    0.85    0.0
+}
+
+// Attack held with a sticky ready: it fires by itself at full charge
+event StickyTimer_Charge
+{
+    RunEventChild    MainMenuOverride    StickyTimer_FullCharge    4.0
+}
+
+// Attack released, or the launcher was put away
+event StickyTimer_Release
+{
+    StopEvent        StickyTimer_Charge  0.0
+}
+
+// Attack released before the launcher could fire again: makes sure jhj_st_ready still runs if the fill was cancelled
+event StickyTimer_Watch
+{
+    RunEventChild    MainMenuOverride    StickyTimer_Ready      0.7
+}
+
+event StickyTimer_Ready
+{
+    FireCommand      0.0                 "engine jhj_st_ready"
+}
+
+event StickyTimer_FullCharge
+{
+    FireCommand      0.0                 "engine jhj_st_fire"
+}

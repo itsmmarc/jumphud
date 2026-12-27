@@ -416,6 +416,41 @@
               ]
             },
             {
+              "id": "stickyTimer",
+              "title": "Sticky Timer",
+              "settings": [
+                {
+                  "type": "toggle",
+                  "id": "stickyTimer",
+                  "label": "Show Sticky Timer",
+                  "default": true
+                },
+                {
+                  "type": "choice",
+                  "control": "buttons",
+                  "id": "stickyTimerStyle",
+                  "label": "Style",
+                  "options": [
+                    "Horizontal",
+                    "Vertical"
+                  ],
+                  "default": "Horizontal"
+                },
+                {
+                  "type": "color",
+                  "id": "stickyTimerColor",
+                  "label": "Main Color",
+                  "default": "bg-m0re-blue"
+                },
+                {
+                  "type": "color",
+                  "id": "stickyTimerOutline",
+                  "label": "Outline Color",
+                  "default": "bg-m0re-white"
+                }
+              ]
+            },
+            {
               "id": "pipe",
               "title": "Pipe Timer",
               "settings": [
