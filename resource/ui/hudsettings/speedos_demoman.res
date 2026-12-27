@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU: List_speedos_demoman, from mainmenu_settings.res (jumphud-svelte fb7a5aa), made by
+// HUD SETTINGS MENU: List_speedos_demoman, from mainmenu_settings.res (jumphud-svelte fb7a5aa (with uncommitted changes)), made by
 // tools/build_settings_menu.py. #base'd by a logged file (jh_m_view or jh_m_pop) while it shows.
 "speedos_demoman.res"
 {
@@ -347,12 +347,12 @@
 							"ControlName"	"EditablePanel"
 							"Visible"	"0"
 						}
-						"Pop_Picker5"
+						"Pop_Picker7"
 						{
 							"ControlName"	"EditablePanel"
 							"Visible"	"0"
 						}
-						"Pop_Picker6"
+						"Pop_Picker8"
 						{
 							"ControlName"	"EditablePanel"
 							"Visible"	"0"
@@ -3244,7 +3244,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_dhorizontalmode_b; jh_m_open_dhorizontalmode; jh_m_c5s_dyna; exec jumphud/jh_m_dhorizontalmode_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_dhorizontalmode_b; jh_m_open_dhorizontalmode; jh_m_c7s_dyna; exec jumphud/jh_m_dhorizontalmode_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -3446,7 +3446,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_dverticalmode_b; jh_m_open_dverticalmode; jh_m_c5s_dyna; exec jumphud/jh_m_dverticalmode_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_dverticalmode_b; jh_m_open_dverticalmode; jh_m_c7s_dyna; exec jumphud/jh_m_dverticalmode_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -3648,7 +3648,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_dabsolutemode_b; jh_m_open_dabsolutemode; jh_m_c5s_dyna; exec jumphud/jh_m_dabsolutemode_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_dabsolutemode_b; jh_m_open_dabsolutemode; jh_m_c7s_dyna; exec jumphud/jh_m_dabsolutemode_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -3827,7 +3827,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_demomanmain_b; jh_m_open_demomanmain; jh_m_c6s_whit; exec jumphud/jh_m_demomanmain_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_demomanmain_b; jh_m_open_demomanmain; jh_m_c8s_whit; exec jumphud/jh_m_demomanmain_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -3992,7 +3992,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_demomanclose_b; jh_m_open_demomanclose; jh_m_c6s_blue; exec jumphud/jh_m_demomanclose_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_demomanclose_b; jh_m_open_demomanclose; jh_m_c8s_blue; exec jumphud/jh_m_demomanclose_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -4157,7 +4157,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_demomangood_b; jh_m_open_demomangood; jh_m_c6s_gree; exec jumphud/jh_m_demomangood_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_demomangood_b; jh_m_open_demomangood; jh_m_c8s_gree; exec jumphud/jh_m_demomangood_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"

@@ -85,7 +85,6 @@ On Linux, install the fonts in `resource/scheme/fonts/` first.
 | -------------------------- | -------------------------------------------- | ------- |
 | Chat > Position            | Top, Bottom                                  | Top     |
 | Team Status > Style        | Large, Small                                 | Large   |
-| Sticky Charge Bar > Markers | On, off                                     | Off     |
 | Closed Captions            | On, off (TF2 setting)                        |         |
 | Show Player Model          | On, off (TF2 setting)                        |         |
 | Display > Resolution       | 2160p, 1440p, 1200p, 1080p, 1024p, 900p, 768p, 720p, 664p, 600p (**Restart**) | 1080p |
@@ -101,30 +100,52 @@ Team Status only shows in Casual Mode by default.
 | Option                              | Choices                                                         | Default      |
 | ----------------------------------- | --------------------------------------------------------------- | ------------ |
 | Ammo > Ammo Style                   | Clip Only, Clip & Reserve                                       | Clip Only    |
-| Ammo > Sticky Count                 | On, off                                                         | On           |
-| Ammo > Sticky Arming Color          | Standard colors                                                 | Grey         |
-| Tempus Panels > Position            | Top left, top right, middle left, middle right, bottom left, bottom right | Middle right |
-| Tempus Panels > Background          | On, off (**Restart**)                                           | Off          |
-| Tempus Panels > Tempus Speedo Background | On, off                                                    | Off          |
 | Damage Indicator > Color            | Default, Rainbow, Disabled, standard colors                     | Default      |
 | Input Display > Size                | Small, Medium, Large                                            | Medium       |
 | Input Display > Position            | Top left, top right, bottom left, bottom right                  | Bottom right |
 | Input Display > Color               | Standard colors                                                 | White        |
-| Rocket Timer > Show Rocket Timer    | On, off                                                         | On           |
-| Rocket Timer > Style                | Horizontal, Vertical                                            | Horizontal   |
-| Rocket Timer > Main Color           | Standard colors                                                 | Blue         |
-| Rocket Timer > Outline Color        | Standard colors                                                 | White        |
-| Sticky Timer > Show Sticky Timer    | On, off                                                         | On           |
-| Sticky Timer > Style                | Horizontal, Vertical                                            | Horizontal   |
-| Sticky Timer > Main Color           | Standard colors                                                 | Blue         |
-| Sticky Timer > Outline Color        | Standard colors                                                 | White        |
+| Tempus Panels > Position            | Top left, top right, middle left, middle right, bottom left, bottom right | Middle right |
+| Tempus Panels > Background          | On, off (**Restart**)                                           | Off          |
+| Tempus Panels > Tempus Speedo Background | On, off                                                    | Off          |
+| Hotbar > Use Large Saveloc Hotbar   | On, off                                                         | Off          |
+
+To show or hide the ammo, input display and health value, use the hotbar on the [pause menu](#pause-menu). Ammo Style is kept while the ammo is hidden.
+
+The input display only works with the HUD's binds (see [Binds](#binds)). To change the color and height of the Tempus speedo, see [Files you can edit](#files-you-can-edit).
+
+## Jump Soldier
+
+**Jump.**
+
+| Option                              | Choices                                                         | Default      |
+| ----------------------------------- | --------------------------------------------------------------- | ------------ |
+| Rocket Firing Speed Timer > Show Rocket Firing Speed Timer | On, off                                                         | On           |
+| Rocket Firing Speed Timer > Style   | Horizontal, Vertical                                            | Horizontal   |
+| Rocket Firing Speed Timer > Main Color | Standard colors                                                 | Blue         |
+| Rocket Firing Speed Timer > Outline Color | Standard colors                                                 | White        |
+
+The rocket firing speed timer only works with the HUD's binds (see [Binds](#binds)).
+
+## Jump Demoman
+
+**Jump.** Sticky Charge Bar also applies in Casual Mode.
+
+| Option                              | Choices                                                         | Default      |
+| ----------------------------------- | --------------------------------------------------------------- | ------------ |
+| Sticky Charge Bar > Markers         | On, off                                                         | Off          |
+| Sticky Count > Show Sticky Count    | On, off                                                         | On           |
+| Sticky Count > Sticky Arming Color  | Standard colors                                                 | Grey         |
+| Sticky Arm Timer > Show Sticky Arm Timer | On, off                                                         | On           |
+| Sticky Arm Timer > Style            | Horizontal, Vertical                                            | Horizontal   |
+| Sticky Arm Timer > Main Color       | Standard colors                                                 | Blue         |
+| Sticky Arm Timer > Outline Color    | Standard colors                                                 | White        |
 | Pipe Timer > Type                   | Disabled, Charge Bar, Separate Bar                              | Charge Bar   |
 | Pipe Timer > Main Color             | Standard colors                                                 | Blue         |
 | Pipe Timer > Flash Color            | Standard colors                                                 | Green        |
 
-To show or hide the ammo, input display and health value, use the hotbar on the [pause menu](#pause-menu). Ammo Style is kept while the ammo is hidden.
+The sticky arm timer, pipe timer and Sticky Arming Color only work with the HUD's binds (see [Binds](#binds)).
 
-The input display, rocket timer, sticky timer and pipe timer only work with the HUD's binds (see [Binds](#binds)). Sticky Arming Color is the color of the sticky count while a sticky arms (white otherwise, so pick White to turn it off). It needs the same binds and has the sticky timer's timing, even if the timer is hidden. The sticky timer uses the arm time of the stock Stickybomb Launcher and the Sticky Jumper (0.8 seconds), so it's wrong for the Quickiebomb Launcher and the Scottish Resistance. To change the color and height of the Tempus speedo, see [Files you can edit](#files-you-can-edit).
+The sticky arm timer uses the arm time of the stock Stickybomb Launcher and the Sticky Jumper (0.8 seconds), so it's wrong for the Quickiebomb Launcher and the Scottish Resistance. Sticky Arming Color is the color of the sticky count while a sticky arms (white otherwise, so pick White to turn it off). It has the sticky arm timer's timing, even if the timer is hidden.
 
 ## Casual
 
@@ -384,7 +405,7 @@ Notes:
 
 # Binds
 
-JumpHUD adds its own binds to TF2's keyboard settings (**Settings > Keyboard**). Input display, rocket timer, sticky timer, pipe timer and Mirror World only work if you use the binds under **REBIND (SKEYS, PIPETIMER, MIRROR WORLD)** at the top of the list.
+JumpHUD adds its own binds to TF2's keyboard settings (**Settings > Keyboard**). Input display, rocket firing speed timer, sticky arm timer, pipe timer and Mirror World only work if you use the binds under **REBIND (SKEYS, PIPETIMER, MIRROR WORLD)** at the top of the list.
 
 You can also bind:
 

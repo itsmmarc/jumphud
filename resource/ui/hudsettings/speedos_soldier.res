@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU: List_speedos_soldier, from mainmenu_settings.res (jumphud-svelte fb7a5aa), made by
+// HUD SETTINGS MENU: List_speedos_soldier, from mainmenu_settings.res (jumphud-svelte fb7a5aa (with uncommitted changes)), made by
 // tools/build_settings_menu.py. #base'd by a logged file (jh_m_view or jh_m_pop) while it shows.
 "speedos_soldier.res"
 {
@@ -352,17 +352,17 @@
 							"ControlName"	"EditablePanel"
 							"Visible"	"0"
 						}
-						"Pop_Picker2"
-						{
-							"ControlName"	"EditablePanel"
-							"Visible"	"0"
-						}
-						"Pop_Picker3"
-						{
-							"ControlName"	"EditablePanel"
-							"Visible"	"0"
-						}
 						"Pop_Picker4"
+						{
+							"ControlName"	"EditablePanel"
+							"Visible"	"0"
+						}
+						"Pop_Picker5"
+						{
+							"ControlName"	"EditablePanel"
+							"Visible"	"0"
+						}
+						"Pop_Picker6"
 						{
 							"ControlName"	"EditablePanel"
 							"Visible"	"0"
@@ -3684,7 +3684,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_shorizontalmode_b; jh_m_open_shorizontalmode; jh_m_c2s_dyna; exec jumphud/jh_m_shorizontalmode_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_shorizontalmode_b; jh_m_open_shorizontalmode; jh_m_c4s_dyna; exec jumphud/jh_m_shorizontalmode_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -3886,7 +3886,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_sverticalmode_b; jh_m_open_sverticalmode; jh_m_c2s_dyna; exec jumphud/jh_m_sverticalmode_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_sverticalmode_b; jh_m_open_sverticalmode; jh_m_c4s_dyna; exec jumphud/jh_m_sverticalmode_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -4088,7 +4088,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_sabsolutemode_b; jh_m_open_sabsolutemode; jh_m_c2s_dyna; exec jumphud/jh_m_sabsolutemode_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_sabsolutemode_b; jh_m_open_sabsolutemode; jh_m_c4s_dyna; exec jumphud/jh_m_sabsolutemode_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -4302,7 +4302,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_soldierheightomode_b; jh_m_open_soldierheightomode; jh_m_c3s_dyna; exec jumphud/jh_m_soldierheightomode_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_soldierheightomode_b; jh_m_open_soldierheightomode; jh_m_c5s_dyna; exec jumphud/jh_m_soldierheightomode_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -4481,7 +4481,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_soldiermain_b; jh_m_open_soldiermain; jh_m_c4s_whit; exec jumphud/jh_m_soldiermain_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_soldiermain_b; jh_m_open_soldiermain; jh_m_c6s_whit; exec jumphud/jh_m_soldiermain_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -4646,7 +4646,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_soldierclose_b; jh_m_open_soldierclose; jh_m_c4s_blue; exec jumphud/jh_m_soldierclose_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_soldierclose_b; jh_m_open_soldierclose; jh_m_c6s_blue; exec jumphud/jh_m_soldierclose_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -4811,7 +4811,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_soldiergood_b; jh_m_open_soldiergood; jh_m_c4s_gree; exec jumphud/jh_m_soldiergood_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_soldiergood_b; jh_m_open_soldiergood; jh_m_c6s_gree; exec jumphud/jh_m_soldiergood_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -4990,7 +4990,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_heightomain_b; jh_m_open_heightomain; jh_m_c4s_whit; exec jumphud/jh_m_heightomain_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_heightomain_b; jh_m_open_heightomain; jh_m_c6s_whit; exec jumphud/jh_m_heightomain_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -5155,7 +5155,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_heightodouble_b; jh_m_open_heightodouble; jh_m_c4s_blue; exec jumphud/jh_m_heightodouble_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_heightodouble_b; jh_m_open_heightodouble; jh_m_c6s_blue; exec jumphud/jh_m_heightodouble_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -5320,7 +5320,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_heightotriple_b; jh_m_open_heightotriple; jh_m_c4s_gree; exec jumphud/jh_m_heightotriple_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_heightotriple_b; jh_m_open_heightotriple; jh_m_c6s_gree; exec jumphud/jh_m_heightotriple_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -5485,7 +5485,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_heightomax_b; jh_m_open_heightomax; jh_m_c4s_yell; exec jumphud/jh_m_heightomax_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_heightomax_b; jh_m_open_heightomax; jh_m_c6s_yell; exec jumphud/jh_m_heightomax_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"

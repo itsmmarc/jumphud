@@ -33,7 +33,8 @@ BAR_IMG = "logos/jh/custom/barspeedos/"
 # Preview.svelte's views: a HUD page's section -> (class, zoom, the screen height centred). Others show the overview.
 HUD_PAGES = ("hud", "speedos", "crosshair")
 VIEWS = {None: ("soldier", 1, 240), "fonts": ("soldier", 1.6, 330), "general": ("demoman", 1, 240),
-         "jump": ("demoman", 1, 240), "soldier": ("soldier", 2, 300), "demoman": ("demoman", 2, 300),
+         "jump": ("demoman", 1, 240), "jumpSoldier": ("soldier", 1, 240),
+         "jumpDemoman": ("demoman", 1, 240), "soldier": ("soldier", 2, 300), "demoman": ("demoman", 2, 300),
          "bars": ("demoman", 2, 270), "xhair": ("soldier", 5, 240)}
 # TF2 Crosshair shows the overview (the user's choice: the menu can't read TF2's crosshair cvars, so there's nothing to
 # zoom in on)
@@ -297,17 +298,17 @@ def _hud(screen, notes):
                 (reserve, "Visible", int(v == "Clip & Reserve"))]
     on("ammoStyle", ammo_state)
 
-    # stickies out, in the Jump section, centred 372 from the top (its mr-5 moves it 2.5 left)
+    # stickies out, in the Jump Demoman section, centred 372 from the top (its mr-5 moves it 2.5 left)
     sticky_view = pbox("Stickies", 0, 0, SW, SH, 4)
     sticky = text(plabel("Count", 317.5 - 20, 372 - 13, 40, 26, 1, "3", WHITE, "center"), "Main", T_RESERVE)
     sticky_view.add(sticky)
     screen.add(sticky_view)
-    on_view(lambda vk: [(sticky_view, "Visible", int(hud_view(vk, "jump")))])
+    on_view(lambda vk: [(sticky_view, "Visible", int(hud_view(vk, "jumpDemoman")))])
     on("stickyCount", lambda v: [(sticky, "Visible", int(v))])
     # shown as while a sticky arms, like the sticky timer below
     on("stickyArmColor", lambda v: [(sticky, "FGColor", look(v, "Grey"))])
 
-    # Demoman's charge meter: 140 x 4 at 250, 359, a third full in General and Jump, with the markers
+    # Demoman's charge meter: 140 x 4 at 250, 359, a third full in General and the Jump sections, with the markers
     # (siblings, not children of a painted panel: children of the painted background came out thinner in-game)
     charge = pbox("Charge", 250, 359, 140, 4, 3)
     charge_fill = pfill("Fill", 0, 0, 140 / 3, 4, 1, WHITE, par=(140, 4))
@@ -317,18 +318,18 @@ def _hud(screen, notes):
     charge.add(pfill("Bg", 0, 0, 140, 4, 0, BLACK_25, par=(140, 4)), charge_fill, *markers)
     screen.add(charge)
     on_view(lambda vk: [(charge, "Visible", int(demo_view(vk))),
-                        (charge_fill, "Visible", int(hud_view(vk, "general", "jump")))])
+                        (charge_fill, "Visible", int(hud_view(vk, "general", "jump", "jumpDemoman")))])
     on("chargeMarkers", lambda v: [(m, "Visible", int(v)) for m in markers])
 
-    # the rocket and sticky timers (rockettimer_base.res, stickytimer_base.res), only in the Jump section, 60% and 30% full:
-    # 22 x 2 at 309, 253, or Vertical's 2 x 22 at 333, 229 (custom/<timer>/vertical.res), which fills upwards.
-    # In-game they share that spot. Here both show at once, so the sticky timer is drawn 4 units further out.
-    for panel, sid, out, full_part in (("RocketTimer", "rocketTimer", 0, 0.6), ("StickyTimer", "stickyTimer", 4, 0.3)):
+    # the rocket and sticky timers (rockettimer_base.res, stickytimer_base.res), only in Jump Soldier and Jump Demoman, 60% and
+    # 30% full: 22 x 2 at 309, 253, or Vertical's 2 x 22 at 333, 229 (custom/<timer>/vertical.res), which fills upwards
+    for panel, sid, section, full_part in (("RocketTimer", "rocketTimer", "jumpSoldier", 0.6),
+                                           ("StickyTimer", "stickyTimer", "jumpDemoman", 0.3)):
         timer_view = pbox(panel, 0, 0, SW, SH, 3)
         timer_show = full("Show", 1)
         timer_fills, timer_lines = [], []
-        for name, style, x, y, w, h in (("Bar", "Horizontal", 309, 253 + out, 22, 2),
-                                        ("BarV", "Vertical", 333 + out, 229, 2, 22)):
+        for name, style, x, y, w, h in (("Bar", "Horizontal", 309, 253, 22, 2),
+                                        ("BarV", "Vertical", 333, 229, 2, 22)):
             bar, par, across = pbox(name, x, y, w, h, 1), (w, h), style == "Vertical"
             fill_box = (0, h * (1 - full_part), w, h * full_part) if across else (0, 0, w * full_part, h)
             fill_ = pfill("Fill", *fill_box, 1, "m0reBlue", par=par)
@@ -341,12 +342,12 @@ def _hud(screen, notes):
             on(f"{sid}Style", lambda v, bar=bar, style=style: [(bar, "Visible", int(v == style))])
         timer_view.add(timer_show)
         screen.add(timer_view)
-        on_view(lambda vk, view=timer_view: [(view, "Visible", int(hud_view(vk, "jump")))])
+        on_view(lambda vk, view=timer_view, section=section: [(view, "Visible", int(hud_view(vk, section)))])
         on(sid, lambda v, show=timer_show: [(show, "Visible", int(v))])
         on(f"{sid}Color", lambda v, fills=timer_fills: [(p, "BGColor_Override", look(v, "Blue")) for p in fills])
         on(f"{sid}Outline", lambda v, lines=timer_lines: [(p, "BGColor_Override", look(v, "White")) for p in lines])
 
-    # the pipe timer's Separate Bar: 91 x 4 at 275, 303, 86% full in the Jump section
+    # the pipe timer's Separate Bar: 91 x 4 at 275, 303, 86% full in the Jump Demoman section
     pipe_view = pbox("Pipe", 0, 0, SW, SH, 3)
     pipe = pbox("Bar", 275, 303, 91, 4, 1)
     pipe_jump = pbox("Jump", 0, 0, 91, 4, 1, par=(91, 4))
@@ -355,7 +356,7 @@ def _hud(screen, notes):
     pipe.add(pfill("Bg", 0, 0, 91, 4, 0, BLACK_25, par=(91, 4)), pipe_jump)
     pipe_view.add(pipe)
     screen.add(pipe_view)
-    on_view(lambda vk: [(pipe_view, "Visible", int(demo_view(vk))), (pipe_jump, "Visible", int(hud_view(vk, "jump")))])
+    on_view(lambda vk: [(pipe_view, "Visible", int(demo_view(vk))), (pipe_jump, "Visible", int(hud_view(vk, "jumpDemoman")))])
     on("pipeStyle", lambda v: [(pipe, "Visible", int(v == "Separate Bar"))])
     on("pipeColor", lambda v: [(pipe_fill, "BGColor_Override", look(v, "Blue"))])
 
@@ -367,7 +368,7 @@ def _crosshair(screen, notes):
     """The HUD's crosshair (Crosshair.svelte). Its font sets its size, so each zoom has its own copy (Glyph fonts at that
     zoom's sizes), shown by the view. The Crosshair section shows one crosshair with the flash and hitmarker blinking
     over it (scripts/animations/hudanimations_settings.txt)."""
-    groups = {"a": [None, "general", "jump"], "b": ["fonts"], "c": ["soldier", "demoman", "bars"], "x": ["xhair"]}
+    groups = {"a": [None, "general", "jump", "jumpSoldier", "jumpDemoman"], "b": ["fonts"], "c": ["soldier", "demoman", "bars"], "x": ["xhair"]}
     glyphs = []     # (label, role, scale)
     for g, views in groups.items():
         gb = pbox(f"Crosshair_{g}", 0, 0, SW, SH, 7)

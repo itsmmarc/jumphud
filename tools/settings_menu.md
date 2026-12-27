@@ -136,7 +136,7 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
   example row, and after each FB/WH version's bind in Tempus Spray Binds.
 - **Section notes** (PreviewColumn.svelte's Info, SpeedoInfo.svelte) sit under the preview, in a `Notes` box that
   reaches the footer. `jh_m_restart_on` shrinks it to end above the restart notice. Its `Inner` box leaves room for
-  the Linux note with a static `[$LINUX]` key, since a logged value can't carry one. Each note set (Jump, and the
+  the Linux note with a static `[$LINUX]` key, since a logged value can't carry one. Each note set (the three Jump sections, and the
   Soldier, Demoman and Bars speedo sections) is its own scroll panel, shown by `jh_m_view`. Mirror World's note is
   inside `Notes_shaders`, which `jh_m_view` shows, and the shader's log shows the note itself (`TILE_EXTRAS`), so it
   needs both. The headings and values use `Menu_Info_Heading` / `Menu_Info_Value`, written by hand in `fonts_scheme.res`.

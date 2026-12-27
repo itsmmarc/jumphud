@@ -400,8 +400,10 @@ def info_notes(parent, notes, y):
     after them."""
     for i, (title, lines) in enumerate(notes):
         y += 10 if i else 0
-        parent.add(label(f"Title{i}", 6, y, INFO_W, INFO_HEAD, 1, title, "Menu_Info_Heading", C_TEXT, "north-west"))
-        y += INFO_HEAD
+        lines_n = menu_kit.wrap_lines(title, INFO_W, "Bold", INFO_HEAD)
+        parent.add(label(f"Title{i}", 6, y, INFO_W, INFO_HEAD * lines_n, 1, title, "Menu_Info_Heading", C_TEXT,
+                         "north-west", **({"wrap": 1} if lines_n > 1 else {})))
+        y += INFO_HEAD * lines_n
         for j, line in enumerate(lines):
             h = menu_kit.wrap_lines(line, INFO_W) * INFO_LINE
             parent.add(label(f"Text{i}_{j}", 6, y + 4, INFO_W, h, 1, line, "Menu_Item", C_LABEL, "north-west", wrap=1))
@@ -475,15 +477,18 @@ SPEEDO_NOTES = {
         ("Horizontal", [("1100", GOOD)], "Rocket projectile speed")])],
 }
 # (page, or None for any page; section) -> the panel jh_m_view shows while that section is open
-section_notes = {(None, "jump"): notes_panel("Notes_jump", lambda c, y: info_notes(c, [
-    ("Input Display", ["JumpHUD's movement and attack binds (+jh_forward, +jh_jump, +jh_attack, etc) must be used for "
-                       "your inputs to be displayed."]),
-    ("Rocket Timer", ["Attack must be bound to +jh_attack, and weapon slots to jh_slot1-3 so the bar activates when "
-                      "holding your rocket launcher."]),
-    ("Sticky Timer", ["Attack must be bound to +jh_attack, and weapon slots to jh_slot1-3 so the bar activates when "
-                      "holding your sticky launcher.", "The sticky count's arming color needs these binds too."]),
-    ("Pipe Timer", ["Attack must be bound to +jh_attack, and weapon slots to jh_slot1-3 so the bar activates when "
-                    "holding your grenade launcher."])], y))}
+section_notes = {
+    (None, "jump"): notes_panel("Notes_jump", lambda c, y: info_notes(c, [
+        ("Input Display", ["JumpHUD's movement and attack binds (+jh_forward, +jh_jump, +jh_attack, etc) must be used for "
+                           "your inputs to be displayed."])], y)),
+    (None, "jumpSoldier"): notes_panel("Notes_jumpSoldier", lambda c, y: info_notes(c, [
+        ("Rocket Firing Speed Timer", ["Attack must be bound to +jh_attack, and weapon slots to jh_slot1-3 so the bar activates when "
+                          "holding your rocket launcher."])], y)),
+    (None, "jumpDemoman"): notes_panel("Notes_jumpDemoman", lambda c, y: info_notes(c, [
+        ("Sticky Arm Timer, Pipe Timer, & Sticky Count Arm Color", [
+            "Attack must be bound to +jh_attack, and weapon slots to jh_slot1-3 so these activate when holding your "
+            "sticky or grenade launcher."])], y)),
+}
 
 
 def class_notes(c, y):

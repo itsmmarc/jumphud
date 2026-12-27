@@ -1,4 +1,4 @@
-// HUD Settings > Rocket Timer > Style: Vertical. #based over rockettimer_base.res by jh_rockettimer_vertical
+// HUD Settings > Rocket Firing Speed Timer > Style: Vertical. #based over rockettimer_base.res by jh_rockettimer_vertical
 "vertical.res"
 {
     "RocketTimer"

@@ -24,9 +24,9 @@ These function like normal class config files except the files in `#jump_class_c
 - jh_sniper_config
 - jh_spy_config
 
-The rocket timer is turned on for Soldier and off for Demoman this way. Add `jh_rockettimer_on` or `jh_rockettimer_off` to a class's file in `#jump_class_config/` to change it. Without class configs it runs for every class.
+The rocket firing speed timer is turned on for Soldier and off for Demoman this way. Add `jh_rockettimer_on` or `jh_rockettimer_off` to a class's file in `#jump_class_config/` to change it. Without class configs it runs for every class.
 
-The sticky timer is the other way around: on for Demoman and off for Soldier, with `jh_stickytimer_on` and `jh_stickytimer_off`. These also switch the sticky count's arming color.
+The sticky arm timer is the other way around: on for Demoman and off for Soldier, with `jh_stickytimer_on` and `jh_stickytimer_off`. These also switch the sticky count's arming color.
 
 # BINDS
 
@@ -46,9 +46,9 @@ Use the following aliases to bind your movement & attack keys for skeys to funct
 - +jh_duck // Duck
 - +jh_ctap // CTap
 
-## Rocket Timer, Sticky Timer & Pipe Timer Binds
+## Rocket Firing Speed Timer, Sticky Arm Timer & Pipe Timer Binds
 
-Use the following aliases to bind your attack & weapon slot keys for the rocket timer, sticky timer and pipe timer to function. _Due to limitations with TF2's code `jh_lastinv` will not exit the taunt/disguise menus._
+Use the following aliases to bind your attack & weapon slot keys for the rocket firing speed timer, sticky arm timer and pipe timer to function. _Due to limitations with TF2's code `jh_lastinv` will not exit the taunt/disguise menus._
 
 - +jh_attack // Attack
 - jh_slot1 // Equip Primary

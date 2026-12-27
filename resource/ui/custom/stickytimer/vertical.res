@@ -1,4 +1,4 @@
-// HUD Settings > Sticky Timer > Style: Vertical. #based over stickytimer_base.res by jh_stickytimer_vertical
+// HUD Settings > Sticky Arm Timer > Style: Vertical. #based over stickytimer_base.res by jh_stickytimer_vertical
 "vertical.res"
 {
     "StickyTimer"

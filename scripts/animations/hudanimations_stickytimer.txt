@@ -25,7 +25,7 @@ event StickyTimer_Fill
     Animate          StickyTimer         Alpha                  0         Linear    0.85    0.0
 }
 
-// The default arming color. HUD Settings > Ammo > Sticky Arming Color logs its own StickyCount_Arming to
+// The default arming color. HUD Settings > Jump Demoman > Sticky Arming Color logs its own StickyCount_Arming to
 // cfg/jumphud/jh_color_stickycount.txt, which is loaded before this file: only the first event of a name counts
 event StickyCount_Arming
 {

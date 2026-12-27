@@ -186,18 +186,6 @@
               ]
             },
             {
-              "id": "chargeBar",
-              "title": "Sticky Charge Bar",
-              "settings": [
-                {
-                  "type": "toggle",
-                  "id": "chargeMarkers",
-                  "label": "Markers",
-                  "default": false
-                }
-              ]
-            },
-            {
               "id": "misc",
               "title": "Miscellaneous",
               "settings": [
@@ -280,54 +268,6 @@
                     "Clip & Reserve"
                   ],
                   "default": "Clip Only"
-                },
-                {
-                  "type": "toggle",
-                  "id": "stickyCount",
-                  "label": "Sticky Count",
-                  "default": true
-                },
-                {
-                  "type": "color",
-                  "id": "stickyArmColor",
-                  "label": "Sticky Arming Color",
-                  "default": "bg-m0re-grey"
-                }
-              ]
-            },
-            {
-              "id": "tempus",
-              "title": "Tempus Panels",
-              "settings": [
-                {
-                  "type": "choice",
-                  "control": "grid",
-                  "id": "tempusPosition",
-                  "label": "Position",
-                  "options": [
-                    "Top Left",
-                    "Top Right",
-                    "Middle Left",
-                    "Middle Right",
-                    "Bottom Left",
-                    "Bottom Right"
-                  ],
-                  "default": "Middle Right"
-                },
-                {
-                  "type": "toggle",
-                  "id": "tempusBackground",
-                  "label": "Background",
-                  "default": false,
-                  "tags": [
-                    "Restart"
-                  ]
-                },
-                {
-                  "type": "toggle",
-                  "id": "tempusSpeedoBg",
-                  "label": "Tempus Speedo Background",
-                  "default": false
                 }
               ]
             },
@@ -387,13 +327,70 @@
               ]
             },
             {
+              "id": "tempus",
+              "title": "Tempus Panels",
+              "settings": [
+                {
+                  "type": "choice",
+                  "control": "grid",
+                  "id": "tempusPosition",
+                  "label": "Position",
+                  "options": [
+                    "Top Left",
+                    "Top Right",
+                    "Middle Left",
+                    "Middle Right",
+                    "Bottom Left",
+                    "Bottom Right"
+                  ],
+                  "default": "Middle Right"
+                },
+                {
+                  "type": "toggle",
+                  "id": "tempusBackground",
+                  "label": "Background",
+                  "default": false,
+                  "tags": [
+                    "Restart"
+                  ]
+                },
+                {
+                  "type": "toggle",
+                  "id": "tempusSpeedoBg",
+                  "label": "Tempus Speedo Background",
+                  "default": false
+                }
+              ]
+            },
+            {
+              "id": "hotbar",
+              "title": "Hotbar",
+              "settings": [
+                {
+                  "type": "toggle",
+                  "id": "largeSaveloc",
+                  "label": "Use Large Saveloc Hotbar",
+                  "default": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "jumpSoldier",
+          "title": "Jump Soldier",
+          "tags": [
+            "Jump only"
+          ],
+          "groups": [
+            {
               "id": "rocketTimer",
-              "title": "Rocket Timer",
+              "title": "Rocket Firing Speed Timer",
               "settings": [
                 {
                   "type": "toggle",
                   "id": "rocketTimer",
-                  "label": "Show Rocket Timer",
+                  "label": "Show Rocket Firing Speed Timer",
                   "default": true
                 },
                 {
@@ -420,15 +417,54 @@
                   "default": "bg-m0re-white"
                 }
               ]
+            }
+          ]
+        },
+        {
+          "id": "jumpDemoman",
+          "title": "Jump Demoman",
+          "tags": [
+            "Jump only"
+          ],
+          "groups": [
+            {
+              "id": "chargeBar",
+              "title": "Sticky Charge Bar",
+              "settings": [
+                {
+                  "type": "toggle",
+                  "id": "chargeMarkers",
+                  "label": "Markers",
+                  "default": false
+                }
+              ]
+            },
+            {
+              "id": "stickyCount",
+              "title": "Sticky Count",
+              "settings": [
+                {
+                  "type": "toggle",
+                  "id": "stickyCount",
+                  "label": "Show Sticky Count",
+                  "default": true
+                },
+                {
+                  "type": "color",
+                  "id": "stickyArmColor",
+                  "label": "Sticky Arming Color",
+                  "default": "bg-m0re-grey"
+                }
+              ]
             },
             {
               "id": "stickyTimer",
-              "title": "Sticky Timer",
+              "title": "Sticky Arm Timer",
               "settings": [
                 {
                   "type": "toggle",
                   "id": "stickyTimer",
-                  "label": "Show Sticky Timer",
+                  "label": "Show Sticky Arm Timer",
                   "default": true
                 },
                 {
@@ -483,18 +519,6 @@
                   "id": "pipeFlash",
                   "label": "Flash Color",
                   "default": "bg-m0re-green"
-                }
-              ]
-            },
-            {
-              "id": "hotbar",
-              "title": "Hotbar",
-              "settings": [
-                {
-                  "type": "toggle",
-                  "id": "largeSaveloc",
-                  "label": "Use Large Saveloc Hotbar",
-                  "default": false
                 }
               ]
             }

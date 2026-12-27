@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU: List_crosshair_xhair, from mainmenu_settings.res (jumphud-svelte fb7a5aa), made by
+// HUD SETTINGS MENU: List_crosshair_xhair, from mainmenu_settings.res (jumphud-svelte fb7a5aa (with uncommitted changes)), made by
 // tools/build_settings_menu.py. #base'd by a logged file (jh_m_view or jh_m_pop) while it shows.
 "crosshair_xhair.res"
 {
@@ -194,7 +194,7 @@
 							"ControlName"	"EditablePanel"
 							"Visible"	"0"
 						}
-						"Pop_Picker9"
+						"Pop_Picker11"
 						{
 							"ControlName"	"EditablePanel"
 							"Visible"	"0"
@@ -3797,7 +3797,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_xhaircolor_b; jh_m_open_xhaircolor; jh_m_c9s_whit; exec jumphud/jh_m_xhaircolor_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_xhaircolor_b; jh_m_open_xhaircolor; jh_m_c11s_whit; exec jumphud/jh_m_xhaircolor_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -4307,7 +4307,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_flashcolor_b; jh_m_open_flashcolor; jh_m_c9s_red; exec jumphud/jh_m_flashcolor_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_flashcolor_b; jh_m_open_flashcolor; jh_m_c11s_red; exec jumphud/jh_m_flashcolor_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -7094,7 +7094,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_hitcolor_b; jh_m_open_hitcolor; jh_m_c9s_whit; exec jumphud/jh_m_hitcolor_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_hitcolor_b; jh_m_open_hitcolor; jh_m_c11s_whit; exec jumphud/jh_m_hitcolor_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
