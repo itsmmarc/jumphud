@@ -6,4 +6,8 @@
     {
         "XPos"                  "-3"
     }
+    "NoPipesPresentPanel"
+    {
+        "XPos"                  "-3"
+    }
 }

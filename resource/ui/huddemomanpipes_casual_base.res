@@ -19,4 +19,9 @@
     {
         "visible"           "0"
     }
+    "NoPipesPresentPanel"
+    {
+        "YPos"                  "4"
+        "XPos"                  "0"
+    }
 }

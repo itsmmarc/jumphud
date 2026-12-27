@@ -6,4 +6,8 @@
         "YPos"                  "4"
 
     }
+    "NoPipesPresentPanel"
+    {
+        "YPos"                  "4"
+    }
 }

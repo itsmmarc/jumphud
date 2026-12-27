@@ -128,12 +128,13 @@ The rocket firing speed timer only works with the HUD's binds (see [Binds](#bind
 
 ## Jump Demoman
 
-**Jump.** Sticky Charge Bar also applies in Casual Mode.
+**Jump.** Sticky Charge Bar and Show 0 Stickies also apply in Casual Mode.
 
 | Option                              | Choices                                                         | Default      |
 | ----------------------------------- | --------------------------------------------------------------- | ------------ |
 | Sticky Charge Bar > Markers         | On, off                                                         | Off          |
 | Sticky Count > Show Sticky Count    | On, off                                                         | On           |
+| Sticky Count > Show 0 Stickies      | On, off                                                         | Off          |
 | Sticky Count > Sticky Arming Color  | Standard colors                                                 | Grey         |
 | Sticky Arm Timer > Show Sticky Arm Timer | On, off                                                         | On           |
 | Sticky Arm Timer > Style            | Horizontal, Vertical                                            | Horizontal   |

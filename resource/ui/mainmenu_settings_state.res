@@ -24,6 +24,7 @@
 "#base"         "../../../../cfg/jumphud/jh_m_rockettimeroutline.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_chargemarkers.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_stickycount.txt"
+"#base"         "../../../../cfg/jumphud/jh_m_stickycountzero.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_stickyarmcolor.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_stickytimer.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_stickytimerstyle.txt"

@@ -450,6 +450,12 @@
                   "default": true
                 },
                 {
+                  "type": "toggle",
+                  "id": "stickyCountZero",
+                  "label": "Show 0 Stickies",
+                  "default": false
+                },
+                {
                   "type": "color",
                   "id": "stickyArmColor",
                   "label": "Sticky Arming Color",

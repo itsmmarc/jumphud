@@ -744,7 +744,7 @@
                 "tall"              "18"
                 "weight"            "300"
                 "antialias"         "1"
-                "additive"          "1"
+                "additive"          "0"
             }
         }
         "QuestObjectiveTracker_Desc"	// contract goals ingame

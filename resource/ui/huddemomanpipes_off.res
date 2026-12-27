@@ -5,4 +5,8 @@
 		"XPos"										"99999"
 
     }
+    "NoPipesPresentPanel"
+    {
+        "XPos"                  "99999"
+    }
 }

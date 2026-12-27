@@ -30,4 +30,24 @@
             "Visible"               "1"
         }
     }
+    // Show 0 Stickies (demopipes_zero.res shows the labels and the icon)
+    "NoPipesPresentPanel"
+    {
+        "NoPipesLabel"
+        {
+            "XPos"                  "c136"
+            "YPos"                  "c14"
+            "Tall"                  "25"
+            "TextAlignment"         "west"
+        }
+        "NoPipesLabelDropshadow"
+        {
+            "Tall"                  "25"
+            "TextAlignment"         "west"
+        }
+        "NoPipesIcon"
+        {
+            "XPos"                  "c118"
+        }
+    }
 }
