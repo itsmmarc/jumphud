@@ -1,0 +1,59 @@
+// ===========================================================================================================================
+// ROCKET TIMER
+// ===========================================================================================================================
+// Rocket launchers fire every 0.8 seconds, which is 0.81 on a 66 tick server (54 ticks).
+// The state (rocket ready, attack held) is kept in aliases: "ROCKET TIMER" in cfg/jh_aliases.cfg
+
+// Attack held: a fill per rocket. They're all timed from the first one, so the bar doesn't drift from the real shots.
+// If attack is held for longer than this, the last fill's jhj_rt_end starts it again.
+event RocketTimer_Hold
+{
+    RunEvent         RocketTimer_Fill    0.00
+    RunEvent         RocketTimer_Fill    0.81
+    RunEvent         RocketTimer_Fill    1.62
+    RunEvent         RocketTimer_Fill    2.43
+    RunEvent         RocketTimer_Fill    3.24
+    RunEvent         RocketTimer_Fill    4.05
+    RunEvent         RocketTimer_Fill    4.86
+    RunEvent         RocketTimer_Fill    5.67
+    RunEvent         RocketTimer_Fill    6.48
+    RunEvent         RocketTimer_Fill    7.29
+    RunEvent         RocketTimer_Fill    8.10
+    RunEvent         RocketTimer_Fill    8.91
+    RunEvent         RocketTimer_Fill    9.72
+    RunEvent         RocketTimer_Fill    10.53
+    RunEvent         RocketTimer_Fill    11.34
+    RunEvent         RocketTimer_Fill    12.15
+    RunEvent         RocketTimer_Fill    12.96
+    RunEvent         RocketTimer_Fill    13.77
+    RunEvent         RocketTimer_Fill    14.58
+    RunEvent         RocketTimer_Fill    15.39
+}
+
+// Attack released: no more fills, the current one finishes
+event RocketTimer_Release
+{
+    StopEvent        RocketTimer_Hold    0.0
+}
+
+// One rocket. While attack is held, the next fill replaces this one before the commands after 0.81 run.
+event RocketTimer_Fill
+{
+    StopEvent        RocketTimer_Watch   0.0
+    Animate          RocketTimer         Alpha                  255       Linear    0.0     0.0
+    Animate          RocketTimer_Fill    Wide                   0         Linear    0.0     0.0
+    Animate          RocketTimer_Fill    Wide                   22        Linear    0.0     0.81
+    RunEventChild    MainMenuOverride    RocketTimer_End        0.812
+    Animate          RocketTimer         Alpha                  0         Linear    0.85    0.0
+}
+
+// Attack pressed while filling: makes sure jhj_rt_end still runs if the fill was cancelled
+event RocketTimer_Watch
+{
+    RunEventChild    MainMenuOverride    RocketTimer_End        0.9
+}
+
+event RocketTimer_End
+{
+    FireCommand      0.0                 "engine jhj_rt_end"
+}

@@ -1,5 +1,6 @@
 "#base"         "skeys.res"
 "#base"         "holdreset.res"
+"#base"         "rockettimer.res"
 "Resource/UI/HudPlayerClass_Base.res"
 {
     "HudPlayerClass"
