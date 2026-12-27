@@ -40,6 +40,13 @@ event RocketTimer_Release
 event RocketTimer_Fill
 {
     StopEvent        RocketTimer_Watch   0.0
+    RunEventChild    HudPlayerStatus     RocketTimer_FillBar    0.0
+    RunEventChild    MainMenuOverride    RocketTimer_End        0.812
+}
+
+// The bar itself, run inside HudPlayerStatus: see hudanimations_pipetimer.txt for why
+event RocketTimer_FillBar
+{
     Animate          RocketTimer         Alpha                  255       Linear    0.0     0.0
     Animate          RocketTimer_Fill    Wide                   0         Linear    0.0     0.0
     Animate          RocketTimer_Fill    Wide                   22        Linear    0.0     0.81
@@ -55,7 +62,6 @@ event RocketTimer_Fill
     Animate          RocketTimer_FlashVertical   YPos           22        Linear    0.0     0.0
     Animate          RocketTimer_FlashVertical   YPos           0         Linear    0.0     0.81
     Animate          RocketTimer_FlashVertical   Alpha          255       Linear    0.66    0.0
-    RunEventChild    MainMenuOverride    RocketTimer_End        0.812
     Animate          RocketTimer         Alpha                  0         Linear    0.812   0.0
 }
 

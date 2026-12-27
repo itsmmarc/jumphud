@@ -1,13 +1,24 @@
 // ===========================================================================================================================
 // SKEYS
 // ===========================================================================================================================
+// The Key* events only pass on to their Show/Hide event inside HudPlayerStatus: see hudanimations_pipetimer.txt for why
 // FORWARD
 event KeyPress_Forward
+{
+    RunEventChild    HudPlayerStatus    KeyShow_Forward    0.0
+}
+
+event KeyShow_Forward
 {
     Animate     KeyPress_Forward       Alpha    255    Linear    0.0    0.0001
 }
 
 event KeyRelease_Forward
+{
+    RunEventChild    HudPlayerStatus    KeyHide_Forward    0.0
+}
+
+event KeyHide_Forward
 {
     Animate     KeyPress_Forward       Alpha    0      Linear    0.0    0.0001
 }
@@ -16,10 +27,20 @@ event KeyRelease_Forward
 // LEFT
 event KeyPress_Left
 {
+    RunEventChild    HudPlayerStatus    KeyShow_Left    0.0
+}
+
+event KeyShow_Left
+{
     Animate     KeyPress_Left          Alpha    255    Linear    0.0    0.0001
 }
 
 event KeyRelease_Left
+{
+    RunEventChild    HudPlayerStatus    KeyHide_Left    0.0
+}
+
+event KeyHide_Left
 {
     Animate     KeyPress_Left          Alpha    0      Linear    0.0    0.0001
 }
@@ -28,10 +49,20 @@ event KeyRelease_Left
 // BACK
 event KeyPress_Back
 {
+    RunEventChild    HudPlayerStatus    KeyShow_Back    0.0
+}
+
+event KeyShow_Back
+{
     Animate     KeyPress_Back          Alpha    255    Linear    0.0    0.0001
 }
 
 event KeyRelease_Back
+{
+    RunEventChild    HudPlayerStatus    KeyHide_Back    0.0
+}
+
+event KeyHide_Back
 {
     Animate     KeyPress_Back          Alpha    0      Linear    0.0    0.0001
 }
@@ -40,10 +71,20 @@ event KeyRelease_Back
 // RIGHT
 event KeyPress_Right
 {
+    RunEventChild    HudPlayerStatus    KeyShow_Right    0.0
+}
+
+event KeyShow_Right
+{
     Animate     KeyPress_Right         Alpha    255    Linear    0.0    0.0001
 }
 
 event KeyRelease_Right
+{
+    RunEventChild    HudPlayerStatus    KeyHide_Right    0.0
+}
+
+event KeyHide_Right
 {
     Animate     KeyPress_Right         Alpha    0      Linear    0.0    0.0001
 }
@@ -52,10 +93,20 @@ event KeyRelease_Right
 // DUCK
 event KeyPress_Duck
 {
+    RunEventChild    HudPlayerStatus    KeyShow_Duck    0.0
+}
+
+event KeyShow_Duck
+{
     Animate     KeyPress_Duck          Alpha    255    Linear    0.0    0.0001
 }
 
 event KeyRelease_Duck
+{
+    RunEventChild    HudPlayerStatus    KeyHide_Duck    0.0
+}
+
+event KeyHide_Duck
 {
     Animate     KeyPress_Duck          Alpha    0      Linear    0.0    0.0001
 }
@@ -63,11 +114,21 @@ event KeyRelease_Duck
 // CTAP DUCK
 event KeyPress_CTapDuck
 {
-    Animate     KeyPress_Duck          Alpha    255    Linear    0.0    0.0001
+    RunEventChild    HudPlayerStatus    KeyShow_CTapDuck    0.0
     RunEvent    KeyRelease_CTapDuck    0.05
 }
 
+event KeyShow_CTapDuck
+{
+    Animate     KeyPress_Duck          Alpha    255    Linear    0.0    0.0001
+}
+
 event KeyRelease_CTapDuck
+{
+    RunEventChild    HudPlayerStatus    KeyHide_CTapDuck    0.0
+}
+
+event KeyHide_CTapDuck
 {
     Animate     KeyPress_Duck          Alpha    0      Linear    0.0    0.0001
 }
@@ -76,10 +137,20 @@ event KeyRelease_CTapDuck
 // JUMP
 event KeyPress_Jump
 {
+    RunEventChild    HudPlayerStatus    KeyShow_Jump    0.0
+}
+
+event KeyShow_Jump
+{
     Animate     KeyPress_Jump          Alpha    255    Linear    0.0    0.0001
 }
 
 event KeyRelease_Jump
+{
+    RunEventChild    HudPlayerStatus    KeyHide_Jump    0.0
+}
+
+event KeyHide_Jump
 {
     Animate     KeyPress_Jump          Alpha    0      Linear    0.0    0.0001
 }
@@ -88,10 +159,20 @@ event KeyRelease_Jump
 // ATTACK
 event KeyPress_Attack
 {
+    RunEventChild    HudPlayerStatus    KeyShow_Attack    0.0
+}
+
+event KeyShow_Attack
+{
     Animate     KeyPress_Attack        Alpha    255    Linear    0.0    0.0001
 }
 
 event KeyRelease_Attack
+{
+    RunEventChild    HudPlayerStatus    KeyHide_Attack    0.0
+}
+
+event KeyHide_Attack
 {
     Animate     KeyPress_Attack        Alpha    0      Linear    0.0    0.0001
 }
@@ -100,10 +181,20 @@ event KeyRelease_Attack
 // ATTACK2
 event KeyPress_Attack2
 {
+    RunEventChild    HudPlayerStatus    KeyShow_Attack2    0.0
+}
+
+event KeyShow_Attack2
+{
     Animate     KeyPress_Attack2       Alpha    255    Linear    0.0    0.0001
 }
 
 event KeyRelease_Attack2
+{
+    RunEventChild    HudPlayerStatus    KeyHide_Attack2    0.0
+}
+
+event KeyHide_Attack2
 {
     Animate     KeyPress_Attack2       Alpha    0      Linear    0.0    0.0001
 }

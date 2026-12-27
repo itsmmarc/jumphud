@@ -3,9 +3,15 @@
 // ===========================================================================================================================
 event HoldReset_Start
 {
-    Animate          HoldReset_Bar       Wide                   20        Linear    0.0    0.65
+    RunEventChild    HudPlayerStatus     HoldReset_Fill         0.0
     RunEventChild    MainMenuOverride    HoldReset_Inner        0.0001
     RunEvent         HoldReset_Stop      0.6501
+}
+
+// The bar itself, run inside HudPlayerStatus: see hudanimations_pipetimer.txt for why
+event HoldReset_Fill
+{
+    Animate          HoldReset_Bar       Wide                   20        Linear    0.0    0.65
 }
 
 event HoldReset_Inner
@@ -18,6 +24,13 @@ event HoldReset_Stop
 {
     StopEvent        HoldReset_Start     0.0001
     RunEventChild    MainMenuOverride    HoldReset_Stop_MM      0.0001
+    RunEventChild    HudPlayerStatus     HoldReset_Empty        0.0
+}
+
+// StopEvent only reaches events run inside the same panel, so the fill has to be stopped in here
+event HoldReset_Empty
+{
+    StopEvent        HoldReset_Fill      0.0001
     Animate          HoldReset_Bar       Wide                   0         Linear    0.0    0.0002
 }
 

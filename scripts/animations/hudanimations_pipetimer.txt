@@ -2,10 +2,19 @@
 // PIPE TIMER
 // ===========================================================================================================================
 // The bar is full 2.15 seconds after a pipe is fired.
-// "PIPETIMER" in cfg/jh_aliases.cfg runs these
+// "PIPETIMER" in cfg/jh_aliases.cfg runs DemoPipeTimerStart, Show and Hide
+//
+// Animate searches the whole HUD for its panel, from the top, for every line. That stutters when it's run on a key press.
+// So each event here only does a RunEventChild to the HUD element that holds the panels, and the event it runs is searched for
+// in there. The element has to be a direct child of the viewport (HudPlayerStatus, HudDemomanPipes), as only those are cached.
 
 // A pipe was fired. Firing another one runs this again, which drops everything still queued here and restarts the bar.
 event DemoPipeTimerStart
+{
+    RunEventChild    HudDemomanPipes                 DemoPipeTimerFill      0.0
+}
+
+event DemoPipeTimerFill
 {
     // Type: Crosshair Bar (resource/ui/pipetimer_base.res)
     Animate          PipeTimer                       Alpha    255       Linear    0.0     0.0
@@ -41,10 +50,20 @@ event DemoPipeTimerStart
 // Charge Bar shares its spot with the sticky charge meter, so it only shows on the primary slot
 event DemoPipeTimerShow
 {
+    RunEventChild    HudDemomanPipes                 DemoPipeTimerShowBar   0.0
+}
+
+event DemoPipeTimerShowBar
+{
     Animate          PipeTimerContainer_Charge       Alpha    255       Linear    0.0     0.0
 }
 
 event DemoPipeTimerHide
+{
+    RunEventChild    HudDemomanPipes                 DemoPipeTimerHideBar   0.0
+}
+
+event DemoPipeTimerHideBar
 {
     Animate          PipeTimerContainer_Charge       Alpha    0         Linear    0.0     0.0
 }
