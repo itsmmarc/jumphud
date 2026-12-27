@@ -43,6 +43,9 @@ event RocketTimer_Fill
     Animate          RocketTimer         Alpha                  255       Linear    0.0     0.0
     Animate          RocketTimer_Fill    Wide                   0         Linear    0.0     0.0
     Animate          RocketTimer_Fill    Wide                   22        Linear    0.0     0.81
+    // Style: Vertical's fill (resource/ui/custom/rockettimer/vertical.res)
+    Animate          RocketTimer_FillVertical    YPos           22        Linear    0.0     0.0
+    Animate          RocketTimer_FillVertical    YPos           0         Linear    0.0     0.81
     RunEventChild    MainMenuOverride    RocketTimer_End        0.812
     Animate          RocketTimer         Alpha                  0         Linear    0.85    0.0
 }

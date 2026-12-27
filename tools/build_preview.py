@@ -318,6 +318,29 @@ def _hud(screen, notes):
                         (charge_fill, "Visible", int(hud_view(vk, "general", "jump")))])
     on("chargeMarkers", lambda v: [(m, "Visible", int(v)) for m in markers])
 
+    # the rocket timer (rockettimer_base.res), only in the Jump section, 60% full: 22 x 2 at 309, 253, or Vertical's
+    # 2 x 22 at 333, 229 (custom/rockettimer/vertical.res), which fills upwards
+    rocket_view = pbox("RocketTimer", 0, 0, SW, SH, 3)
+    rocket_show = full("Show", 1)
+    rocket_fills, rocket_lines = [], []
+    for name, style, x, y, w, h in (("Bar", "Horizontal", 309, 253, 22, 2), ("BarV", "Vertical", 333, 229, 2, 22)):
+        bar, par, across = pbox(name, x, y, w, h, 1), (w, h), style == "Vertical"
+        fill_box = (0, h * 0.4, w, h * 0.6) if across else (0, 0, w * 0.6, h)
+        fill_ = pfill("Fill", *fill_box, 1, "m0reBlue", par=par)
+        ends = [pline("Start", 0, 0, 2, 2, across, par, "m0reWhite"),
+                pline("End", 0 if across else w - 1, h - 1 if across else 0, 2, 2, across, par, "m0reWhite")]
+        bar.add(pfill("Bg", 0, 0, w, h, 0, BLACK_40, par=par), fill_, *ends)
+        rocket_show.add(bar)
+        rocket_fills.append(fill_)
+        rocket_lines += ends
+        on("rocketTimerStyle", lambda v, bar=bar, style=style: [(bar, "Visible", int(v == style))])
+    rocket_view.add(rocket_show)
+    screen.add(rocket_view)
+    on_view(lambda vk: [(rocket_view, "Visible", int(hud_view(vk, "jump")))])
+    on("rocketTimer", lambda v: [(rocket_show, "Visible", int(v))])
+    on("rocketTimerColor", lambda v: [(p, "BGColor_Override", look(v, "Blue")) for p in rocket_fills])
+    on("rocketTimerOutline", lambda v: [(p, "BGColor_Override", look(v, "White")) for p in rocket_lines])
+
     # the pipe timer's Separate Bar: 91 x 4 at 275, 303, 86% full in the Jump section
     pipe_view = pbox("Pipe", 0, 0, SW, SH, 3)
     pipe = pbox("Bar", 275, 303, 91, 4, 1)

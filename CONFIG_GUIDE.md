@@ -24,6 +24,8 @@ These function like normal class config files except the files in `#jump_class_c
 - jh_sniper_config
 - jh_spy_config
 
+The rocket timer is turned on for Soldier and off for Demoman this way. Add `jh_rockettimer_on` or `jh_rockettimer_off` to a class's file in `#jump_class_config/` to change it. Without class configs it runs for every class.
+
 # BINDS
 
 A full list of the binds added to the settings menu can be seen in `jumphud/scripts/kb_act.lst`
@@ -42,9 +44,9 @@ Use the following aliases to bind your movement & attack keys for skeys to funct
 - +jh_duck // Duck
 - +jh_ctap // CTap
 
-## Pipe Timer Binds
+## Rocket Timer & Pipe Timer Binds
 
-Use the following aliases to bind your attack & weapon slot keys for the pipe timer to function. _Due to limitations with TF2's code `jh_lastinv` will not exit the taunt/disguise menus._
+Use the following aliases to bind your attack & weapon slot keys for the rocket timer and pipe timer to function. _Due to limitations with TF2's code `jh_lastinv` will not exit the taunt/disguise menus._
 
 - +jh_attack // Attack
 - jh_slot1 // Equip Primary

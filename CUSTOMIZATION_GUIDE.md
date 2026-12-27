@@ -109,13 +109,17 @@ Team Status only shows in Casual Mode by default.
 | Input Display > Size                | Small, Medium, Large                                            | Medium       |
 | Input Display > Position            | Top left, top right, bottom left, bottom right                  | Bottom right |
 | Input Display > Color               | Standard colors                                                 | White        |
+| Rocket Timer > Show Rocket Timer    | On, off                                                         | On           |
+| Rocket Timer > Style                | Horizontal, Vertical                                            | Horizontal   |
+| Rocket Timer > Main Color           | Standard colors                                                 | Blue         |
+| Rocket Timer > Outline Color        | Standard colors                                                 | White        |
 | Pipe Timer > Type                   | Disabled, Charge Bar, Separate Bar                              | Charge Bar   |
 | Pipe Timer > Main Color             | Standard colors                                                 | Blue         |
 | Pipe Timer > Flash Color            | Standard colors                                                 | Green        |
 
 To show or hide the ammo, input display and health value, use the hotbar on the [pause menu](#pause-menu). Ammo Style is kept while the ammo is hidden.
 
-The input display and pipe timer only work with the HUD's binds (see [Binds](#binds)). To change the color and height of the Tempus speedo, see [Files you can edit](#files-you-can-edit).
+The input display, rocket timer and pipe timer only work with the HUD's binds (see [Binds](#binds)). To change the color and height of the Tempus speedo, see [Files you can edit](#files-you-can-edit).
 
 ## Casual
 
@@ -375,7 +379,7 @@ Notes:
 
 # Binds
 
-JumpHUD adds its own binds to TF2's keyboard settings (**Settings > Keyboard**). Input display, pipe timer and Mirror World only work if you use the binds under **REBIND (SKEYS, PIPETIMER, MIRROR WORLD)** at the top of the list.
+JumpHUD adds its own binds to TF2's keyboard settings (**Settings > Keyboard**). Input display, rocket timer, pipe timer and Mirror World only work if you use the binds under **REBIND (SKEYS, PIPETIMER, MIRROR WORLD)** at the top of the list.
 
 You can also bind:
 

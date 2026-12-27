@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU, built from the jumphud-svelte mockup (jumphud-svelte fb7a5aa) by tools/build_settings_menu.py.
+// HUD SETTINGS MENU, built from the jumphud-svelte mockup (jumphud-svelte fb7a5aa (with uncommitted changes)) by tools/build_settings_menu.py.
 // Tune values there or in tools/menu_kit.py, or note hand edits before regenerating.
 // Loaded by mainmenuoverride.res after mainmenu_settings_state.res (its logged files). HUD SETTINGS opens it
 // (cl_mainmenu_safemode 1 shows the SafeMode panel).
@@ -6843,6 +6843,154 @@
 										"BGColor_Override"	"174 178 178 255"
 									}
 								}
+								"RocketTimer"
+								{
+									"ControlName"	"EditablePanel"
+									"XPos"	"0"
+									"YPos"	"0"
+									"ZPos"	"3"
+									"Wide"	"p1"
+									"Tall"	"p1"
+									"Visible"	"0"
+									"MouseInputEnabled"	"0"
+									"ProportionalToParent"	"1"
+									"Show"
+									{
+										"ControlName"	"EditablePanel"
+										"XPos"	"0"
+										"YPos"	"0"
+										"ZPos"	"1"
+										"Wide"	"f0"
+										"Tall"	"f0"
+										"MouseInputEnabled"	"0"
+										"ProportionalToParent"	"1"
+										"Bar"
+										{
+											"ControlName"	"EditablePanel"
+											"XPos"	"p0.48281"
+											"YPos"	"p0.52708"
+											"ZPos"	"1"
+											"Wide"	"p0.03438"
+											"Tall"	"p0.00417"
+											"MouseInputEnabled"	"0"
+											"ProportionalToParent"	"1"
+											"Bg"
+											{
+												"ControlName"	"EditablePanel"
+												"XPos"	"0"
+												"YPos"	"0"
+												"Wide"	"p1"
+												"Tall"	"p1"
+												"MouseInputEnabled"	"0"
+												"ProportionalToParent"	"1"
+												"PaintBackground"	"1"
+												"BGColor_Override"	"0 0 0 102"
+											}
+											"Fill"
+											{
+												"ControlName"	"EditablePanel"
+												"XPos"	"0"
+												"YPos"	"0"
+												"ZPos"	"1"
+												"Wide"	"p0.6"
+												"Tall"	"p1"
+												"MouseInputEnabled"	"0"
+												"ProportionalToParent"	"1"
+												"PaintBackground"	"1"
+												"BGColor_Override"	"m0reBlue"
+											}
+											"Start"
+											{
+												"ControlName"	"EditablePanel"
+												"XPos"	"0"
+												"YPos"	"0"
+												"ZPos"	"2"
+												"Wide"	"1"
+												"Tall"	"p1"
+												"MouseInputEnabled"	"0"
+												"ProportionalToParent"	"1"
+												"PaintBackground"	"1"
+												"BGColor_Override"	"m0reWhite"
+											}
+											"End"
+											{
+												"ControlName"	"EditablePanel"
+												"XPos"	"p0.95455"
+												"YPos"	"0"
+												"ZPos"	"2"
+												"Wide"	"1"
+												"Tall"	"p1"
+												"MouseInputEnabled"	"0"
+												"ProportionalToParent"	"1"
+												"PaintBackground"	"1"
+												"BGColor_Override"	"m0reWhite"
+											}
+										}
+										"BarV"
+										{
+											"ControlName"	"EditablePanel"
+											"XPos"	"p0.52031"
+											"YPos"	"p0.47708"
+											"ZPos"	"1"
+											"Wide"	"p0.00313"
+											"Tall"	"p0.04583"
+											"Visible"	"0"
+											"MouseInputEnabled"	"0"
+											"ProportionalToParent"	"1"
+											"Bg"
+											{
+												"ControlName"	"EditablePanel"
+												"XPos"	"0"
+												"YPos"	"0"
+												"Wide"	"p1"
+												"Tall"	"p1"
+												"MouseInputEnabled"	"0"
+												"ProportionalToParent"	"1"
+												"PaintBackground"	"1"
+												"BGColor_Override"	"0 0 0 102"
+											}
+											"Fill"
+											{
+												"ControlName"	"EditablePanel"
+												"XPos"	"0"
+												"YPos"	"p0.4"
+												"ZPos"	"1"
+												"Wide"	"p1"
+												"Tall"	"p0.6"
+												"MouseInputEnabled"	"0"
+												"ProportionalToParent"	"1"
+												"PaintBackground"	"1"
+												"BGColor_Override"	"m0reBlue"
+											}
+											"Start"
+											{
+												"ControlName"	"EditablePanel"
+												"XPos"	"0"
+												"YPos"	"0"
+												"ZPos"	"2"
+												"Wide"	"p1"
+												"Tall"	"1"
+												"MouseInputEnabled"	"0"
+												"ProportionalToParent"	"1"
+												"PaintBackground"	"1"
+												"BGColor_Override"	"m0reWhite"
+											}
+											"End"
+											{
+												"ControlName"	"EditablePanel"
+												"XPos"	"0"
+												"YPos"	"p0.95455"
+												"ZPos"	"2"
+												"Wide"	"p1"
+												"Tall"	"1"
+												"MouseInputEnabled"	"0"
+												"ProportionalToParent"	"1"
+												"PaintBackground"	"1"
+												"BGColor_Override"	"m0reWhite"
+											}
+										}
+									}
+								}
 								"Pipe"
 								{
 									"ControlName"	"EditablePanel"
@@ -10512,7 +10660,7 @@
 									"XPos"	"0"
 									"ZPos"	"1"
 									"Wide"	"280"
-									"Tall"	"117"
+									"Tall"	"171"
 									"Title0"
 									{
 										"ControlName"	"CExLabel"
@@ -10552,7 +10700,7 @@
 										"Tall"	"14"
 										"MouseInputEnabled"	"0"
 										"Font"	"Menu_Info_Heading"
-										"LabelText"	"Pipe Timer"
+										"LabelText"	"Rocket Timer"
 										"TextAlignment"	"north-west"
 										"FGColor"	"Button_Icon"
 									}
@@ -10561,6 +10709,35 @@
 										"ControlName"	"CExLabel"
 										"XPos"	"6"
 										"YPos"	"78"
+										"ZPos"	"1"
+										"Wide"	"268"
+										"Tall"	"26"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Item"
+										"LabelText"	"Attack must be bound to +jh_attack, and weapon slots to jh_slot1-3 so the bar activates when holding your rocket launcher."
+										"TextAlignment"	"north-west"
+										"FGColor"	"Button_Panel_Heading"
+										"wrap"	"1"
+									}
+									"Title2"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"6"
+										"YPos"	"114"
+										"ZPos"	"1"
+										"Wide"	"268"
+										"Tall"	"14"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Info_Heading"
+										"LabelText"	"Pipe Timer"
+										"TextAlignment"	"north-west"
+										"FGColor"	"Button_Icon"
+									}
+									"Text2_0"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"6"
+										"YPos"	"132"
 										"ZPos"	"1"
 										"Wide"	"268"
 										"Tall"	"39"

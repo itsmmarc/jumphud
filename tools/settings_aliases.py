@@ -96,6 +96,10 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "inputPosition": choices(["Top Left", "Top Right", "Bottom Left", "Bottom Right"],
                                  [f"jh_skeys_position_{p}" for p in ("tl", "tr", "bl", "br")]),
         "inputColor": color("jh_color_skeys_"),
+        "rocketTimer": toggle("jh_rockettimer_visible", "jh_rockettimer_invisible"),
+        "rocketTimerStyle": choices(["Horizontal", "Vertical"], ["jh_rockettimer_horizontal", "jh_rockettimer_vertical"]),
+        "rocketTimerColor": color("jh_color_rtimer_main_"),
+        "rocketTimerOutline": color("jh_color_rtimer_line_"),
         "pipeStyle": choices(["Disabled", "Charge Bar", "Separate Bar"],
                              ["jh_pipetimer_type_off", "jh_pipetimer_type_charge", "jh_pipetimer_type_center"]),
         "largeSaveloc": toggle("jh_largesaves_on", "jh_largesaves_off"),   # the large saveloc bar (resource/ui/mainmenu_largesaves.res)

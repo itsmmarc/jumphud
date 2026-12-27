@@ -1,5 +1,5 @@
 {
-  "source": "jumphud-svelte fb7a5aa",
+  "source": "jumphud-svelte fb7a5aa (with uncommitted changes)",
   "repo": "D:/Files/_DEV/jumphud-svelte",
   "pages": [
     {
@@ -376,6 +376,41 @@
                   "type": "color",
                   "id": "inputColor",
                   "label": "Color",
+                  "default": "bg-m0re-white"
+                }
+              ]
+            },
+            {
+              "id": "rocketTimer",
+              "title": "Rocket Timer",
+              "settings": [
+                {
+                  "type": "toggle",
+                  "id": "rocketTimer",
+                  "label": "Show Rocket Timer",
+                  "default": true
+                },
+                {
+                  "type": "choice",
+                  "control": "buttons",
+                  "id": "rocketTimerStyle",
+                  "label": "Style",
+                  "options": [
+                    "Horizontal",
+                    "Vertical"
+                  ],
+                  "default": "Horizontal"
+                },
+                {
+                  "type": "color",
+                  "id": "rocketTimerColor",
+                  "label": "Main Color",
+                  "default": "bg-m0re-blue"
+                },
+                {
+                  "type": "color",
+                  "id": "rocketTimerOutline",
+                  "label": "Outline Color",
                   "default": "bg-m0re-white"
                 }
               ]
