@@ -37,7 +37,8 @@ import menu_controls
 import menu_kit
 import settings_aliases as SA
 from menu_controls import (NOTE_ROW, Menu, _label, color_picker, color_row, cvar_toggle, dropdown, glyphs, grid,
-                           linux_stripe, opacity_slider, picker_size, reset_control, segments, slider, sprays, stepper, tiles, toggle)
+                           linux_stripe, opacity_slider, picker_size, reset_control, segments, slider, speedo_toggles, sprays, stepper, tiles,
+                           toggle)
 from menu_kit import (B_EDGE, B_SWATCH_SMALL, B_LINE_LEFT, B_LIT_RAISED, B_POPOVER_SHADOW, B_RAISED, B_SECTION_RECESS, B_FOOTER_FRAME, B_COLUMN_LINE, C_DANGER,
                       C_EDGE, C_LABEL, C_LAMP, C_MENU, C_POPOVER, C_POPOVER_DIM, C_SECTION, C_SELECTED, C_TEXT, COLORS, HUD, IMG, LAMP,
                       LABEL_X, RIGHT, ROW, SWATCH_W, TAG_PAD, LogFile, Panel, aliases, bordered, box, child, click, fill, grid_lines,
@@ -82,6 +83,13 @@ def colour_name(value):
     return value.replace("bg-m0re-", "").capitalize() if value.startswith("bg-m0re-") else value
 
 
+def scheme_colour(look):
+    """A Default look as a .res colour: bg-m0re-white -> m0reWhite, rgb(255 50 50) -> 255 50 50 255. The second has spaces, so
+    it can be written in a .res but not logged."""
+    m = re.fullmatch(r"rgb\((\d+ \d+ \d+)\)", look)
+    return f"{m.group(1)} 255" if m else "m0re" + colour_name(look)
+
+
 # ---------------------------------------------------------------------------------------------------------------------
 # Names: aliases and logged files are jh_m_<short id>, at most 31 characters with their suffixes
 # ---------------------------------------------------------------------------------------------------------------------
@@ -94,7 +102,8 @@ _shorts = {}
 
 # over the limits: jh_m_view_sprays_tempussprays, jh_m_view_speedos_tempusspeedo and the section's longer settings
 SHORT_NAMES = {"tempusSprays": "tsprays", "tempusSpeedo": "tspeedo",
-               **{f"tempusSpeedo{k}": f"tspeedo{k.lower()}" for k in ("Yoff", "Color", "Lines", "Rounded", "Opacity")}}
+               **{f"tempusSpeedo{k}": f"tspeedo{k.lower()}" for k in ("Yoff", "Color", "Additive", "Lines", "Rounded", "Opacity",
+                                                                    "Auto", "Spawn")}}
 
 
 def short(name):
@@ -141,7 +150,9 @@ def default_command(sid):
     if s["type"] == "color":
         return real_command(sid, colour_name(s["default"]))
     if s.get("isStepped"):   # also what its four keys do next
-        return f"{real_command(sid, TS.value(TS.DEFAULT))}; jh_m_ty_s{TS.DEFAULT}"
+        return f"jh_tspeedo_yp_reset; jh_m_ty_s{TS.DEFAULT}"     # not the 0.67 pick, which saves and sends it
+    if s["type"] == "speedoToggles":   # also what its keys do next
+        return f"{real_command(sid, s['default'])}; jh_m_ts_s_{TS.SPAWN[s['default']]}"
     return real_command(sid, s["default"])
 
 
@@ -179,6 +190,8 @@ class SettingsMenu(Menu):
             cmds.append("jh_m_pending_on")
         if name in RESTART_IDS:
             cmds.append("jh_m_restart_on")
+        if name == "tempusSpeedoAuto" and value:
+            cmds.append("jh_m_ts_match")   # the background's Height follows the speedos (spawn_row)
         if name in SPEEDO_RELOAD:
             cmds.append("jh_m_speedo_reload")
         cmds.append(f"{self.popup.name}_clear")   # a click anywhere in the menu closes an open popover
@@ -501,9 +514,7 @@ section_notes = {
 
 section_notes[("speedos", "tempusSpeedo")] = notes_panel("Notes_tempusSpeedo", lambda c, y: info_notes(c, [
     ("Vertical Position", [
-        "Click the preview to move the speedo, use the buttons to adjust it.",
-        "The selected value is run on spawn, when the Tempus speedo hotbar buttons are pressed, and to align the HUD's "
-        "Tempus speedo background"])], y))
+        "Click the preview to move the speedo and background."])], y))
 
 
 def class_notes(c, y):
@@ -642,7 +653,7 @@ def shared_color(sid, s, w, y):
         dynamic, dyn_ids = [colour_name(SETTINGS[d]["default"]) for d in s["dynamicIds"]], tuple(s["dynamicIds"])
     else:
         default, extras = colour_name(s["default"]), tuple(s.get("extras") or ())
-        look_default = "m0re" + colour_name(s.get("defaultLook", "bg-m0re-white"))
+        look_default = scheme_colour(s.get("defaultLook", "bg-m0re-white"))
         dynamic, dyn_ids = None, ()
     row, c, opened, look = color_row(sid, s["label"], w, y, default, extras, dynamic)
     bw, bh = picker_size(extras)
@@ -732,13 +743,14 @@ def position_row(sid, s, w, y):
     """The Tempus speedo's position (the mockup's isStepped slider). jh_m_ty_p<n> picks a position: it runs the HUD's alias,
     logs the row and the preview, and saves jh_m_ty_s<n>, which points the row's four keys (jh_m_ty_k<i>) at the positions
     they'd go to. The preview's strips run the same aliases. The saved one is exec'd with this menu's cfg, so the keys are
-    right after a restart, without sending the server anything."""
-    row, h, digits = stepper(sid, s["label"], w, y, TS.value(TS.DEFAULT),
+    right after a restart, without sending the server anything. Until one is picked the row shows -.-- (an empty log), as
+    nothing is sent, and the keys and the preview start from TS.DEFAULT. So a picked 0.67 logs its digits too."""
+    row, h, digits = stepper(sid, s["label"], w, y, "-.--",
                           [(t, f"jh_m_ty_k{i}") for i, t in enumerate(("-.10", "-.01", "+.01", "+.10"))], s.get("note"))
     log = LogFile(menu.alias(sid))
     word = word_files[sid] = f"jh_m_{short(sid)}_o"
     for v in range(101):
-        alias = log.value(menu.alias(sid, str(v)), [] if v == TS.DEFAULT else [
+        alias = log.value(menu.alias(sid, str(v)), [
             (d, "LabelText", c) for d, c in zip(digits, TS.value(v).replace(".", ""))])
         PICKS[(sid, TS.value(v))] = alias
         color_lines.append(f'alias jh_m_ty_s{v} "' + "; ".join(
@@ -749,6 +761,42 @@ def position_row(sid, s, w, y):
     color_lines.extend(f'alias jh_m_ty_k{i} ""' for i in range(4))      # defined for the checks; the next lines set them
     startup_lines.extend([f"jh_m_ty_s{TS.DEFAULT}", f"exec jumphud/{word}.txt"])
     return row, h
+
+
+def spawn_row(sid, s, w, y):
+    """The Tempus speedos to enable on spawn (the mockup's speedoToggles). jh_m_ts_p_<speedos> picks a set: it saves it, logs the
+    row and the preview, and runs jh_m_ts_s_<speedos>, which points the keys (jh_m_ts_k<letter>) at the sets they'd go
+    to, and jh_m_ts_match at the background Height that fits this one (matchTempusHeight in the mockup; none on leaves the
+    Height alone). The Height needs a HUD reload, so that lights Apply Changes. Like position_row, the last one is exec'd with
+    this menu's cfg, so the keys are right after a restart."""
+    row, h, ons = speedo_toggles(sid, s["label"], w, y, "HVA", s["default"], [f"jh_m_ts_k{c.lower()}" for c in "HVA"])
+    log = LogFile(menu.alias(sid))
+    word = word_files[sid] = f"jh_m_{short(sid)}_o"
+    for v, n in TS.SPAWN.items():
+        alias = log.value(menu.alias(sid, n), [(on, "Visible", int(c in v)) for c, on in zip("HVA", ons)
+                                               if (c in v) != (c in s["default"])])
+        PICKS[(sid, v)] = alias
+        after = {c: "".join(x for x in "HVA" if (x in v) != (x == c)) for c in "HVA"}
+        color_lines.append(f'alias jh_m_ts_s_{n} "' + "; ".join(
+            f"alias jh_m_ts_k{c.lower()} jh_m_ts_p_{TS.SPAWN[to]}" for c, to in after.items())
+            + f'; alias jh_m_ts_match jh_m_ts_l{len(v)}"')
+        color_lines.extend(chain(f"jh_m_ts_p_{n}", [
+            real_command(sid, v), alias, f"{word}_clear", f"{word}_log", f"echo jh_m_ts_s_{n}", "console_unlog",
+            f"jh_m_ts_s_{n}", "jh_m_ts_match", f"{popup.name}_clear"]))
+    lines = SETTINGS["tempusSpeedoLines"]["options"]
+    color_lines.append('alias jh_m_ts_l0 ""')
+    for i, option in enumerate(lines):
+        color_lines.append(f'alias jh_m_ts_l{i + 1} "{real_command("tempusSpeedoLines", option)}; '
+                           f'{menu.alias("tempusSpeedoLines", f"o{i}")}; jh_m_pending_on"')
+    color_lines.extend(f'alias jh_m_ts_{k} ""' for k in ("kh", "kv", "ka", "match"))   # the next lines set them
+    startup_lines.extend([f"jh_m_ts_s_{TS.SPAWN[s['default']]}", f"exec jumphud/{word}.txt"])
+    return row, h
+
+
+def hidden_by_default(s):
+    """Whether a shownWhen row is hidden until the setting it follows changes."""
+    cond = s.get("shownWhen")
+    return bool(cond) and SETTINGS[cond["id"]]["default"] != cond["value"]
 
 
 startup_lines = []   # run at the end of jh_settings_menu.cfg
@@ -767,6 +815,8 @@ def build_row(sid, s, w, y, broken):
             row, h = toggle(menu, sid, s["label"], w, y, default=s["default"], note=s.get("note"))
     elif s.get("isStepped"):
         row, h = position_row(sid, s, w, y)
+    elif kind == "speedoToggles":
+        row, h = spawn_row(sid, s, w, y)
     elif s.get("control") == "opacity":
         row, h = opacity_slider(menu, sid, s["label"], w, y, s["options"], s["default"], ("20%", "100%"))
     elif kind == "slider":
@@ -1103,7 +1153,9 @@ for page in DATA["pages"]:
         catch = click("Catch", 0, 0, LIST_W, "f0", 40, f"{popup.name}_clear", pressed=False, visible=False,
                       dim=C_POPOVER_DIM)
         panel.add(catch)
-        menu.page, menu.page_catch, menu.content_h = panel, catch, max(content_h, LIST_H)
+        # popovers have to fit without the rows that are hidden by default, too
+        hidden_h = sum(ROW for g in sec["groups"] for s in g["settings"] if hidden_by_default(s))
+        menu.page, menu.page_catch, menu.content_h = panel, catch, max(content_h - hidden_h, LIST_H)
         later = []
         for j, other in enumerate(secs):
             if j == k:
@@ -1123,7 +1175,7 @@ for page in DATA["pages"]:
                  # and its panels are set in on the left too (--sink-left), like the grid below the sections
                  image("SinkLeft", 0, 0, SINK_LEFT, bh, 90, IMG + "shadow_sink_left"))
         menu.origin = (0, top + SECTION)
-        menu.section = (top, top + SECTION + bh)
+        menu.section = (top, top + SECTION + bh - hidden_h)
         y = 0
         conditional = []
         for g in sec["groups"]:
@@ -1256,10 +1308,17 @@ for sid, by_value in preview.rules.items():
 
 for v, changes in CLASS_NOTES.items():
     log_owner[PICKS[("barClass", v)]].values[PICKS[("barClass", v)]].extend(changes)
-# shownWhen rows: every other value of the setting they follow hides them (hide_row)
+# shownWhen rows: every other value of the setting they follow hides them (hide_row). For a row that's hidden by default,
+# the file has the hidden layout instead, and the value that shows it logs the full one.
 for cond, changes in shown_when:
-    assert SETTINGS[cond["id"]]["default"] == cond["value"], f"{cond}: a row hidden by default isn't built yet"
-    for v in SETTINGS[cond["id"]]["options"]:
+    if SETTINGS[cond["id"]]["default"] != cond["value"]:
+        assert SETTINGS[cond["id"]]["type"] == "toggle", f"{cond}: a row hidden by default only follows a toggle so far"
+        alias = PICKS[(cond["id"], cond["value"])]
+        log_owner[alias].values[alias].extend([(p, k, p.keys[k]) for p, k, v in changes])
+        for p, k, v in changes:
+            p.keys[k] = v
+        continue
+    for v in SETTINGS[cond["id"]].get("options", [True, False]):
         if v != cond["value"]:
             log_owner[PICKS[(cond["id"], v)]].values[PICKS[(cond["id"], v)]].extend(changes)
 

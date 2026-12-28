@@ -982,7 +982,7 @@
                 "tall"              "8"
                 "weight"            "300"
                 "antialias"         "1"
-                "additive"          "1"
+                "additive"          "0"
             }
         }
         "Preview_Center_13"
@@ -993,7 +993,7 @@
                 "tall"              "13"
                 "weight"            "300"
                 "antialias"         "1"
-                "additive"          "1"
+                "additive"          "0"
             }
         }
         "Preview_Center_16"
@@ -1004,10 +1004,54 @@
                 "tall"              "16"
                 "weight"            "300"
                 "antialias"         "1"
-                "additive"          "1"
+                "additive"          "0"
             }
         }
         "Preview_Center_39"
+        {
+            "1"
+            {
+                "name"              "Steelfish ExtBd"
+                "tall"              "39"
+                "weight"            "300"
+                "antialias"         "1"
+                "additive"          "0"
+            }
+        }
+        "Preview_CenterAdd_8"
+        {
+            "1"
+            {
+                "name"              "Steelfish ExtBd"
+                "tall"              "8"
+                "weight"            "300"
+                "antialias"         "1"
+                "additive"          "1"
+            }
+        }
+        "Preview_CenterAdd_13"
+        {
+            "1"
+            {
+                "name"              "Steelfish ExtBd"
+                "tall"              "13"
+                "weight"            "300"
+                "antialias"         "1"
+                "additive"          "1"
+            }
+        }
+        "Preview_CenterAdd_16"
+        {
+            "1"
+            {
+                "name"              "Steelfish ExtBd"
+                "tall"              "16"
+                "weight"            "300"
+                "antialias"         "1"
+                "additive"          "1"
+            }
+        }
+        "Preview_CenterAdd_39"
         {
             "1"
             {

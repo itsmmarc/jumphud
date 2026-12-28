@@ -113,10 +113,20 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
   four keys (`jh_m_ty_k0` to `k3`) at the positions they'd go to. `jh_m_tspeedoyoff_o.txt` holds that alias's name, and
   `jh_settings_menu.cfg` execs it at its end, so a restart keeps it without sending the server a command. The strips over
   the preview (`position_picker`) run the same aliases, and are in their own split file. TF2 reads
-  a text like `0.67` as a float and shows `0.670000`, so the value is a label per digit. The opacity slider is a button per
+  a text like `0.67` as a float and shows `0.670000`, so the value is a label per digit. It shows `-.--` until a position
+  is picked (the mockup's `"Default"`), and the keys and preview start from 0.67 (`startsAt`). The opacity slider is a button per
   step that logs the thumb's `XPos`. Settings with the mockup's `appliesNow` leave out `jh_m_pending_on`. In the preview,
-  the speeds are one wrapped label, so each Main Font's own line height spaces them, and Rainbow shows white. The HUD's
+  the speeds are one wrapped label, so each Main Font's own line height spaces them, Rainbow shows white and Default shows the plugin's
+  own colour (`build_tempus_speedo.DEFAULT_COLOR`). Additive Color swaps to a second label per height, in the
+  `Preview_CenterAdd_*` fonts. Default, and a position that was never picked, send nothing to the server; Reset runs
+  `jh_tspeedo_yp_reset`, not the 0.67 pick, which saves and sends it. The HUD's
   aliases are made by `python tools/build_tempus_speedo.py`, which also holds the background's positions.
+- **Auto enable speedos on spawn** (`spawn_row`, `menu_controls.speedo_toggles`). A key's command can't depend on the other two, so
+  there's an alias per set: `jh_m_ts_p_<speedos>` picks one, and `jh_m_ts_s_<speedos>` points the three keys (`jh_m_ts_kh`, `kv`,
+  `ka`) at the sets they'd go to, like the position's keys (`jh_m_tspeedospawn_o.txt` keeps it after a restart). It also points
+  `jh_m_ts_match` at the background Height that fits, which picking a set and ticking the checkbox run. That lights Apply Changes,
+  since the Height needs a reload. In the preview, the picked speeds show in the section and in the overview (no section open),
+  where the background shows too. Other sections use the `other` view, without them.
 - **Spray pickers** (the mockup's `sprays` control, `menu_controls.sprays`): a 44-unit thumbnail, two rows tall, and a
   popover with a Default item (the slot's own decal, `tempusSprayDefaults`), then a column per texture, 4 a band
   (`spray_families`, `spray_layout`): its 68 x 82 tile (image and name bar), then its FB and WH versions as tiles
@@ -164,8 +174,9 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
   follow logs the row's `Visible 0` and moves everything under it up by its height (the rest of the body, the
   section's, body's and grid's heights, the sections after it, the Content's end and its `Drop`). A colour row under it
   gets a hidden copy of its click (`Click_S`) whose command opens its picker that much higher (`jh_m_opens_<id>`), and
-  the log swaps the two, since a logged value can't hold a command. One per section, shown by default, and only colour
-  popovers under it so far: the builder stops otherwise. Speedo Bars' Precise follows Class (Demoman).
+  the log swaps the two, since a logged value can't hold a command. One per section, and only colour
+  popovers under it so far: the builder stops otherwise. A row that's hidden by default (Tempus Speedo's Speedos) works the other way
+  round: the file has the hidden layout, and the toggle's log the full one. Speedo Bars' Precise follows Class (Demoman).
 - **Speedo swatches** show their owner's dynamic colours: each dynamic colour's file also recolours those stripes.
 - **Reset All** runs `jh_customization_reset`, then every setting's default command (except the mockup's `noReset`: TF2's own cvars and crosshair, which are the player's config), then clears every
   `jh_m_*` file and runs `jh_reloadkeymaterials`, so the speedos (real and preview) drop the old colours and font. A

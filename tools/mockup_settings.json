@@ -1,5 +1,5 @@
 {
-  "source": "jumphud-svelte dd6b88f (with uncommitted changes)",
+  "source": "jumphud-svelte 11a5a36",
   "repo": "D:/Files/_DEV/jumphud-svelte",
   "pages": [
     {
@@ -1134,28 +1134,64 @@
           "hasPreset": true,
           "groups": [
             {
+              "id": "tempusSpeedoIntro",
+              "intro": "After you pick a color and vertical position, the hud will automatically set them every time you spawn using /speedocustom and /speedo_yoff.",
+              "settings": []
+            },
+            {
               "id": "tempusSpeedo",
+              "title": "Speedo",
               "settings": [
+                {
+                  "type": "color",
+                  "id": "tempusSpeedoColor",
+                  "label": "Color",
+                  "default": "Default",
+                  "extras": [
+                    "Default",
+                    "Rainbow"
+                  ],
+                  "defaultLook": "rgb(255 50 50)",
+                  "appliesNow": true
+                },
+                {
+                  "type": "toggle",
+                  "id": "tempusSpeedoAdditive",
+                  "label": "Additive Color",
+                  "default": true,
+                  "tags": [
+                    "Restart"
+                  ]
+                },
                 {
                   "type": "slider",
                   "id": "tempusSpeedoYoff",
                   "label": "Vertical Position",
                   "min": 0,
                   "max": 1,
-                  "default": 0.67,
+                  "default": "Default",
+                  "startsAt": 0.67,
                   "step": 0.01,
                   "isStepped": true,
                   "note": "/speedo_yoff",
                   "appliesNow": true
                 },
                 {
-                  "type": "color",
-                  "id": "tempusSpeedoColor",
-                  "label": "Color",
-                  "default": "bg-m0re-white",
-                  "extras": [
-                    "Rainbow"
-                  ],
+                  "type": "toggle",
+                  "id": "tempusSpeedoAuto",
+                  "label": "Auto enable speedos on spawn",
+                  "default": false,
+                  "appliesNow": true
+                },
+                {
+                  "type": "speedoToggles",
+                  "id": "tempusSpeedoSpawn",
+                  "label": "Speedos",
+                  "default": "H",
+                  "shownWhen": {
+                    "id": "tempusSpeedoAuto",
+                    "value": true
+                  },
                   "appliesNow": true
                 }
               ]
@@ -1167,7 +1203,7 @@
                 {
                   "type": "toggle",
                   "id": "tempusSpeedoBg",
-                  "label": "Tempus Speedo Background",
+                  "label": "Show Background",
                   "default": false
                 },
                 {

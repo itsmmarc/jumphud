@@ -1070,7 +1070,7 @@
                 "tall"              "11"
                 "weight"            "300"
                 "antialias"         "1"
-                "additive"          "1"
+                "additive"          "0"
             }
         }
         "Preview_Center_13"
@@ -1082,7 +1082,7 @@
                 "tall"              "17"
                 "weight"            "300"
                 "antialias"         "1"
-                "additive"          "1"
+                "additive"          "0"
             }
         }
         "Preview_Center_16"
@@ -1094,10 +1094,58 @@
                 "tall"              "21"
                 "weight"            "300"
                 "antialias"         "1"
-                "additive"          "1"
+                "additive"          "0"
             }
         }
         "Preview_Center_39"
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "52"
+                "weight"            "300"
+                "antialias"         "1"
+                "additive"          "0"
+            }
+        }
+        "Preview_CenterAdd_8"
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "11"
+                "weight"            "300"
+                "antialias"         "1"
+                "additive"          "1"
+            }
+        }
+        "Preview_CenterAdd_13"
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "17"
+                "weight"            "300"
+                "antialias"         "1"
+                "additive"          "1"
+            }
+        }
+        "Preview_CenterAdd_16"
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "21"
+                "weight"            "300"
+                "antialias"         "1"
+                "additive"          "1"
+            }
+        }
+        "Preview_CenterAdd_39"
         {
             "1"
             {

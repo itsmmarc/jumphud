@@ -11,6 +11,8 @@
 // FONTS SCHEME
 // =========================================================
 "#base"         "scheme/font_paths.res"
+// Tempus Speedo > Additive Color: off logs "additive" "0" on CenterPrintText. Above the font files, which set it to 1
+"#base"         "../../../cfg/jumphud/jh_tspeedo_additive.txt"
 "#base"         "../../../cfg/jumphud/jh_font_primary.txt"
 "#base"         "../../../cfg/jumphud/jh_font_secondary.txt"
 "#base"         "../../../cfg/jumphud/jh_font_mono_cs.txt"

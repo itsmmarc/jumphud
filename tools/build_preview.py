@@ -36,7 +36,8 @@ HUD_PAGES = ("hud", "speedos", "crosshair")
 VIEWS = {None: ("soldier", 1, 240), "fonts": ("soldier", 1.6, 330), "general": ("demoman", 1, 240),
          "jump": ("demoman", 1, 240), "jumpSoldier": ("soldier", 1, 240),
          "jumpDemoman": ("demoman", 1, 240), "soldier": ("soldier", 2, 300), "demoman": ("demoman", 2, 300),
-         "bars": ("demoman", 2, 270), "tempusSpeedo": ("soldier", 1, 240), "xhair": ("soldier", 5, 240)}
+         "bars": ("demoman", 2, 270), "tempusSpeedo": ("soldier", 1, 240), "xhair": ("soldier", 5, 240),
+         "other": ("soldier", 1, 240)}    # a section with no view of its own: the overview, without the Tempus speedo
 # TF2 Crosshair shows the overview (the user's choice: the menu can't read TF2's crosshair cvars, so there's nothing to
 # zoom in on)
 CROSSHAIR_VIEWS = ("xhair",)
@@ -54,9 +55,10 @@ WHITE = "255 255 255 255"
 
 
 def view_key(pid, sid):
-    """The view a page and open section show: ("hud", section or None), or (page, section) on the world pages."""
+    """The view a page and open section show: ("hud", section, None with none open, or "other"), or (page, section) on the
+    world pages."""
     if pid in HUD_PAGES:
-        return "hud", sid if sid in VIEWS else None
+        return "hud", sid if sid in VIEWS else "other"
     return pid, sid
 
 
@@ -159,6 +161,8 @@ def option_values(s):
         return [*(s.get("extras") or []), *COLORS]
     if s.get("isStepped"):       # the Tempus speedo's position
         return [TS.value(v) for v in range(101)]
+    if s["type"] == "speedoToggles":
+        return list(TS.SPAWN)
     return list(s["options"])
 
 
@@ -268,29 +272,61 @@ def _hud(screen, notes):
     screen.add(centre)
     on("tempusBackground", lambda v: [(side_bg, "Visible", int(v)), (centre_bg, "Visible", int(v))])
 
-    # the Tempus plugin's speedo, only in its own section: 1 to 3 speeds, in CenterPrintText like the real one (it's in the
-    # font files, so it follows Main Font), 3 below the top of the background (tempusspeedobg_base.res). A group per
-    # height, as each stops at the bottom of the screen at its own position. The speeds are one label, too narrow for two
-    # on a line, so each font's own line height spaces them.
+    # the Tempus plugin's speedo, in its own section and the overview, in CenterPrintText like the real one (it's in the font
+    # files, so it follows Main Font), 3 below the top of the background (tempusspeedobg_base.res). With Auto enable
+    # speedos on spawn it shows the picked ones. Without it, its own section shows as many as the Height fits and the
+    # overview shows none, as in the game. The speeds are one label, too narrow for two on a line, so each font's own
+    # line height spaces them. There's a label per set, since a log can't write a text with spaces.
     ts_view = full("TempusSpeedo", 3)
     screen.add(ts_view)
-    on_view(lambda vk: [(ts_view, "Visible", int(hud_view(vk, "tempusSpeedo")))])
-    ts_bgs, ts_texts = {}, {}
+    on_view(lambda vk: [(ts_view, "Visible", int(hud_view(vk, None, "tempusSpeedo")))])
+    # the background: a group per height, as each stops at the bottom of the screen at its own position
+    ts_bg = full("Bg", 1)
+    ts_view.add(ts_bg)
+    on("tempusSpeedoBg", lambda v: [(ts_bg, "Visible", int(v))])
+    ts_bgs = {}
     for n, tall in TS.BG_TALL.items():
-        group, show = full(f"Lines{n}", 1), full("Bg", 1)
-        ts_bgs[n] = pfill("Fill", 280, 319, 80, tall, 1, "TransparentBlack", PaintBackgroundType=2)
-        ts_texts[n] = text(plabel("Speeds", 300, 322, 40, 24 * n, 2, " ".join(("520", "390", "650")[:n]), "m0reWhite",
-                                  "north", CenterWrap=1), "Center", T_SPEEDOBG)
-        group.add(show.add(ts_bgs[n]), ts_texts[n])
-        ts_view.add(group)
-        on("tempusSpeedoBg", lambda v, show=show: [(show, "Visible", int(v))])
-        on("tempusSpeedoLines", lambda v, group=group, n=n: [(group, "Visible", int(v.startswith(str(n))))])
+        ts_bgs[n] = pfill(f"Fill{n}", 280, 319, 80, tall, 1, "TransparentBlack", PaintBackgroundType=2)
+        ts_bg.add(ts_bgs[n])
+        on("tempusSpeedoLines", lambda v, n=n: [(ts_bgs[n], "Visible", int(v.startswith(str(n))))])
+    # the text: a box per number of speeds, at its position, so moving it logs one key each
+    ts_text, ts_texts = {}, []
+    for n in TS.BG_TALL:
+        ts_text[n] = pbox(f"Text{n}", 300, 322, 40, 24 * n, 2)
+        ts_view.add(ts_text[n])
+
+    def ts_label(parent, letters):
+        """The speeds for letters, twice: Additive Color needs its own font, and jh_m_view already sets each label's."""
+        pair = [text(Panel(name, "CExLabel", 0, 0, "f0", "f0", 1, MouseInputEnabled=0,
+                           LabelText=" ".join({"H": "520", "V": "390", "A": "650"}[c] for c in letters),
+                           TextAlignment="north", FGColor=TS.DEFAULT_COLOR, CenterWrap=1), family, T_SPEEDOBG)
+                for name, family in (("Speeds", "Center"), ("SpeedsAdd", "CenterAdd"))]
+        parent.add(*pair)
+        ts_texts.append(pair)
+
+    for n in TS.BG_TALL:
+        auto_on, auto_off, section = full("AutoOn", 1), full("AutoOff", 1), full("Section", 1)
+        on("tempusSpeedoAuto", lambda v, a=auto_on, b=auto_off: [(a, "Visible", int(v)), (b, "Visible", int(not v))])
+        for letters in (s for s in TS.SPAWN if len(s) == n):
+            shown = full(f"Set{letters}", 1)
+            ts_label(shown, letters)
+            auto_on.add(shown)
+            on("tempusSpeedoSpawn", lambda v, shown=shown, letters=letters: [(shown, "Visible", int(v == letters))])
+        by_height = full("Height", 1)
+        ts_label(by_height, "HVA"[:n])
+        on("tempusSpeedoLines", lambda v, by_height=by_height, n=n: [(by_height, "Visible", int(v.startswith(str(n))))])
+        on_view(lambda vk, section=section: [(section, "Visible", int(hud_view(vk, "tempusSpeedo")))])
+        ts_text[n].add(auto_on, auto_off.add(section.add(by_height)))
 
     def ts_position(v):
         at = {n: TS.bg_top(round(float(v) * 100), n) for n in TS.BG_TALL}
-        return [c for n, y in at.items() for c in ((ts_bgs[n], "YPos", pf(y / SH)), (ts_texts[n], "YPos", pf((y + 3) / SH)))]
+        return [c for n, y in at.items() for c in (
+            (ts_bgs[n], "YPos", pf(y / SH)), (ts_text[n], "YPos", pf((y + 3) / SH)))]
     on("tempusSpeedoYoff", ts_position)
-    on("tempusSpeedoColor", lambda v: [(t, "FGColor", look(v, "White")) for t in ts_texts.values()])   # Rainbow shows white
+    on("tempusSpeedoAdditive", lambda v: [c for t in ts_texts for c in ((t[0], "Visible", int(not v)), (t[1], "Visible", int(v)))])
+    on("tempusSpeedoColor", lambda v: [
+        (t, "FGColor", TS.DEFAULT_COLOR if v == "Default" else look(v, "White"))      # Rainbow shows white
+        for pair in ts_texts for t in pair])
     on("tempusSpeedoRounded", lambda v: [(b, "PaintBackgroundType", 2 if v else 0) for b in ts_bgs.values()])
     on("tempusSpeedoOpacity", lambda v: [(b, "BGColor_Override", v) for b in ts_bgs.values()])
 
@@ -406,7 +442,7 @@ def _crosshair(screen, notes):
     """The HUD's crosshair (Crosshair.svelte). Its font sets its size, so each zoom has its own copy (Glyph fonts at that
     zoom's sizes), shown by the view. The Crosshair section shows one crosshair with the flash and hitmarker blinking
     over it (scripts/animations/hudanimations_settings.txt)."""
-    groups = {"a": [None, "general", "jump", "jumpSoldier", "jumpDemoman"], "b": ["fonts"], "c": ["soldier", "demoman", "bars"], "x": ["xhair"]}
+    groups = {"a": [None, "other", "tempusSpeedo", "general", "jump", "jumpSoldier", "jumpDemoman"], "b": ["fonts"], "c": ["soldier", "demoman", "bars"], "x": ["xhair"]}
     glyphs = []     # (label, role, scale)
     for g, views in groups.items():
         gb = pbox(f"Crosshair_{g}", 0, 0, SW, SH, 7)
@@ -509,7 +545,7 @@ def _speedo_material(cls, kind):
 def _speedos(screen, notes, cls):
     """SpeedoStack.svelte: the class's slots, 18 tall and 72 wide at Medium, centred 54 below the middle (the HUD's
     speedos panel). Each slot holds every speedo it can show, the picked one shown, as CTFImagePanels like the HUD's.
-    Hidden in the Tempus Speedo section, so only the plugin's speedo shows there (the user's choice, not in the mockup).
+    Hidden in the Tempus Speedo section, so only the plugin's speedo shows there.
     Two copies: still (the 4th sample speed, d_l_still) and moving, which only the speedo sections show. The shadows
     are s_l / s_r, which #base the HUD's shadow style files (Blur's blurred digits, offset 0; Offset's sharp ones, 1 down
     and right), in Main_Shadow like the HUD's."""
@@ -1212,7 +1248,8 @@ def write_fonts():
     for family, tall in sorted(FONTS):
         by_family.setdefault(family, []).append(tall)
     fonts_dir = HUD / "resource/ui/custom/fonts"
-    for pattern, sources in (("font_prim_*.res", [("Main", "Ingame_Large"), ("Center", "CenterPrintText")]),
+    for pattern, sources in (("font_prim_*.res", [("Main", "Ingame_Large"), ("Center", "CenterPrintText"),
+                                                  ("CenterAdd", "CenterPrintText")]),
                              ("font_mono_cs_*.res", [("Mono", "Default")])):
         for path in sorted(fonts_dir.glob(pattern)):
             src = path.read_bytes().decode("utf-8")
@@ -1222,7 +1259,10 @@ def write_fonts():
             for family, source in sources:
                 block = _block_of(src, source)
                 # CenterPrintText is taller in some fonts (Poppins 24, not 18), and its lines are spaced by that
-                k = int(re.search(r'"tall"\s+"(\d+)"', block, re.I).group(1)) / T_SPEEDOBG if family == "Center" else 1
+                k = int(re.search(r'"tall"\s+"(\d+)"', block, re.I).group(1)) / T_SPEEDOBG if source == "CenterPrintText" else 1
+                if source == "CenterPrintText":      # the menu's Additive Color swaps between the two
+                    block, n = re.subn(r'("additive"\s+)"\d"', rf'\g<1>"{int(family == "CenterAdd")}"', block)
+                    assert n == 1, path
                 entries += [(f"Preview_{family}_{t}", _retall(block, round(t * k), path)) for t in by_family.get(family, [])]
             _put_block(path, entries, "        ")
     scheme = HUD / "resource/scheme/fonts_scheme.res"

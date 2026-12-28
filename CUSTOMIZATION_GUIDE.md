@@ -228,14 +228,23 @@ These change the Tempus plugin's own speedo, which you turn on with the Tempus s
 
 | Option                              | Choices                                                         | Default      |
 | ----------------------------------- | --------------------------------------------------------------- | ------------ |
-| Vertical Position                   | 0.00 (top of the screen) to 1.00 (bottom)                       | 0.67         |
-| Color                               | Rainbow, standard colors                                        | White        |
-| Background > Tempus Speedo Background | On, off                                                       | Off          |
+| Vertical Position                   | 0.00 (top of the screen) to 1.00 (bottom)                       | Not set      |
+| Color                               | Default, Rainbow, standard colors                               | Default      |
+| Additive Color                      | On, off (**Restart**)                                           | On           |
+| Auto enable speedos on spawn        | On, off                                                         | Off          |
+| Speedos                             | H, V and A, each on or off (only shown with auto enable on)     | H            |
+| Background > Show Background        | On, off                                                       | Off          |
 | Background > Height                 | 1 Speedo, 2 Speedos, 3 Speedos                                  | 1 Speedo     |
 | Background > Rounded Corners        | On, off                                                         | On           |
 | Background > Opacity                | 20% to 100%, in five steps                                      | 78%          |
 
 Click the preview to move the speedo, or use the buttons for smaller steps. The background moves with it.
+
+**Default** doesn't set a color, so the speedo keeps the one from your own configs, or the plugin's red. The position isn't set either until you change it. After you pick a color, going back to Default doesn't change the speedo's color right away.
+
+**Additive Color** adds the speedo's color to what's behind it, so it looks brighter. Dark colors are hard to see with it on.
+
+**Auto enable speedos on spawn** turns on the speedos you pick (H: horizontal, V: vertical, A: absolute) and turns off the others. It needs the class configs in the [config guide](CONFIG_GUIDE.md). Picking speedos also sets the background's Height to fit them, which you can still change after.
 
 Position and color apply as soon as you pick them. They're applied again when you use the Tempus speedo keys, and when you spawn if you've set up the class configs in the [config guide](CONFIG_GUIDE.md).
 
@@ -458,7 +467,7 @@ The class configs need some extra setup, which is covered in the [config guide](
 
 The Tempus speedo's color and position are in [HUD Settings](#tempus-speedo). To use others, remove the `//` from these lines in `#tempus_speedo_config.cfg`:
 
-- `sm_speedocustom 255 255 255` sets the color using red, green and blue values. The default is white.
+- `sm_speedocustom 255 255 255` sets the color using red, green and blue values. The plugin's default is `255 50 50`.
 - `sm_speedo_yoff 0.67` sets the height: `0` is the top of the screen, `0.5` is the middle and `1` is the bottom.
 
 These apply when you use the Tempus speedo keys on the hotbar. The Tempus HUD sometimes goes back to its normal color. Turning it off and on again usually fixes this.

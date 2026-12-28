@@ -1,4 +1,4 @@
-# Writes cfg/customization/jh_tempusspeedo.cfg: the Tempus speedo's position, color and background aliases
+# Writes cfg/customization/jh_tempusspeedo.cfg: the Tempus speedo's position, color, additive and background aliases
 # (HUD Settings > Speedos > Tempus Speedo). Usage, from the HUD root: python tools/build_tempus_speedo.py
 # build_settings_menu.py and build_preview.py import the positions from here.
 import re
@@ -6,10 +6,14 @@ from pathlib import Path
 
 HUD = Path(__file__).resolve().parent.parent
 DEFAULT = 67                         # sm_speedo_yoff 0.67, the Tempus plugin's default, in hundredths
+DEFAULT_COLOR = "255 50 50 255"      # the plugin's own color: only how the menu shows Default, never sent
 BG_TALL = {1: 24, 2: 42, 3: 60}      # the background for 1, 2 or 3 speedos (resource/ui/tempusspeedobg_base.res)
 OPACITIES = {"lightest": "TransparentLightestBlack", "light": "TransparentLightBlack",
              "medium": "TransparentMediumBlack", "dark": "TransparentBlack", "black": "Black"}
 DEFAULT_OPACITY = "dark"
+# Every set of speedos to enable on spawn (the mockup's letters, in order) -> its aliases' suffix
+SPAWN = {s: s.lower() or "off" for s in ("", "H", "V", "A", "HV", "HA", "VA", "HVA")}
+DEFAULT_SPAWN = "H"
 
 
 def top(v):
@@ -37,21 +41,37 @@ def main():
     rule = "//" + "=" * 118
     out = [rule, "// TEMPUS SPEEDO (HUD Settings > Speedos > Tempus Speedo). Made by tools/build_tempus_speedo.py: change it there.",
            "// jh_tspeedo_y_<n> and jh_tspeedo_c_<color> only run the Tempus command. jh_tspeedo_yp_<n> and jh_tspeedo_cp_<color> also save",
-           "// it (the menu runs these). The saved files hold one alias name and are exec'd, so an empty file means the default.",
+           "// it (the menu runs these). The saved files hold one alias name and are exec'd. An empty file (Default, or a position that",
+           "// was never picked) sends nothing, so the player's own configs aren't overridden.",
            "// jh_tempusspeedo_apply runs the saved position and color: on class switch (#jump_class_config/) and with the hotbar's Tempus",
-           "// speedo buttons (#tempus_speedo_config.cfg).", rule]
+           "// speedo buttons (#tempus_speedo_config.cfg).",
+           "// jh_tempusspeedo_spawn turns on the speedos picked for Auto enable speedos on spawn, on class switch only: with the hotbar's",
+           "// buttons it would undo them.", rule]
 
     def files(*names):
         for n in names:
             out.append(f'alias {n}_clear "sixense_clear_bindings; sixense_write_bindings jumphud/{n}.txt"')
             out.append(f'alias {n}_log "con_logfile cfg/jumphud/{n}.txt"')
 
-    files("jh_tspeedo_y", "jh_tspeedo_c", "jh_tspeedobg_y", "jh_tspeedobg_lines", "jh_tspeedobg_round", "jh_tspeedobg_alpha")
-    out += ["", f'alias jh_tempusspeedo_apply "jh_tspeedo_y_{DEFAULT}; exec jumphud/jh_tspeedo_y.txt; jh_tspeedo_c_white; '
-                'exec jumphud/jh_tspeedo_c.txt"',
+    files("jh_tspeedo_y", "jh_tspeedo_c", "jh_tspeedo_additive", "jh_tspeedobg_y", "jh_tspeedobg_lines", "jh_tspeedobg_round", "jh_tspeedobg_alpha",
+          "jh_tspeedo_spawn", "jh_tspeedo_auto")
+    out += ["", 'alias jh_tempusspeedo_apply "exec jumphud/jh_tspeedo_y.txt; exec jumphud/jh_tspeedo_c.txt"',
             "// back to the defaults (jh_customization_reset). It doesn't send anything to the server",
-            'alias jh_tempusspeedo_reset "jh_tspeedo_y_clear; jh_tspeedo_c_clear; jh_tspeedobg_y_clear; jh_tspeedobg_lines_clear; '
-            'jh_tspeedobg_round_clear; jh_tspeedobg_alpha_clear"']
+            'alias jh_tempusspeedo_reset "jh_tspeedo_yp_reset; jh_tspeedo_cp_default; jh_tspeedo_additive_on; jh_tspeedobg_lines_clear; '
+            'jh_tspeedobg_round_clear; jh_tspeedobg_alpha_clear; jh_tspeedo_auto_clear; jh_tspeedo_spawn_clear"']
+
+    out += ["", "// AUTO ENABLE ON SPAWN. jh_tspeedo_s_<speedos> sets all three, so the ones that aren't picked turn off. jh_tspeedo_spawn.txt holds",
+            "// the picked jh_tspeedo_sw_<speedos>, which points jh_tspeedo_s_go at them (empty: H), and jh_tspeedo_auto.txt runs",
+            "// jh_tspeedo_s_go while it's on (empty: off, sends nothing)",
+            f'alias jh_tempusspeedo_spawn "jh_tspeedo_sw_{SPAWN[DEFAULT_SPAWN]}; exec jumphud/jh_tspeedo_spawn.txt; exec jumphud/jh_tspeedo_auto.txt"',
+            'alias jh_tspeedo_auto_on "jh_tspeedo_auto_clear; jh_tspeedo_auto_log; echo jh_tspeedo_s_go; console_unlog"',
+            'alias jh_tspeedo_auto_off "jh_tspeedo_auto_clear"',
+            f'alias jh_tspeedo_s_go "jh_tspeedo_s_{SPAWN[DEFAULT_SPAWN]}"']
+    for s, n in SPAWN.items():
+        out.append(f'alias jh_tspeedo_s_{n} "' + "; ".join(f"sm_{c.lower()}speedo {int(c in s)}" for c in "HVA") + '"')
+        out.append(f'alias jh_tspeedo_sw_{n} "alias jh_tspeedo_s_go jh_tspeedo_s_{n}"')
+        save = "" if s == DEFAULT_SPAWN else f"; jh_tspeedo_spawn_log; echo jh_tspeedo_sw_{n}; console_unlog"
+        out.append(f'alias jh_tspeedo_sp_{n} "jh_tspeedo_spawn_clear{save}"')
 
     out += ["", "// COLOR. sm_speedorainbow only toggles and sm_speedocustom turns it off, so running both always ends with rainbow on"]
     for c in COLOR_NAMES:
@@ -59,8 +79,13 @@ def main():
     out.append('alias jh_tspeedo_c_rainbow "sm_speedocustom 255 255 255; sm_speedorainbow"')
     for c in [*COLOR_NAMES, "Rainbow"]:
         n = c.lower()
-        save = "" if c == "White" else f" jh_tspeedo_c_log; echo jh_tspeedo_c_{n}; console_unlog;"
-        out.append(f'alias jh_tspeedo_cp_{n} "jh_tspeedo_c_clear;{save} jh_tspeedo_c_{n}"')
+        out.append(f'alias jh_tspeedo_cp_{n} "jh_tspeedo_c_clear; jh_tspeedo_c_log; echo jh_tspeedo_c_{n}; console_unlog; jh_tspeedo_c_{n}"')
+    out.append('alias jh_tspeedo_cp_default "jh_tspeedo_c_clear"    // sends no color')
+
+    out += ["", "// ADDITIVE COLOR: \"additive\" on the CenterPrintText font (resource/clientscheme.res), 1 by default. Only changes after a restart",
+            'alias jh_tspeedo_additive_on "jh_tspeedo_additive_clear"',
+            'alias jh_tspeedo_additive_off "jh_tspeedo_additive_clear; jh_tspeedo_additive_log; '
+            'echo X{Fonts{CenterPrintText{1{additive; echo 0}}}}; console_unlog"']
 
     out += ["", "// BACKGROUND (resource/ui/tempusspeedobg_base.res has a panel per height; jh_tempusspeedobg_on/off is in jh_jumpsettings.cfg)",
             'alias jh_tspeedobg_lines_1 "jh_tspeedobg_lines_clear"']
@@ -78,10 +103,13 @@ def main():
     for v in range(101):
         out.append(f'alias jh_tspeedo_y_{v} "sm_speedo_yoff {value(v)}"')
     for v in range(101):
-        save = "" if v == DEFAULT else (
-            f" jh_tspeedo_y_log; echo jh_tspeedo_y_{v}; console_unlog; jh_tspeedobg_y_log; echo X{{TempusSpeedoBG{{Lines1{{ypos; "
+        save = f" jh_tspeedo_y_log; echo jh_tspeedo_y_{v}; console_unlog;"
+        if v != DEFAULT:    # the background is already there
+            save += (
+            f" jh_tspeedobg_y_log; echo X{{TempusSpeedoBG{{Lines1{{ypos; "
             f"echo {bg_top(v, 1)}}}Lines2{{ypos; echo {bg_top(v, 2)}}}Lines3{{ypos; echo {bg_top(v, 3)}}}}}}}; console_unlog;")
         out.append(f'alias jh_tspeedo_yp_{v} "jh_tspeedo_y_clear; jh_tspeedobg_y_clear;{save} jh_tspeedo_y_{v}"')
+    out.append('alias jh_tspeedo_yp_reset "jh_tspeedo_y_clear; jh_tspeedobg_y_clear"    // sends no position')
     for line in out:
         if line.startswith("alias"):
             assert len(line) <= 500 and len(line.split()[1]) <= 31, line

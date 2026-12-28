@@ -4,7 +4,7 @@
 
 ## #tempus_speedo_config.cfg
 
-This file is executed when using the tempus speedo buttons on the pause menu (H, V, A). It applies the colour and vertical position picked in HUD Settings > Speedos > Tempus Speedo (`jh_tempusspeedo_apply`). You can set an rgb colour or position that isn't in the menu here.
+This file is executed when using the tempus speedo buttons on the pause menu (H, V, A). It applies the colour and vertical position picked in HUD Settings > Speedos > Tempus Speedo (`jh_tempusspeedo_apply`). It sends nothing for a color left on Default or a position you haven't changed. You can set an rgb colour or position that isn't in the menu here.
 
 ## #jumpconfig.cfg & #casualconfig.cfg
 
@@ -24,7 +24,7 @@ These function like normal class config files except the files in `#jump_class_c
 - jh_sniper_config
 - jh_spy_config
 
-`jh_tempusspeedo_apply` in each class's file in `#jump_class_config/` applies the Tempus speedo's colour and position when you spawn. If you have your own copies of these files, add it to them.
+`jh_tempusspeedo_apply` in each class's file in `#jump_class_config/` applies the Tempus speedo's colour and position when you spawn, and `jh_tempusspeedo_spawn` turns on the speedos picked for Auto enable speedos on spawn. If you have your own copies of these files, add both to them.
 
 The rocket firing speed timer is turned on for Soldier and off for Demoman this way. Add `jh_rockettimer_on` or `jh_rockettimer_off` to a class's file in `#jump_class_config/` to change it. Without class configs it runs for every class.
 

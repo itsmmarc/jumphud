@@ -981,7 +981,7 @@
                 "tall"              "9"
                 "weight"            "300"
                 "antialias"         "1"
-                "additive"          "1"
+                "additive"          "0"
             }
         }
         "Preview_Center_13"
@@ -992,7 +992,7 @@
                 "tall"              "15"
                 "weight"            "300"
                 "antialias"         "1"
-                "additive"          "1"
+                "additive"          "0"
             }
         }
         "Preview_Center_16"
@@ -1003,10 +1003,54 @@
                 "tall"              "19"
                 "weight"            "300"
                 "antialias"         "1"
-                "additive"          "1"
+                "additive"          "0"
             }
         }
         "Preview_Center_39"
+        {
+            "1"
+            {
+                "name"              "Space Grotesk SemiBold"
+                "tall"              "46"
+                "weight"            "300"
+                "antialias"         "1"
+                "additive"          "0"
+            }
+        }
+        "Preview_CenterAdd_8"
+        {
+            "1"
+            {
+                "name"              "Space Grotesk SemiBold"
+                "tall"              "9"
+                "weight"            "300"
+                "antialias"         "1"
+                "additive"          "1"
+            }
+        }
+        "Preview_CenterAdd_13"
+        {
+            "1"
+            {
+                "name"              "Space Grotesk SemiBold"
+                "tall"              "15"
+                "weight"            "300"
+                "antialias"         "1"
+                "additive"          "1"
+            }
+        }
+        "Preview_CenterAdd_16"
+        {
+            "1"
+            {
+                "name"              "Space Grotesk SemiBold"
+                "tall"              "19"
+                "weight"            "300"
+                "antialias"         "1"
+                "additive"          "1"
+            }
+        }
+        "Preview_CenterAdd_39"
         {
             "1"
             {

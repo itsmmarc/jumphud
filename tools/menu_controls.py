@@ -228,6 +228,30 @@ def segments(menu, name, text, w, y, options, default, stacked=None):
     return row, h
 
 
+def speedo_toggles(name, text, w, y, letters, default, commands):
+    """Keys that can each be on or off, in one strip a tile wide (SettingRow's speedoToggles, the hotbar's H, V and A keys): dimmed
+    letters while off, the selected look while on. commands[i] switches letter i, on or off. Returns (row, height, the
+    keys' On layers)."""
+    width = TILE - 4
+    row = box(name, 0, y, w, ROW, 1)
+    strip = box("Strip", w - RIGHT - width, 2, width, 20, 1)
+    # the middle key takes what's left over, so the strip stays even
+    side = width // len(letters)
+    sizes = [side] * len(letters)
+    sizes[len(letters) // 2] += width - side * len(letters)
+    ons = []
+    for i, (letter, x, size) in enumerate(zip(letters, _starts(sizes), sizes)):
+        last = i == len(letters) - 1
+        k = key(f"Key{letter}", x, 0, size, 20, 2, letter, commands[i], font="Menu_Tab_Bold", selected=letter in default,
+                edges="LTRB" if last else "LTB", wide=f"f{x}" if last else None)
+        child(k, "Text").keys["FGColor"] = "Toggle_Button_Icon_Off"
+        _repick(child(k, "On"), child(k, "Click"))      # clicking it while it's on switches it off
+        strip.add(k)
+        ons.append(child(k, "On"))
+    row.add(_label(text, w, z=1), strip.add(rounded(width, 20, 20)))
+    return row, ROW, ons
+
+
 def grid(menu, name, text, w, y, options, default, columns=2):
     """Keys in a grid, in the same places as on the screen (SettingRow's Grid). Short options are half a tile wide."""
     log = LogFile(menu.alias(name))
@@ -327,7 +351,7 @@ STEP_W, STEP_VALUE_W = 28, 30          # StepperRow.svelte: four 28 x 20 keys, 2
 
 def stepper(name, text, w, y, value, steps, note=None):
     """A number that isn't a cvar (StepperRow.svelte), so it can't be dragged: two keys that lower it, the value, two that
-    raise it. value: "0.67". steps: (key text, command) for the four. Returns (row, height, digits), digits: the value's
+    raise it. value: "0.67", or "-.--" for none. steps: (key text, command) for the four. Returns (row, height, digits), digits: the value's
     three digit labels. TF2 reads a value like 0.67 as a float and shows 0.670000, so each digit is a label of its own (the
     font's digits are all as wide), and the keys' texts have a space on each side."""
     row = box(name, 0, y, w, NOTE_ROW, 1)
