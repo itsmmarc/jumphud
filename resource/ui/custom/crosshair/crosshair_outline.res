@@ -2,6 +2,27 @@
 {
 	"Fonts"
 	{
+		"Crosshair_Size_4"
+		{
+			"1"
+			{
+				"outline"									"1"
+			}
+		}
+		"Crosshair_Size_6"
+		{
+			"1"
+			{
+				"outline"									"1"
+			}
+		}
+		"Crosshair_Size_8"
+		{
+			"1"
+			{
+				"outline"									"1"
+			}
+		}
 		"Crosshair_Size_10"
 		{
 			"1"
@@ -87,6 +108,20 @@
 			}
 		}
 		// >>> HUD Settings preview fonts (made by tools/build_preview.py)
+		"Preview_Glyph_2"
+		{
+			"1"
+			{
+				"outline" "1"
+			}
+		}
+		"Preview_Glyph_3"
+		{
+			"1"
+			{
+				"outline" "1"
+			}
+		}
 		"Preview_Glyph_4"
 		{
 			"1"

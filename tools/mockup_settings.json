@@ -1,5 +1,5 @@
 {
-  "source": "jumphud-svelte 11a5a36",
+  "source": "jumphud-svelte 1e0658c",
   "repo": "D:/Files/_DEV/jumphud-svelte",
   "pages": [
     {
@@ -242,6 +242,13 @@
                   "tags": [
                     "Restart"
                   ]
+                },
+                {
+                  "type": "toggle",
+                  "id": "ultrawide",
+                  "label": "Move HUD Inward",
+                  "default": false,
+                  "note": "For ultrawide screens (21:9 and wider)"
                 }
               ]
             }
@@ -353,6 +360,31 @@
                   "tags": [
                     "Restart"
                   ]
+                }
+              ]
+            },
+            {
+              "id": "holdReset",
+              "title": "Hold Reset",
+              "settings": [
+                {
+                  "type": "choice",
+                  "control": "steps",
+                  "id": "holdResetTime",
+                  "label": "Hold Time",
+                  "options": [
+                    "0.2s",
+                    "0.3s",
+                    "0.4s",
+                    "0.5s",
+                    "0.6s",
+                    "0.7s",
+                    "0.8s",
+                    "0.9s",
+                    "1.0s"
+                  ],
+                  "default": "0.6s",
+                  "appliesNow": true
                 }
               ]
             },
@@ -596,6 +628,85 @@
                   "id": "scoreboardPing",
                   "label": "Show Ping As Text",
                   "default": false
+                }
+              ]
+            },
+            {
+              "id": "damageNumbers",
+              "title": "Damage Numbers",
+              "settings": [
+                {
+                  "type": "toggle",
+                  "id": "damageNumbers",
+                  "label": "Show Damage Numbers",
+                  "default": true
+                },
+                {
+                  "type": "toggle",
+                  "id": "healingNumbers",
+                  "label": "Show Healing Numbers",
+                  "default": true
+                },
+                {
+                  "type": "toggle",
+                  "id": "damageBatching",
+                  "label": "Combine Hits",
+                  "default": false
+                },
+                {
+                  "type": "choice",
+                  "control": "steps",
+                  "id": "damageSize",
+                  "label": "Size",
+                  "options": [
+                    "12",
+                    "16",
+                    "20",
+                    "24",
+                    "28",
+                    "32",
+                    "36"
+                  ],
+                  "default": "20",
+                  "tags": [
+                    "Restart"
+                  ]
+                },
+                {
+                  "type": "choice",
+                  "control": "buttons",
+                  "id": "damageEdge",
+                  "label": "Edge",
+                  "options": [
+                    "None",
+                    "Outline",
+                    "Shadow"
+                  ],
+                  "default": "Shadow",
+                  "tags": [
+                    "Restart"
+                  ]
+                },
+                {
+                  "type": "color",
+                  "id": "damageNumberColor",
+                  "label": "Damage Color",
+                  "default": "Default",
+                  "extras": [
+                    "Default"
+                  ],
+                  "defaultLook": "rgb(255 0 0)",
+                  "appliesNow": true
+                },
+                {
+                  "type": "color",
+                  "id": "healingColor",
+                  "label": "Healing Color",
+                  "default": "Default",
+                  "extras": [
+                    "Default"
+                  ],
+                  "defaultLook": "rgb(0 255 0)"
                 }
               ]
             }
@@ -1360,10 +1471,13 @@
                 },
                 {
                   "type": "choice",
-                  "control": "grid",
+                  "control": "steps",
                   "id": "xhairSize",
                   "label": "Size",
                   "options": [
+                    "4",
+                    "6",
+                    "8",
                     "10",
                     "12",
                     "14",
@@ -1377,8 +1491,7 @@
                     "30",
                     "32"
                   ],
-                  "default": "18",
-                  "columns": 6
+                  "default": "18"
                 },
                 {
                   "type": "choice",
@@ -1530,10 +1643,13 @@
                 },
                 {
                   "type": "choice",
-                  "control": "grid",
+                  "control": "steps",
                   "id": "hitSize",
                   "label": "Size",
                   "options": [
+                    "4",
+                    "6",
+                    "8",
                     "10",
                     "12",
                     "14",
@@ -1547,8 +1663,7 @@
                     "30",
                     "32"
                   ],
-                  "default": "18",
-                  "columns": 6
+                  "default": "18"
                 },
                 {
                   "type": "color",
@@ -2243,6 +2358,10 @@
     "viewmodelFov",
     "scoreboardPing",
     "scoreboardMouse",
+    "damageNumbers",
+    "healingNumbers",
+    "damageBatching",
+    "damageNumberColor",
     "playerModel",
     "closedCaptions",
     "tfXhairStyle",

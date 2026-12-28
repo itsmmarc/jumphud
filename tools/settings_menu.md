@@ -108,14 +108,14 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
   it, centred as one block, with the checkbox centred too (`menu_controls._labels`). Its hover image is made at that
   height (`hover_image("row", (..., 48))`). So far the builder only builds notes on toggles and the stepper, and
   stops on any other kind.
-- **Tempus Speedo** (`position_row`, `menu_controls.stepper`, `opacity_slider`). The position isn't a cvar, so it can't be
+- **Tempus Speedo** (`position_row`, `menu_controls.stepper`, `step_slider`). The position isn't a cvar, so it can't be
   dragged. `jh_m_ty_p<n>` picks one: the HUD's alias, the row's and preview's log, then `jh_m_ty_s<n>`, which points the
   four keys (`jh_m_ty_k0` to `k3`) at the positions they'd go to. `jh_m_tspeedoyoff_o.txt` holds that alias's name, and
   `jh_settings_menu.cfg` execs it at its end, so a restart keeps it without sending the server a command. The strips over
   the preview (`position_picker`) run the same aliases, and are in their own split file. TF2 reads
   a text like `0.67` as a float and shows `0.670000`, so the value is a label per digit. It shows `-.--` until a position
-  is picked (the mockup's `"Default"`), and the keys and preview start from 0.67 (`startsAt`). The opacity slider is a button per
-  step that logs the thumb's `XPos`. Settings with the mockup's `appliesNow` leave out `jh_m_pending_on`. In the preview,
+  is picked (the mockup's `"Default"`), and the keys and preview start from 0.67 (`startsAt`). The opacity slider (`step_slider`) is a button per
+  step that logs the thumb's `XPos`. Hold Time (the mockup's `steps` control) uses it too, with `show_value` for the picked value. Settings with the mockup's `appliesNow` leave out `jh_m_pending_on`. In the preview,
   the speeds are one wrapped label, so each Main Font's own line height spaces them, Rainbow shows white and Default shows the plugin's
   own colour (`build_tempus_speedo.DEFAULT_COLOR`). Additive Color swaps to a second label per height, in the
   `Preview_CenterAdd_*` fonts. Default, and a position that was never picked, send nothing to the server; Reset runs
@@ -197,11 +197,13 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
   fractions of its parent (`p` positions and sizes), so a section's zoom (Preview.svelte's `views`) only moves and
   resizes the Screen. `jh_m_view` does that, and shows what only some sections show (Team Status, the damage
   indicator, the bars, the class's speedos). World and Sprays show the `World` box instead.
+- **Casual.** Its section shows the HUD in Casual Mode (CasualHud.svelte, `_casual`): `jump_only` hides the jump parts, and
+  sample damage and healing numbers follow Size, Edge and the colors. They always show, as the menu can't read their cvars.
 - **Fonts.** Text can't scale, so `jh_m_view` also sets each label's font: `Preview_Main_<tall>` and `Preview_Mono_<tall>`
   are in a marked block at the end of every `font_prim_*.res` and `font_mono_cs_*.res` (copies of that file's
   `Ingame_Large` and `Default`), so the preview's text follows Main Font and Mono Font after a restart, like the HUD.
   `Preview_Chat_*` (Verdana) and `Preview_Glyph_*` (the crosshair font) are in `fonts_scheme.res`, and the crosshair
-  edge files give the Glyph fonts the picked edge. The builder rewrites the blocks every build.
+  edge files give the Glyph fonts the picked edge. `Preview_Damage<edge>_*` copy each file's `DamageFont` once per edge. The builder rewrites the blocks every build.
 - **Settings.** Each setting's state is a function of its value (`on(sid, fn)`): the default's goes in the file, and
   every other option's log (`jh_m_<id>`) also gets what differs from it. A section and a setting never set the same
   key: where both decide whether something shows, they're nested boxes. The "nothing selected" notes (No Soldier

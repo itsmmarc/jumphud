@@ -1,40 +1,330 @@
-// ===========================================================================================================================
+//===========================================================================================================================
 // HOLD RESET
-// ===========================================================================================================================
-event HoldReset_Start
+//===========================================================================================================================
+// A set of events per time: _2 is 0.2 seconds, _10 is 1.0 (jh_holdreset_t_<n>, HUD Settings > Jump > Hold Reset).
+// The restart runs at that time, and the bar would be full 0.05 seconds later.
+// The bar's events run inside HudPlayerStatus: see hudanimations_pipetimer.txt for why
+event HoldReset_Start_2
 {
-    RunEventChild    HudPlayerStatus     HoldReset_Fill         0.0
-    RunEventChild    MainMenuOverride    HoldReset_Inner        0.0001
-    RunEvent         HoldReset_Stop      0.6501
+    RunEventChild    HudPlayerStatus     HoldReset_Fill_2         0.0
+    RunEventChild    MainMenuOverride    HoldReset_Inner_2        0.0001
+    RunEvent         HoldReset_Stop_2      0.2501
 }
 
-// The bar itself, run inside HudPlayerStatus: see hudanimations_pipetimer.txt for why
-event HoldReset_Fill
+event HoldReset_Fill_2
+{
+    Animate          HoldReset_Bar       Wide                   20        Linear    0.0    0.25
+}
+
+event HoldReset_Inner_2
+{
+    FireCommand      0.20                "engine sm_restart"
+}
+
+event HoldReset_Stop_2
+{
+    StopEvent        HoldReset_Start_2     0.0001
+    RunEventChild    MainMenuOverride    HoldReset_Stop_MM_2      0.0001
+    RunEventChild    HudPlayerStatus     HoldReset_Empty_2        0.0
+}
+
+// StopEvent only reaches events run inside the same panel, so the fill has to be stopped in here
+event HoldReset_Empty_2
+{
+    StopEvent        HoldReset_Fill_2      0.0001
+    Animate          HoldReset_Bar       Wide                   0         Linear    0.0    0.0002
+}
+
+event HoldReset_Stop_MM_2
+{
+    StopEvent        HoldReset_Inner_2     0.0001
+}
+// ---------------------------------------------------------------------------------------------------------------------------
+event HoldReset_Start_3
+{
+    RunEventChild    HudPlayerStatus     HoldReset_Fill_3         0.0
+    RunEventChild    MainMenuOverride    HoldReset_Inner_3        0.0001
+    RunEvent         HoldReset_Stop_3      0.3501
+}
+
+event HoldReset_Fill_3
+{
+    Animate          HoldReset_Bar       Wide                   20        Linear    0.0    0.35
+}
+
+event HoldReset_Inner_3
+{
+    FireCommand      0.30                "engine sm_restart"
+}
+
+event HoldReset_Stop_3
+{
+    StopEvent        HoldReset_Start_3     0.0001
+    RunEventChild    MainMenuOverride    HoldReset_Stop_MM_3      0.0001
+    RunEventChild    HudPlayerStatus     HoldReset_Empty_3        0.0
+}
+
+// StopEvent only reaches events run inside the same panel, so the fill has to be stopped in here
+event HoldReset_Empty_3
+{
+    StopEvent        HoldReset_Fill_3      0.0001
+    Animate          HoldReset_Bar       Wide                   0         Linear    0.0    0.0002
+}
+
+event HoldReset_Stop_MM_3
+{
+    StopEvent        HoldReset_Inner_3     0.0001
+}
+// ---------------------------------------------------------------------------------------------------------------------------
+event HoldReset_Start_4
+{
+    RunEventChild    HudPlayerStatus     HoldReset_Fill_4         0.0
+    RunEventChild    MainMenuOverride    HoldReset_Inner_4        0.0001
+    RunEvent         HoldReset_Stop_4      0.4501
+}
+
+event HoldReset_Fill_4
+{
+    Animate          HoldReset_Bar       Wide                   20        Linear    0.0    0.45
+}
+
+event HoldReset_Inner_4
+{
+    FireCommand      0.40                "engine sm_restart"
+}
+
+event HoldReset_Stop_4
+{
+    StopEvent        HoldReset_Start_4     0.0001
+    RunEventChild    MainMenuOverride    HoldReset_Stop_MM_4      0.0001
+    RunEventChild    HudPlayerStatus     HoldReset_Empty_4        0.0
+}
+
+// StopEvent only reaches events run inside the same panel, so the fill has to be stopped in here
+event HoldReset_Empty_4
+{
+    StopEvent        HoldReset_Fill_4      0.0001
+    Animate          HoldReset_Bar       Wide                   0         Linear    0.0    0.0002
+}
+
+event HoldReset_Stop_MM_4
+{
+    StopEvent        HoldReset_Inner_4     0.0001
+}
+// ---------------------------------------------------------------------------------------------------------------------------
+event HoldReset_Start_5
+{
+    RunEventChild    HudPlayerStatus     HoldReset_Fill_5         0.0
+    RunEventChild    MainMenuOverride    HoldReset_Inner_5        0.0001
+    RunEvent         HoldReset_Stop_5      0.5501
+}
+
+event HoldReset_Fill_5
+{
+    Animate          HoldReset_Bar       Wide                   20        Linear    0.0    0.55
+}
+
+event HoldReset_Inner_5
+{
+    FireCommand      0.50                "engine sm_restart"
+}
+
+event HoldReset_Stop_5
+{
+    StopEvent        HoldReset_Start_5     0.0001
+    RunEventChild    MainMenuOverride    HoldReset_Stop_MM_5      0.0001
+    RunEventChild    HudPlayerStatus     HoldReset_Empty_5        0.0
+}
+
+// StopEvent only reaches events run inside the same panel, so the fill has to be stopped in here
+event HoldReset_Empty_5
+{
+    StopEvent        HoldReset_Fill_5      0.0001
+    Animate          HoldReset_Bar       Wide                   0         Linear    0.0    0.0002
+}
+
+event HoldReset_Stop_MM_5
+{
+    StopEvent        HoldReset_Inner_5     0.0001
+}
+// ---------------------------------------------------------------------------------------------------------------------------
+event HoldReset_Start_6
+{
+    RunEventChild    HudPlayerStatus     HoldReset_Fill_6         0.0
+    RunEventChild    MainMenuOverride    HoldReset_Inner_6        0.0001
+    RunEvent         HoldReset_Stop_6      0.6501
+}
+
+event HoldReset_Fill_6
 {
     Animate          HoldReset_Bar       Wide                   20        Linear    0.0    0.65
 }
 
-event HoldReset_Inner
+event HoldReset_Inner_6
 {
     FireCommand      0.60                "engine sm_restart"
 }
 
-// ---------------------------------------------------------------------------------------------------------------------------
-event HoldReset_Stop
+event HoldReset_Stop_6
 {
-    StopEvent        HoldReset_Start     0.0001
-    RunEventChild    MainMenuOverride    HoldReset_Stop_MM      0.0001
-    RunEventChild    HudPlayerStatus     HoldReset_Empty        0.0
+    StopEvent        HoldReset_Start_6     0.0001
+    RunEventChild    MainMenuOverride    HoldReset_Stop_MM_6      0.0001
+    RunEventChild    HudPlayerStatus     HoldReset_Empty_6        0.0
 }
 
 // StopEvent only reaches events run inside the same panel, so the fill has to be stopped in here
-event HoldReset_Empty
+event HoldReset_Empty_6
 {
-    StopEvent        HoldReset_Fill      0.0001
+    StopEvent        HoldReset_Fill_6      0.0001
     Animate          HoldReset_Bar       Wide                   0         Linear    0.0    0.0002
 }
 
-event HoldReset_Stop_MM
+event HoldReset_Stop_MM_6
 {
-    StopEvent        HoldReset_Inner     0.0001
+    StopEvent        HoldReset_Inner_6     0.0001
 }
+// ---------------------------------------------------------------------------------------------------------------------------
+event HoldReset_Start_7
+{
+    RunEventChild    HudPlayerStatus     HoldReset_Fill_7         0.0
+    RunEventChild    MainMenuOverride    HoldReset_Inner_7        0.0001
+    RunEvent         HoldReset_Stop_7      0.7501
+}
+
+event HoldReset_Fill_7
+{
+    Animate          HoldReset_Bar       Wide                   20        Linear    0.0    0.75
+}
+
+event HoldReset_Inner_7
+{
+    FireCommand      0.70                "engine sm_restart"
+}
+
+event HoldReset_Stop_7
+{
+    StopEvent        HoldReset_Start_7     0.0001
+    RunEventChild    MainMenuOverride    HoldReset_Stop_MM_7      0.0001
+    RunEventChild    HudPlayerStatus     HoldReset_Empty_7        0.0
+}
+
+// StopEvent only reaches events run inside the same panel, so the fill has to be stopped in here
+event HoldReset_Empty_7
+{
+    StopEvent        HoldReset_Fill_7      0.0001
+    Animate          HoldReset_Bar       Wide                   0         Linear    0.0    0.0002
+}
+
+event HoldReset_Stop_MM_7
+{
+    StopEvent        HoldReset_Inner_7     0.0001
+}
+// ---------------------------------------------------------------------------------------------------------------------------
+event HoldReset_Start_8
+{
+    RunEventChild    HudPlayerStatus     HoldReset_Fill_8         0.0
+    RunEventChild    MainMenuOverride    HoldReset_Inner_8        0.0001
+    RunEvent         HoldReset_Stop_8      0.8501
+}
+
+event HoldReset_Fill_8
+{
+    Animate          HoldReset_Bar       Wide                   20        Linear    0.0    0.85
+}
+
+event HoldReset_Inner_8
+{
+    FireCommand      0.80                "engine sm_restart"
+}
+
+event HoldReset_Stop_8
+{
+    StopEvent        HoldReset_Start_8     0.0001
+    RunEventChild    MainMenuOverride    HoldReset_Stop_MM_8      0.0001
+    RunEventChild    HudPlayerStatus     HoldReset_Empty_8        0.0
+}
+
+// StopEvent only reaches events run inside the same panel, so the fill has to be stopped in here
+event HoldReset_Empty_8
+{
+    StopEvent        HoldReset_Fill_8      0.0001
+    Animate          HoldReset_Bar       Wide                   0         Linear    0.0    0.0002
+}
+
+event HoldReset_Stop_MM_8
+{
+    StopEvent        HoldReset_Inner_8     0.0001
+}
+// ---------------------------------------------------------------------------------------------------------------------------
+event HoldReset_Start_9
+{
+    RunEventChild    HudPlayerStatus     HoldReset_Fill_9         0.0
+    RunEventChild    MainMenuOverride    HoldReset_Inner_9        0.0001
+    RunEvent         HoldReset_Stop_9      0.9501
+}
+
+event HoldReset_Fill_9
+{
+    Animate          HoldReset_Bar       Wide                   20        Linear    0.0    0.95
+}
+
+event HoldReset_Inner_9
+{
+    FireCommand      0.90                "engine sm_restart"
+}
+
+event HoldReset_Stop_9
+{
+    StopEvent        HoldReset_Start_9     0.0001
+    RunEventChild    MainMenuOverride    HoldReset_Stop_MM_9      0.0001
+    RunEventChild    HudPlayerStatus     HoldReset_Empty_9        0.0
+}
+
+// StopEvent only reaches events run inside the same panel, so the fill has to be stopped in here
+event HoldReset_Empty_9
+{
+    StopEvent        HoldReset_Fill_9      0.0001
+    Animate          HoldReset_Bar       Wide                   0         Linear    0.0    0.0002
+}
+
+event HoldReset_Stop_MM_9
+{
+    StopEvent        HoldReset_Inner_9     0.0001
+}
+// ---------------------------------------------------------------------------------------------------------------------------
+event HoldReset_Start_10
+{
+    RunEventChild    HudPlayerStatus     HoldReset_Fill_10         0.0
+    RunEventChild    MainMenuOverride    HoldReset_Inner_10        0.0001
+    RunEvent         HoldReset_Stop_10      1.0501
+}
+
+event HoldReset_Fill_10
+{
+    Animate          HoldReset_Bar       Wide                   20        Linear    0.0    1.05
+}
+
+event HoldReset_Inner_10
+{
+    FireCommand      1.00                "engine sm_restart"
+}
+
+event HoldReset_Stop_10
+{
+    StopEvent        HoldReset_Start_10     0.0001
+    RunEventChild    MainMenuOverride    HoldReset_Stop_MM_10      0.0001
+    RunEventChild    HudPlayerStatus     HoldReset_Empty_10        0.0
+}
+
+// StopEvent only reaches events run inside the same panel, so the fill has to be stopped in here
+event HoldReset_Empty_10
+{
+    StopEvent        HoldReset_Fill_10      0.0001
+    Animate          HoldReset_Bar       Wide                   0         Linear    0.0    0.0002
+}
+
+event HoldReset_Stop_MM_10
+{
+    StopEvent        HoldReset_Inner_10     0.0001
+}
+// ---------------------------------------------------------------------------------------------------------------------------

@@ -37,7 +37,7 @@ import menu_controls
 import menu_kit
 import settings_aliases as SA
 from menu_controls import (NOTE_ROW, Menu, _label, color_picker, color_row, cvar_toggle, dropdown, glyphs, grid,
-                           linux_stripe, opacity_slider, picker_size, reset_control, segments, slider, speedo_toggles, sprays, stepper, tiles,
+                           linux_stripe, picker_size, reset_control, segments, slider, speedo_toggles, sprays, step_slider, stepper, tiles,
                            toggle)
 from menu_kit import (B_EDGE, B_SWATCH_SMALL, B_LINE_LEFT, B_LIT_RAISED, B_POPOVER_SHADOW, B_RAISED, B_SECTION_RECESS, B_FOOTER_FRAME, B_COLUMN_LINE, C_DANGER,
                       C_EDGE, C_LABEL, C_LAMP, C_MENU, C_POPOVER, C_POPOVER_DIM, C_SECTION, C_SELECTED, C_TEXT, COLORS, HUD, IMG, LAMP,
@@ -818,7 +818,10 @@ def build_row(sid, s, w, y, broken):
     elif kind == "speedoToggles":
         row, h = spawn_row(sid, s, w, y)
     elif s.get("control") == "opacity":
-        row, h = opacity_slider(menu, sid, s["label"], w, y, s["options"], s["default"], ("20%", "100%"))
+        row, h = step_slider(menu, sid, s["label"], w, y, s["options"], s["default"], ("20%", "100%"))
+    elif s.get("control") == "steps":
+        row, h = step_slider(menu, sid, s["label"], w, y, s["options"], s["default"], (s["options"][0], s["options"][-1]),
+                             show_value=True)
     elif kind == "slider":
         row, h = slider(menu, sid, s["label"], w, y, spec["cvar"], s["min"], s["max"])
     elif kind in ("color", "speedoColor"):
@@ -1083,7 +1086,7 @@ def section_height(sec):
         for s in g["settings"]:
             y += {"tiles": (0 if s.get("isLabelHidden") else ROW) + -(-len(s.get("options", [])) // 4) * 72,
                   "grid": -(-len(s.get("options", [])) // s.get("columns", 2)) * ROW,
-                  "sprays": NOTE_ROW, "opacity": NOTE_ROW}.get(s.get("control"), None) or (
+                  "sprays": NOTE_ROW, "opacity": NOTE_ROW, "steps": NOTE_ROW}.get(s.get("control"), None) or (
                 NOTE_ROW if s.get("note") or s.get("isStepped") else
                 ROW + 10 if s["type"] == "slider" else
                 ROW * 2 if s.get("control") == "buttons" and stacked_buttons(s) else ROW)

@@ -33,6 +33,7 @@ Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte
 | pipeTimer | toggle | `jh_pipetimer_{visible\|invisible}` | `jh_pipetimer_visible.txt` | On by default (empty). |
 | pipeStyle | Crosshair Bar, Charge Bar, Separate Bar | `jh_pipetimer_type_{crosshair\|charge\|center}` | `jh_pipetimer_type.txt` | An empty file means Crosshair Bar (`pipetimer_base.res`). Charge Bar = `pipetimer_chargeslot.res`, Separate Bar = `pipetimer_center.res`, which hide it |
 | pipeColor / pipeFlash / pipeOutline | colours | `jh_color_pipetimer_{main\|flsh\|line}_<color>` | `jh_color_pipetimer_{main\|flash\|line}.txt` | Outline (Crosshair Bar's end lines) only shows in the menu for Crosshair Bar |
+| holdResetTime | 0.2s–1.0s | `jh_holdreset_t_{2…10}` | `jh_holdreset_time.txt` | Tenths of a second; an empty file means 0.6. The file holds `jh_holdreset_s_<n>`, which points `±jh_holdreset` at that time's events in `hudanimations_holdreset.txt`; `jh_state.cfg` execs it at startup |
 | damageColor | Default, Rainbow, Disabled, colours | `jh_damage_i_{default\|rainbow\|none\|<color>}` | `jh_damageindicator_clr.txt` | |
 | tempusPosition | 6 positions | `jh_tempus_sidepanel_{tl\|tr\|ml\|mr\|bl\|br}` | `jh_tempus_sidepanel_position.txt` | Middle Right is the default (`def`). |
 | tempusBackground | toggle | `jh_tempusbg_{enable\|disable}` | `jh_tempusbg_scheme.txt`, `jh_tempusbg_panel.txt` | Restart |
@@ -42,6 +43,12 @@ Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte
 | scoreboardStyle | Simple, Detailed | `jh_scoreboard_detailed_{off\|on}` | `jh_scoreboard_detailed.txt` | |
 | scoreboardMouse | toggle | Cvar `tf_scoreboard_mouse_mode` | | |
 | scoreboardPing | toggle | Cvar `tf_scoreboard_ping_as_text` | | |
+| damageNumbers / healingNumbers / damageBatching | toggles | Cvars `hud_combattext`, `hud_combattext_healing`, `hud_combattext_batching` | | |
+| damageNumberColor | Default, colours | `jh_color_dmgnum_{default\|<color>}` | | Sets TF2's cvars `hud_combattext_{red\|green\|blue}`, so it applies at once. TF2 takes the damage color only from these; `NegativeColor` in the `.res` does nothing. The menu can't read them, so it shows Default until a color is picked |
+| healingColor | Default, colours | `jh_color_healnum_{default\|<color>}` | `jh_color_healnum.txt` | `PositiveColor`. `huddamageaccount.res` #bases it above `huddamageaccount_base.res` |
+| damageSize | 12–36 by 4 | `jh_damagenum_size_N` | `jh_damagenum_size.txt` | Restart. `tall` of the `DamageFont` font; `clientscheme.res` #bases it above `jh_font_primary.txt`. An empty file means 20 |
+| damageEdge | None, Outline, Shadow | `jh_damagenum_edge_{none\|outline\|shadow}` | `jh_damagenum_edge.txt` | Restart. Same method. An empty file means Shadow |
+| ultrawide | toggle | `jh_ultrawide_{on\|off}` | `jh_uw_{left\|right\|hudlayout}.txt` | Off by default (empty). Moves side items to their 16:9 places (`c-422`, `cs-1+422`), one file per side in `resource/ui/custom/ultrawide/`, plus `hudlayout.res`. The input display's and Tempus panel's position files are wrappers: that side's log, then `<file>_base.res` |
 | closedCaptions | toggle | Cvar `closecaption` | | |
 | playerModel | toggle | Cvar `cl_hud_playerclass_use_playermodel` | | |
 | friendsList | toggle | `jh_friends_{on\|off}` | `jh_friends.txt` | Off by default. Logs `#base resource/ui/custom/friends/friends.res`, the friends list in an Inset Well window mirrored on the right of the menu window, as tall as the in-game one, with 18-unit rows (`tools/build_menu_window.py`), so the list (which costs performance) is only loaded while on. Shows at the main menu and in-game (`FriendsList`, a `gamemenu.res` entry with no OnlyAtMenu/OnlyInGame). `mainmenu_window.res` keeps a hidden `FriendsWindow` stub, since TF2 keeps a panel it made after its block stops loading. `#base`d by `mainmenuoverride.res` and `scripts/hudlayout.res`, so it applies on `hud_reloadscheme`. |
@@ -124,7 +131,7 @@ The Spraypaint section's bind list (`SprayBinds`) and the Spray Binds section (`
 | --- | --- | --- | --- | --- |
 | xhairVisible | toggle | `jh_xhair_{visible\|invisible}` | `jh_crosshair_visibility.txt` | |
 | xhairStyle | 88 glyphs | `jh_xhair_style_N` | `jh_crosshair_style.txt` | N = position in the mockup list + 1 (checked: 1 `!`, 2 `#`, 3 `$`, 88 `~`). |
-| xhairSize / hitSize | 10–32 | `jh_{xhair\|hitmarker}_size_N` | `jh_{crosshair\|hitmarker}_size.txt` | |
+| xhairSize / hitSize | 4–32, even | `jh_{xhair\|hitmarker}_size_N` | `jh_{crosshair\|hitmarker}_size.txt` | |
 | xhairEdge | None, Outline, Shadow | `jh_xhair_{outline\|shadow}`; None → `jh_xhair_edge_clear` | `jh_crosshair_edge.txt` | Restart. **GAP**: no `jh_xhair_edge_none` alias. |
 | xhairColor / flashColor / hitColor | colours | `jh_color_{xhair\|xhair_flash\|hitmarker}_<color>` | `jh_color_{crosshair\|crosshair_flash\|hitmarker}.txt` | |
 | flashVisible / hitVisible | on, off | `jh_xhair_animation_{on\|off}`, `jh_hitmarker_{visible\|invisible}` | `jh_crosshair_onhit.txt`, `jh_hitmarker_onhit.txt` | Both can be on: each logs its own event (`DamagedPlayerFlash`, `DamagedPlayerHitmarker`), which `DamagedPlayer` in `scripts/animations/hudanimations_crosshairs.txt` runs. |

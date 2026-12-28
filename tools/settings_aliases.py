@@ -119,6 +119,7 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "pipeOutline": color("jh_color_pipetimer_line_"),
         "damageColor": color("jh_damage_i_", Default="jh_damage_i_default", Rainbow="jh_damage_i_rainbow",
                              Disabled="jh_damage_i_none"),
+        "holdResetTime": {f"{n / 10:.1f}s": f"jh_holdreset_t_{n}" for n in range(2, 11)},
         "tempusPosition": choices(["Top Left", "Top Right", "Middle Left", "Middle Right", "Bottom Left", "Bottom Right"],
                                   [f"jh_tempus_sidepanel_{p}" for p in ("tl", "tr", "ml", "def", "bl", "br")]),
         "tempusBackground": toggle("jh_tempusbg_enable", "jh_tempusbg_disable"),
@@ -138,6 +139,15 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "scoreboardStyle": choices(["Simple", "Detailed"], ["jh_scoreboard_detailed_off", "jh_scoreboard_detailed_on"]),
         "scoreboardMouse": cvar("tf_scoreboard_mouse_mode"),
         "scoreboardPing": cvar("tf_scoreboard_ping_as_text"),
+        # TF2's own cvars, but for the font's size and edge and the healing color (cfg/customization/jh_damagenumbers.cfg)
+        "damageNumbers": cvar("hud_combattext"),
+        "healingNumbers": cvar("hud_combattext_healing"),
+        "damageBatching": cvar("hud_combattext_batching"),
+        "damageSize": {str(n): f"jh_damagenum_size_{n}" for n in range(12, 40, 4)},
+        "damageEdge": choices(["None", "Outline", "Shadow"], [f"jh_damagenum_edge_{e}" for e in ("none", "outline", "shadow")]),
+        "damageNumberColor": color("jh_color_dmgnum_", Default="jh_color_dmgnum_default"),   # sets TF2's cvars
+        "healingColor": color("jh_color_healnum_", Default="jh_color_healnum_default"),
+        "ultrawide": toggle("jh_ultrawide_on", "jh_ultrawide_off"),   # resource/ui/custom/ultrawide/
         "closedCaptions": cvar("closecaption"),
         "playerModel": cvar("cl_hud_playerclass_use_playermodel"),
         "friendsList": toggle("jh_friends_on", "jh_friends_off"),
@@ -206,7 +216,7 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         # ------------------------------------------------------------------ Crosshair
         "xhairVisible": toggle("jh_xhair_visible", "jh_xhair_invisible"),
         "xhairStyle": "glyph:jh_xhair_style_",       # + its 1-based position in the list
-        "xhairSize": {str(n): f"jh_xhair_size_{n}" for n in range(10, 34, 2)},
+        "xhairSize": {str(n): f"jh_xhair_size_{n}" for n in range(4, 34, 2)},
         "xhairEdge": choices(["None", "Outline", "Shadow"], ["jh_xhair_edge_none", "jh_xhair_outline", "jh_xhair_shadow"]),
         "xhairColor": color("jh_color_xhair_"),
         # Both can be on: each logs its own event, which scripts/animations/hudanimations_crosshairs.txt's
@@ -215,7 +225,7 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "flashColor": color("jh_color_xhair_flash_"),
         "hitVisible": toggle("jh_hitmarker_visible", "jh_hitmarker_invisible"),
         "hitStyle": "glyph:jh_hitmarker_style_",
-        "hitSize": {str(n): f"jh_hitmarker_size_{n}" for n in range(10, 34, 2)},
+        "hitSize": {str(n): f"jh_hitmarker_size_{n}" for n in range(4, 34, 2)},
         "hitColor": color("jh_color_hitmarker_"),
         "tfXhairVisible": cvar("crosshair"),
         # The menu shows the style picked here; it can't read the cvar

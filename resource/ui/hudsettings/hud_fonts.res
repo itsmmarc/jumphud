@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU: List_hud_fonts, from mainmenu_settings.res (jumphud-svelte 11a5a36), made by
+// HUD SETTINGS MENU: List_hud_fonts, from mainmenu_settings.res (jumphud-svelte 1e0658c), made by
 // tools/build_settings_menu.py. #base'd by a logged file (jh_m_view or jh_m_pop) while it shows.
 "hud_fonts.res"
 {
@@ -2458,6 +2458,8 @@
 													"border_armed"	"Button_Press"
 													"border_selected"	"Button_Press"
 													"ProportionalToParent"	"1"
+													"Use_Proportional_Insets"	"1"
+													"TextInsetX"	"0"
 													"SubImage"
 													{
 														"ControlName"	"ImagePanel"
@@ -2625,6 +2627,8 @@
 													"border_armed"	"Button_Press"
 													"border_selected"	"Button_Press"
 													"ProportionalToParent"	"1"
+													"Use_Proportional_Insets"	"1"
+													"TextInsetX"	"0"
 													"SubImage"
 													{
 														"ControlName"	"ImagePanel"
@@ -2792,6 +2796,8 @@
 													"border_armed"	"Button_Press"
 													"border_selected"	"Button_Press"
 													"ProportionalToParent"	"1"
+													"Use_Proportional_Insets"	"1"
+													"TextInsetX"	"0"
 													"SubImage"
 													{
 														"ControlName"	"ImagePanel"

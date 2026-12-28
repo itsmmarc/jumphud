@@ -1,8 +1,2 @@
-"HudLayout"
-{
-    "HudHintKeyDisplay"	// tempus side panel
-    {
-        "XPos"          "5"
-        "YPos"          "rs1-5"
-    }
-}
+#base "../../../../../../cfg/jumphud/jh_uw_left.txt"    // Move HUD Inward (jh_ultrawide_on)
+#base "tempussidepanel_botleft_base.res"

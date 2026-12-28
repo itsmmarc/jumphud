@@ -98,6 +98,20 @@
             "Right"     { "1" { "color" "Blank" } }
             "Bottom"    { "1" { "color" "Blank" } }
         }
+        "Menu_Sunken_Top"            // Button_Press without its left lines, for a selected cell with no edge to hide them
+        {
+            "Top"
+            {
+                "1" { "color" "0 0 0 200" "offset" "0 0" }
+                "2" { "color" "0 0 0 150" "offset" "0 0" }
+                "3" { "color" "0 0 0 100" "offset" "0 0" }
+                "4" { "color" "0 0 0 60"  "offset" "0 0" }
+                "5" { "color" "0 0 0 30"  "offset" "0 0" }
+            }
+            "Left"      { "1" { "color" "Blank" } }
+            "Right"     { "1" { "color" "Blank" } }
+            "Bottom"    { "1" { "color" "Blank" } }
+        }
         "Menu_Tag"                   // a tag's outline, such as Jump only
         {
             "Left"      { "1" { "color" "Menu_Control" "offset" "0 0" } }

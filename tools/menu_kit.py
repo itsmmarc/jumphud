@@ -67,6 +67,7 @@ C_DANGER = "Menu_Danger"
 B_EDGE = "Toggle_Button_Edge"
 B_BEVEL = "Toggle_Button_Bevel"
 B_SUNKEN = "Button_Press"
+B_SUNKEN_TOP = "Menu_Sunken_Top"     # the same without its left lines, for a cell with no edge
 # Thin lines are borders (resource/scheme/borders_scheme.res, "HUD Settings menu"), so they're a pixel or two at any
 # resolution, like the mockup's 1 px and 2 px lines. A 1-unit panel is 1.5 to 3 pixels.
 B_EDGES = {"LTRB": "Toggle_Button_Edge", "LTR": "Menu_Edge_LTR", "LTB": "Menu_Edge_LTB", "LT": "Menu_Edge_LT"}
@@ -524,12 +525,13 @@ def selected_texture(w_u, h_u, lamp, part, bar_top=0):
 
 
 def selected_button(name, x, y, w, h, z, text, font, lamp, visible=True, align="center", inset=0, command="", size=None,
-                    bar=None, **kw):
+                    bar=None, shadow=B_SUNKEN, **kw):
     """A selected option: a box holding its face (the sunk gradient with the lamp drawn in) and a button over it with its
     text, the inner shadow as its border, and while hovered the hotbar's selected-toggle hover: a green gradient, a
     brighter lamp and the hover text colour. command: what clicking it does (closing its popover; nothing in a strip). It
     takes the mouse, so the option under it doesn't light up. The box's .text is the button (whose LabelText a log can
     change).
+    shadow: the button's inner shadow (not for a list item or a tile, which have their own).
     bar: (bar_y, bar_h) for a tile, whose name bar is the selected part: the button covers the whole tile, so hovering its
     image or colour lights it too. Its text is moved down to the bar's middle (TextInsetY), and the inner shadow is a
     panel on the bar."""
@@ -555,12 +557,13 @@ def selected_button(name, x, y, w, h, z, text, font, lamp, visible=True, align="
               DefaultBGColor_Override="Blank", ArmedBGColor_Override="Blank", DepressedBGColor_Override="Blank",
               SelectedBGColor_Override="Blank", image_drawcolor="255 255 255 255", image_armedcolor="255 255 255 255",
               image_default=lit if FORCE_HOVER else rest, image_armed=lit, image_selected=lit,
-              **({} if own_shadow else dict(border_default=B_SUNKEN, border_armed=B_SUNKEN, border_selected=B_SUNKEN)))
+              **({} if own_shadow else dict(border_default=shadow, border_armed=shadow, border_selected=shadow)))
     if "&" in str(text):
         # a button's text is cut off at an & like a label's (see label()), and wrapping fixes it the same way
         b.keys["CenterWrap" if align == "center" else "Wrap"] = 1
-    if inset or bar:
-        b.keys.update(Use_Proportional_Insets=1, TextInsetX=inset)
+    # Always set: a button's own inset is 6 units, which text wider than the rest gets clipped to. Centred text (a
+    # crosshair glyph) then sits too far right
+    b.keys.update(Use_Proportional_Insets=1, TextInsetX=inset)
     if bar:
         b.keys["TextInsetY"] = (by + bh // 2) - (sh + top) // 2
         assert (2 * by + bh) - (sh + top) == 2 * b.keys["TextInsetY"], (bar, sh)

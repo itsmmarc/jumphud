@@ -4304,6 +4304,24 @@
                 "antialias" "1"
             }
         }
+        "Preview_Glyph_2"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"2"
+                "antialias"									"1"
+            }
+        }
+        "Preview_Glyph_3"
+        {
+            "1"
+            {
+                "name"										"TF2Crosshairs_m0re_V3"
+                "Tall"										"3"
+                "antialias"									"1"
+            }
+        }
         "Preview_Glyph_4"
         {
             "1"

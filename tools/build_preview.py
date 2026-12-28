@@ -34,7 +34,7 @@ BAR_IMG = "logos/jh/custom/barspeedos/"
 # Preview.svelte's views: a HUD page's section -> (class, zoom, the screen height centred). Others show the overview.
 HUD_PAGES = ("hud", "speedos", "crosshair")
 VIEWS = {None: ("soldier", 1, 240), "fonts": ("soldier", 1.6, 330), "general": ("demoman", 1, 240),
-         "jump": ("demoman", 1, 240), "jumpSoldier": ("soldier", 1, 240),
+         "casual": ("soldier", 1, 240), "jump": ("demoman", 1, 240), "jumpSoldier": ("soldier", 1, 240),
          "jumpDemoman": ("demoman", 1, 240), "soldier": ("soldier", 2, 300), "demoman": ("demoman", 2, 300),
          "bars": ("demoman", 2, 270), "tempusSpeedo": ("soldier", 1, 240), "xhair": ("soldier", 5, 240),
          "other": ("soldier", 1, 240)}    # a section with no view of its own: the overview, without the Tempus speedo
@@ -198,6 +198,9 @@ def _resolve(fns, values, default):
 # ---------------------------------------------------------------------------------------------------------------------
 def _hud(screen, notes):
     """HudScene.svelte's parts, in the screen's 640 x 480 units."""
+    def jump_only(p):
+        """Hides a part in the Casual section, which shows the HUD in Casual Mode (_casual)."""
+        on_view(lambda vk: [(p, "Visible", int(vk != ("hud", "casual")))])
     screen.add(pimage("Background", 0, 0, SW, SH, 0, PIMG + "background"))
     hud_view = lambda vk, *sids: vk[0] == "hud" and vk[1] in sids   # noqa: E731
     demo_view = lambda vk: vk[0] == "hud" and cls_of(vk) == "demoman"   # noqa: E731
@@ -211,7 +214,7 @@ def _hud(screen, notes):
         img.keys["Tall"] = "f0"
     ts.add(*team.values())
     screen.add(ts)
-    on_view(lambda vk: [(ts, "Visible", int(hud_view(vk, "general")))])
+    on_view(lambda vk: [(ts, "Visible", int(hud_view(vk, "general", "casual")))])
     on("teamStyle", lambda v: [(ts, "Tall", pf(TEAM_H[v] / SH))] +
                               [(img, "Visible", int(style == v)) for style, img in team.items()])
 
@@ -231,6 +234,7 @@ def _hud(screen, notes):
             x += w
     screen.add(chat)
     on("chatPosition", lambda v: [(chat, "YPos", pf((480 - (361 if v == "Top" else 91) - chat_h) / SH))])
+    jump_only(chat)
 
     # the Tempus side panel: Middle Right is 140 from the bottom, the others 5 from the edges
     side_lines = ["9 min remaining", "", "::Soldier::", "", "Personal Record:", "01:30.00 (+00:30.00)", "",
@@ -251,6 +255,7 @@ def _hud(screen, notes):
             side.add(text(plabel(f"Line{i}", 8, 8 + i * LINE, sw_ - 16, LINE, 1, t, WHITE, par=(sw_, sh_)), "Mono",
                           T_MONO))
     screen.add(side)
+    jump_only(side)
 
     def side_state(v):
         row, col = v.split(" ")
@@ -270,6 +275,7 @@ def _hud(screen, notes):
             centre.add(text(plabel(f"Line{i}", 7, 7 + i * LINE, cw - 14, LINE, 1, t, WHITE, "center", par=(cw, chh)),
                             "Mono", T_MONO))
     screen.add(centre)
+    jump_only(centre)
     on("tempusBackground", lambda v: [(side_bg, "Visible", int(v)), (centre_bg, "Visible", int(v))])
 
     # the Tempus plugin's speedo, in its own section and the overview, in CenterPrintText like the real one (it's in the font
@@ -348,7 +354,10 @@ def _hud(screen, notes):
     wa, wr = text_width("8", "Bold", T_AMMO), text_width("24", "Bold", T_RESERVE)
     ammo = text(plabel("Ammo", 0, 346 - 20, 40, 40, 4, "4", WHITE, "east"), "Main", T_AMMO)
     reserve = text(plabel("Reserve", 0, 346 - 13, 40, 26, 4, "20", WHITE), "Main", T_RESERVE)
-    screen.add(ammo, reserve)
+    ammo_view = pbox("JumpAmmo", 0, 0, SW, SH, 4)
+    ammo_view.add(ammo, reserve)
+    screen.add(ammo_view)
+    jump_only(ammo_view)
     on_view(lambda vk: [(ammo, "LabelText", 4 if cls_of(vk) == "soldier" else 8),
                         (reserve, "LabelText", 20 if cls_of(vk) == "soldier" else 24)])
 
@@ -434,15 +443,72 @@ def _hud(screen, notes):
     on("pipeColor", lambda v: [(p, "BGColor_Override", look(v, "Blue")) for p in (pipe_fill, pipe_xhair_fill)])
     on("pipeOutline", lambda v: [(p, "BGColor_Override", look(v, "White")) for p in pipe_lines])
 
-    _input_display(screen, hud_view)
+    jump_only(_input_display(screen, hud_view))
     _bars(screen, notes)
+    _casual(screen)
+
+
+def _casual(screen):
+    """CasualHud.svelte: what the Casual section shows instead of the jump parts. The "current" layout in the mockup's
+    hudLayouts.ts, on a 640-wide screen: health, and always the reserve ammo. The crosshair and Team Status are _hud's."""
+    view = pbox("Casual", 0, 0, SW, SH, 4)
+    screen.add(view)
+    on_view(lambda vk: [(view, "Visible", int(vk == ("hud", "casual")))])
+
+    names = [("Soldier", "HUDRedTeamSolid"), ("Demoman", "HUDBlueTeamSolid")]
+    chat_w, chat_h = 200, 2 * LINE
+    chat = pbox("Chat", 9, 480 - 361 - chat_h, chat_w, chat_h, 1)
+    for i, (name, color) in enumerate(names):
+        w = verdana_width(name, 6)
+        chat.add(text(plabel(f"Name{i}", 0, i * LINE, w + 4, LINE, 1, name, color, par=(chat_w, chat_h)), "Chat", T_CHAT),
+                 text(plabel(f"Text{i}", w, i * LINE, chat_w - w, LINE, 1, " : chat message", WHITE, par=(chat_w, chat_h)),
+                      "Chat", T_CHAT))
+    view.add(chat)
+    on("chatPosition", lambda v: [(chat, "YPos", pf((480 - (361 if v == "Top" else 91) - chat_h) / SH))])
+
+    # the kill feed: 12 from the right, 24 from the top, 12-tall lines
+    for i, (killer, victim) in enumerate((("Soldier", "Scout"), ("Demoman", "Medic"))):
+        wk, wa, wv = (text_width(t, "Bold", 10) + 2 for t in (killer, ">", victim))
+        w = 4 + wk + 6 + wa + 6 + wv + 4
+        line = pbox(f"Kill{i}", SW - 12 - w, 24 + 12 * i, w, 12, 1)
+        line.add(pfill("Bg", 0, 0, w, 12, 0, BLACK_40, par=(w, 12)))
+        for name, x, t, tw, color in (("Killer", 4, killer, wk, "HUDBlueTeamSolid"), ("Arrow", 10 + wk, ">", wa, WHITE),
+                                      ("Victim", 16 + wk + wa, victim, wv, "HUDRedTeamSolid")):
+            line.add(text(plabel(name, x, 0, tw + 4, 12, 1, t, color, par=(w, 12)), "Main", 10))
+        view.add(line)
+
+    # damage and healing numbers, which float above whoever was hit or healed. A label per edge, since Size sets the font.
+    # Always shown: the menu can't read their cvars.
+    s = PW / SW * VIEWS["casual"][1]
+    numbers = {}     # edge -> its labels
+    for name, x, t in (("Damage", 345, "-85"), ("Healing", 255, "+25")):
+        b = pbox(f"{name}Number", x, 190 - 25, 90, 50, 2)
+        for edge in ("None", "Outline", "Shadow"):
+            lbl = plabel(edge, 0, 0, 90, 50, 1, t, WHITE, par=(90, 50))
+            b.add(lbl)
+            numbers.setdefault(edge, {})[name] = lbl
+        view.add(b)
+    on("damageEdge", lambda v: [(l, "Visible", int(edge == v)) for edge, ls in numbers.items() for l in ls.values()])
+    on("damageSize", lambda v: [(l, "Font", font(f"Damage{edge}", int(v), s)) for edge, ls in numbers.items() for l in ls.values()])
+    on("damageNumberColor", lambda v: [(ls["Damage"], "FGColor", look(v, "Red")) for ls in numbers.values()])
+    on("healingColor", lambda v: [(ls["Healing"], "FGColor", "Heal_Numbers" if v == "Default" else look(v, "Green"))
+                                  for ls in numbers.values()])
+
+    # health's and the reserve's left edges, and the clip's right edge
+    for name, x, t, align, tall in (("Health", 253.5, "200", "west", T_AMMO), ("Clip", 356 - 80, "4", "east", T_AMMO),
+                                    ("Reserve", 366, "20", "west", T_RESERVE)):
+        view.add(text(plabel(name, x, 346 - 20, 80, 40, 1, t, WHITE, align), "Main", tall))
+
+    # the control points
+    for i, color in enumerate(("90 122 143 255",) * 2 + ("174 178 178 255",) + ("189 59 61 255",) * 2):
+        view.add(pfill(f"Point{i}", 250 + i * 29, 451, 24, 24, 1, color))
 
 
 def _crosshair(screen, notes):
     """The HUD's crosshair (Crosshair.svelte). Its font sets its size, so each zoom has its own copy (Glyph fonts at that
     zoom's sizes), shown by the view. The Crosshair section shows one crosshair with the flash and hitmarker blinking
     over it (scripts/animations/hudanimations_settings.txt)."""
-    groups = {"a": [None, "other", "tempusSpeedo", "general", "jump", "jumpSoldier", "jumpDemoman"], "b": ["fonts"], "c": ["soldier", "demoman", "bars"], "x": ["xhair"]}
+    groups = {"a": [None, "other", "tempusSpeedo", "general", "casual", "jump", "jumpSoldier", "jumpDemoman"], "b": ["fonts"], "c": ["soldier", "demoman", "bars"], "x": ["xhair"]}
     glyphs = []     # (label, role, scale)
     for g, views in groups.items():
         gb = pbox(f"Crosshair_{g}", 0, 0, SW, SH, 7)
@@ -588,7 +654,7 @@ def _speedos(screen, notes, cls):
         screen.add(view)
         stacks.append(stack)
         on_view(lambda vk, view=view, moving=moving: [(view, "Visible", int(
-            vk[0] == "hud" and cls_of(vk) == cls and vk[1] not in ("bars", "tempusSpeedo", *CROSSHAIR_VIEWS)
+            vk[0] == "hud" and cls_of(vk) == cls and vk[1] not in ("bars", "tempusSpeedo", "casual", *CROSSHAIR_VIEWS)
             and (vk[1] in MOVING_VIEWS) == moving))])
     for n, copies in slot_kinds.items():
         on(f"{cls}{n}", lambda v, copies=copies: [(p, "Visible", int(k == v)) for shown in copies
@@ -667,6 +733,7 @@ def _input_display(screen, hud_view):
                                    (pad, "YPos", 0 if v.startswith("Top") else "rs1")])
     on("inputSize", lambda v: [(pad, "Wide", pf({"Small": 70, "Medium": 90, "Large": 110}[v] / (SW - 10))),
                                (pad, "Tall", pf({"Small": 70, "Medium": 90, "Large": 110}[v] / (SH - 10)))])
+    return area
 
 
 def _kv_parse(path):
@@ -1249,7 +1316,8 @@ def write_fonts():
         by_family.setdefault(family, []).append(tall)
     fonts_dir = HUD / "resource/ui/custom/fonts"
     for pattern, sources in (("font_prim_*.res", [("Main", "Ingame_Large"), ("Center", "CenterPrintText"),
-                                                  ("CenterAdd", "CenterPrintText")]),
+                                                  ("CenterAdd", "CenterPrintText"),
+                                                  *((f"Damage{e}", "DamageFont") for e in ("None", "Outline", "Shadow"))]),
                              ("font_mono_cs_*.res", [("Mono", "Default")])):
         for path in sorted(fonts_dir.glob(pattern)):
             src = path.read_bytes().decode("utf-8")
@@ -1263,6 +1331,11 @@ def write_fonts():
                 if source == "CenterPrintText":      # the menu's Additive Color swaps between the two
                     block, n = re.subn(r'("additive"\s+)"\d"', rf'\g<1>"{int(family == "CenterAdd")}"', block)
                     assert n == 1, path
+                if source == "DamageFont":      # the menu's Edge swaps between the three
+                    block = re.sub(r'\n[^\n]*"(outline|dropshadow)"[^\n]*', "", block, flags=re.I)
+                    key = {"DamageOutline": "outline", "DamageShadow": "dropshadow"}.get(family)
+                    if key:
+                        block = block.replace("{", '{\n"%s" "1"' % key, 1)
                 entries += [(f"Preview_{family}_{t}", _retall(block, round(t * k), path)) for t in by_family.get(family, [])]
             _put_block(path, entries, "        ")
     scheme = HUD / "resource/scheme/fonts_scheme.res"

@@ -2,6 +2,39 @@
 {
 	"Fonts"
 	{
+		"Crosshair_Size_4"
+		{
+			"1"
+			{
+				"name"										"TF2Crosshairs_m0re_V3"
+				"Tall"										"4"
+				"antialias"									"1"
+				"outline"									"0"
+				"dropshadow"								"0"
+			}
+		}
+		"Crosshair_Size_6"
+		{
+			"1"
+			{
+				"name"										"TF2Crosshairs_m0re_V3"
+				"Tall"										"6"
+				"antialias"									"1"
+				"outline"									"0"
+				"dropshadow"								"0"
+			}
+		}
+		"Crosshair_Size_8"
+		{
+			"1"
+			{
+				"name"										"TF2Crosshairs_m0re_V3"
+				"Tall"										"8"
+				"antialias"									"1"
+				"outline"									"0"
+				"dropshadow"								"0"
+			}
+		}
 		"Crosshair_Size_10"
 		{
 			"1"

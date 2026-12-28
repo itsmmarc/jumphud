@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU: Pop_xhairStyle, from mainmenu_settings.res (jumphud-svelte 11a5a36), made by
+// HUD SETTINGS MENU: Pop_xhairStyle, from mainmenu_settings.res (jumphud-svelte 1e0658c), made by
 // tools/build_settings_menu.py. #base'd by a logged file (jh_m_view or jh_m_pop) while it shows.
 "crosshair_xhair_xhairstyle.res"
 {
@@ -6259,10 +6259,12 @@
 										"image_default"	"logos/jh/blank"
 										"image_armed"	"logos/jh/settings/hover_menu/sel_bottom_0x20_lit"
 										"image_selected"	"logos/jh/settings/hover_menu/sel_bottom_0x20_lit"
-										"border_default"	"Button_Press"
-										"border_armed"	"Button_Press"
-										"border_selected"	"Button_Press"
+										"border_default"	"Menu_Sunken_Top"
+										"border_armed"	"Menu_Sunken_Top"
+										"border_selected"	"Menu_Sunken_Top"
 										"ProportionalToParent"	"1"
+										"Use_Proportional_Insets"	"1"
+										"TextInsetX"	"0"
 										"SubImage"
 										{
 											"ControlName"	"ImagePanel"

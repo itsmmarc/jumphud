@@ -1,8 +1,2 @@
-"speedo_base.res"
-{
-    "skeys_container"
-    {
-        "xpos"          "5"
-        "ypos"          "5"
-    }
-}
+#base "../../../../../../cfg/jumphud/jh_uw_left.txt"    // Move HUD Inward (jh_ultrawide_on)
+#base "skeys_position_topleft_base.res"

@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU: Pop_demoman3, from mainmenu_settings.res (jumphud-svelte 11a5a36), made by
+// HUD SETTINGS MENU: Pop_demoman3, from mainmenu_settings.res (jumphud-svelte 1e0658c), made by
 // tools/build_settings_menu.py. #base'd by a logged file (jh_m_view or jh_m_pop) while it shows.
 "speedos_demoman_demoman3.res"
 {

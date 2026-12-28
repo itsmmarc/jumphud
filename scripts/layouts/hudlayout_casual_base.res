@@ -1,5 +1,9 @@
 "Scripts/layouts/HudLayout_jump.res"
 {   
+    "TempusSpeedoBG"
+    {
+        "visible"									"0"
+    }
     "TempusSidePanelBG"
     {
         "Visible"									"0"

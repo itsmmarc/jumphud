@@ -1157,6 +1157,272 @@
                 "additive"          "1"
             }
         }
+        "Preview_DamageNone_5"
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "5"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_DamageNone_7"
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "7"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_DamageNone_9"
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "9"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_DamageNone_10"
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "10"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_DamageNone_12"
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "12"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_DamageNone_14"
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "14"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_DamageNone_16"
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "16"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_DamageOutline_5"
+        {
+            "1"
+            {
+                "outline" "1"
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "5"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_DamageOutline_7"
+        {
+            "1"
+            {
+                "outline" "1"
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "7"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_DamageOutline_9"
+        {
+            "1"
+            {
+                "outline" "1"
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "9"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_DamageOutline_10"
+        {
+            "1"
+            {
+                "outline" "1"
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "10"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_DamageOutline_12"
+        {
+            "1"
+            {
+                "outline" "1"
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "12"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_DamageOutline_14"
+        {
+            "1"
+            {
+                "outline" "1"
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "14"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_DamageOutline_16"
+        {
+            "1"
+            {
+                "outline" "1"
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "16"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_DamageShadow_5"
+        {
+            "1"
+            {
+                "dropshadow" "1"
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "5"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_DamageShadow_7"
+        {
+            "1"
+            {
+                "dropshadow" "1"
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "7"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_DamageShadow_9"
+        {
+            "1"
+            {
+                "dropshadow" "1"
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "9"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_DamageShadow_10"
+        {
+            "1"
+            {
+                "dropshadow" "1"
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "10"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_DamageShadow_12"
+        {
+            "1"
+            {
+                "dropshadow" "1"
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "12"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_DamageShadow_14"
+        {
+            "1"
+            {
+                "dropshadow" "1"
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "14"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Preview_DamageShadow_16"
+        {
+            "1"
+            {
+                "dropshadow" "1"
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "16"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
         // <<< HUD Settings preview fonts
     }
 }

@@ -1,0 +1,51 @@
+"Resource/UI/HudDamageAccount.res"
+{
+	"CDamageAccountPanel"
+	{
+		"fieldName"									"CDamageAccountPanel"
+        "xpos"  "0"
+        "ypos"  "-20"
+		"text_x"									"0"
+		"text_y"									"0"
+		"delta_item_end_y"							"0"
+		"PositiveColor"								"Heal_Numbers"
+		"NegativeColor"								"Health_Hurt"
+		"delta_lifetime"							"2"
+		"delta_item_font"							"DamageFont"
+		"delta_item_font_big"						"DamageFont"
+	}
+	"DamageAccountValue"
+	{
+		"ControlName"								"CExLabel"
+		"fieldName"									"DamageAccountValue"
+		"xpos"										"c-245"
+		"ypos"										"r155"
+		"zpos"										"2"
+		"wide"										"150"
+		"tall"										"25"
+		"visible"									"0"
+		"enabled"									"1"
+		"labelText"									"%metal%"
+		"textAlignment"								"center"
+		"fgcolor"									"Last_Damage_Done"
+		"font"										"m0refont24"
+	}
+	"DamageAccountValueShadow"
+	{
+		"ControlName"								"CExLabel"
+		"fieldName"									"DamageAccountValueShadow"
+		"xpos"										"-1"
+		"ypos"										"0"
+		"zpos"										"1"
+		"wide"										"151"
+		"tall"										"26"
+		"visible"									"0"
+		"enabled"									"1"
+		"labelText"									"%metal%"
+		"textAlignment"								"center"
+		"fgcolor"									"Main_Shadow_Transparent"
+		"font"										"m0refont24_Shadow"
+
+		"pin_to_sibling"							"DamageAccountValue"
+	}
+}

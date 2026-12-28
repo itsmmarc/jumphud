@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU: List_speedos_bars, from mainmenu_settings.res (jumphud-svelte 11a5a36), made by
+// HUD SETTINGS MENU: List_speedos_bars, from mainmenu_settings.res (jumphud-svelte 1e0658c), made by
 // tools/build_settings_menu.py. #base'd by a logged file (jh_m_view or jh_m_pop) while it shows.
 "speedos_bars.res"
 {
@@ -457,12 +457,12 @@
 								"border"	"Menu_Tag"
 							}
 						}
-						"Pop_Picker9"
+						"Pop_Picker11"
 						{
 							"ControlName"	"EditablePanel"
 							"Visible"	"0"
 						}
-						"Pop_Picker10"
+						"Pop_Picker12"
 						{
 							"ControlName"	"EditablePanel"
 							"Visible"	"0"
@@ -963,6 +963,8 @@
 													"border_armed"	"Button_Press"
 													"border_selected"	"Button_Press"
 													"ProportionalToParent"	"1"
+													"Use_Proportional_Insets"	"1"
+													"TextInsetX"	"0"
 													"SubImage"
 													{
 														"ControlName"	"ImagePanel"
@@ -1131,6 +1133,8 @@
 													"border_armed"	"Button_Press"
 													"border_selected"	"Button_Press"
 													"ProportionalToParent"	"1"
+													"Use_Proportional_Insets"	"1"
+													"TextInsetX"	"0"
 													"SubImage"
 													{
 														"ControlName"	"ImagePanel"
@@ -3012,6 +3016,8 @@
 													"border_armed"	"Button_Press"
 													"border_selected"	"Button_Press"
 													"ProportionalToParent"	"1"
+													"Use_Proportional_Insets"	"1"
+													"TextInsetX"	"0"
 													"SubImage"
 													{
 														"ControlName"	"ImagePanel"
@@ -3178,6 +3184,8 @@
 													"border_armed"	"Button_Press"
 													"border_selected"	"Button_Press"
 													"ProportionalToParent"	"1"
+													"Use_Proportional_Insets"	"1"
+													"TextInsetX"	"0"
 													"SubImage"
 													{
 														"ControlName"	"ImagePanel"
@@ -3346,6 +3354,8 @@
 													"border_armed"	"Button_Press"
 													"border_selected"	"Button_Press"
 													"ProportionalToParent"	"1"
+													"Use_Proportional_Insets"	"1"
+													"TextInsetX"	"0"
 													"SubImage"
 													{
 														"ControlName"	"ImagePanel"
@@ -3901,7 +3911,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_barhorizontalmode_b; jh_m_open_barhorizontalmode; jh_m_c9s_dyna; exec jumphud/jh_m_barhorizontalmode_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_barhorizontalmode_b; jh_m_open_barhorizontalmode; jh_m_c11s_dyna; exec jumphud/jh_m_barhorizontalmode_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -3947,7 +3957,7 @@
 										"Visible"	"0"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_barhorizontalmode_b; jh_m_opens_barhorizontalmode; jh_m_c9s_dyna; exec jumphud/jh_m_barhorizontalmode_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_barhorizontalmode_b; jh_m_opens_barhorizontalmode; jh_m_c11s_dyna; exec jumphud/jh_m_barhorizontalmode_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -4149,7 +4159,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_barverticalmode_b; jh_m_open_barverticalmode; jh_m_c9s_dyna; exec jumphud/jh_m_barverticalmode_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_barverticalmode_b; jh_m_open_barverticalmode; jh_m_c11s_dyna; exec jumphud/jh_m_barverticalmode_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -4195,7 +4205,7 @@
 										"Visible"	"0"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_barverticalmode_b; jh_m_opens_barverticalmode; jh_m_c9s_dyna; exec jumphud/jh_m_barverticalmode_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_barverticalmode_b; jh_m_opens_barverticalmode; jh_m_c11s_dyna; exec jumphud/jh_m_barverticalmode_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -4374,7 +4384,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_barmain_b; jh_m_open_barmain; jh_m_c10s_grey; exec jumphud/jh_m_barmain_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_barmain_b; jh_m_open_barmain; jh_m_c12s_grey; exec jumphud/jh_m_barmain_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -4420,7 +4430,7 @@
 										"Visible"	"0"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_barmain_b; jh_m_opens_barmain; jh_m_c10s_grey; exec jumphud/jh_m_barmain_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_barmain_b; jh_m_opens_barmain; jh_m_c12s_grey; exec jumphud/jh_m_barmain_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -4585,7 +4595,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_barclose_b; jh_m_open_barclose; jh_m_c10s_blue; exec jumphud/jh_m_barclose_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_barclose_b; jh_m_open_barclose; jh_m_c12s_blue; exec jumphud/jh_m_barclose_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -4631,7 +4641,7 @@
 										"Visible"	"0"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_barclose_b; jh_m_opens_barclose; jh_m_c10s_blue; exec jumphud/jh_m_barclose_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_barclose_b; jh_m_opens_barclose; jh_m_c12s_blue; exec jumphud/jh_m_barclose_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -4796,7 +4806,7 @@
 										"Tall"	"22"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_bargood_b; jh_m_open_bargood; jh_m_c10s_gree; exec jumphud/jh_m_bargood_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_bargood_b; jh_m_open_bargood; jh_m_c12s_gree; exec jumphud/jh_m_bargood_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"
@@ -4842,7 +4852,7 @@
 										"Visible"	"0"
 										"Font"	"Menu_Option"
 										"LabelText"	""
-										"Command"	"engine jh_m_bargood_b; jh_m_opens_bargood; jh_m_c10s_gree; exec jumphud/jh_m_bargood_o.txt; hud_reloadscheme; jh_m_anim"
+										"Command"	"engine jh_m_bargood_b; jh_m_opens_bargood; jh_m_c12s_gree; exec jumphud/jh_m_bargood_o.txt; hud_reloadscheme; jh_m_anim"
 										"ActionSignalLevel"	"8"
 										"Sound_Depressed"	""
 										"PaintBackground"	"1"

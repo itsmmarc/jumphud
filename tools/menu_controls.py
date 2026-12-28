@@ -7,7 +7,7 @@
 # button's hover image would cover its own text), then the On layer (selected look), which takes the mouse so a selected
 # key doesn't light up, then edges and rounded-corner masks.
 from menu_kit import (settings_block, selected_button, C_HOVER_TEXT, FORCE_HOVER, B_BAR, B_BAR_SHADE, B_RAISED, B_BUTTON_DOWN, B_EDGE, B_EDGES, B_LIT_RAISED,
-                      B_LINE_TOP, B_LINE_BOTTOM, B_PANELS_SHADOW, B_POPOVER_SHADOW, B_SUNKEN, B_SWATCH, B_SWATCH_OPEN,
+                      B_LINE_TOP, B_LINE_BOTTOM, B_PANELS_SHADOW, B_POPOVER_SHADOW, B_SUNKEN, B_SUNKEN_TOP, B_SWATCH, B_SWATCH_OPEN,
                       B_SWATCH_SMALL, B_TILE, B_TILE_ON, C_CHECK_OFF, C_POPOVER_DIM, C_CONTROL, C_DANGER, C_EDGE, C_LABEL, C_LAMP,
                       C_LIT_TEXT, C_MENU, C_POPOVER, C_SECTION, C_SELECTED, C_TEXT, CHECK,
                       COLOR_BAR_H, COLOR_SWATCH_H, COLOR_TILE_W, COLORS, DROPDOWN_W, GLYPH_CELL, IMG, ITEM, LABEL_X,
@@ -372,32 +372,36 @@ def stepper(name, text, w, y, value, steps, note=None):
     return row, NOTE_ROW, digits
 
 
-OPACITY_W, THUMB_W, THUMB_PAD = 140, 8, 2     # OpacitySlider.svelte; the thumb's image has THUMB_PAD round it for its shadow
+STEPS_W, THUMB_W, THUMB_PAD = 140, 8, 2     # StepSlider.svelte; the thumb's image has THUMB_PAD round it for its shadow
 
 
-def opacity_slider(menu, name, text, w, y, options, default, captions):
-    """A slider with a step per option (OpacitySlider.svelte): a see-through button each, which logs where the thumb goes.
-    captions: the texts under its first and last steps."""
+def step_slider(menu, name, text, w, y, options, default, captions, show_value=False):
+    """A slider with a step per option (StepSlider.svelte): a see-through button each, which logs where the thumb goes.
+    captions: the texts under its first and last steps. show_value: the picked option between them."""
     log = LogFile(menu.alias(name))
     row = box(name, 0, y, w, NOTE_ROW, 1)
-    ctl = box("Control", w - RIGHT - OPACITY_W, (NOTE_ROW - 34) // 2, OPACITY_W, 34, 2)
+    ctl = box("Control", w - RIGHT - STEPS_W, (NOTE_ROW - 34) // 2, STEPS_W, 34, 2)
     n = len(options)
     # each step's 1-unit mark. The thumb is centred on its middle, half a unit in, which is drawn into the thumb's image
-    centers = [round(THUMB_W / 2 + (OPACITY_W - THUMB_W - 1) / (n - 1) * i) for i in range(n)]
-    edges = [0] + [(a + b) // 2 for a, b in zip(centers, centers[1:])] + [OPACITY_W]
+    centers = [round(THUMB_W / 2 + (STEPS_W - THUMB_W - 1) / (n - 1) * i) for i in range(n)]
+    edges = [0] + [(a + b) // 2 for a, b in zip(centers, centers[1:])] + [STEPS_W]
     # the track's image is a unit taller, for the light line under it
-    ctl.add(image("Track", 0, 6, OPACITY_W, 5, 1, IMG + "step_track"))
+    ctl.add(image("Track", 0, 6, STEPS_W, 5, 1, IMG + "step_track"))
     thumb = image("Thumb", centers[options.index(default)] - THUMB_W // 2 - THUMB_PAD, -1, THUMB_W + 2 * THUMB_PAD + 1, 21, 12,
                   IMG + "step_thumb")
+    value = label("Value", 40, 21, STEPS_W - 80, 12, 3, default, "Menu_Option", C_TEXT, "center")
+    if show_value:
+        ctl.add(value)
     for i, (option, cx) in enumerate(zip(options, centers)):
         x0, x1 = edges[i], edges[i + 1]
         alias = log.value(menu.alias(name, f"o{i}"),
-                          [] if option == default else [(thumb, "XPos", cx - THUMB_W // 2 - THUMB_PAD)])
+                          [] if option == default else [(thumb, "XPos", cx - THUMB_W // 2 - THUMB_PAD)]
+                          + ([(value, "LabelText", option)] if show_value else []))
         ctl.add(fill(f"Mark{i}", cx, 14, 1, 5, 2, C_LABEL),
                 click(f"Click{i}", x0, 0, x1 - x0, 34, 10, menu.act(name, option, alias),
                       hover_image("step", (x1 - x0, 34, cx - x0, 14, 5)), pressed=False))
     ctl.add(thumb, label("Low", 0, 21, 40, 12, 3, captions[0], "Menu_Note", C_LABEL),
-            label("High", OPACITY_W - 40, 21, 40, 12, 3, captions[1], "Menu_Note", C_LABEL, "east"))
+            label("High", STEPS_W - 40, 21, 40, 12, 3, captions[1], "Menu_Note", C_LABEL, "east"))
     row.add(_label(text, w, h=NOTE_ROW, z=1), ctl)
     return row, NOTE_ROW
 
@@ -669,7 +673,7 @@ def glyphs(menu, name, text, w, y, options, default, font="Crosshair_Size_18", c
         b.add(key(f"Cell{i}", cx, cy, GLYPH_CELL, GLYPH_CELL, 1, g, f"{acts[i]}; {rp['pick'][i]}" if rp else acts[i],
                   font=font, kind="glyph"))
     # one selected() button pinned to the chosen cell: clicking it picks that glyph again (or closes the picker)
-    sel = selected_button("Selected", 0, 0, GLYPH_CELL, GLYPH_CELL, 5, default, font, "bottom",
+    sel = selected_button("Selected", 0, 0, GLYPH_CELL, GLYPH_CELL, 5, default, font, "bottom", shadow=B_SUNKEN_TOP,
                    command=rp["again"] if rp else f"{menu.popup.name}_clear", Pin_To_Sibling=f"Cell{d}", Pin_Corner_To_Sibling="PIN_TOPLEFT",
                    Pin_To_Sibling_Corner="PIN_TOPLEFT")
     sel_glyph = sel.text

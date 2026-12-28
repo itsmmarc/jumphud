@@ -88,10 +88,13 @@ On Linux, install the fonts in `resource/scheme/fonts/` first.
 | Closed Captions            | On, off (TF2 setting)                        |         |
 | Show Player Model          | On, off (TF2 setting)                        |         |
 | Display > Resolution       | 2160p, 1440p, 1200p, 1080p, 1024p, 900p, 768p, 720p, 664p, 600p (**Restart**) | 1080p |
+| Display > Move HUD Inward  | On, off                                      | Off     |
 
 Team Status only shows in Casual Mode by default.
 
 **Resolution** doesn't change your game resolution. Pick your screen's height: the HUD uses it to line up the window borders and the inventory background. If yours isn't listed, pick the closest one, for example 1440p for 3440x1440. The HUD asks for it the first time you start it.
+
+**Move HUD Inward** is for ultrawide (21:9 and wider) screens. It moves the items at the sides of the screen, such as the chat, kill feed and input display, to where they'd be on a 16:9 screen. The main menu, scoreboard and other windows don't change.
 
 ## Jump
 
@@ -106,9 +109,12 @@ Team Status only shows in Casual Mode by default.
 | Input Display > Color               | Standard colors                                                 | White        |
 | Tempus Panels > Position            | Top left, top right, middle left, middle right, bottom left, bottom right | Middle right |
 | Tempus Panels > Background          | On, off (**Restart**)                                           | Off          |
+| Hold Reset > Hold Time              | 0.2 to 1.0 seconds, in steps of 0.1                             | 0.6          |
 | Hotbar > Use Large Saveloc Hotbar   | On, off                                                         | Off          |
 
 To show or hide the ammo, input display and health value, use the hotbar on the [pause menu](#pause-menu). Ammo Style is kept while the ammo is hidden.
+
+**Hold Time** is how long to hold the `+jh_holdreset` bind before it restarts you. Letting go earlier cancels it.
 
 The input display only works with the HUD's binds (see [Binds](#binds)). The Tempus speedo's options are in [Tempus Speedo](#tempus-speedo).
 
@@ -163,6 +169,24 @@ The sticky arm timer uses the arm time of the stock Stickybomb Launcher and the 
 | Scoreboard > Style             | Simple, Detailed        | Simple  |
 | Scoreboard > Allow Mouse Input | On, off (TF2 setting)   |         |
 | Scoreboard > Show Ping As Text | On, off (TF2 setting)   |         |
+
+### Damage Numbers
+
+The numbers TF2 shows when you deal damage or heal someone.
+
+| Option               | Choices                                   | Default |
+| -------------------- | ----------------------------------------- | ------- |
+| Show Damage Numbers  | On, off (TF2 setting)                     |         |
+| Show Healing Numbers | On, off (TF2 setting)                     |         |
+| Combine Hits         | On, off (TF2 setting). Adds hits in quick succession into one number |  |
+| Size                 | 12 to 36, in steps of 4 (**Restart**)     | 20      |
+| Edge                 | None, Outline, Shadow (**Restart**)       | Shadow  |
+| Damage Color         | Default, standard colors (TF2 setting)    |         |
+| Healing Color        | Default, standard colors                  | Default |
+
+Size and Edge apply to healing numbers too. These options also apply in Jump Mode.
+
+The menu can't show a damage color you set outside it. For a color that isn't in the list, use the console commands `hud_combattext_red`, `hud_combattext_green` and `hud_combattext_blue` (0-255).
 
 # Speedos page
 
@@ -238,7 +262,7 @@ These change the Tempus plugin's own speedo, which you turn on with the Tempus s
 | Background > Rounded Corners        | On, off                                                         | On           |
 | Background > Opacity                | 20% to 100%, in five steps                                      | 78%          |
 
-Click the preview to move the speedo, or use the buttons for smaller steps. The background moves with it.
+Click the preview to move the speedo, or use the buttons for smaller steps. The background moves with it. The background is hidden in Casual Mode.
 
 **Default** doesn't set a color, so the speedo keeps the one from your own configs, or the plugin's red. The position isn't set either until you change it. After you pick a color, going back to Default doesn't change the speedo's color right away.
 
@@ -300,14 +324,14 @@ Don't edit `hspeedo_demo.vmt`, `none.vmt` or `conditionals.vmt` to change a rang
 | ------------------------- | --------------------------------------- | -------- |
 | Show Crosshair            | On, off                                 | Off      |
 | Style                     | 88 styles                               |          |
-| Size                      | Even sizes from 10 to 32                | 18       |
+| Size                      | Even sizes from 4 to 32                 | 18       |
 | Edge                      | None, Outline, Shadow (**Restart**)     | None     |
 | Color                     | Standard colors                         | White    |
 | Crosshair Flash > Show Flash | On, off. Flashes the crosshair when you hit someone | Off |
 | Crosshair Flash > Color   | Standard colors                         | Red      |
 | Hitmarker > Show Hitmarker | On, off                                | Off      |
 | Hitmarker > Style         | The same 88 styles as the crosshair     |          |
-| Hitmarker > Size          | Even sizes from 10 to 32                | 18       |
+| Hitmarker > Size          | Even sizes from 4 to 32                 | 18       |
 | Hitmarker > Color         | Standard colors                         | White    |
 
 The flash and the hitmarker can be on at the same time.
@@ -492,7 +516,7 @@ To reset one speedo section, use its **Reset** button.
 
 To reset everything else, click **Reset All** in HUD Settings, confirm, then restart the game. It resets every HUD option, but not:
 
-- TF2's own settings in the menu: Closed Captions, Show Player Model, the scoreboard's mouse input and ping, Show, Minimal and Flip Viewmodels, viewmodel FOV, the TF2 crosshair's style, size and color, and the Visibility cvars (apart from Draw Water Particles)
+- TF2's own settings in the menu: Closed Captions, Show Player Model, the scoreboard's mouse input and ping, the damage numbers' on/off, combining and damage color settings, Show, Minimal and Flip Viewmodels, viewmodel FOV, the TF2 crosshair's style, size and color, and the Visibility cvars (apart from Draw Water Particles)
 - Files you've edited
 
 To clear all your saved menu choices, close the game and delete `tf/cfg/jumphud/`. JumpHUD creates the folder again the next time you start the game. This doesn't reset normal TF2 settings or files you've edited inside the HUD folder. It can also fix problems after an update.
