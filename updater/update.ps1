@@ -1,0 +1,465 @@
+# JumpHUD installer and updater for Windows. Start it by double-clicking update.bat. update.sh does the same on Linux.
+#
+# What it does, asking before each step:
+#   1. finds Team Fortress 2
+#   2. compares your JumpHUD with the release you have, to find what you changed
+#   3. downloads the latest release
+#   4. merges your changes into it
+#   5. makes a backup
+#   6. moves your configs to tf/custom/#jumphud_config, where updates never touch them
+#   7. replaces the HUD
+#   8. fixes saved settings that use old file names
+#   9. adds a line to your class configs, so your JumpHUD class configs run
+#
+# Nothing in your Team Fortress 2 folder changes before step 5. To go back to your last backup: update.bat -Undo
+
+param(
+    [switch]$Undo,          # restore the last backup
+    [string]$Tf,            # the "Team Fortress 2\tf" folder, if it can't be found
+    [string]$Zip,           # install this JumpHUD zip instead of downloading the latest
+    [string]$OldZip,        # the zip of the version you have, instead of downloading it
+    [string]$StartedFrom    # set by update.bat
+)
+$ErrorActionPreference = "Stop"
+$ProgressPreference = "SilentlyContinue"    # downloads are much slower with the progress bar
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+
+$Repo = "https://api.github.com/repos/itsmmarc/jumphud/releases"
+$Classes = [ordered]@{ scout = "scout"; soldier = "soldier"; pyro = "pyro"; demoman = "demo"; heavyweapons = "heavy"
+                       engineer = "engineer"; medic = "medic"; sniper = "sniper"; spy = "spy" }     # file name = name in jh_<name>_config
+$TextFiles = ".cfg", ".res", ".txt", ".vmt", ".vdf", ".rc", ".lst", ".md"
+$Work = Join-Path $env:LOCALAPPDATA "jumphud_updater_files"    # downloads go here, not in the temp folder, as cleaners delete files with old dates from it
+$Latin1 = [Text.Encoding]::GetEncoding(28591)           # reads and writes every character unchanged
+
+
+# ---- Helpers ---------------------------------------------------------------------------------------------------------
+
+function Title($text) { Write-Host "`n== $text" -ForegroundColor Cyan }
+function Ask($question) {
+    while ($true) {
+        $answer = Read-Host "$question [y/n]"
+        if ($null -eq $answer) { throw "No answer." }
+        if ($answer -match '^\s*(y|yes)\s*$') { return $true }
+        if ($answer -match '^\s*(n|no)\s*$') { return $false }
+    }
+}
+class StopUpdate : Exception { StopUpdate([string]$m) : base($m) {} }
+function Stop-Here($why) { throw [StopUpdate]::new($why) }
+
+function Read-Text($path) { [IO.File]::ReadAllText($path, $Latin1) }
+function Write-Text($path, $text) {
+    New-Item -ItemType Directory -Force (Split-Path $path) | Out-Null
+    [IO.File]::WriteAllText($path, $text, $Latin1)
+}
+function Copy-To($from, $to) {
+    New-Item -ItemType Directory -Force (Split-Path $to) | Out-Null
+    Copy-Item -LiteralPath $from -Destination $to -Recurse -Force
+}
+function Is-Text($path) { $TextFiles -contains [IO.Path]::GetExtension($path).ToLower() }
+function Same-File($a, $b) {
+    if (Is-Text $a) { return (Read-Text $a).Replace("`r", "") -ceq (Read-Text $b).Replace("`r", "") }
+    if ((Get-Item -LiteralPath $a).Length -ne (Get-Item -LiteralPath $b).Length) { return $false }
+    return (Get-FileHash -LiteralPath $a).Hash -eq (Get-FileHash -LiteralPath $b).Hash
+}
+# Every file in a folder, as paths inside it: cfg/valve.rc
+function List-Files($folder) {
+    if (Test-Path -LiteralPath $folder) {
+        $start = (Get-Item -LiteralPath $folder).FullName.TrimEnd("\").Length + 1
+        Get-ChildItem -LiteralPath $folder -Recurse -File -Force | ForEach-Object { $_.FullName.Substring($start).Replace("\", "/") }
+    }
+}
+function Show-List($items) {
+    $items | Select-Object -First 20 | ForEach-Object { Write-Host "    $_" }
+    if ($items.Count -gt 20) { Write-Host "    ... and $($items.Count - 20) more" }
+}
+function Download($url, $to) {
+    Write-Host "  Downloading $url"
+    Invoke-WebRequest $url -OutFile $to -UseBasicParsing
+}
+# Unzips a release and returns the jumphud folder in it
+function Unzip($zipFile, $name) {
+    $folder = Join-Path $Work $name
+    [IO.Compression.ZipFile]::ExtractToDirectory((Resolve-Path -LiteralPath $zipFile).Path, $folder)
+    $info = Get-ChildItem -LiteralPath $folder -Recurse -Filter info.vdf | Select-Object -First 1
+    if (-not $info) { Stop-Here "$zipFile isn't a JumpHUD zip." }
+    return $info.DirectoryName
+}
+function Get-Release($path) {
+    $release = Invoke-RestMethod "$Repo/$path" -UseBasicParsing
+    $asset = $release.assets | Where-Object { $_.name -match '^jumphud-v.*\.zip$' } | Select-Object -First 1
+    $url = if ($asset) { $asset.browser_download_url } else { "https://github.com/itsmmarc/jumphud/archive/refs/tags/$($release.tag_name).zip" }     # the first release has no zip of its own
+    return @{ Tag = $release.tag_name; Url = $url }
+}
+# The version is in a file that has had four names, and in the main menu's Version button before v3.0.0: 2.5.0-Pre-Release-3
+function Read-Version($hud) {
+    foreach ($file in "cfg/jh/core/version.cfg", "cfg/jh_versioninfo.cfg", "cfg/jumphud_versioninfo.cfg", "cfg/jumphudversioninfo.cfg", "resource/gamemenu.res") {
+        if ((Test-Path -LiteralPath "$hud/$file") -and (Read-Text "$hud/$file") -match '(?i)(?:Release-v|"label"\s+"jumphud v?)(\d[\d.]*(?:[ -]+Pre-Release(?: \d+)?)?)') {
+            return $Matches[1] -replace '[ -]+', '-'
+        }
+    }
+}
+# The HUD's folder in tf/custom. Early releases unzipped to a folder like jumphud-v2.1.2
+function Find-HudFolder {
+    if (Test-Path -LiteralPath "$Tf/custom/jumphud") { return "jumphud" }
+    foreach ($folder in Get-CustomFolders) { if ($folder -match '^jumphud' -and (Read-Version "$Tf/custom/$folder")) { return $folder } }
+    return "jumphud"
+}
+
+
+# ---- Backup and undo -------------------------------------------------------------------------------------------------
+# A backup is a folder with the files as they were, and items.txt, which lists what the update touched:
+#   old custom/jumphud      it was there before, so undo puts it back
+#   new cfg/scout.cfg       it wasn't there before, so undo removes it
+
+function Backup-Item($path) {
+    $exists = Test-Path -LiteralPath "$Tf/$path"
+    if ($exists) { Copy-To "$Tf/$path" "$Backup/$path" }
+    Add-Content -LiteralPath "$Backup/items.txt" "$(if ($exists) { 'old' } else { 'new' }) $path"
+}
+function Restore-Backup($from) {
+    $undone = "$from/before_undo"       # what undo replaces is kept too
+    foreach ($line in Get-Content -LiteralPath "$from/items.txt") {
+        $kind, $path = $line -split " ", 2
+        if (Test-Path -LiteralPath "$Tf/$path") {
+            New-Item -ItemType Directory -Force (Split-Path "$undone/$path") | Out-Null
+            Move-Item -LiteralPath "$Tf/$path" -Destination "$undone/$path" -Force
+        }
+        if ($kind -eq "old") { Copy-To "$from/$path" "$Tf/$path" }
+    }
+    Rename-Item -LiteralPath "$from/items.txt" "items_undone.txt"
+}
+
+
+# ---- Steps -----------------------------------------------------------------------------------------------------------
+
+function Find-Tf {
+    $found = @()
+    if ($StartedFrom) { $found += Join-Path $StartedFrom "..\..\.." }      # this updater is inside tf/custom/jumphud/updater
+    $steam = (Get-ItemProperty "HKCU:\Software\Valve\Steam" -ErrorAction SilentlyContinue).SteamPath
+    if ($steam) {
+        $libraries = @($steam)
+        $list = "$steam/steamapps/libraryfolders.vdf"
+        if (Test-Path -LiteralPath $list) {
+            $libraries += [regex]::Matches((Get-Content -LiteralPath $list -Raw -Encoding UTF8), '"path"\s+"([^"]+)"') | ForEach-Object { $_.Groups[1].Value.Replace("\\", "\") }
+        }
+        $found += $libraries | ForEach-Object { "$_/steamapps/common/Team Fortress 2/tf" }
+    }
+    foreach ($folder in $found) {
+        if (Test-Path -LiteralPath "$folder/gameinfo.txt") {
+            $folder = (Resolve-Path -LiteralPath $folder).Path
+            if (Ask "Found Team Fortress 2 at $folder. Is this right?") { return $folder }
+            break
+        }
+    }
+    while ($true) {
+        $folder = (Read-Host "Paste the path of your 'Team Fortress 2\tf' folder").Trim('" ')
+        if (Test-Path -LiteralPath "$folder/gameinfo.txt") { return (Resolve-Path -LiteralPath $folder).Path }
+        if (Test-Path -LiteralPath "$folder/tf/gameinfo.txt") { return (Resolve-Path -LiteralPath "$folder/tf").Path }
+        Write-Host "  Team Fortress 2 isn't there."
+    }
+}
+
+function Wait-ForGameToClose {
+    $game = Split-Path $Tf
+    while (Get-Process tf_win64, tf, hl2 -ErrorAction SilentlyContinue | Where-Object { -not $_.Path -or $_.Path.StartsWith($game, "OrdinalIgnoreCase") }) {
+        Read-Host "Team Fortress 2 is running. Close it, then press Enter" | Out-Null
+    }
+}
+
+# Unzips the release the player has. Some releases show another one's version number: then the closest one is used
+function Get-OldRelease($version) {
+    if ($OldZip) { return Unzip $OldZip "old" }
+    $tags = switch ($version) {
+        "3.0.2" { "v3.0.2-fix", "v3.0.2" }
+        "2.5.1" { "v2.5.1", "v2.5.2-Pre-Release" }
+        "2.0.1" { "v2.0.0" }
+        "1.0"   { "v1.0.0" }
+        default { "v$version" }
+    }
+    $best = $null; $fewest = [int]::MaxValue
+    foreach ($tag in $tags) {
+        try {
+            Download (Get-Release "tags/$tag").Url "$Work/$tag.zip"
+            $folder = Unzip "$Work/$tag.zip" "old_$tag"
+        } catch { Write-Host "  Couldn't get ${tag}: $($_.Exception.Message)"; continue }
+        $different = @(Find-Edited $folder).Count
+        if ($different -lt $fewest) { $best = $folder; $fewest = $different }
+    }
+    return $best
+}
+
+# Player configs are handled apart from the HUD's files
+function Is-PlayerConfig($file) { $file -match '^cfg/(#user/|USER_(jump|casual)config\.cfg|speedocolour\.cfg|#(jump|casual)config\.cfg|#(jump|casual)_class_config/|#tempus_speedo_config\.cfg|#thirdperson_camera\.cfg)' }
+function Find-Edited($old) {
+    List-Files $old | Where-Object { -not (Is-PlayerConfig $_) -and (Test-Path -LiteralPath "$Hud/$_") -and -not (Same-File "$old/$_" "$Hud/$_") }
+}
+function Find-Added($old) {
+    List-Files $Hud | Where-Object { -not (Is-PlayerConfig $_) -and $_ -notmatch '\.cache$|^\.git|^tools/' -and -not (Test-Path -LiteralPath "$old/$_") }
+}
+
+function Find-Git {
+    $git = Get-Command git -ErrorAction SilentlyContinue
+    if ($git) { return $git.Source }
+    foreach ($path in "$env:ProgramFiles\Git\cmd\git.exe", "$env:LOCALAPPDATA\Programs\Git\cmd\git.exe") { if (Test-Path $path) { return $path } }
+}
+function Get-Git {
+    $git = Find-Git
+    if ($git) { return $git }
+    Write-Host "Merging needs Git, a free tool that combines two versions of a file. It isn't installed."
+    if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
+        Write-Host "  To use it, install it from https://git-scm.com/downloads."
+        Read-Host "Press Enter once it's installed, or to go on without it" | Out-Null
+    } elseif (Ask "Install Git?") {
+        winget install --id Git.Git -e --source winget | Out-Host
+    }
+    return Find-Git
+}
+
+# Puts the player's edits into the new release. What can't be merged is added to $Redo, and the new release's file is used
+function Merge-Edits($edited, $old, $new) {
+    $git = $null; $asked = $false
+    foreach ($file in $edited) {
+        if (-not (Test-Path -LiteralPath "$new/$file")) { $Redo.Add("$file (this version doesn't have this file)"); continue }
+        if (Same-File "$Hud/$file" "$new/$file") { continue }
+        if (Same-File "$old/$file" "$new/$file") {      # the update didn't change it, so the player's file is fine as it is
+            Copy-Item -LiteralPath "$Hud/$file" "$new/$file" -Force; Write-Host "  Kept    $file"; continue
+        }
+        if (-not (Is-Text $file)) { $Redo.Add("$file (can't be merged)"); continue }
+        if (-not $asked) { $git = Get-Git; $asked = $true }
+        if (-not $git) { $Redo.Add("$file (not merged, as Git isn't installed)"); continue }
+        $parts = @{ yours = "$Hud/$file"; old = "$old/$file"; new = "$new/$file" }
+        foreach ($name in $parts.Keys) { Write-Text "$Work/merge/$name" (Read-Text $parts[$name]).Replace("`r", "") }
+        & $git merge-file "$Work/merge/yours" "$Work/merge/old" "$Work/merge/new" 2>$null | Out-Null
+        if ($LASTEXITCODE -eq 0) {
+            Write-Text "$new/$file" (Read-Text "$Work/merge/yours").Replace("`n", "`r`n"); Write-Host "  Merged  $file"
+        } else { $Redo.Add("$file (you and the update changed the same lines)") }
+    }
+}
+
+# The folders and mods in tf/custom, in the order the game reads them: the first one with a file wins
+function Get-CustomFolders {
+    $names = [string[]]@(Get-ChildItem -LiteralPath "$Tf/custom" | Where-Object { $_.PSIsContainer -or $_.Extension -eq ".vpk" } | ForEach-Object Name)
+    [Array]::Sort($names, [StringComparer]::OrdinalIgnoreCase)
+    return $names
+}
+
+# What each #user file was called before v3.1.0, and before v2.5.0
+function Old-Names($file) {
+    switch -Regex ($file) {
+        '^(jump|casual)\.cfg$'       { return "#$($Matches[1])config.cfg", "USER_$($Matches[1])config.cfg" }
+        '^(jump|casual)/(.+)$'       { return "#$($Matches[1])_class_config/$($Matches[2])" }
+        '^tempus_speedo\.cfg$'       { return "#tempus_speedo_config.cfg", "speedocolour.cfg" }
+        '^thirdperson_camera\.cfg$'  { return "#thirdperson_camera.cfg" }
+    }
+}
+# Takes the HUD's own lines out of a config from before v3.1.0. The HUD runs them itself now
+function Remove-HudLines($text, $file) {
+    $hudLines = '^echo "executing (#|USER_)', '^exec (jh|jumphud)_skeys_', '^exec jumphud/jh_mirrorkeys', '^alias "?jh_\w+_config"?\s+"?exec #',
+                '^jh_tempusspeedo_(apply|spawn)\b'
+    if ($file -eq "jump.cfg") { $hudLines += '^tf_use_match_hud 0\s*$' }
+    if ($file -eq "casual.cfg") { $hudLines += '^tf_use_match_hud 1\s*$' }
+    if ($file -eq "jump/soldier.cfg") { $hudLines += '^jh_rockettimer_on\s*$', '^jh_stickytimer_off\s*$' }
+    if ($file -eq "jump/demoman.cfg") { $hudLines += '^jh_rockettimer_off\s*$', '^jh_stickytimer_on\s*$' }
+    $text = $text.Replace("`r", "") -replace '(?m)^//=+\n//\s*CLASS SPECIFIC.*\n//=+\n', ''
+    $lines = $text.TrimEnd().Split("`n") | Where-Object { $line = $_.Trim(); -not ($hudLines | Where-Object { $line -match $_ }) }
+    return ($lines -join "`n").Trim() + "`n"
+}
+function Has-Commands($text) { [bool]($text.Split("`n") | Where-Object { $_.Trim() -and $_.Trim() -notmatch '^//' }) }
+# The settings that came with the Tempus speedo config before v3.1.0
+function Is-OldDefault($text, $file) {
+    if ($file -ne "tempus_speedo.cfg") { return $false }
+    return -not ($text.Split("`n") | Where-Object { $_.Trim() -and $_.Trim() -notmatch '^//|^sm_speedocustom 255 255 255;?\s*(//.*)?$|^sm_speedo_yoff 0\.55\s*(//.*)?$' })
+}
+
+# Finds the player's version of each config: file in #user = its text. Configs they never changed aren't in it
+function Find-PlayerConfigs($files, $old) {
+    $mine = [ordered]@{}
+    foreach ($file in $files) {
+        if (Test-Path -LiteralPath "$Hud/cfg/#user/$file") {
+            $same = $old -and (Test-Path -LiteralPath "$old/cfg/#user/$file") -and (Same-File "$old/cfg/#user/$file" "$Hud/cfg/#user/$file")
+            if (-not $same) { $mine[$file] = Read-Text "$Hud/cfg/#user/$file" }
+            continue
+        }
+        $path = foreach ($name in Old-Names $file) { foreach ($folder in Get-CustomFolders) { "$Tf/custom/$folder/cfg/$name" } }
+        $path = $path | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
+        if (-not $path) { continue }
+        $text = Remove-HudLines (Read-Text $path) $file
+        if ((Has-Commands $text) -and -not (Is-OldDefault $text $file)) { $mine[$file] = $text.Replace("`n", "`r`n") }
+    }
+    return $mine
+}
+
+function Fix-Saves {
+    $newNames = @{
+        "exec #jumpconfig" = "jh_jumpconfig"; "exec #casualconfig" = "jh_casualconfig"
+        "exec jh_mirrorworld_keys_jump.cfg" = "jh_mirrorkeys_load_jump"; "exec jh_mirrorworld_keys_casual.cfg" = "jh_mirrorkeys_load_casual"
+        "exec jh_shaders" = "jh_shader_load_on"; "exec jh_shaders_off" = "jh_shader_load_off"
+        "exec jh_transparentviewmodels" = "jh_trans_vmodels_load_on"; "exec jh_transparentviewmodels_off" = "jh_trans_vmodels_load_off"
+        "exec jh_mirrorworld.cfg" = "jh_mirrorworld_load_on"; "exec jh_mirrorworld_off.cfg" = "jh_mirrorworld_load_off"
+    }
+    $fixes = [ordered]@{}
+    foreach ($name in "jh_active_config", "jh_mirrorkeys_mode", "jh_shader_config", "jh_trans_vmodels_config", "jh_mirrorworld_config") {
+        $path = "$Tf/cfg/jumphud/$name.txt"
+        if (-not (Test-Path -LiteralPath $path)) { continue }
+        $saved = (Read-Text $path).Trim().Replace("exec jumphud_", "exec jh_").Replace("exec USER_", "exec #")      # the names before v2.5.0
+        if ($newNames.ContainsKey($saved)) { $fixes[$path] = $newNames[$saved] }
+    }
+    return $fixes
+}
+
+# The class config the game really runs, as a path inside tf: the first one in tf/custom, else the one in tf/cfg.
+# mastercomfig has its own, which run the player's from tf/cfg/overrides
+function Find-ClassConfig($class) {
+    foreach ($folder in Get-CustomFolders) {
+        if ($folder -match "mastercomfig") { return "cfg/overrides/$class.cfg" }
+        if (Test-Path -LiteralPath "$Tf/custom/$folder/cfg/$class.cfg") { return "custom/$folder/cfg/$class.cfg" }
+    }
+    return "cfg/$class.cfg"
+}
+
+
+# ---- The update ------------------------------------------------------------------------------------------------------
+
+function Update-Hud {
+    $hudFolder = Find-HudFolder
+    $script:Hud = "$Tf/custom/$hudFolder"
+    $installed = Test-Path -LiteralPath $Hud
+    if (Test-Path -LiteralPath "$Hud/.git") { Stop-Here "Your $hudFolder folder is a Git checkout. Update it with git pull instead." }
+    $script:Redo = New-Object System.Collections.Generic.List[string]
+
+    Title "Checking for the latest version"
+    $latest = if ($Zip) { @{ Tag = "v" + (Read-Version (Unzip $Zip "new")) } } else { Get-Release "latest" }
+    $version = if ($installed) { Read-Version $Hud }
+    if (-not $installed) { Write-Host "JumpHUD isn't installed. The latest version is $($latest.Tag)." }
+    elseif ($version) { Write-Host "You have v$version. The latest version is $($latest.Tag)." }
+    else { Write-Host "Couldn't find the version of the JumpHUD you have. The latest version is $($latest.Tag)." }
+
+    if (-not (Ask "Download $($latest.Tag)$(if ($version) { ', and the version you have to see what you changed' })?")) { Stop-Here "Nothing was changed." }
+    if (-not $Zip) { Download $latest.Url "$Work/new.zip"; Unzip "$Work/new.zip" "new" | Out-Null }
+    $new = (Get-ChildItem -LiteralPath "$Work/new" -Recurse -Filter info.vdf | Select-Object -First 1).DirectoryName
+    if (-not (Test-Path -LiteralPath "$new/cfg/#user")) { Stop-Here "$($latest.Tag) is too old for this updater, which needs v3.1.0 or later. Nothing was changed." }
+    $newFiles = @(List-Files $new)
+    $old = if ($version) { Get-OldRelease $version }
+
+    # what the player changed
+    $files = List-Files "$new/cfg/#user"
+    if (Test-Path -LiteralPath "$Hud/cfg/#user") { $files = @($files) + @(List-Files "$Hud/cfg/#user") | Select-Object -Unique }
+    $files = @($files | Where-Object { -not (Test-Path -LiteralPath "$Tf/custom/#jumphud_config/cfg/#user/$_") })     # already moved
+    $mine = Find-PlayerConfigs $files $old
+    $edited = @(); $added = @()
+    if ($installed) {
+        Title "What you changed"
+        if ($old) {
+            $edited = @(Find-Edited $old)
+            $added = @(Find-Added $old | Where-Object { -not (Test-Path -LiteralPath "$new/$_") })
+        } else { Write-Host "This updater can't tell which HUD files you changed. Your whole old HUD will be in the backup." }
+        Write-Host "Your configs, which will be kept: $($mine.Count)"; Show-List @($mine.Keys)
+        if ($old) {
+            Write-Host "Other HUD files you edited: $($edited.Count)"; Show-List $edited
+            Write-Host "Files you added to the HUD: $($added.Count)"; Show-List $added
+        }
+        if (-not (Ask "Continue?")) { Stop-Here "Nothing was changed." }
+
+        if ($edited) {
+            if (Ask "Put your edits to the $($edited.Count) HUD files into the new version?") { Merge-Edits $edited $old $new }
+            else { $edited | ForEach-Object { $Redo.Add("$_ (you chose not to keep it)") } }
+        }
+        if ($added) {
+            Write-Host "If you've unzipped updates over an old version, the files you added can be leftovers from it, which can break the HUD. Then answer n."
+            if (Ask "Copy the $($added.Count) files you added into the new version?") { foreach ($file in $added) { Copy-To "$Hud/$file" "$new/$file" } }
+        }
+    }
+
+    Title "Backup"
+    Wait-ForGameToClose
+    $script:Backup = "$Tf/jumphud_backups/$(Get-Date -Format 'yyyy-MM-dd_HH-mm-ss')"
+    $classConfigs = [ordered]@{}
+    foreach ($class in $Classes.Keys) {
+        $path = (Find-ClassConfig $class).Replace("custom/$hudFolder/", "custom/jumphud/")
+        $line = "jh_$($Classes[$class])_config"
+        if (-not (Test-Path -LiteralPath "$Tf/$path") -or (Read-Text "$Tf/$path") -notmatch "(?m)^[^/\r\n]*\b$line\b") { $classConfigs[$path] = $line }
+    }
+    if (-not (Ask "Back up your HUD, its saved settings and your class configs to $($Backup.Replace("/", "\"))?")) { Stop-Here "The updater doesn't go on without a backup. Nothing was changed." }
+    New-Item -ItemType Directory -Force $Backup | Out-Null
+    foreach ($path in @(@("custom/$hudFolder", "custom/jumphud") | Select-Object -Unique) + @("custom/#jumphud_config", "cfg/jumphud") + @($classConfigs.Keys | Where-Object { $_ -notlike "custom/jumphud/*" })) { Backup-Item $path }
+    $script:Changing = $true        # from here on, stopping puts the backup back
+
+    Title "Your configs"
+    Write-Host "The configs you can edit go in tf/custom/#jumphud_config/cfg/#user, apart from the HUD, so updates never touch them."
+    if (-not (Ask "$(if ($mine.Count) { "Move your $($mine.Count) edited configs there, and add" } else { 'Add' }) the default ones you don't have yet?")) { Stop-Here "The update would remove your configs from the HUD's folder, so it stopped." }
+    foreach ($file in $files) {
+        $to = "$Tf/custom/#jumphud_config/cfg/#user/$file"
+        if ($mine.Contains($file)) { Write-Text $to $mine[$file] } elseif (Test-Path -LiteralPath "$new/cfg/#user/$file") { Copy-To "$new/cfg/#user/$file" $to }
+    }
+    if ($newFiles | Where-Object { -not (Test-Path -LiteralPath "$new/$_") }) { Stop-Here "Some of the downloaded files are gone. Another program, like a cleaner or antivirus, may have deleted them." }
+    Remove-Item -LiteralPath "$new/cfg/#user" -Recurse -Force      # so there is only one copy
+
+    Title "The HUD"
+    if (-not (Ask "$(if ($installed) { 'Replace your HUD with' } else { 'Install' }) $($latest.Tag)?")) { Stop-Here "The HUD wasn't replaced." }
+    Wait-ForGameToClose
+    if ($installed) { Remove-Item -LiteralPath $Hud -Recurse -Force }
+    Copy-To $new "$Tf/custom/jumphud"
+
+    $fixes = Fix-Saves
+    if ($fixes.Count) {
+        Title "Saved settings"
+        if (Ask "$($fixes.Count) saved settings use file names that changed. Fix them?") { foreach ($path in $fixes.Keys) { Write-Text $path "$($fixes[$path])`r`n" } }
+        else { Write-Host "  Pick your mode, shader and viewmodel settings again in the HUD's menu." }
+    }
+
+    if ($classConfigs.Count) {
+        Title "Class configs"
+        Write-Host "For your JumpHUD class configs to run when you spawn, these files need one more line at the end:"
+        foreach ($path in $classConfigs.Keys) { Write-Host "    tf/$path$(if (-not (Test-Path -LiteralPath "$Tf/$path")) { ' (new file)' }):  $($classConfigs[$path])" }
+        if (Ask "Add these lines?") {
+            foreach ($path in $classConfigs.Keys) {
+                $text = if (Test-Path -LiteralPath "$Tf/$path") { Read-Text "$Tf/$path" } else { "" }
+                if ($text -and -not $text.EndsWith("`n")) { $text += "`r`n" }
+                Write-Text "$Tf/$path" "$text$($classConfigs[$path])`r`n"
+            }
+        }
+    }
+    $script:Changing = $false
+
+    Title "Done: JumpHUD $($latest.Tag) is installed"
+    if ($Redo.Count) {
+        Write-Host "These edits aren't in the new version. Your files are in the backup if you want to redo them:" -ForegroundColor Yellow
+        $Redo | ForEach-Object { Write-Host "    $_" }
+    }
+    Write-Host "Your configs:  $Tf\custom\#jumphud_config\cfg\#user"
+    Write-Host "Your backup:   $($Backup.Replace("/", "\"))"
+    Write-Host "To go back to it, run update.bat -Undo in the HUD's updater folder."
+}
+
+function Undo-Update {
+    $last = Get-ChildItem -LiteralPath "$Tf/jumphud_backups" -Directory -ErrorAction SilentlyContinue | Where-Object { Test-Path -LiteralPath "$($_.FullName)/items.txt" } | Sort-Object Name | Select-Object -Last 1
+    if (-not $last) { Stop-Here "There's no backup to go back to." }
+    Write-Host "The last backup is from $($last.Name). These go back to how they were then:"
+    Get-Content -LiteralPath "$($last.FullName)/items.txt" | ForEach-Object { Write-Host "    tf/$(($_ -split ' ', 2)[1])" }
+    if (-not (Ask "Go back to it? What you have now is kept in the backup's before_undo folder.")) { Stop-Here "Nothing was changed." }
+    Wait-ForGameToClose
+    Restore-Backup $last.FullName
+    Write-Host "Done."
+}
+
+$Changing = $false
+$exitCode = 0
+try {
+    Write-Host "JumpHUD updater" -ForegroundColor Cyan
+    if (Test-Path -LiteralPath $Work) { Remove-Item -LiteralPath $Work -Recurse -Force }
+    New-Item -ItemType Directory $Work | Out-Null
+    $Tf = if ($Tf) { (Resolve-Path -LiteralPath $Tf).Path } else { Find-Tf }
+    if ($Undo) { Undo-Update } else { Update-Hud }
+} catch {
+    $exitCode = 1
+    Write-Host "`n$($_.Exception.Message)" -ForegroundColor Yellow
+    if ($_.Exception -isnot [StopUpdate]) { Write-Host "(line $($_.InvocationInfo.ScriptLineNumber) of the updater)" }
+    if ($Changing) {
+        Restore-Backup $Backup
+        Write-Host "Everything was put back the way it was."
+    }
+} finally {
+    if (Test-Path -LiteralPath $Work) { Remove-Item -LiteralPath $Work -Recurse -Force -ErrorAction SilentlyContinue }
+}
+exit $exitCode

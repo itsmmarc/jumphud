@@ -477,7 +477,7 @@ See the [config guide](CONFIG_GUIDE.md) for commands and example configs. The fu
 
 ## Files you can edit
 
-Back up these files before updating the HUD, as an update can replace them.
+The updater keeps your changes to these files. If you update by hand, back them up first. If you've used the updater, your `#user` folder is `tf/custom/#jumphud_config/cfg/#user/`.
 
 | File or folder                                              | What you can change                                                       |
 | ----------------------------------------------------------- | ------------------------------------------------------------------------- |

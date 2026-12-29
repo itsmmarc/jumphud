@@ -1,0 +1,460 @@
+#!/usr/bin/env bash
+# JumpHUD installer and updater for Linux. Start it with: bash update.sh. update.bat does the same on Windows.
+#
+# What it does, asking before each step:
+#   1. finds Team Fortress 2
+#   2. compares your JumpHUD with the release you have, to find what you changed
+#   3. downloads the latest release
+#   4. merges your changes into it
+#   5. makes a backup
+#   6. moves your configs to tf/custom/#jumphud_config, where updates never touch them
+#   7. replaces the HUD
+#   8. fixes saved settings that use old file names
+#   9. adds a line to your class configs, so your JumpHUD class configs run
+#  10. installs the HUD's fonts
+#
+# Nothing in your Team Fortress 2 folder changes before step 5.
+#
+# Options:
+#   --undo          restore the last backup
+#   --tf FOLDER     the "Team Fortress 2/tf" folder, if it can't be found
+#   --zip FILE      install this JumpHUD zip instead of downloading the latest
+#   --old-zip FILE  the zip of the version you have, instead of downloading it
+
+export LC_ALL=C     # treats every character in your files as it is, and sorts the same everywhere
+repo="https://api.github.com/repos/itsmmarc/jumphud/releases"
+classes="scout:scout soldier:soldier pyro:pyro demoman:demo heavyweapons:heavy engineer:engineer medic:medic sniper:sniper spy:spy"  # file name:name in jh_<name>_config
+started_from="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+work="$(mktemp -d)"     # downloads go here. Deleted at the end
+changing=""             # set while your files are being changed
+redo=()                 # your edits that couldn't be put in the new version
+
+
+# ---- Helpers ---------------------------------------------------------------------------------------------------------
+
+title() { printf '\n== %s\n' "$1"; }
+ask() {
+    local answer
+    while true; do
+        read -r -p "$1 [y/n] " answer || stop "No answer."
+        case "$answer" in y|Y|yes) return 0 ;; n|N|no) return 1 ;; esac
+    done
+}
+# Ends the update. If it had started changing files, puts the backup back first
+stop() {
+    printf '\n%s\n' "$1"
+    if [ -n "$changing" ]; then
+        changing=""
+        restore_backup "$backup" && echo "Everything was put back the way it was."
+    fi
+    exit 1
+}
+must() { "$@" || stop "This didn't work: $*"; }
+
+is_text() { case "${1,,}" in *.cfg|*.res|*.txt|*.vmt|*.vdf|*.rc|*.lst|*.md) return 0 ;; esac; return 1; }
+# Windows and Linux end lines differently: that doesn't count as a change
+same_file() { cmp -s "$1" "$2" || { is_text "$1" && cmp -s <(tr -d '\r' < "$1") <(tr -d '\r' < "$2"); }; }
+copy_to() { mkdir -p "$(dirname "$2")" && cp -r "$1" "$2"; }
+# Every file in a folder, as paths inside it: cfg/valve.rc
+list_files() { [ -d "$1" ] && (cd "$1" && find . -type f | sed 's|^\./||' | sort); }
+show_list() {
+    [ $# -eq 0 ] || printf '    %s\n' "${@:1:20}"
+    [ $# -le 20 ] || echo "    ... and $(($# - 20)) more"
+}
+download() { echo "  Downloading $1"; curl -fL --progress-bar -o "$2" "$1"; }
+# Unzips a release to $work/<name>, with today's dates, as cleaners delete files with old dates. hud_in finds the jumphud folder in it
+unzip_to() { unzip -q -DD "$1" -d "$work/$2" && [ -n "$(hud_in "$work/$2")" ]; }
+hud_in() { local info; info="$(find "$1" -name info.vdf | head -n 1)"; [ -z "$info" ] || dirname "$info"; }
+# Sets release_tag and release_url
+get_release() {
+    local json
+    json="$(curl -fsSL "$repo/$1")" || return 1
+    release_tag="$(grep -o '"tag_name": *"[^"]*"' <<< "$json" | cut -d'"' -f4)"
+    release_url="$(grep -o '"browser_download_url": *"[^"]*/jumphud-v[^"]*\.zip"' <<< "$json" | head -n 1 | cut -d'"' -f4)"
+    [ -n "$release_tag" ] || return 1
+    [ -n "$release_url" ] || release_url="https://github.com/itsmmarc/jumphud/archive/refs/tags/$release_tag.zip"      # the first release has no zip of its own
+}
+# The version is in a file that has had four names, and in the main menu's Version button before v3.0.0: 2.5.0-Pre-Release-3
+read_version() {
+    cat "$1/cfg/jh/core/version.cfg" "$1/cfg/jh_versioninfo.cfg" "$1/cfg/jumphud_versioninfo.cfg" "$1/cfg/jumphudversioninfo.cfg" "$1/resource/gamemenu.res" 2>/dev/null |
+        grep -aoiE '(Release-v|"label"\s+"jumphud v?)[0-9][0-9.]*([ -]+Pre-Release( [0-9]+)?)?' | head -n 1 |
+        sed -E 's/^(Release-v|"label"\s+"jumphud v?)//I; s/[ -]+/-/g'
+}
+# The HUD's folder in tf/custom. Early releases unzipped to a folder like jumphud-v2.1.2
+find_hud_folder() {
+    local folder
+    if [ ! -d "$tf/custom/jumphud" ]; then
+        while read -r folder; do
+            if [[ "${folder,,}" == jumphud* ]] && [ -n "$(read_version "$tf/custom/$folder")" ]; then echo "$folder"; return; fi
+        done < <(custom_folders)
+    fi
+    echo jumphud
+}
+
+
+# ---- Backup and undo -------------------------------------------------------------------------------------------------
+# A backup is a folder with the files as they were, and items.txt, which lists what the update touched:
+#   old custom/jumphud      it was there before, so undo puts it back
+#   new cfg/scout.cfg       it wasn't there before, so undo removes it
+
+backup_item() {
+    if [ -e "$tf/$1" ]; then must copy_to "$tf/$1" "$backup/$1"; echo "old $1" >> "$backup/items.txt"
+    else echo "new $1" >> "$backup/items.txt"; fi
+}
+restore_backup() {
+    local kind path
+    while read -r kind path; do
+        if [ -e "$tf/$path" ]; then     # what undo replaces is kept too
+            mkdir -p "$(dirname "$1/before_undo/$path")" && mv "$tf/$path" "$1/before_undo/$path" || return 1
+        fi
+        if [ "$kind" = old ]; then copy_to "$1/$path" "$tf/$path" || return 1; fi
+    done < "$1/items.txt"
+    mv "$1/items.txt" "$1/items_undone.txt"
+}
+
+
+# ---- Steps -----------------------------------------------------------------------------------------------------------
+
+find_tf() {
+    local steam folder found=("$started_from/../../..")      # this updater is inside tf/custom/jumphud/updater
+    for steam in "$HOME/.steam/steam" "$HOME/.local/share/Steam" "$HOME/.var/app/com.valvesoftware.Steam/.local/share/Steam"; do
+        while read -r folder; do found+=("$folder/steamapps/common/Team Fortress 2/tf")
+        done < <(echo "$steam"; grep -o '"path"[[:space:]]*"[^"]*"' "$steam/steamapps/libraryfolders.vdf" 2>/dev/null | cut -d'"' -f4)
+    done
+    for folder in "${found[@]}"; do
+        if [ -f "$folder/gameinfo.txt" ]; then
+            tf="$(cd "$folder" && pwd)"
+            ask "Found Team Fortress 2 at $tf. Is this right?" && return
+            break
+        fi
+    done
+    while true; do
+        read -r -p "Type the path of your 'Team Fortress 2/tf' folder: " folder || stop "No answer."
+        for tf in "$folder" "$folder/tf"; do [ -f "$tf/gameinfo.txt" ] && return; done
+        echo "  Team Fortress 2 isn't there."
+    done
+}
+
+wait_for_game_to_close() {
+    while pgrep -f '/(tf_linux64|hl2_linux|tf_win64\.exe)' > /dev/null 2>&1; do
+        read -r -p "Team Fortress 2 is running. Close it, then press Enter " || stop "No answer."
+    done
+}
+
+# Player configs are handled apart from the HUD's files
+player_configs='^cfg/(#user/|USER_(jump|casual)config\.cfg|speedocolour\.cfg|#(jump|casual)config\.cfg|#(jump|casual)_class_config/|#tempus_speedo_config\.cfg|#thirdperson_camera\.cfg)'
+find_edited() {
+    comm -12 <(list_files "$1") <(list_files "$hud") | grep -vE "$player_configs" |
+        while read -r file; do same_file "$1/$file" "$hud/$file" || echo "$file"; done
+}
+find_added() { comm -13 <(list_files "$1") <(list_files "$hud") | grep -vE "$player_configs" | grep -vE '\.cache$|^\.git|^tools/'; }
+
+# Unzips the release the player has and sets old to it. Some releases show another one's version number: then the closest one is used
+get_old_release() {
+    local tag tags folder count fewest=999999
+    if [ -n "$old_zip" ]; then unzip_to "$old_zip" old || stop "$old_zip isn't a JumpHUD zip."; old="$(hud_in "$work/old")"; return; fi
+    case "$1" in
+        3.0.2) tags="v3.0.2-fix v3.0.2" ;;
+        2.5.1) tags="v2.5.1 v2.5.2-Pre-Release" ;;
+        2.0.1) tags="v2.0.0" ;;
+        1.0)   tags="v1.0.0" ;;
+        *)     tags="v$1" ;;
+    esac
+    for tag in $tags; do
+        if ! { get_release "tags/$tag" && download "$release_url" "$work/$tag.zip" && unzip_to "$work/$tag.zip" "old_$tag"; }; then echo "  Couldn't get $tag"; continue; fi
+        folder="$(hud_in "$work/old_$tag")"
+        count="$(find_edited "$folder" | wc -l)"
+        if [ "$count" -lt "$fewest" ]; then old="$folder"; fewest="$count"; fi
+    done
+}
+
+get_git() {
+    command -v git > /dev/null && return
+    local install=""
+    if command -v apt-get > /dev/null; then install="sudo apt-get install git"
+    elif command -v dnf > /dev/null; then install="sudo dnf install git"
+    elif command -v pacman > /dev/null; then install="sudo pacman -S git"
+    elif command -v zypper > /dev/null; then install="sudo zypper install git"; fi
+    echo "Merging needs Git, a free tool that combines two versions of a file. It isn't installed."
+    if [ -z "$install" ]; then
+        read -r -p "Install it with your package manager, then press Enter, or press Enter to go on without it " || stop "No answer."
+    elif ask "Install it with '$install'?"; then $install; fi
+    command -v git > /dev/null
+}
+
+# Puts the player's edits into the new release. What can't be merged is added to redo, and the new release's file is used
+merge_edits() {
+    local file git="" m="$work/merge"
+    mkdir -p "$m"
+    for file in "${edited[@]}"; do
+        if [ ! -f "$new/$file" ]; then redo+=("$file (this version doesn't have this file)"); continue; fi
+        if same_file "$hud/$file" "$new/$file"; then continue; fi
+        if same_file "$old/$file" "$new/$file"; then     # the update didn't change it, so the player's file is fine as it is
+            must cp "$hud/$file" "$new/$file"; echo "  Kept    $file"; continue
+        fi
+        if ! is_text "$file"; then redo+=("$file (can't be merged)"); continue; fi
+        if [ -z "$git" ]; then if get_git; then git=yes; else git=no; fi; fi
+        if [ "$git" = no ]; then redo+=("$file (not merged, as Git isn't installed)"); continue; fi
+        tr -d '\r' < "$hud/$file" > "$m/yours"; tr -d '\r' < "$old/$file" > "$m/old"; tr -d '\r' < "$new/$file" > "$m/new"
+        if git merge-file "$m/yours" "$m/old" "$m/new" 2> /dev/null; then
+            must cp "$m/yours" "$new/$file"; echo "  Merged  $file"
+        else redo+=("$file (you and the update changed the same lines)"); fi
+    done
+}
+
+# The folders and mods in tf/custom, in the order the game reads them: the first one with a file wins
+custom_folders() { (cd "$tf/custom" 2>/dev/null && for f in *; do if [ -d "$f" ] || [[ "$f" == *.vpk ]]; then echo "$f"; fi; done | sort -f); }
+
+# What each #user file was called before v3.1.0, and before v2.5.0
+old_names() {
+    case "$1" in
+        jump.cfg|casual.cfg)      echo "#${1%.cfg}config.cfg USER_${1%.cfg}config.cfg" ;;
+        jump/*|casual/*)          echo "#${1%%/*}_class_config/${1#*/}" ;;
+        tempus_speedo.cfg)        echo "#tempus_speedo_config.cfg speedocolour.cfg" ;;
+        thirdperson_camera.cfg)   echo "#thirdperson_camera.cfg" ;;
+    esac
+}
+# Takes the HUD's own lines out of a config from before v3.1.0. The HUD runs them itself now
+remove_hud_lines() {
+    local hud_lines='^\s*(echo "executing (#|USER_)|exec (jh|jumphud)_skeys_|exec jumphud/jh_mirrorkeys|alias "?jh_\w+_config"?\s+"?exec #|jh_tempusspeedo_(apply|spawn)\b)'
+    case "$2" in
+        jump.cfg)          hud_lines+='|^\s*tf_use_match_hud 0\s*$' ;;
+        casual.cfg)        hud_lines+='|^\s*tf_use_match_hud 1\s*$' ;;
+        jump/soldier.cfg)  hud_lines+='|^\s*(jh_rockettimer_on|jh_stickytimer_off)\s*$' ;;
+        jump/demoman.cfg)  hud_lines+='|^\s*(jh_rockettimer_off|jh_stickytimer_on)\s*$' ;;
+    esac
+    # the first part removes the "CLASS SPECIFIC" heading and the lines above and below it
+    tr -d '\r' < "$1" | sed -E '/^\/\/=+$/{N;/\n\/\/\s*CLASS SPECIFIC/{N;d};P;D}' | grep -vE "$hud_lines" | sed '/./,$!d' | sed 's/$/\r/'
+}
+has_commands() { tr -d '\r' < "$1" | grep -qvE '^\s*(//|$)'; }
+# The settings that came with the Tempus speedo config before v3.1.0
+is_old_default() { [ "$2" = tempus_speedo.cfg ] && ! tr -d '\r' < "$1" | grep -qvE '^\s*(//.*)?$|^sm_speedocustom 255 255 255;?\s*(//.*)?$|^sm_speedo_yoff 0\.55\s*(//.*)?$'; }
+
+# Copies the player's version of each config to $work/mine. Configs they never changed aren't in it
+find_player_configs() {
+    local file folder path name found
+    mkdir -p "$work/mine"
+    for file in "${files[@]}"; do
+        if [ -f "$hud/cfg/#user/$file" ]; then
+            if [ -z "$old" ] || [ ! -f "$old/cfg/#user/$file" ] || ! same_file "$old/cfg/#user/$file" "$hud/cfg/#user/$file"; then
+                must copy_to "$hud/cfg/#user/$file" "$work/mine/$file"
+            fi
+            continue
+        fi
+        found=""
+        for name in $(old_names "$file"); do
+            while read -r folder; do
+                path="$tf/custom/$folder/cfg/$name"
+                if [ -z "$found" ] && [ -f "$path" ]; then found="$path"; fi
+            done < <(custom_folders)
+        done
+        [ -n "$found" ] || continue
+        remove_hud_lines "$found" "$file" > "$work/config"
+        if has_commands "$work/config" && ! is_old_default "$work/config" "$file"; then must copy_to "$work/config" "$work/mine/$file"; fi
+    done
+}
+
+# Prints each saved setting that uses an old file name, and what it should be: jh_shader_config jh_shader_load_on
+find_old_saves() {
+    local name new_name
+    for name in jh_active_config jh_mirrorkeys_mode jh_shader_config jh_trans_vmodels_config jh_mirrorworld_config; do
+        [ -f "$tf/cfg/jumphud/$name.txt" ] || continue
+        # the second part turns the names from before v2.5.0 into the later ones
+        case "$(tr -d '\r\n' < "$tf/cfg/jumphud/$name.txt" | sed 's/ *$//; s/^exec jumphud_/exec jh_/; s/^exec USER_/exec #/')" in
+            "exec #jumpconfig")                       new_name=jh_jumpconfig ;;
+            "exec #casualconfig")                     new_name=jh_casualconfig ;;
+            "exec jh_mirrorworld_keys_jump.cfg")      new_name=jh_mirrorkeys_load_jump ;;
+            "exec jh_mirrorworld_keys_casual.cfg")    new_name=jh_mirrorkeys_load_casual ;;
+            "exec jh_shaders")                        new_name=jh_shader_load_on ;;
+            "exec jh_shaders_off")                    new_name=jh_shader_load_off ;;
+            "exec jh_transparentviewmodels")          new_name=jh_trans_vmodels_load_on ;;
+            "exec jh_transparentviewmodels_off")      new_name=jh_trans_vmodels_load_off ;;
+            "exec jh_mirrorworld.cfg")                new_name=jh_mirrorworld_load_on ;;
+            "exec jh_mirrorworld_off.cfg")            new_name=jh_mirrorworld_load_off ;;
+            *) continue ;;
+        esac
+        echo "$name $new_name"
+    done
+}
+
+# The class config the game really runs, as a path inside tf: the first one in tf/custom, else the one in tf/cfg.
+# mastercomfig has its own, which run the player's from tf/cfg/overrides
+find_class_config() {
+    local folder
+    while read -r folder; do
+        if [[ "${folder,,}" == *mastercomfig* ]]; then echo "cfg/overrides/$1.cfg"; return; fi
+        if [ -f "$tf/custom/$folder/cfg/$1.cfg" ]; then echo "custom/$folder/cfg/$1.cfg"; return; fi
+    done < <(custom_folders)
+    echo "cfg/$1.cfg"
+}
+
+
+# ---- The update ------------------------------------------------------------------------------------------------------
+
+update_hud() {
+    local version="" latest_tag latest_url file path i hud_folder
+    hud_folder="$(find_hud_folder)"
+    hud="$tf/custom/$hud_folder"; old=""; edited=(); added=()
+    [ ! -e "$hud/.git" ] || stop "Your $hud_folder folder is a Git checkout. Update it with git pull instead."
+
+    title "Checking for the latest version"
+    if [ -n "$zip" ]; then
+        unzip_to "$zip" new || stop "$zip isn't a JumpHUD zip."
+        latest_tag="v$(read_version "$(hud_in "$work/new")")"
+    else
+        get_release latest || stop "Couldn't reach GitHub. Nothing was changed."
+        latest_tag="$release_tag"; latest_url="$release_url"
+    fi
+    if [ -d "$hud" ]; then
+        version="$(read_version "$hud")"
+        if [ -n "$version" ]; then echo "You have v$version. The latest version is $latest_tag."
+        else echo "Couldn't find the version of the JumpHUD you have. The latest version is $latest_tag."; fi
+    else echo "JumpHUD isn't installed. The latest version is $latest_tag."; fi
+
+    ask "Download $latest_tag${version:+, and the version you have to see what you changed}?" || stop "Nothing was changed."
+    if [ -z "$zip" ]; then { download "$latest_url" "$work/new.zip" && unzip_to "$work/new.zip" new; } || stop "The download didn't work. Nothing was changed."; fi
+    new="$(hud_in "$work/new")"
+    [ -d "$new/cfg/#user" ] || stop "$latest_tag is too old for this updater, which needs v3.1.0 or later. Nothing was changed."
+    list_files "$new" > "$work/new_files"
+    [ -z "$version" ] || get_old_release "$version"
+
+    # what the player changed
+    files=()
+    while read -r file; do      # a file that's already in #jumphud_config was moved before
+        [ -f "$tf/custom/#jumphud_config/cfg/#user/$file" ] || files+=("$file")
+    done < <({ list_files "$new/cfg/#user"; list_files "$hud/cfg/#user"; } | sort -u)
+    find_player_configs
+    mapfile -t mine < <(list_files "$work/mine")
+    if [ -d "$hud" ]; then
+        title "What you changed"
+        if [ -n "$old" ]; then
+            mapfile -t edited < <(find_edited "$old")
+            mapfile -t added < <(find_added "$old" | while read -r file; do [ -e "$new/$file" ] || echo "$file"; done)
+        else echo "This updater can't tell which HUD files you changed. Your whole old HUD will be in the backup."; fi
+        echo "Your configs, which will be kept: ${#mine[@]}"; show_list "${mine[@]}"
+        if [ -n "$old" ]; then
+            echo "Other HUD files you edited: ${#edited[@]}"; show_list "${edited[@]}"
+            echo "Files you added to the HUD: ${#added[@]}"; show_list "${added[@]}"
+        fi
+        ask "Continue?" || stop "Nothing was changed."
+
+        if [ ${#edited[@]} -gt 0 ]; then
+            if ask "Put your edits to the ${#edited[@]} HUD files into the new version?"; then merge_edits
+            else for file in "${edited[@]}"; do redo+=("$file (you chose not to keep it)"); done; fi
+        fi
+        if [ ${#added[@]} -gt 0 ]; then
+            echo "If you've unzipped updates over an old version, the files you added can be leftovers from it, which can break the HUD. Then answer n."
+            if ask "Copy the ${#added[@]} files you added into the new version?"; then for file in "${added[@]}"; do must copy_to "$hud/$file" "$new/$file"; done; fi
+        fi
+    fi
+
+    title "Backup"
+    wait_for_game_to_close
+    backup="$tf/jumphud_backups/$(date +%Y-%m-%d_%H-%M-%S)"
+    local class class_paths=() class_lines=()
+    for class in $classes; do
+        path="$(find_class_config "${class%:*}")"
+        path="${path/#"custom/$hud_folder/"/custom/jumphud/}"
+        if ! grep -qE "^[^/]*\bjh_${class#*:}_config\b" "$tf/$path" 2> /dev/null; then class_paths+=("$path"); class_lines+=("jh_${class#*:}_config"); fi
+    done
+    ask "Back up your HUD, its saved settings and your class configs to $backup?" || stop "The updater doesn't go on without a backup. Nothing was changed."
+    must mkdir -p "$backup"
+    [ "$hud_folder" = jumphud ] || backup_item "custom/$hud_folder"
+    for path in custom/jumphud "custom/#jumphud_config" cfg/jumphud "${class_paths[@]}"; do
+        case "$path" in custom/jumphud/*) ;; *) backup_item "$path" ;; esac
+    done
+    changing=yes        # from here on, stopping puts the backup back
+
+    title "Your configs"
+    echo "The configs you can edit go in tf/custom/#jumphud_config/cfg/#user, apart from the HUD, so updates never touch them."
+    if [ ${#mine[@]} -gt 0 ]; then ask "Move your ${#mine[@]} edited configs there, and add the default ones you don't have yet?"
+    else ask "Add the default ones you don't have yet?"; fi || stop "The update would remove your configs from the HUD's folder, so it stopped."
+    for file in "${files[@]}"; do
+        path="$work/mine/$file"
+        [ -f "$path" ] || path="$new/cfg/#user/$file"
+        [ ! -f "$path" ] || must copy_to "$path" "$tf/custom/#jumphud_config/cfg/#user/$file"
+    done
+    [ -z "$(list_files "$new" | comm -13 - "$work/new_files")" ] || stop "Some of the downloaded files are gone. Another program, like a cleaner, may have deleted them."
+    must rm -r "$new/cfg/#user"      # so there is only one copy
+
+    title "The HUD"
+    ask "Install $latest_tag$([ ! -d "$hud" ] || echo ' in place of your HUD')?" || stop "The HUD wasn't replaced."
+    wait_for_game_to_close
+    [ ! -d "$hud" ] || must rm -r "$hud"
+    must copy_to "$new" "$tf/custom/jumphud"
+
+    local saves name new_name
+    saves="$(find_old_saves)"
+    if [ -n "$saves" ]; then
+        title "Saved settings"
+        if ask "$(wc -l <<< "$saves" | tr -d ' ') saved settings use file names that changed. Fix them?"; then
+            while read -r name new_name; do printf '%s\r\n' "$new_name" > "$tf/cfg/jumphud/$name.txt" || stop "Couldn't write $name.txt."; done <<< "$saves"
+        else echo "  Pick your mode, shader and viewmodel settings again in the HUD's menu."; fi
+    fi
+
+    if [ ${#class_paths[@]} -gt 0 ]; then
+        title "Class configs"
+        echo "For your JumpHUD class configs to run when you spawn, these files need one more line at the end:"
+        for i in "${!class_paths[@]}"; do echo "    tf/${class_paths[i]}$([ -f "$tf/${class_paths[i]}" ] || echo ' (new file)'):  ${class_lines[i]}"; done
+        if ask "Add these lines?"; then
+            for i in "${!class_paths[@]}"; do
+                path="$tf/${class_paths[i]}"
+                must mkdir -p "$(dirname "$path")"
+                if [ -s "$path" ] && [ -n "$(tail -c 1 "$path")" ]; then printf '\r\n' >> "$path"; fi     # the last line had no line end
+                printf '%s\r\n' "${class_lines[i]}" >> "$path" || stop "Couldn't write $path."
+            done
+        fi
+    fi
+    changing=""
+
+    title "Fonts"
+    if ask "Install the HUD's fonts to ~/.local/share/fonts/jumphud? Linux needs this to show them."; then
+        mkdir -p "$HOME/.local/share/fonts/jumphud"
+        find "$tf/custom/jumphud/resource/scheme/fonts" \( -iname '*.ttf' -o -iname '*.otf' \) -exec cp {} "$HOME/.local/share/fonts/jumphud/" \;
+        command -v fc-cache > /dev/null && fc-cache -f
+    fi
+
+    title "Done: JumpHUD $latest_tag is installed"
+    if [ ${#redo[@]} -gt 0 ]; then
+        echo "These edits aren't in the new version. Your files are in the backup if you want to redo them:"
+        printf '    %s\n' "${redo[@]}"
+    fi
+    echo "Your configs:  $tf/custom/#jumphud_config/cfg/#user"
+    echo "Your backup:   $backup"
+    echo "To go back to it, run bash update.sh --undo in the HUD's updater folder."
+}
+
+undo_update() {
+    local last="" folder
+    for folder in "$tf"/jumphud_backups/*/; do [ ! -f "$folder/items.txt" ] || last="${folder%/}"; done
+    [ -n "$last" ] || stop "There's no backup to go back to."
+    echo "The last backup is from $(basename "$last"). These go back to how they were then:"
+    sed -E "s#^(old|new) #    tf/#" "$last/items.txt"
+    ask "Go back to it? What you have now is kept in the backup's before_undo folder." || stop "Nothing was changed."
+    wait_for_game_to_close
+    must restore_backup "$last"
+    echo "Done."
+}
+
+main() {
+    local undo=""
+    tf=""; zip=""; old_zip=""
+    while [ $# -gt 0 ]; do
+        case "$1" in
+            --undo)    undo=yes ;;
+            --tf)      tf="$(cd "$2" && pwd)" || exit 1; shift ;;
+            --zip)     zip="$(realpath "$2")"; shift ;;
+            --old-zip) old_zip="$(realpath "$2")"; shift ;;
+            *) echo "I don't know the option $1. The options are at the top of update.sh."; exit 1 ;;
+        esac
+        shift
+    done
+    echo "JumpHUD updater"
+    for tool in curl unzip; do command -v $tool > /dev/null || stop "This needs $tool. Install it with your package manager, then try again."; done
+    trap 'rm -rf "$work"' EXIT
+    trap 'stop "Cancelled."' INT TERM
+    cd /        # this folder may get replaced
+    [ -n "$tf" ] || find_tf
+    if [ -n "$undo" ]; then undo_update; else update_hud; fi
+}
+main "$@"; exit

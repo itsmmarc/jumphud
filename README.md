@@ -13,19 +13,33 @@ A Team Fortress 2 HUD packed with features designed for use on Tempus jump serve
 
 ## Installation
 
+### With the updater (recommended)
+
+It installs JumpHUD, or updates it and keeps your configs and edits. It asks before every step and makes a backup first.
+
+1. Download `jumphud-updater.zip` from the [latest release](https://github.com/itsmmarc/jumphud/releases/latest) and unzip it anywhere
+
+2. **Windows:** double-click `update.bat`
+
+   **Linux:** run `bash update.sh` in a terminal
+
+For later updates, run it from `tf/custom/jumphud/updater/`. To go back to your last backup, run `update.bat -Undo` or `bash update.sh --undo`.
+
+### By hand
+
 1. Download the [latest release](https://github.com/itsmmarc/jumphud/releases/latest)
 
 2. Navigate to your Team Fortress 2 installation. The easiest way is to right click on the game in your Steam library and select `Manage > Browse local files`
 
-3. Unzip the download into `tf/custom`
+3. If you're updating, back up your configs and delete the old `jumphud` folder
 
-4. Rename the folder to exactly `jumphud`
+4. Unzip the download into `tf/custom` and check that the folder is named exactly `jumphud`
 
 5. In the end, the folder structure should look like `Steam/steamapps/common/Team Fortress 2/tf/custom/jumphud/resource/`
 
 6. To use input display, pipe timer, or mirror world, you must rebind your keys with the binds found at the top of TF2's keyboard settings. Check out the [config guide](https://github.com/itsmmarc/jumphud/wiki/config_guide) to see how to update your config to use these.
 
-7. _**\[linux\]** install the fonts located in `resource/scheme/fonts/`_
+7. _**\[linux\]** if you didn't use the updater, install the fonts located in `resource/scheme/fonts/`_
 
 8. If you experience issues after updating the HUD from a previous version, reset your HUD config by deleting the `jumphud` folder from `tf/cfg/`
 

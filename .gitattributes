@@ -15,3 +15,7 @@ resource/chat_english.txt diff
 SHOWCASE.md export-ignore
 /tools export-ignore
 /cfg/jh/dev export-ignore
+# the updater runs outside Git, on both systems
+updater/update.sh text eol=lf
+updater/update.bat text eol=crlf
+updater/update.ps1 text eol=crlf

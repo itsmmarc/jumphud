@@ -2,7 +2,7 @@
 
 # CONFIG FILES
 
-Everything you can edit is in one folder, `jumphud/cfg/#user/`. Your settings always run after the HUD's own, so yours win. The rest of `jumphud/cfg/` belongs to the HUD and is replaced when you update.
+Everything you can edit is in one folder, `#user`. If you used the updater it's `tf/custom/#jumphud_config/cfg/#user/`, apart from the HUD so updates never touch it. If you installed the HUD by hand it's `tf/custom/jumphud/cfg/#user/`: back it up before updating. Your settings always run after the HUD's own, so yours win. The rest of `jumphud/cfg/` belongs to the HUD and is replaced when you update.
 
 | File                      | When it runs                                                                  |
 | ------------------------- | ----------------------------------------------------------------------------- |
@@ -15,7 +15,7 @@ Everything you can edit is in one folder, `jumphud/cfg/#user/`. Your settings al
 
 ## Class configs
 
-For the files in `jump/` and `casual/` to run, add the matching line to each of your normal class configs in `tf/cfg` (eg; add `jh_scout_config` to `tf/cfg/scout.cfg`). Create the file if you don't have it.
+The updater can set this up for you. To do it yourself, add the matching line to each of your normal class configs in `tf/cfg` (eg; add `jh_scout_config` to `tf/cfg/scout.cfg`). Create the file if you don't have it. If you use mastercomfig, use the files in `tf/cfg/overrides` instead.
 
 | File               | Line                 |
 | ------------------ | -------------------- |
