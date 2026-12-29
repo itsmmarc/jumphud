@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU: Pop_Reset_tempusSpeedo, from mainmenu_settings.res (jumphud-svelte 7b7c332), made by
+// HUD SETTINGS MENU: Pop_Reset_tempusSpeedo, from mainmenu_settings.res (jumphud-svelte 7245ccb), made by
 // tools/build_settings_menu.py. #base'd by a logged file (jh_m_view or jh_m_pop) while it shows.
 "speedos_tspeedo_reset_tempusspeedo.res"
 {

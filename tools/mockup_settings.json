@@ -1,5 +1,5 @@
 {
-  "source": "jumphud-svelte 7b7c332",
+  "source": "jumphud-svelte 7245ccb",
   "repo": "D:/Files/_DEV/jumphud-svelte",
   "pages": [
     {
@@ -597,17 +597,6 @@
             "Casual only"
           ],
           "groups": [
-            {
-              "id": "casualLayout",
-              "settings": [
-                {
-                  "type": "toggle",
-                  "id": "newCasualLayout",
-                  "label": "BETA: New casual HUD layout",
-                  "default": false
-                }
-              ]
-            },
             {
               "id": "scoreboard",
               "title": "Scoreboard",

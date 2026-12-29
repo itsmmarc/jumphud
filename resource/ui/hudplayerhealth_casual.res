@@ -1,2 +1,12 @@
-#base "../../../../cfg/jumphud/jh_rl_health.txt"    // new casual layout (jh_rayslike_on), empty: the current one
-#base "hudplayerhealth_casual_base.res"
+"Resource/UI/HudPlayerHealth_casual.res"
+{
+    "HealthAnchor"    // the status icons move with it
+    {
+        "XPos"                                      "c-67"
+    }
+    "HealthValue"
+    {
+        "XPos"										"70"
+
+    }
+}

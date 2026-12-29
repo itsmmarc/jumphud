@@ -1,3 +1,9 @@
-// Casual Mode, heads, revenge crits, organs and Air Strike counts.
-// Only the new casual layout (jh_rayslike_on) changes them.
-#base "../../../../cfg/jumphud/jh_rl_counts.txt"
+// Casual Mode, heads, revenge crits, organs and Air Strike counts: left of health.
+"Resource/UI/HudItemEffectMeter_Demoman_casual.res"
+{
+    "HudItemEffectMeter"
+    {
+        "XPos"                  "c-115"
+        "YPos"                  "c92"
+    }
+}

@@ -11,13 +11,5 @@
         {
             "Visible"               "1"
         }
-        "NoPipesIcon"
-        {
-            "Visible"               "1"
-        }
-        "NoPipesIconShadow"
-        {
-            "Visible"               "1"
-        }
     }
 }

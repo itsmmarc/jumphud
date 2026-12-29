@@ -8,7 +8,7 @@
         "XPos"              "cs-0.5"
         "YPos"              "r86"
         "Wide"              "40"
-        "Tall"              "32"
+        "Tall"              "29"
         "MeterFG"           "White"
         "MeterBG"           "Gray"
     }

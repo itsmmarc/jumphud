@@ -39,7 +39,6 @@
 "#base"         "../../../../cfg/jumphud/jh_m_pipecolor.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_pipeflash.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_pipeoutline.txt"
-"#base"         "../../../../cfg/jumphud/jh_m_newcasuallayout.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_scoreboardstyle.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_damagesize.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_damageedge.txt"

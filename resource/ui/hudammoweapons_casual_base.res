@@ -2,7 +2,7 @@
 {   
     "AmmoAnchor"
     {
-        "xpos"										"c40+13"
+        "xpos"										"c45+13"
 
     }
     "AmmoInClip"

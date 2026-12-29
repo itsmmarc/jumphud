@@ -1,2 +1,27 @@
-#base "../../../../cfg/jumphud/jh_rl_mangler.txt"    // new casual layout (jh_rayslike_on), empty: the current one
-#base "huditemeffectmeter_particlecannon_casual_base.res"
+"Resource/UI/HudItemEffectMeter_ParticleCannon_casual.res"
+{
+	"HudItemEffectMeter"
+	{
+        "Xpos"          "cs-0.5"
+        "wide"          "150"
+
+	}
+
+    "Panel1"
+	{
+		"XPos"										"37"
+
+	}
+
+    "Panel2"
+	{
+		"XPos"										"75"
+
+	}
+
+    "Panel3"
+	{
+		"XPos"										"112"
+
+	}
+}

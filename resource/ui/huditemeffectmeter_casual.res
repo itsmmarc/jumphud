@@ -1,3 +1,8 @@
-// Casual Mode, item meters (#based by the four huditemeffectmeter_#<slot>.res).
-// Only the new casual layout (jh_rayslike_on) changes them.
-#base "../../../../cfg/jumphud/jh_rl_meters.txt"
+// Casual Mode, item meters (#based by the four huditemeffectmeter_#<slot>.res): 150 wide instead of 140.
+"Resource/UI/HudItemEffectMeter_casual.res"
+{
+    "HudItemEffectMeter"
+    {
+        "Wide"                  "150"
+    }
+}

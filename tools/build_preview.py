@@ -505,8 +505,8 @@ def _casual(screen):
                                   for ls in numbers.values()])
 
     # health's and the reserve's left edges, and the clip's right edge
-    for name, x, t, align, tall in (("Health", 253.5, "200", "west", T_AMMO), ("Clip", 356 - 80, "4", "east", T_AMMO),
-                                    ("Reserve", 366, "20", "west", T_RESERVE)):
+    for name, x, t, align, tall in (("Health", 248.5, "200", "west", T_AMMO), ("Clip", 361 - 80, "4", "east", T_AMMO),
+                                    ("Reserve", 371, "20", "west", T_RESERVE)):
         view.add(text(plabel(name, x, 346 - 20, 80, 40, 1, t, WHITE, align), "Main", tall))
 
     # the control points

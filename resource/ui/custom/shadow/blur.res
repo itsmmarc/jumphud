@@ -46,13 +46,6 @@
                 "blur"              "2"
             }
         }
-        "Ingame_Huge_Shadow"
-        {
-            "1"
-            {
-                "blur"              "2"
-            }
-        }
         "Ingame_Large_Shadow"
         {
             "1"

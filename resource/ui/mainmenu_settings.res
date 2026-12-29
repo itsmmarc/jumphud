@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU, built from the jumphud-svelte mockup (jumphud-svelte 7b7c332) by tools/build_settings_menu.py.
+// HUD SETTINGS MENU, built from the jumphud-svelte mockup (jumphud-svelte 7245ccb) by tools/build_settings_menu.py.
 // Tune values there or in tools/menu_kit.py, or note hand edits before regenerating.
 // Loaded by mainmenuoverride.res after mainmenu_settings_state.res (its logged files). HUD SETTINGS opens it
 // (cl_mainmenu_safemode 1 shows the SafeMode panel).
@@ -10089,7 +10089,7 @@
 									"Health"
 									{
 										"ControlName"	"CExLabel"
-										"XPos"	"p0.39609"
+										"XPos"	"p0.38828"
 										"YPos"	"p0.67917"
 										"ZPos"	"1"
 										"Wide"	"p0.125"
@@ -10104,7 +10104,7 @@
 									"Clip"
 									{
 										"ControlName"	"CExLabel"
-										"XPos"	"p0.43125"
+										"XPos"	"p0.43906"
 										"YPos"	"p0.67917"
 										"ZPos"	"1"
 										"Wide"	"p0.125"
@@ -10119,7 +10119,7 @@
 									"Reserve"
 									{
 										"ControlName"	"CExLabel"
-										"XPos"	"p0.57188"
+										"XPos"	"p0.57969"
 										"YPos"	"p0.67917"
 										"ZPos"	"1"
 										"Wide"	"p0.125"
