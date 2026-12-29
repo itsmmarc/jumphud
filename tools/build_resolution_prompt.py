@@ -1,10 +1,10 @@
 """Builds the first-run resolution prompt: resource/ui/mainmenu_resolution_prompt.res.
 
 A window over the main menu (and the pause menu) that asks for the screen height, for the Display > Resolution
-setting (window borders and the inventory background). It's hidden until cfg/jumphud/jh_resprompt.txt shows it: jh_first_run.cfg runs jh_resprompt_show once, and
+setting (window borders and the inventory background). It's hidden until cfg/jumphud/jh_resprompt.txt shows it: cfg/jh/firstrun/firstrun.cfg runs jh_resprompt_show once, and
 picking a resolution runs the setting's alias, the HUD Settings menu's log alias for it (so the menu shows the pick) and
 jh_resprompt_clear. Skip only hides it, which keeps the plain default borders. The aliases are in
-cfg/customization/jh_tfsettings.cfg.
+cfg/jh/settings/tfsettings.cfg.
 
 Styled like the pause menu window (tools/build_menu_window.py), an Inset Well: the rim with its shade and frame, a
 title bar plate with the title, and the well with the message, the keys, and the restart note and Skip. The
@@ -119,7 +119,7 @@ def main():
 
     write_res(OUT, [prompt], [
         "FIRST-RUN RESOLUTION PROMPT, made by tools/build_resolution_prompt.py.",
-        "Hidden until cfg/jumphud/jh_resprompt.txt shows it (jh_resprompt_show, run once by cfg/jh_first_run.cfg).",
+        "Hidden until cfg/jumphud/jh_resprompt.txt shows it (jh_resprompt_show, run once by cfg/jh/firstrun/firstrun.cfg).",
         "#base'd by resource/ui/mainmenuoverride.res and scripts/hudlayout.res, after jh_resprompt.txt.",
     ])
     print(f"wrote {OUT.relative_to(HUD)}: {w} x {h}")

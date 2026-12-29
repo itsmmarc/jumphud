@@ -20,7 +20,7 @@
 "#base"         "../../../cfg/jumphud/jh_font_secondary.txt"
 "#base"         "../../../cfg/jumphud/jh_font_mono_cs.txt"
 // The default fonts, IBM Plex Sans Condensed and IBM Plex Mono: what an empty jh_font_primary.txt and jh_font_mono_cs.txt
-// mean. After the logged files so a picked font wins; every other font file sets the same keys (cfg/customization/jh_fonts.cfg).
+// mean. After the logged files so a picked font wins; every other font file sets the same keys (cfg/jh/settings/fonts.cfg).
 "#base"         "ui/custom/fonts/font_prim_plexcond.res"
 "#base"         "ui/custom/fonts/font_mono_cs_plexmono.res"
 "#base"         "scheme/fonts_scheme.res"

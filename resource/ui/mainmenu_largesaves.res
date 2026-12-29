@@ -2,7 +2,7 @@
 // LARGE SAVELOC BAR, built by tools/build_large_saves.py (edit that, then rebuild). HUD Settings > Jump > Hotbar > Use Large Saveloc Hotbar.
 // The old jumphud's Save Locations layout (slots 0-10 and Save, then slots 0-10 and Teleport) in the hotbar's style; each key copies a hotbar key.
 // Hidden (0 x 0) unless cfg/jumphud/jh_largesaves.txt #bases resource/ui/custom/largesaves/largesaves_on.res. The selected slots' _On layers
-// are logged by jh_lsave_sel_N and jh_ltele_sel_N (cfg/jh_aliases.cfg), #based before this file.
+// are logged by jh_lsave_sel_N and jh_ltele_sel_N (cfg/jh/binds/saveloc.cfg), #based before this file.
 // ==================================================================================================================================================
 "Resource/UI/MainMenuOverride.res"
 {

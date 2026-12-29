@@ -2,35 +2,42 @@
 
 # CONFIG FILES
 
-## #tempus_speedo_config.cfg
+Everything you can edit is in one folder, `jumphud/cfg/#user/`. Your settings always run after the HUD's own, so yours win. The rest of `jumphud/cfg/` belongs to the HUD and is replaced when you update.
 
-This file is executed when using the tempus speedo buttons on the pause menu (H, V, A). It applies the colour and vertical position picked in HUD Settings > Speedos > Tempus Speedo (`jh_tempusspeedo_apply`). It sends nothing for a color left on Default or a position you haven't changed. You can set an rgb colour or position that isn't in the menu here.
+| File                      | When it runs                                                                  |
+| ------------------------- | ----------------------------------------------------------------------------- |
+| `jump.cfg`                | When you switch to Jump Mode, and when the game starts in it                  |
+| `casual.cfg`              | When you switch to Casual Mode, and when the game starts in it                |
+| `jump/<class>.cfg`        | When you spawn as that class in Jump Mode                                     |
+| `casual/<class>.cfg`      | When you spawn as that class in Casual Mode                                   |
+| `tempus_speedo.cfg`       | When you use the Tempus speedo buttons on the pause menu (H, V, A), and when you spawn in Jump Mode |
+| `thirdperson_camera.cfg`  | When you leave thirdperson using JumpHUD's binds. Changes show the next time you enter it |
 
-## #jumpconfig.cfg & #casualconfig.cfg
+## Class configs
 
-These files will be automatically executed when switching modes and on startup for the currently active mode.
+For the files in `jump/` and `casual/` to run, add the matching line to each of your normal class configs in `tf/cfg` (eg; add `jh_scout_config` to `tf/cfg/scout.cfg`). Create the file if you don't have it.
 
-## #jump_class_config/ & #casual_class_config/
+| File               | Line                 |
+| ------------------ | -------------------- |
+| `scout.cfg`        | `jh_scout_config`    |
+| `soldier.cfg`      | `jh_soldier_config`  |
+| `pyro.cfg`         | `jh_pyro_config`     |
+| `demoman.cfg`      | `jh_demo_config`     |
+| `heavyweapons.cfg` | `jh_heavy_config`    |
+| `engineer.cfg`     | `jh_engineer_config` |
+| `medic.cfg`        | `jh_medic_config`    |
+| `sniper.cfg`       | `jh_sniper_config`   |
+| `spy.cfg`          | `jh_spy_config`      |
 
-These function like normal class config files except the files in `#jump_class_config/` & `#casual_class_config/` will only be executed while their respective mode is enabled. For these to function you must add the following aliases to their respective config files in `tf/cfg` (eg; add `jh_scout_config` to `tf/cfg/scout.cfg`)
+In Jump Mode these lines also apply the Tempus speedo's color and position, turn on the speedos picked for Auto enable speedos on spawn, and choose the timers for your class.
 
-- jh_scout_config
-- jh_soldier_config
-- jh_pyro_config
-- jh_demo_config
-- jh_heavy_config
-- jh_engineer_config
-- jh_medic_config
-- jh_sniper_config
-- jh_spy_config
+## Timers per class
 
-`jh_tempusspeedo_apply` in each class's file in `#jump_class_config/` applies the Tempus speedo's colour and position when you spawn, and `jh_tempusspeedo_spawn` turns on the speedos picked for Auto enable speedos on spawn. If you have your own copies of these files, add both to them.
+With the class configs set up, the rocket firing speed timer is on for Soldier and off for Demoman, and the sticky arm timer is the other way around. To change that, add `jh_rockettimer_on`, `jh_rockettimer_off`, `jh_stickytimer_on` or `jh_stickytimer_off` to a class's file in `#user/jump/`. The sticky timer lines also switch the sticky count's arming color. Without class configs both timers run for every class.
 
-The rocket firing speed timer is turned on for Soldier and off for Demoman this way. Add `jh_rockettimer_on` or `jh_rockettimer_off` to a class's file in `#jump_class_config/` to change it. Without class configs it runs for every class.
+## Tempus speedo
 
-The sticky arm timer is the other way around: on for Demoman and off for Soldier, with `jh_stickytimer_on` and `jh_stickytimer_off`. These also switch the sticky count's arming color.
-
-If you keep your own copies of the class configs in another `tf/custom` folder, they replace the HUD's, so add these lines to both the Soldier and Demoman files. Otherwise the rocket firing speed timer also runs on Demoman's primary.
+`tempus_speedo.cfg` is for an rgb color or a position that isn't in HUD Settings > Speedos > Tempus Speedo. It replaces the one picked in the menu.
 
 # BINDS
 
@@ -101,7 +108,7 @@ The following aliases can be used to toggle speedos on & off. They all require h
 
 # Example Configs
 
-## soldier.cfg
+## #user/jump/soldier.cfg
 
 ```
 jh_speedos_off
@@ -112,7 +119,7 @@ bind q lastinv
 bind mouse2 +jh_ctap
 ```
 
-## demoman.cfg
+## #user/jump/demoman.cfg
 
 ```
 jh_speedos_off
@@ -123,7 +130,7 @@ bind q jh_lastinv
 bind mouse2 +jh_attack2
 ```
 
-## #casualconfig.cfg
+## #user/casual.cfg
 
 ```
 bind mouse1 +attack
@@ -142,7 +149,7 @@ bind r +reload
 bind b lastdisguise
 ```
 
-## #jumpconfig.cfg
+## #user/jump.cfg
 
 ```
 bind mouse1 +jh_attack

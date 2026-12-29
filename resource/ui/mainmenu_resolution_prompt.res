@@ -1,5 +1,5 @@
 // FIRST-RUN RESOLUTION PROMPT, made by tools/build_resolution_prompt.py.
-// Hidden until cfg/jumphud/jh_resprompt.txt shows it (jh_resprompt_show, run once by cfg/jh_first_run.cfg).
+// Hidden until cfg/jumphud/jh_resprompt.txt shows it (jh_resprompt_show, run once by cfg/jh/firstrun/firstrun.cfg).
 // #base'd by resource/ui/mainmenuoverride.res and scripts/hudlayout.res, after jh_resprompt.txt.
 "mainmenu_resolution_prompt.res"
 {

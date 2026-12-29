@@ -13,7 +13,7 @@
 //   (logos/jh/settings/key), a pressed face (_OnBody) its sunk gradient, and a list's selected item is sunk in with no dividers. The hotbar keeps its
 //   unlit lamps, since its keys are toggles.
 // - Logged toggles (Soldier, Demo, Bars, Map text, Health, Ammo, Inputs): the same layers as labels, plus an _On panel of pressed-key layers.
-//   cfg/jh_hotbar.cfg logs its visibility from the HUD's own _on/_off aliases.
+//   cfg/jh/menu/hotbar.cfg logs its visibility from the HUD's own _on/_off aliases.
 // - Loading: mainmenuoverride.res (when the menu is created) and scripts/hudlayout.res (on hud_reloadscheme) both load the logged files, then this
 //   complete file, which holds the defaults (an empty logged file). Keep every panel complete here: a block that's partial after merging resets
 //   keys it leaves out (visible, pin_to_sibling, a label's font and fgcolor). The panels are inside a MainMenuOverride block for that reason.
@@ -27,7 +27,7 @@
 //   letters use Button_Letter.
 // - Saves: the save and teleport keys, each with a slot dropdown (SaveSlot, TeleSlot). A dropdown opens its slot list (SaveMenu, TeleMenu, at the
 //   bottom of this file) through the shared submenu file, so only one list (or HUD settings list) is open at a time. The selected slot is logged
-//   by jh_save_sel_N and jh_tele_sel_N (cfg/jh_aliases.cfg): the dropdown's text, and the list's Selected marker.
+//   by jh_save_sel_N and jh_tele_sel_N (cfg/jh/binds/saveloc.cfg): the dropdown's text, and the list's Selected marker.
 //   Use Large Saveloc Hotbar (resource/ui/custom/largesaves/largesaves_on.res) hides this Saves group and narrows this bar, and shows the large bar (mainmenu_largesaves.res).
 // - The panel is the mockup's Inset Well: a 3-unit rim a shade lighter (Button_Panel_Rim) around a well in the usual panel colour. Their lines
 //   are 9-slice textures (Rim, Well; made by tools/build_menu_window.py, shared with the pause menu window): 1 px lines and a 1-unit well

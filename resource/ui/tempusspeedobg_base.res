@@ -1,5 +1,5 @@
 // The Tempus speedo's background, hidden until tempusspeedobg.res shows it. #based by scripts/hudlayout.res after the
-// logged files that move, resize and color it (cfg/customization/jh_tempusspeedo.cfg). A panel per height, each with
+// logged files that move, resize and color it (cfg/jh/settings/tempusspeedo.cfg). A panel per height, each with
 // its own ypos, since near the bottom of the screen how far down it can go depends on its height.
 "Hudlayout"
 {

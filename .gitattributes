@@ -14,3 +14,4 @@ resource/chat_english.txt diff
 /screenshots export-ignore
 SHOWCASE.md export-ignore
 /tools export-ignore
+/cfg/jh/dev export-ignore

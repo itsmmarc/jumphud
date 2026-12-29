@@ -178,13 +178,13 @@ def logo(name, suffix=""):
 
 
 def title():
-    """The window's title, a button: opens the console and prints the version (cfg/jh_versioninfo.cfg)."""
+    """The window's title, a button: opens the console and prints the version (cfg/jh/core/version.cfg)."""
     w = text_width("JumpHUD", "Bold", 18) + 4
     return Panel("Title", "CExButton", 28, 0, w, HEADER, 3, Font="Menu_Group", LabelText="JumpHUD",
                  TextAlignment="west", Use_Proportional_Insets=1, TextInsetX=0,     # a button's default inset cut it off
                  # 4: Header, Window_*, MenuWindow, then MainMenuOverride, which runs "engine" commands (AUTO counts
                  # from MenuWindow, which this builder writes as the root)
-                 Command="engine showconsole; exec jh_versioninfo.cfg", ActionSignalLevel=4,
+                 Command="engine showconsole; jh_version", ActionSignalLevel=4,
                  Sound_Depressed="UI/buttonclick.wav", PaintBackground=0, PaintBorder=0, FGColor=C_TEXT,
                  DefaultFGColor_Override=C_TEXT, ArmedFGColor_Override=C_LAMP, DepressedFGColor_Override=C_LAMP,
                  SelectedFGColor_Override=C_TEXT)
@@ -247,7 +247,7 @@ window.add(layout("Window_InGame", False), layout("Window_AtMenu", True))
 # window, mirrored on the right, the Steam friends list in its well, as tall as the in-game menu window (at the main menu
 # too). FriendsList is a gamemenu.res entry with no SubButton and no OnlyInGame/OnlyAtMenu, so it shows in both.
 # The list costs performance, so the window is only loaded while the setting is on: it's in its own file
-# (resource/ui/custom/friends/friends.res), which jh_friends_on (cfg/customization/jh_tfsettings.cfg) logs as the #base of
+# (resource/ui/custom/friends/friends.res), which jh_friends_on (cfg/jh/settings/tfsettings.cfg) logs as the #base of
 # cfg/jumphud/jh_friends.txt. mainmenu_window.res keeps a stub of it, hidden: TF2 keeps a panel it made once, with its last
 # settings, after its block stops loading, so turning it off would otherwise leave it showing until a restart.
 # ---------------------------------------------------------------------------------------------------------------------

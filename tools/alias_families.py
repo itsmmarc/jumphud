@@ -1,7 +1,7 @@
 # Lists each alias family in the given cfg files as prefix_{option|option},
 # with the file under tf/cfg/jumphud/ it logs to. Colour options collapse to
 # <20 colors>, and numbered options to a range. Skips _clear, _log and _resN.
-# Usage, from the HUD root: python tools/alias_families.py cfg/customization/*.cfg
+# Usage, from the HUD root: python tools/alias_families.py cfg/jh/settings/*.cfg
 
 import re, sys, os
 colors = set("white tan grey black maroon red salmon orange yellow olive green forest teal cyan blue navy purple violet pink magenta".split())

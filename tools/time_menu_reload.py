@@ -19,7 +19,7 @@ from hud_preview import Rcon  # noqa: E402
 
 RUNS = int(sys.argv[1]) if len(sys.argv) > 1 else 10
 rcon = Rcon("127.0.0.1", int(os.environ.get("TF2_RCON_PORT", 27025)), os.environ["TF2_RCON_PASSWORD"], timeout=30)
-rcon.run("exec jh_settings_menu; exec jh_settings_menu_logs; jh_m_pop_clear; cl_mainmenu_safemode 1; hud_reloadscheme", timeout=30)
+rcon.run("exec jh/menu/settings_menu.cfg; exec jh/menu/settings_menu_logs.cfg; jh_m_pop_clear; cl_mainmenu_safemode 1; hud_reloadscheme", timeout=30)
 time.sleep(2)
 
 

@@ -2,7 +2,7 @@
 // PIPE TIMER
 // ===========================================================================================================================
 // The bar is full 2.15 seconds after a pipe is fired.
-// "PIPETIMER" in cfg/jh_aliases.cfg runs DemoPipeTimerStart, Show and Hide
+// "PIPETIMER" in cfg/jh/binds/slots_timers.cfg runs DemoPipeTimerStart, Show and Hide
 //
 // Animate searches the whole HUD for its panel, from the top, for every line. That stutters when it's run on a key press.
 // So each event here only does a RunEventChild to the HUD element that holds the panels, and the event it runs is searched for

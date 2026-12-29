@@ -23,13 +23,13 @@ python tools/build_settings_test.py  # the .res files, the cfg, and the hover te
 | --- | --- |
 | `resource/ui/mainmenu_settings_test.res` | every panel, with its defaults |
 | `resource/ui/mainmenu_settings_test_state.res` | `#base` lines for its log files |
-| `cfg/jh_settings_test.cfg` | the aliases |
+| `cfg/jh/dev/settings_test.cfg` | the aliases |
 | `materials/vgui/logos/jh/settings/hover/*.vtf` | the hover images, one per size used |
 
 How it's loaded and opened:
 
 - **Loading:** `resource/ui/mainmenuoverride.res` and `scripts/hudlayout.res` `#base` the state file and then the panels file, before `mainmenu_hotbar.res`. Both lines are marked temporary.
-- **Opening:** in the console, `exec jh_settings_test; jh_settest_show`. The user has `jh_settest_show // TEMP` in `cfg/jh_setup.cfg`. `jh_settest_reset` clears every test log.
+- **Opening:** in the console, `exec jh/dev/settings_test.cfg; jh_settest_show`. The user has `jh_settest_show // TEMP` in `cfg/jh_setup.cfg`. `jh_settest_reset` clears every test log.
 - **Reloading:** `.res` and VTF changes apply with `hud_reloadscheme`. Font, scheme and `font_paths.res` changes need a game restart. Claude can restart it: `quit` over RCON, then `tf_win64_claude.lnk` in the TF2 folder.
 - **Previewing:** `hud_preview.py --no-reload --defer-frames 60 --run "<aliases>; hud_reloadscheme" --wait 2 --rect c-292 c-216 584 432 --pad 0 --scale 0.888889` captures the test bed at 2 px a unit (1920 x 1080), the same scale as the mockup's `/testbed` in a 1900 x 1091 browser window.
 
@@ -76,7 +76,7 @@ Before regenerating, diff the generated `.res` against git, because the user may
 - **Checks without the game:**
   - `preview_res.py <res> <png> --show SettingsTest --scale 2` renders the panels roughly.
   - `simulate_logs.py <cfg> <res> <merged.res> <alias>...` plays aliases and merges their logs, for example `jh_settest_sec_pickers` to open Pickers.
-- **Other tools:** `alias_families.py` lists the existing `cfg/customization` alias families. `settings_map.md` maps every setting to its alias and log file.
+- **Other tools:** `alias_families.py` lists the existing `cfg/jh/settings` alias families. `settings_map.md` maps every setting to its alias and log file.
 
 ## Text fields
 

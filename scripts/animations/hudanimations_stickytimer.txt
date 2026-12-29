@@ -4,7 +4,7 @@
 // Stickies arm 0.8 seconds after they're fired, which is 0.81 on a 66 tick server (54 ticks). That's the stock launcher and
 // the Sticky Jumper: the Quickiebomb Launcher takes 0.6 and the Scottish Resistance 1.6.
 // The launcher fires when attack is released, or by itself after charging for 4 seconds, and can fire again 0.6 seconds later.
-// The state (sticky ready, attack held) is kept in aliases: "STICKY TIMER" in cfg/jh_aliases.cfg
+// The state (sticky ready, attack held) is kept in aliases: "STICKY TIMER" in cfg/jh/binds/slots_timers.cfg
 
 // A sticky was fired. Firing another one runs this again, which drops everything still queued here and restarts the bar.
 event StickyTimer_Fill

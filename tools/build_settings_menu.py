@@ -10,8 +10,8 @@
 #   resource/ui/mainmenu_settings.res        the menu (MainMenuOverride's SafeMode panel, which HUD SETTINGS opens)
 #   resource/ui/hudsettings/                 each open section's list and each popover, #base'd only while shown
 #   resource/ui/mainmenu_settings_state.res  #base lines for its logged files, loaded before the panels
-#   cfg/jh_settings_menu.cfg                 its aliases (exec'd by cfg/jh_setup.cfg), and the settings' own in
-#   cfg/jh_settings_menu_logs.cfg            this one: TF2 won't exec a file over 1 MB
+#   cfg/jh/menu/settings_menu.cfg                 its aliases (exec'd by cfg/jh_setup.cfg), and the settings' own in
+#   cfg/jh/menu/settings_menu_logs.cfg            this one: TF2 won't exec a file over 1 MB
 #   materials/vgui/logos/jh/settings/previews/  tile images, from the mockup's previews
 #   resource/scheme/fonts_scheme.res         the font list's fonts (a block between markers)
 #   the preview (build_preview.py): its textures in materials/vgui/logos/jh/settings/preview/, and Preview_* fonts in
@@ -799,7 +799,7 @@ def hidden_by_default(s):
     return bool(cond) and SETTINGS[cond["id"]]["default"] != cond["value"]
 
 
-startup_lines = []   # run at the end of jh_settings_menu.cfg
+startup_lines = []   # run at the end of jh/menu/settings_menu.cfg
 
 
 def build_row(sid, s, w, y, broken):
@@ -993,7 +993,7 @@ def swatch_box(name, x, y, size, look):
 
 
 def spray_binds(y):
-    """SprayBinds.svelte: every +jh_spraypaint_<colour> bind (rainbow first, like jh_spraylist.cfg), 2 columns, each
+    """SprayBinds.svelte: every +jh_spraypaint_<colour> bind (rainbow first, like cfg/jh/core/spraylist.cfg), 2 columns, each
     with its colour, under an example bind. Returns (panel, height)."""
     p = box("SprayBinds", 0, y, LIST_W, 0, 1)
     yy = 2
@@ -1011,7 +1011,7 @@ def spray_binds(y):
               command_field(f"Cmd_{look}", cx + 15, cy, col_w - 15, f"+jh_spraypaint_{look.lower()}"))
     rows = -(-len(looks) // 2)
     yy += rows * 12 + (rows - 1) * 2 + 4
-    # the FB and WH versions (jh_aliases.cfg): a compact badge before each example, 2 units apart like the mockup
+    # the FB and WH versions (cfg/jh/binds/spraypaint.cfg): a compact badge before each example, 2 units apart like the mockup
     text = "You can also bind fullbright and wallhack sprays as follows."
     p.add(wrapped("AltText", LABEL_X, yy, TEXT_W, text))
     yy += text_lines(text) * LINE + 4
@@ -1027,7 +1027,7 @@ def spray_binds(y):
 
 
 def tempus_spray_binds(y):
-    """TempusSprayBinds.svelte: an sm_spray bind for each spray in jh_spraylist.cfg, 2 columns of textures: its 44
+    """TempusSprayBinds.svelte: an sm_spray bind for each spray in cfg/jh/core/spraylist.cfg, 2 columns of textures: its 44
     thumbnail and name, then its bind, with its FB and WH binds under it (they share its image). Each row of 2 is as tall
     as its taller texture. Returns (panel, height)."""
     p = box("TempusSprayBinds", 0, y, LIST_W, 0, 1)
@@ -1378,7 +1378,7 @@ for f in [*new_files, *word_files.values()]:
 # ---------------------------------------------------------------------------------------------------------------------
 existing = set()
 for f in (HUD / "cfg").rglob("*.cfg"):
-    if f.name in ("jh_settings_menu.cfg", "jh_settings_menu_logs.cfg"):
+    if f.name in ("settings_menu.cfg", "settings_menu_logs.cfg"):
         continue
     existing |= set(re.findall(r'(?m)^\s*alias\s+"?([\w.]+)"?', f.read_text(encoding="utf-8", errors="replace")))
 clash = [n for n in SA.NEW_ALIASES if n in existing]
@@ -1634,18 +1634,18 @@ menu_header = [
     "=" * 100,
 ]
 menu_cfgs = {
-    "jh_settings_menu.cfg":
+    "settings_menu.cfg":
         ["// Aliases the menu adds: GAP ones over the HUD's own, NEW ones log files nothing reads yet (the feature isn't built)"]
         + new_lines + file_lines + ["", "// Colour pickers (shared_color)"] + color_lines
         + preview_lines
         + ["", "// Reset All and the sections' Resets"] + reset_lines
         + ["", "// What the Tempus speedo's position keys do: the default's, then the saved position's (position_row)"] + startup_lines,
-    "jh_settings_menu_logs.cfg":
+    "settings_menu_logs.cfg":
         ["// The menu's logged files"] + [line for log in LogFile.all for line in aliases(log) + [""]],
 }
 for name, body in menu_cfgs.items():
-    write_cfg(HUD / "cfg" / name, menu_header, body)
-    size = (HUD / "cfg" / name).stat().st_size
+    write_cfg(HUD / "cfg/jh/menu" / name, menu_header, body)
+    size = (HUD / "cfg/jh/menu" / name).stat().st_size
     assert size < CFG_MAX, f"{name} is {size} bytes: TF2 won't exec more than {CFG_MAX}, split it further"
 write_hover_textures()
 print(f"{len(LogFile.all)} logged files, {len(_previews)} tile images; {DATA['source']}")

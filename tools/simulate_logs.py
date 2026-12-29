@@ -2,7 +2,7 @@
 # files over the .res like #base does (logged keys win), and writes the merged .res, which preview_res.py can draw.
 # Usage, from the HUD root:
 #   python tools/simulate_logs.py <cfg> <res> <merged.res> <alias> [<alias> ...]
-#   e.g. python tools/simulate_logs.py cfg/jh_settings_test.cfg resource/ui/mainmenu_settings_test.res out.res jh_settest_show
+#   e.g. python tools/simulate_logs.py cfg/jh/dev/settings_test.cfg resource/ui/mainmenu_settings_test.res out.res jh_settest_show
 import re, sys
 from pathlib import Path
 cfg = Path(sys.argv[1]).read_text()

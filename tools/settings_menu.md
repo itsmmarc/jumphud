@@ -24,7 +24,7 @@ From the HUD root:
 | `resource/ui/mainmenu_settings.res`           | The menu: MainMenuOverride's `SafeMode` panel, which HUD SETTINGS shows (`cl_mainmenu_safemode 1`) |
 | `resource/ui/hudsettings/`                    | Each open section's list and each popover, `#base`d by `jh_m_view` / `jh_m_pop` only while shown   |
 | `resource/ui/mainmenu_settings_state.res`     | `#base` lines for its logged files                                                                 |
-| `cfg/jh_settings_menu.cfg`, `cfg/jh_settings_menu_logs.cfg` | Its aliases, exec'd by `cfg/jh_setup.cfg`. Two files because TF2 won't exec one over 1 MB (the builder checks) |
+| `cfg/jh/menu/settings_menu.cfg`, `cfg/jh/menu/settings_menu_logs.cfg` | Its aliases, exec'd by `cfg/jh_setup.cfg`. Two files because TF2 won't exec one over 1 MB (the builder checks) |
 | `tools/build_resolution_prompt.py`            | The first-run resolution prompt (`resource/ui/mainmenu_resolution_prompt.res`), uses the menu's hover textures |
 | `tools/make_frame_borders.py`                 | Display > Resolution: FrameBorder's header lines per screen height (`resource/ui/custom/frameborder/`) |
 | `tools/build_demo_ui.py`                      | The demo windows (`resource/demouipanel*.res`): 1 px buttons, and Display > Resolution's offsets under the header (`resource/ui/custom/demoui/`) |
@@ -111,7 +111,7 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
 - **Tempus Speedo** (`position_row`, `menu_controls.stepper`, `step_slider`). The position isn't a cvar, so it can't be
   dragged. `jh_m_ty_p<n>` picks one: the HUD's alias, the row's and preview's log, then `jh_m_ty_s<n>`, which points the
   four keys (`jh_m_ty_k0` to `k3`) at the positions they'd go to. `jh_m_tspeedoyoff_o.txt` holds that alias's name, and
-  `jh_settings_menu.cfg` execs it at its end, so a restart keeps it without sending the server a command. The strips over
+  `jh/menu/settings_menu.cfg` execs it at its end, so a restart keeps it without sending the server a command. The strips over
   the preview (`position_picker`) run the same aliases, and are in their own split file. TF2 reads
   a text like `0.67` as a float and shows `0.670000`, so the value is a label per digit. It shows `-.--` until a position
   is picked (the mockup's `"Default"`), and the keys and preview start from 0.67 (`startsAt`). The opacity slider (`step_slider`) is a button per
@@ -281,7 +281,7 @@ down to about 0.96 s.
   World settings have no preview. Projectiles and Visibility have none either, as in the mockup (68a0a2f).
 - A rebuild that renames or moves preview panels leaves earlier picks pointing at the old names. Run
   `python tools/refresh_menu_logs.py` (then `hud_reloadscheme`): it finds each jh_m_ log's pick by its control state
-  and rewrites it with the current aliases. The running game also keeps the old aliases until `exec jh_settings_menu; exec jh_settings_menu_logs` (or a
+  and rewrites it with the current aliases. The running game also keeps the old aliases until `exec jh/menu/settings_menu.cfg; exec jh/menu/settings_menu_logs.cfg` (or a
   restart): picks made before that write the old layout. Over RCON the menu's aliases can't log (echo goes to the RCON client).
 - Preview layers are siblings or sit in f0 groups: a p size inside another p-sized box came out smaller or misplaced
   in-game (input keys and their labels, charge markers, bar lines).

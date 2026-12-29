@@ -769,7 +769,7 @@ def _kv_parse(path):
 
 
 BARS_DIR = HUD / "speedo_b"
-# The bar settings that change speedo_b/'s files, their values and default (cfg/customization/jh_barspeedos.cfg)
+# The bar settings that change speedo_b/'s files, their values and default (cfg/jh/settings/barspeedos.cfg)
 # In the order that shares the most condition boxes (_bars: 131 panels, against 141 in the menu's order)
 BAR_SETTINGS = [("barMarkers", (True, False), True), ("barVertical", (True, False), True),
                 ("barClass", ("Demoman", "Soldier"), "Demoman"), ("barCompact", (False, True), False),

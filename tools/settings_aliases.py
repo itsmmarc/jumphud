@@ -1,4 +1,4 @@
-# What each HUD Settings menu option runs: the HUD's own aliases (cfg/customization/), a cvar, or an alias this menu
+# What each HUD Settings menu option runs: the HUD's own aliases (cfg/jh/settings/), a cvar, or an alias this menu
 # adds (NEW_ALIASES). Keyed by the mockup's setting ids (tools/mockup_settings.json). tools/settings_map.md explains the
 # choices; build_settings_menu.py checks every alias named here exists.
 #
@@ -54,7 +54,7 @@ FONT_KEYS = {  # mockup font name: the suffix of jh_font_prim_* and jh_font_mono
 }
 
 
-DEFAULT_FONTS = {"prim": "IBM Plex Sans Condensed", "mono": "IBM Plex Mono"}  # empty font files (cfg/customization/jh_fonts.cfg)
+DEFAULT_FONTS = {"prim": "IBM Plex Sans Condensed", "mono": "IBM Plex Mono"}  # empty font files (cfg/jh/settings/fonts.cfg)
 
 
 def fonts(kind, names):
@@ -77,7 +77,7 @@ def tempus_spray_key(name):
 
 
 def tempus_spray(n, names):
-    """A Weapon Sprays slot (the Tempus plugin's decal n): jh_tspray<n>_<spray> in cfg/customization/jh_jumpsettings.cfg
+    """A Weapon Sprays slot (the Tempus plugin's decal n): jh_tspray<n>_<spray> in cfg/jh/settings/jumpsettings.cfg
     logs the spray's VMT as the include of the decal's patch material, and Default clears it (the game's own decal)."""
     return {"Default": f"jh_tspray{n}_default", **{s: f"jh_tspray{n}_{tempus_spray_key(s)}" for s in names}}
 
@@ -124,7 +124,7 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
                                   [f"jh_tempus_sidepanel_{p}" for p in ("tl", "tr", "ml", "def", "bl", "br")]),
         "tempusBackground": toggle("jh_tempusbg_enable", "jh_tempusbg_disable"),
         "tempusSpeedoBg": toggle("jh_tempusspeedobg_on", "jh_tempusspeedobg_off"),
-        # the Tempus plugin's own speedo (cfg/customization/jh_tempusspeedo.cfg, tools/build_tempus_speedo.py)
+        # the Tempus plugin's own speedo (cfg/jh/settings/tempusspeedo.cfg, tools/build_tempus_speedo.py)
         "tempusSpeedoYoff": {f"{v / 100:.2f}": f"jh_tspeedo_yp_{v}" for v in range(101)},
         "tempusSpeedoColor": color("jh_tspeedo_cp_", Default="jh_tspeedo_cp_default", Rainbow="jh_tspeedo_cp_rainbow"),
         "tempusSpeedoAdditive": toggle("jh_tspeedo_additive_on", "jh_tspeedo_additive_off"),
@@ -139,7 +139,7 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "scoreboardStyle": choices(["Simple", "Detailed"], ["jh_scoreboard_detailed_off", "jh_scoreboard_detailed_on"]),
         "scoreboardMouse": cvar("tf_scoreboard_mouse_mode"),
         "scoreboardPing": cvar("tf_scoreboard_ping_as_text"),
-        # TF2's own cvars, but for the font's size and edge and the healing color (cfg/customization/jh_damagenumbers.cfg)
+        # TF2's own cvars, but for the font's size and edge and the healing color (cfg/jh/settings/damagenumbers.cfg)
         "damageNumbers": cvar("hud_combattext"),
         "healingNumbers": cvar("hud_combattext_healing"),
         "damageBatching": cvar("hud_combattext_batching"),
@@ -156,7 +156,7 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
                              **{r: f"jh_resolution_{r[:-1]}" for r in
                                 ["2160p", "1440p", "1200p", "1080p", "1024p", "900p", "768p", "720p", "664p", "600p"]}},
         # ------------------------------------------------------------------ World
-        # Mirror World is a shader tile; every other tile and None undo it through jh_shader_unmirror (jh_shaders.cfg)
+        # Mirror World is a shader tile; every other tile and None undo it through jh_shader_unmirror (cfg/jh/settings/shaders.cfg)
         "shader": {"None": "jh_shader_none", "Mirror World": "jh_shader_mirrorworld", "Exposure": "jh_shader_exposure", "Celshade": "jh_shader_celshade",
                    "Oilpaint": "jh_shader_oilpaint", "PSX": "jh_shader_psx", "Fullbright": "jh_shader_fullbright",
                    "Nightmode": "jh_shader_nightmode", "Rain": "jh_shader_rain", "Kitsune": "jh_shader_kitsune",

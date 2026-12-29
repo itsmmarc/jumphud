@@ -13,7 +13,7 @@
 # Chatscheme line borders are a unit thick and their offsets scale, so lines can't draw clean corners; a 9-slice can. Its corners
 # are drawn in units (4 here, as far in as the chat's content), so each height gets textures whose corners are 1:1 there (4 units
 # = 6 px at 720p, 9 at 1080p, 12 at 1440p). Heights where 4 units isn't whole pixels use the nearest set (RESOLUTIONS in
-# cfg/customization/jh_tfsettings.cfg). chatscheme_base.res uses the 1440p set, so an empty jh_chatframe.txt means 1440p.
+# cfg/jh/settings/tfsettings.cfg). chatscheme_base.res uses the 1440p set, so an empty jh_chatframe.txt means 1440p.
 import sys
 from pathlib import Path
 

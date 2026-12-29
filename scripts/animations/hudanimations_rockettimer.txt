@@ -2,7 +2,7 @@
 // ROCKET TIMER
 // ===========================================================================================================================
 // Rocket launchers fire every 0.8 seconds, which is 0.81 on a 66 tick server (54 ticks).
-// The state (rocket ready, attack held) is kept in aliases: "ROCKET TIMER" in cfg/jh_aliases.cfg
+// The state (rocket ready, attack held) is kept in aliases: "ROCKET TIMER" in cfg/jh/binds/slots_timers.cfg
 
 // Attack held: a fill per rocket. They're all timed from the first one, so the bar doesn't drift from the real shots.
 // If attack is held for longer than this, the last fill's jhj_rt_end starts it again.

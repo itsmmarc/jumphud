@@ -3,7 +3,7 @@
 Layout from the old jumphud's Save Locations bar (v2.6.4, mainmenuoverride_base.res): top centre, a row of save slots 0-10 then
 the Save key, and under it a row of teleport slots 0-10 then the Teleport key. Styled like the main menu hotbar, 10% smaller
 (resource/ui/mainmenu_hotbar.res): its Inset Well panel, heading and grid, and each key is a copy of a hotbar key. Slots are
-toggle keys whose _On layer shows the selected slot (logged by jh_lsave_sel_N / jh_ltele_sel_N, cfg/jh_aliases.cfg); Save and
+toggle keys whose _On layer shows the selected slot (logged by jh_lsave_sel_N / jh_ltele_sel_N, cfg/jh/binds/saveloc.cfg); Save and
 Teleport are stateless keys like the hotbar's.
 
 The bar is LargeSaves, a gamemenu.res entry (OnlyInGame, so it hides at the main menu, like Hotbar), and each key's click is a
@@ -158,7 +158,7 @@ HEADER = f"""// ================================================================
 // LARGE SAVELOC BAR, built by tools/build_large_saves.py (edit that, then rebuild). HUD Settings > Jump > Hotbar > Use Large Saveloc Hotbar.
 // The old jumphud's Save Locations layout (slots 0-10 and Save, then slots 0-10 and Teleport) in the hotbar's style; each key copies a hotbar key.
 // Hidden (0 x 0) unless cfg/jumphud/jh_largesaves.txt #bases resource/ui/custom/largesaves/largesaves_on.res. The selected slots' _On layers
-// are logged by jh_lsave_sel_N and jh_ltele_sel_N (cfg/jh_aliases.cfg), #based before this file.
+// are logged by jh_lsave_sel_N and jh_ltele_sel_N (cfg/jh/binds/saveloc.cfg), #based before this file.
 // ==================================================================================================================================================
 """
 

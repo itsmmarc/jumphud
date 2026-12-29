@@ -5,8 +5,8 @@
 # Writes:
 #   resource/ui/mainmenu_settings_test.res        the panels (complete, with their defaults)
 #   resource/ui/mainmenu_settings_test_state.res  #base lines for its logged files, loaded before the panels
-#   cfg/jh_settings_test.cfg                      the aliases
-# In-game: exec jh_settings_test; jh_settest_show. Close it with its X, or jh_settest_hide.
+#   cfg/jh/dev/settings_test.cfg                      the aliases
+# In-game: exec jh/dev/settings_test.cfg; jh_settest_show. Close it with its X, or jh_settest_hide.
 #
 # Before regenerating, diff the .res against the last generated version and move any hand-tuned values into
 # menu_kit.py's constants or this file, so they aren't lost.
@@ -262,17 +262,17 @@ write_res(HUD / "resource/ui/mainmenu_settings_test.res", [frame], [
     "HUD SETTINGS CONTROL TEST BED: one of each control from the jumphud-svelte mockup, in the Dev Keys style.",
     "Made by tools/build_settings_test.py. Tune values there or in tools/menu_kit.py, or note hand edits before regenerating.",
     "Loaded by mainmenuoverride.res and scripts/hudlayout.res, after mainmenu_settings_test_state.res (its logged files).",
-    "Hidden until jh_settest_show (cfg/jh_settings_test.cfg).",
+    "Hidden until jh_settest_show (cfg/jh/dev/settings_test.cfg).",
 ])
 write_state(HUD / "resource/ui/mainmenu_settings_test_state.res", LogFile.all, "../../../../cfg/jumphud/")
 body = ["// Popovers never survive a restart, and the test bed starts hidden", ""]
 for log in LogFile.all:
     body += aliases(log) + [""]
 body.append(reset_line)
-write_cfg(HUD / "cfg/jh_settings_test.cfg", [
+write_cfg(HUD / "cfg/jh/dev/settings_test.cfg", [
     "=" * 100,
     "HUD SETTINGS CONTROL TEST BED (resource/ui/mainmenu_settings_test.res). Made by tools/build_settings_test.py.",
-    "Not run at startup. In the console: exec jh_settings_test; jh_settest_show",
+    "Not run at startup. In the console: exec jh/dev/settings_test.cfg; jh_settest_show",
     "=" * 100,
 ], body)
 # the hotbar's slot lists (resource/ui/mainmenu_hotbar.res, hand-written) use the same list hover images

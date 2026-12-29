@@ -17,7 +17,7 @@ a strip beside the fill (user-tested at 2160p), so there the side rims widen to 
 Line offsets don't scale like the lines: they're doubled at 2160p (offset_scale), so the inner lines' offsets are halved.
 
 At 1440p this is the hand-made version that lined up in-game. Each goes in resource/ui/custom/frameborder/<height>.res,
-which jh_resolution_<height> logs a #base line for (cfg/customization/jh_tfsettings.cfg); heights up to 1080p share
+which jh_resolution_<height> logs a #base line for (cfg/jh/settings/tfsettings.cfg); heights up to 1080p share
 1080.res. The default (an empty log) is resource/sourcescheme_base.res's plain top: rim above the caption fill only,
 which looks right at any height, so a first launch looks fine before the restart that applies the prompt's pick.
 

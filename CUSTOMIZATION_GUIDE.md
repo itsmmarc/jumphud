@@ -481,20 +481,20 @@ Back up these files before updating the HUD, as an update can replace them.
 
 | File or folder                                              | What you can change                                                       |
 | ----------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `cfg/#tempus_speedo_config.cfg`                             | A Tempus speedo color or position that isn't in the menu                  |
-| `cfg/#thirdperson_camera.cfg`                               | Thirdperson camera. Remove `//` from the start of a line to use it.       |
-| `cfg/#jumpconfig.cfg`, `cfg/#casualconfig.cfg`              | Settings and binds for each mode                                          |
-| `cfg/#jump_class_config/`, `cfg/#casual_class_config/`      | Settings and binds for each class in each mode                            |
+| `cfg/#user/tempus_speedo.cfg`                               | A Tempus speedo color or position that isn't in the menu                  |
+| `cfg/#user/thirdperson_camera.cfg`                          | Thirdperson camera. Remove `//` from the start of a line to use it.       |
+| `cfg/#user/jump.cfg`, `cfg/#user/casual.cfg`                | Settings and binds for each mode                                          |
+| `cfg/#user/jump/`, `cfg/#user/casual/`                      | Settings and binds for each class in each mode                            |
 | `materials/speedo/colors/ranges/`                           | [Dynamic color ranges](#changing-the-ranges)                              |
 
 The class configs need some extra setup, which is covered in the [config guide](CONFIG_GUIDE.md).
 
-The Tempus speedo's color and position are in [HUD Settings](#tempus-speedo). To use others, remove the `//` from these lines in `#tempus_speedo_config.cfg`:
+The Tempus speedo's color and position are in [HUD Settings](#tempus-speedo). To use others, remove the `//` from these lines in `cfg/#user/tempus_speedo.cfg`:
 
 - `sm_speedocustom 255 255 255` sets the color using red, green and blue values. The plugin's default is `255 50 50`.
 - `sm_speedo_yoff 0.67` sets the height: `0` is the top of the screen, `0.5` is the middle and `1` is the bottom.
 
-These apply when you use the Tempus speedo keys on the hotbar. The Tempus HUD sometimes goes back to its normal color. Turning it off and on again usually fixes this.
+These apply when you use the Tempus speedo keys on the hotbar, and when you spawn if your class configs are set up. The Tempus HUD sometimes goes back to its normal color. Turning it off and on again usually fixes this.
 
 ## Console commands
 
