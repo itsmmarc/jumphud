@@ -104,7 +104,7 @@ def main():
     for c in [*COLOR_NAMES, "Rainbow"]:
         n = c.lower()
         out.append(f'alias jh_tspeedo_cp_{n} "jh_tspeedo_c_clear; jh_tspeedo_c_log; echo jh_tspeedo_c_{n}; console_unlog; jh_tspeedo_c_{n}"')
-    out.append('alias jh_tspeedo_cp_default "jh_tspeedo_c_clear"    // sends no color')
+    out.append('alias jh_tspeedo_cp_default "jh_tspeedo_c_clear; sm_speedored; sm_speedored"    // the saved file stays empty, so spawning sends no color. The second sm_speedored goes back to the plugin default')
 
     out += ["", "// ADDITIVE COLOR: \"additive\" on the CenterPrintText font (resource/clientscheme.res), 1 by default. Only changes after a restart",
             'alias jh_tspeedo_additive_on "jh_tspeedo_additive_clear"',
