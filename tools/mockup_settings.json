@@ -495,6 +495,12 @@
                 },
                 {
                   "type": "color",
+                  "id": "stickyZeroColor",
+                  "label": "0 Stickies Color",
+                  "default": "bg-m0re-white"
+                },
+                {
+                  "type": "color",
                   "id": "stickyArmColor",
                   "label": "Sticky Arming Color",
                   "default": "bg-m0re-grey"
