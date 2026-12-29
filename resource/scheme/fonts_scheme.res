@@ -28,7 +28,7 @@
                 "antialias"         "1"
             }
         }
-        "Ingame_Large_Shadow"    // copy of Ingame_Large for shadow labels, made by tools/shadow_fonts.py
+        "Ingame_Large_Shadow"    // the _Shadow fonts are copies for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
@@ -50,7 +50,7 @@
                 "antialias"         "1"
             }
         }
-        "Ingame_Medium_Shadow"    // copy of Ingame_Medium for shadow labels, made by tools/shadow_fonts.py
+        "Ingame_Medium_Shadow"
         {
             "1"
             {
@@ -138,7 +138,7 @@
                 "antialias"         "1"
             }
         }
-        "Score_Small_Shadow"    // copy of Score_Small for shadow labels, made by tools/shadow_fonts.py
+        "Score_Small_Shadow"
         {
             "1"
             {
@@ -156,7 +156,7 @@
                 "antialias"         "1"
             }
         }
-        "Score_Medium_Shadow"    // copy of Score_Medium for shadow labels, made by tools/shadow_fonts.py
+        "Score_Medium_Shadow"
         {
             "1"
             {
@@ -174,7 +174,7 @@
                 "antialias"         "1"
             }
         }
-        "Score_Large_Shadow"    // copy of Score_Large for shadow labels, made by tools/shadow_fonts.py
+        "Score_Large_Shadow"
         {
             "1"
             {
@@ -192,7 +192,7 @@
                 "antialias"         "1"
             }
         }
-        "Score_ExtraLarge_Shadow"    // copy of Score_ExtraLarge for shadow labels, made by tools/shadow_fonts.py
+        "Score_ExtraLarge_Shadow"
         {
             "1"
             {
@@ -245,7 +245,7 @@
                 "antialias"         "1"
             }
         }
-        "TeamName_Shadow"    // copy of TeamName for shadow labels, made by tools/shadow_fonts.py
+        "TeamName_Shadow"
         {
             "1"
             {
@@ -393,7 +393,7 @@
                 "antialias"         "1"
             }
         }
-        "m0refont12_Shadow"    // copy of m0refont12 for shadow labels, made by tools/shadow_fonts.py
+        "m0refont12_Shadow"
         {
             "1"
             {
@@ -421,7 +421,7 @@
                 "antialias"         "1"
             }
         }
-        "m0refont14_Shadow"    // copy of m0refont14 for shadow labels, made by tools/shadow_fonts.py
+        "m0refont14_Shadow"
         {
             "1"
             {
@@ -449,7 +449,7 @@
                 "antialias"         "1"
             }
         }
-        "m0refont16_Shadow"    // copy of m0refont16 for shadow labels, made by tools/shadow_fonts.py
+        "m0refont16_Shadow"
         {
             "1"
             {
@@ -477,7 +477,7 @@
                 "antialias"         "1"
             }
         }
-        "m0refont18_Shadow"    // copy of m0refont18 for shadow labels, made by tools/shadow_fonts.py
+        "m0refont18_Shadow"
         {
             "1"
             {
@@ -534,7 +534,7 @@
                 "antialias"         "1"
             }
         }
-        "m0refont24_Shadow"    // copy of m0refont24 for shadow labels, made by tools/shadow_fonts.py
+        "m0refont24_Shadow"
         {
             "1"
             {
@@ -644,7 +644,7 @@
                 "antialias"         "1"
             }
         }
-        "Uber_Spec_10_Shadow"    // copy of Uber_Spec_10 for shadow labels, made by tools/shadow_fonts.py
+        "Uber_Spec_10_Shadow"
         {
             "1"
             {
@@ -694,7 +694,7 @@
                 "antialias"         "1"
             }
         }
-        "Symbols14_Shadow"    // copy of Symbols14 for shadow labels, made by tools/shadow_fonts.py
+        "Symbols14_Shadow"
         {
             "1"
             {
@@ -714,7 +714,7 @@
                 "antialias"         "1"
             }
         }
-        "Symbols16_Shadow"    // copy of Symbols16 for shadow labels, made by tools/shadow_fonts.py
+        "Symbols16_Shadow"
         {
             "1"
             {
@@ -744,7 +744,7 @@
                 "antialias"         "1"
             }
         }
-        "Symbols20_Shadow"    // copy of Symbols20 for shadow labels, made by tools/shadow_fonts.py
+        "Symbols20_Shadow"
         {
             "1"
             {
@@ -764,7 +764,7 @@
                 "antialias"         "1"
             }
         }
-        "Symbols24_Shadow"    // copy of Symbols24 for shadow labels, made by tools/shadow_fonts.py
+        "Symbols24_Shadow"
         {
             "1"
             {
@@ -794,7 +794,7 @@
                 "antialias"         "1"
             }
         }
-        "Symbols28_Shadow"    // copy of Symbols28 for shadow labels, made by tools/shadow_fonts.py
+        "Symbols28_Shadow"
         {
             "1"
             {
@@ -836,7 +836,7 @@
                 "antialias"         "1"
             }
         }
-        "ClassSymbols24_Shadow"    // copy of ClassSymbols24 for shadow labels, made by tools/shadow_fonts.py
+        "ClassSymbols24_Shadow"
         {
             "1"
             {
@@ -896,7 +896,7 @@
                 "antialias"         "1"
             }
         }
-        "ClassSymbols120_Shadow"    // copy of ClassSymbols120 for shadow labels, made by tools/shadow_fonts.py
+        "ClassSymbols120_Shadow"
         {
             "1"
             {
@@ -959,7 +959,7 @@
                 "antialias"         "1"
             }
         }
-        "HypnotizeIcons80_Shadow"    // copy of HypnotizeIcons80 for shadow labels, made by tools/shadow_fonts.py
+        "HypnotizeIcons80_Shadow"
         {
             "1"
             {
@@ -1288,7 +1288,7 @@
                 "antialias"         "1"
             }
         }
-        "HudFontMediumBigBold_Shadow"    // copy of HudFontMediumBigBold for shadow labels, made by tools/shadow_fonts.py
+        "HudFontMediumBigBold_Shadow"
         {
             "1"
             {
@@ -1352,7 +1352,7 @@
                 "antialias"         "1"
             }
         }
-        "HudFontMediumSmallBold_Shadow"    // copy of HudFontMediumSmallBold for shadow labels, made by tools/shadow_fonts.py
+        "HudFontMediumSmallBold_Shadow"
         {
             "1"
             {
@@ -1464,7 +1464,7 @@
                 "antialias"         "1"
             }
         }
-        "HudFontSmallestBold_Shadow"    // copy of HudFontSmallestBold for shadow labels, made by tools/shadow_fonts.py
+        "HudFontSmallestBold_Shadow"
         {
             "1"
             {
@@ -1882,7 +1882,7 @@
                 "range"         "0x0000 0x007F"
             }
         }
-        "Button_Icon_M24"	// tile icons from m0rehud_icons, each a tile (30) wide with its ink centered (same size as Symbols24)
+        "Button_Icon_M24"	// tile icons from m0rehud_icons, each a tile (30) wide with its ink centered
         {
             "1"
             {
@@ -1891,7 +1891,7 @@
                 "antialias"         "1"
             }
         }
-        "Button_Icon_M28"	// the same at 28: the Ammo key's "#", whose diagonal ink is narrower than the others and looked small at 24
+        "Button_Icon_M28"	// the same at 28: the Ammo key's "#", which looks small at 24
         {
             "1"
             {
@@ -1900,7 +1900,7 @@
                 "antialias"         "1"
             }
         }
-        "Button_Icon_J24"	// tile icons from jumphud_icons, each a tile wide and centered. Its metrics are fixed, so tall 24 = em 24.
+        "Button_Icon_J24"	// tile icons from jumphud_icons, each a tile wide and centered
         {
             "1"
             {
@@ -1927,7 +1927,7 @@
                 "antialias"         "1"
             }
         }
-        "Button_Letter"	// letter icons on a key (the Tempus speedos), like the mockups' bold heading letters
+        "Button_Letter"	// letter icons on a key (the Tempus speedos)
         {
             "1"
             {
@@ -1954,7 +1954,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
-                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
+                "weight"            "700" [$LINUX]
                 "tall"              "17"
                 "weight"            "700"
                 "antialias"         "1"
@@ -1966,7 +1966,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
-                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
+                "weight"            "700" [$LINUX]
                 "tall"              "14"
                 "weight"            "700"
                 "antialias"         "1"
@@ -2000,7 +2000,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
-                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
+                "weight"            "700" [$LINUX]
                 "tall"              "13"
                 "weight"            "700"
                 "antialias"         "1"
@@ -2054,13 +2054,13 @@
                 "antialias"         "1"
             }
         }
-        "Menu_Title"	// a menu's title. Tall is 1.3 x the mockup's size (24), like the hotbar's fonts
+        "Menu_Title"	// a menu's title
         {
             "1"
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
-                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
+                "weight"            "700" [$LINUX]
                 "tall"              "31"
                 "weight"            "700"
                 "antialias"         "1"
@@ -2082,7 +2082,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
-                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
+                "weight"            "700" [$LINUX]
                 "tall"              "23"
                 "weight"            "700"
                 "antialias"         "1"
@@ -2094,7 +2094,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
-                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
+                "weight"            "700" [$LINUX]
                 "tall"              "18"
                 "weight"            "700"
                 "antialias"         "1"
@@ -2159,7 +2159,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
-                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
+                "weight"            "700" [$LINUX]
                 "tall"              "14"
                 "weight"            "700"
                 "antialias"         "1"
@@ -2171,7 +2171,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
-                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
+                "weight"            "700" [$LINUX]
                 "tall"              "14"
                 "weight"            "700"
                 "antialias"         "1"
@@ -2183,7 +2183,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
-                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
+                "weight"            "700" [$LINUX]
                 "tall"              "13"
                 "weight"            "700"
                 "antialias"         "1"
@@ -2259,7 +2259,7 @@
                 "antialias"         "1"
             }
         }
-        "Menu_Badge_Icons"	// a fullbright spray's badge: the Utilities Fullbright icon ("F") at 10, like JumpHUDIcons20's Linux size
+        "Menu_Badge_Icons"	// a fullbright spray's badge: "F" at 10
         {
             "1"
             {
@@ -2279,7 +2279,7 @@
                 "antialias"         "1"
             }
         }
-        "Menu_Badge_Icons_Small"	// the compact fullbright badge (beside a command field): "F" at 8, scaled from Menu_Badge_Icons
+        "Menu_Badge_Icons_Small"	// the compact fullbright badge: "F" at 8
         {
             "1"
             {
@@ -2323,8 +2323,8 @@
                 "antialias"         "1"
             }
         }
-        // The pause menu's window (tools/build_menu_window.py). Tall is 1.3 x the mockup's size, like the menu's other fonts.
-        // Its title is Menu_Group (14) and its Create Server "+" Menu_Tab_Bold (13).
+        // The pause menu's window (tools/build_menu_window.py).
+        // Its title is Menu_Group and its Create Server "+" Menu_Tab_Bold.
         "Menu_Window_Item"	// a menu row: Servers, Items, Quit... (11)
         {
             "1"
@@ -2341,13 +2341,13 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
-                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
+                "weight"            "700" [$LINUX]
                 "tall"              "13"
                 "weight"            "700"
                 "antialias"         "1"
             }
         }
-        "Menu_Window_Icon"	// the tool icons above the rows (Symbols18 at 15, as in the mockup)
+        "Menu_Window_Icon"	// the tool icons above the rows
         {
             "1"
             {
@@ -2357,7 +2357,7 @@
                 "antialias"         "1"
             }
         }
-        "MarlettSmall"	// a "smallcheckimage" check box's font: the box is drawn from "g" (fill), "e" (outline), "f" (empty) and "b" (tick), and its "g" sets how far in the text starts. In JH Menu Glyphs each is a 1 em cell, so the settings menu's cvar checkboxes start their text exactly 14 units in at any resolution (Marlett's "g" doesn't scale in whole units). Stock small checkboxes get the HUD Settings menu's box (an 11-unit box drawn from 1.5 units left of the cell, so the settings layers' visible 6 px of it stay empty: see tools/make_menu_font.py); a text-less one with Menu_Check, LabelText "d" and textinsetx 0 also lights its outline on hover while unticked (CheckButton.HighlightFGColor). Its "6" stands in for Marlett's (compstats' sort arrow)
+        "MarlettSmall"	// a "smallcheckimage" check box's font (tools/make_menu_font.py): "g" (fill), "e" (outline), "f" (empty), "b" (tick), and "d", the hover outline. Its "6" stands in for Marlett's (compstats' sort arrow)
         {
             "1"
             {
@@ -2640,7 +2640,7 @@
                 "antialias"         "1"
             }
         }
-        "MatchSummaryStatsAndMedals_Shadow"    // copy of MatchSummaryStatsAndMedals for shadow labels, made by tools/shadow_fonts.py
+        "MatchSummaryStatsAndMedals_Shadow"
         {
             "1"
             {
@@ -2716,7 +2716,7 @@
                 // "dropshadow"								"1"
             }
         }
-        "TargetID_Shadow"    // copy of TargetID for shadow labels, made by tools/shadow_fonts.py
+        "TargetID_Shadow"
         {
             "1"
             {
@@ -2736,7 +2736,7 @@
                 // "dropshadow"								"1"
             }
         }
-        "TargetID_Small_Shadow"    // copy of TargetID_Small for shadow labels, made by tools/shadow_fonts.py
+        "TargetID_Small_Shadow"
         {
             "1"
             {
@@ -2756,7 +2756,7 @@
                 // "dropshadow"								"1"
             }
         }
-        "TargetID_Medium_Shadow"    // copy of TargetID_Medium for shadow labels, made by tools/shadow_fonts.py
+        "TargetID_Medium_Shadow"
         {
             "1"
             {
@@ -3959,15 +3959,14 @@
             }
         }
         // >>> HUD Settings menu fonts
-        // HUD Settings menu fonts (made by tools/build_settings_menu.py): the font list shows each font in
-        // itself, at the list's size (10, so tall 13), from tools/font_list_fonts.res.
+        // The HUD Settings menu's font list, from tools/font_list_fonts.res (made by tools/build_settings_menu.py)
         "Menu_Tab_Bold"	// the current page tab (13)
         {
             "1"
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
-                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
+                "weight"            "700" [$LINUX]
                 "tall"              "17"
                 "weight"            "700"
                 "antialias"         "1"
@@ -4193,7 +4192,7 @@
             {
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
-                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
+                "weight"            "700" [$LINUX]
                 "Tall"              "13"
                 "antialias"         "1"
             }

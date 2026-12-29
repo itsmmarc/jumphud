@@ -3,11 +3,8 @@
 # Usage, from the HUD root, with the game at the main menu:
 #   python tools/time_menu_reload.py [runs]
 #
-# A click runs "<alias>; hud_reloadscheme". The game answers RCON between frames, so the time until an echo sent after
-# the command comes back covers the command (the reload rereads and reapplies every .res), and the time until a second
-# request comes back also covers the next frame, which lays out and paints the reloaded panels. Each case is compared
-# with a plain echo. Clicks are imitated with the menu's own view aliases (switching tabs), so nothing in the HUD
-# changes.
+# The game answers RCON between frames, so an echo sent after the command times the command (the reload), and a second request
+# also times the next frame. Each case is compared with a plain echo. Nothing in the HUD changes.
 import os
 import statistics
 import sys

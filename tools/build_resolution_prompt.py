@@ -1,16 +1,9 @@
 """Builds the first-run resolution prompt: resource/ui/mainmenu_resolution_prompt.res.
 
-A window over the main menu (and the pause menu) that asks for the screen height, for the Display > Resolution
-setting (window borders and the inventory background). It's hidden until cfg/jumphud/jh_resprompt.txt shows it: cfg/jh/firstrun/firstrun.cfg runs jh_resprompt_show once, and
-picking a resolution runs the setting's alias, the HUD Settings menu's log alias for it (so the menu shows the pick) and
-jh_resprompt_clear. Skip only hides it, which keeps the plain default borders. The aliases are in
-cfg/jh/settings/tfsettings.cfg.
+cfg/jh/firstrun/firstrun.cfg runs jh_resprompt_show once. Picking a resolution runs the setting's alias, the HUD Settings menu's
+log alias for it and jh_resprompt_clear; Skip only hides it (cfg/jh/settings/tfsettings.cfg).
 
-Styled like the pause menu window (tools/build_menu_window.py), an Inset Well: the rim with its shade and frame, a
-title bar plate with the title, and the well with the message, the keys, and the restart note and Skip. The
-keys use the HUD Settings menu's helpers (menu_kit): a grid like Tempus Position's, whose hover textures (key_22,
-key_open_22, button_68x20) build_settings_menu.py already makes; this script checks that they exist and writes no
-textures. Their corners are rounded over the well by Menu_Round_Well_Edge (tools/make_menu_textures.py).
+It uses hover textures that build_settings_menu.py makes, checks that they exist, and writes none.
 
 Usage, from the HUD root: python tools/build_resolution_prompt.py
 """

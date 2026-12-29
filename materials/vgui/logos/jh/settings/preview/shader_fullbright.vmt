@@ -1,4 +1,4 @@
-// HUD Settings preview: the fullbright shader (made by tools/build_preview.py). Uncompressed, stretched; the panel scales it back.
+// made by tools/build_preview.py
 "UnlitGeneric"
 {
 	"$basetexture" "vgui/logos/jh/settings/preview/shader_fullbright"

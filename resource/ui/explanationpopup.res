@@ -1,5 +1,5 @@
 // FIRST-RUN TIPS (CExplanationPopup controls) in the menu window's style, built by tools/build_explanation_popup.py.
-// Tune values there, or note hand edits before regenerating. See the script for how TF2 lays these out.
+// Tune values there, or note hand edits before regenerating.
 "Resource/UI/ExplanationPopup.res"
 {
 	"Shade"

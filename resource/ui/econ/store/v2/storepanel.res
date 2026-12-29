@@ -140,7 +140,7 @@
 	}
 	"SupportCommunityMapMakersCheckButton"
 	{
-		// text-less small checkbox: its box is MarlettSmall's, its text "d" the hover outline while unticked (CheckButton.HighlightFGColor, textinsetx 0)
+		// text-less small checkbox: its "d" is the hover outline while unticked (CheckButton.HighlightFGColor)
 		"ControlName"								"CheckButton"
 		"FieldName"									"SupportCommunityMapMakersCheckButton"
 		"XPos"										"rs1+1"

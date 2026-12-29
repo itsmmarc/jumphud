@@ -1,4 +1,4 @@
-// HUD Settings menu (made by tools/menu_kit.py): a selected option 39 x 16 units (left lamp): lit. Scaled.
+// made by tools/menu_kit.py
 "UnlitGeneric"
 {
 	"$basetexture" "vgui/logos/jh/settings/hover/sel_left_39x16_lit"

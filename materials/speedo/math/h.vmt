@@ -27,7 +27,7 @@
         // TEXTURE TRANSFORMATION VARIABLES
         // ==============================================================
         "$totalWidth"                           "256"
-        "$width"                                "35"	// change depending on font: IBM Plex Sans Condensed's, the default (an empty jh_font_width.txt)
+        "$width"                                "35"	// change depending on font (this is IBM Plex Sans Condensed's, the default)
         "$center"                               "[0.5 0.5]"
         "$scale"                                "[1 1]"
         "$rotate"                               "0"
@@ -140,8 +140,7 @@
                 {
                         "resultVar"                     "$time"
                 }
-                // The left and right digits (and their shadows) are separate materials that each run this, so the update times come from
-                // the game clock, not from when this material last updated: that way they always update on the same frame.
+                // The left and right digits are separate materials, so the update times come from the game clock to keep them on the same frame.
                 // tick = int(time * framerate). if(tick!=oldtick){update=1}
                 "Multiply"
                 {
@@ -591,13 +590,9 @@
                 // ==============================================================
                 // MARK: SPEED CORRECTION
                 // ==============================================================
-                // Speeds worked out from PlayerPosition and CurrentTime go wrong in two cases. PlayerSpeed is right on average in both, so this uses it
-                // for the size of the speed, and the position only for this speedo's share of the movement:
-                // 1. Spectating: the position hops between the target's position from the server and the client's delayed copy of it. The hops
-                //    are along the direction of travel. PlayerSpeed hops too, between the server's value and the client's jittery estimate, so
-                //    the result is smoothed. Used when the position keeps disagreeing with PlayerSpeed.
-                // 2. A map that has run for hours: CurrentTime is a 32-bit float, so its steps grow (1 ms from 2h16m, 2 ms from 4h33m) and
-                //    the time between two updates (40 ms) gets inexact. Used after $sp_longTime seconds.
+                // Speeds worked out from PlayerPosition and CurrentTime go wrong in two cases, so there PlayerSpeed gives the size of the speed:
+                // 1. Spectating: the position hops between the server's and the client's copy, so the result is smoothed.
+                // 2. A map that has run for hours: CurrentTime gets inexact. Used after $sp_longTime seconds.
                 // The same block, less what each speedo has already or doesn't need, is in math/h.vmt, math/v.vmt, bar/hspeedo_bar_math.vmt
                 // and bar/vspeedo_bar_math.vmt.
                 // new map: if(t0>t){t0=0}
@@ -609,7 +604,7 @@
                         "greaterVar"                    "$0"
                         "resultVar"                     "$sp_t0"
                 }
-                // dt = t - t0. sample = the first frame of each interval of the game clock, so the left and right digits sample together
+                // dt = t - t0. sample = the first frame of each interval of the game clock
                 "Subtract"
                 {
                         "srcVar1"                       "$time"
@@ -893,7 +888,7 @@
                         "greaterVar"                    "$1"
                         "resultVar"                     "$sp_miss"
                 }
-                // on a sample: score = score * decay + miss. A blast or a teleport is one or two misses, which stays under the limit
+                // on a sample: score = score * decay + miss
                 "Multiply"
                 {
                         "srcVar1"                       "$sp_score"
@@ -1269,8 +1264,7 @@
                 // ==============================================================
                 // MARK: SPEEDO RAINBOW
                 // ==============================================================
-                // Same color on every speedo: Sine reads only game time, so each material
-                // computes the same value each frame (a per-material random walk drifts apart).
+                // Sine reads only game time, so every speedo has the same color
                 // RED: sum of three sines on game time, clamped to 0-1
                 "Sine"
                 {

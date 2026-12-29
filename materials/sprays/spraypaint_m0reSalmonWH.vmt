@@ -1,4 +1,4 @@
-// Wallhack Salmon spraypaint: unlit and drawn through walls ($ignorez). Shader set here, since a #base can't change it.
+// Wallhack: unlit and drawn through walls ($ignorez). The shader is set here, since a #base can't change it.
 "#base"         "color/m0reSalmon.vmt"
 "#base"         "spraypaint.vmt"
 "UnlitGeneric"

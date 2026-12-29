@@ -1,4 +1,4 @@
-// HUD Settings menu (made by tools/menu_kit.py): a step of a stepped slider, 9 x 34 units: its mark lit. Scaled.
+// made by tools/menu_kit.py
 "UnlitGeneric"
 {
 	"$basetexture" "vgui/logos/jh/settings/hover_menu/step_9x34x5x14x5"

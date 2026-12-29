@@ -1,5 +1,5 @@
-// HUD SETTINGS MENU: List_speedos_demoman, from mainmenu_settings.res (jumphud-svelte 7245ccb), made by
-// tools/build_settings_menu.py. #base'd by a logged file (jh_m_view or jh_m_pop) while it shows.
+// HUD SETTINGS MENU: List_speedos_demoman, from mainmenu_settings.res, made by tools/build_settings_menu.py.
+// #base'd by a logged file (jh_m_view or jh_m_pop) while it shows.
 "speedos_demoman.res"
 {
 	"MainMenuOverride"

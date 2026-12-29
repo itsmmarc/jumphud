@@ -1,4 +1,4 @@
-// The HUD Settings preview of the vertical bar with Class: Soldier: Soldier's vertical speed has no range, so it's
+// vspeedo_bar_preview with Class: Soldier: no range, so it's
 // always Main, like the Soldier speedos' Vertical Speedo
 "#base"         "vspeedo_bar_preview.vmt"
 "UnlitGeneric"

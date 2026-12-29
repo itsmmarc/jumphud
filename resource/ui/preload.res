@@ -1,11 +1,7 @@
 // Preloads the HUD's own VMTs that sit outside materials/vgui/logos/ and vgui/replay/thumbnails/. On sv_pure servers
-// (Valve casual) such a VMT only works if it was loaded before joining; loaded for the first time on the server, it
-// draws as the missing texture (tested 2026-12-14 with a grid of test materials). A panel that exists from startup
-// (hudlayout) counts as loaded, so this lists what can first load later: options that swap speedos and bars in
-// (every variant), and panels that don't load their images before joining (the scoreboard's map time).
-// Also the HUD Settings menu's spray thumbnails whose textures are the HUD's own VTFs in materials/ (concrete, golly,
-// GooseGang): the menu needs them preloaded (user-tested). Concrete's FB and WH thumbnails share its texture.
-// Not here: other VMTs in exempt folders (they always load). Stock icons the HUD overrides are in
+// such a VMT only works if it was loaded before joining. This lists what can first load later: options that swap speedos
+// and bars in, the scoreboard's map time and the HUD Settings menu's spray thumbnails.
+// Stock icons the HUD overrides are in
 // ../dev/texture_preload.res.
 "Resource/UI/MainMenuOverride.res"
 {
@@ -49,7 +45,7 @@
                 "enabled"               "1"
                 "image"                 "../speedo/h_sol/d_r"
             }
-            "s_l"     // the shadows' materials (Shadows_Container), blurred with the Blur shadow style
+            "s_l"     // the shadows' materials (Shadows_Container)
             {
                 "ControlName"           "ImagePanel"
                 "fieldName"             "s_l"
@@ -97,7 +93,7 @@
                 "enabled"               "1"
                 "image"                 "../speedo/v_sol/d_r"
             }
-            "s_l"     // the shadows' materials (Shadows_Container), blurred with the Blur shadow style
+            "s_l"
             {
                 "ControlName"           "ImagePanel"
                 "fieldName"             "s_l"
@@ -145,7 +141,7 @@
                 "enabled"               "1"
                 "image"                 "../speedo/a_sol/d_r"
             }
-            "s_l"     // the shadows' materials (Shadows_Container), blurred with the Blur shadow style
+            "s_l"
             {
                 "ControlName"           "ImagePanel"
                 "fieldName"             "s_l"
@@ -193,7 +189,7 @@
                 "enabled"               "1"
                 "image"                 "../speedo/heighto/d_r"
             }
-            "s_l"     // the shadows' materials (Shadows_Container), blurred with the Blur shadow style
+            "s_l"
             {
                 "ControlName"           "ImagePanel"
                 "fieldName"             "s_l"
@@ -212,7 +208,7 @@
                 "image"                 "../speedo/heighto/s_r"
             }
         }
-        "MapTime"     // the scoreboard's map time (scoreboard_base.res); it has no shadows, so no s_l/s_r
+        "MapTime"     // the scoreboard's map time (scoreboard_base.res)
         {
             "ControlName"           "EditablePanel"
             "fieldName"             "MapTime"
@@ -271,7 +267,7 @@
                 "enabled"               "1"
                 "image"                 "../speedo/h_demo/d_r"
             }
-            "s_l"     // the shadows' materials (Shadows_Container), blurred with the Blur shadow style
+            "s_l"
             {
                 "ControlName"           "ImagePanel"
                 "fieldName"             "s_l"
@@ -319,7 +315,7 @@
                 "enabled"               "1"
                 "image"                 "../speedo/v_demo/d_r"
             }
-            "s_l"     // the shadows' materials (Shadows_Container), blurred with the Blur shadow style
+            "s_l"
             {
                 "ControlName"           "ImagePanel"
                 "fieldName"             "s_l"
@@ -367,7 +363,7 @@
                 "enabled"               "1"
                 "image"                 "../speedo/a_demo/d_r"
             }
-            "s_l"     // the shadows' materials (Shadows_Container), blurred with the Blur shadow style
+            "s_l"
             {
                 "ControlName"           "ImagePanel"
                 "fieldName"             "s_l"

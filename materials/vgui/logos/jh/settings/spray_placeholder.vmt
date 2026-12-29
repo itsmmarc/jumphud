@@ -1,4 +1,4 @@
-// HUD Settings menu: a spray with no thumbnail yet, a checkerboard (made by tools/build_settings_menu.py). Scaled.
+// made by tools/build_settings_menu.py
 "UnlitGeneric"
 {
 	"$basetexture" "vgui/logos/jh/settings/spray_placeholder"

@@ -1,4 +1,4 @@
-// HUD Settings preview: the scene's background, inimica (backgrounds.ts) (made by tools/build_preview.py). DXT1, stretched; the panel scales it back.
+// made by tools/build_preview.py
 "UnlitGeneric"
 {
 	"$basetexture" "vgui/logos/jh/settings/preview/background"

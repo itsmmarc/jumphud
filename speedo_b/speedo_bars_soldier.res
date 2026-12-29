@@ -1,6 +1,5 @@
-// CLASS: SOLDIER (HUD Settings > Speedo Bars > Class), #based by cfg/jumphud/jh_bspeedo_class.txt. The horizontal bar uses
-// Soldier's ranges with 1100 in the middle (hspeedo_bar_sol, 1 / 4400 like Compact's vertical bar), so its one marker
-// is Compact's 1100 one. Soldier's vertical speed has no range (jh_bspeedo_class_v.txt: always Main), so no markers.
+// CLASS: SOLDIER, #based by cfg/jumphud/jh_bspeedo_class.txt. The horizontal bar uses Soldier's ranges with 1100 in the
+// middle (hspeedo_bar_sol). Soldier's vertical speed has no range (jh_bspeedo_class_v.txt), so no markers.
 "speedo_bars_soldier.res"{
     "barspeedos"
     {

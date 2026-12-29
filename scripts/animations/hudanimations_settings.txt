@@ -1,9 +1,7 @@
 // ===========================================================================================================================
 // HUD SETTINGS PREVIEW
-// The Crosshair section's preview blinks the crosshair flash and hitmarker, as if hitting someone every 0.6 seconds, shown
-// for 0.1 and faded out over 0.1 like CrosshairFlash. The menu runs JH_PreviewHit_Start after each reload while the section is
-// open (jh_m_anim, cfg/jh_settings_menu.cfg) and JH_PreviewHit_Stop when it leaves. The panels are in MainMenuOverride, so
-// the blink runs scoped to it (like hudanimations_holdreset.txt); their names are unique there (tools/build_preview.py).
+// The Crosshair section's preview blinks the crosshair flash and hitmarker. The menu runs JH_PreviewHit_Start after each
+// reload while the section is open (jh_m_anim, cfg/jh/menu/settings_menu.cfg) and JH_PreviewHit_Stop when it leaves.
 // ===========================================================================================================================
 event JH_PreviewHit_Start
 {

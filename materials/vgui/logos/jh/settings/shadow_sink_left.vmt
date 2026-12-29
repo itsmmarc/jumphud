@@ -1,4 +1,4 @@
-// HUD Settings menu: a soft shadow right from a left edge (--sink-left), in a 4-unit panel. Scaled.
+// made by tools/make_menu_textures.py
 "UnlitGeneric"
 {
 	"$basetexture" "vgui/logos/jh/settings/shadow_sink_left"

@@ -1,4 +1,4 @@
-// demouipanel.res, the stock layout with 1 px buttons and room for the bottom border: made by tools/build_demo_ui.py.
+// The stock layout with 1 px buttons and room for the bottom border. Made by tools/build_demo_ui.py.
 // #base'd by resource/demouipanel.res, after the Display > Resolution offsets.
 "Resource\demouipanel.res"
 {

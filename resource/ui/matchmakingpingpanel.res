@@ -129,7 +129,7 @@
 	}
 	"IgnorePartyInvites"
 	{
-		// text-less small checkbox: its box is MarlettSmall's, its text "d" the hover outline while unticked (CheckButton.HighlightFGColor, textinsetx 0)
+		// text-less small checkbox: its "d" is the hover outline while unticked (CheckButton.HighlightFGColor)
 		"ControlName"								"CvarToggleCheckButton"
 		"FieldName"									"IgnorePartyInvites"
 		"XPos"										"5"
@@ -176,7 +176,6 @@
 	}
 	"KeepPartyOnSameTeam"
 	{
-		// text-less small checkbox: its box is MarlettSmall's, its text "d" the hover outline while unticked (CheckButton.HighlightFGColor, textinsetx 0)
 		"ControlName"								"CvarToggleCheckButton"
 		"FieldName"									"KeepPartyOnSameTeam"
 		"XPos"										"5"
@@ -226,7 +225,6 @@
 	}
 	"CustomPingCheckButton"
 	{
-		// text-less small checkbox: its box is MarlettSmall's, its text "d" the hover outline while unticked (CheckButton.HighlightFGColor, textinsetx 0)
 		"ControlName"								"CvarToggleCheckButton"
 		"FieldName"									"CustomPingCheckButton"
 		"XPos"										"5"

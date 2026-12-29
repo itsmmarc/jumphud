@@ -1,4 +1,4 @@
-// the main menu backgrounds: one is picked at launch (made by tools/make_backgrounds.py)
+// made by tools/make_backgrounds.py: one is picked at launch
 "chapters"
 {
 	1	"background_ambition"

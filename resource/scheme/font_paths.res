@@ -205,20 +205,20 @@
         }
         "107"   // Main menu hotbar: jumphud_icons with each tile icon a tile wide and centered, and fixed vertical metrics
         {
-            "Font"          "resource/scheme/fonts/jh_tile_icons_j.otf"   // bbox spans the win metrics, so Windows and Linux size it alike (tools/fix_tile_font_bbox.py)
+            "Font"          "resource/scheme/fonts/jh_tile_icons_j.otf"
             "Name"          "JH Tile Icons J"
         }
         "108"   // Main menu hotbar: tf2_class_icons with the speedo icons (N, R) a tile wide and centered
         {
-            "Font"          "resource/scheme/fonts/jh_tile_icons_c.ttf"   // bbox spans the win metrics, so Windows and Linux size it alike (tools/fix_tile_font_bbox.py)
+            "Font"          "resource/scheme/fonts/jh_tile_icons_c.ttf"
             "Name"          "JH Tile Icons C"
         }
         "109"   // Main menu hotbar: hypnotize_icons with the save and teleport icons (a, e) a tile wide and centered
         {
-            "Font"          "resource/scheme/fonts/jh_tile_icons_h.ttf"   // bbox spans the win metrics, so Windows and Linux size it alike (tools/fix_tile_font_bbox.py)
+            "Font"          "resource/scheme/fonts/jh_tile_icons_h.ttf"
             "Name"          "JH Tile Icons H"
         }
-        "110"   // Settings menus: the mockup's thin tick, cross and arrows on Marlett's letters (a, r, 6, 4). Made by tools/make_menu_font.py
+        "110"   // Settings menus: thin tick, cross and arrows on Marlett's letters (a, r, 6, 4). Made by tools/make_menu_font.py
         {
             "Font"          "resource/scheme/fonts/jh_menu_glyphs.ttf"
             "Name"          "JH Menu Glyphs"

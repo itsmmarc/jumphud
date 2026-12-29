@@ -1,5 +1,4 @@
-// The party chat on the main menu, styled like the console window: an Inset Well panel (Button_Panel_Rim, Button_Panel_Rim_Frame) with the
-// log and the entry sunk into the well (Menu_Field), cream text and the mono font ("Default" follows the Mono Font setting).
+// The party chat on the main menu, styled like the console window
 "Resource/UI/GlobalChat.res"
 {
 	"PartyChat"
@@ -85,8 +84,7 @@
 		"PaintBackground"							"0"
 		"PaintBorder"								"0"
 	}
-	// The game sets the log's Tall to the panel's height - YPos - 15, which would run into the entry. Pinned, YPos is
-	// subtracted: the log starts at the anchor's 17 - 12 = 5 and ends 22 above the panel's bottom, inside ChatLogBox
+	// The game sets the log's Tall from its YPos, which would run into the entry, so it's pinned (a pinned YPos is subtracted)
 	"ChatLog"
 	{
 		"FieldName"									"ChatLog"

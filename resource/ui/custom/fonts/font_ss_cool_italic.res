@@ -1,5 +1,4 @@
-// Coolvetica Italic in the sourcescheme: the base values (resource/sourcescheme_base.res). An empty jh_font_sourcescheme.txt
-// now means IBM Plex Sans Condensed (font_ss_plexcond.res, the fallback in resource/sourcescheme.res), so Coolvetica logs this.
+// Coolvetica Italic: the base values (resource/sourcescheme_base.res), as an empty jh_font_sourcescheme.txt means IBM Plex Sans Condensed
 "Scheme"
 {
 	Fonts

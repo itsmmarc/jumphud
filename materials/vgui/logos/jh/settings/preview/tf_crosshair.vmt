@@ -1,4 +1,4 @@
-// HUD Settings preview: TF2's default crosshair (made by tools/build_preview.py).
+// made by tools/build_preview.py
 "UnlitGeneric"
 {
 	"$basetexture" "vgui/logos/jh/settings/preview/tf_crosshair"

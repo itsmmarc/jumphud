@@ -16,7 +16,7 @@
         "paintborder"			"0"
 		"border"				"NoBorder"
         "RoundedCorners"                            "0"
-		"BGColor_Override"							"Black"	// ignored: the game uses chatscheme's DullWhite (the console's well colour), its alpha faded 0-127
+		"BGColor_Override"							"Black"	// ignored: the game uses chatscheme's DullWhite
 	}
 
 	"ChatInputLine"
@@ -33,8 +33,8 @@
 		"ProportionalToParent"						"1"
 	}
 
-	"ChatFiltersButton"	// the filters don't work, so the button is the chat's background instead: the game fades it in with typing (alpha up to 254)
-	{						// and out after, unlike HudChat's own background, which never goes past half see-through. Mouse input off, so clicks don't open the filters
+	"ChatFiltersButton"	// the filters don't work, so the button is the chat's background: the game fades it in with typing, up to full alpha.
+	{						// Mouse input off, so clicks don't open the filters
 		"ControlName"								"Button"
 		"FieldName"									"ChatFiltersButton"
 		"XPos"										"0"
@@ -50,8 +50,7 @@
 		"LabelText"									""
 
 		"PaintBackground"							"1"
-		"PaintBorder"								"1"	// chatscheme ButtonBorder: the console window's frame and its well, a 9-slice that paints
-												// before the background, so the background is Blank (tools/make_chat_frame.py)
+		"PaintBorder"								"1"	// the window's frame (tools/make_chat_frame.py). It paints before the background, so that's Blank
 
 		"DefaultBGColor_Override"					"Blank"
 		"ArmedBGColor_Override"						"Blank"
@@ -79,7 +78,7 @@
 		"maxchars"									"-1"
 		"ProportionalToParent"						"1"
 		"PaintBackgroundType"						"0"
-		"border"				"HistoryBorder"	// sunk in like the console\'s text area; the game draws it only while typing, and fills it black at up to half alpha
+		"border"				"HistoryBorder"	// the game draws it only while typing
         "RoundedCorners"                            "0"
 	}
 }

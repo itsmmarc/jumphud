@@ -1,4 +1,4 @@
-// HUD Settings menu: a hovered page tab (made by tools/build_settings_menu.py).
+// made by tools/build_settings_menu.py
 "UnlitGeneric"
 {
 	"$basetexture" "vgui/logos/jh/settings/tab_hover"

@@ -1,11 +1,10 @@
-# Builds the HUD Settings control test bed: one of each control from the jumphud-svelte mockup, in the Dev Keys style,
-# wired to test-only logged files so it can be tried in-game without changing any real setting (except the cvar rows).
+# Builds the HUD Settings control test bed: one of each control, wired to test-only logged files (except the cvar rows).
 # Usage, from the HUD root: python tools/build_settings_test.py
 #
 # Writes:
 #   resource/ui/mainmenu_settings_test.res        the panels (complete, with their defaults)
 #   resource/ui/mainmenu_settings_test_state.res  #base lines for its logged files, loaded before the panels
-#   cfg/jh/dev/settings_test.cfg                      the aliases
+#   cfg/jh/dev/settings_test.cfg                  the aliases
 # In-game: exec jh/dev/settings_test.cfg; jh_settest_show. Close it with its X, or jh_settest_hide.
 #
 # Before regenerating, diff the .res against the last generated version and move any hand-tuned values into
@@ -28,8 +27,7 @@ popup = LogFile("jh_settest_pop")
 frame = box("SettingsTest", "c-292", "c-216", W, H, 100, visible=False, ProportionalToParent=1, PaintBackground=1,
             BGColor_Override=C_MENU, PaintBorder=1, border=B_EDGE)
 show.value("jh_settest_show", [(frame, "Visible", 1)])
-# The menu's background: 36-unit panels with thin gaps between them, darker towards the bottom (themes.css, .menu-frame).
-# Open sections cover it with their own larger panels.
+# The menu's background: 36-unit panels with thin gaps. Open sections cover it with their own larger panels.
 frame.add(grid_lines("Backdrop", 0, 0, W, H, -1, "frame", 36),
           image("Shade", 0, 0, W, H, 0, IMG + "frame_shade"))
 show.value("jh_settest_hide", [])
@@ -55,12 +53,11 @@ sections = LogFile("jh_settest_sec")
 
 def column(name, x, w, title, is_open):
     """A section: a header that opens and closes it, and a Body holding its rows. One section is open at a time, logged
-    in jh_settest_sec (empty: Keys open). The header has two click areas, one shown while the section is closed (opens it)
-    and one while it's open (closes it), like the mockup's SectionAccordion."""
+    in jh_settest_sec (empty: Keys open). The header has two click areas: one opens it, one closes it."""
     col = box(name, x, HEADER, w, H - HEADER, 2)
     body = box("Body", 0, SECTION, w, H - HEADER - SECTION, 1, visible=is_open, PaintBackground=1,
                BGColor_Override=C_SECTION)
-    # an open section's larger panels, from 4 in from its right, like the mockup's
+    # an open section's larger panels, from 4 in from its right
     body.add(grid_lines("Backdrop", 0, 0, w, H - HEADER - SECTION, 0, "section", 72, right=4))
     parts = {
         "Body": body,
@@ -133,10 +130,8 @@ end_b = rows(sec_b["Body"], COL_A, COL_B, [
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Text fields: TextEntry and RichText variants, to find out in-game what can be selected, copied and typed into on this
-# menu, and which ones take the scroll wheel from a scrolling list. The HUD Settings menu's Sprays page wants commands
-# players can copy; a CExRichText there showed its text but couldn't be copied, and took the list's wheel (user-tested
-# 2026-12-09). A view over both columns, in jh_settest_sec ("text"), with its rows in a CExScrollingEditablePanel like
-# the menu's lists.
+# menu, and which ones take the scroll wheel from a scrolling list. A view over both columns, in jh_settest_sec ("text"),
+# with its rows in a CExScrollingEditablePanel like the menu's lists.
 # ---------------------------------------------------------------------------------------------------------------------
 FIELD_X, FIELD_W = 224, W - 224 - 14
 SAMPLE = "bind t +jh_spraypaint_blue"
@@ -259,8 +254,8 @@ reset_line = 'alias jh_settest_reset "' + "; ".join(f"{log.name}_clear" for log 
 assert len(reset_line) < 500
 
 write_res(HUD / "resource/ui/mainmenu_settings_test.res", [frame], [
-    "HUD SETTINGS CONTROL TEST BED: one of each control from the jumphud-svelte mockup, in the Dev Keys style.",
-    "Made by tools/build_settings_test.py. Tune values there or in tools/menu_kit.py, or note hand edits before regenerating.",
+    "HUD SETTINGS CONTROL TEST BED: one of each control. Made by tools/build_settings_test.py.",
+    "Tune values there or in tools/menu_kit.py, or note hand edits before regenerating.",
     "Loaded by mainmenuoverride.res and scripts/hudlayout.res, after mainmenu_settings_test_state.res (its logged files).",
     "Hidden until jh_settest_show (cfg/jh/dev/settings_test.cfg).",
 ])

@@ -1,4 +1,4 @@
-// HUD Settings menu (made by tools/menu_kit.py): a selected option 0 x 22 units (bottom lamp): lit. Scaled.
+// made by tools/menu_kit.py
 "UnlitGeneric"
 {
 	"$basetexture" "vgui/logos/jh/settings/hover_menu/sel_bottom_0x22_lit"

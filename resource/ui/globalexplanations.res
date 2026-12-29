@@ -52,7 +52,7 @@
         "Visible"                       "0"
         "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
+        "BGcolor_Override"              "Button_Panel_Rim"
         "force_close"                   "1"
         "end_x"                         "r280"
         "end_y"                         "100"
@@ -77,7 +77,7 @@
         "Visible"                       "0"
         "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
+        "BGcolor_Override"              "Button_Panel_Rim"
         "force_close"                   "1"
         "end_x"                         "r515"
         "end_y"                         "140"
@@ -102,7 +102,7 @@
         "Visible"                       "0"
         "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
+        "BGcolor_Override"              "Button_Panel_Rim"
         "force_close"                   "1"
         "end_x"                         "r280"
         "end_y"                         "150"
@@ -127,7 +127,7 @@
         "Visible"                       "0"
         "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
+        "BGcolor_Override"              "Button_Panel_Rim"
         "force_close"                   "1"
         "end_x"                         "r515"
         "end_y"                         "140"
@@ -151,7 +151,7 @@
         "Visible"                       "0"
         "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
+        "BGcolor_Override"              "Button_Panel_Rim"
         "force_close"                   "0"
         "end_x"                         "r515"
         "end_y"                         "140"
@@ -175,7 +175,7 @@
         "Visible"                       "0"
         "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
+        "BGcolor_Override"              "Button_Panel_Rim"
         "force_close"                   "1"
         "end_x"                         "r515"
         "end_y"                         "140"
@@ -200,7 +200,7 @@
         "Visible"                       "0"
         "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
+        "BGcolor_Override"              "Button_Panel_Rim"
         "force_close"                   "1"
         "end_x"                         "r515"
         "end_y"                         "140"
@@ -225,7 +225,7 @@
         "Visible"                       "0"
         "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
+        "BGcolor_Override"              "Button_Panel_Rim"
         "force_close"                   "1"
         "end_x"                         "r515"
         "end_y"                         "140"
@@ -250,7 +250,7 @@
         "Visible"                       "0"
         "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
+        "BGcolor_Override"              "Button_Panel_Rim"
         "force_close"                   "1"
         "end_x"                         "r515"
         "end_y"                         "140"
@@ -275,7 +275,7 @@
         "Visible"                       "0"
         "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
+        "BGcolor_Override"              "Button_Panel_Rim"
         "force_close"                   "1"
         "end_x"                         "r515"
         "end_y"                         "140"
@@ -300,7 +300,7 @@
         "Visible"                       "0"
         "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
+        "BGcolor_Override"              "Button_Panel_Rim"
         "force_close"                   "1"
         "end_x"                         "r515"
         "end_y"                         "140"
@@ -324,7 +324,7 @@
         "Visible"                       "0"
         "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
+        "BGcolor_Override"              "Button_Panel_Rim"
         "force_close"                   "1"
         "end_x"                         "r100"
         "end_y"                         "200"
@@ -819,13 +819,13 @@
         "Visible"                       "0"
         "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
+        "BGcolor_Override"              "Button_Panel_Rim"
         "force_close"                   "0"
         "end_x"                         "c-200"         // 24 right of the menu window (c-300, 136 wide)
         "end_y"                         "20"           // the menu window's top (MenuWindow YPos)
         "end_wide"                      "250"
         "end_tall"                      "240"
-        "callout_inparents_x"           "c-282"         // the logo icon's bottom edge (CasualToggle_*_AtMenu), so the tail passes under the title: MenuWindow c-300 + Header 3 + icon 6 + 9; mainmenu_window.res
+        "callout_inparents_x"           "c-282"         // points at the logo icon (CasualToggle_*_AtMenu, mainmenu_window.res)
         "callout_inparents_y"           "120"           // 110 + 3 + 4 + 15
         "res_file_controls"             "1"
         "explanation_title"             "#TF_FindMatchTip_Title"
@@ -844,13 +844,13 @@
         "Visible"                       "0"
         "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
+        "BGcolor_Override"              "Button_Panel_Rim"
         "force_close"                   "0"
         "end_x"                         "c-140"         // 24 right of the menu window (c-300, 136 wide)
         "end_y"                         "110"           // the menu window's top (MenuWindow YPos)
         "end_wide"                      "250"
         "end_tall"                      "240"
-        "callout_inparents_x"           "c-240"         // just after the Settings_AtMenu label (MenuWindow c-300, button y 110 + 70 + 9); mainmenu_window.res
+        "callout_inparents_x"           "c-240"         // just after the Settings_AtMenu label (mainmenu_window.res)
         "callout_inparents_y"           "189"
         "res_file_controls"             "1"
         "explanation_title"             "#JH_SettingsTip_Title"
@@ -869,7 +869,7 @@
         "Visible"                       "0"
         "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
+        "BGcolor_Override"              "Button_Panel_Rim"
         "force_close"                   "0"
         "end_x"                         "c-140"         // 24 right of the menu window (c-300, 136 wide)
         "end_y"                         "170"           // the menu window's top (MenuWindow YPos)
@@ -893,7 +893,7 @@
         "Visible"                       "0"
         "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
+        "BGcolor_Override"              "Button_Panel_Rim"
         "force_close"                   "0"
         "end_x"                         "r450"
         "end_y"                         "40"
@@ -918,7 +918,7 @@
         "Visible"                       "0"
         "PaintBackgroundType"           "0"
         "PaintBackground"               "1"
-        "BGcolor_Override"              "Button_Panel_Rim"        // the menu window's rim; explanationpopup.res draws the rest
+        "BGcolor_Override"              "Button_Panel_Rim"
         "force_close"                   "0"
         "end_x"                         "r600"
         "end_y"                         "40"

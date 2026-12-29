@@ -19,7 +19,7 @@
 		"ControlName"		"PropertySheet"
 		"fieldName"		"GameTabs"
 		"xpos"		"8"
-		"ypos"		"34"	// stock 44: matches the options dialog's sheet, which starts at Frame.ClientInsetY (6) + the title font's tall + 8 (Frame::GetClientArea), 34 px down at 1080p
+		"ypos"		"34"	// stock 44: moved up to match the options dialog's sheet
 		"wide"		"624"
 		"tall"		"316"	// stock 306, plus the 10 the sheet moved up, so its bottom stays put
 		"autoResize"	"3"

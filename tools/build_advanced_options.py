@@ -1,14 +1,8 @@
-# Builds resource/ui/tfadvancedoptionsdialog.res (TF2's Advanced Options dialog) in the HUD Settings menu's style: its
-# frame, header, Close key, footer and Apply key, from the same menu_kit parts, textures and fonts. Run from anywhere:
-#   python tools/build_advanced_options.py
+# Builds resource/ui/tfadvancedoptionsdialog.res (TF2's Advanced Options dialog) in the HUD Settings menu's style.
+# Run from anywhere: python tools/build_advanced_options.py
 #
-# Only the frame is ours. The dialog (CTFAdvancedOptionsDialog, game/client/tf/vgui/tf_controls.cpp) makes its rows in
-# code: HudFontSmallestBold in TanDark, headings HudFontSmallBold in TanLight with OptionsCategoryBorder. Those are
-# clientscheme names the rest of the HUD uses too, so they aren't changed here. It looks for PanelListPanel and
-# TooltipPanel by name, and closes on the commands "Ok" (saves) and "Close", which reach it through ActionSignalLevel.
-#
-# Its hover rings go in materials/vgui/logos/jh/settings/hover_adv/ (write_hover_textures empties the folder it writes,
-# so they can't share the menu's hover_menu/).
+# Only the frame is ours: the dialog (CTFAdvancedOptionsDialog) makes its rows in code, in clientscheme fonts and colours
+# the rest of the HUD uses too. It finds PanelListPanel and TooltipPanel by name, and closes on "Ok" (saves) and "Close".
 from pathlib import Path
 
 import menu_kit
@@ -20,8 +14,7 @@ from menu_kit import (B_EDGE, B_FOOTER_FRAME, B_HEADER, B_LIT_RAISED, C_EDGE, C_
 W, H = 584, 432                      # the HUD Settings menu's size
 HEADER = 36
 FOOTER = 4 + 36 + 4                  # like the menu's: Apply Changes with 4 around it
-# Inset Well, like the HUD Settings window (build_settings_menu.py): the header is a plate on a 3-unit rim, and the list
-# and footer are in the well, 3 under it
+# Inset Well, like the HUD Settings window (build_settings_menu.py)
 RIM = 3
 WELL_X, WELL_Y, WELL_W = RIM, RIM + HEADER + RIM, W - 2 * RIM
 WELL_H = H - WELL_Y - RIM
@@ -49,9 +42,7 @@ header.add(image("Face", 0, 0, WELL_W, HEADER, 1, IMG + "header"),
            key("Close", close_x, 8, 20, 20, 3, "r", None, font="Menu_Close", kind="danger", round_bg="Header"))
 dialog.add(header)
 
-# the rows, in the well above the footer, on an open section's body: its colour and 72-unit tile gaps, with the soft
-# shadows the menu's sections have under their heading and along their left (--sink, --sink-left). The code sizes each
-# row to the list's width.
+# the rows, in the well above the footer. The code sizes each row to the list's width.
 body = box("Body", WELL_X, WELL_Y, WELL_W, LIST_H, 2, PaintBackground=1, BGColor_Override=C_SECTION, MouseInputEnabled=0)
 body.add(grid_lines("Backdrop", 0, 0, WELL_W, LIST_H, 0, "section", 72, right=4),
          image("Sink", 0, 0, WELL_W, SINK, 1, IMG + "shadow_sink"),
@@ -60,8 +51,7 @@ dialog.add(body)
 dialog.add(Panel("PanelListPanel", "CPanelListPanel", WELL_X, WELL_Y, WELL_W, LIST_H, 3, PaintBackground=0,
                  BGColor_Override="Blank"))
 
-# Footer: the menu's footer under the whole list, its edge all round (like the menu's), and Apply Changes, always lit
-# (the menu's look while it has changes to apply)
+# Footer, with Apply Changes always lit
 foot = box("Footer", WELL_X, WELL_Y + LIST_H, WELL_W, FOOTER, 4, PaintBackground=1, BGColor_Override=C_SECTION)
 foot.add(bordered("Frame", 0, 0, WELL_W, FOOTER, 1, B_FOOTER_FRAME),
          grid_lines("Gaps", 1, 1, WELL_W - 1, FOOTER - 1, 0, "section", 400, top=0))
@@ -84,7 +74,7 @@ tip.add(label("TipLabel", 10, 6, 220, 38, 2, "%tiptext%", "Menu_Item", C_LABEL, 
 dialog.add(tip)
 
 lines = ["// ADVANCED OPTIONS DIALOG in the HUD Settings menu's style, built by tools/build_advanced_options.py.",
-         "// Tune values there, or note hand edits before regenerating. The rows are made by the game's code.",
+         "// Tune values there, or note hand edits before regenerating.",
          '"Resource/UI/TFAdvancedOptionsDialog.res"', "{",
          '\t"TFAdvancedOptionsDialog"', "\t{"]
 for k, v in {"ControlName": "EditablePanel", "FieldName": "TFAdvancedOptionsDialog", "XPos": "cs-0.5",

@@ -1,4 +1,4 @@
-// HUD Settings menu: a stepped slider's track (made by tools/build_settings_menu.py). In a 5-unit panel, scaled.
+// made by tools/build_settings_menu.py
 "UnlitGeneric"
 {
 	"$basetexture" "vgui/logos/jh/settings/step_track"

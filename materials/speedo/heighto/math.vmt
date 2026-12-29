@@ -4,8 +4,7 @@
         // ==============================================================
         // CONSTANTS
         // ==============================================================
-        // Only the ones used here, instead of const/constantNumbers.vmt. A material can hold about 190 of its own variables. One more and
-        // the game loses them all ("proxy unable to initialize" for every proxy), so keep well under that
+        // Only the ones used here, instead of const/constantNumbers.vmt: past about 190 variables a material loses them all
         "$0"                                    "0.0"
         "$0.5"                                  "0.5"
         "$1"                                    "1.0"
@@ -50,7 +49,7 @@
         // TEXTURE TRANSFORMATION VARIABLES
         // ==============================================================
         "$totalWidth"                           "256"
-        "$width"                                "35"	// change depending on font: IBM Plex Sans Condensed's, the default (an empty jh_font_width.txt)
+        "$width"                                "35"	// change depending on font (this is IBM Plex Sans Condensed's, the default)
         "$center"                               "[0.5 0.5]"
         "$scale"                                "[1 1]"
         "$rotate"                               "0"
@@ -193,8 +192,7 @@
                 {
                         "resultVar"                     "$time"
                 }
-                // The left and right digits (and their shadows) are separate materials that each run this, so the update times come from
-                // the game clock, not from when this material last updated: that way they always update on the same frame.
+                // The left and right digits are separate materials, so the update times come from the game clock to keep them on the same frame.
                 // tick = int(time * framerate). if(tick!=oldtick){update=1}
                 "Multiply"
                 {
@@ -234,11 +232,9 @@
                 // ==============================================================
                 // MARK: HEIGHTO
                 // ==============================================================
-                // The height of the predicted peak above the last low point, or above where the last blast on the way up hit. Set on the way up, and kept until the next jump or blast, or $h_resetDelay after landing.
-                // +10: in the air a crouched player's feet are 10 units further from the centre of the player than PlayerPosition's rise shows.
-                // The peak: z + vz^2 / 2g, the same all the way up. vz = PlayerSpeed * the vertical share of the movement, not distance / time,
-                // because CurrentTime gets inexact on a map that has run for hours, and crouching moves PlayerPosition 10 units in one tick.
-                // Spectating: position and speed hop between the server's values and the client's delayed copy, but both follow the same arc.
+                // The height of the predicted peak above the last low point, or above where the last blast on the way up hit.
+                // +10: a crouched player's feet are 10 units further from the centre of the player than PlayerPosition's rise shows.
+                // The peak: z + vz^2 / 2g. vz = PlayerSpeed * the vertical share of the movement, not distance / time, as CurrentTime gets inexact.
                 // read position, speed and time
                 "PlayerPosition"
                 {
@@ -916,7 +912,7 @@
                         "greaterVar"                    "$h_farPeak"
                         "resultVar"                     "$h_lastPeak"
                 }
-                // vz = average speed * share + 6 * share^2: PlayerSpeed is from the end of the tick being drawn, half a tick of gravity (6 u/s) on
+                // vz = average speed * share + 6 * share^2 (half a tick of gravity)
                 "Divide"
                 {
                         "srcVar1"                       "$h_dz"
@@ -985,7 +981,7 @@
                         "srcVar2"                       "$h_b"
                         "resultVar"                     "$h_peak"
                 }
-                // near = it agrees with the average peak. again = it agrees with the last sample, so if not near, there was a blast
+                // near = it agrees with the average peak. again = it agrees with the last sample
                 "Multiply"
                 {
                         "srcVar1"                       "$h_v"
@@ -1131,8 +1127,8 @@
                         "greaterVar"                    "$h_a"
                         "resultVar"                     "$h_avgPeak"
                 }
-                // a blast on the way up: speed counts from where the last sample started. Not just after a launch, when crouching can look like one,
-                // and only if the peak jumps up by more than vz * $h_blastTime + $h_blastMin: on a ramp it climbs a little every sample
+                // a blast on the way up: speed counts from where the last sample started. Only if the peak jumps up by more than
+                // vz * $h_blastTime + $h_blastMin
                 "Multiply"
                 {
                         "srcVar1"                       "$h_vz"
@@ -1184,7 +1180,7 @@
                         "greaterVar"                    "$h_lastZ0"
                         "resultVar"                     "$h_base"
                 }
-                // the hit is noticed two samples late, so it was between the starts of the last two. Height counts from the middle of them
+                // the hit is noticed two samples late, so height counts from the middle of the last two
                 "Add"
                 {
                         "srcVar1"                       "$h_lastZ0"
@@ -1268,10 +1264,8 @@
                         "greaterVar"                    "$h_z"
                         "resultVar"                     "$top"
                 }
-                // slowed: a blast on the way down that doesn't stop the fall. The peak (the height of the arc) stays the same while falling, and such a blast
-                // lowers it. Three samples in a row have to be off, because crouching in the air upsets one or two.
-                // falling: from $h_downDelay of going down until rising or standing. Not "going down now": the server decides a blast's push, so when it
-                // arrives PlayerPosition snaps up by push * ping in one frame, and that mustn't end the fall
+                // slowed: a blast on the way down that doesn't stop the fall, so the peak drops. Three samples in a row have to be off.
+                // falling: from $h_downDelay of going down until rising or standing
                 "LessOrEqual"
                 {
                         "srcVar1"                       "$h_downDelay"
@@ -1365,7 +1359,7 @@
                         "greaterVar"                    "$0"
                         "resultVar"                     "$h_slowed"
                 }
-                // and the peak went down since the sample before fallPeak's: a crouch can upset fallPeak a little, but not the one before
+                // and the peak went down since the sample before fallPeak's
                 "Add"
                 {
                         "srcVar1"                       "$h_peak"
@@ -1380,7 +1374,7 @@
                         "greaterVar"                    "$0"
                         "resultVar"                     "$h_slowed"
                 }
-                // not while spectating. A few blasts in a row can look like that for a moment, so the limit is higher than for $h_spec
+                // not while spectating
                 "LessOrEqual"
                 {
                         "srcVar1"                       "$h_score"
@@ -1699,7 +1693,7 @@
                         "srcVar1"                       "$h_v"
                         "resultVar"                     "$h_prevV"
                 }
-                // show = rising, with a peak at least $h_minHeight above the low point, so standing up from a crouch doesn't replace the last jump. After a fast fall every rise counts
+                // show = rising, with a peak at least $h_minHeight above the low point. After a fast fall every rise counts
                 "LessOrEqual"
                 {
                         "srcVar1"                       "$h_fastFall"
@@ -1906,7 +1900,7 @@
                         "greaterVar"                    "$h_a"
                         "resultVar"                     "$heighto"
                 }
-                // slowed: still falling. Show the vertical speed right after the blast, as for a blast that ends the fall, and the height for that speed
+                // slowed: show the vertical speed right after the blast, and the height for that speed
                 "Multiply"
                 {
                         "srcVar1"                       "$h_left"
@@ -1952,7 +1946,7 @@
                         "greaterVar"                    "$0"
                         "resultVar"                     "$h_landed"
                 }
-                // also after a blast that only slows the fall: stepping off a ledge leaves landed at 1, which would keep both units at 0
+                // also after a blast that only slows the fall
                 "LessOrEqual"
                 {
                         "srcVar1"                       "$h_slowed"
@@ -2184,8 +2178,7 @@
                 // ==============================================================
                 // MARK: SPEEDO RAINBOW
                 // ==============================================================
-                // Same color on every speedo: Sine reads only game time, so each material
-                // computes the same value each frame (a per-material random walk drifts apart).
+                // Sine reads only game time, so every speedo has the same color
                 // RED: sum of three sines on game time, clamped to 0-1
                 "Sine"
                 {

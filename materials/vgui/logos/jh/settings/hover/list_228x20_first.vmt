@@ -1,4 +1,4 @@
-// HUD Settings menu (made by tools/menu_kit.py): a list item 228 x 20 units (513 x 45 px at 1080p), hovered: the hover face, a 2-unit lamp on the left, a 1 px highlight on row 0 and a 1 px shadow line. Scaled.
+// made by tools/menu_kit.py
 "UnlitGeneric"
 {
 	"$basetexture" "vgui/logos/jh/settings/hover/list_228x20_first"

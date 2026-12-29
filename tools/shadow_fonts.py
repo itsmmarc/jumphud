@@ -1,14 +1,8 @@
 """Keep the shadow fonts in sync with the fonts they copy, and write the Blur and Offset options' files.
 
-Shadow labels (the ones coloured Main_Shadow / Main_Shadow_Transparent) use <Font>_Shadow instead of <Font>, so
-the Shadow Style option can blur them without touching the text they sit under. Each <Font>_Shadow is a copy of
-<Font>, placed right after it, in every scheme file that defines <Font>: fonts_scheme.res and
-each font_prim_*.res, so a shadow always matches the picked main font.
-
-Blur (the default): clientscheme.res #bases resource/ui/custom/shadow/blur.res right below
-cfg/jumphud/jh_shadow_style.txt. #base merges key by key, so that file only adds "blur" "2" to each "1" block and works
-on top of whichever font option is picked. Offset: jh_shadow_style_offset logs a #base of offset.res, the same blocks
-with "blur" "0", into jh_shadow_style.txt, which comes first and so wins.
+Shadow labels use <Font>_Shadow, a copy of <Font> placed right after it in fonts_scheme.res and each font_prim_*.res, so the
+Shadow Style option can blur them without touching the text they sit under. resource/ui/custom/shadow/blur.res (the default)
+and offset.res only set "blur" on them (resource/clientscheme.res).
 
 Run from the HUD root after changing one of the fonts below (in any of those files), or after adding a font to
 FONTS:  python tools/shadow_fonts.py
@@ -25,6 +19,7 @@ Score_ExtraLarge Score_Large Score_Medium Score_Small Symbols14 Symbols16 Symbol
 TeamName Uber_Spec_10
 """.split()
 SUFFIX = "_Shadow"
+NOTE = "    // the _Shadow fonts are copies for shadow labels, made by tools/shadow_fonts.py"   # on a file's first one
 BLUR = "2"
 BLUR_FILE = "resource/ui/custom/shadow/blur.res"
 OFFSET_FILE = "resource/ui/custom/shadow/offset.res"
@@ -72,11 +67,10 @@ def sync(path):
             i = end + 1  # an old copy: dropped, rewritten after its source
             continue
         out.extend(block)
-        if True:
-            indent, q1, q2 = m.group(1), m.group(2), m.group(4)
-            out.append(f"{indent}{q1}{name}{SUFFIX}{q2}    // copy of {name} for shadow labels, made by tools/shadow_fonts.py")
-            out.extend(block[1:])
-            copied.append(name)
+        indent, q1, q2 = m.group(1), m.group(2), m.group(4)
+        out.append(f"{indent}{q1}{name}{SUFFIX}{q2}" + ("" if copied else NOTE))
+        out.extend(block[1:])
+        copied.append(name)
         i = end + 1
     new = nl.join(out)
     if new != text:

@@ -1,4 +1,4 @@
-// HUD Settings preview: Team Status, Large: its top 26 of 53.3 units (made by tools/build_preview.py). DXT1, stretched; the panel scales it back.
+// made by tools/build_preview.py
 "UnlitGeneric"
 {
 	"$basetexture" "vgui/logos/jh/settings/preview/team_large"

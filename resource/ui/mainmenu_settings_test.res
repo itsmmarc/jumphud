@@ -1,5 +1,5 @@
-// HUD SETTINGS CONTROL TEST BED: one of each control from the jumphud-svelte mockup, in the Dev Keys style.
-// Made by tools/build_settings_test.py. Tune values there or in tools/menu_kit.py, or note hand edits before regenerating.
+// HUD SETTINGS CONTROL TEST BED: one of each control. Made by tools/build_settings_test.py.
+// Tune values there or in tools/menu_kit.py, or note hand edits before regenerating.
 // Loaded by mainmenuoverride.res and scripts/hudlayout.res, after mainmenu_settings_test_state.res (its logged files).
 // Hidden until jh_settest_show (cfg/jh/dev/settings_test.cfg).
 "mainmenu_settings_test.res"

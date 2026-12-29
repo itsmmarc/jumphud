@@ -9,7 +9,7 @@
                 "name"              "TF2 Build"
                 "Tall"              "9"
                 "antialias"         "1"
-                "weight"            "0"    // set so the IBM Plex Mono default (font_mono_cs_plexmono.res, the fallback) doesn't change it
+                "weight"            "0"    // set so the IBM Plex Mono fallback (font_mono_cs_plexmono.res) doesn't change it
             }
         }
         "HudHintText"	// center tempus panel
@@ -19,7 +19,7 @@
                 "name"              "TF2 Build"
                 "Tall"              "9"
                 "antialias"         "1"
-                "weight"            "0"    // set so the IBM Plex Mono default (font_mono_cs_plexmono.res, the fallback) doesn't change it
+                "weight"            "0"
             }
         }
         // >>> HUD Settings preview fonts (made by tools/build_preview.py)
@@ -30,7 +30,7 @@
                 "name"              "TF2 Build"
                 "Tall"              "4"
                 "antialias"         "1"
-                "weight"            "0"    // set so the IBM Plex Mono default (font_mono_cs_plexmono.res, the fallback) doesn't change it
+                "weight"            "0"
             }
         }
         "Preview_Mono_7"
@@ -40,7 +40,7 @@
                 "name"              "TF2 Build"
                 "Tall"              "7"
                 "antialias"         "1"
-                "weight"            "0"    // set so the IBM Plex Mono default (font_mono_cs_plexmono.res, the fallback) doesn't change it
+                "weight"            "0"
             }
         }
         "Preview_Mono_9"
@@ -50,7 +50,7 @@
                 "name"              "TF2 Build"
                 "Tall"              "9"
                 "antialias"         "1"
-                "weight"            "0"    // set so the IBM Plex Mono default (font_mono_cs_plexmono.res, the fallback) doesn't change it
+                "weight"            "0"
             }
         }
         "Preview_Mono_22"
@@ -60,7 +60,7 @@
                 "name"              "TF2 Build"
                 "Tall"              "22"
                 "antialias"         "1"
-                "weight"            "0"    // set so the IBM Plex Mono default (font_mono_cs_plexmono.res, the fallback) doesn't change it
+                "weight"            "0"
             }
         }
         // <<< HUD Settings preview fonts

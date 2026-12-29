@@ -1,5 +1,4 @@
-// NK57 in the sourcescheme: the base values (resource/sourcescheme_base.res). An empty jh_font_mono_ss.txt now means
-// IBM Plex Mono (font_mono_ss_plexmono.res, the fallback in resource/sourcescheme.res), so NK57 logs this.
+// NK57: the base values (resource/sourcescheme_base.res), as an empty jh_font_mono_ss.txt means IBM Plex Mono
 "Scheme"
 {
     "Fonts"

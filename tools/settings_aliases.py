@@ -44,7 +44,7 @@ def choices(options, aliases):
     return dict(zip(options, aliases))
 
 
-FONT_KEYS = {  # mockup font name: the suffix of jh_font_prim_* and jh_font_mono_*
+FONT_KEYS = {  # font name: the suffix of jh_font_prim_* and jh_font_mono_*
     "Coolvetica Italic": "cool_italic", "Coolvetica Regular Bold": "cool_rgbold", "Roboto": "roboto",
     "Renogare": "renogare", "Bahnschrift": "bahnschrift", "Montserrat": "montserrat", "HandelGothic": "quake",
     "NK57": "nk57", "Poppins": "poppins", "Surface": "surface", "Steelfish": "steelfish", "Square": "square",
@@ -59,7 +59,7 @@ DEFAULT_FONTS = {"prim": "IBM Plex Sans Condensed", "mono": "IBM Plex Mono"}  # 
 
 
 def fonts(kind, names):
-    # The default font clears the font files; every other font, Coolvetica Italic (the old default) included, logs its own
+    # The default font clears the font files; every other font logs its own
     return {n: f"jh_font_{kind}_default" if n == DEFAULT_FONTS[kind] else f"jh_font_{kind}_{FONT_KEYS[n]}" for n in names}
 
 
@@ -255,8 +255,7 @@ NEW_ALIASES = {
 
 
 
-# Tiles' images: the mockup's previews (src/lib/assets/previews/<id>-<option>.webp), made into textures by the builder.
-# object-contain ones are fitted inside the tile on the menu's surface colour, like the mockup's.
+# Tiles' images: the mockup's previews (src/lib/assets/previews/<id>-<option>.webp), made into textures by the builder
 CONTAIN = {"viewmodels", "tfXhairStyle"}
 ALIGN_LEFT = {("scoreboardStyle", "Detailed")}
 

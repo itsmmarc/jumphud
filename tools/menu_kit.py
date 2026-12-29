@@ -1,5 +1,4 @@
-# Builds settings-menu panels in the Dev Keys style (the jumphud-svelte mockup) and the aliases that log their state.
-# Used by build_settings_test.py (and later the HUD Settings menu); it has no command line of its own.
+# Builds settings-menu panels and the aliases that log their state. Used by the build_* scripts; it has no command line of its own.
 #
 # How a control works in TF2 (see the tf2-hud-editing skill, custom-controls.md):
 # - Every panel is written complete, with its default (an empty logged file). Logged files only hold the keys that change,
@@ -8,16 +7,14 @@
 # - A selected key, a ticked box or an open control is an extra layer (an _On or _Open panel) whose visibility is logged.
 # - Popovers are opened through one shared file, so only one is open at a time, and a restart closes it.
 #
-# Sizes are in the mockup's units (TF2's 480-tall proportional units). Tunable values are constants at the top, so a value
-# found by testing in-game can be set here instead of in the generated file.
+# Sizes are in TF2's 480-tall proportional units.
 import os
 import re
 from pathlib import Path
 
 HUD = Path(__file__).resolve().parent.parent
 
-# JH_FORCE_HOVER=1 draws every click area as hovered (its hover image and border at rest), so one capture shows every
-# hover style. tools/compare_hover.py uses it. Never commit a .res built with it.
+# JH_FORCE_HOVER=1 draws every click area as hovered (used by tools/compare_hover.py). Never commit a .res built with it.
 FORCE_HOVER = os.environ.get("JH_FORCE_HOVER") == "1"
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -68,8 +65,7 @@ B_EDGE = "Toggle_Button_Edge"
 B_BEVEL = "Toggle_Button_Bevel"
 B_SUNKEN = "Button_Press"
 B_SUNKEN_TOP = "Menu_Sunken_Top"     # the same without its left lines, for a cell with no edge
-# Thin lines are borders (resource/scheme/borders_scheme.res, "HUD Settings menu"), so they're a pixel or two at any
-# resolution, like the mockup's 1 px and 2 px lines. A 1-unit panel is 1.5 to 3 pixels.
+# Thin lines are borders (resource/scheme/borders_scheme.res), so they're a pixel or two at any resolution
 B_EDGES = {"LTRB": "Toggle_Button_Edge", "LTR": "Menu_Edge_LTR", "LTB": "Menu_Edge_LTB", "LT": "Menu_Edge_LT"}
 B_RAISED = "Menu_Raised"             # a key's highlight and shadow line, inside an edge on its top and bottom
 B_RAISED_OPEN = "Menu_Raised_Open"   # the same for a key with no edge below it (a grid key above another)
@@ -106,9 +102,8 @@ B_KEY_SHADOW = "Menu_Key_Shadow"
 
 
 def round_border(bg, arc, small=False):
-    """A rounded-corner mask (scalable_image border, made by make_menu_textures.py): the corners outside a 2-unit radius
-    (1.5 if small) in the background colour bg ("Section", "Popover", "Header"), and the curved edge in arc ("Edge",
-    "Control", "Lamp"). Drawn above a control, so its square corners look round."""
+    """A rounded-corner mask (scalable_image border, made by make_menu_textures.py): the corners outside a 2-unit radius (1.5 if
+    small) in the background colour bg, and the curved edge in arc. Drawn above a control, so its square corners look round."""
     return f"Menu_Round_{bg}_{arc}" + ("_Small" if small else "")
 
 
@@ -149,7 +144,7 @@ class Panel:
             if p is None:
                 continue
             assert all(c.name != p.name for c in self.children), f"two panels named {p.name} in {self.name}"
-            # in-game, a panel named like its parent got the child's settings (the test bed's Slider row, 2026-12-05)
+            # in-game, a panel named like its parent gets the child's settings
             assert p.name not in self.path(), f"{p.name} is inside a panel with the same name: {'/'.join(self.path())}"
             p.parent = self
             self.children.append(p)
@@ -169,8 +164,7 @@ class Panel:
 
 
 def text_width(text, weight, tall):
-    """A text's width in units, in IBM Plex Sans Condensed (Regular, Medium or Bold) at a scheme font's tall. In TF2, tall
-    is the font's cell height (ascent + descent), 1.31 em for this font."""
+    """A text's width in units, in IBM Plex Sans Condensed at a scheme font's tall (its cell height, 1.31 em for this font)."""
     from PIL import ImageFont
     font = ImageFont.truetype(str(HUD / f"resource/scheme/fonts/ibmplexsanscondensed-{weight.lower()}.ttf"), 100)
     ascent, descent = font.getmetrics()
@@ -222,15 +216,13 @@ def rounded(w, h, z, bg="Section", arc="Edge", small=False, name="Round"):
 
 
 def key_shadow(name, x, y, w, h, z):
-    """The soft shadow under a raised button (the mockup's 0 1 1.5 black 35%), behind a key at (x, y). A scalable_image
-    border on a panel 2 units bigger all round and 1 unit lower, so it shows around the key's bottom."""
+    """The soft shadow under a raised button, behind a key at (x, y): 2 units bigger all round and 1 unit lower."""
     return bordered(name, x - 2, y - 1, w + 4, h + 4, z, B_KEY_SHADOW)
 
 
 def grid_lines(name, x, y, w, h, z, kind, tile, right=None, top=0):
-    """The thin gaps between the mockup's background panels (themes.css, .menu-frame and section): a dark line then a
-    light one, every tile units, in a box that clips them. Vertical lines run from the right (right: the offset of one
-    from the box's right edge) or from the left edge; horizontal ones from top."""
+    """The thin gaps between the background panels: a dark line then a light one, every tile units, in a box that clips them.
+    Vertical lines run from the right (right: the offset of one from the box's right edge) or from the left edge."""
     h_border, v_border = B_GRID[kind]
     area = box(name, x, y, w, h, z, MouseInputEnabled=0)
     xs = sorted(range(w - right, -1, -tile)) if right is not None else list(range(0, w, tile))
@@ -249,9 +241,8 @@ def label(name, x, y, w, h, z, text, font, color, align="west", inset=0, **kw):
     assert not re.fullmatch(r"\s*[-+]?(\d+\.\d*|\.\d+)", str(text)), f"{name}: TF2 reads {text!r} as a float, and shows 6 decimals"
     keys = dict(MouseInputEnabled=0, Font=font, LabelText=vgui_text(text), TextAlignment=align, FGColor=color)
     if "&" in str(text) and "wrap" not in kw:
-        # TF2 cuts off text with an & ("Clip & Res..."), however wide the label: TextImage::GetTextSize skips both
-        # characters of "&&", but RecalculateEllipsesPosition counts one, and the label's draw width is the text's own
-        # width. Wrapped text is never cut off, and one short line wraps to itself.
+        # TF2 cuts off text with an & ("Clip & Res..."), however wide the label. Wrapped text is never cut off, and one short line
+        # wraps to itself.
         keys["CenterWrap" if align == "center" else "Wrap"] = 1
     if inset:
         keys.update(Use_Proportional_Insets=1, TextInsetX=inset)
@@ -265,13 +256,11 @@ def vgui_text(text):
 
 
 # Hover images with their lamp drawn in, made for each size that's used (written by write_hover_textures). A click
-# button's hover image covers its own text, so the text is a label above it. Its border draws over the image (vgui
-# paints a panel's border after its children), so hover outlines and highlights are border_armed lines.
+# button's hover image covers its own text, so the text is a label above it.
 _hover_textures = {}
-# each builder writes its own folder (it empties it first, keeping only the sizes it uses): the test bed and hotbar
-# use hover/, the HUD Settings menu hover_menu/
+# each builder writes its own folder (it empties it first, keeping only the sizes it uses)
 HOVER_DIR = "hover"
-LAMP_DIM = (116, 151, 40, 255)     # the hover lamp: the lamp at 60% over the hover face, like the hotbar's list_hover
+LAMP_DIM = (116, 151, 40, 255)     # the hover lamp: the lamp at 60% over the hover face
 HOVER_EDGE = (169, 214, 74, 255)   # --color-dev-hover-edge: a hovered button's outline and lamp
 DANGER_EDGE = (224, 112, 95, 255)  # Menu_Danger: a hovered danger key's outline
 TILE_HOVER = (93, 124, 24)         # Menu_Tile_Hover: a hovered tile's frame
@@ -282,24 +271,15 @@ DANGER_FACE = ((90, 67, 57, 255), (103, 51, 42, 255))   # --danger
 
 def hover_image(kind, size):
     """kind and size:
-    "key" (h): a key in a strip, the hover face with a 1.5-unit dim lamp along the bottom (the mockup's .menu-option),
-    drawn LAMP_HIDDEN taller for the strip's bottom edge; "key_open" (h): the same for a key with no bottom edge
-    "ring" ((w, h, danger)): a standalone key (.menu-button: a dropdown, Reset, Cancel, Close): the hover face, a lamp
-    and an outline in the hover edge colour (red if danger), rounded by 2, see-through outside (ring_texture). The
-    outline is in the image, not a border, so the corners are rounded, and the key's own edge and corners are below it
-    "glyph" (h): a 2-unit dim lamp (.menu-glyph)
-    "list" ((w, h, first[, danger])): a list item (.menu-item, list_texture): the hover face, a LAMP-unit dim lamp on the
-    left, a 1 px highlight and a 1 px shadow line, on the 1080p pixel grid. first: the list's first item, whose top row
-    shows; the others' top row is under the divider above them (list_dividers), so their highlight is a row lower.
-    danger: the red face and lamp (the pause menu's Disconnect and Quit, .main-menu .menu-exit)
-    "bar" ((w, h, bar_y, bar_h)): a radio tile: its frame's hover colour (top and sides, rounded) and its name bar's
-    hover face and lamp, see-through elsewhere
-    "outline" ((w, h)): a hover outline round a colour control, on a click 1 unit bigger all round, rounded by 3 like
-    the mockup's outline round the 2-rounded control, and covering the control's own edge (outline_texture)
-    "row" ((w, check_x, check_y, glow[, h])): a toggle row's hover gradient with its checkbox's hover ring drawn in at
-    (check_x, check_y), see-through inside the ring (row_hover_texture). glow: also the ticked checkbox's glow. h: the
-    row's height, if not ROW (a row with a note)
-    "step" ((w, h, mark_x, mark_y, mark_h)): a step of a stepped slider: its 1-unit mark lit, see-through elsewhere"""
+    "key" (h): a key in a strip, with a dim lamp along the bottom; "key_open" (h): the same for a key with no bottom edge
+    "ring" ((w, h, danger)): a standalone key (ring_texture)
+    "glyph" (h): a glyph cell
+    "list" ((w, h, first[, danger])): a list item (list_texture). first: the list's first item, with no divider above it
+    "bar" ((w, h, bar_y, bar_h)): a radio tile: its frame's hover colour and its name bar's hover face and lamp
+    "outline" ((w, h)): a hover outline round a colour control, on a click 1 unit bigger all round (outline_texture)
+    "row" ((w, check_x, check_y, glow[, h])): a toggle row's hover gradient with its checkbox's hover ring drawn in
+    (row_hover_texture). glow: also the ticked checkbox's glow. h: the row's height, if not ROW
+    "step" ((w, h, mark_x, mark_y, mark_h)): a step of a stepped slider: its 1-unit mark lit"""
     if kind == "row":
         w, cx, cy, glow = size[:4]
         name = f"row_{w}x{cx}x{cy}" + ("_on" if glow else "") + (f"_h{size[4]}" if size[4:] else "")
@@ -323,17 +303,16 @@ def write_hover_textures():
     from vtf import MATERIALS, lerp, texture
     folder = MATERIALS / f"logos/jh/settings/{HOVER_DIR}"
     shutil.rmtree(folder, ignore_errors=True)  # only the sizes still used
-    # Every lamp shows LAMP units, like the hotbar's. Lamps along a bottom edge are LAMP_HIDDEN taller, since the edge
-    # covers that much. A glyph cell and a grid key above another have no bottom edge.
+    # Every lamp shows LAMP units. Lamps along a bottom edge are LAMP_HIDDEN taller, since the edge covers that much.
     lamps = {"key": (LAMP + LAMP_HIDDEN, LAMP_DIM), "key_open": (LAMP, LAMP_DIM), "glyph": (LAMP, LAMP_DIM)}
     for name, (kind, size) in sorted(_hover_textures.items()):
         top, bottom = DANGER_FACE if kind == "danger" else HOVER_FACE
         if kind == "row":
-            w, h, rows, what = row_hover_texture(*size)
+            w, h, rows = row_hover_texture(*size)
         elif kind == "ring":
-            w, h, rows, what = ring_texture(*size)
+            w, h, rows = ring_texture(*size)
         elif kind == "outline":
-            w, h, rows, what = outline_texture(*size)
+            w, h, rows = outline_texture(*size)
         elif kind == "bar":
             w_u, h_u, bar_y, bar_h = size
             w, h = _pow2(w_u), _pow2(h_u)
@@ -365,25 +344,21 @@ def write_hover_textures():
                             else:
                                 row[px] = tuple(round(c * cover + o * (1 - cover)) for c, o in zip((r, g, b), row[px][:3])) + (255,)
                 rows.append(row)
-            what = (f"a radio tile {w_u} x {h_u} units: its frame's hover colour on the top and sides (rounded), and its "
-                    f"name bar's hover face and lamp; see-through elsewhere")
         elif kind == "list":
-            w, h, rows, what = list_texture(*size)
+            w, h, rows = list_texture(*size)
         elif kind == "sel":
-            w, h, rows, what = selected_texture(*size)
+            w, h, rows = selected_texture(*size)
         elif kind == "step":
             w_u, h_u, mx, my, mh = size
             w, h = _pow2(w_u), _pow2(h_u)
             rows = [[LAMP_ON_RGB if mx <= (px + 0.5) * w_u / w <= mx + 1 and my <= (py + 0.5) * h_u / h <= my + mh
                      else (*LAMP_ON_RGB[:3], 0) for px in range(w)] for py in range(h)]
-            what = f"a step of a stepped slider, {w_u} x {h_u} units: its mark lit"
         else:
             units, lamp = lamps[kind]
             w, h = 4, 64
             lamp_px = round(units / size * h)
             rows = [[lamp] * w if y >= h - lamp_px else [lerp(top, bottom, y / (h - 1 - lamp_px))] * w for y in range(h)]
-            what = f"a key {size} units tall: the {'danger' if kind == 'danger' else 'hover'} face with a {units}-unit lamp"
-        texture(name, w, h, rows, f"HUD Settings menu (made by tools/menu_kit.py): {what}. Scaled.",
+        texture(name, w, h, rows, "made by tools/menu_kit.py",
                 folder=f"logos/jh/settings/{HOVER_DIR}")
 
 
@@ -398,11 +373,9 @@ def rounded_sdf(ux, uy, x0, y0, x1, y1, radius):
 
 
 def ring_texture(w_u, h_u, danger, with_face=True):
-    """A standalone key's hover image (hover_image "ring"), drawn on the key's 1080p pixel grid so its lines are crisp
-    there: a 2 px outline in the hover edge colour (red if danger), rounded by 2 units, a 1 px highlight inside its top,
-    the hover face and a LAMP-unit lamp (the outline's bottom included), see-through outside the rounded corners.
-    with_face=False leaves the face see-through, for a button that has text: its image is a child panel drawn over its
-    text, so the face is its hover background colour instead (text_click_ring)."""
+    """A standalone key's hover image (hover_image "ring"), drawn on the key's 1080p pixel grid so its lines are crisp there.
+    with_face=False leaves the face see-through, for a button that has text: its image is drawn over its text, so the face is
+    its hover background colour instead (text_click_ring)."""
     face = DANGER_FACE if danger else HOVER_FACE
     edge = DANGER_EDGE if danger else HOVER_EDGE
     lamp = DANGER_LAMP if danger else HOVER_EDGE
@@ -439,14 +412,12 @@ def ring_texture(w_u, h_u, danger, with_face=True):
         design.append(row)
     # at least 1.6 texels a pixel, so filtering at each pixel's centre picks its own colour
     w, h, rows = _pixel_texture(design, wp, hp)
-    return w, h, rows, (f"a {'danger ' if danger else ''}key {w_u} x {h_u} units, hovered, drawn for its {wp} x {hp} px "
-                        f"at 1080p: a 2 px outline rounded by 2 units, a 1 px highlight, the hover face and a {LAMP}-unit lamp")
+    return w, h, rows
 
 
 def _pixel_texture(design, wp, hp):
-    """A texture for a design drawn on a panel's 1080p pixel grid (wp x hp): at least 1.6 texels a pixel, so filtering
-    at each pixel's centre picks its own colour and 1 px lines stay crisp there. A direction it doesn't change in is 4
-    texels (a list item's lamp only changes across, a key face only down), which keeps the files small."""
+    """A texture for a design drawn on a panel's 1080p pixel grid (wp x hp): at least 1.6 texels a pixel, so 1 px lines stay
+    crisp there. A direction it doesn't change in is 4 texels."""
     w, h = 16, 16
     while w < wp * 1.6 and w < 512:
         w *= 2
@@ -460,9 +431,8 @@ def _pixel_texture(design, wp, hp):
 
 
 def list_texture(w_u, h_u, first, danger=False):
-    """A hovered list item (hover_image "list"), like the mockup's .menu-item:hover: the hover face, the dim lamp on the
-    left (LAMP units, over everything), a 1 px highlight and a 1 px shadow line at the bottom (--raised). danger: the red
-    face and full-strength red lamp (.menu-exit)."""
+    """A hovered list item (hover_image "list"): the hover face, the dim lamp on the left, a 1 px highlight and a 1 px shadow line.
+    danger: the red face and lamp."""
     from vtf import lerp
     wp, hp = int(w_u * 2.25), int(h_u * 2.25)
     lamp_px = round(LAMP * 2.25)
@@ -480,26 +450,22 @@ def list_texture(w_u, h_u, first, danger=False):
             c = lerp(face[0], face[1], py / hp)
         design.append([lamp if px < lamp_px else c for px in range(wp)])
     w, h, rows = _pixel_texture(design, wp, hp)
-    return w, h, rows, (f"a list item {w_u} x {h_u} units ({wp} x {hp} px at 1080p), hovered: the hover face, a {LAMP}-unit "
-                        f"lamp on the left, a 1 px highlight on row {top} and a 1 px shadow line")
+    return w, h, rows
 
 
 LAMP_ON_RGB = (143, 195, 31, 255)        # Toggle_Button_Lamp_On as it shows
 KEY_DOWN = ((22, 23, 18, 255), (35, 36, 30, 255))   # --key-down
 
 
-HOVER_TINT = (139, 194, 32)               # the hotbar's hover gradient (logos/jh/hotbar/hover): the lamp colour,
+HOVER_TINT = (139, 194, 32)               # the hotbar's hover gradient (logos/jh/hotbar/hover)
 HOVER_TINT_ALPHA = 51                     # see-through at the top, 20% at the bottom
 
 
 def selected_texture(w_u, h_u, lamp, part, bar_top=0):
-    """A selected option's face (hover_image "sel"). part: "face" (the sunk gradient and its lamp), "face_only", "lamp"
-    (only the lamp, see-through elsewhere) or "lit" (hovered, like the hotbar's selected toggles: its green gradient,
-    see-through at the top, and the brighter lamp). "lamp" and "lit" are the image of the button that holds the text,
-    since a CExImageButton's image is a child panel drawn over its text. lamp: "bottom_edge" (along a bottom edge line,
-    which covers LAMP_HIDDEN of it, like the hover image "key"), "bottom" (no edge: a glyph cell) or "left" (a list item,
-    drawn on its 1080p pixel grid). bar_top: the units above the selected part that stay see-through (a tile's image or
-    colour, when the button covers the whole tile)."""
+    """A selected option's face (hover_image "sel"). part: "face" (the sunk gradient and its lamp), "face_only", "lamp" or "lit"
+    (hovered). "lamp" and "lit" are the image of the button that holds the text, since a CExImageButton's image is drawn over its
+    text. lamp: "bottom_edge" (along a bottom edge line), "bottom" (no edge: a glyph cell) or "left" (a list item). bar_top: the
+    units above the selected part that stay see-through."""
     from vtf import lerp
     clear = (0, 0, 0, 0)
     colour = HOVER_EDGE if part == "lit" else LAMP_ON_RGB if part in ("face", "lamp") else None
@@ -521,20 +487,16 @@ def selected_texture(w_u, h_u, lamp, part, bar_top=0):
         top_px = round(bar_top / h_u * h)
         rows = [[clear] * w if y < top_px else [colour] * w if colour and y >= h - lamp_px else
                 [under((y - top_px) / max(h - 1 - lamp_px - top_px, 1))] * w for y in range(h)]
-    return w, h, rows, f"a selected option {w_u} x {h_u} units ({lamp} lamp" + (f", {bar_top} clear above" if bar_top else "") + f"): {part}"
+    return w, h, rows
 
 
 def selected_button(name, x, y, w, h, z, text, font, lamp, visible=True, align="center", inset=0, command="", size=None,
                     bar=None, shadow=B_SUNKEN, **kw):
-    """A selected option: a box holding its face (the sunk gradient with the lamp drawn in) and a button over it with its
-    text, the inner shadow as its border, and while hovered the hotbar's selected-toggle hover: a green gradient, a
-    brighter lamp and the hover text colour. command: what clicking it does (closing its popover; nothing in a strip). It
-    takes the mouse, so the option under it doesn't light up. The box's .text is the button (whose LabelText a log can
-    change).
+    """A selected option: a box holding its face and a button over it with its text. command: what clicking it does. It takes the
+    mouse, so the option under it doesn't light up. The box's .text is the button (whose LabelText a log can change).
     shadow: the button's inner shadow (not for a list item or a tile, which have their own).
     bar: (bar_y, bar_h) for a tile, whose name bar is the selected part: the button covers the whole tile, so hovering its
-    image or colour lights it too. Its text is moved down to the bar's middle (TextInsetY), and the inner shadow is a
-    panel on the bar."""
+    image or colour lights it too."""
     sw, sh = size or (w, h)            # its size in units, when w and h are f values
     tw = sw if lamp == "left" else 0
     # A list item's lamp is above its inner shadow and a key's below it (the button's border, drawn over its image)
@@ -561,8 +523,7 @@ def selected_button(name, x, y, w, h, z, text, font, lamp, visible=True, align="
     if "&" in str(text):
         # a button's text is cut off at an & like a label's (see label()), and wrapping fixes it the same way
         b.keys["CenterWrap" if align == "center" else "Wrap"] = 1
-    # Always set: a button's own inset is 6 units, which text wider than the rest gets clipped to. Centred text (a
-    # crosshair glyph) then sits too far right
+    # Always set: a button's own inset is 6 units, which text wider than the rest gets clipped to
     b.keys.update(Use_Proportional_Insets=1, TextInsetX=inset)
     if bar:
         b.keys["TextInsetY"] = (by + bh // 2) - (sh + top) // 2
@@ -579,16 +540,14 @@ def selected_button(name, x, y, w, h, z, text, font, lamp, visible=True, align="
 
 
 def list_dividers(x, y, w, count, z, pitch=ITEM):
-    """The 1 px lines between a list's items (the mockup's gap-px over the popover): a divider image at the top of each
-    item after the first, above the items (so a hovered or selected item keeps them). One unit tall, popover-coloured in
-    its top half, so it's 1 px at 1080p. Items must be a whole number of pixels apart (ITEM is 45 px)."""
+    """The 1 px lines between a list's items: a divider image at the top of each item after the first, above the items. Items must
+    be a whole number of pixels apart (ITEM is 45 px)."""
     return [image(f"Divider{i}", x, y + i * pitch, w, 1, z, IMG + "divider") for i in range(1, count)]
 
 
 def outline_texture(w_u, h_u):
-    """A hover outline (hover_image "outline"): 2 units of the hover edge colour just inside the w_u x h_u image, rounded
-    by 3 outside, clear elsewhere. The outer unit is the mockup's outline, the inner one covers the control's own edge
-    (one border line, 2 px at 1080p), which the mockup also turns the hover colour."""
+    """A hover outline (hover_image "outline"): 2 units of the hover edge colour just inside the w_u x h_u image, rounded by 3
+    outside. The inner unit covers the control's own edge."""
     w, h = _pow2(w_u * 1.5), _pow2(h_u * 1.5)
     n, rows = 4, []
     for py in range(h):
@@ -602,21 +561,17 @@ def outline_texture(w_u, h_u):
                         cover += 1
             row.append((*HOVER_EDGE[:3], round(255 * cover / (n * n))))
         rows.append(row)
-    return w, h, rows, f"a colour control's hover outline, {w_u} x {h_u} units: 2 units wide, rounded by 3"
+    return w, h, rows
 
 
 def row_hover_texture(w_u, cx, cy, glow, h_u=ROW):
-    """A toggle row's hover image (w_u x h_u units, ROW unless the row has a note): the row hover gradient (make_menu_textures' row_hover) with the
-    checkbox's ring in the hover edge colour, about 2 screen pixels wide at 1080p and rounded by 1.5 like the checkbox,
-    and clear inside the ring, so the checkbox below shows through. Like the mockup's .menu-row:hover .menu-check. A
-    button has one hover image, so the ring is drawn into it; the checkbox's own layers are below the click area.
-    glow: the ticked checkbox's soft glow around the ring (check_glow), which the image would otherwise cover."""
+    """A toggle row's hover image (w_u x h_u units): the row hover gradient with the checkbox's ring in the hover edge colour, clear
+    inside the ring, so the checkbox below shows through. glow: the ticked checkbox's soft glow around the ring."""
     import math
     from make_menu_textures import LAMP as LAMP_RGB
     w, h = 1024, 64 if h_u <= ROW else 128   # a row with a note is twice as tall, so its ring stays as sharp
-    # TF2 snaps the checkbox's panels to whole pixels, and the ticked one (nested in its glow panel) comes out a pixel
-    # narrower than the unticked one. Measured at 1080p with tools/compare_hover.py, a 2 px ring moved half a pixel up
-    # and left covers both boxes' own edge lines. (The mockup's ring is 1 px.)
+    # TF2 snaps the checkbox's panels to whole pixels, and the ticked one comes out a pixel narrower, so a 2 px ring moved half a
+    # pixel up and left covers both boxes' own edge lines
     pixel = 1 / 2.25
     line, radius = 2 * pixel, 1.5
     x0, y0, x1, y1 = (v - pixel / 2 for v in (cx, cy, cx + CHECK, cy + CHECK))
@@ -633,12 +588,9 @@ def row_hover_texture(w_u, cx, cy, glow, h_u=ROW):
         cover = lambda p, a, b: 0.5 * (math.erf((p - a) / (2 * math.sqrt(2))) - math.erf((p - b) / (2 * math.sqrt(2))))
         return 70 / 255 * cover(ux, x0, x1) * cover(uy, y0, y1)
 
-    # The gradient is see-through, so the grid lines under the row show. TF2 blends see-through colours in linear
-    # light, so each texel's colour and alpha are solved so that, blended over the section background in linear light,
-    # they give the old opaque colour exactly: section_bg brightening to tint (16% lamp, mixed in sRGB) on the right,
-    # with the glow mixed over that in sRGB too. Alpha climbs to ALPHA at the right with a dark green to match: a high
-    # alpha gives many more 8-bit alpha steps than a faint lamp colour would (that banded badly), but also dims what's
-    # under the row by that much. A light dither breaks up the bands left over.
+    # The gradient is see-through, so the grid lines under the row show. TF2 blends in linear light, so each texel's colour and
+    # alpha are solved to give the opaque colour (section_bg brightening to tint) over the section background. Alpha climbs to ALPHA
+    # at the right with a dark green, as a faint lamp colour bands badly, and a light dither breaks up the bands left over.
     import random
     section_bg = (40, 41, 34)
     tint = tuple(b * 0.84 + l * 0.16 for b, l in zip(section_bg, LAMP_RGB))
@@ -690,9 +642,7 @@ def row_hover_texture(w_u, cx, cy, glow, h_u=ROW):
             row.append(tuple(round((e * wr + c * wg) / total) for e, c in zip(HOVER_EDGE[:3], rgb))
                        + (round(total * 255),))
         rows.append(row)
-    what = (f"a toggle row {w_u} units wide: the row hover gradient with the checkbox's hover ring at {cx},{cy}"
-            + (" and the ticked checkbox's glow" if glow else "") + ", clear inside the ring")
-    return w, h, rows, what
+    return w, h, rows
 
 
 def _pow2(units):
@@ -705,11 +655,9 @@ def _pow2(units):
 
 def click(name, x, y, w, h, z, command, image=None, border=None, armed=None, down=B_SUNKEN, reload=True, visible=True,
           pressed=True, dim=None, **kw):
-    """The click area on top of a control, see-through until hovered. With an image (a hover_image, its lamp drawn in)
-    it's an image button like the hotbar's; it has no text, so labels go above it with mouse input off. border, armed and
-    down are its borders at rest, hovered and held (drawn over the image). pressed=False keeps it see-through and silent
-    while held, for a full-screen Catch. dim: a colour it paints at rest, hovered and held alike (a popover's Catch dims
-    what's behind it with C_POPOVER_DIM)."""
+    """The click area on top of a control, see-through until hovered. With an image (a hover_image) it's an image button with no
+    text, so labels go above it with mouse input off. border, armed and down are its borders at rest, hovered and held.
+    pressed=False keeps it see-through and silent while held, for a full-screen Catch. dim: a colour it always paints."""
     cmd = f"engine {command}; {RELOAD}" if command and reload else (f"engine {command}" if command else "")
     held = dim or ("Button_Press_Background" if pressed and image else "Blank")
     p = Panel(name, "CExImageButton" if image else "CExButton", x, y, w, h, z, visible,
@@ -732,13 +680,11 @@ def click(name, x, y, w, h, z, command, image=None, border=None, armed=None, dow
 
 
 def lamp_bar(name, w, h, z, x=0, y=0, edge=True):
-    """A selected key's lamp along the bottom of the w x h area at (x, y): LAMP units showing. edge: the area has a
-    bottom edge line, which covers LAMP_HIDDEN of it, so it's that much taller. A glyph cell and a grid key above another
-    have none."""
+    """A selected key's lamp along the bottom of the w x h area at (x, y). edge: the area has a bottom edge line, which covers
+    LAMP_HIDDEN of it, so it's that much taller."""
     if not edge:
         return fill(name, x, y + h - LAMP, w, LAMP, z, C_LAMP)
-    # a fill can only be a whole number of units tall, so it's an image 1 unit taller, lamp-coloured for its bottom
-    # LAMP + LAMP_ON_HIDDEN (lamp_on, made by make_menu_textures.py from these constants)
+    # a fill can only be a whole number of units tall, so it's an image (lamp_on, made by make_menu_textures.py)
     return image(name, x, y + h - LAMP - 1, w, LAMP + 1, z, IMG + "lamp_on")
 
 
@@ -749,15 +695,13 @@ def key_text(name, w, h, z, text, font, color, align="center", inset=0):
 def key(name, x, y, w, h, z, text, command, font="Menu_Option", selected=False, align="center", inset=0, kind="option",
         edges="LTRB", round_bg=None, wide=None, tall=None):
     """A raised key with a label. kind:
-    "option": a key in a strip (segments, grid). Its edges (B_EDGES) are drawn above every layer; its neighbours draw
-    the edges it leaves out. Hovering lights a dim lamp; its On layer is the selected look: sunk in, lit lamp, selected
-    text. The On layer takes the mouse, so a selected key doesn't light up on hover.
-    "button" or "danger": a standalone key with its own edge. Hovering outlines it in the hover colour (red for danger).
+    "option": a key in a strip (segments, grid). Its edges (B_EDGES) are drawn above every layer; its neighbours draw the edges it
+    leaves out. The On layer takes the mouse, so a selected key doesn't light up on hover.
+    "button" or "danger": a standalone key with its own edge.
     "glyph": flat until hovered (a crosshair cell), with 2-unit lamps.
     round_bg: rounds its corners (round_border) over that background.
-    wide, tall: the key's own size as an "f" value (to its parent's right or bottom edge), for the last key of a strip:
-    positions snap to whole pixels, so a key 70 units wide at 142 can end a pixel short of a strip 212 wide. Its layers
-    fill it (f0)."""
+    wide, tall: the key's own size as an "f" value, for the last key of a strip: positions snap to whole pixels, so a fixed size can
+    end a pixel short."""
     k = box(name, x, y, wide or w, tall or h, z)
     F = "f0"
     if kind != "glyph":
@@ -767,11 +711,10 @@ def key(name, x, y, w, h, z, text, command, font="Menu_Option", selected=False, 
         c = click("Click", 0, 0, F, F, 10, command, hover_image("key" if "B" in edges else "key_open", h),
                   border=B_RAISED if "B" in edges else B_RAISED_OPEN, armed=B_RAISED_HOVER)
     elif kind == "glyph":
-        # only the highlight: B_ITEM_HOVER's shadow line would cover the lamp's bottom line (the mockup's lamp is above it)
+        # only the highlight: B_ITEM_HOVER's shadow line would cover the lamp's bottom line
         c = click("Click", 0, 0, F, F, 10, command, hover_image("glyph", h), armed=B_RAISED_HOVER)
     else:
-        # the edge and corners are below the click, so the hover image's rounded outline isn't cut by them. Its hover
-        # highlight is in the image too (a border line would be 2 px and cover the outline)
+        # the edge and corners are below the click, so the hover image's rounded outline isn't cut by them
         c = click("Click", 0, 0, F, F, 10, command, hover_image("ring", (w, h, kind == "danger")), down=B_BUTTON_DOWN)
         k.add(*raised_edge(B_RAISED))
         if round_bg:
@@ -790,17 +733,14 @@ def key(name, x, y, w, h, z, text, command, font="Menu_Option", selected=False, 
 
 
 def raised_edge(raised, z=7):
-    """A standalone key's highlight and shadow line (raised: B_RAISED, or B_LIT_RAISED for a lit key), and its edge
-    above them, like a key in a strip. A border line is 2 px at 1080p and the next one overlaps it by 1, so a highlight
-    only shows 1 px when the edge covers its first row (one border with both would show a 1 px edge and 2 px highlight)."""
+    """A standalone key's highlight and shadow line, and its edge above them. A border line is 2 px at 1080p and the next one
+    overlaps it by 1, so a highlight only shows 1 px when the edge covers its first row."""
     return bordered("Raise", 0, 0, "f0", "f0", z, raised), bordered("Edge", 0, 0, "f0", "f0", z + 1, B_EDGE)
 
 
 def list_item(name, x, y, w, h, z, text, command, selected=False, inset=5, first=False, close=""):
-    """An item in a popover's list (the mockup's .menu-item, as in its save/tele lists): the menu's dark background, the
-    hover face with a dim lamp on the left while hovered (list_texture), and while selected sunk in with a lit lamp and
-    the selected text colour. first: the list's first item (no divider above it, see list_dividers). close: the command
-    that closes its popover (clicking the selected item)."""
+    """An item in a popover's list. first: the list's first item (no divider above it, see list_dividers). close: the command that
+    closes its popover (clicking the selected item)."""
     k = box(name, x, y, w, h, z)
     c = click("Click", 0, 0, w, h, 1, command, hover_image("list", (w, h, first)))
     k.add(fill("Bg", 0, 0, w, h, 0, C_MENU), c, label("Text", 0, 0, w, h, 2, text, "Menu_Item", C_TEXT, "west", inset))
@@ -810,8 +750,8 @@ def list_item(name, x, y, w, h, z, text, command, selected=False, inset=5, first
 
 
 def tracks(count, size):
-    """The sizes of keys that share a control: the lines between them are on the background tiles' edges, so the first
-    and last are 2 smaller (SettingRow.svelte, trackSizes)."""
+    """The sizes of keys that share a control: the lines between them are on the background tiles' edges, so the first and last
+    are 2 smaller."""
     return [size - 2 if i in (0, count - 1) else size for i in range(count)]
 
 
@@ -879,14 +819,13 @@ def kv_echoes(changes):
 
 
 # Panels written to their own file (split_panel): id(panel) -> the #base path from tf/cfg/jumphud/. A logged value that
-# shows one (Visible 1) also #bases its file, so the game only reads the open section and popover.
+# shows one also #bases its file, so the game only reads the open section and popover.
 SPLITS = {}
 
 
 def split_panel(panel, path, base):
-    """Moves panel out of its parent's block into its own file (path, written by write_split), leaving a hidden stub:
-    TF2 keeps a panel it made once, with its last settings, after its block stops loading, so the stub hides it. The
-    panel keeps its parent, so its path and ActionSignalLevel stay the same. base: the #base path from tf/cfg/jumphud/."""
+    """Moves panel out of its parent's block into its own file (path, written by write_split), leaving a hidden stub: TF2 keeps a
+    panel it made once after its block stops loading, so the stub hides it. base: the #base path from tf/cfg/jumphud/."""
     parent = panel.parent
     stub = Panel(panel.name, panel.keys["ControlName"], visible=False)
     stub.keys = {"ControlName": panel.keys["ControlName"], "Visible": 0}
@@ -956,16 +895,13 @@ def write_res(path, root_children, header):
     Path(path).write_bytes(("\r\n".join(lines) + "\r\n").encode("utf-8"))
 
 
-# Keys left out when they have TF2's own default (Panel::ApplySettings): visible, enabled and mouse input default to on,
-# and a missing zpos leaves the panel's (0, and the menu's logged files never change one). FieldName isn't read: a
-# block's panel is found, or created and named, by the block's name (BuildGroup::ApplySettings). Every click reloads
-# the whole file, so a smaller one updates faster (tools/time_menu_reload.py).
+# Keys left out when they have TF2's own default: visible, enabled and mouse input default to on, and a missing zpos leaves
+# the panel's (0). FieldName isn't read. Every click reloads the whole file, so a smaller one updates faster.
 DEFAULT_KEYS = {("Visible", "1"), ("Enabled", "1"), ("MouseInputEnabled", "1"), ("ZPos", "0")}
 
 
 def _write_panel(p, depth, lines):
-    """Writes a block compactly: tab indents and one tab between a key and its value (the files are megabytes, mostly
-    padding, and TF2 rereads them on every click), without keys at their default."""
+    """Writes a block compactly (the files are megabytes, and TF2 rereads them on every click), without keys at their default."""
     pad = "\t" * depth
     lines.append(f'{pad}"{p.name}"')
     lines.append(f"{pad}{{")

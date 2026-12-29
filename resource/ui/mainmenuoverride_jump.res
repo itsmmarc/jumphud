@@ -1,7 +1,6 @@
 // Jump Mode's values for the panels mainmenuoverride_casual.res changes, with all their top-level keys
-// (copied from matchmakingdashboard_base.res; keep them in step). The pause menu window needs nothing here: mainmenu_window.res
-// holds its Jump Mode values. The hotbar's are in mainmenu_hotbar.res.
-// #based from scripts/hudlayout.res after jh_mmoverride_casual.txt, so switching back to Jump Mode with hud_reloadscheme undoes Casual Mode.
+// (copied from matchmakingdashboard_base.res; keep them in step).
+// #based by scripts/hudlayout.res after jh_mmoverride_casual.txt, so switching back to Jump Mode undoes Casual Mode.
 "Resource/UI/mainmenuoverride_jump.res"
 {
     "MainMenuOverride"

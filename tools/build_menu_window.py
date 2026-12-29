@@ -1,32 +1,21 @@
-# Builds the pause menu's window (the mockup's Header Bell layout with Inset Well panels, jumphud-svelte
-# src/lib/mockups/ingame/NewLayout.svelte, ThemedHeader.svelte, ThemedMenu.svelte, NotificationTag.svelte) and the Inset
-# Well textures it shares with the hotbar. Run from anywhere:
-#   python tools/build_menu_window.py
+# Builds the pause menu's window and the Inset Well textures it shares with the hotbar.
+# Run from anywhere: python tools/build_menu_window.py
 #
 # Writes:
 #   resource/ui/mainmenu_window.res              the window, #based by mainmenuoverride.res and scripts/hudlayout.res
 #   resource/ui/mainmenu_window_tag.res          its notification tag, #based by mainmenuoverride.res only
+#   resource/ui/custom/friends/friends.res       the friends list's window
 #   materials/vgui/logos/jh/hotbar/panel_rim     the rim's lines (Button_Panel_Rim_Frame), also the hotbar's
 #   materials/vgui/logos/jh/hotbar/panel_well    the well (Button_Panel_Well_Frame), also the hotbar's
 #   materials/vgui/logos/jh/window/              the title bar's lines (Menu_Plate_Frame), the bell
 #   materials/vgui/logos/jh/settings/hover_window/  the rows' hover images
 #
 # How it works in TF2:
-# - Each row, tool icon and the logo is one of the main menu's gamemenu.res entries (Servers, Mute, CasualToggle_Jump...):
-#   an EditablePanel holding a SubButton, which the game finds by name anywhere under MainMenuOverride and gives the
-#   entry's command, tooltip and OnlyInGame/OnlyAtMenu visibility. Its hover image covers its own text, so the text is a
-#   label above it (mouse input off). mainmenuoverride_base.res no longer lays these out.
-# - Both modes use the window. Casual Mode (mainmenuoverride_casual.res, a few keys nested in both layouts, merged with
-#   this complete file) swaps the logo for CasualToggle_Casual and shows Vote. Jump Mode keeps those two 0 x 0 rather
-#   than hidden, since the game shows in-game entries itself.
-# - Notifications_ShowButtonPanel is TF2's own panel, which it shows only while there's a notification. It's pinned to
-#   the window's title bar as the mockup's tag: its button is the tag, with %noticount% as its text and the bell as its
-#   image, both tinted by the button's state. A pinned panel's offsets are subtracted from the sibling's corner.
-# - Two layouts in MenuWindow, each a gamemenu.res entry with no SubButton (the game shows or hides the panel, like
-#   TransparentBackground): Window_InGame (OnlyInGame) has the tool row, Disconnect and Quit; Window_AtMenu (OnlyAtMenu)
-#   is shorter, with no tool row (its tools are all in-game only) and the menu's Quit. An entry drives one panel, so the
-#   main menu's rows and logo are their own entries, named with _AtMenu (Servers_AtMenu, CasualToggle_Jump_AtMenu...).
-#   Both title bars are in the same place, so the tag and NoGCMessage stay pinned to MenuWindow.
+# - Each row, tool icon and the logo is a gamemenu.res entry: the game finds its SubButton by name under MainMenuOverride. The
+#   hover image covers the button's own text, so the text is a label above it.
+# - An entry drives one panel, so the main menu's layout (Window_AtMenu) has its own entries, named with _AtMenu.
+# - mainmenuoverride_casual.res swaps the logo and shows Vote in Casual Mode. Jump Mode keeps those 0 x 0 rather than hidden,
+#   since the game shows in-game entries itself.
 import sys
 from pathlib import Path
 
@@ -38,6 +27,7 @@ from vtf import MATERIALS, texture  # noqa: E402
 
 menu_kit.HOVER_DIR = "hover_window"
 WIN = "logos/jh/window/"
+MADE = "made by tools/build_menu_window.py"
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Sizes, in units (the mockup's)
@@ -81,11 +71,10 @@ CLEAR = (0, 0, 0, 0)
 # ---------------------------------------------------------------------------------------------------------------------
 # Textures
 # ---------------------------------------------------------------------------------------------------------------------
-def nine_slice(name, folder, pixel, what):
-    """A 16 px 9-slice drawn with 6 px corners 2 units square (the borders in borders_scheme.res): 3 px a unit, 1:1 at
-    1440p."""
+def nine_slice(name, folder, pixel):
+    """A 16 px 9-slice drawn with 6 px corners 2 units square (borders_scheme.res), 1:1 at 1440p."""
     texture(name, 16, 16, [[pixel(x, y) for x in range(16)] for y in range(16)],
-            f"{what} (made by tools/build_menu_window.py). A 9-slice: 6 px corners drawn 2 units.", folder=folder)
+            MADE, folder=folder)
 
 
 def rim(x, y):
@@ -119,16 +108,11 @@ def bell_texture():
     return [[(255, 255, 255, canvas.getpixel((x, y))) for x in range(size)] for y in range(size)]
 
 
-nine_slice("panel_rim", "logos/jh/hotbar", rim,
-           "Inset Well panels (the hotbar, the pause menu window): the dark edge, a highlight inside its top and a shadow "
-           "inside its bottom, see-through inside, over the rim colour and its Shade")
-nine_slice("panel_well", "logos/jh/hotbar", well,
-           "Inset Well panels: the well, with the rim's 1-unit shadow along its top and a faint line along its bottom")
-nine_slice("plate", "logos/jh/window", plate,
-           "The pause menu window's title bar: its dark edge and a highlight inside its top, see-through inside")
+nine_slice("panel_rim", "logos/jh/hotbar", rim)
+nine_slice("panel_well", "logos/jh/hotbar", well)
+nine_slice("plate", "logos/jh/window", plate)
 texture("bell", 64, 64, bell_texture(),
-        "The pause menu window: the notification tag's bell, white, tinted by the button (made by "
-        "tools/build_menu_window.py).", folder="logos/jh/window")
+        MADE, folder="logos/jh/window")
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -151,14 +135,11 @@ def row(name, y, w=WELL_W, x=WELL_X, danger=False, suffix=""):
 
 
 def logo(name, suffix=""):
-    """The logo, which switches mode: CasualToggle_Jump (Enable Casual Mode), the JumpHUD logo, in Jump Mode;
-    CasualToggle_Casual (Enable Jump Mode), TF2's logo, in Casual Mode, in the same place. The one for the other mode is
-    0 x 0. TF2's logo is m0rehud_icons' "0", gamemenu.res's label for it, drawn as the button's text."""
+    """The logo, which switches mode: CasualToggle_Jump in Jump Mode, CasualToggle_Casual in Casual Mode. The other mode's is 0 x 0."""
     size = 0 if name in CASUAL_ONLY else 16
     p = box(name + suffix, 6, 4, size, size, 3)
     if name == "CasualToggle_Casual":
-        # the glyph is 69% of its font's tall, so Symbols24 matches the 16-unit JumpHUD logo; its box is 24 square
-        # around the same centre (mainmenuoverride_casual.res sets the size) so the cell isn't clipped
+        # the glyph is 69% of its font's tall. Its box is 24 square so the cell isn't clipped
         p.keys.update(XPos=2, YPos=0)
         # a CExImageButton with no image: the game only gives a gamemenu entry's command and label to that class
         button = Panel("SubButton", "CExImageButton", 0, 0, "f0", "f0", 1, Font="Symbols24", TextAlignment="center",
@@ -182,8 +163,7 @@ def title():
     w = text_width("JumpHUD", "Bold", 18) + 4
     return Panel("Title", "CExButton", 28, 0, w, HEADER, 3, Font="Menu_Group", LabelText="JumpHUD",
                  TextAlignment="west", Use_Proportional_Insets=1, TextInsetX=0,     # a button's default inset cut it off
-                 # 4: Header, Window_*, MenuWindow, then MainMenuOverride, which runs "engine" commands (AUTO counts
-                 # from MenuWindow, which this builder writes as the root)
+                 # 4 levels up: MainMenuOverride runs the "engine" commands (AUTO counts from MenuWindow)
                  Command="engine showconsole; jh_version", ActionSignalLevel=4,
                  Sound_Depressed="UI/buttonclick.wav", PaintBackground=0, PaintBorder=0, FGColor=C_TEXT,
                  DefaultFGColor_Override=C_TEXT, ArmedFGColor_Override=C_LAMP, DepressedFGColor_Override=C_LAMP,
@@ -191,9 +171,7 @@ def title():
 
 
 def layout(name, at_menu):
-    """One complete window: Window_InGame (gamemenu.res OnlyInGame) or Window_AtMenu (OnlyAtMenu), which has no tool row
-    (its tools are all in-game only) and only the menu's Quit, so it's shorter. Each is a gamemenu.res entry with no
-    SubButton, like TransparentBackground: the game shows or hides the panel."""
+    """One complete window: Window_InGame, or Window_AtMenu, which has no tool row and only the menu's Quit."""
     s = AT_MENU if at_menu else ""
     well_h, h = (MENU_WELL_H, MENU_H) if at_menu else (WELL_H, H)
     win = box(name, 0, 0, W, h, 1, PaintBackground=1, BGColor_Override="Button_Panel_Rim")
@@ -224,7 +202,7 @@ def layout(name, at_menu):
         y += ROW
         win.add(row(r, y, suffix=s))
     y += ROW
-    # A border line (Menu_Line_Top), thinner than a filled unit; a texture with the line in its top row vanished below 1440p
+    # A border line (Menu_Line_Top): a texture with the line in its top row vanished below 1440p
     win.add(bordered("Divider", WELL_X + TEXT_X, y + 4, WELL_W - 2 * TEXT_X, 2, 5, "Menu_Line_Top"))
     y += DIVIDER
     if at_menu:
@@ -237,7 +215,7 @@ def layout(name, at_menu):
     return win
 
 
-# MenuWindow only holds the two layouts (the tag pins to it): as tall as the in-game one, since children are clipped
+# as tall as the in-game layout, since children are clipped
 window = box("MenuWindow", X, Y, W, H, 15)
 window.add(layout("Window_InGame", False), layout("Window_AtMenu", True))
 
@@ -270,8 +248,7 @@ def friends():
                bordered("Plate", 0, 0, WELL_W, HEADER, 2, "Menu_Plate_Frame"),
                label("Title", 6, 0, WELL_W - 12, HEADER, 3, "Friends", "Menu_Group", C_TEXT))
     win.add(header)
-    # the list fills the well's padding box; rows leave room for the scroll bar (restrict_width 0: TF2 would narrow them
-    # by its width anyway, shown or not)
+    # the list fills the well's padding box; rows leave room for the scroll bar
     list_w, list_h = WELL_W - 2 * PAD, FRIENDS_WELL_H - 2 * PAD
     container = box("FriendsContainer", WELL_X + PAD, WELL_Y + PAD, list_w, list_h, 4)
     friends_list = Panel("SteamFriendsList", "CSteamFriendsListPanel", 0, 0, "f0", "f0", 1, PaintBackground=0,
@@ -295,13 +272,13 @@ def friends_stub():
 # ---------------------------------------------------------------------------------------------------------------------
 # TF2's notification button, as the title bar's tag (mainmenuoverride_base.res no longer has it). Its own file, #based
 # only by mainmenuoverride.res: hud_reloadscheme (every hotbar click) reapplying LabelText "%noticount%" showed "%" until
-# the next notification change (tested in-game), and the base files aren't reread.
+# the next notification change, and the base files aren't reread.
 # ---------------------------------------------------------------------------------------------------------------------
 TAG = f'''		"Notifications_ShowButtonPanel"	// TF2 shows it while there's a notification: the title bar's tag
 		{{
 			"ControlName"	"EditablePanel"
 			"FieldName"	"Notifications_ShowButtonPanel"
-			"XPos"	"-{TAG_X}"	// a pinned panel's offsets are subtracted from the sibling's corner (tested in-game)
+			"XPos"	"-{TAG_X}"	// a pinned panel's offsets are subtracted from the sibling's corner 
 			"YPos"	"-{TAG_Y}"
 			"ZPos"	"16"
 			"Wide"	"{TAG_W}"
@@ -326,7 +303,7 @@ TAG = f'''		"Notifications_ShowButtonPanel"	// TF2 shows it while there's a noti
 				"LabelText"	"%noticount%"
 				"FGColor"	"Blank"
 			}}
-			"Notifications_ShowButtonPanel_SB"	// the tag: the accent, the hover face while hovered; the bell is its image
+			"Notifications_ShowButtonPanel_SB"	// the bell is its image
 			{{
 				"ControlName"	"CExImageButton"
 				"FieldName"	"Notifications_ShowButtonPanel_SB"
@@ -378,7 +355,7 @@ TAG = f'''		"Notifications_ShowButtonPanel"	// TF2 shows it while there's a noti
 		}}'''
 
 HEAD = ["// ==================================================================================================================================================",
-        "// PAUSE MENU WINDOW, built by tools/build_menu_window.py from the jumphud-svelte mockup (the Header Bell layout, Inset Well panels).",
+        "// PAUSE MENU WINDOW, built by tools/build_menu_window.py.",
         "// Tune values there, or note hand edits before regenerating."]
 
 
@@ -399,8 +376,8 @@ body = []
 _write_panel(friends(), 2, body)
 (HUD / "resource/ui/custom/friends").mkdir(exist_ok=True)
 write("resource/ui/custom/friends/friends.res",
-      ["// The friends list's window (HUD Settings > HUD > General > Miscellaneous > Friends List). #based by",
-       "// cfg/jumphud/jh_friends.txt only while the setting is on (jh_friends_on), since the list costs performance."], body)
+      ["// The friends list's window. #based by cfg/jumphud/jh_friends.txt only while the setting is on (jh_friends_on), "
+       "since the list costs performance."], body)
 write("resource/ui/mainmenu_window_tag.res",
       ["// The notification tag in the window's title bar: TF2's Notifications_ShowButtonPanel. Loaded only by mainmenuoverride.res,",
        "// because hud_reloadscheme reapplying its %noticount% text shows \"%\" until the next notification change."],

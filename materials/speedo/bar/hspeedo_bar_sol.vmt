@@ -1,5 +1,4 @@
-// The horizontal speedo bar with Class: Soldier (speedo_b/speedo_bars_soldier.res): Soldier's ranges, and 1100 in the
-// middle like Compact's vertical bar (vspeedo_bar_h), so 2200 reaches the right cap
+// The horizontal bar with Class: Soldier (speedo_b/speedo_bars_soldier.res): Soldier's ranges, and 1100 in the middle
 "#base"                 "../colors/ranges/hspeedo_sol.vmt"
 "#base"                 "hspeedo_bar.vmt"
 "UnlitGeneric"

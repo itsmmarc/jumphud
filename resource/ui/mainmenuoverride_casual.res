@@ -1,10 +1,8 @@
-// Casual Mode's main menu and matchmaking dashboard. #based (through jh_mmoverride_casual.txt) from mainmenuoverride.res and from scripts/hudlayout.res,
-// nested under MainMenuOverride so hud_reloadscheme reapplies it (like mainmenu_hotbar.res). mainmenuoverride_jump.res puts these keys back in Jump Mode.
-// - MenuWindow: only the keys that differ, in both of its layouts (Window_InGame, Window_AtMenu). mainmenu_window.res, the complete window, is #based after this file in both chains, so the rest merges in.
-// - Hotbar: only the keys that differ, like MenuWindow: mainmenu_hotbar.res, the complete hotbar, is also #based after this file. These win over the
-//   large saveloc option's (largesaves_on.res), which is #based after this file too.
-// - MMDashboard: every top-level key (from matchmakingdashboard_base.res), since hudlayout's pass doesn't load the base
-//   files and keys left out aren't kept, e.g. a missing Pin_To_Sibling unpins the panel.
+// Casual Mode's main menu and matchmaking dashboard. #based (through jh_mmoverride_casual.txt) by mainmenuoverride.res and scripts/hudlayout.res.
+// mainmenuoverride_jump.res puts these keys back in Jump Mode.
+// - MenuWindow and the hotbar: only the keys that differ, as the complete files are #based after this one.
+// - MMDashboard: every top-level key, since hudlayout's pass doesn't load matchmakingdashboard_base.res
+// and a missing Pin_To_Sibling unpins the panel.
 "Resource/UI/mainmenuoverride_casual.res"
 {
     "MainMenuOverride"
@@ -49,7 +47,7 @@
                 }
             }
         }
-        "Hotbar"	// only the HUD speedo keys: one row of the Speedos group, so 30 shorter, and ending 6 after the group (6 + 121 + 6 = 133). Its bottom stays put
+        "Hotbar"	// only the HUD speedo keys, so 30 shorter
         {
             "ypos"              "412"
             "wide"              "133"

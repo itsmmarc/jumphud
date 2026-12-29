@@ -29,7 +29,7 @@
         // TEXTURE TRANSFORMATION VARIABLES
         // ==============================================================
         "$totalWidth"                           "256"
-        "$width"                                "35"	// change depending on font: IBM Plex Sans Condensed's, the default (an empty jh_font_width.txt)
+        "$width"                                "35"	// change depending on font (this is IBM Plex Sans Condensed's, the default)
         "$center"                               "[0.5 0.5]"
         "$scale"                                "[1 1]"
         "$rotate"                               "0"
@@ -68,8 +68,7 @@
                 {
                         "resultVar"                     "$time"
                 }
-                // The left and right digits (and their shadows) are separate materials that each run this, so the update times come from
-                // the game clock, not from when this material last updated: that way they always update on the same frame.
+                // The left and right digits are separate materials, so the update times come from the game clock to keep them on the same frame.
                 // tick = int(time * framerate). if(tick!=oldtick){update=1}
                 "Multiply"
                 {
@@ -305,8 +304,7 @@
                 // ==============================================================
                 // MARK: SPEEDO RAINBOW
                 // ==============================================================
-                // Same color on every speedo: Sine reads only game time, so each material
-                // computes the same value each frame (a per-material random walk drifts apart).
+                // Sine reads only game time, so every speedo has the same color
                 // RED: sum of three sines on game time, clamped to 0-1
                 "Sine"
                 {

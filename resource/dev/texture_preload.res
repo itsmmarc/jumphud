@@ -1,7 +1,5 @@
-// Preloads the stock icons the HUD overrides with VMTs in materials/sprites/ and materials/hud/ (outside the folders
-// sv_pure exempts). A map loads them only when it needs them, which on a Valve casual server would be the first load,
-// and draw them as the missing texture; loading them here, before joining, keeps them working. Their VTFs are in
-// vgui/logos/jh/ (or stock). See resource/ui/preload.res for the rule.
+// Preloads the stock icons the HUD overrides in materials/sprites/ and materials/hud/. On sv_pure servers they only work
+// if they were loaded before joining (see resource/ui/preload.res).
 "Resource/DEV/Texture_Preload.res"
 {
     "m0rehudPreloadPanel"

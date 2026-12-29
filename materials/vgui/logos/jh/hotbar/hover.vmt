@@ -1,4 +1,4 @@
-// Main menu hotbar: Dev Keys' hover gradient, shown by the click button while hovered (image_armed). The hover lamp is Button_Hover_Lamp.
+// The hotbar's hover gradient (image_armed)
 "UnlitGeneric"
 {
 	"$basetexture" "vgui/logos/jh/hotbar/hover"

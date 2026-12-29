@@ -3,15 +3,10 @@
 #   git -C <dir> sparse-checkout set map-backgrounds
 #   python tools/make_tempus_maps.py <dir>/map-backgrounds
 #
-# The images (MIT, Open Tempus Network Database) are 1920 x 1080 JPGs named <map>.jpg. While a map loads, the game looks for
-# vgui/maps/menu_photos_<map> (lower case) and, if it exists, shows it in statsummary.res's MapInfo > MapImage
-# (CTFStatsSummaryPanel::OnMapLoad); the add-on's statsummary.res stretches that panel over the whole screen.
-# Each image gets:
-#   materials/vgui/logos/jh/tempus/<map>.vtf          stretched to 2048 x 1024, DXT1, no mips (1 MiB), as
-#                                                       make_backgrounds.py does for the menu backgrounds
+# The images (MIT, Open Tempus Network Database) are JPGs named <map>.jpg. While a map loads, the game shows
+# vgui/maps/menu_photos_<map> (lower case), if it exists, in statsummary.res's MapInfo > MapImage. Each image gets:
+#   materials/vgui/logos/jh/tempus/<map>.vtf          2048 x 1024, DXT1
 #   materials/vgui/maps/menu_photos_<map>.vmt          pointing at it
-# The VTFs are under logos/, like jumphud's, which sv_pure servers allow; the VMTs have to sit in vgui/maps/, which they don't
-# (untested what a pure server does with them during the load).
 # Existing VTFs are skipped, so a rerun only converts maps new to the database; --force rebuilds them all.
 import argparse
 import sys

@@ -9,7 +9,7 @@
 			"Top"		{ "1" { "color" "Blank" } }
 			"Bottom"	{ "1" { "color" "Blank" } }
 		}
-        "Toggle_Button_Grid_Round"   // rounds the tile grid's outer corners by 2, like the mockup (the approach of the-finals-hud's RoundedCorners_*).
+        "Toggle_Button_Grid_Round"   // rounds the tile grid's outer corners by 2
         {                            // The colors are in the image, so it's tinted white.
             "bordertype"                "scalable_image"
             "color"                     "White"
@@ -26,10 +26,8 @@
             "Top"       { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
             "Bottom"    { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
         }
-        // Inset Well panels (the hotbar, the pause menu window; tools/build_menu_window.py makes the textures). 9-slices with
-        // 6 px corners drawn 2 units: 1:1 at 1440p, so their 1 px lines are 1 px there, like the mockup's, and the corners are
-        // clean (a line border is a unit thick and the next line overlaps it).
-        "Button_Panel_Rim_Frame"     // the panel's dark edge, a highlight inside its top and a shadow inside its bottom. See-through inside
+        // Inset Well panels (the hotbar, the pause menu window). 9-slices made by tools/build_menu_window.py, 1:1 at 1440p.
+        "Button_Panel_Rim_Frame"     // the panel's rim
         {
             "bordertype"                "scalable_image"
             "color"                     "White"
@@ -39,7 +37,7 @@
             "draw_corner_width"         "2"
             "draw_corner_height"        "2"
         }
-        "Button_Panel_Well_Frame"    // the well: the panel colour, the rim's 1-unit shadow along its top and a faint line along its bottom
+        "Button_Panel_Well_Frame"    // the well inside the rim
         {
             "bordertype"                "scalable_image"
             "color"                     "White"
@@ -49,7 +47,7 @@
             "draw_corner_width"         "2"
             "draw_corner_height"        "2"
         }
-        "Menu_Plate_Frame"           // a title bar on the rim: its dark edge all round and a highlight inside its top. See-through inside
+        "Menu_Plate_Frame"           // a title bar on the rim
         {
             "bordertype"                "scalable_image"
             "color"                     "White"
@@ -59,19 +57,19 @@
             "draw_corner_width"         "2"
             "draw_corner_height"        "2"
         }
-        "Toggle_Button_Bevel"        // the key's 1 px top highlight, just inside the edge. the Cover layer hides it while on.
+        "Toggle_Button_Bevel"        // the key's 1 px top highlight. the Cover layer hides it while on
         {
             "Top"
             {
                 "1" { "color" "Blank" "offset" "0 0" }
-                "2" { "color" "Toggle_Button_Bevel" "offset" "0 0" }   // opaque: the mockup's highlight over the key, since TF2 blends in linear light
+                "2" { "color" "Toggle_Button_Bevel" "offset" "0 0" }
             }
             "Left"      { "1" { "color" "Blank" } }
             "Right"     { "1" { "color" "Blank" } }
             "Bottom"    { "1" { "color" "Blank" } }
         }
-        "Button_Hover_Lamp"          // the hover lamp, a 2-unit green band along the bottom. A scalable_image, so it scales with the resolution:
-        {                            // only the image's bottom row of pieces is lamp, and draw_corner_height sets the band's height.
+        "Button_Hover_Lamp"          // the hover lamp. Only the image's bottom row of pieces is lamp, so draw_corner_height sets the band's height
+        {
             "bordertype"                "scalable_image"
             "color"                     "White"
             "image"                     "logos/jh/hotbar/hover_lamp"
@@ -126,10 +124,8 @@
             "Top"       { "1" { "color" "Button_Icon" "offset" "0 0" } }
             "Bottom"    { "1" { "color" "Button_Icon" "offset" "0 0" } }
         }
-        // HUD Settings menu (tools/menu_kit.py, B_*). Lines are a pixel each, so they stay thin at any resolution, like
-        // the mockup's 1 px and 2 px lines. Their colours are opaque, worked out over what they're drawn on (colors_scheme.res).
-        // A key's edges are a border of their own, so keys in a strip share each edge line: a key leaves out its right or
-        // bottom edge when its neighbour draws one. Highlights are the line inside the edge.
+        // HUD Settings menu (tools/menu_kit.py, B_*), made by tools/make_menu_borders.py.
+        // A key leaves out its right or bottom edge when its neighbour draws one.
         "Menu_Edge_LT"               // a key's edge on its L, T sides
         {
             "Left"      { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
@@ -200,7 +196,7 @@
             "Top"       { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } "2" { "color" "0 0 0 200" "offset" "0 0" } "3" { "color" "0 0 0 150" "offset" "0 0" } "4" { "color" "0 0 0 100" "offset" "0 0" } "5" { "color" "0 0 0 60" "offset" "0 0" } "6" { "color" "0 0 0 30" "offset" "0 0" } }
             "Bottom"    { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
         }
-        "Menu_Field"                 // a text box or log sunk into a well, like the console's (sourcescheme DepressedBorder): edge, inner shadow along its top and left
+        "Menu_Field"                 // a text box or log sunk into a well
         {
             "Left"      { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } "2" { "color" "0 0 0 120" "offset" "0 0" } "3" { "color" "0 0 0 60" "offset" "0 0" } }
             "Right"     { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
@@ -228,14 +224,14 @@
             "Top"       { "1" { "color" "Toggle_Button_Lamp_On" "offset" "0 0" } }
             "Bottom"    { "1" { "color" "Toggle_Button_Edge" "offset" "0 0" } }
         }
-        "Menu_Bar_Highlight"         // a tile's name bar: its highlight, above the click (inside the frame's sides). The second line, which is 1 px at 1080p (the hotbar's thin highlight)
+        "Menu_Bar_Highlight"         // a tile's name bar: its highlight, above the click
         {
             "Left"      { "1" { "color" "Blank" } }
             "Right"     { "1" { "color" "Blank" } }
             "Top"       { "1" { "color" "Blank" "offset" "0 0" } "2" { "color" "Toggle_Button_Bevel" "offset" "0 0" } }
             "Bottom"    { "1" { "color" "Blank" } }
         }
-        "Menu_Bar_Shade"             // a tile's name bar: its shadow line, below the click so the hover lamp covers it. The first line is under the frame's bottom edge, so the shadow is just above it
+        "Menu_Bar_Shade"             // a tile's name bar: its shadow line, below the click so the hover lamp covers it
         {
             "Left"      { "1" { "color" "Blank" } }
             "Right"     { "1" { "color" "Blank" } }
@@ -256,7 +252,7 @@
             "Top"       { "1" { "color" "Toggle_Button_Lamp_On" "offset" "0 0" } "2" { "color" "0 0 0 200" "offset" "0 0" } "3" { "color" "0 0 0 150" "offset" "0 0" } "4" { "color" "0 0 0 100" "offset" "0 0" } "5" { "color" "0 0 0 60" "offset" "0 0" } "6" { "color" "0 0 0 30" "offset" "0 0" } }
             "Bottom"    { "1" { "color" "Toggle_Button_Lamp_On" "offset" "0 0" } }
         }
-        "Menu_Swatch_Hover"          // a hovered colour control, on a panel 1 unit bigger: a 1-unit outline and its own line
+        "Menu_Swatch_Hover"          // a hovered colour control, on a panel 1 unit bigger
         {
             "Left"      { "1" { "color" "Menu_Hover_Edge" "offset" "0 0" } "2" { "color" "Menu_Hover_Edge" "offset" "0 0" } "3" { "color" "Menu_Hover_Edge" "offset" "0 0" } }
             "Right"     { "1" { "color" "Menu_Hover_Edge" "offset" "0 0" } "2" { "color" "Menu_Hover_Edge" "offset" "0 0" } "3" { "color" "Menu_Hover_Edge" "offset" "0 0" } }
@@ -333,7 +329,7 @@
             "Top"       { "1" { "color" "Menu_Section_Shine" "offset" "0 0" } }
             "Bottom"    { "1" { "color" "Blank" } }
         }
-        "Menu_Section_Recess"        // a section header recessed like the title bar (--recess): an edge on its left, top and bottom, the highlight inside its top. A 9-slice like Menu_Plate_Frame
+        "Menu_Section_Recess"        // a section header recessed like the title bar
         {
             "bordertype"                "scalable_image"
             "color"                     "White"
@@ -343,7 +339,7 @@
             "draw_corner_width"         "2"
             "draw_corner_height"        "2"
         }
-        "Menu_Column_Line"           // the line between the list and the preview column: the edge colour, a texel wide (the mockup's border-l). A 9-slice like Menu_Plate_Frame
+        "Menu_Column_Line"           // the line between the list and the preview column
         {
             "bordertype"                "scalable_image"
             "color"                     "White"
@@ -353,7 +349,7 @@
             "draw_corner_width"         "2"
             "draw_corner_height"        "2"
         }
-        "Menu_Footer_Frame"          // the footer's edge all round, like the title bar's. A 9-slice like Menu_Plate_Frame
+        "Menu_Footer_Frame"          // the footer's edge all round
         {
             "bordertype"                "scalable_image"
             "color"                     "White"
@@ -398,7 +394,7 @@
             "Top"       { "1" { "color" "Blank" } }
             "Bottom"    { "1" { "color" "Blank" } }
         }
-        // Images drawn as 9-slice borders (make_menu_textures.py), so their corners stay the same size on any panel
+        // 9-slice images (tools/make_menu_textures.py)
         "Menu_Popover_Shadow"        // a popover's soft shadow, on a panel 8 bigger all round and 3 lower
         {
             "bordertype"                "scalable_image"
@@ -419,7 +415,7 @@
             "draw_corner_width"         "3"
             "draw_corner_height"        "3"
         }
-        "Menu_Round_Section_Edge"    // rounds a control's corners by 2 over the section background, its edge in the edge colour
+        "Menu_Round_Section_Edge"    // Menu_Round_<background>_<edge> rounds a control's corners by 2 (_Small by 1.5)
         {
             "bordertype"                "scalable_image"
             "color"                     "White"
@@ -429,7 +425,7 @@
             "draw_corner_width"         "2"
             "draw_corner_height"        "2"
         }
-        "Menu_Round_Section_Control" // rounds a control's corners by 2 over the section background, its edge in the control colour
+        "Menu_Round_Section_Control"
         {
             "bordertype"                "scalable_image"
             "color"                     "White"
@@ -439,7 +435,7 @@
             "draw_corner_width"         "2"
             "draw_corner_height"        "2"
         }
-        "Menu_Round_Section_Lamp"    // rounds a control's corners by 2 over the section background, its edge in the lamp colour
+        "Menu_Round_Section_Lamp"
         {
             "bordertype"                "scalable_image"
             "color"                     "White"
@@ -449,7 +445,7 @@
             "draw_corner_width"         "2"
             "draw_corner_height"        "2"
         }
-        "Menu_Round_Popover_Edge"    // rounds a control's corners by 2 over the popover background, its edge in the edge colour
+        "Menu_Round_Popover_Edge"
         {
             "bordertype"                "scalable_image"
             "color"                     "White"
@@ -459,7 +455,7 @@
             "draw_corner_width"         "2"
             "draw_corner_height"        "2"
         }
-        "Menu_Round_Well_Edge"       // rounds a control's corners by 2 over an Inset Well window's well, its edge in the edge colour
+        "Menu_Round_Well_Edge"
         {
             "bordertype"                "scalable_image"
             "color"                     "White"
@@ -469,7 +465,7 @@
             "draw_corner_width"         "2"
             "draw_corner_height"        "2"
         }
-        "Menu_Round_Popover_Lamp"    // rounds a control's corners by 2 over the popover background, its edge in the lamp colour
+        "Menu_Round_Popover_Lamp"
         {
             "bordertype"                "scalable_image"
             "color"                     "White"
@@ -479,7 +475,7 @@
             "draw_corner_width"         "2"
             "draw_corner_height"        "2"
         }
-        "Menu_Round_Header_Edge"     // rounds a control's corners by 2 over the header background, its edge in the edge colour
+        "Menu_Round_Header_Edge"
         {
             "bordertype"                "scalable_image"
             "color"                     "White"
@@ -489,7 +485,7 @@
             "draw_corner_width"         "2"
             "draw_corner_height"        "2"
         }
-        "Menu_Round_Section_Edge_Small" // rounds a control's corners by 1.5 over the section background, its edge in the edge colour
+        "Menu_Round_Section_Edge_Small"
         {
             "bordertype"                "scalable_image"
             "color"                     "White"
@@ -499,7 +495,7 @@
             "draw_corner_width"         "2"
             "draw_corner_height"        "2"
         }
-        "Menu_Round_Section_Control_Small" // rounds a control's corners by 1.5 over the section background, its edge in the control colour
+        "Menu_Round_Section_Control_Small"
         {
             "bordertype"                "scalable_image"
             "color"                     "White"
@@ -509,7 +505,7 @@
             "draw_corner_width"         "2"
             "draw_corner_height"        "2"
         }
-        "Menu_Round_Section_Lamp_Edge" // rounds a control's corners by 2 over the section background, its edge lamp-coloured at the top and edge-coloured at the bottom (a selected tile)
+        "Menu_Round_Section_Lamp_Edge"
         {
             "bordertype"                "scalable_image"
             "color"                     "White"
@@ -519,7 +515,7 @@
             "draw_corner_width"         "2"
             "draw_corner_height"        "2"
         }
-        "Menu_Round_Popover_Lamp_Edge" // rounds a control's corners by 2 over the popover background, its edge lamp-coloured at the top and edge-coloured at the bottom (a selected tile)
+        "Menu_Round_Popover_Lamp_Edge"
         {
             "bordertype"                "scalable_image"
             "color"                     "White"
@@ -529,7 +525,7 @@
             "draw_corner_width"         "2"
             "draw_corner_height"        "2"
         }
-        "Menu_Round_Section_None_Small" // rounds a control's corners by 1.5 over the section background, with no edge of its own (over a control that draws its own: a checkbox glyph, a hover outline)
+        "Menu_Round_Section_None_Small"
         {
             "bordertype"                "scalable_image"
             "color"                     "White"
@@ -539,7 +535,7 @@
             "draw_corner_width"         "2"
             "draw_corner_height"        "2"
         }
-        "Menu_Round_Popover_None"    // rounds a control's corners by 2 over the popover background, with no edge of its own (over a control that draws its own: a checkbox glyph, a hover outline)
+        "Menu_Round_Popover_None"
         {
             "bordertype"                "scalable_image"
             "color"                     "White"
@@ -691,8 +687,8 @@
 			"Top"		{ "1" { "color" "Background_Main" } }
 			"Bottom"	{ "1" { "color" "Background_Main" } }
 		}
-		"Menu_Tooltip"	// the pause menu's tooltip (TooltipPanel): its box, edge, highlight and soft shadow, from tools/make_menu_textures.py (tooltip).
-		{				// The image is the panel's whole 32-unit height, so only its middle columns stretch with the text.
+		"Menu_Tooltip"	// the pause menu's tooltip (tools/make_menu_textures.py). The image is the panel's whole 32-unit height,
+		{				// so only its middle columns stretch with the text.
 			"bordertype"				"scalable_image"
 			"color"						"White"
 			"image"						"logos/jh/settings/tooltip"

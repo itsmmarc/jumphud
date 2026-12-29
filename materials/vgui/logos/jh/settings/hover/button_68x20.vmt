@@ -1,4 +1,4 @@
-// HUD Settings menu (made by tools/menu_kit.py): a key 68 x 20 units, hovered, drawn for its 153 x 45 px at 1080p: a 2 px outline rounded by 2 units, a 1 px highlight, the hover face and a 2-unit lamp. Scaled.
+// made by tools/menu_kit.py
 "UnlitGeneric"
 {
 	"$basetexture" "vgui/logos/jh/settings/hover/button_68x20"

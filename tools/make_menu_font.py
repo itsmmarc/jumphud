@@ -1,11 +1,9 @@
-# Makes resource/scheme/fonts/jh_menu_glyphs.ttf ("JH Menu Glyphs"): the settings menu's symbols, drawn to match the
-# jumphud-svelte mockup's thin ✓, ✕, ▼ and ▶. They're on Marlett's letters for the same symbols (a, r, 6, 4), so a font
-# can switch between the two. A font, not images, because a CvarToggleCheckButton can only draw its tick as text.
+# Makes resource/scheme/fonts/jh_menu_glyphs.ttf ("JH Menu Glyphs"): the settings menu's tick, cross and arrows, on Marlett's
+# letters for them (a, r, 6, 4). A font, not images, because a CvarToggleCheckButton can only draw its tick as text.
 # Usage, from the HUD root: python tools/make_menu_font.py
 #
-# The cell is 1 em tall (ascent 806 + descent 194, so at 1080p's 31 px checkbox the baseline is on a whole pixel and the
-# box's edges are crisp; 800 + 200 put them 0.2 px off), so a scheme font's tall is its em size, and each glyph's ink is
-# centred in its 1 em wide cell around y = 300, the middle of the cell.
+# The cell is 1 em tall (ascent 806 + descent 194, which puts the baseline on a whole pixel at 1080p), so a scheme font's tall is
+# its em size, and each glyph's ink is centred in its 1 em wide cell around y = 300.
 import math
 import sys
 from pathlib import Path
@@ -15,7 +13,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 
 HUD = Path(__file__).resolve().parent.parent
 OUT = HUD / "resource/scheme/fonts/jh_menu_glyphs.ttf"
-STROKE = 90  # the mockup's ✓ and ✕ are thin
+STROKE = 90
 ASCENT, DESCENT = 806, 194
 
 
@@ -49,12 +47,12 @@ def tick(pen):
 
 
 def cross(pen):
-    # the mockup's close cross is bold (font-bold ✕), so its strokes are thicker than the tick's
+    # the close cross is thicker than the tick
     bar(pen, 230, 30, 770, 570, 120)
     bar(pen, 230, 570, 770, 30, 120)
 
 
-# The mockup's ▼ and ▶ are nearly equilateral: 0.6 em across and 0.52 em along the point
+# nearly equilateral arrows: 0.6 em across and 0.52 em along the point
 def down(pen):
     polygon(pen, [(200, 560), (800, 560), (500, 40)])
 
@@ -63,10 +61,9 @@ def right(pen):
     polygon(pen, [(240, 0), (240, 600), (760, 300)])
 
 
-# Checkbox layers. Checkboxes are drawn from these, so a CvarToggleCheckButton (which can only colour text by its cvar)
-# looks the same as a logged checkbox: rounded corners and thin lines, which TF2's border lines (1.5 px at 1080p) can't
-# draw. The box fills the cell of a 14-tall font (Menu_Check: 1 unit is 1000 / 14); the glow rings are in the cell of a
-# 22-tall font (Menu_Check_Glow), around a 14-unit box in its middle.
+# Checkbox layers, so a CvarToggleCheckButton (which can only colour text by its cvar) looks the same as a logged checkbox.
+# The box fills the cell of a 14-tall font (Menu_Check: 1 unit is 1000 / 14); the glow rings are in the cell of a 22-tall font
+# (Menu_Check_Glow), around a 14-unit box in its middle.
 BOX_RADIUS = 1.5  # units, like the mockup's checkbox
 RING = 1 / 2.25   # units: 1 px at 1080p, like the mockup's 1 px outline
 
@@ -99,7 +96,7 @@ def box_cell(units, box=14):
 
 
 def check_fill(pen, box=14):
-    # half a ring inside the box, so its anti-aliased edge is under the ring and none of its colour shows outside it
+    # half a ring inside the box, so its anti-aliased edge is under the ring
     x0, y0, x1, y1, u = box_cell(14, box)
     t = RING / 2 * u
     contour(pen, rounded_rect(x0 + t, y0 + t, x1 - t, y1 - t, (BOX_RADIUS - RING / 2) * u), True)
@@ -113,8 +110,7 @@ def check_ring(pen, box=14):
 
 
 def check_shadow(pen):
-    # the mockup's --sunken (inset 0 1 3 black 60%) is darkest along the top: a 1.5-unit band inside the ring, with the
-    # top corners rounded
+    # the top inner shadow: a 1.5-unit band inside the ring
     x0, y0, x1, y1, u = box_cell(14)
     t, r = RING * u, (BOX_RADIUS - RING) * u
     top = y1 - t
@@ -123,8 +119,8 @@ def check_shadow(pen):
 
 
 def lit_band(n):
-    """The ticked box's face is the full box ("b") in the middle colour with 4 bands over it ("j" top to "m" bottom),
-    a step each of the mockup's --lit gradient. Each overlaps the next a little, so no seam shows between them."""
+    """The ticked box's face is the full box ("b") in the middle colour with 4 bands over it ("j" top to "m" bottom). Each
+    overlaps the next a little, so no seam shows between them."""
     def draw(pen):
         x0, y0, x1, y1, u = box_cell(14)
         t = RING / 2 * u  # inside the ring, like check_fill
@@ -153,8 +149,7 @@ def glow_ring(k):
 
 
 def restart(pen):
-    """A clockwise circular arrow (the mockup's RestartIcon.svelte, in its 12-unit box): a 300 degree arc with a gap at
-    the top, from 60 degrees round to 120, and an arrowhead there pointing on clockwise. Menu_Restart is 12 tall, so
+    """A clockwise circular arrow: a 300 degree arc with a gap at the top, and an arrowhead there. Menu_Restart is 12 tall, so
     one unit is 1000 / 12."""
     u = 1000 / 12
     cx, cy, r, half = 500, 306, 3.3 * u, 0.55 * u
@@ -176,17 +171,13 @@ def empty(pen):
     pass
 
 
-# MarlettSmall's check box: a "smallcheckimage" CheckButton draws "g" (CheckButton.BgColor), "e" (.Border1) and "f"
-# (.Border2) 1 px below its text and, when ticked, "b" (.Check) 2 px below (vgui CheckImage::Paint), in raw pixels. Each is
-# raised by that much at 1080p, so the box lines up with text in Menu_Check there and is a third of a pixel off at 720p
-# and 1440p.
+# MarlettSmall's check box: a "smallcheckimage" CheckButton draws "g", "e" and "f" 1 px below its text and, when ticked, "b"
+# 2 px below, in raw pixels. Each is raised by that much at 1080p.
 PX_1080 = 1000 / 14 * 480 / 1080  # 1 px at 1080p, in font units of the 14-tall MarlettSmall
-# The box is 11 units, from 1.5 units left of its cell to 9.5 in (SMALL_DX moves it 3 units left of the cell's middle).
-# A CheckButton draws its box image 6 raw px in from its left edge (CHECK_INSET), and textinsetx moves only the text, so:
-# - the settings menu's and hotbar's cvar checkbox layers (textinsetx -6, text exactly 14 units in, clipped left of it)
-#   show the last 6 px of the image cell. 6 px is at most 4 units (at 720p), so ink must end 10 units in.
-# - the overhang stays inside the checkbox: 6 px is at least 2 units up to 1440p.
-# It's also a unit or more from the cell's top and bottom: a glyph that fills the cell loses its bottom row in TF2.
+# The box is 11 units, from 1.5 units left of its cell to 9.5 in. A CheckButton draws its box image 6 raw px in from its left
+# edge, and textinsetx moves only the text, so the settings menu's cvar checkbox layers show the last 6 px of the image cell:
+# ink must end 10 units in. It's also a unit or more from the cell's top and bottom, as a glyph that fills the cell loses its
+# bottom row in TF2.
 SMALL_BOX = 11
 SMALL_DX = -3 * 1000 / 14
 
@@ -214,10 +205,8 @@ def shifted(draw, dx, dy, k=1):
 
 
 def hover_ring(pen):
-    """A hovered checkbox's outline ("d"), a checkbox's own text coloured CheckButton.HighlightFGColor: one em left of
-    its cell, so text that starts right after the box (textinsetx 0) draws it over the box ("e"). Only an unticked
-    checkbox shows it: a ticked one's text is always its selected colour, hovered or not. A quarter of a ring thicker inside and
-    out, so it covers "e" at resolutions where the two are a fraction of a pixel apart."""
+    """A hovered checkbox's outline ("d"), a checkbox's own text coloured CheckButton.HighlightFGColor: one em left of its cell, so
+    text that starts right after the box (textinsetx 0) draws it over the box ("e"). Only an unticked checkbox shows it."""
     x0, y0, x1, y1, u = box_cell(14, SMALL_BOX)
     k = RING * u / 4
     x0, x1 = x0 - 1000 + SMALL_DX, x1 - 1000 + SMALL_DX
@@ -227,8 +216,8 @@ def hover_ring(pen):
 
 
 def main():
-    # b, e, f and g are MarlettSmall's check box (fonts_scheme.res makes MarlettSmall this font): fill, outline, nothing
-    # (Border2) and tick, each 1 em wide, so a "smallcheckimage" checkbox's text starts exactly 14 units in
+    # b, e, f and g are MarlettSmall's check box: fill, outline, nothing (Border2) and tick, each 1 em wide, so a
+    # "smallcheckimage" checkbox's text starts exactly 14 units in
     glyphs = {"a": tick, "r": cross, "6": down, "4": right, "n": check_fill, "c": check_ring, "i": check_shadow,
               "o": glow_ring(1), "p": glow_ring(2), "q": glow_ring(3), "h": glow_ring(4),
               "j": lit_band(0), "k": lit_band(1), "l": lit_band(2), "m": lit_band(3), "R": restart,
@@ -248,13 +237,12 @@ def main():
         draw(pen)
         outlines[f"g_{c}"] = pen.glyph()
     fb.setupGlyf(outlines)
-    # Each left side bearing must be the glyph's left edge (xMin): Windows sizes a glyph's bitmap from one and its box
-    # from the other, so with them different the rows don't line up and the glyph comes out in diagonal stripes
+    # Each left side bearing must be the glyph's left edge (xMin), or the glyph comes out in diagonal stripes on Windows
     glyf = fb.font["glyf"]
     fb.setupHorizontalMetrics({name: (1000, getattr(glyf[name], "xMin", 0)) for name in names})
     fb.setupHorizontalHeader(ascent=ASCENT, descent=-DESCENT)
-    # Windows needs the full and PostScript names to install the font, and TF2 asks for it in the ANSI character set,
-    # which Windows only matches to a font that claims Latin 1 (ulCodePageRange1 bit 0). Without them it falls back.
+    # Windows needs the full and PostScript names to install the font, and TF2 asks for it in the ANSI character set, which only
+    # matches a font that claims Latin 1 (ulCodePageRange1 bit 0)
     fb.setupNameTable({"familyName": "JH Menu Glyphs", "styleName": "Regular", "uniqueFontIdentifier": "JH Menu Glyphs",
                        "fullName": "JH Menu Glyphs", "psName": "JHMenuGlyphs", "version": "Version 1.000"})
     fb.setupOS2(sTypoAscender=ASCENT, sTypoDescender=-DESCENT, sTypoLineGap=0, usWinAscent=ASCENT, usWinDescent=DESCENT,

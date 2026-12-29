@@ -1,5 +1,4 @@
-// Main menu hotbar: a dropdown list item's hover look (image_armed): the hover gradient with a 2-unit lamp on the left, scaled
-// over the item. Made by a script: the lamp's width only holds while the items are 39 units wide.
+// A dropdown list item's hover (image_armed). The lamp's width only holds while the items are 39 units wide.
 "UnlitGeneric"
 {
 	"$basetexture" "vgui/logos/jh/hotbar/list_hover"

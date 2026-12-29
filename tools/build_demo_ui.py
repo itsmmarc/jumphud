@@ -1,25 +1,12 @@
 """Builds the demo playback windows (demoui, demoui2): resource/demouipanel*.res and their per-height offsets.
 
-The engine makes these windows (engine.dll: CDemoUIPanel, CDemoUIPanel2) and lays them out from
-resource/DemoUIPanel.res and DemoUIPanel2.res, in screen pixels that never scale. Their SourceScheme is a copy whose line
-borders scale with the screen like clientscheme's (measured 2026-12-16 at 1440p): every line is height/480 px thick
-(3 at 1440p) and each one paints over the one before, one row further in. The Options dialog's copy draws them 1 px. So in
-these windows:
+The engine lays these windows out in screen pixels, but draws their SourceScheme border lines height/480 px thick. So:
+- The buttons turn their border off and get their 1 px look from plain panels behind them (Edge, Bevel, Shadow).
+- jh_resolution_<height> logs a #base for the height's offsets (resource/ui/custom/demoui/), which move the content below
+  FrameBorder's header lines. HeaderFill fills the strip above it with the rim's colour.
+- The windows are taller, as the bottom border covered the bottom row of buttons.
 
-- Buttons showed a 3 px highlight and shadow. ButtonBorder can't be fixed for both copies (a later line only paints its
-  own colour, never the button's, which turns green on hover), so the buttons here turn their border off (paintborder 0)
-  and get the Options dialog's 1 px look from plain panels behind them: Edge (the outline), Bevel and Shadow (the rows
-  inside it), with the button 1 px in and 2 px down, so its background fills only the middle.
-- FrameBorder's lines are thicker too, and Frame draws the caption fill unscaled here (rows 5 to 27 at 1440p). The
-  Display > Resolution header lines (resource/ui/custom/frameborder/) sit lower, under the scaled caption of other
-  windows, so they cut through the content. jh_resolution_<height> logs a #base for the height's offsets
-  (resource/ui/custom/demoui/<height>.res and demoui2_<height>.res), which move the content below them and make the
-  window that much taller. HeaderFill (hidden in the stock layout) fills the strip between the caption fill and the header's
-  rim lines with the rim's colour, so it reads as one header like in other windows: children paint before the frame's
-  border, so the lines still draw over it. Empty (None) is the stock layout, under the plain top.
-- The bottom border is 8 lines, 7 + height/480 px deep, which covered the bottom row of buttons: the windows are taller.
-
-The stock layouts are read from hl2/hl2_misc_dir.vpk. Positions are the stock ones except for the above.
+The stock layouts are read from hl2/hl2_misc_dir.vpk.
 
 Usage, from the HUD root: python tools/build_demo_ui.py
 """
@@ -97,7 +84,7 @@ def header_bottom(name):
     text = (HEADERS / f"{name}.res").read_text(encoding="utf-8")
     top = re.search(r'"Top"\s*\{(.*?)\n\s*\}', text, re.S).group(1)
     last = max(int(i) for i, c in re.findall(r'"(\d+)"\s*\{\s*"color"\s*"(\w+)"', top) if c != "Blank")
-    thick = math.ceil(HEIGHTS[name] / 480)      # rounded up: 2160p's thickness wasn't measured
+    thick = math.ceil(HEIGHTS[name] / 480)
     return (last - 1) + thick
 
 
@@ -167,7 +154,7 @@ def build(stock_name, out_name, frame_name, tag):
     frame = next(kv for n, kv in out if n == frame_name)
     tall = lowest + GAP + (BOTTOM_LINES - 1) + math.ceil(max(HEIGHTS.values()) / 480)
     put(frame, "tall", tall)
-    # the header's strip under the caption fill, shown by the Display > Resolution offsets; 5 px in, like the caption fill
+    # the header's strip under the caption fill, shown by the Display > Resolution offsets
     wide = int(get(frame, "wide"))
     out.insert(out.index(next(b for b in out if b[0] == frame_name)) + 1,
                ("HeaderFill", decor("HeaderFill", 5, CAPTION, wide - 10, 1, -3, "SS_Rim")[1]))
@@ -175,11 +162,11 @@ def build(stock_name, out_name, frame_name, tag):
 
     base = f"{out_name}_base.res"
     write(HUD / f"resource/{base}", [
-        f"{stock_name}.res, the stock layout with 1 px buttons and room for the bottom border: made by tools/build_demo_ui.py.",
+        f"The stock layout with 1 px buttons and room for the bottom border. Made by tools/build_demo_ui.py.",
         f"#base'd by resource/{out_name}.res, after the Display > Resolution offsets."], f"Resource\\{stock_name}.res", out)
     (HUD / f"resource/{out_name}.res").write_text(
         f"// {stock_name}.res: the engine's demo playback window ({tag}). Made by tools/build_demo_ui.py.\n"
-        f"// Display > Resolution: the content moved under the header lines (empty: None, the stock layout)\n"
+        f"// Display > Resolution: moves the content under the header lines (empty: the stock layout)\n"
         f'"#base"\t\t"../../../cfg/jumphud/jh_{tag}.txt"\n'
         f"// the layout\n"
         f'"#base"\t\t"{base}"\n', encoding="utf-8", newline="\n")

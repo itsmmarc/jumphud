@@ -1,5 +1,5 @@
 // ==================================================================================================================================================
-// PAUSE MENU WINDOW, built by tools/build_menu_window.py from the jumphud-svelte mockup (the Header Bell layout, Inset Well panels).
+// PAUSE MENU WINDOW, built by tools/build_menu_window.py.
 // Tune values there, or note hand edits before regenerating.
 // The notification tag in the window's title bar: TF2's Notifications_ShowButtonPanel. Loaded only by mainmenuoverride.res,
 // because hud_reloadscheme reapplying its %noticount% text shows "%" until the next notification change.
@@ -12,7 +12,7 @@
 		{
 			"ControlName"	"EditablePanel"
 			"FieldName"	"Notifications_ShowButtonPanel"
-			"XPos"	"-103"	// a pinned panel's offsets are subtracted from the sibling's corner (tested in-game)
+			"XPos"	"-103"	// a pinned panel's offsets are subtracted from the sibling's corner
 			"YPos"	"-8"
 			"ZPos"	"16"
 			"Wide"	"24"
@@ -37,7 +37,7 @@
 				"LabelText"	"%noticount%"
 				"FGColor"	"Blank"
 			}
-			"Notifications_ShowButtonPanel_SB"	// the tag: the accent, the hover face while hovered; the bell is its image
+			"Notifications_ShowButtonPanel_SB"	// the bell is its image
 			{
 				"ControlName"	"CExImageButton"
 				"FieldName"	"Notifications_ShowButtonPanel_SB"

@@ -1,19 +1,12 @@
 # Makes the in-game chat's 9-slices, one set per screen height (materials/vgui/logos/jh/chat/frame_<h> and sunk_<h>), and the
-# chatscheme border overrides that pick them (resource/ui/custom/chatframe/<h>.res, #based by cfg/jumphud/jh_chatframe.txt, which
-# HUD Settings > General > Display > Resolution logs). Run from anywhere:
-#   python tools/make_chat_frame.py
+# chatscheme border overrides that pick them (resource/ui/custom/chatframe/<h>.res, #based by cfg/jumphud/jh_chatframe.txt).
+# Run from anywhere: python tools/make_chat_frame.py
 #
-# frame: the chat window's frame, like the console's (sourcescheme FrameBorder), drawn by chatscheme's ButtonBorder on the
-# ChatFiltersButton, which is stretched behind the chat as its opaque background (resource/ui/basechat_base.res). An Inset Well in
-# one image, like tools/make_frame_border.py's: a dark edge, a rim with a highlight inside its top and a shadow inside its bottom,
-# then the well, with the rim's shadow along the well's top and a faint light line along its bottom.
-# sunk: the history's border, sunk in like the console's text area (sourcescheme DepressedBorder): a 1 px edge and the inner shadow
-# along the top and left, see-through inside (the game fills the history itself). Drawn only while typing.
+# frame: the window's frame, drawn by the ChatFiltersButton, stretched behind the chat (resource/ui/basechat_base.res).
+# sunk: the history's border, drawn only while typing.
 #
-# Chatscheme line borders are a unit thick and their offsets scale, so lines can't draw clean corners; a 9-slice can. Its corners
-# are drawn in units (4 here, as far in as the chat's content), so each height gets textures whose corners are 1:1 there (4 units
-# = 6 px at 720p, 9 at 1080p, 12 at 1440p). Heights where 4 units isn't whole pixels use the nearest set (RESOLUTIONS in
-# cfg/jh/settings/tfsettings.cfg). chatscheme_base.res uses the 1440p set, so an empty jh_chatframe.txt means 1440p.
+# The corners are drawn 4 units, so each height gets textures whose corners are 1:1 there. Heights where 4 units isn't whole
+# pixels use the nearest set (cfg/jh/settings/tfsettings.cfg). An empty jh_chatframe.txt means 1440p's.
 import sys
 from pathlib import Path
 
@@ -24,7 +17,7 @@ HUD = Path(__file__).resolve().parent.parent
 HEIGHTS = [600, 720, 1080, 1200, 1440, 2160]
 DRAW = 4                          # corners drawn 4 units: the chat's history and input start 4 units in
 SIZE_PAD = 8                      # the stretched middle, in px
-# Textures show their colours as they are. make_frame_border.py's (the mockup's Dev Keys, themes.css)
+# Textures show their colours as they are
 EDGE = (17, 18, 14, 255)          # --edge
 RIM_FILL = (42, 43, 36, 255)      # Button_Panel_Rim, as it shows
 RIM_TOP = (67, 68, 62, 255)       # white 12% over the rim
@@ -36,8 +29,8 @@ SHADE = [(22, 23, 19, 255), (26, 27, 22, 255), (29, 30, 25, 255)]   # the histor
 CLEAR = (0, 0, 0, 0)
 
 
-def vmt(name, note):
-    return (f"// {note} (made by tools/make_chat_frame.py)\n"
+def vmt(name):
+    return (f"// made by tools/make_chat_frame.py\n"
             '"UnlitGeneric"\n'
             "{\n"
             f'\t"$basetexture" "vgui/logos/jh/chat/{name}"\n'
@@ -92,14 +85,14 @@ for h in HEIGHTS:
     corner = DRAW * unit
     assert corner == int(corner), f"{h}p: {DRAW} units is {corner} px"
     corner = int(corner)
-    for name, (size, px), note in [
-        (f"frame_{h}", frame(corner, unit), f"The in-game chat's window frame at {h}p: an Inset Well 9-slice, {corner} px corners drawn {DRAW} units."),
-        (f"sunk_{h}", sunk(corner), f"The in-game chat history's border at {h}p, sunk in like the console's text area: {corner} px corners drawn {DRAW} units."),
+    for name, (size, px) in [
+        (f"frame_{h}", frame(corner, unit)),
+        (f"sunk_{h}", sunk(corner)),
     ]:
         write_vtf(out / f"{name}.vtf", size, size, px)
-        (out / f"{name}.vmt").write_text(vmt(name, note), encoding="utf-8")
+        (out / f"{name}.vmt").write_text(vmt(name), encoding="utf-8")
     (res_dir / f"{h}.res").write_text(
-        f"// Display > Resolution {h}p: the in-game chat's 9-slices, 1:1 at {h}p ({corner} px corners drawn {DRAW} units). Made by\n"
+        f"// Display > Resolution {h}p: the in-game chat's 9-slices. Made by\n"
         "// tools/make_chat_frame.py. #base'd by cfg/jumphud/jh_chatframe.txt, which resource/chatscheme.res #bases.\n"
         f'"{h}.res"\n'
         "{\n"

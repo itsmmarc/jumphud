@@ -1,4 +1,4 @@
-// HUD Settings menu: the footer: its edge all round, like the title bar's. A 9-slice: 6 px corners drawn 2 units.
+// made by tools/make_menu_textures.py
 "UnlitGeneric"
 {
 	"$basetexture" "vgui/logos/jh/settings/footer_frame"

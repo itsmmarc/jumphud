@@ -1,4 +1,4 @@
-// HUD Settings menu: the Rainbow swatch. A horizontal gradient, scaled.
+// made by tools/make_menu_textures.py
 "UnlitGeneric"
 {
 	"$basetexture" "vgui/logos/jh/settings/rainbow"
