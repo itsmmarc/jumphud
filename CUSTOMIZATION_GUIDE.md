@@ -456,7 +456,7 @@ Notes:
 - **Show Health Value** is off by default. Turning it on moves the ammo and uber meter beside it.
 - **Show Map Text Pop-Ups** is turned back on each time you start the game.
 - **Show Ammo** hides or shows the ammo. Ammo Style on the HUD page picks clip only or clip & reserve.
-- The save and teleport slots also apply to the `jh_saveloc` and `jh_tele` binds and the [saveloc menu](CONFIG_GUIDE.md#saveloc-menu-binds). They go back to slot 0 each time you start the game.
+- The save and teleport slots also apply to the `jh_saveloc` and `jh_tele` binds and the [saveloc menu](CONFIG_GUIDE.md#in-game-menu-binds). They go back to slot 0 each time you start the game.
 - Change how luxels and triggers look in [Texture Replacements](#texture-replacements).
 
 # Binds
@@ -466,9 +466,9 @@ JumpHUD adds its own binds to TF2's keyboard settings (**Settings > Keyboard**).
 You can also bind:
 
 - **Movement:** null movement, CTap, crouch jump, JDS, TEB, jump bug, thirdperson and noclip
-- **Timer:** restart run (press or hold), set start, toggle timer, save location, teleport, the saveloc menu (toggle) and toggle the Tempus HUD
-- **Utility:** bounce checks, toggle viewmodels and show triggers
-- **Spraypaint and sprays:** spraypaint colors and Tempus sprays
+- **Timer:** restart run (press or hold), set start, toggle timer, save location, teleport, the saveloc and timer menus (toggle) and toggle the Tempus HUD
+- **Utility:** bounce checks, toggle viewmodels, show triggers and the visuals menu (toggle)
+- **Spraypaint and sprays:** spraypaint colors, Tempus sprays and the spray menu (toggle)
 - **Speedos:** toggle soldier, demo or bar speedos
 
 See the [config guide](CONFIG_GUIDE.md) for commands and example configs. The full list is in `jumphud/scripts/kb_act.lst`.

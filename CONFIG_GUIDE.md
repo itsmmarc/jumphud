@@ -74,27 +74,39 @@ The following binds are updated to use the currently selected save location slot
 - jh_saveloc // Save Location
 - jh_tele // Teleport to Saved Location
 
-## Saveloc Menu Binds
+## In-Game Menu Binds
 
-A menu for saving, teleporting and changing slots without opening the pause menu. It works in Jump Mode on servers with `sv_cheats 1`, such as Tempus. Bind a key to this:
+Menus you use with your slot keys, without opening the pause menu. They work in Jump Mode on servers with `sv_cheats 1`, such as Tempus. Bind a key to each one you want:
 
-- jh_savelocmenu // Open or close
+- jh_savelocmenu // Save, teleport and change slots
+- jh_visualsmenu // Triggers, fullbright, clip brushes, luxels, map text and viewmodels
+- jh_spraymenu // Tempus sprays
+- jh_timermenu // Tempus timer, noclip and bounce checks
 
-Then bind your slot keys to these. They work as normal while the menu is closed.
+The same key closes the menu. Only one is open at a time, so opening another closes the first.
+
+Then bind your slot keys to these. They work as normal while the menus are closed.
 
 - jh_slot1 to jh_slot9 // Slots 1 to 9
 - jh_slot10 // Slot 0
 
-| Key     | While the menu is open                  |
-| ------- | --------------------------------------- |
-| 1       | Save to the selected save slot          |
-| 2, 3    | Next or previous save slot              |
-| 4       | Teleport to the selected teleport slot  |
-| 5, 6    | Next or previous teleport slot          |
-| 7, 8, 9 | Nothing                                 |
-| 0       | Close the menu                          |
+| Key | Saveloc                                | Visuals         | Spray        | Timer             |
+| --- | -------------------------------------- | --------------- | ------------ | ----------------- |
+| 1   | Save to the selected save slot         | Toggle triggers | Wood         | Set start         |
+| 2   | Next save slot                         | Fullbright      | WoodL        | Clear start       |
+| 3   | Previous save slot                     | Clip brushes    | Concrete     | Reset             |
+| 4   | Teleport to the selected teleport slot | Luxels          | Dev Blu      | Toggle timer      |
+| 5   | Next teleport slot                     | Map text        | Dev Red      | Noclip            |
+| 6   | Previous teleport slot                 | Viewmodels      | Fullbright   | Toggle Tempus HUD |
+| 7   |                                        |                 | Wallhack     | Bounce check      |
+| 8   |                                        |                 | Clear sprays | Bounce check 2    |
+| 0   | Close                                  | Close           | Close        | Close             |
 
-The menu uses the same slots (0-10) as the pause menu, `jh_saveloc` and `jh_tele`. The pause menu shows a slot you picked here after the HUD next reloads.
+The bounce checks close the Timer menu, since they open their own menu in the same place.
+
+In the Spray menu, Fullbright and Wallhack change which version of each spray you use. Turning one on turns the other off, and both are off each time you start the game.
+
+The Saveloc menu uses the same slots (0-10) as the pause menu, `jh_saveloc` and `jh_tele`. The pause menu shows a slot you picked here after the HUD next reloads.
 
 ## Other Useful Binds
 

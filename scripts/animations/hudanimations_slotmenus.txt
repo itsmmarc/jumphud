@@ -1,25 +1,26 @@
 // ===========================================================================================================================
-// SAVELOC MENU. Made by tools/build_saveloc_menu.py: change it there.
+// SLOT KEY MENUS. Made by tools/build_slot_menus.py: change it there.
 // ===========================================================================================================================
-// The panels are in resource/ui/savelocmenu_base.res, and cfg/jh/binds/savelocmenu.cfg runs these.
+// The panels are in resource/ui/slotmenus_base.res, and cfg/jh/binds/slotmenus.cfg runs these.
 // Each event only passes on to one inside HudPlayerStatus: see hudanimations_pipetimer.txt for why
 
 // Opening also takes over the slot keys (jh_slm_opened). It's done from here because testhudanim needs sv_cheats 1: without it,
 // the menu can't show, so the keys have to stay as they are.
+event SlotMenu_Keys
+{
+    FireCommand      0.0    "engine jh_slm_opened"
+}
+
+// Saveloc
 event SavelocMenu_Open
 {
     RunEventChild    HudPlayerStatus     SavelocMenu_Show    0.0
-    RunEventChild    MainMenuOverride    SavelocMenu_Keys    0.0001
+    RunEventChild    MainMenuOverride    SlotMenu_Keys    0.0001
 }
 
 event SavelocMenu_Show
 {
     Animate          SavelocMenu             Alpha    255     Linear      0.0    0.0
-}
-
-event SavelocMenu_Keys
-{
-    FireCommand      0.0    "engine jh_slm_opened"
 }
 
 event SavelocMenu_Close
@@ -99,7 +100,296 @@ event SavelocMenu_Pulse_6
     Animate          SavelocPulse_6          Alpha    0       Linear      0.0    0.3
 }
 
-// The selected slots
+// Visuals
+event VisualsMenu_Open
+{
+    RunEventChild    HudPlayerStatus     VisualsMenu_Show    0.0
+    RunEventChild    MainMenuOverride    SlotMenu_Keys    0.0001
+}
+
+event VisualsMenu_Show
+{
+    Animate          VisualsMenu             Alpha    255     Linear      0.0    0.0
+}
+
+event VisualsMenu_Close
+{
+    RunEventChild    HudPlayerStatus    VisualsMenu_Hide    0.0
+}
+
+event VisualsMenu_Hide
+{
+    Animate          VisualsMenu             Alpha    0       Linear      0.0    0.0
+}
+
+// A key was pressed: its text lights up and fades
+event VisualsMenu_Press_1
+{
+    RunEventChild    HudPlayerStatus    VisualsMenu_Pulse_1    0.0
+}
+
+event VisualsMenu_Pulse_1
+{
+    Animate          VisualsPulse_1          Alpha    255     Linear      0.0    0.0
+    Animate          VisualsPulse_1          Alpha    0       Linear      0.0    0.3
+}
+
+event VisualsMenu_Press_2
+{
+    RunEventChild    HudPlayerStatus    VisualsMenu_Pulse_2    0.0
+}
+
+event VisualsMenu_Pulse_2
+{
+    Animate          VisualsPulse_2          Alpha    255     Linear      0.0    0.0
+    Animate          VisualsPulse_2          Alpha    0       Linear      0.0    0.3
+}
+
+event VisualsMenu_Press_3
+{
+    RunEventChild    HudPlayerStatus    VisualsMenu_Pulse_3    0.0
+}
+
+event VisualsMenu_Pulse_3
+{
+    Animate          VisualsPulse_3          Alpha    255     Linear      0.0    0.0
+    Animate          VisualsPulse_3          Alpha    0       Linear      0.0    0.3
+}
+
+event VisualsMenu_Press_4
+{
+    RunEventChild    HudPlayerStatus    VisualsMenu_Pulse_4    0.0
+}
+
+event VisualsMenu_Pulse_4
+{
+    Animate          VisualsPulse_4          Alpha    255     Linear      0.0    0.0
+    Animate          VisualsPulse_4          Alpha    0       Linear      0.0    0.3
+}
+
+event VisualsMenu_Press_5
+{
+    RunEventChild    HudPlayerStatus    VisualsMenu_Pulse_5    0.0
+}
+
+event VisualsMenu_Pulse_5
+{
+    Animate          VisualsPulse_5          Alpha    255     Linear      0.0    0.0
+    Animate          VisualsPulse_5          Alpha    0       Linear      0.0    0.3
+}
+
+event VisualsMenu_Press_6
+{
+    RunEventChild    HudPlayerStatus    VisualsMenu_Pulse_6    0.0
+}
+
+event VisualsMenu_Pulse_6
+{
+    Animate          VisualsPulse_6          Alpha    255     Linear      0.0    0.0
+    Animate          VisualsPulse_6          Alpha    0       Linear      0.0    0.3
+}
+
+// Spray
+event SprayMenu_Open
+{
+    RunEventChild    HudPlayerStatus     SprayMenu_Show    0.0
+    RunEventChild    MainMenuOverride    SlotMenu_Keys    0.0001
+}
+
+event SprayMenu_Show
+{
+    Animate          SprayMenu               Alpha    255     Linear      0.0    0.0
+}
+
+event SprayMenu_Close
+{
+    RunEventChild    HudPlayerStatus    SprayMenu_Hide    0.0
+}
+
+event SprayMenu_Hide
+{
+    Animate          SprayMenu               Alpha    0       Linear      0.0    0.0
+}
+
+// A key was pressed: its text lights up and fades
+event SprayMenu_Press_1
+{
+    RunEventChild    HudPlayerStatus    SprayMenu_Pulse_1    0.0
+}
+
+event SprayMenu_Pulse_1
+{
+    Animate          SprayPulse_1            Alpha    255     Linear      0.0    0.0
+    Animate          SprayPulse_1            Alpha    0       Linear      0.0    0.3
+}
+
+event SprayMenu_Press_2
+{
+    RunEventChild    HudPlayerStatus    SprayMenu_Pulse_2    0.0
+}
+
+event SprayMenu_Pulse_2
+{
+    Animate          SprayPulse_2            Alpha    255     Linear      0.0    0.0
+    Animate          SprayPulse_2            Alpha    0       Linear      0.0    0.3
+}
+
+event SprayMenu_Press_3
+{
+    RunEventChild    HudPlayerStatus    SprayMenu_Pulse_3    0.0
+}
+
+event SprayMenu_Pulse_3
+{
+    Animate          SprayPulse_3            Alpha    255     Linear      0.0    0.0
+    Animate          SprayPulse_3            Alpha    0       Linear      0.0    0.3
+}
+
+event SprayMenu_Press_4
+{
+    RunEventChild    HudPlayerStatus    SprayMenu_Pulse_4    0.0
+}
+
+event SprayMenu_Pulse_4
+{
+    Animate          SprayPulse_4            Alpha    255     Linear      0.0    0.0
+    Animate          SprayPulse_4            Alpha    0       Linear      0.0    0.3
+}
+
+event SprayMenu_Press_5
+{
+    RunEventChild    HudPlayerStatus    SprayMenu_Pulse_5    0.0
+}
+
+event SprayMenu_Pulse_5
+{
+    Animate          SprayPulse_5            Alpha    255     Linear      0.0    0.0
+    Animate          SprayPulse_5            Alpha    0       Linear      0.0    0.3
+}
+
+event SprayMenu_Press_6
+{
+    RunEventChild    HudPlayerStatus    SprayMenu_Pulse_6    0.0
+}
+
+event SprayMenu_Pulse_6
+{
+    Animate          SprayPulse_6            Alpha    255     Linear      0.0    0.0
+    Animate          SprayPulse_6            Alpha    0       Linear      0.0    0.3
+}
+
+event SprayMenu_Press_7
+{
+    RunEventChild    HudPlayerStatus    SprayMenu_Pulse_7    0.0
+}
+
+event SprayMenu_Pulse_7
+{
+    Animate          SprayPulse_7            Alpha    255     Linear      0.0    0.0
+    Animate          SprayPulse_7            Alpha    0       Linear      0.0    0.3
+}
+
+event SprayMenu_Press_8
+{
+    RunEventChild    HudPlayerStatus    SprayMenu_Pulse_8    0.0
+}
+
+event SprayMenu_Pulse_8
+{
+    Animate          SprayPulse_8            Alpha    255     Linear      0.0    0.0
+    Animate          SprayPulse_8            Alpha    0       Linear      0.0    0.3
+}
+
+// Timer
+event TimerMenu_Open
+{
+    RunEventChild    HudPlayerStatus     TimerMenu_Show    0.0
+    RunEventChild    MainMenuOverride    SlotMenu_Keys    0.0001
+}
+
+event TimerMenu_Show
+{
+    Animate          TimerMenu               Alpha    255     Linear      0.0    0.0
+}
+
+event TimerMenu_Close
+{
+    RunEventChild    HudPlayerStatus    TimerMenu_Hide    0.0
+}
+
+event TimerMenu_Hide
+{
+    Animate          TimerMenu               Alpha    0       Linear      0.0    0.0
+}
+
+// A key was pressed: its text lights up and fades
+event TimerMenu_Press_1
+{
+    RunEventChild    HudPlayerStatus    TimerMenu_Pulse_1    0.0
+}
+
+event TimerMenu_Pulse_1
+{
+    Animate          TimerPulse_1            Alpha    255     Linear      0.0    0.0
+    Animate          TimerPulse_1            Alpha    0       Linear      0.0    0.3
+}
+
+event TimerMenu_Press_2
+{
+    RunEventChild    HudPlayerStatus    TimerMenu_Pulse_2    0.0
+}
+
+event TimerMenu_Pulse_2
+{
+    Animate          TimerPulse_2            Alpha    255     Linear      0.0    0.0
+    Animate          TimerPulse_2            Alpha    0       Linear      0.0    0.3
+}
+
+event TimerMenu_Press_3
+{
+    RunEventChild    HudPlayerStatus    TimerMenu_Pulse_3    0.0
+}
+
+event TimerMenu_Pulse_3
+{
+    Animate          TimerPulse_3            Alpha    255     Linear      0.0    0.0
+    Animate          TimerPulse_3            Alpha    0       Linear      0.0    0.3
+}
+
+event TimerMenu_Press_4
+{
+    RunEventChild    HudPlayerStatus    TimerMenu_Pulse_4    0.0
+}
+
+event TimerMenu_Pulse_4
+{
+    Animate          TimerPulse_4            Alpha    255     Linear      0.0    0.0
+    Animate          TimerPulse_4            Alpha    0       Linear      0.0    0.3
+}
+
+event TimerMenu_Press_5
+{
+    RunEventChild    HudPlayerStatus    TimerMenu_Pulse_5    0.0
+}
+
+event TimerMenu_Pulse_5
+{
+    Animate          TimerPulse_5            Alpha    255     Linear      0.0    0.0
+    Animate          TimerPulse_5            Alpha    0       Linear      0.0    0.3
+}
+
+event TimerMenu_Press_6
+{
+    RunEventChild    HudPlayerStatus    TimerMenu_Pulse_6    0.0
+}
+
+event TimerMenu_Pulse_6
+{
+    Animate          TimerPulse_6            Alpha    255     Linear      0.0    0.0
+    Animate          TimerPulse_6            Alpha    0       Linear      0.0    0.3
+}
+
+// Saveloc's selected slots
 event SavelocMenu_Save_0
 {
     RunEventChild    HudPlayerStatus    SavelocMenu_SaveShow_0    0.0
@@ -538,4 +828,67 @@ event SavelocMenu_TeleShow_10
     Animate          SavelocTele_8           Alpha    0       Linear      0.0    0.0
     Animate          SavelocTele_9           Alpha    0       Linear      0.0    0.0
     Animate          SavelocTele_10          Alpha    255     Linear      0.0    0.0
+}
+
+// Visuals' Map text
+event VisualsMenu_MapText_On
+{
+    RunEventChild    HudPlayerStatus    VisualsMenu_MapTextShow_On    0.0
+}
+
+event VisualsMenu_MapTextShow_On
+{
+    Animate          VisualsMapText_On       Alpha    255     Linear      0.0    0.0
+    Animate          VisualsMapText_Off      Alpha    0       Linear      0.0    0.0
+}
+
+event VisualsMenu_MapText_Off
+{
+    RunEventChild    HudPlayerStatus    VisualsMenu_MapTextShow_Off    0.0
+}
+
+event VisualsMenu_MapTextShow_Off
+{
+    Animate          VisualsMapText_On       Alpha    0       Linear      0.0    0.0
+    Animate          VisualsMapText_Off      Alpha    255     Linear      0.0    0.0
+}
+
+// Spray's Fullbright and Wallhack
+event SprayMenu_Mode_None
+{
+    RunEventChild    HudPlayerStatus    SprayMenu_ModeShow_None    0.0
+}
+
+event SprayMenu_ModeShow_None
+{
+    Animate          SprayFB_On              Alpha    0       Linear      0.0    0.0
+    Animate          SprayFB_Off             Alpha    255     Linear      0.0    0.0
+    Animate          SprayWH_On              Alpha    0       Linear      0.0    0.0
+    Animate          SprayWH_Off             Alpha    255     Linear      0.0    0.0
+}
+
+event SprayMenu_Mode_FB
+{
+    RunEventChild    HudPlayerStatus    SprayMenu_ModeShow_FB    0.0
+}
+
+event SprayMenu_ModeShow_FB
+{
+    Animate          SprayFB_On              Alpha    255     Linear      0.0    0.0
+    Animate          SprayFB_Off             Alpha    0       Linear      0.0    0.0
+    Animate          SprayWH_On              Alpha    0       Linear      0.0    0.0
+    Animate          SprayWH_Off             Alpha    255     Linear      0.0    0.0
+}
+
+event SprayMenu_Mode_WH
+{
+    RunEventChild    HudPlayerStatus    SprayMenu_ModeShow_WH    0.0
+}
+
+event SprayMenu_ModeShow_WH
+{
+    Animate          SprayFB_On              Alpha    0       Linear      0.0    0.0
+    Animate          SprayFB_Off             Alpha    255     Linear      0.0    0.0
+    Animate          SprayWH_On              Alpha    255     Linear      0.0    0.0
+    Animate          SprayWH_Off             Alpha    0       Linear      0.0    0.0
 }
