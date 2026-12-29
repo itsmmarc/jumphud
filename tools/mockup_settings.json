@@ -1,5 +1,5 @@
 {
-  "source": "jumphud-svelte 1e0658c",
+  "source": "jumphud-svelte 7b7c332",
   "repo": "D:/Files/_DEV/jumphud-svelte",
   "pages": [
     {
@@ -1245,14 +1245,25 @@
           "hasPreset": true,
           "groups": [
             {
-              "id": "tempusSpeedoIntro",
-              "intro": "After you pick a color and vertical position, the hud will automatically set them every time you spawn using /speedocustom and /speedo_yoff.",
-              "settings": []
-            },
-            {
               "id": "tempusSpeedo",
               "title": "Speedo",
               "settings": [
+                {
+                  "type": "button",
+                  "id": "tempusSpeedoMove",
+                  "label": "Position",
+                  "text": "Move Speedo",
+                  "opens": "speedo",
+                  "sets": [
+                    "tempusSpeedoYoff",
+                    "tempusSpeedoXoff"
+                  ],
+                  "notes": [
+                    "You must be on a Tempus server.",
+                    "You must be using JumpHUD's binds."
+                  ],
+                  "default": false
+                },
                 {
                   "type": "color",
                   "id": "tempusSpeedoColor",
@@ -1273,19 +1284,6 @@
                   "tags": [
                     "Restart"
                   ]
-                },
-                {
-                  "type": "slider",
-                  "id": "tempusSpeedoYoff",
-                  "label": "Vertical Position",
-                  "min": 0,
-                  "max": 1,
-                  "default": "Default",
-                  "startsAt": 0.67,
-                  "step": 0.01,
-                  "isStepped": true,
-                  "note": "/speedo_yoff",
-                  "appliesNow": true
                 },
                 {
                   "type": "toggle",
@@ -2206,6 +2204,30 @@
       "id": "barVerticalColor",
       "label": "Vertical Speedo Color",
       "default": "bg-m0re-white"
+    },
+    {
+      "type": "slider",
+      "id": "tempusSpeedoYoff",
+      "label": "Vertical Position",
+      "min": 0,
+      "max": 1,
+      "default": "Default",
+      "startsAt": 0.67,
+      "step": 0.01,
+      "isStepped": true,
+      "appliesNow": true
+    },
+    {
+      "type": "slider",
+      "id": "tempusSpeedoXoff",
+      "label": "Horizontal Position",
+      "min": 0,
+      "max": 1,
+      "default": "Default",
+      "startsAt": 0.4555,
+      "step": 0.01,
+      "isStepped": true,
+      "appliesNow": true
     }
   ],
   "mainFonts": [

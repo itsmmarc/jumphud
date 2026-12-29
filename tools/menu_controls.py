@@ -346,30 +346,20 @@ def slider(menu, name, text, w, y, cvar, low, high):
     return row, h
 
 
-STEP_W, STEP_VALUE_W = 28, 30          # StepperRow.svelte: four 28 x 20 keys, 2 apart, round the 30-wide value
-
-
-def stepper(name, text, w, y, value, steps, note=None):
-    """A number that isn't a cvar (StepperRow.svelte), so it can't be dragged: two keys that lower it, the value, two that
-    raise it. value: "0.67", or "-.--" for none. steps: (key text, command) for the four. Returns (row, height, digits), digits: the value's
-    three digit labels. TF2 reads a value like 0.67 as a float and shows 0.670000, so each digit is a label of its own (the
-    font's digits are all as wide), and the keys' texts have a space on each side."""
+def menu_button(name, text, w, y, notes, command, button):
+    """A row whose button opens another menu (SettingRow.svelte's "button"): the label, two notes under it, and a key a tile
+    wide. The command has no HUD reload added, as the other menu logs itself after this one has closed."""
     row = box(name, 0, y, w, NOTE_ROW, 1)
-    x, cy = w - RIGHT - (4 * STEP_W + STEP_VALUE_W + 4 * 2), (NOTE_ROW - 20) // 2
-    row.add(*_labels(text, w, note, z=1)) if note else row.add(_label(text, w, h=NOTE_ROW, z=1))
-    digits = []
-    for i, (key_label, command) in enumerate(steps):
-        if i == 2:
-            val = box("Value", x, cy, STEP_VALUE_W, 20, 2, MouseInputEnabled=0)
-            # centred on 5.6, 11.3 (the point), 16.9 and 24.3: the digits are 7.4 wide and the point 3.9
-            digits = [label(f"D{j}", dx, 0, dw, 20, 1, value[at], "Menu_Value", C_TEXT, "center")
-                      for j, (dx, dw, at) in enumerate(((0, 11, 0), (12, 10, 2), (19, 11, 3)))]
-            row.add(val.add(*digits, label("Point", 8, 0, 7, 20, 1, ".", "Menu_Value", C_TEXT, "center")))
-            x += STEP_VALUE_W + 2
-        row.add(key_shadow(f"Shadow{i}", x, cy, STEP_W, 20, 2),
-                key(f"Step{i}", x, cy, STEP_W, 20, 3, f" {key_label} ", command, kind="button", round_bg="Section"))
-        x += STEP_W + 2
-    return row, NOTE_ROW, digits
+    x, cy = w - RIGHT - 68, (NOTE_ROW - 20) // 2
+    assert len(notes) == 2, name
+    row.add(label("Label", LABEL_X, 5, x - LABEL_X, 14, 1, text, "Menu_Label", C_LABEL),
+            *(label(f"Note{i}", LABEL_X, 21 + 11 * i, x - LABEL_X, 11, 1, n, "Menu_Note", C_LABEL) for i, n in enumerate(notes)))
+    for n in notes:
+        assert text_width(n, "Regular", 12) <= x - LABEL_X - 4, f"{name}: {n!r} doesn't fit beside the button"
+    k = key("Button", x, cy, 68, 20, 3, button, command, kind="button", round_bg="Section")
+    next(c for c in k.children if c.name == "Click").keys["Command"] = f"engine {command}"
+    row.add(key_shadow("Shadow", x, cy, 68, 20, 2), k)
+    return row, NOTE_ROW
 
 
 STEPS_W, THUMB_W, THUMB_PAD = 140, 8, 2     # StepSlider.svelte; the thumb's image has THUMB_PAD round it for its shadow

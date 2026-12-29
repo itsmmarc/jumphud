@@ -6,6 +6,9 @@ from pathlib import Path
 
 HUD = Path(__file__).resolve().parent.parent
 DEFAULT = 67                         # sm_speedo_yoff 0.67, the Tempus plugin's default, in hundredths
+DEFAULT_X = 0.4555                   # sm_speedo_xoff's default: where the text's left edge is, across the screen
+CENTER = "c"                         # sm_speedo_xoff -1, exactly centered: only the Speedo Position menu picks it
+XS = [*range(101), CENTER]           # the horizontal positions, in hundredths
 DEFAULT_COLOR = "255 50 50 255"      # the plugin's own color: only how the menu shows Default, never sent
 BG_TALL = {1: 24, 2: 42, 3: 60}      # the background for 1, 2 or 3 speedos (resource/ui/tempusspeedobg_base.res)
 OPACITIES = {"lightest": "TransparentLightestBlack", "light": "TransparentLightBlack",
@@ -26,8 +29,27 @@ def bg_top(v, lines):
     return round(min(max(top(v), 0), 480 - BG_TALL[lines]))
 
 
+def bg_left(v):
+    """The background's xpos for a horizontal position. It's 80 wide and centered at the default, so its left edge is 0.5 -
+    0.4555 of the screen past the text's position, less 40. That depends on the screen's width, so it's a fraction of it. It
+    stops at the screen's edges, as TF2 keeps the text on the screen (at 0.9 it's within 5 units of the right one, at any
+    width from 4:3 to 16:9)."""
+    if v == CENTER:
+        return "cs-0.5"
+    if v < 2 or v >= 90:
+        return "0" if v < 2 else "rs1"
+    return f"p{v / 100 + 0.5 - DEFAULT_X:.4f}-40"
+
+
 def value(v):
-    return f"{v / 100:.2f}"
+    return "Center" if v == CENTER else f"{v / 100:.2f}"
+
+
+def steps(v):
+    """The positions that -.10, -.01, +.01 and +.10 go to. v: hundredths, or None for the horizontal default, whose first steps
+    are 0.45 and 0.46. Center looks the same as the default, so it steps from there too."""
+    low, high = (45, 46) if v in (None, CENTER) else (v, v)
+    return [min(max(n, 0), 100) for n in (high - 10, high - 1, low + 1, low + 10)]
 
 
 def colors():
@@ -40,8 +62,8 @@ def main():
     rgb = colors()
     rule = "//" + "=" * 118
     out = [rule, "// TEMPUS SPEEDO (HUD Settings > Speedos > Tempus Speedo). Made by tools/build_tempus_speedo.py: change it there.",
-           "// jh_tspeedo_y_<n> and jh_tspeedo_c_<color> only run the Tempus command. jh_tspeedo_yp_<n> and jh_tspeedo_cp_<color> also save",
-           "// it (the menu runs these). The saved files hold one alias name and are exec'd. An empty file (Default, or a position that",
+           "// jh_tspeedo_y_<n>, jh_tspeedo_x_<n> and jh_tspeedo_c_<color> only run the Tempus command. The ones with a p (yp, xp, cp) also save",
+           "// it (HUD Settings and the Speedo Position menu run these). The saved files hold one alias name and are exec'd. An empty file (Default, or a position that",
            "// was never picked) sends nothing, so the player's own configs aren't overridden.",
            "// jh_tempusspeedo_apply runs the saved position and color: on class switch, when switching to Jump Mode and with the hotbar's Tempus speedo buttons, all",
            "// through jh_tempusspeedo_load, which then runs the player's own color or position (#user/tempus_speedo.cfg).",
@@ -53,13 +75,13 @@ def main():
             out.append(f'alias {n}_clear "sixense_clear_bindings; sixense_write_bindings jumphud/{n}.txt"')
             out.append(f'alias {n}_log "con_logfile cfg/jumphud/{n}.txt"')
 
-    files("jh_tspeedo_y", "jh_tspeedo_c", "jh_tspeedo_additive", "jh_tspeedobg_y", "jh_tspeedobg_lines", "jh_tspeedobg_round", "jh_tspeedobg_alpha",
+    files("jh_tspeedo_y", "jh_tspeedo_x", "jh_tspeedo_c", "jh_tspeedo_additive", "jh_tspeedobg_y", "jh_tspeedobg_x", "jh_tspeedobg_lines", "jh_tspeedobg_round", "jh_tspeedobg_alpha",
           "jh_tspeedo_spawn", "jh_tspeedo_auto")
-    out += ["", 'alias jh_tempusspeedo_apply "exec jumphud/jh_tspeedo_y.txt; exec jumphud/jh_tspeedo_c.txt"',
+    out += ["", 'alias jh_tempusspeedo_apply "exec jumphud/jh_tspeedo_y.txt; exec jumphud/jh_tspeedo_x.txt; exec jumphud/jh_tspeedo_c.txt"',
             "// a position and color set in the player's file replace the ones picked in the menu",
             'alias jh_tempusspeedo_load "jh_tempusspeedo_apply; exec #user/tempus_speedo.cfg"',
             "// back to the defaults (jh_customization_reset). It doesn't send anything to the server",
-            'alias jh_tempusspeedo_reset "jh_tspeedo_yp_reset; jh_tspeedo_cp_default; jh_tspeedo_additive_on; jh_tspeedobg_lines_clear; '
+            'alias jh_tempusspeedo_reset "jh_tspeedo_yp_reset; jh_tspeedo_xp_reset; jh_tspeedo_cp_default; jh_tspeedo_additive_on; jh_tspeedobg_lines_clear; '
             'jh_tspeedobg_round_clear; jh_tspeedobg_alpha_clear; jh_tspeedo_auto_clear; jh_tspeedo_spawn_clear"']
 
     out += ["", "// AUTO ENABLE ON SPAWN. jh_tspeedo_s_<speedos> sets all three, so the ones that aren't picked turn off. jh_tspeedo_spawn.txt holds",
@@ -101,7 +123,7 @@ def main():
         save = "" if k == DEFAULT_OPACITY else f'; jh_tspeedobg_alpha_log; {each("bgcolor_override", color)}; console_unlog'
         out.append(f'alias jh_tspeedobg_alpha_{k} "jh_tspeedobg_alpha_clear{save}"')
 
-    out += ["", "// POSITION, 0 (top) to 1 (bottom). Saving one also moves the background's panels"]
+    out += ["", "// VERTICAL POSITION, 0 (top) to 1 (bottom). Saving one also moves the background's panels"]
     for v in range(101):
         out.append(f'alias jh_tspeedo_y_{v} "sm_speedo_yoff {value(v)}"')
     for v in range(101):
@@ -112,6 +134,16 @@ def main():
             f"echo {bg_top(v, 1)}}}Lines2{{ypos; echo {bg_top(v, 2)}}}Lines3{{ypos; echo {bg_top(v, 3)}}}}}}}; console_unlog;")
         out.append(f'alias jh_tspeedo_yp_{v} "jh_tspeedo_y_clear; jh_tspeedobg_y_clear;{save} jh_tspeedo_y_{v}"')
     out.append('alias jh_tspeedo_yp_reset "jh_tspeedo_y_clear; jh_tspeedobg_y_clear"    // sends no position')
+
+    out += ["", "// HORIZONTAL POSITION, 0 (left) to 1 (right), or c for exactly centered. Saving one also moves the background's panels"]
+    for v in XS:
+        out.append(f'alias jh_tspeedo_x_{v} "sm_speedo_xoff {-1 if v == CENTER else value(v)}"')
+    for v in XS:
+        out.append(f'alias jh_tspeedo_xp_{v} "jh_tspeedo_x_clear; jh_tspeedobg_x_clear; jh_tspeedo_x_log; echo jh_tspeedo_x_{v}; console_unlog; '
+                   f'jh_tspeedobg_x_log; {each("xpos", bg_left(v))}; console_unlog; jh_tspeedo_x_{v}"')
+    out.append('alias jh_tspeedo_xp_reset "jh_tspeedo_x_clear; jh_tspeedobg_x_clear"    // sends no position')
+    out += ["", "// Puts the plugin's own position back: the Speedo Position menu's Reset",
+            f'alias jh_tspeedo_defaults "sm_speedo_yoff {value(DEFAULT)}; sm_speedo_xoff {DEFAULT_X}"']
     for line in out:
         if line.startswith("alias"):
             assert len(line) <= 500 and len(line.split()[1]) <= 31, line

@@ -67,6 +67,7 @@
 // =========================================================
 // after casual, which hides it: its position, height, corners and opacity, whether it shows, then the background itself
 "#base"         "../../../cfg/jumphud/jh_tspeedobg_y.txt"
+"#base"         "../../../cfg/jumphud/jh_tspeedobg_x.txt"
 "#base"         "../../../cfg/jumphud/jh_tspeedobg_lines.txt"
 "#base"         "../../../cfg/jumphud/jh_tspeedobg_round.txt"
 "#base"         "../../../cfg/jumphud/jh_tspeedobg_alpha.txt"

@@ -10,6 +10,7 @@
 #   speedo("prefix_", rainbow)           a speedo's colour: prefix + dynamic or a colour name; rainbow: Rainbow's alias
 # A command can be "" (the option only changes the menu, like a default with nothing to clear) or several commands.
 
+import build_tempus_speedo as TS
 from build_tempus_speedo import OPACITIES, SPAWN
 
 COLOR_NAMES = ["White", "Tan", "Grey", "Black", "Maroon", "Red", "Salmon", "Orange", "Yellow", "Olive", "Green", "Forest",
@@ -126,6 +127,7 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "tempusSpeedoBg": toggle("jh_tempusspeedobg_on", "jh_tempusspeedobg_off"),
         # the Tempus plugin's own speedo (cfg/jh/settings/tempusspeedo.cfg, tools/build_tempus_speedo.py)
         "tempusSpeedoYoff": {f"{v / 100:.2f}": f"jh_tspeedo_yp_{v}" for v in range(101)},
+        "tempusSpeedoXoff": {TS.value(v): f"jh_tspeedo_xp_{v}" for v in TS.XS},
         "tempusSpeedoColor": color("jh_tspeedo_cp_", Default="jh_tspeedo_cp_default", Rainbow="jh_tspeedo_cp_rainbow"),
         "tempusSpeedoAdditive": toggle("jh_tspeedo_additive_on", "jh_tspeedo_additive_off"),
         "tempusSpeedoAuto": toggle("jh_tspeedo_auto_on", "jh_tspeedo_auto_off"),

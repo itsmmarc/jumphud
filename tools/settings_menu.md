@@ -106,15 +106,16 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
   `#base`d after each logged font file (clientscheme, sourcescheme, the speedo `main.vmt` files, the alignment files).
 - **Notes.** A setting with the mockup's `note` gets a 48-tall row: the label, then the note in `Menu_Note` (9) under
   it, centred as one block, with the checkbox centred too (`menu_controls._labels`). Its hover image is made at that
-  height (`hover_image("row", (..., 48))`). So far the builder only builds notes on toggles and the stepper, and
+  height (`hover_image("row", (..., 48))`). So far the builder only builds notes on toggles and Move Speedo, and
   stops on any other kind.
-- **Tempus Speedo** (`position_row`, `menu_controls.stepper`, `step_slider`). The position isn't a cvar, so it can't be
-  dragged. `jh_m_ty_p<n>` picks one: the HUD's alias, the row's and preview's log, then `jh_m_ty_s<n>`, which points the
-  four keys (`jh_m_ty_k0` to `k3`) at the positions they'd go to. `jh_m_tspeedoyoff_o.txt` holds that alias's name, and
-  `jh/menu/settings_menu.cfg` execs it at its end, so a restart keeps it without sending the server a command. The strips over
-  the preview (`position_picker`) run the same aliases, and are in their own split file. TF2 reads
-  a text like `0.67` as a float and shows `0.670000`, so the value is a label per digit. It shows `-.--` until a position
-  is picked (the mockup's `"Default"`), and the keys and preview start from 0.67 (`startsAt`). The opacity slider (`step_slider`) is a button per
+- **Tempus Speedo** (`button_row`, `menu_controls.menu_button`, `position_aliases`, `step_slider`). The position has no row. Move
+  Speedo runs `jh_m_speedomenu`, which closes this menu and the pause menu (`gameui_hide`) and opens the in-game Speedo Position
+  menu (`tools/build_slot_menus.py`). Its click has no HUD reload added, as a reload could hide the menu it opens.
+  `jh_m_ty_p<n>` (vertical) and `jh_m_tx_p<n>` (horizontal) pick a position: the HUD's alias, the preview's log, then
+  `jh_m_ty_s<n>`, which points the in-game menu's steps (`jh_m_ty_k0` to `k3`: -.10, -.01, +.01, +.10) at the positions they'd go
+  to and tells it what to show (`jh_slm_y_<n>`). `jh_m_tspeedoyoff_o.txt` holds that alias's name, and
+  `jh/menu/settings_menu.cfg` execs it at its end, so a restart keeps it without sending the server a command. The horizontal default (0.4555)
+  isn't one of its values, and `c` (`sm_speedo_xoff -1`) is Center. The opacity slider (`step_slider`) is a button per
   step that logs the thumb's `XPos`. Hold Time (the mockup's `steps` control) uses it too, with `show_value` for the picked value. Settings with the mockup's `appliesNow` leave out `jh_m_pending_on`. In the preview,
   the speeds are one wrapped label, so each Main Font's own line height spaces them, Rainbow shows white and Default shows the plugin's
   own colour (`build_tempus_speedo.DEFAULT_COLOR`). Additive Color swaps to a second label per height, in the

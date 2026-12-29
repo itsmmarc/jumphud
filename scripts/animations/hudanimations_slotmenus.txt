@@ -389,6 +389,62 @@ event TimerMenu_Pulse_6
     Animate          TimerPulse_6            Alpha    0       Linear      0.0    0.3
 }
 
+// Speedo Position
+event SpeedoPosMenu_Open
+{
+    RunEventChild    HudPlayerStatus     SpeedoPosMenu_Show    0.0
+    RunEventChild    MainMenuOverride    SlotMenu_Keys    0.0001
+}
+
+event SpeedoPosMenu_Show
+{
+    Animate          SpeedoPosMenu           Alpha    255     Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_Close
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_Hide    0.0
+}
+
+event SpeedoPosMenu_Hide
+{
+    Animate          SpeedoPosMenu           Alpha    0       Linear      0.0    0.0
+}
+
+// A key was pressed: its text lights up and fades
+event SpeedoPosMenu_Press_1
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_Pulse_1    0.0
+}
+
+event SpeedoPosMenu_Pulse_1
+{
+    Animate          SpeedoPosPulse_1        Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosPulse_1        Alpha    0       Linear      0.0    0.3
+}
+
+event SpeedoPosMenu_Press_2
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_Pulse_2    0.0
+}
+
+event SpeedoPosMenu_Pulse_2
+{
+    Animate          SpeedoPosPulse_2        Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosPulse_2        Alpha    0       Linear      0.0    0.3
+}
+
+event SpeedoPosMenu_Press_3
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_Pulse_3    0.0
+}
+
+event SpeedoPosMenu_Pulse_3
+{
+    Animate          SpeedoPosPulse_3        Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosPulse_3        Alpha    0       Linear      0.0    0.3
+}
+
 // Saveloc's selected slots
 event SavelocMenu_Save_0
 {
@@ -891,4 +947,995 @@ event SprayMenu_ModeShow_WH
     Animate          SprayFB_Off             Alpha    255     Linear      0.0    0.0
     Animate          SprayWH_On              Alpha    255     Linear      0.0    0.0
     Animate          SprayWH_Off             Alpha    0       Linear      0.0    0.0
+}
+
+// Speedo Position's values. Each event picks one label of a part, or none. A digit hides the word and the other way around
+event SpeedoPosMenu_Y_WordDefault
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_WordDefault    0.0
+}
+
+event SpeedoPosMenu_YShow_WordDefault
+{
+    Animate          SpeedoPosY_WordDefault    Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosY_I0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_I1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H9           Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_Y_I0
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_I0    0.0
+}
+
+event SpeedoPosMenu_YShow_I0
+{
+    Animate          SpeedoPosY_I0           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosY_I1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_WordDefault    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_Y_I1
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_I1    0.0
+}
+
+event SpeedoPosMenu_YShow_I1
+{
+    Animate          SpeedoPosY_I0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_I1           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosY_WordDefault    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_Y_T0
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_T0    0.0
+}
+
+event SpeedoPosMenu_YShow_T0
+{
+    Animate          SpeedoPosY_T0           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosY_T1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_WordDefault    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_Y_T1
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_T1    0.0
+}
+
+event SpeedoPosMenu_YShow_T1
+{
+    Animate          SpeedoPosY_T0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T1           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosY_T2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_WordDefault    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_Y_T2
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_T2    0.0
+}
+
+event SpeedoPosMenu_YShow_T2
+{
+    Animate          SpeedoPosY_T0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T2           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosY_T3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_WordDefault    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_Y_T3
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_T3    0.0
+}
+
+event SpeedoPosMenu_YShow_T3
+{
+    Animate          SpeedoPosY_T0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T3           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosY_T4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_WordDefault    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_Y_T4
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_T4    0.0
+}
+
+event SpeedoPosMenu_YShow_T4
+{
+    Animate          SpeedoPosY_T0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T4           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosY_T5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_WordDefault    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_Y_T5
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_T5    0.0
+}
+
+event SpeedoPosMenu_YShow_T5
+{
+    Animate          SpeedoPosY_T0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T5           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosY_T6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_WordDefault    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_Y_T6
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_T6    0.0
+}
+
+event SpeedoPosMenu_YShow_T6
+{
+    Animate          SpeedoPosY_T0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T6           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosY_T7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_WordDefault    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_Y_T7
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_T7    0.0
+}
+
+event SpeedoPosMenu_YShow_T7
+{
+    Animate          SpeedoPosY_T0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T7           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosY_T8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_WordDefault    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_Y_T8
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_T8    0.0
+}
+
+event SpeedoPosMenu_YShow_T8
+{
+    Animate          SpeedoPosY_T0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T8           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosY_T9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_WordDefault    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_Y_T9
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_T9    0.0
+}
+
+event SpeedoPosMenu_YShow_T9
+{
+    Animate          SpeedoPosY_T0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_T9           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosY_WordDefault    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_Y_H0
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_H0    0.0
+}
+
+event SpeedoPosMenu_YShow_H0
+{
+    Animate          SpeedoPosY_H0           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosY_H1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_WordDefault    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_Y_H1
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_H1    0.0
+}
+
+event SpeedoPosMenu_YShow_H1
+{
+    Animate          SpeedoPosY_H0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H1           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosY_H2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_WordDefault    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_Y_H2
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_H2    0.0
+}
+
+event SpeedoPosMenu_YShow_H2
+{
+    Animate          SpeedoPosY_H0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H2           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosY_H3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_WordDefault    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_Y_H3
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_H3    0.0
+}
+
+event SpeedoPosMenu_YShow_H3
+{
+    Animate          SpeedoPosY_H0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H3           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosY_H4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_WordDefault    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_Y_H4
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_H4    0.0
+}
+
+event SpeedoPosMenu_YShow_H4
+{
+    Animate          SpeedoPosY_H0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H4           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosY_H5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_WordDefault    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_Y_H5
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_H5    0.0
+}
+
+event SpeedoPosMenu_YShow_H5
+{
+    Animate          SpeedoPosY_H0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H5           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosY_H6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_WordDefault    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_Y_H6
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_H6    0.0
+}
+
+event SpeedoPosMenu_YShow_H6
+{
+    Animate          SpeedoPosY_H0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H6           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosY_H7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_WordDefault    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_Y_H7
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_H7    0.0
+}
+
+event SpeedoPosMenu_YShow_H7
+{
+    Animate          SpeedoPosY_H0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H7           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosY_H8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_WordDefault    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_Y_H8
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_H8    0.0
+}
+
+event SpeedoPosMenu_YShow_H8
+{
+    Animate          SpeedoPosY_H0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H8           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosY_H9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_WordDefault    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_Y_H9
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_H9    0.0
+}
+
+event SpeedoPosMenu_YShow_H9
+{
+    Animate          SpeedoPosY_H0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosY_H9           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosY_WordDefault    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_X_WordDefault
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_WordDefault    0.0
+}
+
+event SpeedoPosMenu_XShow_WordDefault
+{
+    Animate          SpeedoPosX_WordDefault    Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosX_WordCenter    Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_I0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_I1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H9           Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_X_WordCenter
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_WordCenter    0.0
+}
+
+event SpeedoPosMenu_XShow_WordCenter
+{
+    Animate          SpeedoPosX_WordDefault    Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordCenter    Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosX_I0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_I1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H9           Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_X_I0
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_I0    0.0
+}
+
+event SpeedoPosMenu_XShow_I0
+{
+    Animate          SpeedoPosX_I0           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosX_I1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordDefault    Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordCenter    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_X_I1
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_I1    0.0
+}
+
+event SpeedoPosMenu_XShow_I1
+{
+    Animate          SpeedoPosX_I0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_I1           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosX_WordDefault    Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordCenter    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_X_T0
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_T0    0.0
+}
+
+event SpeedoPosMenu_XShow_T0
+{
+    Animate          SpeedoPosX_T0           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosX_T1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordDefault    Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordCenter    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_X_T1
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_T1    0.0
+}
+
+event SpeedoPosMenu_XShow_T1
+{
+    Animate          SpeedoPosX_T0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T1           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosX_T2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordDefault    Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordCenter    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_X_T2
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_T2    0.0
+}
+
+event SpeedoPosMenu_XShow_T2
+{
+    Animate          SpeedoPosX_T0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T2           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosX_T3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordDefault    Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordCenter    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_X_T3
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_T3    0.0
+}
+
+event SpeedoPosMenu_XShow_T3
+{
+    Animate          SpeedoPosX_T0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T3           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosX_T4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordDefault    Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordCenter    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_X_T4
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_T4    0.0
+}
+
+event SpeedoPosMenu_XShow_T4
+{
+    Animate          SpeedoPosX_T0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T4           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosX_T5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordDefault    Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordCenter    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_X_T5
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_T5    0.0
+}
+
+event SpeedoPosMenu_XShow_T5
+{
+    Animate          SpeedoPosX_T0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T5           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosX_T6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordDefault    Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordCenter    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_X_T6
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_T6    0.0
+}
+
+event SpeedoPosMenu_XShow_T6
+{
+    Animate          SpeedoPosX_T0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T6           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosX_T7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordDefault    Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordCenter    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_X_T7
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_T7    0.0
+}
+
+event SpeedoPosMenu_XShow_T7
+{
+    Animate          SpeedoPosX_T0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T7           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosX_T8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordDefault    Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordCenter    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_X_T8
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_T8    0.0
+}
+
+event SpeedoPosMenu_XShow_T8
+{
+    Animate          SpeedoPosX_T0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T8           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosX_T9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordDefault    Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordCenter    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_X_T9
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_T9    0.0
+}
+
+event SpeedoPosMenu_XShow_T9
+{
+    Animate          SpeedoPosX_T0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_T9           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosX_WordDefault    Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordCenter    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_X_H0
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_H0    0.0
+}
+
+event SpeedoPosMenu_XShow_H0
+{
+    Animate          SpeedoPosX_H0           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosX_H1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordDefault    Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordCenter    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_X_H1
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_H1    0.0
+}
+
+event SpeedoPosMenu_XShow_H1
+{
+    Animate          SpeedoPosX_H0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H1           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosX_H2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordDefault    Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordCenter    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_X_H2
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_H2    0.0
+}
+
+event SpeedoPosMenu_XShow_H2
+{
+    Animate          SpeedoPosX_H0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H2           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosX_H3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordDefault    Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordCenter    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_X_H3
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_H3    0.0
+}
+
+event SpeedoPosMenu_XShow_H3
+{
+    Animate          SpeedoPosX_H0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H3           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosX_H4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordDefault    Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordCenter    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_X_H4
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_H4    0.0
+}
+
+event SpeedoPosMenu_XShow_H4
+{
+    Animate          SpeedoPosX_H0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H4           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosX_H5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordDefault    Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordCenter    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_X_H5
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_H5    0.0
+}
+
+event SpeedoPosMenu_XShow_H5
+{
+    Animate          SpeedoPosX_H0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H5           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosX_H6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordDefault    Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordCenter    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_X_H6
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_H6    0.0
+}
+
+event SpeedoPosMenu_XShow_H6
+{
+    Animate          SpeedoPosX_H0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H6           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosX_H7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordDefault    Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordCenter    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_X_H7
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_H7    0.0
+}
+
+event SpeedoPosMenu_XShow_H7
+{
+    Animate          SpeedoPosX_H0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H7           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosX_H8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordDefault    Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordCenter    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_X_H8
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_H8    0.0
+}
+
+event SpeedoPosMenu_XShow_H8
+{
+    Animate          SpeedoPosX_H0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H8           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosX_H9           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordDefault    Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordCenter    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_X_H9
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_H9    0.0
+}
+
+event SpeedoPosMenu_XShow_H9
+{
+    Animate          SpeedoPosX_H0           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H1           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H2           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H3           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H4           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H5           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H6           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H7           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H8           Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_H9           Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosX_WordDefault    Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosX_WordCenter    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_Step_Size1
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_StepShow_Size1    0.0
+}
+
+event SpeedoPosMenu_StepShow_Size1
+{
+    Animate          SpeedoPosStep_Size1     Alpha    255     Linear      0.0    0.0
+    Animate          SpeedoPosStep_Size10    Alpha    0       Linear      0.0    0.0
+}
+
+event SpeedoPosMenu_Step_Size10
+{
+    RunEventChild    HudPlayerStatus    SpeedoPosMenu_StepShow_Size10    0.0
+}
+
+event SpeedoPosMenu_StepShow_Size10
+{
+    Animate          SpeedoPosStep_Size1     Alpha    0       Linear      0.0    0.0
+    Animate          SpeedoPosStep_Size10    Alpha    255     Linear      0.0    0.0
 }

@@ -252,7 +252,7 @@ These change the Tempus plugin's own speedo, which you turn on with the Tempus s
 
 | Option                              | Choices                                                         | Default      |
 | ----------------------------------- | --------------------------------------------------------------- | ------------ |
-| Vertical Position                   | 0.00 (top of the screen) to 1.00 (bottom)                       | Not set      |
+| Position                            | Move Speedo opens the in-game Speedo Position menu              | Not set      |
 | Color                               | Default, Rainbow, standard colors                               | Default      |
 | Additive Color                      | On, off (**Restart**)                                           | On           |
 | Auto enable speedos on spawn        | On, off                                                         | Off          |
@@ -262,7 +262,7 @@ These change the Tempus plugin's own speedo, which you turn on with the Tempus s
 | Background > Rounded Corners        | On, off                                                         | On           |
 | Background > Opacity                | 20% to 100%, in five steps                                      | 78%          |
 
-Click the preview to move the speedo, or use the buttons for smaller steps. The background moves with it. The background is hidden in Casual Mode.
+**Move Speedo** closes HUD Settings and the pause menu, and opens the [Speedo Position menu](CONFIG_GUIDE.md#in-game-menu-binds), where your movement keys move the speedo. You must be on a Tempus server, and your movement and slot keys must use JumpHUD's [binds](#binds). The background is hidden in Casual Mode.
 
 **Default** doesn't set a color, so the speedo keeps the one from your own configs, or the plugin's red. The position isn't set either until you change it. After you pick a color, going back to Default doesn't change the speedo's color right away.
 
@@ -493,6 +493,7 @@ The Tempus speedo's color and position are in [HUD Settings](#tempus-speedo). To
 
 - `sm_speedocustom 255 255 255` sets the color using red, green and blue values. The plugin's default is `255 50 50`.
 - `sm_speedo_yoff 0.67` sets the height: `0` is the top of the screen, `0.5` is the middle and `1` is the bottom.
+- `sm_speedo_xoff 0.4555` sets where its left edge is: `0` is the left of the screen and `1` is the right. `-1` centers it.
 
 These apply when you use the Tempus speedo keys on the hotbar, when you switch to Jump Mode, and when you spawn in it if your class configs are set up. The Tempus HUD sometimes goes back to its normal color. Turning it off and on again usually fixes this.
 

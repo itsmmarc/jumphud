@@ -34,13 +34,15 @@ try {
         commit = execSync("git rev-parse --short HEAD", { cwd: repo }).toString().trim();
         if (execSync("git status --porcelain src", { cwd: repo }).toString().trim()) commit += " (with uncommitted changes)";
     } catch {}
-    // Speedo static colours aren't on a page; getSetting finds them
+    // Speedo static colours, and what a menu button's menu sets, aren't on a page; getSetting finds them
     const hidden = [];
     for (const page of settings.pages)
         for (const section of page.sections)
             for (const group of section.groups)
-                for (const s of group.settings)
+                for (const s of group.settings) {
                     if (s.type === "speedoColor") hidden.push(settings.getSetting(s.colorId));
+                    if (s.type === "button") hidden.push(...s.sets.map(settings.getSetting));
+                }
     const out = {
         source: `jumphud-svelte ${commit}`,
         repo: repo.replaceAll("\\", "/"),

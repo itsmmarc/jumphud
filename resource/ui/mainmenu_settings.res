@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU, built from the jumphud-svelte mockup (jumphud-svelte 1e0658c) by tools/build_settings_menu.py.
+// HUD SETTINGS MENU, built from the jumphud-svelte mockup (jumphud-svelte 7b7c332) by tools/build_settings_menu.py.
 // Tune values there or in tools/menu_kit.py, or note hand edits before regenerating.
 // Loaded by mainmenuoverride.res after mainmenu_settings_state.res (its logged files). HUD SETTINGS opens it
 // (cl_mainmenu_safemode 1 shows the SafeMode panel).
@@ -12168,7 +12168,7 @@
 									"XPos"	"0"
 									"ZPos"	"1"
 									"Wide"	"280"
-									"Tall"	"37"
+									"Tall"	"63"
 									"Title0"
 									{
 										"ControlName"	"CExLabel"
@@ -12179,9 +12179,10 @@
 										"Tall"	"14"
 										"MouseInputEnabled"	"0"
 										"Font"	"Menu_Info_Heading"
-										"LabelText"	"Vertical Position"
+										"LabelText"	"Color && Position"
 										"TextAlignment"	"north-west"
 										"FGColor"	"Button_Icon"
+										"Wrap"	"1"
 									}
 									"Text0_0"
 									{
@@ -12190,10 +12191,10 @@
 										"YPos"	"24"
 										"ZPos"	"1"
 										"Wide"	"268"
-										"Tall"	"13"
+										"Tall"	"39"
 										"MouseInputEnabled"	"0"
 										"Font"	"Menu_Item"
-										"LabelText"	"Click the preview to move the speedo and background."
+										"LabelText"	"After you pick a color or position, the hud will automatically set them every time you spawn using /speedo_yoff, /speedo_xoff, and /speedocustom."
 										"TextAlignment"	"north-west"
 										"FGColor"	"Button_Panel_Heading"
 										"wrap"	"1"
@@ -13069,11 +13070,6 @@
 							"TextAlignment"	"west"
 							"FGColor"	"Button_Panel_Heading"
 						}
-					}
-					"PositionPicker"
-					{
-						"ControlName"	"EditablePanel"
-						"Visible"	"0"
 					}
 					"Footer"
 					{

@@ -22,6 +22,10 @@
     {
         "xpos"          "c-422"
     }
+    "SpeedoPosMenu"
+    {
+        "xpos"          "c-422"
+    }
     "HudHintKeyDisplay"
     {
         "xpos"          "c-422"

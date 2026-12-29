@@ -160,7 +160,7 @@ def option_values(s):
     if s["type"] == "color":
         return [*(s.get("extras") or []), *COLORS]
     if s.get("isStepped"):       # the Tempus speedo's position
-        return [TS.value(v) for v in range(101)]
+        return [TS.value(v) for v in (TS.XS if s["id"] == "tempusSpeedoXoff" else range(101))]
     if s["type"] == "speedoToggles":
         return list(TS.SPAWN)
     return list(s["options"])
@@ -168,7 +168,7 @@ def option_values(s):
 
 def default_value(s):
     if s.get("isStepped"):
-        return TS.value(TS.DEFAULT)
+        return "" if s["id"] == "tempusSpeedoXoff" else TS.value(TS.DEFAULT)      # x's default isn't one of its values
     return colour_name(s["default"]) if s["type"] == "color" else s["default"]
 
 
@@ -329,6 +329,11 @@ def _hud(screen, notes):
         return [c for n, y in at.items() for c in (
             (ts_bgs[n], "YPos", pf(y / SH)), (ts_text[n], "YPos", pf((y + 3) / SH)))]
     on("tempusSpeedoYoff", ts_position)
+
+    def ts_across(v):
+        left = 280 if v in ("", "Center") else min(max(280 + (float(v) - TS.DEFAULT_X) * SW, 0), SW - 80)
+        return [c for n in TS.BG_TALL for c in ((ts_bgs[n], "XPos", pf(left / SW)), (ts_text[n], "XPos", pf((left + 20) / SW)))]
+    on("tempusSpeedoXoff", ts_across)
     on("tempusSpeedoAdditive", lambda v: [c for t in ts_texts for c in ((t[0], "Visible", int(not v)), (t[1], "Visible", int(v)))])
     on("tempusSpeedoColor", lambda v: [
         (t, "FGColor", TS.DEFAULT_COLOR if v == "Default" else look(v, "White"))      # Rainbow shows white
