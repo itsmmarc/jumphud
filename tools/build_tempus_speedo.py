@@ -43,9 +43,9 @@ def main():
            "// jh_tspeedo_y_<n> and jh_tspeedo_c_<color> only run the Tempus command. jh_tspeedo_yp_<n> and jh_tspeedo_cp_<color> also save",
            "// it (the menu runs these). The saved files hold one alias name and are exec'd. An empty file (Default, or a position that",
            "// was never picked) sends nothing, so the player's own configs aren't overridden.",
-           "// jh_tempusspeedo_apply runs the saved position and color: on class switch and with the hotbar's Tempus speedo buttons, both",
+           "// jh_tempusspeedo_apply runs the saved position and color: on class switch, when switching to Jump Mode and with the hotbar's Tempus speedo buttons, all",
            "// through jh_tempusspeedo_load, which then runs the player's own color or position (#user/tempus_speedo.cfg).",
-           "// jh_tempusspeedo_spawn turns on the speedos picked for Auto enable speedos on spawn, on class switch only: with the hotbar's",
+           "// jh_tempusspeedo_spawn turns on the speedos picked for Auto enable speedos on spawn, on class switch and when switching to Jump Mode: with the hotbar's",
            "// buttons it would undo them.", rule]
 
     def files(*names):

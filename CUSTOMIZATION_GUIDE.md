@@ -494,7 +494,7 @@ The Tempus speedo's color and position are in [HUD Settings](#tempus-speedo). To
 - `sm_speedocustom 255 255 255` sets the color using red, green and blue values. The plugin's default is `255 50 50`.
 - `sm_speedo_yoff 0.67` sets the height: `0` is the top of the screen, `0.5` is the middle and `1` is the bottom.
 
-These apply when you use the Tempus speedo keys on the hotbar, and when you spawn if your class configs are set up. The Tempus HUD sometimes goes back to its normal color. Turning it off and on again usually fixes this.
+These apply when you use the Tempus speedo keys on the hotbar, when you switch to Jump Mode, and when you spawn in it if your class configs are set up. The Tempus HUD sometimes goes back to its normal color. Turning it off and on again usually fixes this.
 
 ## Console commands
 

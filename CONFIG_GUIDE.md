@@ -10,7 +10,7 @@ Everything you can edit is in one folder, `jumphud/cfg/#user/`. Your settings al
 | `casual.cfg`              | When you switch to Casual Mode, and when the game starts in it                |
 | `jump/<class>.cfg`        | When you spawn as that class in Jump Mode                                     |
 | `casual/<class>.cfg`      | When you spawn as that class in Casual Mode                                   |
-| `tempus_speedo.cfg`       | When you use the Tempus speedo buttons on the pause menu (H, V, A), and when you spawn in Jump Mode |
+| `tempus_speedo.cfg`       | When you use the Tempus speedo buttons on the pause menu (H, V, A), when you switch to Jump Mode, and when you spawn in it |
 | `thirdperson_camera.cfg`  | When you leave thirdperson using JumpHUD's binds. Changes show the next time you enter it |
 
 ## Class configs
@@ -29,7 +29,7 @@ For the files in `jump/` and `casual/` to run, add the matching line to each of 
 | `sniper.cfg`       | `jh_sniper_config`   |
 | `spy.cfg`          | `jh_spy_config`      |
 
-In Jump Mode these lines also apply the Tempus speedo's color and position, turn on the speedos picked for Auto enable speedos on spawn, and choose the timers for your class.
+In Jump Mode these lines also apply the Tempus speedo's color and position, turn on the speedos picked for Auto enable speedos on spawn, and choose the timers for your class. Switching to Jump Mode applies the Tempus speedo's settings and turns on the picked speedos too, even without class configs.
 
 ## Timers per class
 
