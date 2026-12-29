@@ -96,6 +96,7 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "stickyCount": toggle("jh_pipes_enable", "jh_pipes_disable"),
         "stickyCountZero": toggle("jh_pipes_zero_on", "jh_pipes_zero_off"),
         "stickyArmColor": color("jh_color_stickycount_"),
+        "stickyChargeBar": toggle("jh_sticky_chargebar_on", "jh_sticky_chargebar_off"),   # jump mode only
         "chargeMarkers": toggle("jh_sticky_markers_on", "jh_sticky_markers_off"),
         "inputSize": choices(SIZES, ["jh_skeys_size_small", "jh_skeys_size_med", "jh_skeys_size_large"]),
         "inputPosition": choices(["Top Left", "Top Right", "Bottom Left", "Bottom Right"],

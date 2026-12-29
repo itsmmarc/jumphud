@@ -384,15 +384,20 @@ def _hud(screen, notes):
 
     # Demoman's charge meter: 140 x 4 at 250, 359, a third full in General and the Jump sections, with the markers
     # (siblings, not children of a painted panel: children of the painted background came out thinner in-game)
-    charge = pbox("Charge", 250, 359, 140, 4, 3)
+    charge_view = pbox("Charge", 0, 0, SW, SH, 3)
+    charge_show = full("Show", 1)
+    charge = pbox("Bar", 250, 359, 140, 4, 1)
     charge_fill = pfill("Fill", 0, 0, 140 / 3, 4, 1, WHITE, par=(140, 4))
     # the markers are siblings too (in a box of their own they came out misplaced), 1 unit wide like the HUD's
     markers = [pline(f"M{i}", mx, 0, 4, 2, False, (140, 4), BLACK_25 if i % 2 else "174 178 178 255")
                for i, mx in enumerate([0, 18, 35, 52, 70, 87, 105, 122, 139])]
     charge.add(pfill("Bg", 0, 0, 140, 4, 0, BLACK_25, par=(140, 4)), charge_fill, *markers)
-    screen.add(charge)
-    on_view(lambda vk: [(charge, "Visible", int(demo_view(vk))),
+    charge_show.add(charge)
+    charge_view.add(charge_show)
+    screen.add(charge_view)
+    on_view(lambda vk: [(charge_view, "Visible", int(demo_view(vk))),
                         (charge_fill, "Visible", int(hud_view(vk, "general", "jump", "jumpDemoman")))])
+    on("stickyChargeBar", lambda v: [(charge_show, "Visible", int(v))])
     on("chargeMarkers", lambda v: [(m, "Visible", int(v)) for m in markers])
 
     # the rocket and sticky timers (rockettimer_base.res, stickytimer_base.res), only in Jump Soldier and Jump Demoman, 60% and

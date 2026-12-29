@@ -20,6 +20,7 @@ Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte
 | stickyCount | toggle | `jh_pipes_{enable\|disable}` | `jh_pipes_disable.txt` | |
 | stickyCountZero | toggle | `jh_pipes_zero_{on\|off}` | `jh_pipes_zero.txt` | Off by default (empty). A 0 while no stickies are out, in Casual too (`resource/ui/custom/demopipes/demopipes_zero.res`). Hidden with stickyCount off (jump mode only, like the count). Not in the preview |
 | stickyArmColor | colours | `jh_color_stickycount_<color>` | `jh_color_stickycount.txt` | The sticky count while a sticky arms, white otherwise. Logs an animation event (loaded by `hudanimations_manifest.txt`); an empty file means Grey (`hudanimations_stickytimer.txt`) |
+| stickyChargeBar | toggle | `jh_sticky_chargebar_{on\|off}` | `jh_stickycharge_bar.txt` | On by default (empty). Jump mode only: off moves the bar off the screen, with the markers pinned to it (`resource/ui/custom/stickycharge/stickycharge_off.res`), and `huddemomancharge_casual.res` puts it back |
 | chargeMarkers | toggle | `jh_sticky_markers_{on\|off}` | `jh_stickycharge_markers.txt` | |
 | inputSize | Small, Medium, Large | `jh_skeys_size_{small\|med\|large}` | `jh_skeys_size.txt` | |
 | inputPosition | 4 corners | `jh_skeys_position_{tl\|tr\|bl\|br}` | `jh_skeys_position.txt` | |

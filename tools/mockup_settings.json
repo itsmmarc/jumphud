@@ -465,6 +465,12 @@
               "settings": [
                 {
                   "type": "toggle",
+                  "id": "stickyChargeBar",
+                  "label": "Show Charge Bar",
+                  "default": true
+                },
+                {
+                  "type": "toggle",
                   "id": "chargeMarkers",
                   "label": "Markers",
                   "default": false
