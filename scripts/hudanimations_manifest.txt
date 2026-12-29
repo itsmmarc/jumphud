@@ -44,6 +44,7 @@
     "file"          "scripts/animations/hudanimations_holdreset.txt"
     "file"          "scripts/animations/hudanimations_rockettimer.txt"
     "file"          "scripts/animations/hudanimations_stickytimer.txt"
+    "file"          "scripts/animations/hudanimations_savelocmenu.txt"
     "file"          "scripts/animations/hudanimations_settings.txt"
     // ===============================================================
     // OTHER ANIMATIONS

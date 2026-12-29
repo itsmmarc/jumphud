@@ -74,6 +74,28 @@ The following binds are updated to use the currently selected save location slot
 - jh_saveloc // Save Location
 - jh_tele // Teleport to Saved Location
 
+## Saveloc Menu Binds
+
+A menu for saving, teleporting and changing slots without opening the pause menu. It works in Jump Mode on servers with `sv_cheats 1`, such as Tempus. Bind a key to this:
+
+- jh_savelocmenu // Open or close
+
+Then bind your slot keys to these. They work as normal while the menu is closed.
+
+- jh_slot1 to jh_slot9 // Slots 1 to 9
+- jh_slot10 // Slot 0
+
+| Key     | While the menu is open                  |
+| ------- | --------------------------------------- |
+| 1       | Save to the selected save slot          |
+| 2, 3    | Next or previous save slot              |
+| 4       | Teleport to the selected teleport slot  |
+| 5, 6    | Next or previous teleport slot          |
+| 7, 8, 9 | Nothing                                 |
+| 0       | Close the menu                          |
+
+The menu uses the same slots (0-10) as the pause menu, `jh_saveloc` and `jh_tele`. The pause menu shows a slot you picked here after the HUD next reloads.
+
 ## Other Useful Binds
 
 - +jh_tphold // Thirdperson (Hold)

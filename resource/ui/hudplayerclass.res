@@ -2,6 +2,7 @@
 "#base"         "holdreset.res"
 "#base"         "rockettimer.res"
 "#base"         "stickytimer.res"
+"#base"         "savelocmenu.res"
 "Resource/UI/HudPlayerClass_Base.res"
 {
     "HudPlayerClass"

@@ -1,0 +1,541 @@
+// ===========================================================================================================================
+// SAVELOC MENU. Made by tools/build_saveloc_menu.py: change it there.
+// ===========================================================================================================================
+// The panels are in resource/ui/savelocmenu_base.res, and cfg/jh/binds/savelocmenu.cfg runs these.
+// Each event only passes on to one inside HudPlayerStatus: see hudanimations_pipetimer.txt for why
+
+// Opening also takes over the slot keys (jh_slm_opened). It's done from here because testhudanim needs sv_cheats 1: without it,
+// the menu can't show, so the keys have to stay as they are.
+event SavelocMenu_Open
+{
+    RunEventChild    HudPlayerStatus     SavelocMenu_Show    0.0
+    RunEventChild    MainMenuOverride    SavelocMenu_Keys    0.0001
+}
+
+event SavelocMenu_Show
+{
+    Animate          SavelocMenu             Alpha    255     Linear      0.0    0.0
+}
+
+event SavelocMenu_Keys
+{
+    FireCommand      0.0    "engine jh_slm_opened"
+}
+
+event SavelocMenu_Close
+{
+    RunEventChild    HudPlayerStatus    SavelocMenu_Hide    0.0
+}
+
+event SavelocMenu_Hide
+{
+    Animate          SavelocMenu             Alpha    0       Linear      0.0    0.0
+}
+
+// A key was pressed: its text lights up and fades
+event SavelocMenu_Press_1
+{
+    RunEventChild    HudPlayerStatus    SavelocMenu_Pulse_1    0.0
+}
+
+event SavelocMenu_Pulse_1
+{
+    Animate          SavelocPulse_1          Alpha    255     Linear      0.0    0.0
+    Animate          SavelocPulse_1          Alpha    0       Linear      0.0    0.3
+}
+
+event SavelocMenu_Press_2
+{
+    RunEventChild    HudPlayerStatus    SavelocMenu_Pulse_2    0.0
+}
+
+event SavelocMenu_Pulse_2
+{
+    Animate          SavelocPulse_2          Alpha    255     Linear      0.0    0.0
+    Animate          SavelocPulse_2          Alpha    0       Linear      0.0    0.3
+}
+
+event SavelocMenu_Press_3
+{
+    RunEventChild    HudPlayerStatus    SavelocMenu_Pulse_3    0.0
+}
+
+event SavelocMenu_Pulse_3
+{
+    Animate          SavelocPulse_3          Alpha    255     Linear      0.0    0.0
+    Animate          SavelocPulse_3          Alpha    0       Linear      0.0    0.3
+}
+
+event SavelocMenu_Press_4
+{
+    RunEventChild    HudPlayerStatus    SavelocMenu_Pulse_4    0.0
+}
+
+event SavelocMenu_Pulse_4
+{
+    Animate          SavelocPulse_4          Alpha    255     Linear      0.0    0.0
+    Animate          SavelocPulse_4          Alpha    0       Linear      0.0    0.3
+}
+
+event SavelocMenu_Press_5
+{
+    RunEventChild    HudPlayerStatus    SavelocMenu_Pulse_5    0.0
+}
+
+event SavelocMenu_Pulse_5
+{
+    Animate          SavelocPulse_5          Alpha    255     Linear      0.0    0.0
+    Animate          SavelocPulse_5          Alpha    0       Linear      0.0    0.3
+}
+
+event SavelocMenu_Press_6
+{
+    RunEventChild    HudPlayerStatus    SavelocMenu_Pulse_6    0.0
+}
+
+event SavelocMenu_Pulse_6
+{
+    Animate          SavelocPulse_6          Alpha    255     Linear      0.0    0.0
+    Animate          SavelocPulse_6          Alpha    0       Linear      0.0    0.3
+}
+
+// The selected slots
+event SavelocMenu_Save_0
+{
+    RunEventChild    HudPlayerStatus    SavelocMenu_SaveShow_0    0.0
+}
+
+event SavelocMenu_SaveShow_0
+{
+    Animate          SavelocSave_0           Alpha    255     Linear      0.0    0.0
+    Animate          SavelocSave_1           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_2           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_3           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_4           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_5           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_6           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_7           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_8           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_9           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_10          Alpha    0       Linear      0.0    0.0
+}
+
+event SavelocMenu_Save_1
+{
+    RunEventChild    HudPlayerStatus    SavelocMenu_SaveShow_1    0.0
+}
+
+event SavelocMenu_SaveShow_1
+{
+    Animate          SavelocSave_0           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_1           Alpha    255     Linear      0.0    0.0
+    Animate          SavelocSave_2           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_3           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_4           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_5           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_6           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_7           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_8           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_9           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_10          Alpha    0       Linear      0.0    0.0
+}
+
+event SavelocMenu_Save_2
+{
+    RunEventChild    HudPlayerStatus    SavelocMenu_SaveShow_2    0.0
+}
+
+event SavelocMenu_SaveShow_2
+{
+    Animate          SavelocSave_0           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_1           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_2           Alpha    255     Linear      0.0    0.0
+    Animate          SavelocSave_3           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_4           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_5           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_6           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_7           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_8           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_9           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_10          Alpha    0       Linear      0.0    0.0
+}
+
+event SavelocMenu_Save_3
+{
+    RunEventChild    HudPlayerStatus    SavelocMenu_SaveShow_3    0.0
+}
+
+event SavelocMenu_SaveShow_3
+{
+    Animate          SavelocSave_0           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_1           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_2           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_3           Alpha    255     Linear      0.0    0.0
+    Animate          SavelocSave_4           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_5           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_6           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_7           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_8           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_9           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_10          Alpha    0       Linear      0.0    0.0
+}
+
+event SavelocMenu_Save_4
+{
+    RunEventChild    HudPlayerStatus    SavelocMenu_SaveShow_4    0.0
+}
+
+event SavelocMenu_SaveShow_4
+{
+    Animate          SavelocSave_0           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_1           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_2           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_3           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_4           Alpha    255     Linear      0.0    0.0
+    Animate          SavelocSave_5           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_6           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_7           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_8           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_9           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_10          Alpha    0       Linear      0.0    0.0
+}
+
+event SavelocMenu_Save_5
+{
+    RunEventChild    HudPlayerStatus    SavelocMenu_SaveShow_5    0.0
+}
+
+event SavelocMenu_SaveShow_5
+{
+    Animate          SavelocSave_0           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_1           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_2           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_3           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_4           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_5           Alpha    255     Linear      0.0    0.0
+    Animate          SavelocSave_6           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_7           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_8           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_9           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_10          Alpha    0       Linear      0.0    0.0
+}
+
+event SavelocMenu_Save_6
+{
+    RunEventChild    HudPlayerStatus    SavelocMenu_SaveShow_6    0.0
+}
+
+event SavelocMenu_SaveShow_6
+{
+    Animate          SavelocSave_0           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_1           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_2           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_3           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_4           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_5           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_6           Alpha    255     Linear      0.0    0.0
+    Animate          SavelocSave_7           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_8           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_9           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_10          Alpha    0       Linear      0.0    0.0
+}
+
+event SavelocMenu_Save_7
+{
+    RunEventChild    HudPlayerStatus    SavelocMenu_SaveShow_7    0.0
+}
+
+event SavelocMenu_SaveShow_7
+{
+    Animate          SavelocSave_0           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_1           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_2           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_3           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_4           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_5           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_6           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_7           Alpha    255     Linear      0.0    0.0
+    Animate          SavelocSave_8           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_9           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_10          Alpha    0       Linear      0.0    0.0
+}
+
+event SavelocMenu_Save_8
+{
+    RunEventChild    HudPlayerStatus    SavelocMenu_SaveShow_8    0.0
+}
+
+event SavelocMenu_SaveShow_8
+{
+    Animate          SavelocSave_0           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_1           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_2           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_3           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_4           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_5           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_6           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_7           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_8           Alpha    255     Linear      0.0    0.0
+    Animate          SavelocSave_9           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_10          Alpha    0       Linear      0.0    0.0
+}
+
+event SavelocMenu_Save_9
+{
+    RunEventChild    HudPlayerStatus    SavelocMenu_SaveShow_9    0.0
+}
+
+event SavelocMenu_SaveShow_9
+{
+    Animate          SavelocSave_0           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_1           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_2           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_3           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_4           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_5           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_6           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_7           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_8           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_9           Alpha    255     Linear      0.0    0.0
+    Animate          SavelocSave_10          Alpha    0       Linear      0.0    0.0
+}
+
+event SavelocMenu_Save_10
+{
+    RunEventChild    HudPlayerStatus    SavelocMenu_SaveShow_10    0.0
+}
+
+event SavelocMenu_SaveShow_10
+{
+    Animate          SavelocSave_0           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_1           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_2           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_3           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_4           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_5           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_6           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_7           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_8           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_9           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocSave_10          Alpha    255     Linear      0.0    0.0
+}
+
+event SavelocMenu_Tele_0
+{
+    RunEventChild    HudPlayerStatus    SavelocMenu_TeleShow_0    0.0
+}
+
+event SavelocMenu_TeleShow_0
+{
+    Animate          SavelocTele_0           Alpha    255     Linear      0.0    0.0
+    Animate          SavelocTele_1           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_2           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_3           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_4           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_5           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_6           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_7           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_8           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_9           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_10          Alpha    0       Linear      0.0    0.0
+}
+
+event SavelocMenu_Tele_1
+{
+    RunEventChild    HudPlayerStatus    SavelocMenu_TeleShow_1    0.0
+}
+
+event SavelocMenu_TeleShow_1
+{
+    Animate          SavelocTele_0           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_1           Alpha    255     Linear      0.0    0.0
+    Animate          SavelocTele_2           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_3           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_4           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_5           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_6           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_7           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_8           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_9           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_10          Alpha    0       Linear      0.0    0.0
+}
+
+event SavelocMenu_Tele_2
+{
+    RunEventChild    HudPlayerStatus    SavelocMenu_TeleShow_2    0.0
+}
+
+event SavelocMenu_TeleShow_2
+{
+    Animate          SavelocTele_0           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_1           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_2           Alpha    255     Linear      0.0    0.0
+    Animate          SavelocTele_3           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_4           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_5           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_6           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_7           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_8           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_9           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_10          Alpha    0       Linear      0.0    0.0
+}
+
+event SavelocMenu_Tele_3
+{
+    RunEventChild    HudPlayerStatus    SavelocMenu_TeleShow_3    0.0
+}
+
+event SavelocMenu_TeleShow_3
+{
+    Animate          SavelocTele_0           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_1           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_2           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_3           Alpha    255     Linear      0.0    0.0
+    Animate          SavelocTele_4           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_5           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_6           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_7           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_8           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_9           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_10          Alpha    0       Linear      0.0    0.0
+}
+
+event SavelocMenu_Tele_4
+{
+    RunEventChild    HudPlayerStatus    SavelocMenu_TeleShow_4    0.0
+}
+
+event SavelocMenu_TeleShow_4
+{
+    Animate          SavelocTele_0           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_1           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_2           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_3           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_4           Alpha    255     Linear      0.0    0.0
+    Animate          SavelocTele_5           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_6           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_7           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_8           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_9           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_10          Alpha    0       Linear      0.0    0.0
+}
+
+event SavelocMenu_Tele_5
+{
+    RunEventChild    HudPlayerStatus    SavelocMenu_TeleShow_5    0.0
+}
+
+event SavelocMenu_TeleShow_5
+{
+    Animate          SavelocTele_0           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_1           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_2           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_3           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_4           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_5           Alpha    255     Linear      0.0    0.0
+    Animate          SavelocTele_6           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_7           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_8           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_9           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_10          Alpha    0       Linear      0.0    0.0
+}
+
+event SavelocMenu_Tele_6
+{
+    RunEventChild    HudPlayerStatus    SavelocMenu_TeleShow_6    0.0
+}
+
+event SavelocMenu_TeleShow_6
+{
+    Animate          SavelocTele_0           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_1           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_2           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_3           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_4           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_5           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_6           Alpha    255     Linear      0.0    0.0
+    Animate          SavelocTele_7           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_8           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_9           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_10          Alpha    0       Linear      0.0    0.0
+}
+
+event SavelocMenu_Tele_7
+{
+    RunEventChild    HudPlayerStatus    SavelocMenu_TeleShow_7    0.0
+}
+
+event SavelocMenu_TeleShow_7
+{
+    Animate          SavelocTele_0           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_1           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_2           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_3           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_4           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_5           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_6           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_7           Alpha    255     Linear      0.0    0.0
+    Animate          SavelocTele_8           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_9           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_10          Alpha    0       Linear      0.0    0.0
+}
+
+event SavelocMenu_Tele_8
+{
+    RunEventChild    HudPlayerStatus    SavelocMenu_TeleShow_8    0.0
+}
+
+event SavelocMenu_TeleShow_8
+{
+    Animate          SavelocTele_0           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_1           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_2           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_3           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_4           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_5           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_6           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_7           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_8           Alpha    255     Linear      0.0    0.0
+    Animate          SavelocTele_9           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_10          Alpha    0       Linear      0.0    0.0
+}
+
+event SavelocMenu_Tele_9
+{
+    RunEventChild    HudPlayerStatus    SavelocMenu_TeleShow_9    0.0
+}
+
+event SavelocMenu_TeleShow_9
+{
+    Animate          SavelocTele_0           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_1           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_2           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_3           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_4           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_5           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_6           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_7           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_8           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_9           Alpha    255     Linear      0.0    0.0
+    Animate          SavelocTele_10          Alpha    0       Linear      0.0    0.0
+}
+
+event SavelocMenu_Tele_10
+{
+    RunEventChild    HudPlayerStatus    SavelocMenu_TeleShow_10    0.0
+}
+
+event SavelocMenu_TeleShow_10
+{
+    Animate          SavelocTele_0           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_1           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_2           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_3           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_4           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_5           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_6           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_7           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_8           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_9           Alpha    0       Linear      0.0    0.0
+    Animate          SavelocTele_10          Alpha    255     Linear      0.0    0.0
+}
