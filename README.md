@@ -15,7 +15,7 @@ A Team Fortress 2 HUD packed with features designed for use on Tempus jump serve
 
 ### With the updater (recommended)
 
-It installs JumpHUD, or updates it and keeps your configs and edits. It asks before every step and makes a backup first.
+It installs JumpHUD, or updates it and keeps your configs and edits. It can also set up your keys for the input display, timers, mirror world and in-game menus. It asks before every step and makes a backup first.
 
 1. Download `jumphud-updater.zip` from the [latest release](https://github.com/itsmmarc/jumphud/releases/latest) and unzip it anywhere
 
@@ -37,7 +37,7 @@ For later updates, run it from `tf/custom/jumphud/updater/`. To go back to your 
 
 5. In the end, the folder structure should look like `Steam/steamapps/common/Team Fortress 2/tf/custom/jumphud/resource/`
 
-6. To use input display, pipe timer, or mirror world, you must rebind your keys with the binds found at the top of TF2's keyboard settings. Check out the [config guide](https://github.com/itsmmarc/jumphud/wiki/config_guide) to see how to update your config to use these.
+6. If you didn't use the updater to set up your keys: to use input display, pipe timer, or mirror world, you must rebind your keys with the binds found at the top of TF2's keyboard settings. Check out the [config guide](https://github.com/itsmmarc/jumphud/wiki/config_guide) to see how to update your config to use these.
 
 7. _**\[linux\]** if you didn't use the updater, install the fonts located in `resource/scheme/fonts/`_
 

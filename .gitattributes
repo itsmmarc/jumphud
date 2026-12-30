@@ -19,3 +19,4 @@ SHOWCASE.md export-ignore
 updater/update.sh text eol=lf
 updater/update.bat text eol=crlf
 updater/update.ps1 text eol=crlf
+tools/update-prerelease.bat text eol=crlf

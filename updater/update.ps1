@@ -10,12 +10,14 @@
 #   7. replaces the HUD
 #   8. fixes saved settings that use old file names
 #   9. adds a line to your class configs, so your JumpHUD class configs run
+#  10. sets up your keys for the input display, timers and mirror world
 #
 # Nothing in your Team Fortress 2 folder changes before step 5. To go back to your last backup: update.bat -Undo
 
 param(
     [switch]$Undo,          # restore the last backup
     [string]$Tf,            # the "Team Fortress 2\tf" folder, if it can't be found
+    [switch]$PreRelease,    # install the newest release even if it's a pre-release, for testing
     [string]$Zip,           # install this JumpHUD zip instead of downloading the latest
     [string]$OldZip,        # the zip of the version you have, instead of downloading it
     [string]$StartedFrom    # set by update.bat
@@ -85,6 +87,11 @@ function Unzip($zipFile, $name) {
     if (-not $info) { Stop-Here "$zipFile isn't a JumpHUD zip." }
     return $info.DirectoryName
 }
+# The tag of the newest release, pre-releases included. GitHub's "latest" leaves them out
+function Get-NewestTag {
+    $releases = Invoke-RestMethod "${Repo}?per_page=10" -UseBasicParsing
+    return ($releases | Sort-Object { [datetime]$_.published_at } | Select-Object -Last 1).tag_name
+}
 function Get-Release($path) {
     $release = Invoke-RestMethod "$Repo/$path" -UseBasicParsing
     $asset = $release.assets | Where-Object { $_.name -match '^jumphud-v.*\.zip$' } | Select-Object -First 1
@@ -94,7 +101,7 @@ function Get-Release($path) {
 # The version is in a file that has had four names, and in the main menu's Version button before v3.0.0: 2.5.0-Pre-Release-3
 function Read-Version($hud) {
     foreach ($file in "cfg/jh/core/version.cfg", "cfg/jh_versioninfo.cfg", "cfg/jumphud_versioninfo.cfg", "cfg/jumphudversioninfo.cfg", "resource/gamemenu.res") {
-        if ((Test-Path -LiteralPath "$hud/$file") -and (Read-Text "$hud/$file") -match '(?i)(?:Release-v|"label"\s+"jumphud v?)(\d[\d.]*(?:[ -]+Pre-Release(?: \d+)?)?)') {
+        if ((Test-Path -LiteralPath "$hud/$file") -and (Read-Text "$hud/$file") -match '(?i)(?:Release-v|"label"\s+"jumphud v?)(\d[\d.]*(?:[ -]+Pre-Release(?:[ -]\d+)?)?)') {
             return $Matches[1] -replace '[ -]+', '-'
         }
     }
@@ -318,6 +325,72 @@ function Find-ClassConfig($class) {
     return "cfg/$class.cfg"
 }
 
+# ---- Keys ------------------------------------------------------------------------------------------------------------
+# The input display, timers and mirror world only work with keys bound to JumpHUD's commands (+jh_attack),
+# which do the same as TF2's (+attack). The binds go in the player's jump.cfg and casual.cfg, on the keys they already use.
+
+# The binds in a config: key = command. If a key is there twice, the last one counts, like in the game
+function Read-Binds($path) {
+    $binds = [ordered]@{}
+    if (Test-Path -LiteralPath $path) {
+        foreach ($m in [regex]::Matches((Read-Text $path), '(?im)^[ \t]*bind[ \t]+(?:"([^"\r\n]+)"|([^"\s]+))[ \t]+(?:"([^"\r\n]+)"|([^"\s;/]+))')) {
+            $binds[($m.Groups[1].Value + $m.Groups[2].Value).ToLower()] = $m.Groups[3].Value + $m.Groups[4].Value
+        }
+    }
+    return $binds
+}
+# JumpHUD's version of a TF2 command, or nothing if it has none
+function Get-HudCommand($command) {
+    if ($command -match '^(\+?)(attack2?|forward|back|moveleft|moveright|jump|duck|slot(?:10|[1-9])|lastinv)$') { return "$($Matches[1])jh_$($Matches[2])".ToLower() }
+}
+function Add-Binds($path, $lines) {
+    if (-not $lines.Count) { return }
+    $text = if (Test-Path -LiteralPath $path) { Read-Text $path } else { "" }
+    if ($text -and -not $text.EndsWith("`n")) { $text += "`r`n" }
+    Write-Text $path "$text`r`n// Added by the JumpHUD updater`r`n$($lines -join "`r`n")`r`n"
+}
+
+function Set-Keys {
+    $user = "$Tf/custom/#jumphud_config/cfg/#user"
+    $keys = Read-Binds "$Tf/cfg/config.cfg"         # where TF2 saves the player's keys
+    if (-not $keys.Count) { $keys = Read-Binds "$Tf/cfg/config_default.cfg" }
+    if (-not $keys.Count) { return }
+    $inJump = Read-Binds "$user/jump.cfg"; $inCasual = Read-Binds "$user/casual.cfg"
+    $jump = @(); $casual = @()
+
+    # the keys to change. The ones jump.cfg binds are the player's choice
+    $change = @($keys.Keys | Where-Object { (Get-HudCommand $keys[$_]) -and -not $inJump.Contains($_) })
+    if ($change.Count) {
+        Title "Your keys"
+        Write-Host "The input display, timers and mirror world need your keys to use JumpHUD's commands."
+        Write-Host "They do the same as TF2's, and your keys stay where they are:"
+        foreach ($key in $change) { Write-Host "    $($key.ToUpper().PadRight(12)) $($keys[$key])  ->  $(Get-HudCommand $keys[$key])" }
+        Write-Host "In Casual Mode, jump and last weapon stay TF2's, as JumpHUD's can't close taunts and menus."
+        if (Ask "Add these to your jump.cfg and casual.cfg?") {
+            foreach ($key in $change) {
+                $new = Get-HudCommand $keys[$key]
+                $jump += "bind `"$key`" `"$new`""
+                if (-not $inCasual.Contains($key)) { $casual += "bind `"$key`" `"$(if ($new -in '+jh_jump', 'jh_lastinv') { $keys[$key] } else { $new })`"" }
+            }
+        } else { Write-Host "  You can do it later at the top of TF2's keyboard settings." }
+    }
+
+    if (-not $jump.Count) { return }
+
+    Backup-Item "cfg/config.cfg"        # TF2 saves the new keys in it, so undo has to put it back
+    Add-Binds "$user/jump.cfg" $jump
+    Add-Binds "$user/casual.cfg" $casual
+    Write-Host "  Your keys change the next time you start TF2. If you ever remove JumpHUD, reset them in TF2's keyboard settings."
+
+    # class configs run later, so their binds win
+    $paths = @($Classes.Keys | ForEach-Object { Find-ClassConfig $_; "custom/#jumphud_config/cfg/#user/jump/$_.cfg" })
+    $clashes = @(foreach ($path in $paths) {
+        $binds = Read-Binds "$Tf/$path"
+        foreach ($key in $binds.Keys) { $new = Get-HudCommand $binds[$key]; if ($new) { "tf/${path}: $($key.ToUpper()) is $($binds[$key]). JumpHUD's is $new" } }
+    })
+    if ($clashes.Count) { Write-Host "  These class configs change keys back to TF2's commands when you spawn. Edit them if you don't want that:"; Show-List $clashes }
+}
+
 
 # ---- The update ------------------------------------------------------------------------------------------------------
 
@@ -329,7 +402,7 @@ function Update-Hud {
     $script:Redo = New-Object System.Collections.Generic.List[string]
 
     Title "Checking for the latest version"
-    $latest = if ($Zip) { @{ Tag = "v" + (Read-Version (Unzip $Zip "new")) } } else { Get-Release "latest" }
+    $latest = if ($Zip) { @{ Tag = "v" + (Read-Version (Unzip $Zip "new")) } } elseif ($PreRelease) { Get-Release "tags/$(Get-NewestTag)" } else { Get-Release "latest" }
     $version = if ($installed) { Read-Version $Hud }
     if (-not $installed) { Write-Host "JumpHUD isn't installed. The latest version is $($latest.Tag)." }
     elseif ($version) { Write-Host "You have v$version. The latest version is $($latest.Tag)." }
@@ -420,6 +493,7 @@ function Update-Hud {
             }
         }
     }
+    Set-Keys
     $script:Changing = $false
 
     Title "Done: JumpHUD $($latest.Tag) is installed"

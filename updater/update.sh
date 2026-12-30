@@ -11,13 +11,15 @@
 #   7. replaces the HUD
 #   8. fixes saved settings that use old file names
 #   9. adds a line to your class configs, so your JumpHUD class configs run
-#  10. installs the HUD's fonts
+#  10. sets up your keys for the input display, timers and mirror world
+#  11. installs the HUD's fonts
 #
 # Nothing in your Team Fortress 2 folder changes before step 5.
 #
 # Options:
 #   --undo          restore the last backup
 #   --tf FOLDER     the "Team Fortress 2/tf" folder, if it can't be found
+#   --pre-release   install the newest release even if it's a pre-release, for testing
 #   --zip FILE      install this JumpHUD zip instead of downloading the latest
 #   --old-zip FILE  the zip of the version you have, instead of downloading it
 
@@ -74,10 +76,16 @@ get_release() {
     [ -n "$release_tag" ] || return 1
     [ -n "$release_url" ] || release_url="https://github.com/itsmmarc/jumphud/archive/refs/tags/$release_tag.zip"      # the first release has no zip of its own
 }
+# The tag of the newest release, pre-releases included. GitHub's "latest" leaves them out
+newest_tag() {
+    local json
+    json="$(curl -fsSL "$repo?per_page=10")" || return 1
+    paste -d' ' <(grep -o '"published_at": *"[^"]*"' <<< "$json" | cut -d'"' -f4) <(grep -o '"tag_name": *"[^"]*"' <<< "$json" | cut -d'"' -f4) | sort | tail -n 1 | cut -d' ' -f2
+}
 # The version is in a file that has had four names, and in the main menu's Version button before v3.0.0: 2.5.0-Pre-Release-3
 read_version() {
     cat "$1/cfg/jh/core/version.cfg" "$1/cfg/jh_versioninfo.cfg" "$1/cfg/jumphud_versioninfo.cfg" "$1/cfg/jumphudversioninfo.cfg" "$1/resource/gamemenu.res" 2>/dev/null |
-        grep -aoiE '(Release-v|"label"\s+"jumphud v?)[0-9][0-9.]*([ -]+Pre-Release( [0-9]+)?)?' | head -n 1 |
+        grep -aoiE '(Release-v|"label"\s+"jumphud v?)[0-9][0-9.]*([ -]+Pre-Release([ -][0-9]+)?)?' | head -n 1 |
         sed -E 's/^(Release-v|"label"\s+"jumphud v?)//I; s/[ -]+/-/g'
 }
 # The HUD's folder in tf/custom. Early releases unzipped to a folder like jumphud-v2.1.2
@@ -288,6 +296,95 @@ find_class_config() {
     echo "cfg/$1.cfg"
 }
 
+# ---- Keys ------------------------------------------------------------------------------------------------------------
+# The input display, timers and mirror world only work with keys bound to JumpHUD's commands (+jh_attack),
+# which do the same as TF2's (+attack). The binds go in the player's jump.cfg and casual.cfg, on the keys they already use.
+
+# Prints the binds in a config: the key, a tab, the command. If a key is there twice, the last one counts, like in the game
+read_binds() {
+    [ -f "$1" ] || return 0
+    tr -d '\r' < "$1" | awk '
+        tolower($1) == "bind" {
+            rest = $0; sub(/^[ \t]*[^ \t]+[ \t]+/, "", rest)
+            if (rest ~ /^"/) { rest = substr(rest, 2); end = index(rest, "\""); key = substr(rest, 1, end - 1); rest = substr(rest, end + 1) }
+            else { key = rest; sub(/[ \t].*/, "", key); rest = substr(rest, length(key) + 1) }
+            sub(/^[ \t]+/, "", rest)
+            if (rest ~ /^"/) { rest = substr(rest, 2); sub(/".*/, "", rest) } else sub(/[ \t;\/].*/, "", rest)
+            key = tolower(key)
+            if (key == "" || rest == "") next
+            if (!(key in binds)) order[++count] = key
+            binds[key] = rest
+        }
+        END { for (i = 1; i <= count; i++) print order[i] "\t" binds[order[i]] }'
+}
+# Prints JumpHUD's version of a TF2 command. Fails if it has none
+hud_command() {
+    case "${1,,}" in
+        +attack|+attack2|+forward|+back|+moveleft|+moveright|+jump|+duck) echo "+jh_${1:1}" ;;
+        slot[1-9]|slot10|lastinv) echo "jh_$1" ;;
+        *) return 1 ;;
+    esac | tr '[:upper:]' '[:lower:]'
+    return "${PIPESTATUS[0]}"
+}
+add_binds() {      # file, lines
+    local file="$1"; shift
+    [ $# -gt 0 ] || return 0
+    must mkdir -p "$(dirname "$file")"
+    if [ -s "$file" ] && [ -n "$(tail -c 1 "$file")" ]; then printf '\r\n' >> "$file"; fi
+    { printf '\r\n// Added by the JumpHUD updater\r\n'; printf '%s\r\n' "$@"; } >> "$file" || stop "Couldn't write $file."
+}
+
+set_keys() {
+    local user="$tf/custom/#jumphud_config/cfg/#user" config="$tf/cfg/config.cfg"      # where TF2 saves the player's keys
+    local key command new class path order=() change=() jump=() casual=() clashes=()
+    local -A keys=() in_jump=() in_casual=()
+    [ -n "$(read_binds "$config")" ] || config="$tf/cfg/config_default.cfg"
+    while IFS=$'\t' read -r key command; do order+=("$key"); keys[$key]="$command"; done < <(read_binds "$config")
+    [ ${#order[@]} -gt 0 ] || return 0
+    while IFS=$'\t' read -r key command; do in_jump[$key]=yes; done < <(read_binds "$user/jump.cfg")
+    while IFS=$'\t' read -r key command; do in_casual[$key]=yes; done < <(read_binds "$user/casual.cfg")
+
+    # the keys to change. The ones jump.cfg binds are the player's choice
+    for key in "${order[@]}"; do
+        if [ -z "${in_jump[$key]}" ] && hud_command "${keys[$key]}" > /dev/null; then change+=("$key"); fi
+    done
+    if [ ${#change[@]} -gt 0 ]; then
+        title "Your keys"
+        echo "The input display, timers and mirror world need your keys to use JumpHUD's commands."
+        echo "They do the same as TF2's, and your keys stay where they are:"
+        for key in "${change[@]}"; do printf '    %-12s %s  ->  %s\n' "${key^^}" "${keys[$key]}" "$(hud_command "${keys[$key]}")"; done
+        echo "In Casual Mode, jump and last weapon stay TF2's, as JumpHUD's can't close taunts and menus."
+        if ask "Add these to your jump.cfg and casual.cfg?"; then
+            for key in "${change[@]}"; do
+                new="$(hud_command "${keys[$key]}")"
+                jump+=("bind \"$key\" \"$new\"")
+                case "$new" in +jh_jump|jh_lastinv) new="${keys[$key]}" ;; esac
+                [ -n "${in_casual[$key]}" ] || casual+=("bind \"$key\" \"$new\"")
+            done
+        else echo "  You can do it later at the top of TF2's keyboard settings."; fi
+    fi
+
+    [ ${#jump[@]} -gt 0 ] || return 0
+
+    backup_item cfg/config.cfg      # TF2 saves the new keys in it, so undo has to put it back
+    add_binds "$user/jump.cfg" "${jump[@]}"
+    add_binds "$user/casual.cfg" "${casual[@]}"
+    echo "  Your keys change the next time you start TF2. If you ever remove JumpHUD, reset them in TF2's keyboard settings."
+
+    # class configs run later, so their binds win
+    for class in $classes; do
+        for path in "$(find_class_config "${class%:*}")" "custom/#jumphud_config/cfg/#user/jump/${class%:*}.cfg"; do
+            while IFS=$'\t' read -r key command; do
+                if new="$(hud_command "$command")"; then clashes+=("tf/$path: ${key^^} is $command. JumpHUD's is $new"); fi
+            done < <(read_binds "$tf/$path")
+        done
+    done
+    if [ ${#clashes[@]} -gt 0 ]; then
+        echo "  These class configs change keys back to TF2's commands when you spawn. Edit them if you don't want that:"
+        show_list "${clashes[@]}"
+    fi
+}
+
 
 # ---- The update ------------------------------------------------------------------------------------------------------
 
@@ -302,7 +399,7 @@ update_hud() {
         unzip_to "$zip" new || stop "$zip isn't a JumpHUD zip."
         latest_tag="v$(read_version "$(hud_in "$work/new")")"
     else
-        get_release latest || stop "Couldn't reach GitHub. Nothing was changed."
+        if [ -n "$pre_release" ]; then get_release "tags/$(newest_tag)"; else get_release latest; fi || stop "Couldn't reach GitHub. Nothing was changed."
         latest_tag="$release_tag"; latest_url="$release_url"
     fi
     if [ -d "$hud" ]; then
@@ -405,6 +502,7 @@ update_hud() {
             done
         fi
     fi
+    set_keys
     changing=""
 
     title "Fonts"
@@ -438,10 +536,11 @@ undo_update() {
 
 main() {
     local undo=""
-    tf=""; zip=""; old_zip=""
+    tf=""; zip=""; old_zip=""; pre_release=""
     while [ $# -gt 0 ]; do
         case "$1" in
             --undo)    undo=yes ;;
+            --pre-release) pre_release=yes ;;
             --tf)      tf="$(cd "$2" && pwd)" || exit 1; shift ;;
             --zip)     zip="$(realpath "$2")"; shift ;;
             --old-zip) old_zip="$(realpath "$2")"; shift ;;
