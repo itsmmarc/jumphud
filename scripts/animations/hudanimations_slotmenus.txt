@@ -2,7 +2,7 @@
 // SLOT KEY MENUS. Made by tools/build_slot_menus.py: change it there.
 // ===========================================================================================================================
 // The panels are in resource/ui/slotmenus_base.res, and cfg/jh/binds/slotmenus.cfg runs these.
-// Each event only passes on to one inside HudPlayerStatus: see hudanimations_pipetimer.txt for why
+// Each event only passes on to one inside SlotMenus: see hudanimations_pipetimer.txt for why
 
 // Opening also takes over the slot keys (jh_slm_opened). It's done from here because testhudanim needs sv_cheats 1: without it,
 // the menu can't show, so the keys have to stay as they are.
@@ -14,7 +14,7 @@ event SlotMenu_Keys
 // Saveloc
 event SavelocMenu_Open
 {
-    RunEventChild    HudPlayerStatus     SavelocMenu_Show    0.0
+    RunEventChild    SlotMenus           SavelocMenu_Show    0.0
     RunEventChild    MainMenuOverride    SlotMenu_Keys    0.0001
 }
 
@@ -25,7 +25,7 @@ event SavelocMenu_Show
 
 event SavelocMenu_Close
 {
-    RunEventChild    HudPlayerStatus    SavelocMenu_Hide    0.0
+    RunEventChild    SlotMenus    SavelocMenu_Hide    0.0
 }
 
 event SavelocMenu_Hide
@@ -36,7 +36,7 @@ event SavelocMenu_Hide
 // A key was pressed: its text lights up and fades
 event SavelocMenu_Press_1
 {
-    RunEventChild    HudPlayerStatus    SavelocMenu_Pulse_1    0.0
+    RunEventChild    SlotMenus    SavelocMenu_Pulse_1    0.0
 }
 
 event SavelocMenu_Pulse_1
@@ -47,7 +47,7 @@ event SavelocMenu_Pulse_1
 
 event SavelocMenu_Press_2
 {
-    RunEventChild    HudPlayerStatus    SavelocMenu_Pulse_2    0.0
+    RunEventChild    SlotMenus    SavelocMenu_Pulse_2    0.0
 }
 
 event SavelocMenu_Pulse_2
@@ -58,7 +58,7 @@ event SavelocMenu_Pulse_2
 
 event SavelocMenu_Press_3
 {
-    RunEventChild    HudPlayerStatus    SavelocMenu_Pulse_3    0.0
+    RunEventChild    SlotMenus    SavelocMenu_Pulse_3    0.0
 }
 
 event SavelocMenu_Pulse_3
@@ -69,7 +69,7 @@ event SavelocMenu_Pulse_3
 
 event SavelocMenu_Press_4
 {
-    RunEventChild    HudPlayerStatus    SavelocMenu_Pulse_4    0.0
+    RunEventChild    SlotMenus    SavelocMenu_Pulse_4    0.0
 }
 
 event SavelocMenu_Pulse_4
@@ -80,7 +80,7 @@ event SavelocMenu_Pulse_4
 
 event SavelocMenu_Press_5
 {
-    RunEventChild    HudPlayerStatus    SavelocMenu_Pulse_5    0.0
+    RunEventChild    SlotMenus    SavelocMenu_Pulse_5    0.0
 }
 
 event SavelocMenu_Pulse_5
@@ -91,7 +91,7 @@ event SavelocMenu_Pulse_5
 
 event SavelocMenu_Press_6
 {
-    RunEventChild    HudPlayerStatus    SavelocMenu_Pulse_6    0.0
+    RunEventChild    SlotMenus    SavelocMenu_Pulse_6    0.0
 }
 
 event SavelocMenu_Pulse_6
@@ -103,7 +103,7 @@ event SavelocMenu_Pulse_6
 // Visuals
 event VisualsMenu_Open
 {
-    RunEventChild    HudPlayerStatus     VisualsMenu_Show    0.0
+    RunEventChild    SlotMenus           VisualsMenu_Show    0.0
     RunEventChild    MainMenuOverride    SlotMenu_Keys    0.0001
 }
 
@@ -114,7 +114,7 @@ event VisualsMenu_Show
 
 event VisualsMenu_Close
 {
-    RunEventChild    HudPlayerStatus    VisualsMenu_Hide    0.0
+    RunEventChild    SlotMenus    VisualsMenu_Hide    0.0
 }
 
 event VisualsMenu_Hide
@@ -125,7 +125,7 @@ event VisualsMenu_Hide
 // A key was pressed: its text lights up and fades
 event VisualsMenu_Press_1
 {
-    RunEventChild    HudPlayerStatus    VisualsMenu_Pulse_1    0.0
+    RunEventChild    SlotMenus    VisualsMenu_Pulse_1    0.0
 }
 
 event VisualsMenu_Pulse_1
@@ -136,7 +136,7 @@ event VisualsMenu_Pulse_1
 
 event VisualsMenu_Press_2
 {
-    RunEventChild    HudPlayerStatus    VisualsMenu_Pulse_2    0.0
+    RunEventChild    SlotMenus    VisualsMenu_Pulse_2    0.0
 }
 
 event VisualsMenu_Pulse_2
@@ -147,7 +147,7 @@ event VisualsMenu_Pulse_2
 
 event VisualsMenu_Press_3
 {
-    RunEventChild    HudPlayerStatus    VisualsMenu_Pulse_3    0.0
+    RunEventChild    SlotMenus    VisualsMenu_Pulse_3    0.0
 }
 
 event VisualsMenu_Pulse_3
@@ -158,7 +158,7 @@ event VisualsMenu_Pulse_3
 
 event VisualsMenu_Press_4
 {
-    RunEventChild    HudPlayerStatus    VisualsMenu_Pulse_4    0.0
+    RunEventChild    SlotMenus    VisualsMenu_Pulse_4    0.0
 }
 
 event VisualsMenu_Pulse_4
@@ -169,7 +169,7 @@ event VisualsMenu_Pulse_4
 
 event VisualsMenu_Press_5
 {
-    RunEventChild    HudPlayerStatus    VisualsMenu_Pulse_5    0.0
+    RunEventChild    SlotMenus    VisualsMenu_Pulse_5    0.0
 }
 
 event VisualsMenu_Pulse_5
@@ -180,7 +180,7 @@ event VisualsMenu_Pulse_5
 
 event VisualsMenu_Press_6
 {
-    RunEventChild    HudPlayerStatus    VisualsMenu_Pulse_6    0.0
+    RunEventChild    SlotMenus    VisualsMenu_Pulse_6    0.0
 }
 
 event VisualsMenu_Pulse_6
@@ -191,7 +191,7 @@ event VisualsMenu_Pulse_6
 
 event VisualsMenu_Press_7
 {
-    RunEventChild    HudPlayerStatus    VisualsMenu_Pulse_7    0.0
+    RunEventChild    SlotMenus    VisualsMenu_Pulse_7    0.0
 }
 
 event VisualsMenu_Pulse_7
@@ -202,7 +202,7 @@ event VisualsMenu_Pulse_7
 
 event VisualsMenu_Press_2_1
 {
-    RunEventChild    HudPlayerStatus    VisualsMenu_Pulse_2_1    0.0
+    RunEventChild    SlotMenus    VisualsMenu_Pulse_2_1    0.0
 }
 
 event VisualsMenu_Pulse_2_1
@@ -213,7 +213,7 @@ event VisualsMenu_Pulse_2_1
 
 event VisualsMenu_Press_2_2
 {
-    RunEventChild    HudPlayerStatus    VisualsMenu_Pulse_2_2    0.0
+    RunEventChild    SlotMenus    VisualsMenu_Pulse_2_2    0.0
 }
 
 event VisualsMenu_Pulse_2_2
@@ -224,7 +224,7 @@ event VisualsMenu_Pulse_2_2
 
 event VisualsMenu_Press_2_3
 {
-    RunEventChild    HudPlayerStatus    VisualsMenu_Pulse_2_3    0.0
+    RunEventChild    SlotMenus    VisualsMenu_Pulse_2_3    0.0
 }
 
 event VisualsMenu_Pulse_2_3
@@ -235,7 +235,7 @@ event VisualsMenu_Pulse_2_3
 
 event VisualsMenu_Press_2_4
 {
-    RunEventChild    HudPlayerStatus    VisualsMenu_Pulse_2_4    0.0
+    RunEventChild    SlotMenus    VisualsMenu_Pulse_2_4    0.0
 }
 
 event VisualsMenu_Pulse_2_4
@@ -246,7 +246,7 @@ event VisualsMenu_Pulse_2_4
 
 event VisualsMenu_Press_2_5
 {
-    RunEventChild    HudPlayerStatus    VisualsMenu_Pulse_2_5    0.0
+    RunEventChild    SlotMenus    VisualsMenu_Pulse_2_5    0.0
 }
 
 event VisualsMenu_Pulse_2_5
@@ -257,7 +257,7 @@ event VisualsMenu_Pulse_2_5
 
 event VisualsMenu_Press_2_6
 {
-    RunEventChild    HudPlayerStatus    VisualsMenu_Pulse_2_6    0.0
+    RunEventChild    SlotMenus    VisualsMenu_Pulse_2_6    0.0
 }
 
 event VisualsMenu_Pulse_2_6
@@ -268,7 +268,7 @@ event VisualsMenu_Pulse_2_6
 
 event VisualsMenu_Press_2_7
 {
-    RunEventChild    HudPlayerStatus    VisualsMenu_Pulse_2_7    0.0
+    RunEventChild    SlotMenus    VisualsMenu_Pulse_2_7    0.0
 }
 
 event VisualsMenu_Pulse_2_7
@@ -280,7 +280,7 @@ event VisualsMenu_Pulse_2_7
 // Its pages
 event VisualsMenu_Page_1
 {
-    RunEventChild    HudPlayerStatus    VisualsMenu_PageShow_1    0.0
+    RunEventChild    SlotMenus    VisualsMenu_PageShow_1    0.0
 }
 
 event VisualsMenu_PageShow_1
@@ -291,7 +291,7 @@ event VisualsMenu_PageShow_1
 
 event VisualsMenu_Page_2
 {
-    RunEventChild    HudPlayerStatus    VisualsMenu_PageShow_2    0.0
+    RunEventChild    SlotMenus    VisualsMenu_PageShow_2    0.0
 }
 
 event VisualsMenu_PageShow_2
@@ -303,7 +303,7 @@ event VisualsMenu_PageShow_2
 // Spray
 event SprayMenu_Open
 {
-    RunEventChild    HudPlayerStatus     SprayMenu_Show    0.0
+    RunEventChild    SlotMenus           SprayMenu_Show    0.0
     RunEventChild    MainMenuOverride    SlotMenu_Keys    0.0001
 }
 
@@ -314,7 +314,7 @@ event SprayMenu_Show
 
 event SprayMenu_Close
 {
-    RunEventChild    HudPlayerStatus    SprayMenu_Hide    0.0
+    RunEventChild    SlotMenus    SprayMenu_Hide    0.0
 }
 
 event SprayMenu_Hide
@@ -325,7 +325,7 @@ event SprayMenu_Hide
 // A key was pressed: its text lights up and fades
 event SprayMenu_Press_1
 {
-    RunEventChild    HudPlayerStatus    SprayMenu_Pulse_1    0.0
+    RunEventChild    SlotMenus    SprayMenu_Pulse_1    0.0
 }
 
 event SprayMenu_Pulse_1
@@ -336,7 +336,7 @@ event SprayMenu_Pulse_1
 
 event SprayMenu_Press_2
 {
-    RunEventChild    HudPlayerStatus    SprayMenu_Pulse_2    0.0
+    RunEventChild    SlotMenus    SprayMenu_Pulse_2    0.0
 }
 
 event SprayMenu_Pulse_2
@@ -347,7 +347,7 @@ event SprayMenu_Pulse_2
 
 event SprayMenu_Press_3
 {
-    RunEventChild    HudPlayerStatus    SprayMenu_Pulse_3    0.0
+    RunEventChild    SlotMenus    SprayMenu_Pulse_3    0.0
 }
 
 event SprayMenu_Pulse_3
@@ -358,7 +358,7 @@ event SprayMenu_Pulse_3
 
 event SprayMenu_Press_4
 {
-    RunEventChild    HudPlayerStatus    SprayMenu_Pulse_4    0.0
+    RunEventChild    SlotMenus    SprayMenu_Pulse_4    0.0
 }
 
 event SprayMenu_Pulse_4
@@ -369,7 +369,7 @@ event SprayMenu_Pulse_4
 
 event SprayMenu_Press_5
 {
-    RunEventChild    HudPlayerStatus    SprayMenu_Pulse_5    0.0
+    RunEventChild    SlotMenus    SprayMenu_Pulse_5    0.0
 }
 
 event SprayMenu_Pulse_5
@@ -380,7 +380,7 @@ event SprayMenu_Pulse_5
 
 event SprayMenu_Press_6
 {
-    RunEventChild    HudPlayerStatus    SprayMenu_Pulse_6    0.0
+    RunEventChild    SlotMenus    SprayMenu_Pulse_6    0.0
 }
 
 event SprayMenu_Pulse_6
@@ -391,7 +391,7 @@ event SprayMenu_Pulse_6
 
 event SprayMenu_Press_7
 {
-    RunEventChild    HudPlayerStatus    SprayMenu_Pulse_7    0.0
+    RunEventChild    SlotMenus    SprayMenu_Pulse_7    0.0
 }
 
 event SprayMenu_Pulse_7
@@ -402,7 +402,7 @@ event SprayMenu_Pulse_7
 
 event SprayMenu_Press_8
 {
-    RunEventChild    HudPlayerStatus    SprayMenu_Pulse_8    0.0
+    RunEventChild    SlotMenus    SprayMenu_Pulse_8    0.0
 }
 
 event SprayMenu_Pulse_8
@@ -414,7 +414,7 @@ event SprayMenu_Pulse_8
 // Timer
 event TimerMenu_Open
 {
-    RunEventChild    HudPlayerStatus     TimerMenu_Show    0.0
+    RunEventChild    SlotMenus           TimerMenu_Show    0.0
     RunEventChild    MainMenuOverride    SlotMenu_Keys    0.0001
 }
 
@@ -425,7 +425,7 @@ event TimerMenu_Show
 
 event TimerMenu_Close
 {
-    RunEventChild    HudPlayerStatus    TimerMenu_Hide    0.0
+    RunEventChild    SlotMenus    TimerMenu_Hide    0.0
 }
 
 event TimerMenu_Hide
@@ -436,7 +436,7 @@ event TimerMenu_Hide
 // A key was pressed: its text lights up and fades
 event TimerMenu_Press_1
 {
-    RunEventChild    HudPlayerStatus    TimerMenu_Pulse_1    0.0
+    RunEventChild    SlotMenus    TimerMenu_Pulse_1    0.0
 }
 
 event TimerMenu_Pulse_1
@@ -447,7 +447,7 @@ event TimerMenu_Pulse_1
 
 event TimerMenu_Press_2
 {
-    RunEventChild    HudPlayerStatus    TimerMenu_Pulse_2    0.0
+    RunEventChild    SlotMenus    TimerMenu_Pulse_2    0.0
 }
 
 event TimerMenu_Pulse_2
@@ -458,7 +458,7 @@ event TimerMenu_Pulse_2
 
 event TimerMenu_Press_3
 {
-    RunEventChild    HudPlayerStatus    TimerMenu_Pulse_3    0.0
+    RunEventChild    SlotMenus    TimerMenu_Pulse_3    0.0
 }
 
 event TimerMenu_Pulse_3
@@ -469,7 +469,7 @@ event TimerMenu_Pulse_3
 
 event TimerMenu_Press_4
 {
-    RunEventChild    HudPlayerStatus    TimerMenu_Pulse_4    0.0
+    RunEventChild    SlotMenus    TimerMenu_Pulse_4    0.0
 }
 
 event TimerMenu_Pulse_4
@@ -480,7 +480,7 @@ event TimerMenu_Pulse_4
 
 event TimerMenu_Press_5
 {
-    RunEventChild    HudPlayerStatus    TimerMenu_Pulse_5    0.0
+    RunEventChild    SlotMenus    TimerMenu_Pulse_5    0.0
 }
 
 event TimerMenu_Pulse_5
@@ -491,7 +491,7 @@ event TimerMenu_Pulse_5
 
 event TimerMenu_Press_6
 {
-    RunEventChild    HudPlayerStatus    TimerMenu_Pulse_6    0.0
+    RunEventChild    SlotMenus    TimerMenu_Pulse_6    0.0
 }
 
 event TimerMenu_Pulse_6
@@ -503,7 +503,7 @@ event TimerMenu_Pulse_6
 // Speedo Position
 event SpeedoPosMenu_Open
 {
-    RunEventChild    HudPlayerStatus     SpeedoPosMenu_Show    0.0
+    RunEventChild    SlotMenus           SpeedoPosMenu_Show    0.0
     RunEventChild    MainMenuOverride    SlotMenu_Keys    0.0001
 }
 
@@ -514,7 +514,7 @@ event SpeedoPosMenu_Show
 
 event SpeedoPosMenu_Close
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_Hide    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_Hide    0.0
 }
 
 event SpeedoPosMenu_Hide
@@ -525,7 +525,7 @@ event SpeedoPosMenu_Hide
 // A key was pressed: its text lights up and fades
 event SpeedoPosMenu_Press_1
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_Pulse_1    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_Pulse_1    0.0
 }
 
 event SpeedoPosMenu_Pulse_1
@@ -536,7 +536,7 @@ event SpeedoPosMenu_Pulse_1
 
 event SpeedoPosMenu_Press_2
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_Pulse_2    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_Pulse_2    0.0
 }
 
 event SpeedoPosMenu_Pulse_2
@@ -547,7 +547,7 @@ event SpeedoPosMenu_Pulse_2
 
 event SpeedoPosMenu_Press_3
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_Pulse_3    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_Pulse_3    0.0
 }
 
 event SpeedoPosMenu_Pulse_3
@@ -559,7 +559,7 @@ event SpeedoPosMenu_Pulse_3
 // Saveloc's selected slots
 event SavelocMenu_Save_0
 {
-    RunEventChild    HudPlayerStatus    SavelocMenu_SaveShow_0    0.0
+    RunEventChild    SlotMenus    SavelocMenu_SaveShow_0    0.0
 }
 
 event SavelocMenu_SaveShow_0
@@ -579,7 +579,7 @@ event SavelocMenu_SaveShow_0
 
 event SavelocMenu_Save_1
 {
-    RunEventChild    HudPlayerStatus    SavelocMenu_SaveShow_1    0.0
+    RunEventChild    SlotMenus    SavelocMenu_SaveShow_1    0.0
 }
 
 event SavelocMenu_SaveShow_1
@@ -599,7 +599,7 @@ event SavelocMenu_SaveShow_1
 
 event SavelocMenu_Save_2
 {
-    RunEventChild    HudPlayerStatus    SavelocMenu_SaveShow_2    0.0
+    RunEventChild    SlotMenus    SavelocMenu_SaveShow_2    0.0
 }
 
 event SavelocMenu_SaveShow_2
@@ -619,7 +619,7 @@ event SavelocMenu_SaveShow_2
 
 event SavelocMenu_Save_3
 {
-    RunEventChild    HudPlayerStatus    SavelocMenu_SaveShow_3    0.0
+    RunEventChild    SlotMenus    SavelocMenu_SaveShow_3    0.0
 }
 
 event SavelocMenu_SaveShow_3
@@ -639,7 +639,7 @@ event SavelocMenu_SaveShow_3
 
 event SavelocMenu_Save_4
 {
-    RunEventChild    HudPlayerStatus    SavelocMenu_SaveShow_4    0.0
+    RunEventChild    SlotMenus    SavelocMenu_SaveShow_4    0.0
 }
 
 event SavelocMenu_SaveShow_4
@@ -659,7 +659,7 @@ event SavelocMenu_SaveShow_4
 
 event SavelocMenu_Save_5
 {
-    RunEventChild    HudPlayerStatus    SavelocMenu_SaveShow_5    0.0
+    RunEventChild    SlotMenus    SavelocMenu_SaveShow_5    0.0
 }
 
 event SavelocMenu_SaveShow_5
@@ -679,7 +679,7 @@ event SavelocMenu_SaveShow_5
 
 event SavelocMenu_Save_6
 {
-    RunEventChild    HudPlayerStatus    SavelocMenu_SaveShow_6    0.0
+    RunEventChild    SlotMenus    SavelocMenu_SaveShow_6    0.0
 }
 
 event SavelocMenu_SaveShow_6
@@ -699,7 +699,7 @@ event SavelocMenu_SaveShow_6
 
 event SavelocMenu_Save_7
 {
-    RunEventChild    HudPlayerStatus    SavelocMenu_SaveShow_7    0.0
+    RunEventChild    SlotMenus    SavelocMenu_SaveShow_7    0.0
 }
 
 event SavelocMenu_SaveShow_7
@@ -719,7 +719,7 @@ event SavelocMenu_SaveShow_7
 
 event SavelocMenu_Save_8
 {
-    RunEventChild    HudPlayerStatus    SavelocMenu_SaveShow_8    0.0
+    RunEventChild    SlotMenus    SavelocMenu_SaveShow_8    0.0
 }
 
 event SavelocMenu_SaveShow_8
@@ -739,7 +739,7 @@ event SavelocMenu_SaveShow_8
 
 event SavelocMenu_Save_9
 {
-    RunEventChild    HudPlayerStatus    SavelocMenu_SaveShow_9    0.0
+    RunEventChild    SlotMenus    SavelocMenu_SaveShow_9    0.0
 }
 
 event SavelocMenu_SaveShow_9
@@ -759,7 +759,7 @@ event SavelocMenu_SaveShow_9
 
 event SavelocMenu_Save_10
 {
-    RunEventChild    HudPlayerStatus    SavelocMenu_SaveShow_10    0.0
+    RunEventChild    SlotMenus    SavelocMenu_SaveShow_10    0.0
 }
 
 event SavelocMenu_SaveShow_10
@@ -779,7 +779,7 @@ event SavelocMenu_SaveShow_10
 
 event SavelocMenu_Tele_0
 {
-    RunEventChild    HudPlayerStatus    SavelocMenu_TeleShow_0    0.0
+    RunEventChild    SlotMenus    SavelocMenu_TeleShow_0    0.0
 }
 
 event SavelocMenu_TeleShow_0
@@ -799,7 +799,7 @@ event SavelocMenu_TeleShow_0
 
 event SavelocMenu_Tele_1
 {
-    RunEventChild    HudPlayerStatus    SavelocMenu_TeleShow_1    0.0
+    RunEventChild    SlotMenus    SavelocMenu_TeleShow_1    0.0
 }
 
 event SavelocMenu_TeleShow_1
@@ -819,7 +819,7 @@ event SavelocMenu_TeleShow_1
 
 event SavelocMenu_Tele_2
 {
-    RunEventChild    HudPlayerStatus    SavelocMenu_TeleShow_2    0.0
+    RunEventChild    SlotMenus    SavelocMenu_TeleShow_2    0.0
 }
 
 event SavelocMenu_TeleShow_2
@@ -839,7 +839,7 @@ event SavelocMenu_TeleShow_2
 
 event SavelocMenu_Tele_3
 {
-    RunEventChild    HudPlayerStatus    SavelocMenu_TeleShow_3    0.0
+    RunEventChild    SlotMenus    SavelocMenu_TeleShow_3    0.0
 }
 
 event SavelocMenu_TeleShow_3
@@ -859,7 +859,7 @@ event SavelocMenu_TeleShow_3
 
 event SavelocMenu_Tele_4
 {
-    RunEventChild    HudPlayerStatus    SavelocMenu_TeleShow_4    0.0
+    RunEventChild    SlotMenus    SavelocMenu_TeleShow_4    0.0
 }
 
 event SavelocMenu_TeleShow_4
@@ -879,7 +879,7 @@ event SavelocMenu_TeleShow_4
 
 event SavelocMenu_Tele_5
 {
-    RunEventChild    HudPlayerStatus    SavelocMenu_TeleShow_5    0.0
+    RunEventChild    SlotMenus    SavelocMenu_TeleShow_5    0.0
 }
 
 event SavelocMenu_TeleShow_5
@@ -899,7 +899,7 @@ event SavelocMenu_TeleShow_5
 
 event SavelocMenu_Tele_6
 {
-    RunEventChild    HudPlayerStatus    SavelocMenu_TeleShow_6    0.0
+    RunEventChild    SlotMenus    SavelocMenu_TeleShow_6    0.0
 }
 
 event SavelocMenu_TeleShow_6
@@ -919,7 +919,7 @@ event SavelocMenu_TeleShow_6
 
 event SavelocMenu_Tele_7
 {
-    RunEventChild    HudPlayerStatus    SavelocMenu_TeleShow_7    0.0
+    RunEventChild    SlotMenus    SavelocMenu_TeleShow_7    0.0
 }
 
 event SavelocMenu_TeleShow_7
@@ -939,7 +939,7 @@ event SavelocMenu_TeleShow_7
 
 event SavelocMenu_Tele_8
 {
-    RunEventChild    HudPlayerStatus    SavelocMenu_TeleShow_8    0.0
+    RunEventChild    SlotMenus    SavelocMenu_TeleShow_8    0.0
 }
 
 event SavelocMenu_TeleShow_8
@@ -959,7 +959,7 @@ event SavelocMenu_TeleShow_8
 
 event SavelocMenu_Tele_9
 {
-    RunEventChild    HudPlayerStatus    SavelocMenu_TeleShow_9    0.0
+    RunEventChild    SlotMenus    SavelocMenu_TeleShow_9    0.0
 }
 
 event SavelocMenu_TeleShow_9
@@ -979,7 +979,7 @@ event SavelocMenu_TeleShow_9
 
 event SavelocMenu_Tele_10
 {
-    RunEventChild    HudPlayerStatus    SavelocMenu_TeleShow_10    0.0
+    RunEventChild    SlotMenus    SavelocMenu_TeleShow_10    0.0
 }
 
 event SavelocMenu_TeleShow_10
@@ -1000,7 +1000,7 @@ event SavelocMenu_TeleShow_10
 // Visuals' Map text and Water particles
 event VisualsMenu_MapText_On
 {
-    RunEventChild    HudPlayerStatus    VisualsMenu_MapTextShow_On    0.0
+    RunEventChild    SlotMenus    VisualsMenu_MapTextShow_On    0.0
 }
 
 event VisualsMenu_MapTextShow_On
@@ -1011,7 +1011,7 @@ event VisualsMenu_MapTextShow_On
 
 event VisualsMenu_MapText_Off
 {
-    RunEventChild    HudPlayerStatus    VisualsMenu_MapTextShow_Off    0.0
+    RunEventChild    SlotMenus    VisualsMenu_MapTextShow_Off    0.0
 }
 
 event VisualsMenu_MapTextShow_Off
@@ -1022,7 +1022,7 @@ event VisualsMenu_MapTextShow_Off
 
 event VisualsMenu_Particles_On
 {
-    RunEventChild    HudPlayerStatus    VisualsMenu_ParticlesShow_On    0.0
+    RunEventChild    SlotMenus    VisualsMenu_ParticlesShow_On    0.0
 }
 
 event VisualsMenu_ParticlesShow_On
@@ -1033,7 +1033,7 @@ event VisualsMenu_ParticlesShow_On
 
 event VisualsMenu_Particles_Off
 {
-    RunEventChild    HudPlayerStatus    VisualsMenu_ParticlesShow_Off    0.0
+    RunEventChild    SlotMenus    VisualsMenu_ParticlesShow_Off    0.0
 }
 
 event VisualsMenu_ParticlesShow_Off
@@ -1045,7 +1045,7 @@ event VisualsMenu_ParticlesShow_Off
 // Spray's Fullbright and Wallhack
 event SprayMenu_Mode_None
 {
-    RunEventChild    HudPlayerStatus    SprayMenu_ModeShow_None    0.0
+    RunEventChild    SlotMenus    SprayMenu_ModeShow_None    0.0
 }
 
 event SprayMenu_ModeShow_None
@@ -1058,7 +1058,7 @@ event SprayMenu_ModeShow_None
 
 event SprayMenu_Mode_FB
 {
-    RunEventChild    HudPlayerStatus    SprayMenu_ModeShow_FB    0.0
+    RunEventChild    SlotMenus    SprayMenu_ModeShow_FB    0.0
 }
 
 event SprayMenu_ModeShow_FB
@@ -1071,7 +1071,7 @@ event SprayMenu_ModeShow_FB
 
 event SprayMenu_Mode_WH
 {
-    RunEventChild    HudPlayerStatus    SprayMenu_ModeShow_WH    0.0
+    RunEventChild    SlotMenus    SprayMenu_ModeShow_WH    0.0
 }
 
 event SprayMenu_ModeShow_WH
@@ -1085,7 +1085,7 @@ event SprayMenu_ModeShow_WH
 // Speedo Position's values. Each event picks one label of a part, or none. A digit hides the word and the other way around
 event SpeedoPosMenu_Y_WordDefault
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_WordDefault    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_YShow_WordDefault    0.0
 }
 
 event SpeedoPosMenu_YShow_WordDefault
@@ -1117,7 +1117,7 @@ event SpeedoPosMenu_YShow_WordDefault
 
 event SpeedoPosMenu_Y_I0
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_I0    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_YShow_I0    0.0
 }
 
 event SpeedoPosMenu_YShow_I0
@@ -1129,7 +1129,7 @@ event SpeedoPosMenu_YShow_I0
 
 event SpeedoPosMenu_Y_I1
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_I1    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_YShow_I1    0.0
 }
 
 event SpeedoPosMenu_YShow_I1
@@ -1141,7 +1141,7 @@ event SpeedoPosMenu_YShow_I1
 
 event SpeedoPosMenu_Y_T0
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_T0    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_YShow_T0    0.0
 }
 
 event SpeedoPosMenu_YShow_T0
@@ -1161,7 +1161,7 @@ event SpeedoPosMenu_YShow_T0
 
 event SpeedoPosMenu_Y_T1
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_T1    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_YShow_T1    0.0
 }
 
 event SpeedoPosMenu_YShow_T1
@@ -1181,7 +1181,7 @@ event SpeedoPosMenu_YShow_T1
 
 event SpeedoPosMenu_Y_T2
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_T2    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_YShow_T2    0.0
 }
 
 event SpeedoPosMenu_YShow_T2
@@ -1201,7 +1201,7 @@ event SpeedoPosMenu_YShow_T2
 
 event SpeedoPosMenu_Y_T3
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_T3    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_YShow_T3    0.0
 }
 
 event SpeedoPosMenu_YShow_T3
@@ -1221,7 +1221,7 @@ event SpeedoPosMenu_YShow_T3
 
 event SpeedoPosMenu_Y_T4
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_T4    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_YShow_T4    0.0
 }
 
 event SpeedoPosMenu_YShow_T4
@@ -1241,7 +1241,7 @@ event SpeedoPosMenu_YShow_T4
 
 event SpeedoPosMenu_Y_T5
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_T5    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_YShow_T5    0.0
 }
 
 event SpeedoPosMenu_YShow_T5
@@ -1261,7 +1261,7 @@ event SpeedoPosMenu_YShow_T5
 
 event SpeedoPosMenu_Y_T6
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_T6    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_YShow_T6    0.0
 }
 
 event SpeedoPosMenu_YShow_T6
@@ -1281,7 +1281,7 @@ event SpeedoPosMenu_YShow_T6
 
 event SpeedoPosMenu_Y_T7
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_T7    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_YShow_T7    0.0
 }
 
 event SpeedoPosMenu_YShow_T7
@@ -1301,7 +1301,7 @@ event SpeedoPosMenu_YShow_T7
 
 event SpeedoPosMenu_Y_T8
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_T8    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_YShow_T8    0.0
 }
 
 event SpeedoPosMenu_YShow_T8
@@ -1321,7 +1321,7 @@ event SpeedoPosMenu_YShow_T8
 
 event SpeedoPosMenu_Y_T9
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_T9    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_YShow_T9    0.0
 }
 
 event SpeedoPosMenu_YShow_T9
@@ -1341,7 +1341,7 @@ event SpeedoPosMenu_YShow_T9
 
 event SpeedoPosMenu_Y_H0
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_H0    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_YShow_H0    0.0
 }
 
 event SpeedoPosMenu_YShow_H0
@@ -1361,7 +1361,7 @@ event SpeedoPosMenu_YShow_H0
 
 event SpeedoPosMenu_Y_H1
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_H1    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_YShow_H1    0.0
 }
 
 event SpeedoPosMenu_YShow_H1
@@ -1381,7 +1381,7 @@ event SpeedoPosMenu_YShow_H1
 
 event SpeedoPosMenu_Y_H2
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_H2    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_YShow_H2    0.0
 }
 
 event SpeedoPosMenu_YShow_H2
@@ -1401,7 +1401,7 @@ event SpeedoPosMenu_YShow_H2
 
 event SpeedoPosMenu_Y_H3
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_H3    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_YShow_H3    0.0
 }
 
 event SpeedoPosMenu_YShow_H3
@@ -1421,7 +1421,7 @@ event SpeedoPosMenu_YShow_H3
 
 event SpeedoPosMenu_Y_H4
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_H4    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_YShow_H4    0.0
 }
 
 event SpeedoPosMenu_YShow_H4
@@ -1441,7 +1441,7 @@ event SpeedoPosMenu_YShow_H4
 
 event SpeedoPosMenu_Y_H5
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_H5    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_YShow_H5    0.0
 }
 
 event SpeedoPosMenu_YShow_H5
@@ -1461,7 +1461,7 @@ event SpeedoPosMenu_YShow_H5
 
 event SpeedoPosMenu_Y_H6
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_H6    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_YShow_H6    0.0
 }
 
 event SpeedoPosMenu_YShow_H6
@@ -1481,7 +1481,7 @@ event SpeedoPosMenu_YShow_H6
 
 event SpeedoPosMenu_Y_H7
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_H7    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_YShow_H7    0.0
 }
 
 event SpeedoPosMenu_YShow_H7
@@ -1501,7 +1501,7 @@ event SpeedoPosMenu_YShow_H7
 
 event SpeedoPosMenu_Y_H8
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_H8    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_YShow_H8    0.0
 }
 
 event SpeedoPosMenu_YShow_H8
@@ -1521,7 +1521,7 @@ event SpeedoPosMenu_YShow_H8
 
 event SpeedoPosMenu_Y_H9
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_YShow_H9    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_YShow_H9    0.0
 }
 
 event SpeedoPosMenu_YShow_H9
@@ -1541,7 +1541,7 @@ event SpeedoPosMenu_YShow_H9
 
 event SpeedoPosMenu_X_WordDefault
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_WordDefault    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_XShow_WordDefault    0.0
 }
 
 event SpeedoPosMenu_XShow_WordDefault
@@ -1574,7 +1574,7 @@ event SpeedoPosMenu_XShow_WordDefault
 
 event SpeedoPosMenu_X_WordCenter
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_WordCenter    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_XShow_WordCenter    0.0
 }
 
 event SpeedoPosMenu_XShow_WordCenter
@@ -1607,7 +1607,7 @@ event SpeedoPosMenu_XShow_WordCenter
 
 event SpeedoPosMenu_X_I0
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_I0    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_XShow_I0    0.0
 }
 
 event SpeedoPosMenu_XShow_I0
@@ -1620,7 +1620,7 @@ event SpeedoPosMenu_XShow_I0
 
 event SpeedoPosMenu_X_I1
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_I1    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_XShow_I1    0.0
 }
 
 event SpeedoPosMenu_XShow_I1
@@ -1633,7 +1633,7 @@ event SpeedoPosMenu_XShow_I1
 
 event SpeedoPosMenu_X_T0
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_T0    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_XShow_T0    0.0
 }
 
 event SpeedoPosMenu_XShow_T0
@@ -1654,7 +1654,7 @@ event SpeedoPosMenu_XShow_T0
 
 event SpeedoPosMenu_X_T1
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_T1    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_XShow_T1    0.0
 }
 
 event SpeedoPosMenu_XShow_T1
@@ -1675,7 +1675,7 @@ event SpeedoPosMenu_XShow_T1
 
 event SpeedoPosMenu_X_T2
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_T2    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_XShow_T2    0.0
 }
 
 event SpeedoPosMenu_XShow_T2
@@ -1696,7 +1696,7 @@ event SpeedoPosMenu_XShow_T2
 
 event SpeedoPosMenu_X_T3
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_T3    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_XShow_T3    0.0
 }
 
 event SpeedoPosMenu_XShow_T3
@@ -1717,7 +1717,7 @@ event SpeedoPosMenu_XShow_T3
 
 event SpeedoPosMenu_X_T4
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_T4    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_XShow_T4    0.0
 }
 
 event SpeedoPosMenu_XShow_T4
@@ -1738,7 +1738,7 @@ event SpeedoPosMenu_XShow_T4
 
 event SpeedoPosMenu_X_T5
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_T5    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_XShow_T5    0.0
 }
 
 event SpeedoPosMenu_XShow_T5
@@ -1759,7 +1759,7 @@ event SpeedoPosMenu_XShow_T5
 
 event SpeedoPosMenu_X_T6
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_T6    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_XShow_T6    0.0
 }
 
 event SpeedoPosMenu_XShow_T6
@@ -1780,7 +1780,7 @@ event SpeedoPosMenu_XShow_T6
 
 event SpeedoPosMenu_X_T7
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_T7    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_XShow_T7    0.0
 }
 
 event SpeedoPosMenu_XShow_T7
@@ -1801,7 +1801,7 @@ event SpeedoPosMenu_XShow_T7
 
 event SpeedoPosMenu_X_T8
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_T8    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_XShow_T8    0.0
 }
 
 event SpeedoPosMenu_XShow_T8
@@ -1822,7 +1822,7 @@ event SpeedoPosMenu_XShow_T8
 
 event SpeedoPosMenu_X_T9
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_T9    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_XShow_T9    0.0
 }
 
 event SpeedoPosMenu_XShow_T9
@@ -1843,7 +1843,7 @@ event SpeedoPosMenu_XShow_T9
 
 event SpeedoPosMenu_X_H0
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_H0    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_XShow_H0    0.0
 }
 
 event SpeedoPosMenu_XShow_H0
@@ -1864,7 +1864,7 @@ event SpeedoPosMenu_XShow_H0
 
 event SpeedoPosMenu_X_H1
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_H1    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_XShow_H1    0.0
 }
 
 event SpeedoPosMenu_XShow_H1
@@ -1885,7 +1885,7 @@ event SpeedoPosMenu_XShow_H1
 
 event SpeedoPosMenu_X_H2
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_H2    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_XShow_H2    0.0
 }
 
 event SpeedoPosMenu_XShow_H2
@@ -1906,7 +1906,7 @@ event SpeedoPosMenu_XShow_H2
 
 event SpeedoPosMenu_X_H3
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_H3    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_XShow_H3    0.0
 }
 
 event SpeedoPosMenu_XShow_H3
@@ -1927,7 +1927,7 @@ event SpeedoPosMenu_XShow_H3
 
 event SpeedoPosMenu_X_H4
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_H4    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_XShow_H4    0.0
 }
 
 event SpeedoPosMenu_XShow_H4
@@ -1948,7 +1948,7 @@ event SpeedoPosMenu_XShow_H4
 
 event SpeedoPosMenu_X_H5
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_H5    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_XShow_H5    0.0
 }
 
 event SpeedoPosMenu_XShow_H5
@@ -1969,7 +1969,7 @@ event SpeedoPosMenu_XShow_H5
 
 event SpeedoPosMenu_X_H6
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_H6    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_XShow_H6    0.0
 }
 
 event SpeedoPosMenu_XShow_H6
@@ -1990,7 +1990,7 @@ event SpeedoPosMenu_XShow_H6
 
 event SpeedoPosMenu_X_H7
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_H7    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_XShow_H7    0.0
 }
 
 event SpeedoPosMenu_XShow_H7
@@ -2011,7 +2011,7 @@ event SpeedoPosMenu_XShow_H7
 
 event SpeedoPosMenu_X_H8
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_H8    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_XShow_H8    0.0
 }
 
 event SpeedoPosMenu_XShow_H8
@@ -2032,7 +2032,7 @@ event SpeedoPosMenu_XShow_H8
 
 event SpeedoPosMenu_X_H9
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_XShow_H9    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_XShow_H9    0.0
 }
 
 event SpeedoPosMenu_XShow_H9
@@ -2053,7 +2053,7 @@ event SpeedoPosMenu_XShow_H9
 
 event SpeedoPosMenu_Step_Size1
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_StepShow_Size1    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_StepShow_Size1    0.0
 }
 
 event SpeedoPosMenu_StepShow_Size1
@@ -2064,7 +2064,7 @@ event SpeedoPosMenu_StepShow_Size1
 
 event SpeedoPosMenu_Step_Size10
 {
-    RunEventChild    HudPlayerStatus    SpeedoPosMenu_StepShow_Size10    0.0
+    RunEventChild    SlotMenus    SpeedoPosMenu_StepShow_Size10    0.0
 }
 
 event SpeedoPosMenu_StepShow_Size10

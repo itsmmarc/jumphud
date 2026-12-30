@@ -1,4 +1,5 @@
 // Move HUD Inward (jh_ultrawide_on): what scripts/layouts/hudlayout_main.res puts at the sides where it is on a 16:9 screen, 427 units from the middle.
+// Also the slot key menus (resource/ui/slotmenus.res).
 // The Tempus side panel's side can be picked, so it's in left.res and right.res.
 "ultrawide.res"
 {
@@ -33,6 +34,29 @@
     "HudVoiceStatus"
     {
         "xpos"          "c282"
+    }
+    "SlotMenus"
+    {
+        "SavelocMenu"
+        {
+            "xpos"          "c-422"
+        }
+        "VisualsMenu"
+        {
+            "xpos"          "c-422"
+        }
+        "SprayMenu"
+        {
+            "xpos"          "c-422"
+        }
+        "TimerMenu"
+        {
+            "xpos"          "c-422"
+        }
+        "SpeedoPosMenu"
+        {
+            "xpos"          "c-422"
+        }
     }
     "QueueHUDStatus"
     {
