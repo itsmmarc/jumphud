@@ -130,4 +130,6 @@ For input display, pipe timer, and mirror world, you must rebind your keys with 
 
 [cuekie's HUD screenspace shaders](https://github.com/cueki/hud-screenspace-shaders)
 
+[fishcrit's HUD input display](https://github.com/fishcrit/tf2-hud-inputdisplay)
+
 [200's Seamless Hexagon Force Field textures](https://tf2maps.net/downloads/seamless-hexagon-force-field-textures.2947/)

@@ -23,7 +23,7 @@ For binds and config files, see the [config guide](CONFIG_GUIDE.md).
 
 ## Jump Mode and Casual Mode
 
-Click the JumpHUD logo at the top of the menu to switch to Casual Mode. Click the TF2 logo to switch back to Jump Mode. Switching to Casual Mode turns off the HUD speedos and input display. The hotbar then only has the HUD speedo buttons, so you can turn them back on.
+Click the JumpHUD logo at the top of the menu to switch to Casual Mode. Click the TF2 logo to switch back to Jump Mode. Switching to Casual Mode turns off the HUD speedos. The hotbar then only has the HUD speedo buttons, so you can turn them back on, and the input display button.
 
 Each mode has its own config files. See the [config guide](CONFIG_GUIDE.md).
 
@@ -35,11 +35,11 @@ Most options change as soon as you click them. When you're done, click **Apply C
 
 The menu uses these markers:
 
-| Marker                      | Meaning                                                                                   |
-| --------------------------- | ----------------------------------------------------------------------------------------- |
-| **Jump only** tag           | Only affects Jump Mode                                                                    |
-| **Casual only** tag         | Only affects Casual Mode                                                                  |
-| Restart arrow               | Restart the game to fully apply the option. "Restart game to apply all changes" shows above Apply Changes after you change one |
+| Marker              | Meaning                                                                                                                        |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| **Jump only** tag   | Only affects Jump Mode                                                                                                         |
+| **Casual only** tag | Only affects Casual Mode                                                                                                       |
+| Restart arrow       | Restart the game to fully apply the option. "Restart game to apply all changes" shows above Apply Changes after you change one |
 
 In this guide, **Restart**, **Jump** and **Casual** stand for these markers.
 
@@ -63,11 +63,11 @@ Each speedo's color can be:
 
 ## Fonts
 
-| Option    | Choices                       | Default                 |
-| --------- | ----------------------------- | ----------------------- |
-| Main Font | See the list below (**Restart**) | IBM Plex Sans Condensed |
-| Mono Font | See the list below (**Restart**) | IBM Plex Mono           |
-| Shadow    | Disabled, Offset, Blur (**Restart**) | Blur              |
+| Option    | Choices                              | Default                 |
+| --------- | ------------------------------------ | ----------------------- |
+| Main Font | See the list below (**Restart**)     | IBM Plex Sans Condensed |
+| Mono Font | See the list below (**Restart**)     | IBM Plex Mono           |
+| Shadow    | Disabled, Offset, Blur (**Restart**) | Blur                    |
 
 **Main Font** is used for the speedos, health, ammo, player names and most of the HUD. **Mono Font** is used for the console, Tempus panels, the scoreboard, `cl_showpos` and `net_graph`. **Shadow** changes the shadows under HUD text and speedo digits.
 
@@ -81,14 +81,14 @@ On Linux, install the fonts in `resource/scheme/fonts/` first.
 
 ## General
 
-| Option                     | Choices                                      | Default |
-| -------------------------- | -------------------------------------------- | ------- |
-| Chat > Position            | Top, Bottom                                  | Top     |
-| Team Status > Style        | Large, Small                                 | Large   |
-| Closed Captions            | On, off (TF2 setting)                        |         |
-| Show Player Model          | On, off (TF2 setting)                        |         |
-| Display > Resolution       | 2160p, 1440p, 1200p, 1080p, 1024p, 900p, 768p, 720p, 664p, 600p (**Restart**) | 1080p |
-| Display > Move HUD Inward  | On, off                                      | Off     |
+| Option                    | Choices                                                                       | Default |
+| ------------------------- | ----------------------------------------------------------------------------- | ------- |
+| Chat > Position           | Top, Bottom                                                                   | Top     |
+| Team Status > Style       | Large, Small                                                                  | Large   |
+| Closed Captions           | On, off (TF2 setting)                                                         |         |
+| Show Player Model         | On, off (TF2 setting)                                                         |         |
+| Display > Resolution      | 2160p, 1440p, 1200p, 1080p, 1024p, 900p, 768p, 720p, 664p, 600p (**Restart**) | 1080p   |
+| Display > Move HUD Inward | On, off                                                                       | Off     |
 
 Team Status only shows in Casual Mode by default.
 
@@ -100,59 +100,60 @@ Team Status only shows in Casual Mode by default.
 
 **Jump.**
 
-| Option                              | Choices                                                         | Default      |
-| ----------------------------------- | --------------------------------------------------------------- | ------------ |
-| Ammo > Ammo Style                   | Clip Only, Clip & Reserve                                       | Clip Only    |
-| Damage Indicator > Color            | Default, Rainbow, Disabled, standard colors                     | Default      |
-| Input Display > Size                | Small, Medium, Large                                            | Medium       |
-| Input Display > Position            | Top left, top right, bottom left, bottom right                  | Bottom right |
-| Input Display > Color               | Standard colors                                                 | White        |
-| Tempus Panels > Position            | Top left, top right, middle left, middle right, bottom left, bottom right | Middle right |
-| Tempus Panels > Background          | On, off (**Restart**)                                           | Off          |
-| Hold Reset > Hold Time              | 0.2 to 1.0 seconds, in steps of 0.1                             | 0.6          |
-| Hotbar > Use Large Saveloc Hotbar   | On, off                                                         | Off          |
+| Option                            | Choices                                                                   | Default      |
+| --------------------------------- | ------------------------------------------------------------------------- | ------------ |
+| Ammo > Ammo Style                 | Clip Only, Clip & Reserve                                                 | Clip Only    |
+| Damage Indicator > Color          | Default, Rainbow, Disabled, standard colors                               | Default      |
+| Input Display > Size              | Small, Medium, Large                                                      | Medium       |
+| Input Display > Position          | Top left, top right, bottom left, bottom right                            | Bottom right |
+| Input Display > Color             | Standard colors                                                           | White        |
+| Tempus Panels > Position          | Top left, top right, middle left, middle right, bottom left, bottom right | Middle right |
+| Tempus Panels > Background        | On, off (**Restart**)                                                     | Off          |
+| Hold Reset > Hold Time            | 0.2 to 1.0 seconds, in steps of 0.1                                       | 0.6          |
+| Hotbar > Use Large Saveloc Hotbar | On, off                                                                   | Off          |
 
 To show or hide the ammo, input display and health value, use the hotbar on the [pause menu](#pause-menu). Ammo Style is kept while the ammo is hidden.
 
 **Hold Time** is how long to hold the `+jh_holdreset` bind before it restarts you. Letting go earlier cancels it.
 
-The input display only works with the HUD's binds (see [Binds](#binds)). The Tempus speedo's options are in [Tempus Speedo](#tempus-speedo).
+The input display only works with the HUD's binds (see [Binds](#binds)). It uses`r_cheapwaterstart` and `r_cheapwaterend`, so water may look different on some maps. The Tempus speedo's options are in [Tempus Speedo](#tempus-speedo).
 
 ## Jump Soldier
 
 **Jump.**
 
-| Option                              | Choices                                                         | Default      |
-| ----------------------------------- | --------------------------------------------------------------- | ------------ |
-| Rocket Firing Speed Timer > Show Rocket Firing Speed Timer | On, off                                                         | On           |
-| Rocket Firing Speed Timer > Style   | Horizontal, Vertical                                            | Horizontal   |
-| Rocket Firing Speed Timer > Main Color | Standard colors                                                 | Blue         |
-| Rocket Firing Speed Timer > Flash Color | Standard colors                                                 | Green        |
-| Rocket Firing Speed Timer > Outline Color | Standard colors                                                 | White        |
+| Option                                                     | Choices              | Default    |
+| ---------------------------------------------------------- | -------------------- | ---------- |
+| Rocket Firing Speed Timer > Show Rocket Firing Speed Timer | On, off              | On         |
+| Rocket Firing Speed Timer > Style                          | Horizontal, Vertical | Horizontal |
+| Rocket Firing Speed Timer > Main Color                     | Standard colors      | Blue       |
+| Rocket Firing Speed Timer > Flash Color                    | Standard colors      | Green      |
+| Rocket Firing Speed Timer > Outline Color                  | Standard colors      | White      |
 
 The rocket firing speed timer only works with the HUD's binds (see [Binds](#binds)).
 
 ## Jump Demoman
 
-**Jump.** Markers and Show 0 Stickies also apply in Casual Mode.
+**Jump.** Markers, Show 0 Stickies and 0 Stickies Color also apply in Casual Mode.
 
-| Option                              | Choices                                                         | Default      |
-| ----------------------------------- | --------------------------------------------------------------- | ------------ |
-| Sticky Charge Bar > Show Charge Bar | On, off                                                         | On           |
-| Sticky Charge Bar > Markers         | On, off                                                         | Off          |
-| Sticky Count > Show Sticky Count    | On, off                                                         | On           |
-| Sticky Count > Show 0 Stickies      | On, off                                                         | Off          |
-| Sticky Count > Sticky Arming Color  | Standard colors                                                 | Grey         |
-| Sticky Arm Timer > Show Sticky Arm Timer | On, off                                                         | On           |
-| Sticky Arm Timer > Style            | Horizontal, Vertical                                            | Horizontal   |
-| Sticky Arm Timer > Main Color       | Standard colors                                                 | Blue         |
-| Sticky Arm Timer > Flash Color      | Standard colors                                                 | Green        |
-| Sticky Arm Timer > Outline Color    | Standard colors                                                 | White        |
-| Pipe Timer > Show Pipe Timer        | On, off                                                         | On           |
-| Pipe Timer > Type                   | Crosshair Bar, Charge Bar, Separate Bar                         | Crosshair Bar |
-| Pipe Timer > Main Color             | Standard colors                                                 | Blue         |
-| Pipe Timer > Flash Color            | Standard colors                                                 | Green        |
-| Pipe Timer > Outline Color          | Standard colors (only with the Crosshair Bar type)              | White        |
+| Option                                   | Choices                                            | Default       |
+| ---------------------------------------- | -------------------------------------------------- | ------------- |
+| Sticky Charge Bar > Show Charge Bar      | On, off                                            | On            |
+| Sticky Charge Bar > Markers              | On, off                                            | Off           |
+| Sticky Count > Show Sticky Count         | On, off                                            | On            |
+| Sticky Count > Show 0 Stickies           | On, off                                            | Off           |
+| Sticky Count > 0 Stickies Color          | Standard colors                                    | White         |
+| Sticky Count > Sticky Arming Color       | Standard colors                                    | Grey          |
+| Sticky Arm Timer > Show Sticky Arm Timer | On, off                                            | On            |
+| Sticky Arm Timer > Style                 | Horizontal, Vertical                               | Horizontal    |
+| Sticky Arm Timer > Main Color            | Standard colors                                    | Blue          |
+| Sticky Arm Timer > Flash Color           | Standard colors                                    | Green         |
+| Sticky Arm Timer > Outline Color         | Standard colors                                    | White         |
+| Pipe Timer > Show Pipe Timer             | On, off                                            | On            |
+| Pipe Timer > Type                        | Crosshair Bar, Charge Bar, Separate Bar            | Crosshair Bar |
+| Pipe Timer > Main Color                  | Standard colors                                    | Blue          |
+| Pipe Timer > Flash Color                 | Standard colors                                    | Green         |
+| Pipe Timer > Outline Color               | Standard colors (only with the Crosshair Bar type) | White         |
 
 The pipe timer's types are Crosshair Bar (just below the sticky arm timer, in the same style), Charge Bar (in the sticky charge bar's spot) and Separate Bar (its own bar below the crosshair).
 
@@ -164,25 +165,25 @@ The sticky arm timer uses the arm time of the stock Stickybomb Launcher and the 
 
 **Casual.**
 
-| Option                         | Choices                 | Default |
-| ------------------------------ | ----------------------- | ------- |
-| Scoreboard > Style             | Simple, Detailed        | Simple  |
-| Scoreboard > Allow Mouse Input | On, off (TF2 setting)   |         |
-| Scoreboard > Show Ping As Text | On, off (TF2 setting)   |         |
+| Option                         | Choices               | Default |
+| ------------------------------ | --------------------- | ------- |
+| Scoreboard > Style             | Simple, Detailed      | Simple  |
+| Scoreboard > Allow Mouse Input | On, off (TF2 setting) |         |
+| Scoreboard > Show Ping As Text | On, off (TF2 setting) |         |
 
 ### Damage Numbers
 
 The numbers TF2 shows when you deal damage or heal someone.
 
-| Option               | Choices                                   | Default |
-| -------------------- | ----------------------------------------- | ------- |
-| Show Damage Numbers  | On, off (TF2 setting)                     |         |
-| Show Healing Numbers | On, off (TF2 setting)                     |         |
-| Combine Hits         | On, off (TF2 setting). Adds hits in quick succession into one number |  |
-| Size                 | 12 to 36, in steps of 4 (**Restart**)     | 20      |
-| Edge                 | None, Outline, Shadow (**Restart**)       | Shadow  |
-| Damage Color         | Default, standard colors (TF2 setting)    |         |
-| Healing Color        | Default, standard colors                  | Default |
+| Option               | Choices                                                              | Default |
+| -------------------- | -------------------------------------------------------------------- | ------- |
+| Show Damage Numbers  | On, off (TF2 setting)                                                |         |
+| Show Healing Numbers | On, off (TF2 setting)                                                |         |
+| Combine Hits         | On, off (TF2 setting). Adds hits in quick succession into one number |         |
+| Size                 | 12 to 36, in steps of 4 (**Restart**)                                | 20      |
+| Edge                 | None, Outline, Shadow (**Restart**)                                  | Shadow  |
+| Damage Color         | Default, standard colors (TF2 setting)                               |         |
+| Healing Color        | Default, standard colors                                             | Default |
 
 Size and Edge apply to healing numbers too. These options also apply in Jump Mode.
 
@@ -196,45 +197,46 @@ Each speedo section has a **Reset** button that puts that section back to JumpHU
 
 ## Soldier Speedos
 
-| Option             | Choices                                                                     | Default                         |
-| ------------------ | --------------------------------------------------------------------------- | ------------------------------- |
-| Speedos > Slot 1-4 | None, Horizontal Speedo, Vertical Speedo, Absolute Speedo, Heighto          | None, Horizontal, Heighto, None |
-| Style > Size       | Small, Medium, Large                                                        | Medium                          |
-| Style > Rounding   | On, off                                                                     | On                              |
-| Style > Shadows    | On, off                                                                     | On                              |
-| Style > Heighto Units | Height, Velocity                                                         | Height                          |
-| Colors             | Horizontal, Vertical, Absolute and Heighto: Dynamic, Rainbow or Static                | Dynamic               |
-| Dynamic Colors     | Main, Close and Good colors: standard colors                                | White, light blue, bright green |
-| Heighto Dynamic Colors | Main, Re-Double, Re-Triple and Max Velocity colors: standard colors                | White, light blue, bright green, gold |
+| Option                        | Choices                                                                | Default                               |
+| ----------------------------- | ---------------------------------------------------------------------- | ------------------------------------- |
+| Speedos > Slot 1-4            | None, Horizontal Speedo, Vertical Speedo, Absolute Speedo, Heighto     | None, Horizontal, Heighto, None       |
+| Style > Size                  | Small, Medium, Large                                                   | Medium                                |
+| Style > Rounding              | On, off                                                                | On                                    |
+| Style > Shadows               | On, off                                                                | On                                    |
+| Style > Heighto Units         | Height, Velocity                                                       | Height                                |
+| Style > Update Heighto on Hit | On (height of the last rocket), off (total height climbed)             | On                                    |
+| Colors                        | Horizontal, Vertical, Absolute and Heighto: Dynamic, Rainbow or Static | Dynamic                               |
+| Dynamic Colors                | Main, Close and Good colors: standard colors                           | White, light blue, bright green       |
+| Heighto Dynamic Colors        | Main, Re-Double, Re-Triple and Max Velocity colors: standard colors    | White, light blue, bright green, gold |
 
 The default dynamic colors (apart from white) aren't standard colors. To get them back, use the section's **Reset**, which also resets the rest of the section.
 
 ## Demoman Speedos
 
-| Option                       | Choices                                                              | Default                         |
-| ---------------------------- | -------------------------------------------------------------------- | ------------------------------- |
-| Speedos > Slot 1-3           | None, Horizontal Speedo, Vertical Speedo, Absolute Speedo            | Horizontal, Vertical, None      |
-| Style > Size                 | Small, Medium, Large                                                 | Medium                          |
-| Style > Rounding             | On, off                                                              | On                              |
-| Style > Shadows              | On, off                                                              | On                              |
-| Colors > Precise Horizontal Speedo | On (860-890 u/s sweetspot), off (850-900 u/s)                  | Off                             |
-| Colors                       | Horizontal, Vertical and Absolute: Dynamic, Rainbow or Static                | Dynamic                 |
-| Dynamic Colors               | Main, Close and Good colors: standard colors                         | White, light blue, bright green |
+| Option                             | Choices                                                       | Default                         |
+| ---------------------------------- | ------------------------------------------------------------- | ------------------------------- |
+| Speedos > Slot 1-3                 | None, Horizontal Speedo, Vertical Speedo, Absolute Speedo     | Horizontal, Vertical, None      |
+| Style > Size                       | Small, Medium, Large                                          | Medium                          |
+| Style > Rounding                   | On, off                                                       | On                              |
+| Style > Shadows                    | On, off                                                       | On                              |
+| Colors > Precise Horizontal Speedo | On (860-890 u/s sweetspot), off (850-900 u/s)                 | Off                             |
+| Colors                             | Horizontal, Vertical and Absolute: Dynamic, Rainbow or Static | Dynamic                         |
+| Dynamic Colors                     | Main, Close and Good colors: standard colors                  | White, light blue, bright green |
 
 ## Speedo Bars
 
 These speedos are designed to help with demoman airpogo.
 
-| Option                     | Choices                                                     | Default                        |
-| -------------------------- | ----------------------------------------------------------- | ------------------------------ |
-| Speedos > Horizontal Speedo | On, off                                                    | On                             |
-| Speedos > Vertical Speedo  | On, off                                                     | On                             |
-| Style > Compact            | On, off. Turns the vertical bar sideways, under the horizontal one | Off                     |
-| Style > Transparent        | On, off                                                     | Off                            |
-| Style > Markers            | On, off                                                     | On                             |
-| Style > Borders            | Disabled, Minimal, Outlined                                 | Minimal                        |
-| Colors                     | Horizontal and Vertical: Dynamic, Rainbow or Static                | Dynamic                 |
-| Dynamic Colors             | Main, Close and Good colors: standard colors                | Grey, light blue, bright green |
+| Option                      | Choices                                                            | Default                        |
+| --------------------------- | ------------------------------------------------------------------ | ------------------------------ |
+| Speedos > Horizontal Speedo | On, off                                                            | On                             |
+| Speedos > Vertical Speedo   | On, off                                                            | On                             |
+| Style > Compact             | On, off. Turns the vertical bar sideways, under the horizontal one | Off                            |
+| Style > Transparent         | On, off                                                            | Off                            |
+| Style > Markers             | On, off                                                            | On                             |
+| Style > Borders             | Disabled, Minimal, Outlined                                        | Minimal                        |
+| Colors                      | Horizontal and Vertical: Dynamic, Rainbow or Static                | Dynamic                        |
+| Dynamic Colors              | Main, Close and Good colors: standard colors                       | Grey, light blue, bright green |
 
 The bars' **Precise Horizontal Speedo** option doesn't do anything yet.
 
@@ -250,17 +252,17 @@ The markers show:
 
 These change the Tempus plugin's own speedo, which you turn on with the Tempus speedo keys on the [hotbar](#hotbar).
 
-| Option                              | Choices                                                         | Default      |
-| ----------------------------------- | --------------------------------------------------------------- | ------------ |
-| Position                            | Move Speedo opens the in-game Speedo Position menu              | Not set      |
-| Color                               | Default, Rainbow, standard colors                               | Default      |
-| Additive Color                      | On, off (**Restart**)                                           | On           |
-| Auto enable speedos on spawn        | On, off                                                         | Off          |
-| Speedos                             | H, V and A, each on or off (only shown with auto enable on)     | H            |
-| Background > Show Background        | On, off                                                       | Off          |
-| Background > Height                 | 1 Speedo, 2 Speedos, 3 Speedos                                  | 1 Speedo     |
-| Background > Rounded Corners        | On, off                                                         | On           |
-| Background > Opacity                | 20% to 100%, in five steps                                      | 78%          |
+| Option                       | Choices                                                     | Default  |
+| ---------------------------- | ----------------------------------------------------------- | -------- |
+| Position                     | Move Speedo opens the in-game Speedo Position menu          | Not set  |
+| Color                        | Default, Rainbow, standard colors                           | Default  |
+| Additive Color               | On, off (**Restart**)                                       | On       |
+| Auto enable speedos on spawn | On, off                                                     | Off      |
+| Speedos                      | H, V and A, each on or off (only shown with auto enable on) | H        |
+| Background > Show Background | On, off                                                     | Off      |
+| Background > Height          | 1 Speedo, 2 Speedos, 3 Speedos                              | 1 Speedo |
+| Background > Rounded Corners | On, off                                                     | On       |
+| Background > Opacity         | 20% to 100%, in five steps                                  | 78%      |
 
 **Move Speedo** closes HUD Settings and the pause menu, and opens the [Speedo Position menu](CONFIG_GUIDE.md#in-game-menu-binds), where your movement keys move the speedo. You must be on a Tempus server, and your movement and slot keys must use JumpHUD's [binds](#binds). The background is hidden in Casual Mode.
 
@@ -301,16 +303,16 @@ Heighto uses these height ranges:
 
 Edit the files in `jumphud/materials/speedo/colors/ranges/`, then click **Apply Changes**:
 
-| File                       | Controls                                                       |
-| -------------------------- | -------------------------------------------------------------- |
-| `hspeedo_sol.vmt`          | Soldier horizontal, also used for absolute by default          |
-| `vspeedo_sol.vmt`          | Soldier vertical (no ranges by default)                        |
-| `aspeedo_sol.vmt`          | Soldier absolute (uses `hspeedo_sol.vmt` by default)           |
-| `hspeedo_demo_base.vmt`    | Demo horizontal with **Precise Horizontal Speedo** off         |
-| `hspeedo_demo_precise.vmt` | Demo horizontal with **Precise Horizontal Speedo** on          |
-| `vspeedo_demo.vmt`         | Demo vertical                                                  |
-| `aspeedo_demo.vmt`         | Demo absolute (no ranges by default)                           |
-| `heighto_ranges.vmt`       | Heighto                                                        |
+| File                       | Controls                                               |
+| -------------------------- | ------------------------------------------------------ |
+| `hspeedo_sol.vmt`          | Soldier horizontal, also used for absolute by default  |
+| `vspeedo_sol.vmt`          | Soldier vertical (no ranges by default)                |
+| `aspeedo_sol.vmt`          | Soldier absolute (uses `hspeedo_sol.vmt` by default)   |
+| `hspeedo_demo_base.vmt`    | Demo horizontal with **Precise Horizontal Speedo** off |
+| `hspeedo_demo_precise.vmt` | Demo horizontal with **Precise Horizontal Speedo** on  |
+| `vspeedo_demo.vmt`         | Demo vertical                                          |
+| `aspeedo_demo.vmt`         | Demo absolute (no ranges by default)                   |
+| `heighto_ranges.vmt`       | Heighto                                                |
 
 In the speedo files, `$closeMin`/`$closeMax` set the range below the sweetspot, `$goodMin`/`$goodMax` set the sweetspot, and `$closeMinB`/`$closeMaxB` set the range above it. Heighto has its own `Min` and `Max` values for each color. Only change the numbers under `RANGES`.
 
@@ -320,19 +322,19 @@ Don't edit `hspeedo_demo.vmt`, `none.vmt` or `conditionals.vmt` to change a rang
 
 ## HUD Crosshair
 
-| Option                    | Choices                                 | Default  |
-| ------------------------- | --------------------------------------- | -------- |
-| Show Crosshair            | On, off                                 | Off      |
-| Style                     | 88 styles                               |          |
-| Size                      | Even sizes from 4 to 32                 | 18       |
-| Edge                      | None, Outline, Shadow (**Restart**)     | None     |
-| Color                     | Standard colors                         | White    |
-| Crosshair Flash > Show Flash | On, off. Flashes the crosshair when you hit someone | Off |
-| Crosshair Flash > Color   | Standard colors                         | Red      |
-| Hitmarker > Show Hitmarker | On, off                                | Off      |
-| Hitmarker > Style         | The same 88 styles as the crosshair     |          |
-| Hitmarker > Size          | Even sizes from 4 to 32                 | 18       |
-| Hitmarker > Color         | Standard colors                         | White    |
+| Option                       | Choices                                             | Default |
+| ---------------------------- | --------------------------------------------------- | ------- |
+| Show Crosshair               | On, off                                             | Off     |
+| Style                        | 88 styles                                           |         |
+| Size                         | Even sizes from 4 to 32                             | 18      |
+| Edge                         | None, Outline, Shadow (**Restart**)                 | None    |
+| Color                        | Standard colors                                     | White   |
+| Crosshair Flash > Show Flash | On, off. Flashes the crosshair when you hit someone | Off     |
+| Crosshair Flash > Color      | Standard colors                                     | Red     |
+| Hitmarker > Show Hitmarker   | On, off                                             | Off     |
+| Hitmarker > Style            | The same 88 styles as the crosshair                 |         |
+| Hitmarker > Size             | Even sizes from 4 to 32                             | 18      |
+| Hitmarker > Color            | Standard colors                                     | White   |
 
 The flash and the hitmarker can be on at the same time.
 
@@ -340,12 +342,12 @@ The flash and the hitmarker can be on at the same time.
 
 The game's own crosshair. These are normal TF2 settings and work separately from the HUD crosshair. If you see two crosshairs, turn one of them off.
 
-| Option             | Choices         |
-| ------------------ | --------------- |
-| Show Crosshair     | On, off         |
-| Style              | Default, 1-7    |
-| Size               | Slider, 10-50   |
-| Color              | Red, green and blue sliders, 0-255 |
+| Option         | Choices                            |
+| -------------- | ---------------------------------- |
+| Show Crosshair | On, off                            |
+| Style          | Default, 1-7                       |
+| Size           | Slider, 10-50                      |
+| Color          | Red, green and blue sliders, 0-255 |
 
 The menu can't show which TF2 crosshair style you're using, and the preview always shows the default one.
 
@@ -363,11 +365,11 @@ You can only use one shader at a time. Some are very dark, so try using them wit
 
 **Jump.**
 
-| Option   | Choices              | Default |
-| -------- | -------------------- | ------- |
+| Option   | Choices               | Default |
+| -------- | --------------------- | ------- |
 | Luxels   | Default, Glass, Clear | Default |
-| Triggers | Default, Hex         | Hex     |
-| Tools    | Default, Tile        | Default |
+| Triggers | Default, Hex          | Hex     |
+| Tools    | Default, Tile         | Default |
 
 **Tools** changes both toolsblack and toolswhite. Use the hotbar on the pause menu to show triggers and luxels.
 
@@ -375,35 +377,35 @@ Custom trigger and tools textures don't work on maps that include their own vers
 
 ## Projectiles
 
-| Option                       | Choices                           | Default |
-| ---------------------------- | --------------------------------- | ------- |
-| Rockets > Rocket Fire Color  | Default, Rainbow, standard colors | Default |
-| Rockets > Smoke Trail        | On, off                           | On      |
-| Stickies > Stickybomb Color  | Default, Rainbow, standard colors | Default |
+| Option                        | Choices                           | Default |
+| ----------------------------- | --------------------------------- | ------- |
+| Rockets > Rocket Fire Color   | Default, Rainbow, standard colors | Default |
+| Rockets > Smoke Trail         | On, off                           | On      |
+| Stickies > Stickybomb Color   | Default, Rainbow, standard colors | Default |
 | Stickies > Sticky Trail Color | Default, Rainbow, standard colors | Default |
 
 ## Visibility
 
-| Option                         | What it changes                         |
-| ------------------------------ | --------------------------------------- |
-| Water > Draw Water             | `mat_drawwater`                         |
-| Water > Draw Water Fog         | `fog_enable_water_fog`                  |
-| Water > Draw Water Particles   | Water particles                         |
-| Props > Draw Static Props      | `r_drawstaticprops`                     |
-| Props > Draw Detail Props      | `r_drawdetailprops`                     |
-| Props > Draw Overlay Fragments | `r_renderoverlayfragment`               |
+| Option                         | What it changes           |
+| ------------------------------ | ------------------------- |
+| Water > Draw Water             | `mat_drawwater`           |
+| Water > Draw Water Fog         | `fog_enable_water_fog`    |
+| Water > Draw Water Particles   | Water particles           |
+| Props > Draw Static Props      | `r_drawstaticprops`       |
+| Props > Draw Detail Props      | `r_drawdetailprops`       |
+| Props > Draw Overlay Fragments | `r_renderoverlayfragment` |
 
 All are on by default. Some of these cvars may be restricted by the server or need `sv_cheats 1`.
 
 ## Viewmodels
 
-| Option              | Choices               | Default |
-| ------------------- | --------------------- | ------- |
-| Style               | Opaque, Transparent   | Opaque  |
-| Show Viewmodels     | On, off (TF2 setting) |         |
-| Minimal Viewmodels  | On, off (TF2 setting) |         |
-| Flip Viewmodels     | On, off (TF2 setting). Only changes while spectating or not on a server |  |
-| FOV                 | Slider, 0-150 (TF2 setting) |   |
+| Option             | Choices                                                                 | Default |
+| ------------------ | ----------------------------------------------------------------------- | ------- |
+| Style              | Opaque, Transparent                                                     | Opaque  |
+| Show Viewmodels    | On, off (TF2 setting)                                                   |         |
+| Minimal Viewmodels | On, off (TF2 setting)                                                   |         |
+| Flip Viewmodels    | On, off (TF2 setting). Only changes while spectating or not on a server |         |
+| FOV                | Slider, 0-150 (TF2 setting)                                             |         |
 
 Transparent viewmodels also change some graphics settings, including bloom, HDR, color correction and motion blur. With this style on, use the HUD's **Draw viewmodel (toggle)** bind to hide viewmodels. Hiding them another way can darken the screen.
 
@@ -413,19 +415,19 @@ Transparent viewmodels also change some graphics settings, including bloom, HDR,
 
 ## Spraypaint
 
-| Option | Choices                             | Default |
-| ------ | ----------------------------------- | ------- |
-| Size   | Small, Medium, Large                | Medium  |
+| Option | Choices              | Default |
+| ------ | -------------------- | ------- |
+| Size   | Small, Medium, Large | Medium  |
 
 Each spraypaint color has its own bind: `+jh_spraypaint_rainbow`, or `+jh_spraypaint_<color>` with a standard color in lowercase, for example `bind t +jh_spraypaint_blue`. Add `FB` for a fullbright version (unlit, so it ignores the map's lighting) or `WH` for a wallhack version (also drawn through walls), for example `+jh_spraypaint_blueFB` or `+jh_spraypaint_rainbowWH`. The section lists them all. Click one to show it in the console, where you can copy it.
 
 ## Weapon Sprays
 
-| Option          | Choices                                 | Default            |
-| --------------- | --------------------------------------- | ------------------ |
-| Primary Spray   | Default, the sprays listed below        | Default            |
-| Secondary Spray | Default, the sprays listed below        | Default            |
-| Melee Spray     | Default, the sprays listed below        | Default            |
+| Option          | Choices                          | Default |
+| --------------- | -------------------------------- | ------- |
+| Primary Spray   | Default, the sprays listed below | Default |
+| Secondary Spray | Default, the sprays listed below | Default |
+| Melee Spray     | Default, the sprays listed below | Default |
 
 The sprays are Wood, WoodL, Concrete, DevBlu and DevRed, each with a fullbright (FB) and a wallhack (WH) version, plus WallhackLarge, Golly, GooseGang and GooseGangLg. The menu marks fullbright and wallhack sprays with a badge.
 
@@ -445,11 +447,11 @@ The menu has the usual buttons (Servers, create a server, Items, Settings, Adv. 
 
 The hotbar at the bottom of the screen appears while you're in a game in Jump Mode. Keys that stay lit are on. Hover over a key to see its name.
 
-| Group     | Keys                                                                                                   |
-| --------- | ------------------------------------------------------------------------------------------------------ |
-| Speedos   | Show Soldier, Demo or Bar Speedos, Disable HUD Speedos, toggle the Tempus horizontal (H), vertical (V) or absolute (A) speedo, Disable Tempus Speedos |
+| Group     | Keys                                                                                                                                                                                 |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Speedos   | Show Soldier, Demo or Bar Speedos, Disable HUD Speedos, toggle the Tempus horizontal (H), vertical (V) or absolute (A) speedo, Disable Tempus Speedos                                |
 | Utilities | Show Map Text Pop-Ups, Show Health Value, Show Ammo, Show Input Display, Toggle Tempus HUD, Enable Luxels, Enable Full Bright, Draw Clip Brushes, Toggle Show Triggers, Clear Sprays |
-| Saves     | Save Current Location, Teleport to Saved Location, and the save and teleport slots (0-10 each)        |
+| Saves     | Save Current Location, Teleport to Saved Location, and the save and teleport slots (0-10 each)                                                                                       |
 
 Notes:
 
@@ -479,13 +481,13 @@ See the [config guide](CONFIG_GUIDE.md) for commands and example configs. The fu
 
 The updater keeps your changes to these files. If you update by hand, back them up first. If you've used the updater, your `#user` folder is `tf/custom/#jumphud_config/cfg/#user/`.
 
-| File or folder                                              | What you can change                                                       |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `cfg/#user/tempus_speedo.cfg`                               | A Tempus speedo color or position that isn't in the menu                  |
-| `cfg/#user/thirdperson_camera.cfg`                          | Thirdperson camera. Remove `//` from the start of a line to use it.       |
-| `cfg/#user/jump.cfg`, `cfg/#user/casual.cfg`                | Settings and binds for each mode                                          |
-| `cfg/#user/jump/`, `cfg/#user/casual/`                      | Settings and binds for each class in each mode                            |
-| `materials/speedo/colors/ranges/`                           | [Dynamic color ranges](#changing-the-ranges)                              |
+| File or folder                               | What you can change                                                 |
+| -------------------------------------------- | ------------------------------------------------------------------- |
+| `cfg/#user/tempus_speedo.cfg`                | A Tempus speedo color or position that isn't in the menu            |
+| `cfg/#user/thirdperson_camera.cfg`           | Thirdperson camera. Remove `//` from the start of a line to use it. |
+| `cfg/#user/jump.cfg`, `cfg/#user/casual.cfg` | Settings and binds for each mode                                    |
+| `cfg/#user/jump/`, `cfg/#user/casual/`       | Settings and binds for each class in each mode                      |
+| `materials/speedo/colors/ranges/`            | [Dynamic color ranges](#changing-the-ranges)                        |
 
 The class configs need some extra setup, which is covered in the [config guide](CONFIG_GUIDE.md).
 
@@ -501,13 +503,13 @@ These apply when you use the Tempus speedo keys on the hotbar, when you switch t
 
 These options aren't in the menu. Replace `<color>` with a standard color in lowercase, such as `cyan`.
 
-| Command                                              | What it does                                                   |
-| ---------------------------------------------------- | -------------------------------------------------------------- |
-| `jh_toolsblack_default`, `jh_toolsblack_tile`        | Changes only toolsblack                                        |
-| `jh_toolswhite_default`, `jh_toolswhite_tile`        | Changes only toolswhite                                        |
-| `jh_speedorainbow`                                   | Turns rainbow on or off for every speedo at once               |
-| `jh_xhair_preset_itsame`                             | Applies a preset for the HUD crosshair                         |
-| `jh_hud_preset_itsame`                               | Resets the HUD, then applies a preset for the whole HUD        |
+| Command                                       | What it does                                            |
+| --------------------------------------------- | ------------------------------------------------------- |
+| `jh_toolsblack_default`, `jh_toolsblack_tile` | Changes only toolsblack                                 |
+| `jh_toolswhite_default`, `jh_toolswhite_tile` | Changes only toolswhite                                 |
+| `jh_speedorainbow`                            | Turns rainbow on or off for every speedo at once        |
+| `jh_xhair_preset_itsame`                      | Applies a preset for the HUD crosshair                  |
+| `jh_hud_preset_itsame`                        | Resets the HUD, then applies a preset for the whole HUD |
 
 After using one of these commands, click **Apply Changes** in HUD Settings. `jh_speedorainbow` reloads the speedos for you. Restart the game after using either preset, as they change options that need a restart. The menu doesn't know about changes made with these commands, so it keeps showing your earlier picks.
 

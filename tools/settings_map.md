@@ -19,6 +19,7 @@ Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte
 | ammoStyle | Clip Only, Clip & Reserve | `jh_ammo_{minimal\|full}` | `jh_ammo_style.txt`, `jh_ammo_style_health.txt` | Showing or hiding ammo is the hotbar's Ammo key (`jh_ammo_toggle`: `jh_ammo_visible.txt`, `jh_ammo_cm_disable.txt`, state `jh_ammo_state.txt`), a separate file so the style stays. |
 | stickyCount | toggle | `jh_pipes_{enable\|disable}` | `jh_pipes_disable.txt` | |
 | stickyCountZero | toggle | `jh_pipes_zero_{on\|off}` | `jh_pipes_zero.txt` | Off by default (empty). A 0 while no stickies are out, in Casual too (`resource/ui/custom/demopipes/demopipes_zero.res`). Hidden with stickyCount off (jump mode only, like the count). Not in the preview |
+| stickyZeroColor | colours | `jh_color_stickyzero_<color>` | `jh_color_stickyzero.txt` | The 0's color (`NoPipesLabel`), in Casual too. An empty file means White. Not in the preview |
 | stickyArmColor | colours | `jh_color_stickycount_<color>` | `jh_color_stickycount.txt` | The sticky count while a sticky arms, white otherwise. Logs an animation event (loaded by `hudanimations_manifest.txt`); an empty file means Grey (`hudanimations_stickytimer.txt`) |
 | stickyChargeBar | toggle | `jh_sticky_chargebar_{on\|off}` | `jh_stickycharge_bar.txt` | On by default (empty). Jump mode only: off moves the bar off the screen, with the markers pinned to it (`resource/ui/custom/stickycharge/stickycharge_off.res`), and `huddemomancharge_casual.res` puts it back |
 | chargeMarkers | toggle | `jh_sticky_markers_{on\|off}` | `jh_stickycharge_markers.txt` | |
@@ -102,6 +103,7 @@ The Spraypaint section's bind list (`SprayBinds`) and the Spray Binds section (`
 | {soldier,demoman}Rounding | toggle | `jh_speedo_{s\|d}_round_{always\|never}` | `jh_speedo_{s\|d}_rounding.txt` | |
 | {soldier,demoman}Shadows | toggle | `jh_speedo_{s\|d}_shadows_{on\|off}` | `jh_speedo_{s\|d}_shadows.txt` | |
 | heightoUnits | Height, Velocity | `jh_heighto_mode_{height\|velocity}` | `jh_heighto_mode.txt` | |
+| heightoReset | toggle | `jh_heighto_reset_{on\|off}` | `jh_heighto_reset.txt` | On (empty file): a rocket hit in the air restarts the height. Off sets `$h_perHit` 0 in `heighto/math.vmt`: the total since last standing, falls included |
 | {owner}{H,V,A}Mode + Color | Dynamic, Rainbow, Static colour | `jh_color_speedos_{s\|d}_{h\|v\|a}_{dynamic\|<color>}`, `jh_color_bspeedo_{h\|v}_*` | `jh_color_speedos_*.txt`, `jh_color_bspeedo_*.txt` | **NEW**: per-speedo Rainbow. Today's Rainbow is the global `jh_speedorainbow` (`jh_speedorainbow.txt`). |
 | soldierHeightoMode + Color | Dynamic, Rainbow, Static colour | `jh_color_heighto_{dynamic\|<color>}` | `jh_color_heighto.txt` | **NEW**: Rainbow |
 | {owner}{Main,Close,Good} | colours | `jh_speedo_{s\|d}_dynclr_{main\|cl\|good}_<color>`, `jh_bspeedo_dynclr_*` | `jh_*_dynclr_{main\|close\|good}.txt` | The colour files are in lower-case folders (`speedo/colors/colormain/` etc.): on Linux a capital letter in a folder of a logged `#base` path doesn't load. |

@@ -47,30 +47,29 @@
                 }
             }
         }
-        "Hotbar"	// only the HUD speedo keys, so 30 shorter
+        "Hotbar"	// only the HUD speedo keys and the input display key, so 30 shorter
         {
             "ypos"              "412"
-            "wide"              "133"
+            "wide"              "185"
             "tall"              "57"
             "Shade"
             {
-                "wide"              "133"
+                "wide"              "185"
                 "tall"              "57"
             }
             "Rim"
             {
-                "wide"              "133"
+                "wide"              "185"
                 "tall"              "57"
             }
             "Well"
             {
-                "wide"              "127"
+                "wide"              "179"
                 "tall"              "51"
             }
             "Divider1"
             {
-                "Visible"           "0"
-                "Wide"              "0"
+                "tall"              "45"
             }
             "Divider2"
             {
@@ -79,18 +78,81 @@
             }
             "UtilitiesHeading"
             {
-                "Visible"           "0"
-                "Wide"              "0"
+                "wide"              "37"
             }
             "SavesHeading"
             {
                 "Visible"           "0"
                 "Wide"              "0"
             }
-            "Utilities"
+            "Utilities"	// only the input display key, moved to the first column
             {
-                "Visible"           "0"
-                "Wide"              "0"
+                "wide"              "31"
+                "tall"              "31"
+                "GridRound"
+                {
+                    "wide"              "31"
+                    "tall"              "31"
+                }
+                "GridEdgeR"
+                {
+                    "xpos"              "30"
+                    "tall"              "31"
+                }
+                "GridEdgeB"
+                {
+                    "ypos"              "30"
+                    "wide"              "31"
+                }
+                "Inputs"
+                {
+                    "xpos"              "0"
+                }
+                "MapText"
+                {
+                    "Visible"           "0"
+                    "Wide"              "0"
+                }
+                "Health"
+                {
+                    "Visible"           "0"
+                    "Wide"              "0"
+                }
+                "Ammo"
+                {
+                    "Visible"           "0"
+                    "Wide"              "0"
+                }
+                "TempusHud"
+                {
+                    "Visible"           "0"
+                    "Wide"              "0"
+                }
+                "Luxels"
+                {
+                    "Visible"           "0"
+                    "Wide"              "0"
+                }
+                "Fullbright"
+                {
+                    "Visible"           "0"
+                    "Wide"              "0"
+                }
+                "Clips"
+                {
+                    "Visible"           "0"
+                    "Wide"              "0"
+                }
+                "Triggers"
+                {
+                    "Visible"           "0"
+                    "Wide"              "0"
+                }
+                "Sprays"
+                {
+                    "Visible"           "0"
+                    "Wide"              "0"
+                }
             }
             "Saves"
             {

@@ -1,0 +1,45 @@
+// Made by tools/build_skeys.py
+"UnlitGeneric"
+{
+    $basetexture "vgui/white"
+    $translucent 1 $vertexcolor 1 $vertexalpha 1 $ignorez 1 $no_fullbright 1
+    $alpha 0.0      // 1 while the key is held
+
+    $cheapwaterstartdistance 0.0
+    $cheapwaterenddistance 0.0
+    $fraction 0.0
+    $fractionmax 1.0
+    $signalmin 0.0005
+    $signal 0.0
+    $zero 0.0
+    $scale 1000.0
+    $half 0.5
+    $two 2.0
+    $held 0.0
+    $rest 0.0
+    $bit1 1.0
+    $lit 0.0
+
+    Proxies
+    {
+        // The signal from cfg/jh/binds/skeys.cfg is after the decimal point: the held keys plus 1, in thousandths
+        WaterLOD { dummy 0 }
+        Frac { srcVar1 $cheapwaterstartdistance resultVar $fraction }
+        // Some maps use numbers too big for Frac, so count those as no fraction
+        LessOrEqual { srcVar1 $fraction srcVar2 $fractionmax lessEqualVar $fraction greaterVar $zero resultVar $fraction }
+        // No fraction: the map set it, so keep the last signal
+        LessOrEqual { srcVar1 $fraction srcVar2 $signalmin lessEqualVar $signal greaterVar $fraction resultVar $signal }
+        // 0.002 -> 2 -> 1.5 -> 1: the half keeps float rounding from reaching the next number
+        Multiply { srcVar1 $signal srcVar2 $scale resultVar $held }
+        Subtract { srcVar1 $held srcVar2 $half resultVar $held }
+        Int { srcVar1 $held resultVar $held }
+        // This key's bit
+        Divide { srcVar1 $held srcVar2 $bit1 resultVar $lit }
+        Int { srcVar1 $lit resultVar $lit }
+        Divide { srcVar1 $lit srcVar2 $two resultVar $rest }
+        Int { srcVar1 $rest resultVar $rest }
+        Multiply { srcVar1 $rest srcVar2 $two resultVar $rest }
+        Subtract { srcVar1 $lit srcVar2 $rest resultVar $lit }
+        Equals { srcVar1 $lit resultVar $alpha }
+    }
+}

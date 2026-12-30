@@ -39,11 +39,27 @@
             {
                 "bgcolor_override"  "m0reForest"
             }
+            KeyPress_Duck_Edge
+            {
+                "bgcolor_override"  "m0reForest"
+            }
+            KeyPress_Duck_Corner
+            {
+                "bgcolor_override"  "m0reForest"
+            }
         }
         
         KeyPress_Jump_Container
         {
             KeyPress_Jump
+            {
+                "bgcolor_override"  "m0reForest"
+            }
+            KeyPress_Jump_Edge
+            {
+                "bgcolor_override"  "m0reForest"
+            }
+            KeyPress_Jump_Corner
             {
                 "bgcolor_override"  "m0reForest"
             }
@@ -55,11 +71,27 @@
             {
                 "bgcolor_override"  "m0reForest"
             }
+            KeyPress_Attack_Edge
+            {
+                "bgcolor_override"  "m0reForest"
+            }
+            KeyPress_Attack_Corner
+            {
+                "bgcolor_override"  "m0reForest"
+            }
         }
 
         KeyPress_Attack2_Container
         {
             KeyPress_Attack2
+            {
+                "bgcolor_override"  "m0reForest"
+            }
+            KeyPress_Attack2_Edge
+            {
+                "bgcolor_override"  "m0reForest"
+            }
+            KeyPress_Attack2_Corner
             {
                 "bgcolor_override"  "m0reForest"
             }

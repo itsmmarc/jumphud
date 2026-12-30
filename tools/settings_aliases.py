@@ -95,6 +95,7 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "ammoStyle": choices(["Clip Only", "Clip & Reserve"], ["jh_ammo_minimal", "jh_ammo_full"]),   # hiding ammo is the hotbar's Ammo key
         "stickyCount": toggle("jh_pipes_enable", "jh_pipes_disable"),
         "stickyCountZero": toggle("jh_pipes_zero_on", "jh_pipes_zero_off"),
+        "stickyZeroColor": color("jh_color_stickyzero_"),
         "stickyArmColor": color("jh_color_stickycount_"),
         "stickyChargeBar": toggle("jh_sticky_chargebar_on", "jh_sticky_chargebar_off"),   # jump mode only
         "chargeMarkers": toggle("jh_sticky_markers_on", "jh_sticky_markers_off"),
@@ -195,6 +196,7 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "soldierShadows": toggle("jh_speedo_s_shadows_on", "jh_speedo_s_shadows_off"),
         "demomanShadows": toggle("jh_speedo_d_shadows_on", "jh_speedo_d_shadows_off"),
         "heightoUnits": choices(["Height", "Velocity"], ["jh_heighto_mode_height", "jh_heighto_mode_velocity"]),
+        "heightoReset": toggle("jh_heighto_reset_on", "jh_heighto_reset_off"),
         "demomanPrecise": toggle("jh_demo_hspeedo_range_precise", "jh_demo_hspeedo_range_def"),
         "barPrecise": toggle("jh_bspeedo_precise_on", "jh_bspeedo_precise_off"),
         "barClass": choices(["Demoman", "Soldier"], ["jh_bspeedo_class_demo", "jh_bspeedo_class_sol"]),
@@ -257,6 +259,7 @@ NEW_ALIASES = {
 
 # Tiles' images: the mockup's previews (src/lib/assets/previews/<id>-<option>.webp), made into textures by the builder
 CONTAIN = {"viewmodels", "tfXhairStyle"}
+ALIGN_RIGHT = {"viewmodels"}     # the launcher runs off the image's right edge, so it has to touch the tile's
 ALIGN_LEFT = {("scoreboardStyle", "Detailed")}
 
 # Section Reset buttons (hasPreset): the HUD's presets, run before the section's settings go back to their defaults

@@ -1,5 +1,5 @@
 {
-  "source": "jumphud-svelte 7245ccb",
+  "source": "jumphud-svelte 4fbcec2",
   "repo": "D:/Files/_DEV/jumphud-svelte",
   "pages": [
     {
@@ -495,6 +495,12 @@
                 },
                 {
                   "type": "color",
+                  "id": "stickyZeroColor",
+                  "label": "0 Stickies Color",
+                  "default": "bg-m0re-white"
+                },
+                {
+                  "type": "color",
                   "id": "stickyArmColor",
                   "label": "Sticky Arming Color",
                   "default": "bg-m0re-grey"
@@ -821,6 +827,12 @@
                     "Velocity"
                   ],
                   "default": "Height"
+                },
+                {
+                  "type": "toggle",
+                  "id": "heightoReset",
+                  "label": "Update Heighto on Hit",
+                  "default": true
                 }
               ]
             },

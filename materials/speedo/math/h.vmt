@@ -71,7 +71,7 @@
         "$dist"                                 "0.0"
         "$number"                               "0.0"
         "$sqrt"                                 "0.0"
-        "$timer_delay"                          "0.1"
+        "$timer_delay"                          "0.05"
         "$window"                               "0.0"
         "$oldwindow"                            "0.0"
         "$window_end"                           "0.0"
@@ -130,6 +130,12 @@
         "$sp_smooth"                            "0.25"
         "$sp_tolTime"                           "0.000005"
         "$sp_longTime"                          "4096.0"	// 1h08m, CurrentTime steps of 0.5 ms
+        "$sp_v0"                                "0.0"
+        "$sp_crouch"                            "0.0"
+        "$sp_held"                              "0.0"
+        "$sp_crouchDist"                        "2.0"	// units the position may be off by
+        "$sp_crouchDv"                          "60.0"	// a bigger change in speed is a blast or a jump; gravity is 32 per sample
+        "$sp_clockStep"                         "0.00000012"	// CurrentTime step / CurrentTime
         "Proxies"
         {
                 // ==============================================================
@@ -967,6 +973,116 @@
                         "srcVar2"                       "$sp_vCount"
                         "resultVar"                     "$sp_a"
                 }
+                // crouching in the air: PlayerPosition is the middle of the hitbox, so it jumps by about 10 units while PlayerSpeed stays the
+                // same. Keep the last value then, for 2 samples at most. Not while spectating, where the position always hops.
+                // crouch = abs(dist - average * dt) > crouchDist + v * t * clockStep && abs(v - v0) <= crouchDv && !active && held < 2
+                "Multiply"
+                {
+                        "srcVar1"                       "$sp_a"
+                        "srcVar2"                       "$sp_dt"
+                        "resultVar"                     "$sp_raw"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$sp_dist"
+                        "srcVar2"                       "$sp_raw"
+                        "resultVar"                     "$sp_raw"
+                }
+                "Abs"
+                {
+                        "srcVar1"                       "$sp_raw"
+                        "resultVar"                     "$sp_raw"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$v"
+                        "srcVar2"                       "$time"
+                        "resultVar"                     "$sp_tol"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$sp_tol"
+                        "srcVar2"                       "$sp_clockStep"
+                        "resultVar"                     "$sp_tol"
+                }
+                "Add"
+                {
+                        "srcVar1"                       "$sp_tol"
+                        "srcVar2"                       "$sp_crouchDist"
+                        "resultVar"                     "$sp_tol"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$sp_raw"
+                        "srcVar2"                       "$sp_tol"
+                        "lessEqualVar"                  "$0"
+                        "greaterVar"                    "$1"
+                        "resultVar"                     "$sp_crouch"
+                }
+                "Subtract"
+                {
+                        "srcVar1"                       "$v"
+                        "srcVar2"                       "$sp_v0"
+                        "resultVar"                     "$sp_raw"
+                }
+                "Abs"
+                {
+                        "srcVar1"                       "$sp_raw"
+                        "resultVar"                     "$sp_raw"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$sp_raw"
+                        "srcVar2"                       "$sp_crouchDv"
+                        "lessEqualVar"                  "$sp_crouch"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$sp_crouch"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$sp_active"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$sp_crouch"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$sp_crouch"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$sp_held"
+                        "srcVar2"                       "$1"
+                        "lessEqualVar"                  "$sp_crouch"
+                        "greaterVar"                    "$0"
+                        "resultVar"                     "$sp_crouch"
+                }
+                // on a sample: held = crouch ? held + 1 : 0, v0 = v
+                "Add"
+                {
+                        "srcVar1"                       "$sp_held"
+                        "srcVar2"                       "$1"
+                        "resultVar"                     "$sp_b"
+                }
+                "Multiply"
+                {
+                        "srcVar1"                       "$sp_b"
+                        "srcVar2"                       "$sp_crouch"
+                        "resultVar"                     "$sp_b"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$sp_sample"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$sp_held"
+                        "greaterVar"                    "$sp_b"
+                        "resultVar"                     "$sp_held"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$sp_sample"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$sp_v0"
+                        "greaterVar"                    "$v"
+                        "resultVar"                     "$sp_v0"
+                }
                 "Multiply"
                 {
                         "srcVar1"                       "$sp_a"
@@ -978,6 +1094,14 @@
                         "srcVar1"                       "$sp_a"
                         "min"                           "0"
                         "max"                           "3500"
+                        "resultVar"                     "$sp_a"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$sp_crouch"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$sp_a"
+                        "greaterVar"                    "$sp_long"
                         "resultVar"                     "$sp_a"
                 }
                 "LessOrEqual"
