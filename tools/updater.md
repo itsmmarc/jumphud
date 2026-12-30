@@ -36,6 +36,14 @@ The updater offers the add-on if it isn't in `tf/custom` yet, and downloads the 
 
 The updater reads the player's keys from `tf/cfg/config.cfg` and adds the HUD's versions to `#user/jump.cfg` and `#user/casual.cfg`. Keys that a class config binds to TF2's commands are added to `#user/jump/<class>.cfg` and `#user/casual/<class>.cfg` too. A new bind that replaces a TF2 command goes in `Get-HudCommand` / `hud_command`.
 
+## Split files
+
+If an update moves a file's contents to a new `<name>_base` file, and `<name>` loads it with `#base`, edits that can't be merged into `<name>` are merged into `<name>_base` instead. Other names aren't found, so stick to `_base` when splitting a file.
+
+## Log
+
+After an update, the list of the player's edits that were kept, merged or discarded is added to `jumphud_update_log.txt`, next to `update.bat` / `update.sh`. If that folder was in the old HUD and is gone, it goes in the new HUD's `updater/`. `Find-Added` / `find_added` skip it, so it isn't taken for a file the player added.
+
 ## Testing
 
 Use a copy of a `tf` folder, never the real one: it only needs `gameinfo.txt`, `cfg/` and `custom/`.

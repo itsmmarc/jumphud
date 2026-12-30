@@ -13,6 +13,7 @@
 #  10. adds a line to your class configs, so your JumpHUD class configs run
 #  11. sets up your keys for the input display, timers and mirror world
 #  12. offers the add-on with loading screen images for Tempus maps, or updates it if you have it
+#  13. saves a list of your edits that were kept, merged or discarded to jumphud_update_log.txt, next to this file
 #
 # Nothing in your Team Fortress 2 folder changes before step 6. To go back to your last backup: update.bat -Undo
 
@@ -36,6 +37,7 @@ $Classes = [ordered]@{ scout = "scout"; soldier = "soldier"; pyro = "pyro"; demo
 $TextFiles = ".cfg", ".res", ".txt", ".vmt", ".vdf", ".rc", ".lst", ".md"
 $Work = Join-Path $env:LOCALAPPDATA "jumphud_updater_files"    # downloads go here, not in the temp folder, as cleaners delete files with old dates from it
 $Latin1 = [Text.Encoding]::GetEncoding(28591)           # reads and writes every character unchanged
+$LogName = "jumphud_update_log.txt"
 
 
 # ---- Helpers ---------------------------------------------------------------------------------------------------------
@@ -212,7 +214,7 @@ function Find-Edited($old) {
     List-Files $old | Where-Object { -not (Is-PlayerConfig $_) -and $_ -notmatch '\.cache$' -and (Test-Path -LiteralPath "$Hud/$_") -and -not (Same-File "$old/$_" "$Hud/$_") }
 }
 function Find-Added($old) {
-    List-Files $Hud | Where-Object { -not (Is-PlayerConfig $_) -and $_ -notmatch '\.cache$|^\.git|^tools/' -and -not (Test-Path -LiteralPath "$old/$_") }
+    List-Files $Hud | Where-Object { -not (Is-PlayerConfig $_) -and $_ -notmatch "\.cache$|^\.git|^tools/|^updater/$LogName" -and -not (Test-Path -LiteralPath "$old/$_") }
 }
 
 function Find-Git {
@@ -233,25 +235,63 @@ function Get-Git {
     return Find-Git
 }
 
+# Some updates move a file's contents to a new <name>_base file, which the old one now loads with #base. Returns that file, if there is one
+function Find-MovedTo($file, $old, $new) {
+    $base = $file -replace '(\.\w+)$', '_base$1'
+    if ((Test-Path -LiteralPath "$new/$base") -and -not (Test-Path -LiteralPath "$old/$base") -and (Read-Text "$new/$file") -match "(?i)#base[^\r\n]*$([regex]::Escape((Split-Path $base -Leaf)))") { return $base }
+}
+# Puts the player's edits to a file into the new release's $to. Returns whether it worked
+function Merge-File($git, $file, $to, $old, $new) {
+    $parts = @{ yours = "$Hud/$file"; old = "$old/$file"; new = "$new/$to" }
+    foreach ($name in $parts.Keys) { Write-Text "$Work/merge/$name" (Read-Text $parts[$name]).Replace("`r", "") }
+    & $git merge-file "$Work/merge/yours" "$Work/merge/old" "$Work/merge/new" 2>$null | Out-Null
+    if ($LASTEXITCODE -ne 0) { return $false }
+    Write-Text "$new/$to" (Read-Text "$Work/merge/yours").Replace("`n", "`r`n")
+    return $true
+}
+
 # Puts the player's edits into the new release. What can't be merged is added to $Redo, and the new release's file is used
 function Merge-Edits($edited, $old, $new) {
     $git = $null; $asked = $false
     foreach ($file in $edited) {
         if (-not (Test-Path -LiteralPath "$new/$file")) { $Redo.Add("$file (this version doesn't have this file)"); continue }
-        if (Same-File "$Hud/$file" "$new/$file") { continue }
+        if (Same-File "$Hud/$file" "$new/$file") { $Kept.Add("$file (the new version has the same edits)"); continue }
         if (Same-File "$old/$file" "$new/$file") {      # the update didn't change it, so the player's file is fine as it is
-            Copy-Item -LiteralPath "$Hud/$file" "$new/$file" -Force; Write-Host "  Kept    $file"; continue
+            Copy-Item -LiteralPath "$Hud/$file" "$new/$file" -Force; $Kept.Add($file); Write-Host "  Kept    $file"; continue
         }
         if (-not (Is-Text $file)) { $Redo.Add("$file (can't be merged)"); continue }
         if (-not $asked) { $git = Get-Git; $asked = $true }
         if (-not $git) { $Redo.Add("$file (not merged, as Git isn't installed)"); continue }
-        $parts = @{ yours = "$Hud/$file"; old = "$old/$file"; new = "$new/$file" }
-        foreach ($name in $parts.Keys) { Write-Text "$Work/merge/$name" (Read-Text $parts[$name]).Replace("`r", "") }
-        & $git merge-file "$Work/merge/yours" "$Work/merge/old" "$Work/merge/new" 2>$null | Out-Null
-        if ($LASTEXITCODE -eq 0) {
-            Write-Text "$new/$file" (Read-Text "$Work/merge/yours").Replace("`n", "`r`n"); Write-Host "  Merged  $file"
+        if (Merge-File $git $file $file $old $new) { $Merged.Add($file); Write-Host "  Merged  $file"; continue }
+        $base = Find-MovedTo $file $old $new
+        if ($base -and (Merge-File $git $file $base $old $new)) {
+            $Merged.Add("$file (now in $(Split-Path $base -Leaf))"); Write-Host "  Merged  $file (now in $(Split-Path $base -Leaf))"
         } else { $Redo.Add("$file (you and the update changed the same lines)") }
     }
+    if ($Redo.Count) {
+        Write-Host "These edits couldn't be merged, so the new version's files will be used. Your files will be in the backup:" -ForegroundColor Yellow
+        $Redo | ForEach-Object { Write-Host "    $_" }
+    }
+}
+
+# Lists what happened to the player's edits in a file next to update.bat. The update is done by then, so if it can't be saved, that's all that's lost
+function Save-Log($from, $to, $configs, $searched) {
+    $lines = @("== $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss'): $from to $to", "Backup: $($Backup.Replace("/", "\"))")
+    if (-not $searched) { $lines += "", "Your edits to the HUD's files weren't looked for, so any you made were discarded. Your whole old HUD is in the backup." }
+    $lists = [ordered]@{ "Kept: your configs, in tf/custom/#jumphud_config/cfg/#user" = $configs }
+    if ($searched) { $lists += [ordered]@{ "Kept: your edits and added files" = $Kept; "Merged with the new version" = $Merged; "Discarded, but still in the backup" = $Redo } }
+    foreach ($name in $lists.Keys) {
+        $lines += "", "$name ($($lists[$name].Count))"
+        $lines += $lists[$name] | ForEach-Object { "    $_" }
+    }
+    $folder = if ($StartedFrom) { $StartedFrom } else { $PSScriptRoot }
+    if (-not (Test-Path -LiteralPath $folder)) { $folder = "$Tf/custom/jumphud/updater" }       # it was in the old HUD
+    $log = [IO.Path]::GetFullPath("$folder/$LogName")
+    try {
+        New-Item -ItemType Directory -Force (Split-Path $log) | Out-Null
+        Add-Content -LiteralPath $log ($lines + "") -Encoding UTF8
+        Write-Host "Your edits:    $log"
+    } catch { Write-Host "Couldn't save the list of your edits to ${log}: $($_.Exception.Message)" -ForegroundColor Yellow }
 }
 
 # Other HUDs in tf/custom. Every full HUD has a hudlayout.res, and add-ons and mods don't
@@ -519,7 +559,10 @@ function Update-Hud {
     $script:Hud = "$Tf/custom/$hudFolder"
     $installed = Test-Path -LiteralPath $Hud
     if (Test-Path -LiteralPath "$Hud/.git") { Stop-Here "Your $hudFolder folder is a Git checkout. Update it with git pull instead." }
+    $script:Kept = New-Object System.Collections.Generic.List[string]
+    $script:Merged = New-Object System.Collections.Generic.List[string]
     $script:Redo = New-Object System.Collections.Generic.List[string]
+    $notCopied = @()
 
     Title "Checking for the latest version"
     $latest = if ($Zip) { @{ Tag = "v" + (Read-Version (Unzip $Zip "new")) } } elseif ($PreRelease) { Get-Release "tags/$(Get-NewestTag)" } else { Get-Release "latest" }
@@ -538,7 +581,7 @@ function Update-Hud {
     $old = $null; $merge = $false
     if ($version) {
         Title "Your edits"
-        $merge = Ask "Merge your edits to the HUD's files into the new version?$(if (-not $OldZip) { " This also downloads v$version, to find them." })"
+        $merge = Ask "Merge your edits to the HUD's files into the new version?$(if (-not $OldZip) { " This also downloads v$version to find them." })"
         if ($merge) { $old = Get-OldRelease $version }
     }
 
@@ -565,7 +608,10 @@ function Update-Hud {
         if ($edited) { Merge-Edits $edited $old $new }
         if ($added) {
             Write-Host "If you've unzipped updates over an old version, the files you added can be leftovers from it, which can break the HUD."
-            if (Ask "Copy the $($added.Count) files you added into the new version?") { foreach ($file in $added) { Copy-To "$Hud/$file" "$new/$file" } }
+            Show-List $added
+            if (Ask "Copy the $($added.Count) files you added into the new version?") {
+                foreach ($file in $added) { Copy-To "$Hud/$file" "$new/$file"; $Kept.Add("$file (added by you)") }
+            } else { $notCopied = @($added | ForEach-Object { "$_ (added by you, and you chose not to copy it)" }) }
         }
     }
 
@@ -634,6 +680,10 @@ function Update-Hud {
     }
     Write-Host "Your configs:  $Tf\custom\#jumphud_config\cfg\#user"
     Write-Host "Your backup:   $($Backup.Replace("/", "\"))"
+    if ($installed) {
+        foreach ($file in $notCopied) { $Redo.Add($file) }
+        Save-Log $(if ($version) { "v$version" } else { "unknown version" }) $latest.Tag @($mine.Keys) ([bool]$old)
+    }
     Write-Host "To go back to it, run update.bat -Undo in the HUD's updater folder."
 }
 

@@ -15,6 +15,7 @@
 #  11. sets up your keys for the input display, timers and mirror world
 #  12. installs the HUD's fonts
 #  13. offers the add-on with loading screen images for Tempus maps, or updates it if you have it
+#  14. saves a list of your edits that were kept, merged or discarded to jumphud_update_log.txt, next to this file
 #
 # Nothing in your Team Fortress 2 folder changes before step 6.
 #
@@ -33,7 +34,9 @@ started_from="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 work="$(mktemp -d)"     # downloads go here. Deleted at the end
 changing=""             # set while your files are being changed
 move_huds=()            # other HUDs in tf/custom to move away
+kept=(); merged=()      # your edits that are in the new version
 redo=()                 # your edits that couldn't be put in the new version
+log_name=jumphud_update_log.txt
 
 
 # ---- Helpers ---------------------------------------------------------------------------------------------------------
@@ -166,7 +169,7 @@ find_edited() {
     comm -12 <(list_files "$1") <(list_files "$hud") | grep -vE "$player_configs" | grep -v '\.cache$' |
         while read -r file; do same_file "$1/$file" "$hud/$file" || echo "$file"; done
 }
-find_added() { comm -13 <(list_files "$1") <(list_files "$hud") | grep -vE "$player_configs" | grep -vE '\.cache$|^\.git|^tools/'; }
+find_added() { comm -13 <(list_files "$1") <(list_files "$hud") | grep -vE "$player_configs" | grep -vE "\.cache$|^\.git|^tools/|^updater/$log_name"; }
 
 # Unzips the release the player has and sets old to it. Some releases show another one's version number: then the closest one is used
 get_old_release() {
@@ -201,24 +204,64 @@ get_git() {
     command -v git > /dev/null
 }
 
+# Some updates move a file's contents to a new <name>_base file, which the old one now loads with #base. Prints that file, if there is one
+find_moved_to() {
+    local base="${1%.*}_base.${1##*.}" loads name
+    [ -f "$new/$base" ] && [ ! -f "$old/$base" ] || return
+    loads="$(grep -i '#base' "$new/$1")"; name="${base##*/}"
+    if [[ "${loads,,}" == *"${name,,}"* ]]; then echo "$base"; fi
+}
+# Puts the player's edits to a file into the new release's file $2. Fails if they can't be merged
+merge_file() {
+    local m="$work/merge"
+    tr -d '\r' < "$hud/$1" > "$m/yours"; tr -d '\r' < "$old/$1" > "$m/old"; tr -d '\r' < "$new/$2" > "$m/new"
+    git merge-file "$m/yours" "$m/old" "$m/new" 2> /dev/null || return 1
+    must cp "$m/yours" "$new/$2"
+}
+
 # Puts the player's edits into the new release. What can't be merged is added to redo, and the new release's file is used
 merge_edits() {
-    local file git="" m="$work/merge"
-    mkdir -p "$m"
+    local file base git=""
+    mkdir -p "$work/merge"
     for file in "${edited[@]}"; do
         if [ ! -f "$new/$file" ]; then redo+=("$file (this version doesn't have this file)"); continue; fi
-        if same_file "$hud/$file" "$new/$file"; then continue; fi
+        if same_file "$hud/$file" "$new/$file"; then kept+=("$file (the new version has the same edits)"); continue; fi
         if same_file "$old/$file" "$new/$file"; then     # the update didn't change it, so the player's file is fine as it is
-            must cp "$hud/$file" "$new/$file"; echo "  Kept    $file"; continue
+            must cp "$hud/$file" "$new/$file"; kept+=("$file"); echo "  Kept    $file"; continue
         fi
         if ! is_text "$file"; then redo+=("$file (can't be merged)"); continue; fi
         if [ -z "$git" ]; then if get_git; then git=yes; else git=no; fi; fi
         if [ "$git" = no ]; then redo+=("$file (not merged, as Git isn't installed)"); continue; fi
-        tr -d '\r' < "$hud/$file" > "$m/yours"; tr -d '\r' < "$old/$file" > "$m/old"; tr -d '\r' < "$new/$file" > "$m/new"
-        if git merge-file "$m/yours" "$m/old" "$m/new" 2> /dev/null; then
-            must cp "$m/yours" "$new/$file"; echo "  Merged  $file"
+        if merge_file "$file" "$file"; then merged+=("$file"); echo "  Merged  $file"; continue; fi
+        base="$(find_moved_to "$file")"
+        if [ -n "$base" ] && merge_file "$file" "$base"; then
+            merged+=("$file (now in ${base##*/})"); echo "  Merged  $file (now in ${base##*/})"
         else redo+=("$file (you and the update changed the same lines)"); fi
     done
+    if [ ${#redo[@]} -gt 0 ]; then
+        echo "These edits couldn't be merged, so the new version's files will be used. Your files will be in the backup:"
+        printf '    %s\n' "${redo[@]}"
+    fi
+}
+
+log_list() { printf '\n%s (%s)\n' "$1" $(($# - 1)); [ $# -eq 1 ] || printf '    %s\n' "${@:2}"; }
+# Lists what happened to the player's edits in a file next to update.sh. The update is done by then, so if it can't be saved, that's all that's lost
+save_log() {      # old version, new version
+    local folder="$started_from"
+    [ -d "$folder" ] || folder="$tf/custom/jumphud/updater"       # it was in the old HUD
+    if mkdir -p "$folder" && {
+        echo "== $(date '+%Y-%m-%d %H:%M:%S'): $1 to $2"
+        echo "Backup: $backup"
+        [ -n "$old" ] || printf '\n%s\n' "Your edits to the HUD's files weren't looked for, so any you made were discarded. Your whole old HUD is in the backup."
+        log_list "Kept: your configs, in tf/custom/#jumphud_config/cfg/#user" "${mine[@]}"
+        if [ -n "$old" ]; then
+            log_list "Kept: your edits and added files" "${kept[@]}"
+            log_list "Merged with the new version" "${merged[@]}"
+            log_list "Discarded, but still in the backup" "${redo[@]}"
+        fi
+        echo
+    } >> "$folder/$log_name"; then echo "Your edits:    $folder/$log_name"
+    else echo "Couldn't save the list of your edits to $folder/$log_name."; fi
 }
 
 # Other HUDs in tf/custom. Every full HUD has a hudlayout.res, and add-ons and mods don't
@@ -525,7 +568,7 @@ add_map_images() {
 # ---- The update ------------------------------------------------------------------------------------------------------
 
 update_hud() {
-    local version="" latest_tag latest_url file path i hud_folder
+    local version="" latest_tag latest_url file path i hud_folder installed="" not_copied=()
     hud_folder="$(find_hud_folder)"
     hud="$tf/custom/$hud_folder"; old=""; edited=(); added=()
     [ ! -e "$hud/.git" ] || stop "Your $hud_folder folder is a Git checkout. Update it with git pull instead."
@@ -539,6 +582,7 @@ update_hud() {
         latest_tag="$release_tag"; latest_url="$release_url"
     fi
     if [ -d "$hud" ]; then
+        installed=yes
         version="$(read_version "$hud")"
         if [ -n "$version" ]; then echo "You have v$version. The latest version is $latest_tag."
         else echo "Couldn't find the version of the JumpHUD you have. The latest version is $latest_tag."; fi
@@ -554,7 +598,7 @@ update_hud() {
     local merge="" also=""
     if [ -n "$version" ]; then
         title "Your edits"
-        [ -n "$old_zip" ] || also=" This also downloads v$version, to find them."
+        [ -n "$old_zip" ] || also=" This also downloads v$version to find them."
         if ask "Merge your edits to the HUD's files into the new version?$also"; then merge=yes; get_old_release "$version"; fi
     fi
 
@@ -582,7 +626,10 @@ update_hud() {
         [ ${#edited[@]} -eq 0 ] || merge_edits
         if [ ${#added[@]} -gt 0 ]; then
             echo "If you've unzipped updates over an old version, the files you added can be leftovers from it, which can break the HUD."
-            if ask "Copy the ${#added[@]} files you added into the new version?"; then for file in "${added[@]}"; do must copy_to "$hud/$file" "$new/$file"; done; fi
+            show_list "${added[@]}"
+            if ask "Copy the ${#added[@]} files you added into the new version?"; then
+                for file in "${added[@]}"; do must copy_to "$hud/$file" "$new/$file"; kept+=("$file (added by you)"); done
+            else for file in "${added[@]}"; do not_copied+=("$file (added by you, and you chose not to copy it)"); done; fi
         fi
     fi
 
@@ -668,6 +715,10 @@ update_hud() {
     fi
     echo "Your configs:  $tf/custom/#jumphud_config/cfg/#user"
     echo "Your backup:   $backup"
+    if [ -n "$installed" ]; then
+        redo+=("${not_copied[@]}")
+        save_log "$([ -n "$version" ] && echo "v$version" || echo "unknown version")" "$latest_tag"
+    fi
     echo "To go back to it, run bash update.sh --undo in the HUD's updater folder."
 }
 
