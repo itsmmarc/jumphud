@@ -83,7 +83,7 @@ The following binds are updated to use the currently selected save location slot
 Menus you use with your slot keys, without opening the pause menu. They work in Jump Mode on servers with `sv_cheats 1`, such as Tempus. Bind a key to each one you want:
 
 - jh_savelocmenu // Save, teleport and change slots
-- jh_visualsmenu // Triggers, fullbright, clip brushes, luxels, map text and viewmodels
+- jh_visualsmenu // Triggers, fullbright, clip brushes, luxels, map text, viewmodels, fog, water, props and brush models
 - jh_spraymenu // Tempus sprays
 - jh_timermenu // Tempus timer, noclip and bounce checks
 - jh_speedomenu // Move the Tempus speedo

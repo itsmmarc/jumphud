@@ -170,7 +170,7 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
   textures it uses): the header sits on a 3-unit rim, and the lists and preview column are in the well under it, with
   the grid. So the list is 298 wide, not 304.
 - **Group intro and info.** A group's `intro` is a wrapped label above its settings. Its `info` (`sprayBinds`,
-  `tempusSprayBinds`) is a block after them (`INFO` in the builder). A section can have only info (Spray Binds).
+  `sprayMenuBind`, `tempusSprayBinds`) is a block after them (`INFO` in the builder). A section can have only info (Spray Binds).
 - **Rows shown only for one value** (the mockup's `shownWhen`, `hide_row`): every other value of the setting they
   follow logs the row's `Visible 0` and moves everything under it up by its height (the rest of the body, the
   section's, body's and grid's heights, the sections after it, the Content's end and its `Drop`). A colour row under it

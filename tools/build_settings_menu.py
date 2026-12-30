@@ -1032,6 +1032,24 @@ def spray_binds(y):
     return p, yy
 
 
+def spray_menu_bind(y):
+    """SprayMenuBind.svelte: the in-game spray menu's bind (cfg/jh/binds/slotmenus.cfg), its instructions around an example
+    bind like spray_binds'. Returns (panel, height)."""
+    p = box("SprayMenuBind", 0, y, LIST_W, 0, 1)
+    yy = 2
+    text = "Opens a menu of sprays to use with your slot keys. The same key closes it."  # SprayMenuBind.svelte's text
+    p.add(wrapped("Text", LABEL_X, yy, TEXT_W, text))
+    yy += text_lines(text) * LINE + 4
+    p.add(label("Example", LABEL_X, yy, 70, LINE, 1, "For example:", "Menu_Item", C_LABEL),
+          command_field("ExampleCmd", LABEL_X + 72, yy, TEXT_W - 72, "bind g jh_spraymenu"))
+    yy += LINE + 4
+    text = "Needs your slot keys bound to jh_slot1 to jh_slot10."
+    p.add(wrapped("KeysText", LABEL_X, yy, TEXT_W, text))
+    yy += text_lines(text) * LINE + 4
+    p.keys["Tall"] = yy
+    return p, yy
+
+
 def tempus_spray_binds(y):
     """TempusSprayBinds.svelte: an sm_spray bind for each spray in cfg/jh/core/spraylist.cfg, 2 columns of textures: its 44
     thumbnail and name, then its bind, with its FB and WH binds under it (they share its image). Each row of 2 is as tall
@@ -1066,7 +1084,7 @@ def tempus_spray_binds(y):
     return p, yy
 
 
-INFO = {"sprayBinds": spray_binds, "tempusSprayBinds": tempus_spray_binds}
+INFO = {"sprayBinds": spray_binds, "sprayMenuBind": spray_menu_bind, "tempusSprayBinds": tempus_spray_binds}
 
 
 def info_height(g):

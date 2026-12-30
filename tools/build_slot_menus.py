@@ -39,7 +39,9 @@ Row = namedtuple("Row", "text command slot cvar state spray closes value", defau
 # key: in its aliases. name: starts its panels and events. moves: rows above the others, for the movement keys, which run
 # jh_slm_go_<way> instead of moving the player while it's open
 # runs: a command to run when it opens
-Menu = namedtuple("Menu", "key name title wide groups moves runs", defaults=((), None))
+# page2: the groups of a second page. Like in SourceMod's menus, 8 is the previous page and 9 the next, white when there's none
+# that way. Both pages need as many rows and groups, so 8, 9 and 0 stay in place. Opening the menu starts on the first
+Menu = namedtuple("Menu", "key name title wide groups moves runs page2", defaults=((), None, ()))
 
 SPRAYS = [("Wood", "Wood"), ("WoodL", "WoodL"), ("Concrete", "Concrete"), ("Dev Blu", "DevBlu"), ("Dev Red", "DevRed")]
 SPRAY_MODES = [("fb", "FB", "Fullbright"), ("wh", "WH", "Wallhack")]     # alias, the spray name's suffix, text
@@ -63,14 +65,23 @@ MENUS = [
          Row("Next tele", "jh_slm_tele_next"),
          Row("Previous tele", "jh_slm_tele_prev")],
     ]),
-    Menu("visuals", "Visuals", "Visuals", 110, [
+    Menu("visuals", "Visuals", "Visuals", 136, [
         [Row("Toggle triggers", "jh_showtriggers"),
          Row("Fullbright", "toggle mat_fullbright", cvar="mat_fullbright"),
          Row("Clip brushes", "toggle r_drawclipbrushes 0 2", cvar="r_drawclipbrushes"),
          Row("Luxels", "toggle mat_luxels", cvar="mat_luxels")],
         # Map text is in hudlayout.res, so it needs a reload. The logged file keeps the menu open
         [Row("Map text", "jh_hudmessage_toggle; hud_reloadscheme", state=("MapText", True)),
-         Row("Viewmodels", "jh_viewmodeltoggle", cvar="r_drawviewmodel")],
+         Row("Viewmodels", "jh_viewmodeltoggle", cvar="r_drawviewmodel"),
+         Row("Fog", "toggle fog_enable; toggle fog_override", cvar="fog_enable")],
+    ], page2=[      # with Fog, all of HUD Settings > World > Visibility
+        [Row("Water", "toggle mat_drawwater", cvar="mat_drawwater"),
+         Row("Water fog", "toggle fog_enable_water_fog", cvar="fog_enable_water_fog"),
+         Row("Water particles", "jh_slm_particles_go", state=("Particles", True))],
+        [Row("Static props", "toggle r_drawstaticprops", cvar="r_drawstaticprops"),
+         Row("Detail props", "toggle r_drawdetailprops", cvar="r_drawdetailprops"),
+         Row("Overlay fragments", "toggle r_renderoverlayfragment", cvar="r_renderoverlayfragment"),
+         Row("Brush models", "toggle r_drawbrushmodels", cvar="r_drawbrushmodels")],
     ]),
     Menu("spray", "Spray", "Spray", 110, [
         [Row(text, f"jh_slm_paint_{i}", spray=name) for i, (text, name) in enumerate(SPRAYS, 1)],
@@ -98,18 +109,27 @@ MENUS = [
 MADE = "Made by tools/build_slot_menus.py: change it there."
 
 
-def keyed(menu):
-    """Its groups, with each row's number key"""
+def pages(menu):
+    return [menu.groups, menu.page2] if menu.page2 else [menu.groups]
+
+
+def keyed(menu, page=1):
+    """A page's groups, with each row's number key"""
     key, out = 0, []
-    for group in menu.groups:
+    for group in pages(menu)[page - 1]:
         out.append([(key + i, row) for i, row in enumerate(group, 1)])
         key += len(group)
-    assert key <= 9, menu.title
+    assert key <= (7 if menu.page2 else 9), menu.title
     return out
 
 
-def keys(menu):
-    return [pair for group in keyed(menu) for pair in group]
+def keys(menu, page=1):
+    return [pair for group in keyed(menu, page) for pair in group]
+
+
+def row_id(key, page=1):
+    """What a row's panels, events and alias end with"""
+    return key if page == 1 else f"{page}_{key}"
 
 
 def write(path, lines):
@@ -178,23 +198,49 @@ def right_side(menu, key, row, row_y, text_y):
         yield clip(f"{menu.name}Strip_{key}", menu.wide - PAD_X - STRIP_WIDE, row_y + (ROW - STRIP_TALL) // 2, STRIP_WIDE, STRIP_TALL, [image])
 
 
+def rows(menu, group, y, page=1):
+    """A group's panels, with the first row at y"""
+    wide = menu.wide - 2 * PAD_X
+    for key, row in group:
+        rid, text_y, label = row_id(key, page), y + (ROW - TEXT_TALL) // 2, row.text if row in menu.moves else f"{key}. {row.text}"
+        yield text(f"{menu.name}Text_{rid}", label, PAD_X, text_y, wide, "ItemColor")
+        if not row.closes and row not in menu.moves:
+            yield (f"{menu.name}Pulse_{rid}", [("ControlName", "EditablePanel"), *box(PAD_X, text_y, 5, wide, TEXT_TALL),
+                                               ("Alpha", 0), ("PaintBackground", 0)],
+                   [text(f"Copy{i}", label, 0, 0, wide, "ItemColor") for i in range(1, PULSE_COPIES + 1)])
+        yield from right_side(menu, rid, row, y, text_y)
+        y += ROW
+
+
 def panel(menu):
     y, wide = PAD_Y, menu.wide - 2 * PAD_X
     children = [text(f"{menu.name}Title", menu.title, PAD_X, y + (ROW - TEXT_TALL) // 2, wide, "MenuColor")]
     y += ROW
     moves = [[(f"Move{row.value}", row) for row in menu.moves]] if menu.moves else []
-    for group in [*moves, *keyed(menu), [(0, Row("Close", None))]]:
+    if menu.page2:
+        # Each page is a panel as big as the menu, with its own rows 8 and 9. An animation and the logged file pick the one that shows
+        assert len({(len(g), len(sum(g, []))) for g in pages(menu)}) == 1 and not moves, menu.title
+        top, y = y, y + sum(GAP + ROW * len(g) for g in menu.groups) + GAP
+        tall = y + 3 * ROW + PAD_Y
+        for page in (1, 2):
+            inner, row_y = [], top
+            for group in keyed(menu, page):
+                inner += rows(menu, group, row_y + GAP, page)
+                row_y += GAP + ROW * len(group)
+            for i, (key, label) in enumerate(((8, "[<]"), (9, "[>]"))):
+                inner.append(text(f"{menu.name}Text_{row_id(key, page)}", f"{key}. {label}", PAD_X, y + i * ROW + (ROW - TEXT_TALL) // 2,
+                                  wide, "ItemColor" if key == 10 - page else "MenuColor"))
+            children.append((f"{menu.name}Page_{page}", [("ControlName", "EditablePanel"), *box(0, 0, 4, menu.wide, tall),
+                                                         ("Alpha", 255 if page == 1 else 0), ("PaintBackground", 0)], inner))
+        y += 2 * ROW
+    else:
+        for group in [*moves, *keyed(menu)]:
+            children += rows(menu, group, y + GAP)
+            y += GAP + ROW * len(group)
         y += GAP
-        for key, row in group:
-            text_y, label = y + (ROW - TEXT_TALL) // 2, row.text if row in menu.moves else f"{key}. {row.text}"
-            # Close is white, like SourceMod's exit option
-            children.append(text(f"{menu.name}Text_{key}", label, PAD_X, text_y, wide, "ItemColor" if key else "MenuColor"))
-            if key and not row.closes and row not in menu.moves:
-                children.append((f"{menu.name}Pulse_{key}", [("ControlName", "EditablePanel"), *box(PAD_X, text_y, 5, wide, TEXT_TALL),
-                                                             ("Alpha", 0), ("PaintBackground", 0)],
-                                 [text(f"Copy{i}", label, 0, 0, wide, "ItemColor") for i in range(1, PULSE_COPIES + 1)]))
-            children += right_side(menu, key, row, y, text_y)
-            y += ROW
+    # White, like SourceMod's exit option
+    children.append(text(f"{menu.name}Text_0", "0. [X]", PAD_X, y + (ROW - TEXT_TALL) // 2, wide, "MenuColor"))
+    y += ROW
     keys = [("ControlName", "EditablePanel"), *box(5, "cs-0.5", 10, menu.wide, y + PAD_Y), ("Alpha", 0), ("PaintBackground", 1),
             ("PaintBackgroundType", 2), ("BGColor_Override", "MenuBoxBg")]
     return block(f"{menu.name}Menu", keys, children)
@@ -206,7 +252,7 @@ def panels():
         f"// SLOT KEY MENUS. {MADE}",
         "// Hidden until their keys are pressed (hudanimations_slotmenus.txt). Animations can't change a label's text, so each slot",
         "// number is 11 labels in the same place, and only the selected one shows. On and Off are two, or for a cvar, two",
-        "// CvarToggleCheckButtons, which follow it by themselves.",
+        "// CvarToggleCheckButtons, which follow it by themselves. Visuals' two pages are panels in the same place.",
         "// " + "=" * 117,
         '"slotmenus_base.res"', "{", *(line for menu in MENUS for line in panel(menu)), "}"])
 
@@ -245,17 +291,25 @@ def animations():
         out += event(f"{name}_Show", [animate(name, 255)])
         out += in_status(f"{name}_Close", f"{name}_Hide", [animate(name, 0)])
         out.append("// A key was pressed: its text lights up and fades")
-        for key, row in keys(menu):
-            if not row.closes:
-                out += in_status(f"{name}_Press_{key}", f"{name}_Pulse_{key}", [animate(f"{menu.name}Pulse_{key}", *step) for step in PULSE])
+        for page in range(1, len(pages(menu)) + 1):
+            for key, row in keys(menu, page):
+                rid = row_id(key, page)
+                if not row.closes:
+                    out += in_status(f"{name}_Press_{rid}", f"{name}_Pulse_{rid}", [animate(f"{menu.name}Pulse_{rid}", *step) for step in PULSE])
+        if menu.page2:
+            out.append("// Its pages")
+            for page in (1, 2):
+                out += in_status(f"{name}_Page_{page}", f"{name}_PageShow_{page}",
+                                 [animate(f"{menu.name}Page_{p}", 255 if p == page else 0) for p in (1, 2)])
     out.append("// Saveloc's selected slots")
     for slot in ("Save", "Tele"):
         for n in SLOTS:
             out += in_status(f"SavelocMenu_{slot}_{n}", f"SavelocMenu_{slot}Show_{n}",
                              [animate(f"Saveloc{slot}_{i}", 255 if i == n else 0) for i in SLOTS])
-    out.append("// Visuals' Map text")
-    for label in ("On", "Off"):
-        out += in_status(f"VisualsMenu_MapText_{label}", f"VisualsMenu_MapTextShow_{label}", show_state("VisualsMapText", label == "On"))
+    out.append("// Visuals' Map text and Water particles")
+    for state in ("MapText", "Particles"):
+        for label in ("On", "Off"):
+            out += in_status(f"VisualsMenu_{state}_{label}", f"VisualsMenu_{state}Show_{label}", show_state(f"Visuals{state}", label == "On"))
     out.append("// Spray's Fullbright and Wallhack")
     for mode in ("None", *(suffix for _, suffix, _ in SPRAY_MODES)):
         out += in_status(f"SprayMenu_Mode_{mode}", f"SprayMenu_ModeShow_{mode}",
@@ -287,7 +341,7 @@ def config():
         assert len(name) <= 31 and name not in names, name
         assert len(line) + len(name) + 9 <= 510, (name, len(line))
         names.add(name)
-        out.append(f'alias {name}'.ljust(30) + f' "{line}"')
+        out.append(f'alias {name} "{line}"')
 
     def note(*lines):
         out.extend(["", *(f"// {ln}" for ln in lines)])
@@ -332,23 +386,39 @@ def config():
     add("jh_slm_speedo_show", "jh_slm_close", "jh_speedomenu")
 
     # The animations and logged parts that show each menu's state
-    shows = {"saveloc": ["save", "tele"], "visuals": ["maptext"], "spray": ["mode"], "timer": [], "speedo": ["y", "x", "step"]}
+    # With pages, the logged parts are inside the page's block, so they're listed per page
+    page_shows = {"visuals": (["maptext"], ["particles"])}
+    add("jh_slm_page_show", "echo Alpha", "echo 255")
+    add("jh_slm_page_hide", "echo Alpha", "echo 0")
+    shows = {"saveloc": ["save", "tele"], "visuals": ["maptext", "particles"], "spray": ["mode"], "timer": [], "speedo": ["y", "x", "step"]}
     for menu in MENUS:
         m, name = f"jh_slm_{menu.key}", f"{menu.name}Menu"
         note(f"{menu.title}. Opening closes any other, shows the menu's state, then the menu. {name}_Open runs jh_slm_opened, which",
              "takes the slot keys.")
-        add(f"{m}_open", "jh_slm_close", f"alias jh_slm_opened {m}_take", f"alias jh_slm_hide testhudanim {name}_Close", f"{m}_anims",
+        add(f"{m}_open", "jh_slm_close", *([f"{m}_set_1"] if menu.page2 else []), f"alias jh_slm_opened {m}_take", f"alias jh_slm_hide testhudanim {name}_Close", f"{m}_anims",
             f"testhudanim {name}_Open")
         add(f"{m}_take", "alias jh_slm_opened jh_slm_none", f"alias {m} jh_slm_exit", f"alias jh_slm_anims {m}_anims",
             f"alias jh_slm_part {m}_part", "alias jh_slm_new jh_slm_update", f"{m}_keys", *(["jh_slm_moves_on"] if menu.moves else []), "jh_slm_write", "jh_slm_reload", *([menu.runs] if menu.runs else []))
-        add(f"{m}_anims", *(f"jh_slm_{s}_anim" for s in shows[menu.key]))
-        add(f"{m}_part", f"echo {name}", "echo {", "echo Alpha", "echo 255", *(f"jh_slm_{s}_part" for s in shows[menu.key]))
-        rows = keys(menu)
-        add(f"{m}_keys", *(f"alias jh_slot{k} {m}_{k}" for k, _ in rows),
-            *(f"alias jh_slot{k} jh_slm_none" for k in range(len(rows) + 1, 10)), "alias jh_slot10 jh_slm_exit")
-        for key, row in rows:
-            # Closing first gives the slot keys back before the server's menu needs them
-            add(f"{m}_{key}", *(["jh_slm_close", row.command] if row.closes else [row.command, f"testhudanim {name}_Press_{key}"]))
+        add(f"{m}_anims", *([f"{m}_page_anim"] if menu.page2 else []), *(f"jh_slm_{s}_anim" for s in shows[menu.key]))
+        parts = [f"jh_slm_{s}_part" for s in shows[menu.key]]
+        if menu.page2:
+            parts = [c for page, inside in enumerate(page_shows[menu.key], 1)
+                     for c in (f"echo {menu.name}Page_{page}", "echo {", f"{m}_page_{page}", *(f"jh_slm_{s}_part" for s in inside), "echo }")]
+        add(f"{m}_part", f"echo {name}", "echo {", "echo Alpha", "echo 255", *parts)
+        for page in range(1, len(pages(menu)) + 1):
+            page_rows = keys(menu, page)
+            runs = {k: f"{m}_{row_id(k, page)}" for k, _ in page_rows}
+            if menu.page2:
+                runs[10 - page] = f"{m}_go_{3 - page}"     # 9 on the first page, 8 on the second
+                add(f"{m}_set_{page}", f"alias {m}_keys {m}_keys_{page}", f"alias {m}_page_anim testhudanim {name}_Page_{page}",
+                    *(f"alias {m}_page_{p} jh_slm_page_{'show' if p == page else 'hide'}" for p in (1, 2)))
+                add(f"{m}_go_{page}", f"{m}_set_{page}", f"{m}_keys", "jh_slm_new")
+            add(f"{m}_keys_{page}" if menu.page2 else f"{m}_keys",
+                *(f"alias jh_slot{k} {runs.get(k, 'jh_slm_none')}" for k in range(1, 10)), "alias jh_slot10 jh_slm_exit")
+            for key, row in page_rows:
+                # Closing first gives the slot keys back before the server's menu needs them
+                rid = row_id(key, page)
+                add(f"{m}_{rid}", *(["jh_slm_close", row.command] if row.closes else [row.command, f"testhudanim {name}_Press_{rid}"]))
 
     for slot, what in (("save", "Save"), ("tele", "Tele")):
         note(f"Saveloc's {slot} slots. jh_{slot}_<n> (saveloc.cfg) runs jh_slm_{slot}_<n>, so the pause menu and this one pick the same slot")
@@ -366,6 +436,17 @@ def config():
             f"alias jh_slm_maptext_part jh_slm_maptext_p_{state}", "jh_slm_new")
     add("jh_slm_maptext_p_on", "")
     add("jh_slm_maptext_p_off", *alpha("VisualsMapText_On", 0), *alpha("VisualsMapText_Off", 255))
+
+    note("Visuals' Water particles. jh_water_particles_<on|off> (cfg/jh/settings/visuals.cfg) runs these, so HUD Settings counts too.",
+         "Its key also sets HUD Settings' checkbox, reloads the particles' materials, and reloads the HUD when the menu closes, so",
+         "the checkbox shows it")
+    for state, other in (("on", "off"), ("off", "on")):
+        add(f"jh_slm_particles_{state}", f"alias jh_slm_particles_anim testhudanim VisualsMenu_Particles_{state.title()}",
+            f"alias jh_slm_particles_part jh_slm_particles_p_{state}", f"alias jh_slm_particles_go jh_slm_particles_to_{other}", "jh_slm_new")
+        add(f"jh_slm_particles_to_{state}", f"jh_water_particles_{state}", f"jh_m_drawwaterparticles_{state}", "jh_reloadwaterparticles",
+            "jh_slm_moved")
+    add("jh_slm_particles_p_on", "")
+    add("jh_slm_particles_p_off", *alpha("VisualsParticles_On", 0), *alpha("VisualsParticles_Off", 255))
 
     note("Spray's Fullbright and Wallhack. They pick which version of each spray its key uses. No spray is both, so each turns the other",
          "off. jh_slm_mode_<fb|wh> is what its key runs next")
@@ -413,7 +494,7 @@ def config():
                                         + [c for n in labels for c in alpha(f"SpeedoPos{a.upper()}_{n}", 255)]))
 
     note("Start closed and off until a mode loads, on slot 0 like jh_saveloc and jh_tele, with map text on (jh_setup.cfg turns it on too)")
-    out += ["jh_slm_off", "jh_slm_save_0", "jh_slm_tele_0", "jh_slm_maptext_on", "jh_slm_set_none", "jh_slm_step_1", "jh_slm_y_d", "jh_slm_x_d"]
+    out += ["jh_slm_off", "jh_slm_save_0", "jh_slm_tele_0", "jh_slm_maptext_on", "jh_slm_particles_on", "jh_slm_set_none", "jh_slm_step_1", "jh_slm_y_d", "jh_slm_x_d"]
     write("cfg/jh/binds/slotmenus.cfg", out)
 
 

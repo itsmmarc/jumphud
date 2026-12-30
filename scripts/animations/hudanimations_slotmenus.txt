@@ -189,6 +189,117 @@ event VisualsMenu_Pulse_6
     Animate          VisualsPulse_6          Alpha    0       Linear      0.0    0.3
 }
 
+event VisualsMenu_Press_7
+{
+    RunEventChild    HudPlayerStatus    VisualsMenu_Pulse_7    0.0
+}
+
+event VisualsMenu_Pulse_7
+{
+    Animate          VisualsPulse_7          Alpha    255     Linear      0.0    0.0
+    Animate          VisualsPulse_7          Alpha    0       Linear      0.0    0.3
+}
+
+event VisualsMenu_Press_2_1
+{
+    RunEventChild    HudPlayerStatus    VisualsMenu_Pulse_2_1    0.0
+}
+
+event VisualsMenu_Pulse_2_1
+{
+    Animate          VisualsPulse_2_1        Alpha    255     Linear      0.0    0.0
+    Animate          VisualsPulse_2_1        Alpha    0       Linear      0.0    0.3
+}
+
+event VisualsMenu_Press_2_2
+{
+    RunEventChild    HudPlayerStatus    VisualsMenu_Pulse_2_2    0.0
+}
+
+event VisualsMenu_Pulse_2_2
+{
+    Animate          VisualsPulse_2_2        Alpha    255     Linear      0.0    0.0
+    Animate          VisualsPulse_2_2        Alpha    0       Linear      0.0    0.3
+}
+
+event VisualsMenu_Press_2_3
+{
+    RunEventChild    HudPlayerStatus    VisualsMenu_Pulse_2_3    0.0
+}
+
+event VisualsMenu_Pulse_2_3
+{
+    Animate          VisualsPulse_2_3        Alpha    255     Linear      0.0    0.0
+    Animate          VisualsPulse_2_3        Alpha    0       Linear      0.0    0.3
+}
+
+event VisualsMenu_Press_2_4
+{
+    RunEventChild    HudPlayerStatus    VisualsMenu_Pulse_2_4    0.0
+}
+
+event VisualsMenu_Pulse_2_4
+{
+    Animate          VisualsPulse_2_4        Alpha    255     Linear      0.0    0.0
+    Animate          VisualsPulse_2_4        Alpha    0       Linear      0.0    0.3
+}
+
+event VisualsMenu_Press_2_5
+{
+    RunEventChild    HudPlayerStatus    VisualsMenu_Pulse_2_5    0.0
+}
+
+event VisualsMenu_Pulse_2_5
+{
+    Animate          VisualsPulse_2_5        Alpha    255     Linear      0.0    0.0
+    Animate          VisualsPulse_2_5        Alpha    0       Linear      0.0    0.3
+}
+
+event VisualsMenu_Press_2_6
+{
+    RunEventChild    HudPlayerStatus    VisualsMenu_Pulse_2_6    0.0
+}
+
+event VisualsMenu_Pulse_2_6
+{
+    Animate          VisualsPulse_2_6        Alpha    255     Linear      0.0    0.0
+    Animate          VisualsPulse_2_6        Alpha    0       Linear      0.0    0.3
+}
+
+event VisualsMenu_Press_2_7
+{
+    RunEventChild    HudPlayerStatus    VisualsMenu_Pulse_2_7    0.0
+}
+
+event VisualsMenu_Pulse_2_7
+{
+    Animate          VisualsPulse_2_7        Alpha    255     Linear      0.0    0.0
+    Animate          VisualsPulse_2_7        Alpha    0       Linear      0.0    0.3
+}
+
+// Its pages
+event VisualsMenu_Page_1
+{
+    RunEventChild    HudPlayerStatus    VisualsMenu_PageShow_1    0.0
+}
+
+event VisualsMenu_PageShow_1
+{
+    Animate          VisualsPage_1           Alpha    255     Linear      0.0    0.0
+    Animate          VisualsPage_2           Alpha    0       Linear      0.0    0.0
+}
+
+event VisualsMenu_Page_2
+{
+    RunEventChild    HudPlayerStatus    VisualsMenu_PageShow_2    0.0
+}
+
+event VisualsMenu_PageShow_2
+{
+    Animate          VisualsPage_1           Alpha    0       Linear      0.0    0.0
+    Animate          VisualsPage_2           Alpha    255     Linear      0.0    0.0
+}
+
 // Spray
 event SprayMenu_Open
 {
@@ -886,7 +997,7 @@ event SavelocMenu_TeleShow_10
     Animate          SavelocTele_10          Alpha    255     Linear      0.0    0.0
 }
 
-// Visuals' Map text
+// Visuals' Map text and Water particles
 event VisualsMenu_MapText_On
 {
     RunEventChild    HudPlayerStatus    VisualsMenu_MapTextShow_On    0.0
@@ -907,6 +1018,28 @@ event VisualsMenu_MapTextShow_Off
 {
     Animate          VisualsMapText_On       Alpha    0       Linear      0.0    0.0
     Animate          VisualsMapText_Off      Alpha    255     Linear      0.0    0.0
+}
+
+event VisualsMenu_Particles_On
+{
+    RunEventChild    HudPlayerStatus    VisualsMenu_ParticlesShow_On    0.0
+}
+
+event VisualsMenu_ParticlesShow_On
+{
+    Animate          VisualsParticles_On     Alpha    255     Linear      0.0    0.0
+    Animate          VisualsParticles_Off    Alpha    0       Linear      0.0    0.0
+}
+
+event VisualsMenu_Particles_Off
+{
+    RunEventChild    HudPlayerStatus    VisualsMenu_ParticlesShow_Off    0.0
+}
+
+event VisualsMenu_ParticlesShow_Off
+{
+    Animate          VisualsParticles_On     Alpha    0       Linear      0.0    0.0
+    Animate          VisualsParticles_Off    Alpha    255     Linear      0.0    0.0
 }
 
 // Spray's Fullbright and Wallhack

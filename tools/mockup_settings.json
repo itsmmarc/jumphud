@@ -2166,7 +2166,14 @@
           ],
           "groups": [
             {
-              "id": "sprayBinds",
+              "id": "sprayMenu",
+              "title": "Spray Menu",
+              "settings": [],
+              "info": "sprayMenuBind"
+            },
+            {
+              "id": "sprayCommands",
+              "title": "Spray Commands",
               "settings": [],
               "info": "tempusSprayBinds"
             }

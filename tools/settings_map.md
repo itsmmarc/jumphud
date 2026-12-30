@@ -72,7 +72,7 @@ Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte
 | drawBrushModels | toggle | Cvar `r_drawbrushmodels` | | |
 | drawWater | toggle | Cvar `mat_drawwater` | | |
 | drawWaterFog | toggle | Cvar `fog_enable_water_fog` | | |
-| drawWaterParticles | toggle | `jh_water_particles_{on\|off}` | `jh_water_particles*.txt` | |
+| drawWaterParticles | toggle | `jh_water_particles_{on\|off}` | `jh_water_particles*.txt` | The in-game Visuals menu has it too, and reloads its materials straight away (`jh_slm_particles_*`) |
 | drawStaticProps | toggle | Cvar `r_drawstaticprops` | | |
 | drawDetailProps | toggle | Cvar `r_drawdetailprops` | | |
 | drawOverlays | toggle | Cvar `r_renderoverlayfragment` | | |
@@ -91,7 +91,7 @@ The page's sections are Spraypaint, Weapon Sprays and Spray Binds. The mockup dr
 | spraySize | Small, Medium, Large | `jh_sprayp_size_{small\|default\|large}` | `jh_spraypaint_size.txt` | Medium → `default` (clears the file). |
 | tempusSpray1-3 | Default, the 19 `cfg/jh/core/spraylist.cfg` names | `jh_tspray<n>_{default\|<name in lower case>}` | `jh_tspray<n>.txt` | Works on Linux (tested 2026-12-16). The Tempus plugin's three decals (1 `hud/obj_circle_blue.vmt`, 2 `tools/toolshint.vmt`, 3 `vgui/achievements/tf_soldier_crouch_rocket_jump.vmt`) are **patch** materials: they `#base` the log file, then `<name>_default.vmt`, whose `include` is `<name>_orig.vmt` (the game's original). Picking a spray logs `x { include materials/<Name>.vmt }`, so the spray's own shader is used (the FB and WH ones and WallhackLarge are UnlitGeneric; the WH ones add `$ignorez`). All but WallhackLarge and Golly are 4096 units across (texture width x `$decalscale`: 4 for the 1024 textures, 8 for the 512 dev ones), tiled at `scale` = 2 x `$decalscale`. Aliases in `cfg/jh/settings/jumpsettings.cfg`; applied by `jh_reloadkeymaterials` (tested on the main menu 2026-12-09 with ImagePanels showing the three materials). |
 
-The Spraypaint section's bind list (`SprayBinds`) and the Spray Binds section (`TempusSprayBinds`) have no settings. They're the mockup's group `info` blocks: the commands, as buttons that print them to the console and open it (`build_settings_menu.spray_binds`, `tempus_spray_binds`).
+The Spraypaint section's bind list (`SprayBinds`) and the Spray Binds section (`SprayMenuBind`, `TempusSprayBinds`) have no settings. They're the mockup's group `info` blocks: the commands, as buttons that print them to the console and open it (`build_settings_menu.spray_binds`, `spray_menu_bind`, `tempus_spray_binds`).
 
 ## Speedos page
 
