@@ -1,4 +1,4 @@
-# Writes cfg/jh/settings/tempusspeedo.cfg: the Tempus speedo's position, color, additive and background aliases
+# Writes cfg/jh/settings/tempusspeedo.cfg: the Tempus speedo's position, color, suffix, additive and background aliases
 # (HUD Settings > Speedos > Tempus Speedo). Usage, from the HUD root: python tools/build_tempus_speedo.py
 # build_settings_menu.py and build_preview.py import the positions from here.
 import re
@@ -66,7 +66,7 @@ def main():
            "// jh_tspeedo_y_<n>, jh_tspeedo_x_<n> and jh_tspeedo_c_<color> only run the Tempus command. The ones with a p (yp, xp, cp) also save",
            "// it (HUD Settings and the Speedo Position menu run these). The saved files hold one alias name and are exec'd. An empty file (Default, or a position that",
            "// was never picked) sends nothing, so the player's own configs aren't overridden.",
-           "// jh_tempusspeedo_apply runs the saved position and color: on class switch, when switching to Jump Mode and with the hotbar's Tempus speedo buttons, all",
+           "// jh_tempusspeedo_apply runs the saved position, color and suffix: on class switch, when switching to Jump Mode and with the hotbar's Tempus speedo buttons, all",
            "// through jh_tempusspeedo_load, which then runs the player's own color or position (#user/tempus_speedo.cfg).",
            "// jh_tempusspeedo_spawn turns on the speedos picked for Auto enable speedos on spawn, on class switch and when switching to Jump Mode: with the hotbar's",
            "// buttons it would undo them.", rule]
@@ -76,13 +76,13 @@ def main():
             out.append(f'alias {n}_clear "sixense_clear_bindings; sixense_write_bindings jumphud/{n}.txt"')
             out.append(f'alias {n}_log "con_logfile cfg/jumphud/{n}.txt"')
 
-    files("jh_tspeedo_y", "jh_tspeedo_x", "jh_tspeedo_c", "jh_tspeedo_additive", "jh_tspeedobg_y", "jh_tspeedobg_x", "jh_tspeedobg_lines", "jh_tspeedobg_round", "jh_tspeedobg_alpha",
+    files("jh_tspeedo_y", "jh_tspeedo_x", "jh_tspeedo_c", "jh_tspeedo_suffix", "jh_tspeedo_additive", "jh_tspeedobg_y", "jh_tspeedobg_x", "jh_tspeedobg_lines", "jh_tspeedobg_round", "jh_tspeedobg_alpha",
           "jh_tspeedo_spawn", "jh_tspeedo_auto")
-    out += ["", 'alias jh_tempusspeedo_apply "exec jumphud/jh_tspeedo_y.txt; exec jumphud/jh_tspeedo_x.txt; exec jumphud/jh_tspeedo_c.txt"',
+    out += ["", 'alias jh_tempusspeedo_apply "exec jumphud/jh_tspeedo_y.txt; exec jumphud/jh_tspeedo_x.txt; exec jumphud/jh_tspeedo_c.txt; exec jumphud/jh_tspeedo_suffix.txt"',
             "// a position and color set in the player's file replace the ones picked in the menu",
             'alias jh_tempusspeedo_load "jh_tempusspeedo_apply; exec #user/tempus_speedo.cfg"',
-            "// back to the defaults (jh_customization_reset). It doesn't send anything to the server",
-            'alias jh_tempusspeedo_reset "jh_tspeedo_yp_reset; jh_tspeedo_xp_reset; jh_tspeedo_cp_default; jh_tspeedo_additive_on; jh_tspeedobg_lines_clear; '
+            "// back to the defaults (jh_customization_reset). Only the color and suffix are sent to the server",
+            'alias jh_tempusspeedo_reset "jh_tspeedo_yp_reset; jh_tspeedo_xp_reset; jh_tspeedo_cp_default; jh_tspeedo_suffix_reset; jh_tspeedo_additive_on; jh_tspeedobg_lines_clear; '
             'jh_tspeedobg_round_clear; jh_tspeedobg_alpha_clear; jh_tspeedo_auto_clear; jh_tspeedo_spawn_clear"']
 
     out += ["", "// AUTO ENABLE ON SPAWN. jh_tspeedo_s_<speedos> sets all three, so the ones that aren't picked turn off. jh_tspeedo_spawn.txt holds",
@@ -106,6 +106,12 @@ def main():
         n = c.lower()
         out.append(f'alias jh_tspeedo_cp_{n} "jh_tspeedo_c_clear; jh_tspeedo_c_log; echo jh_tspeedo_c_{n}; console_unlog; jh_tspeedo_c_{n}"')
     out.append('alias jh_tspeedo_cp_default "jh_tspeedo_c_clear; sm_speedored; sm_speedored"    // the saved file stays empty, so spawning sends no color. The second sm_speedored goes back to the plugin default')
+
+    out += ["", "// SUFFIX: the u/s after each speed, on by default. Picking either saves it, so an empty file (never picked, or Reset) sends nothing on spawn"]
+    for n, state in ((1, "on"), (0, "off")):
+        out.append(f'alias jh_tspeedo_suffix_{n} "sm_speedosuffix {n}"')
+        out.append(f'alias jh_tspeedo_suffix_{state} "jh_tspeedo_suffix_clear; jh_tspeedo_suffix_log; echo jh_tspeedo_suffix_{n}; console_unlog; jh_tspeedo_suffix_{n}"')
+    out.append('alias jh_tspeedo_suffix_reset "jh_tspeedo_suffix_clear; jh_tspeedo_suffix_1"    // the saved file stays empty, like Default color')
 
     out += ["", "// ADDITIVE COLOR: \"additive\" on the CenterPrintText font (resource/clientscheme.res), 1 by default. Only changes after a restart",
             'alias jh_tspeedo_additive_on "jh_tspeedo_additive_clear"',

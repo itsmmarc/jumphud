@@ -133,6 +133,7 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "tempusSpeedoXoff": {TS.value(v): f"jh_tspeedo_xp_{v}" for v in TS.XS},
         "tempusSpeedoColor": color("jh_tspeedo_cp_", Default="jh_tspeedo_cp_default", Rainbow="jh_tspeedo_cp_rainbow"),
         "tempusSpeedoAdditive": toggle("jh_tspeedo_additive_on", "jh_tspeedo_additive_off"),
+        "tempusSpeedoSuffix": toggle("jh_tspeedo_suffix_on", "jh_tspeedo_suffix_off"),
         "tempusSpeedoAuto": toggle("jh_tspeedo_auto_on", "jh_tspeedo_auto_off"),
         "tempusSpeedoSpawn": {s: f"jh_tspeedo_sp_{n}" for s, n in SPAWN.items()},
         "tempusSpeedoLines": choices(["1 Speedo", "2 Speedos", "3 Speedos"], [f"jh_tspeedobg_lines_{n}" for n in (1, 2, 3)]),

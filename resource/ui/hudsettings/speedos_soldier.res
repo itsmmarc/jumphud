@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU: List_speedos_soldier, from mainmenu_settings.res (jumphud-svelte 4fbcec2), made by
+// HUD SETTINGS MENU: List_speedos_soldier, from mainmenu_settings.res (jumphud-svelte 2d76e85 (with uncommitted changes)), made by
 // tools/build_settings_menu.py. #base'd by a logged file (jh_m_view or jh_m_pop) while it shows.
 "speedos_soldier.res"
 {

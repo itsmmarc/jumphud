@@ -1,5 +1,5 @@
 {
-  "source": "jumphud-svelte 21b8981 (with uncommitted changes)",
+  "source": "jumphud-svelte 2d76e85 (with uncommitted changes)",
   "repo": "D:/Files/_DEV/jumphud-svelte",
   "pages": [
     {
@@ -1291,6 +1291,13 @@
                   "tags": [
                     "Restart"
                   ]
+                },
+                {
+                  "type": "toggle",
+                  "id": "tempusSpeedoSuffix",
+                  "label": "Speedo Suffix",
+                  "default": true,
+                  "appliesNow": true
                 },
                 {
                   "type": "toggle",

@@ -281,8 +281,9 @@ def _hud(screen, notes):
     # the Tempus plugin's speedo, in its own section and the overview, in CenterPrintText like the real one (it's in the font
     # files, so it follows Main Font), 3 below the top of the background (tempusspeedobg_base.res). With Auto enable
     # speedos on spawn it shows the picked ones. Without it, its own section shows as many as the Height fits and the
-    # overview shows none, as in the game. The speeds are one label, too narrow for two on a line, so each font's own
-    # line height spaces them. There's a label per set, since a log can't write a text with spaces.
+    # overview shows none, as in the game. The speeds are one label, so each font's own line height spaces them. Its
+    # text is a JH_Speedo_* token in resource/chat_english.txt, which has the line breaks: a log can't write those or
+    # spaces, but it can write the token's name, so Speedo Suffix swaps it for the one with u/s.
     ts_view = full("TempusSpeedo", 3)
     screen.add(ts_view)
     on_view(lambda vk: [(ts_view, "Visible", int(hud_view(vk, None, "tempusSpeedo")))])
@@ -298,17 +299,23 @@ def _hud(screen, notes):
     # the text: a box per number of speeds, at its position, so moving it logs one key each
     ts_text, ts_texts = {}, []
     for n in TS.BG_TALL:
-        ts_text[n] = pbox(f"Text{n}", 300, 322, 40, 24 * n, 2)
+        ts_text[n] = pbox(f"Text{n}", 280 + TS.BG_PAD, 322, 120, 24 * n, 2)
         ts_view.add(ts_text[n])
 
     def ts_label(parent, letters):
         """The speeds for letters, twice: Additive Color needs its own font, and jh_m_view already sets each label's."""
         pair = [text(Panel(name, "CExLabel", 0, 0, "f0", "f0", 1, MouseInputEnabled=0,
-                           LabelText=" ".join({"H": "520", "V": "390", "A": "650"}[c] for c in letters),
-                           TextAlignment="north", FGColor=TS.DEFAULT_COLOR, CenterWrap=1), family, T_SPEEDOBG)
+                           FGColor=TS.DEFAULT_COLOR), family, T_SPEEDOBG)
                 for name, family in (("Speeds", "Center"), ("SpeedsAdd", "CenterAdd"))]
         parent.add(*pair)
         ts_texts.append(pair)
+        # Center centers each line. Elsewhere they're left aligned, and H on its own, which has no "H:", starts 9 further in
+        # (measured in-game). That's in the preview's units, as both views that show it are at zoom 1.
+        indent = round(9 * PW / SW) if letters == "H" else 0
+        on("tempusSpeedoXoff", lambda v: [(t, k, x) for t in pair for k, x in zip(
+            ("TextAlignment", "Wrap", "CenterWrap", "XPos"),
+            ("north", 0, 1, 0) if v == "Center" else ("north-west", 1, 0, indent))])
+        on("tempusSpeedoSuffix", lambda v: [(t, "LabelText", f"#JH_Speedo_{letters}{'_Suffix' if v else ''}") for t in pair])
 
     for n in TS.BG_TALL:
         auto_on, auto_off, section = full("AutoOn", 1), full("AutoOff", 1), full("Section", 1)
@@ -332,7 +339,8 @@ def _hud(screen, notes):
 
     def ts_across(v):
         left = 280 if v in ("", "Center") else min(max(280 + (float(v) - TS.DEFAULT_X) * SW, 0), SW - 80)
-        return [c for n in TS.BG_TALL for c in ((ts_bgs[n], "XPos", pf(left / SW)), (ts_text[n], "XPos", pf((left + 20) / SW)))]
+        text_left = left - 20 if v == "Center" else left + TS.BG_PAD     # its box is 120 wide, the background 80
+        return [c for n in TS.BG_TALL for c in ((ts_bgs[n], "XPos", pf(left / SW)), (ts_text[n], "XPos", pf(text_left / SW)))]
     on("tempusSpeedoXoff", ts_across)
     on("tempusSpeedoAdditive", lambda v: [c for t in ts_texts for c in ((t[0], "Visible", int(not v)), (t[1], "Visible", int(v)))])
     on("tempusSpeedoColor", lambda v: [

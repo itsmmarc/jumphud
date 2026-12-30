@@ -117,7 +117,7 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
   `jh/menu/settings_menu.cfg` execs it at its end, so a restart keeps it without sending the server a command. The horizontal default (0.4555)
   isn't one of its values, and `c` (`sm_speedo_xoff -1`) is Center. The opacity slider (`step_slider`) is a button per
   step that logs the thumb's `XPos`. Hold Time (the mockup's `steps` control) uses it too, with `show_value` for the picked value. Settings with the mockup's `appliesNow` leave out `jh_m_pending_on`. In the preview,
-  the speeds are one wrapped label, so each Main Font's own line height spaces them, Rainbow shows white and Default shows the plugin's
+  the speeds are one label (`JH_Speedo_*` in `resource/chat_english.txt`, which has the line breaks; Speedo Suffix swaps the token), centered when the position is Center and left aligned otherwise, so each Main Font's own line height spaces them, Rainbow shows white and Default shows the plugin's
   own colour (`build_tempus_speedo.DEFAULT_COLOR`). Additive Color swaps to a second label per height, in the
   `Preview_CenterAdd_*` fonts. Default, and a position that was never picked, send nothing to the server; Reset runs
   `jh_tspeedo_yp_reset`, not the 0.67 pick, which saves and sends it. The HUD's

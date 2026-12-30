@@ -257,6 +257,7 @@ These change the Tempus plugin's own speedo, which you turn on with the Tempus s
 | Position                     | Move Speedo opens the in-game Speedo Position menu          | Not set  |
 | Color                        | Default, Rainbow, standard colors                           | Default  |
 | Additive Color               | On, off (**Restart**)                                       | On       |
+| Speedo Suffix                | On, off. Shows u/s after each speed                         | On       |
 | Auto enable speedos on spawn | On, off                                                     | Off      |
 | Speedos                      | H, V and A, each on or off (only shown with auto enable on) | H        |
 | Background > Show Background | On, off                                                     | Off      |
@@ -272,7 +273,7 @@ These change the Tempus plugin's own speedo, which you turn on with the Tempus s
 
 **Auto enable speedos on spawn** turns on the speedos you pick (H: horizontal, V: vertical, A: absolute) and turns off the others. It needs the class configs in the [config guide](CONFIG_GUIDE.md). Picking speedos also sets the background's Height to fit them, which you can still change after.
 
-Position and color apply as soon as you pick them. They're applied again when you use the Tempus speedo keys, and when you spawn if you've set up the class configs in the [config guide](CONFIG_GUIDE.md).
+Position, color and suffix apply as soon as you pick them. They're applied again when you use the Tempus speedo keys, and when you spawn if you've set up the class configs in the [config guide](CONFIG_GUIDE.md).
 
 # Dynamic color ranges
 
