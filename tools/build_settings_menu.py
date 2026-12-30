@@ -887,7 +887,8 @@ def write_previews():
             canvas = Image.new("RGBA", (tw * 8, th * 8), (42, 43, 36, 255))   # bg-dev-surface
             scale = min(canvas.width / src.width, canvas.height / src.height)
             fit = src.resize((round(src.width * scale), round(src.height * scale)), Image.LANCZOS)
-            canvas.alpha_composite(fit, ((canvas.width - fit.width) // 2, (canvas.height - fit.height) // 2))
+            left = canvas.width - fit.width if sid in SA.ALIGN_RIGHT else (canvas.width - fit.width) // 2
+            canvas.alpha_composite(fit, (left, (canvas.height - fit.height) // 2))
             img = canvas
         else:
             scale = max(tw / src.width, th / src.height)

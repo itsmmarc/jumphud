@@ -260,6 +260,7 @@ NEW_ALIASES = {
 # Tiles' images: the mockup's previews (src/lib/assets/previews/<id>-<option>.webp), made into textures by the builder.
 # object-contain ones are fitted inside the tile on the menu's surface colour, like the mockup's.
 CONTAIN = {"viewmodels", "tfXhairStyle"}
+ALIGN_RIGHT = {"viewmodels"}     # the launcher runs off the image's right edge, so it has to touch the tile's
 ALIGN_LEFT = {("scoreboardStyle", "Detailed")}
 
 # Section Reset buttons (hasPreset): the HUD's presets, run before the section's settings go back to their defaults
