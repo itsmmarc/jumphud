@@ -40,7 +40,7 @@
 						"XPos"	"0"
 						"ZPos"	"1"
 						"Wide"	"298"
-						"Tall"	"404"
+						"Tall"	"428"
 						"Drop"
 						{
 							"ControlName"	"ImagePanel"

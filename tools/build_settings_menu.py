@@ -694,7 +694,7 @@ color_opens = {}     # colour setting id -> its picker's place and its row's cli
 def hide_row(s, row, ry, rh, body, cont, later, content, content_h, top, bh):
     """The mockup's shownWhen: the row only shows while another setting has a value. Every other value's log hides it
     and moves what's under it up by its height: the rest of the section's body, the section's and body's heights, the
-    sections after it and the Content's end. A colour row under it gets a copy of its click that opens its picker that
+    sections after it and the Content's shadow. A colour row under it gets a copy of its click that opens its picker that
     much higher (a logged value can't hold a command, which has spaces), and the log swaps the clicks. Returns the
     log's changes."""
     ch = [(row, "Visible", 0)]
@@ -727,7 +727,9 @@ def hide_row(s, row, ry, rh, body, cont, later, content, content_h, top, bh):
             assert kind not in ("dropdown", "fonts", "glyphs", "sprays"), f"{s['id']} hides a row above {c.name}'s popover"
     ch += [(body, "Tall", bh - rh), (cont, "Tall", SECTION + bh - rh)]
     ch += [(sec_box, "YPos", sec_box.keys["YPos"] - rh) for sec_box in later]
-    ch += [(content, "Tall", max(content_h - rh, LIST_H)), (child(content, "Drop"), "YPos", content_h - rh)]
+    # The Content keeps its full height: TF2 sets the scroll range before a reload applies a new one, so a row shown while
+    # the menu is open left the list's end out of reach. While the row is hidden the list ends rh units lower, on the grid
+    ch.append((child(content, "Drop"), "YPos", content_h - rh))
     return ch
 
 

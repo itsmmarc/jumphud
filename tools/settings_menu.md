@@ -173,7 +173,9 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
   `sprayMenuBind`, `tempusSprayBinds`) is a block after them (`INFO` in the builder). A section can have only info (Spray Binds).
 - **Rows shown only for one value** (the mockup's `shownWhen`, `hide_row`): every other value of the setting they
   follow logs the row's `Visible 0` and moves everything under it up by its height (the rest of the body, the
-  section's, body's and grid's heights, the sections after it, the Content's end and its `Drop`). A colour row under it
+  section's, body's and grid's heights, the sections after it and the Content's `Drop`). The Content's
+  own height never changes: TF2 sets the scroll range before a reload applies a new height, so the list couldn't scroll
+  to its end after the row showed. While it's hidden, the list scrolls that much past its end. A colour row under it
   gets a hidden copy of its click (`Click_S`) whose command opens its picker that much higher (`jh_m_opens_<id>`), and
   the log swaps the two, since a logged value can't hold a command. One per section, and only colour
   popovers under it so far: the builder stops otherwise. A row that's hidden by default (Tempus Speedo's Speedos) works the other way
