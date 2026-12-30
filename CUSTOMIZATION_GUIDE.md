@@ -197,16 +197,17 @@ Each speedo section has a **Reset** button that puts that section back to JumpHU
 
 ## Soldier Speedos
 
-| Option                 | Choices                                                                | Default                               |
-| ---------------------- | ---------------------------------------------------------------------- | ------------------------------------- |
-| Speedos > Slot 1-4     | None, Horizontal Speedo, Vertical Speedo, Absolute Speedo, Heighto     | None, Horizontal, Heighto, None       |
-| Style > Size           | Small, Medium, Large                                                   | Medium                                |
-| Style > Rounding       | On, off                                                                | On                                    |
-| Style > Shadows        | On, off                                                                | On                                    |
-| Style > Heighto Units  | Height, Velocity                                                       | Height                                |
-| Colors                 | Horizontal, Vertical, Absolute and Heighto: Dynamic, Rainbow or Static | Dynamic                               |
-| Dynamic Colors         | Main, Close and Good colors: standard colors                           | White, light blue, bright green       |
-| Heighto Dynamic Colors | Main, Re-Double, Re-Triple and Max Velocity colors: standard colors    | White, light blue, bright green, gold |
+| Option                        | Choices                                                                | Default                               |
+| ----------------------------- | ---------------------------------------------------------------------- | ------------------------------------- |
+| Speedos > Slot 1-4            | None, Horizontal Speedo, Vertical Speedo, Absolute Speedo, Heighto     | None, Horizontal, Heighto, None       |
+| Style > Size                  | Small, Medium, Large                                                   | Medium                                |
+| Style > Rounding              | On, off                                                                | On                                    |
+| Style > Shadows               | On, off                                                                | On                                    |
+| Style > Heighto Units         | Height, Velocity                                                       | Height                                |
+| Style > Update Heighto on Hit | On (height of the last rocket), off (total height climbed)             | On                                    |
+| Colors                        | Horizontal, Vertical, Absolute and Heighto: Dynamic, Rainbow or Static | Dynamic                               |
+| Dynamic Colors                | Main, Close and Good colors: standard colors                           | White, light blue, bright green       |
+| Heighto Dynamic Colors        | Main, Re-Double, Re-Triple and Max Velocity colors: standard colors    | White, light blue, bright green, gold |
 
 The default dynamic colors (apart from white) aren't standard colors. To get them back, use the section's **Reset**, which also resets the rest of the section.
 

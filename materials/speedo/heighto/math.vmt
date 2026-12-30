@@ -73,6 +73,8 @@
         "$bottom"                               "0.0"
         "$max_speed"                            "0.0"
         "$useVelocity"                          "0"
+        // 1: a rocket hit in the air restarts the height. 0: show the total height since last standing (jh_heighto_reset.txt)
+        "$h_perHit"                             "1"
         // the prediction (see MARK: HEIGHTO)
         "$h_x"                                  "0.0"
         "$h_y"                                  "0.0"
@@ -900,12 +902,37 @@
                         "greaterVar"                    "$bottom"
                         "resultVar"                     "$h_base"
                 }
+                // from: on a launch, the low point. $h_perHit 0: the lowest point since last standing, so falling between rockets doesn't restart the total
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_from"
+                        "srcVar2"                       "$bottom"
+                        "lessEqualVar"                  "$h_from"
+                        "greaterVar"                    "$bottom"
+                        "resultVar"                     "$h_a"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_perHit"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_a"
+                        "greaterVar"                    "$bottom"
+                        "resultVar"                     "$h_a"
+                }
                 "LessOrEqual"
                 {
                         "srcVar1"                       "$h_launch"
                         "srcVar2"                       "$0"
                         "lessEqualVar"                  "$h_from"
-                        "greaterVar"                    "$bottom"
+                        "greaterVar"                    "$h_a"
+                        "resultVar"                     "$h_from"
+                }
+                "LessOrEqual"
+                {
+                        "srcVar1"                       "$h_stand"
+                        "srcVar2"                       "$0"
+                        "lessEqualVar"                  "$h_from"
+                        "greaterVar"                    "$h_z"
                         "resultVar"                     "$h_from"
                 }
                 "LessOrEqual"
@@ -1197,6 +1224,13 @@
                         "srcVar2"                       "$0.5"
                         "resultVar"                     "$h_b"
                 }
+                // $h_perHit 0: a hit doesn't move the start of the height. Velocity ($h_base above) is always the last blast's
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_a"
+                        "srcVar2"                       "$h_perHit"
+                        "resultVar"                     "$h_a"
+                }
                 "LessOrEqual"
                 {
                         "srcVar1"                       "$h_a"
@@ -1450,6 +1484,13 @@
                         "greaterVar"                    "$h_slowed"
                         "resultVar"                     "$h_slowed"
                 }
+                // $h_perHit 0: ignore blasts that only slow the fall
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_slowed"
+                        "srcVar2"                       "$h_perHit"
+                        "resultVar"                     "$h_slowed"
+                }
                 // left = the fall speed right after the blast: the speed now - 800 * the time since. The blast hit about a sample after fallT
                 "Subtract"
                 {
@@ -1627,6 +1668,13 @@
                         "srcVar2"                       "$0"
                         "lessEqualVar"                  "$h_fastFall"
                         "greaterVar"                    "$0"
+                        "resultVar"                     "$h_fastFall"
+                }
+                // $h_perHit 0: a small rise after a fall doesn't replace the total
+                "Multiply"
+                {
+                        "srcVar1"                       "$h_fastFall"
+                        "srcVar2"                       "$h_perHit"
                         "resultVar"                     "$h_fastFall"
                 }
                 // start the next sample

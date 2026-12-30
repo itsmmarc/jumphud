@@ -103,6 +103,7 @@ The Spraypaint section's bind list (`SprayBinds`) and the Spray Binds section (`
 | {soldier,demoman}Rounding | toggle | `jh_speedo_{s\|d}_round_{always\|never}` | `jh_speedo_{s\|d}_rounding.txt` | |
 | {soldier,demoman}Shadows | toggle | `jh_speedo_{s\|d}_shadows_{on\|off}` | `jh_speedo_{s\|d}_shadows.txt` | |
 | heightoUnits | Height, Velocity | `jh_heighto_mode_{height\|velocity}` | `jh_heighto_mode.txt` | |
+| heightoReset | toggle | `jh_heighto_reset_{on\|off}` | `jh_heighto_reset.txt` | On (empty file): a rocket hit in the air restarts the height. Off sets `$h_perHit` 0 in `heighto/math.vmt`: the total since last standing, falls included |
 | {owner}{H,V,A}Mode + Color | Dynamic, Rainbow, Static colour | `jh_color_speedos_{s\|d}_{h\|v\|a}_{dynamic\|<color>}`, `jh_color_bspeedo_{h\|v}_*` | `jh_color_speedos_*.txt`, `jh_color_bspeedo_*.txt` | **NEW**: per-speedo Rainbow. Today's Rainbow is the global `jh_speedorainbow` (`jh_speedorainbow.txt`). |
 | soldierHeightoMode + Color | Dynamic, Rainbow, Static colour | `jh_color_heighto_{dynamic\|<color>}` | `jh_color_heighto.txt` | **NEW**: Rainbow |
 | {owner}{Main,Close,Good} | colours | `jh_speedo_{s\|d}_dynclr_{main\|cl\|good}_<color>`, `jh_bspeedo_dynclr_*` | `jh_*_dynclr_{main\|close\|good}.txt` | The colour files are in lower-case folders (`speedo/colors/colormain/` etc.): on Linux a capital letter in a folder of a logged `#base` path doesn't load. |

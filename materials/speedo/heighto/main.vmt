@@ -20,6 +20,7 @@
 // CONSTANTS
 // --------------------------------------------------------------
 "#base"                 "../../../../../cfg/jumphud/jh_heighto_mode.txt"
+"#base"                 "../../../../../cfg/jumphud/jh_heighto_reset.txt"
 "#base"                 "../../../../../cfg/jumphud/jh_speedo_s_rounding.txt"
 "#base"                 "../const/rounding.vmt"
 "#base"                 "../const/framerate.vmt"

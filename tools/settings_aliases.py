@@ -196,6 +196,7 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "soldierShadows": toggle("jh_speedo_s_shadows_on", "jh_speedo_s_shadows_off"),
         "demomanShadows": toggle("jh_speedo_d_shadows_on", "jh_speedo_d_shadows_off"),
         "heightoUnits": choices(["Height", "Velocity"], ["jh_heighto_mode_height", "jh_heighto_mode_velocity"]),
+        "heightoReset": toggle("jh_heighto_reset_on", "jh_heighto_reset_off"),
         "demomanPrecise": toggle("jh_demo_hspeedo_range_precise", "jh_demo_hspeedo_range_def"),
         "barPrecise": toggle("jh_bspeedo_precise_on", "jh_bspeedo_precise_off"),
         "barClass": choices(["Demoman", "Soldier"], ["jh_bspeedo_class_demo", "jh_bspeedo_class_sol"]),

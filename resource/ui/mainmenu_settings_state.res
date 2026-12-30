@@ -53,6 +53,7 @@
 "#base"         "../../../../cfg/jumphud/jh_m_soldierrounding.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_soldiershadows.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_heightounits.txt"
+"#base"         "../../../../cfg/jumphud/jh_m_heightoreset.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_shorizontalmode.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_sverticalmode.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_sabsolutemode.txt"
