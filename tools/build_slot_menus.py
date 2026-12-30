@@ -296,8 +296,8 @@ def config():
     out += [rule, f"// SLOT KEY MENUS (Jump Mode). {MADE}", rule, "// BIND THESE", "//-------------",
             *(f"// jh_{menu.key}menu".ljust(24) + "open or close" for menu in MENUS),
             "// jh_slot1 to jh_slot10 (10 is the 0 key)", "//-------------",
-            "// They need sv_cheats 1, like the input display. Without it, the slot keys keep working as normal.",
-            "// jh_slot1 to 3 are also set by each mode (cfg/jh/modes/keys_jump.cfg, keys_casual.cfg), which turn these on and off."]
+            "// They need sv_cheats 1. Without it, the slot keys keep working as normal.",
+            "// jh_slot1 to 3 are also set by each mode (cfg/jh/modes/jump.cfg, casual.cfg), which turn these on and off."]
     add("jh_slm_none", "")
     for menu in MENUS:
         add(f"jh_{menu.key}menu", f"jh_slm_{menu.key}")
@@ -379,7 +379,7 @@ def config():
 
     note("Speedo Position takes the movement keys (and the null movement ones) while it's open. Only the presses: releasing a key",
          "still does what it did, so one that was held when the menu opened doesn't get stuck. Jump Mode picks jh_slm_moves_side",
-         "(cfg/jh/modes/keys_jump.cfg, keys_jump_mirror.cfg).")
+         "(cfg/jh/modes/keys.cfg, keys_mirror.cfg).")
     ways = {"forward": "up", "back": "down", "moveleft": "left", "moveright": "right"}
     add("jh_slm_moves_on", "alias jh_slm_moves jh_slm_moves_off", *(f"alias +jh_{k} jh_slm_go_{way}" for k, way in ways.items()), "jh_slm_moves_on_2")
     add("jh_slm_moves_on_2", *(f"alias +jh_null_{k} jh_slm_go_{way}" for k, way in ways.items()))
