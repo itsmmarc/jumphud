@@ -148,6 +148,7 @@ def default_command(sid):
     s = SETTINGS[sid]
     spec = SPECS[sid]
     if isinstance(spec, dict) and spec.get("kind") == "cvar":
+        assert not spec["opposite"], f"{sid}: resetting a cvar with an opposite isn't built yet"
         return f"{spec['cvar']} {int(s['default']) if isinstance(s['default'], bool) else s['default']}"
     if s["type"] == "speedoColor":
         return real_command(sid, s["default"])
@@ -815,7 +816,8 @@ def build_row(sid, s, w, y, broken):
     assert not s.get("note") or kind == "toggle", f"{sid}: a note on a {kind} row isn't built yet"
     if kind == "toggle":
         if spec.get("kind") == "cvar":
-            row, h = cvar_toggle(menu, sid, s["label"], w, y, spec["cvar"], note=s.get("note"))
+            row, h = cvar_toggle(menu, sid, s["label"], w, y, spec["cvar"], note=s.get("note"),
+                                opposite=spec["opposite"])
         else:
             row, h = toggle(menu, sid, s["label"], w, y, default=s["default"], note=s.get("note"))
     elif kind == "speedoToggles":

@@ -68,6 +68,8 @@ Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte
 | rocketTrails | toggle | `jh_rocket_trails_{on\|off}` | `jh_rocketrails.txt` | |
 | stickyColor | Default, Rainbow, colours | `jh_stickybomb_*` | `jh_stickybombs.txt` | The aliases exist; only the menu row is new. |
 | stickyTrailColor | Default, Rainbow, colours | `jh_stickytrail_*` | `jh_stickytrails.txt` | Same as above. |
+| drawFog | toggle | Cvar `fog_enable`, and `fog_override` as its opposite | | One click toggles both; the box shows `fog_enable`. Off is `fog_override 1`, `fog_enable 0` |
+| drawBrushModels | toggle | Cvar `r_drawbrushmodels` | | |
 | drawWater | toggle | Cvar `mat_drawwater` | | |
 | drawWaterFog | toggle | Cvar `fog_enable_water_fog` | | |
 | drawWaterParticles | toggle | `jh_water_particles_{on\|off}` | `jh_water_particles*.txt` | |

@@ -388,6 +388,8 @@ Custom trigger and tools textures don't work on maps that include their own vers
 
 | Option                         | What it changes           |
 | ------------------------------ | ------------------------- |
+| Map > Draw Fog                 | `fog_enable`, and `fog_override` as its opposite |
+| Map > Draw Brush Models        | `r_drawbrushmodels`       |
 | Water > Draw Water             | `mat_drawwater`           |
 | Water > Draw Water Fog         | `fog_enable_water_fog`    |
 | Water > Draw Water Particles   | Water particles           |

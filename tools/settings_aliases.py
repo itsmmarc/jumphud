@@ -6,6 +6,7 @@
 #   {"Option": "command", ...}           a choice: the command for each option
 #   toggle("on command", "off command")  a logged toggle
 #   cvar("name")                         a CvarToggleCheckButton or CvarSlider: no alias
+#   cvar("name", opposite="other")       a toggle whose click also toggles other, which holds the opposite value
 #   color("prefix_", extras)             a colour: prefix + the colour's name (jh_color_skeys_white), extras for Default...
 #   speedo("prefix_", rainbow)           a speedo's colour: prefix + dynamic or a colour name; rainbow: Rainbow's alias
 # A command can be "" (the option only changes the menu, like a default with nothing to clear) or several commands.
@@ -21,8 +22,8 @@ def toggle(on, off):
     return {"kind": "toggle", True: on, False: off}
 
 
-def cvar(name):
-    return {"kind": "cvar", "cvar": name}
+def cvar(name, opposite=None):
+    return {"kind": "cvar", "cvar": name, "opposite": opposite}
 
 
 def color(prefix, **extras):
@@ -171,6 +172,9 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "rocketTrails": toggle("jh_rocket_trails_on", "jh_rocket_trails_off"),
         "stickyColor": color("jh_stickybomb_", Default="jh_stickybomb_default", Rainbow="jh_stickybomb_rainbow"),
         "stickyTrailColor": color("jh_stickytrail_", Default="jh_stickytrail_default", Rainbow="jh_stickytrail_rainbow"),
+        # fog_enable does nothing without fog_override. TF2's defaults are fog_enable 1 and fog_override 0 (the map's fog)
+        "drawFog": cvar("fog_enable", opposite="fog_override"),
+        "drawBrushModels": cvar("r_drawbrushmodels"),
         "drawWater": cvar("mat_drawwater"),
         "drawWaterFog": cvar("fog_enable_water_fog"),
         "drawWaterParticles": toggle("jh_water_particles_on", "jh_water_particles_off"),

@@ -143,11 +143,14 @@ def toggle(menu, name, text, w, y, default=False, log=None, note=None):
     return row, h
 
 
-def cvar_toggle(menu, name, text, w, y, cvar, note=None):
+def cvar_toggle(menu, name, text, w, y, cvar, note=None, opposite=None):
     """A cvar toggle. It has the logged checkbox's layers, but each one that changes is a CvarToggleCheckButton, which
     draws its glyph as text coloured by whether the cvar is on, so it always shows the real value. They're right-aligned
     in a panel the size of their glyph's cell, which clips off their own check boxes. The row's click just toggles
-    the cvar, so it doesn't need a reload. note: a second line under the label (the row is NOTE_ROW tall)."""
+    the cvar, so it doesn't need a reload. note: a second line under the label (the row is NOTE_ROW tall).
+    opposite: a cvar holding the opposite value, which the click toggles too. The box only shows cvar, so if the two
+    were set to the same value from the console, they stay the same."""
+    command = f"toggle {cvar}" + (f"; toggle {opposite}" if opposite else "")
     h = NOTE_ROW if note else ROW
     cy = (h - CHECK) // 2
     row = box(name, 0, y, w, h, 1)
@@ -178,7 +181,7 @@ def cvar_toggle(menu, name, text, w, y, cvar, note=None):
     glow.add(*[layer(n, i + 1, g, "Menu_Check_Glow", CHECK + 8, "Blank", c)
                for i, (n, g, c) in enumerate(CHECK_GLOW)])
     # One click for both states, so its hover image has no glow: a ticked box loses its glow while hovered
-    row.add(click("Click", 0, 0, w, h, 10, f"toggle {cvar}", _row_hover(w, x, cy, False, h), reload=False),
+    row.add(click("Click", 0, 0, w, h, 10, command, _row_hover(w, x, cy, False, h), reload=False),
             *_labels(text, w, note), off, top, glow)
     return row, h
 

@@ -1,5 +1,5 @@
 {
-  "source": "jumphud-svelte 4fbcec2",
+  "source": "jumphud-svelte 21b8981 (with uncommitted changes)",
   "repo": "D:/Files/_DEV/jumphud-svelte",
   "pages": [
     {
@@ -1907,6 +1907,24 @@
           "title": "Visibility",
           "groups": [
             {
+              "id": "map",
+              "title": "Map",
+              "settings": [
+                {
+                  "type": "toggle",
+                  "id": "drawFog",
+                  "label": "Draw Fog",
+                  "default": true
+                },
+                {
+                  "type": "toggle",
+                  "id": "drawBrushModels",
+                  "label": "Draw Brush Models",
+                  "default": true
+                }
+              ]
+            },
+            {
               "id": "water",
               "title": "Water",
               "settings": [
@@ -2398,6 +2416,8 @@
     "tfXhairRed",
     "tfXhairGreen",
     "tfXhairBlue",
+    "drawFog",
+    "drawBrushModels",
     "drawWater",
     "drawWaterFog",
     "drawStaticProps",
