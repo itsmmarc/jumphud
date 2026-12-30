@@ -15,7 +15,7 @@ A Team Fortress 2 HUD packed with features designed for use on Tempus jump serve
 
 ### With the updater (recommended)
 
-It installs JumpHUD, or updates it and keeps your configs and edits. It can also set up your keys for the input display, timers, mirror world and in-game menus. It asks before every step and makes a backup first.
+It installs JumpHUD, or updates it and keeps your configs and edits. It can also set up your keys for the input display, timers, mirror world and in-game menus. It asks before it downloads, merges or replaces anything, and always makes a backup first. If you have another HUD in `tf/custom`, it offers to move it to `tf/custom_backup`.
 
 1. Download `jumphud-updater.zip` from the [latest release](https://github.com/itsmmarc/jumphud/releases/latest) and unzip it anywhere
 
@@ -45,7 +45,7 @@ For later updates, run it from `tf/custom/jumphud/updater/`. To go back to your 
 
 ## Tempus Map Loading Screen Images Add-On
 
-For loading screen images for every map on Tempus, download [this addon](https://github.com/itsmmarc/jumphud-tempus-map-images)
+For loading screen images for every map on Tempus, download [this addon](https://github.com/itsmmarc/jumphud-tempus-map-images). The updater can install it for you, and keeps it up to date.
 
 ## Troubleshooting
 

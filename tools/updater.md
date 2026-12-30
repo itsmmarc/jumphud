@@ -24,9 +24,17 @@ Both options install the newest release by publish date, so they also update tes
     git archive --format=zip --prefix=jumphud/ -o jumphud-v<version>.zip HEAD
     git archive --format=zip -o jumphud-updater.zip HEAD updater       (not HEAD:updater, which gives update.sh Windows line ends)
 
+## Other HUDs
+
+A folder in `tf/custom` with `scripts/hudlayout.res` counts as another HUD, and the updater offers to move it to `tf/custom_backup`. `info.vdf` isn't used for this, as add-ons like the Tempus map images have one too. HUDs packed as a `.vpk` aren't found.
+
+## Tempus map images
+
+The updater offers the add-on if it isn't in `tf/custom` yet, and downloads the `main` branch of `itsmmarc/jumphud-tempus-map-images`. If it's there, the updater compares it with `main` by Git's file hashes and downloads only the files that are new or changed, without asking. Pushing to `main` is all it takes to release new images. `tools/`, `sound.cache` and Git checkouts are skipped, and files removed from `main` stay on the player's side.
+
 ## Keys
 
-The updater reads the player's keys from `tf/cfg/config.cfg` and adds the HUD's versions to `#user/jump.cfg` and `#user/casual.cfg`. A new bind that replaces a TF2 command goes in `Get-HudCommand` / `hud_command`.
+The updater reads the player's keys from `tf/cfg/config.cfg` and adds the HUD's versions to `#user/jump.cfg` and `#user/casual.cfg`. Keys that a class config binds to TF2's commands are added to `#user/jump/<class>.cfg` and `#user/casual/<class>.cfg` too. A new bind that replaces a TF2 command goes in `Get-HudCommand` / `hud_command`.
 
 ## Testing
 

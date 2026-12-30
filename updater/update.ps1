@@ -1,18 +1,20 @@
 # JumpHUD installer and updater for Windows. Start it by double-clicking update.bat. update.sh does the same on Linux.
 #
-# What it does, asking before each step:
+# What it does, asking before it downloads, merges or replaces anything:
 #   1. finds Team Fortress 2
-#   2. compares your JumpHUD with the release you have, to find what you changed
-#   3. downloads the latest release
-#   4. merges your changes into it
-#   5. makes a backup
-#   6. moves your configs to tf/custom/#jumphud_config, where updates never touch them
-#   7. replaces the HUD
-#   8. fixes saved settings that use old file names
-#   9. adds a line to your class configs, so your JumpHUD class configs run
-#  10. sets up your keys for the input display, timers and mirror world
+#   2. downloads the latest release
+#   3. downloads the release you have and compares your JumpHUD with it, to find what you changed
+#   4. merges your changes into the latest release
+#   5. asks to move other HUDs in tf/custom to tf/custom_backup, as they clash with JumpHUD
+#   6. makes a backup
+#   7. moves your configs to tf/custom/#jumphud_config, where updates never touch them
+#   8. replaces the HUD
+#   9. fixes saved settings that use old file names
+#  10. adds a line to your class configs, so your JumpHUD class configs run
+#  11. sets up your keys for the input display, timers and mirror world
+#  12. offers the add-on with loading screen images for Tempus maps, or updates it if you have it
 #
-# Nothing in your Team Fortress 2 folder changes before step 5. To go back to your last backup: update.bat -Undo
+# Nothing in your Team Fortress 2 folder changes before step 6. To go back to your last backup: update.bat -Undo
 
 param(
     [switch]$Undo,          # restore the last backup
@@ -28,6 +30,7 @@ $ProgressPreference = "SilentlyContinue"    # downloads are much slower with the
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $Repo = "https://api.github.com/repos/itsmmarc/jumphud/releases"
+$MapImages = "itsmmarc/jumphud-tempus-map-images"        # the add-on with loading screen images
 $Classes = [ordered]@{ scout = "scout"; soldier = "soldier"; pyro = "pyro"; demoman = "demo"; heavyweapons = "heavy"
                        engineer = "engineer"; medic = "medic"; sniper = "sniper"; spy = "spy" }     # file name = name in jh_<name>_config
 $TextFiles = ".cfg", ".res", ".txt", ".vmt", ".vdf", ".rc", ".lst", ".md"
@@ -118,6 +121,7 @@ function Find-HudFolder {
 # A backup is a folder with the files as they were, and items.txt, which lists what the update touched:
 #   old custom/jumphud      it was there before, so undo puts it back
 #   new cfg/scout.cfg       it wasn't there before, so undo removes it
+#   moved custom/otherhud|custom_backup/otherhud        it was moved, so undo moves it back
 
 function Backup-Item($path) {
     $exists = Test-Path -LiteralPath "$Tf/$path"
@@ -128,11 +132,16 @@ function Restore-Backup($from) {
     $undone = "$from/before_undo"       # what undo replaces is kept too
     foreach ($line in Get-Content -LiteralPath "$from/items.txt") {
         $kind, $path = $line -split " ", 2
+        if ($kind -eq "moved") {
+            $path, $movedTo = $path -split "\|", 2
+            if (-not (Test-Path -LiteralPath "$Tf/$movedTo")) { continue }       # the player has already moved it
+        }
         if (Test-Path -LiteralPath "$Tf/$path") {
             New-Item -ItemType Directory -Force (Split-Path "$undone/$path") | Out-Null
             Move-Item -LiteralPath "$Tf/$path" -Destination "$undone/$path" -Force
         }
         if ($kind -eq "old") { Copy-To "$from/$path" "$Tf/$path" }
+        if ($kind -eq "moved") { Move-Item -LiteralPath "$Tf/$movedTo" -Destination "$Tf/$path" }
     }
     Rename-Item -LiteralPath "$from/items.txt" "items_undone.txt"
 }
@@ -198,8 +207,9 @@ function Get-OldRelease($version) {
 
 # Player configs are handled apart from the HUD's files
 function Is-PlayerConfig($file) { $file -match '^cfg/(#user/|USER_(jump|casual)config\.cfg|speedocolour\.cfg|#(jump|casual)config\.cfg|#(jump|casual)_class_config/|#tempus_speedo_config\.cfg|#thirdperson_camera\.cfg)' }
+# The game makes the .cache files (sound/sound.cache) itself
 function Find-Edited($old) {
-    List-Files $old | Where-Object { -not (Is-PlayerConfig $_) -and (Test-Path -LiteralPath "$Hud/$_") -and -not (Same-File "$old/$_" "$Hud/$_") }
+    List-Files $old | Where-Object { -not (Is-PlayerConfig $_) -and $_ -notmatch '\.cache$' -and (Test-Path -LiteralPath "$Hud/$_") -and -not (Same-File "$old/$_" "$Hud/$_") }
 }
 function Find-Added($old) {
     List-Files $Hud | Where-Object { -not (Is-PlayerConfig $_) -and $_ -notmatch '\.cache$|^\.git|^tools/' -and -not (Test-Path -LiteralPath "$old/$_") }
@@ -213,7 +223,7 @@ function Find-Git {
 function Get-Git {
     $git = Find-Git
     if ($git) { return $git }
-    Write-Host "Merging needs Git, a free tool that combines two versions of a file. It isn't installed."
+    Write-Host "Merging requires Git to combine two versions of a file."
     if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
         Write-Host "  To use it, install it from https://git-scm.com/downloads."
         Read-Host "Press Enter once it's installed, or to go on without it" | Out-Null
@@ -244,9 +254,25 @@ function Merge-Edits($edited, $old, $new) {
     }
 }
 
-# The folders and mods in tf/custom, in the order the game reads them: the first one with a file wins
+# Other HUDs in tf/custom. Every full HUD has a hudlayout.res, and add-ons and mods don't
+function Find-OtherHuds($hudFolder) {
+    Get-CustomFolders | Where-Object { $_ -notin $hudFolder, "jumphud", "#jumphud_config" -and (Test-Path -LiteralPath "$Tf/custom/$_/scripts/hudlayout.res") }
+}
+function Move-OtherHuds {
+    New-Item -ItemType Directory -Force "$Tf/custom_backup" | Out-Null
+    foreach ($name in $MoveHuds) {
+        $to = "custom_backup/$name"
+        if (Test-Path -LiteralPath "$Tf/$to") { $to += "_$(Split-Path $Backup -Leaf)" }       # there's one from before
+        Move-Item -LiteralPath "$Tf/custom/$name" -Destination "$Tf/$to"
+        Add-Content -LiteralPath "$Backup/items.txt" "moved custom/$name|$to"
+        Write-Host "  Moved tf/custom/$name to tf/$to"
+    }
+}
+
+# The folders and mods in tf/custom, in the order the game reads them: the first one with a file wins.
+# HUDs that are about to be moved away don't count
 function Get-CustomFolders {
-    $names = [string[]]@(Get-ChildItem -LiteralPath "$Tf/custom" | Where-Object { $_.PSIsContainer -or $_.Extension -eq ".vpk" } | ForEach-Object Name)
+    $names = [string[]]@(Get-ChildItem -LiteralPath "$Tf/custom" | Where-Object { $_.PSIsContainer -or $_.Extension -eq ".vpk" } | ForEach-Object Name | Where-Object { $_ -notin $MoveHuds })
     [Array]::Sort($names, [StringComparer]::OrdinalIgnoreCase)
     return $names
 }
@@ -327,7 +353,7 @@ function Find-ClassConfig($class) {
 
 # ---- Keys ------------------------------------------------------------------------------------------------------------
 # The input display, timers and mirror world only work with keys bound to JumpHUD's commands (+jh_attack),
-# which do the same as TF2's (+attack). The binds go in the player's jump.cfg and casual.cfg, on the keys they already use.
+# which do the same as TF2's (+attack). The binds go in the player's configs in #user, on the keys they already use.
 
 # The binds in a config: key = command. If a key is there twice, the last one counts, like in the game
 function Read-Binds($path) {
@@ -344,10 +370,27 @@ function Get-HudCommand($command) {
     if ($command -match '^(\+?)(attack2?|forward|back|moveleft|moveright|jump|duck|slot(?:10|[1-9])|lastinv)$') { return "$($Matches[1])jh_$($Matches[2])".ToLower() }
 }
 function Add-Binds($path, $lines) {
-    if (-not $lines.Count) { return }
     $text = if (Test-Path -LiteralPath $path) { Read-Text $path } else { "" }
     if ($text -and -not $text.EndsWith("`n")) { $text += "`r`n" }
     Write-Text $path "$text`r`n// Added by the JumpHUD updater`r`n$($lines -join "`r`n")`r`n"
+}
+
+# The same for a mode. In Casual Mode, jump and last weapon stay TF2's, as JumpHUD's can't close taunts and menus
+function Get-ModeCommand($mode, $command) {
+    $new = Get-HudCommand $command
+    if ($mode -eq "casual" -and $new -in "+jh_jump", "jh_lastinv") { return $command }
+    return $new
+}
+# Class configs run after jump.cfg and casual.cfg, so their binds win. Finds the ones that use TF2's commands, and returns
+# the binds to add to the class's config in #user, which runs last.
+function Find-ClassBinds($user, $mode, $class) {
+    $binds = Read-Binds "$Tf/$(Find-ClassConfig $class)"
+    $own = Read-Binds "$user/$mode/$class.cfg"
+    foreach ($key in $own.Keys) { $binds[$key] = $own[$key] }
+    foreach ($key in $binds.Keys) {
+        $new = Get-ModeCommand $mode $binds[$key]
+        if ($new -and $new -ne $binds[$key]) { "bind `"$key`" `"$new`"" }
+    }
 }
 
 function Set-Keys {
@@ -355,40 +398,117 @@ function Set-Keys {
     $keys = Read-Binds "$Tf/cfg/config.cfg"         # where TF2 saves the player's keys
     if (-not $keys.Count) { $keys = Read-Binds "$Tf/cfg/config_default.cfg" }
     if (-not $keys.Count) { return }
-    $inJump = Read-Binds "$user/jump.cfg"; $inCasual = Read-Binds "$user/casual.cfg"
-    $jump = @(); $casual = @()
+    $inMode = @{ jump = Read-Binds "$user/jump.cfg"; casual = Read-Binds "$user/casual.cfg" }
 
     # the keys to change. The ones jump.cfg binds are the player's choice
-    $change = @($keys.Keys | Where-Object { (Get-HudCommand $keys[$_]) -and -not $inJump.Contains($_) })
-    if ($change.Count) {
-        Title "Your keys"
-        Write-Host "The input display, timers and mirror world need your keys to use JumpHUD's commands."
-        Write-Host "They do the same as TF2's, and your keys stay where they are:"
-        foreach ($key in $change) { Write-Host "    $($key.ToUpper().PadRight(12)) $($keys[$key])  ->  $(Get-HudCommand $keys[$key])" }
-        Write-Host "In Casual Mode, jump and last weapon stay TF2's, as JumpHUD's can't close taunts and menus."
-        if (Ask "Add these to your jump.cfg and casual.cfg?") {
-            foreach ($key in $change) {
-                $new = Get-HudCommand $keys[$key]
-                $jump += "bind `"$key`" `"$new`""
-                if (-not $inCasual.Contains($key)) { $casual += "bind `"$key`" `"$(if ($new -in '+jh_jump', 'jh_lastinv') { $keys[$key] } else { $new })`"" }
-            }
-        } else { Write-Host "  You can do it later at the top of TF2's keyboard settings." }
+    $change = @($keys.Keys | Where-Object { (Get-HudCommand $keys[$_]) -and -not $inMode.jump.Contains($_) })
+    $add = [ordered]@{}         # file in #user = the lines to add
+    foreach ($mode in "jump", "casual") {
+        $lines = @(foreach ($key in $change) { if (-not $inMode[$mode].Contains($key)) { "bind `"$key`" `"$(Get-ModeCommand $mode $keys[$key])`"" } })
+        if ($lines.Count) { $add["$mode.cfg"] = $lines }
+    }
+    $classAdd = [ordered]@{}
+    foreach ($mode in "jump", "casual") {
+        foreach ($class in $Classes.Keys) {
+            $lines = @(Find-ClassBinds $user $mode $class)
+            if ($lines.Count) { $classAdd["$mode/$class.cfg"] = $lines }
+        }
+    }
+    if (-not $change.Count -and -not $classAdd.Count) { return }
+
+    Title "Your keys"
+    Write-Host "Many features require JumpHUD's custom binds."
+    Write-Host "Your existing config files won't be touched:"
+    foreach ($key in $change) { Write-Host "    $($key.ToUpper().PadRight(12)) $($keys[$key])  ->  $(Get-HudCommand $keys[$key])" }
+    if ($classAdd.Count) {
+        Write-Host "Your class configs bind keys to TF2's commands, so these go in #user too:"
+        Show-List @($classAdd.Keys | ForEach-Object { "$($_.PadRight(24)) $(($classAdd[$_] -replace '^bind "(.+)" "(.+)"$', '$1 $2') -join ', ')" })
+    }
+    $where = @($(if ($change.Count) { "jump.cfg and casual.cfg" }), $(if ($classAdd.Count) { "JumpHUD class configs" })) | Where-Object { $_ }
+    if (-not (Ask "Add these to your $($where -join ', and your ')?")) {
+        Write-Host "  You can do it later at the top of TF2's keyboard settings."
+        Write-Host "  Or by editing tf/custom/#jumphud_config/."
+        return
     }
 
-    if (-not $jump.Count) { return }
-
     Backup-Item "cfg/config.cfg"        # TF2 saves the new keys in it, so undo has to put it back
-    Add-Binds "$user/jump.cfg" $jump
-    Add-Binds "$user/casual.cfg" $casual
+    foreach ($file in $add.Keys) { Add-Binds "$user/$file" $add[$file] }
+    foreach ($file in $classAdd.Keys) { Add-Binds "$user/$file" $classAdd[$file] }
     Write-Host "  Your keys change the next time you start TF2. If you ever remove JumpHUD, reset them in TF2's keyboard settings."
+}
 
-    # class configs run later, so their binds win
-    $paths = @($Classes.Keys | ForEach-Object { Find-ClassConfig $_; "custom/#jumphud_config/cfg/#user/jump/$_.cfg" })
-    $clashes = @(foreach ($path in $paths) {
-        $binds = Read-Binds "$Tf/$path"
-        foreach ($key in $binds.Keys) { $new = Get-HudCommand $binds[$key]; if ($new) { "tf/${path}: $($key.ToUpper()) is $($binds[$key]). JumpHUD's is $new" } }
-    })
-    if ($clashes.Count) { Write-Host "  These class configs change keys back to TF2's commands when you spawn. Edit them if you don't want that:"; Show-List $clashes }
+
+# ---- Map images ------------------------------------------------------------------------------------------------------
+# An add-on with loading screen images for Tempus maps. It has no releases, so this gets its main branch.
+# The HUD is already installed by now, so if this doesn't work the update still counts
+
+# The add-on's folder in tf/custom, or nothing if it isn't installed
+function Find-MapImages {
+    Get-CustomFolders | Where-Object { (Test-Path -LiteralPath "$Tf/custom/$_" -PathType Container) -and ($_ -match "tempus-map-images" -or
+        ((Test-Path -LiteralPath "$Tf/custom/$_/info.vdf") -and (Read-Text "$Tf/custom/$_/info.vdf") -match "jumphud_tempus_map_images")) } | Select-Object -First 1
+}
+# The hash Git has for a file, to tell if it's the same as the one on GitHub without downloading it
+function Get-GitHash($path) {
+    # no $bytes = if ... or | Out-Null here: they go through the file one byte at a time, which takes seconds
+    if (Is-Text $path) { $bytes = $Latin1.GetBytes((Read-Text $path).Replace("`r", "")) } else { $bytes = [IO.File]::ReadAllBytes($path) }
+    $start = $Latin1.GetBytes("blob $($bytes.Length)`0")
+    $sha = [Security.Cryptography.SHA1]::Create()
+    $null = $sha.TransformBlock($start, 0, $start.Length, $null, 0)
+    $null = $sha.TransformFinalBlock($bytes, 0, $bytes.Length)
+    return [BitConverter]::ToString($sha.Hash).Replace("-", "").ToLower()
+}
+# Downloads only the files that are new or changed. Files that aren't in the add-on any more are left alone
+function Update-MapImages($name) {
+    $addon = "custom/$name"
+    if (Test-Path -LiteralPath "$Tf/$addon/.git") { Write-Host "  Your $name folder is a Git checkout. Update it with git pull instead."; return }
+    Write-Host "  Checking for new images"
+    $latest = Invoke-RestMethod "https://api.github.com/repos/$MapImages/git/trees/main?recursive=1" -UseBasicParsing
+    if ($latest.truncated) { throw "GitHub didn't list all the files." }
+    $files = @($latest.tree | Where-Object { $_.type -eq "blob" -and $_.path -notmatch '^\.git|^tools/|\.cache$' -and
+        -not ((Test-Path -LiteralPath "$Tf/$addon/$($_.path)") -and (Get-GitHash "$Tf/$addon/$($_.path)") -eq $_.sha) })
+    if (-not $files.Count) { Write-Host "  Your images are up to date."; return }
+    Write-Host ("  Downloading {0} new or changed files, {1:0.0} MB" -f $files.Count, (($files | Measure-Object size -Sum).Sum / 1MB))
+    $web = New-Object Net.WebClient
+    foreach ($file in $files) {
+        $to = "$Tf/jumphud_download/$($file.path)"
+        New-Item -ItemType Directory -Force (Split-Path $to) | Out-Null
+        $web.DownloadFile("https://raw.githubusercontent.com/$MapImages/$($latest.sha)/$([Uri]::EscapeUriString($file.path))", $to)
+        if ((Get-GitHash $to) -ne $file.sha) { throw "$($file.path) didn't download properly." }
+    }
+    foreach ($file in $files) { Backup-Item "$addon/$($file.path)"; Copy-To "$Tf/jumphud_download/$($file.path)" "$Tf/$addon/$($file.path)" }
+    Write-Host "  Updated tf/$addon"
+}
+function Add-MapImages {
+    $name = Find-MapImages
+    Title "Tempus loading screen images"
+    $folder = "$Tf/jumphud_download"        # on the game's drive, as it's big
+    try {
+        if ($name) { Update-MapImages $name; return }
+        $size = ((Invoke-RestMethod "https://api.github.com/repos/$MapImages/git/trees/main?recursive=1" -UseBasicParsing).tree | Measure-Object size -Sum).Sum / 1MB
+        Write-Host "There's an add-on with loading screen images for every map on Tempus."
+        if (-not (Ask ("Install it? {0:0} MB." -f $size))) { return }
+
+        if (Test-Path -LiteralPath $folder) { Remove-Item -LiteralPath $folder -Recurse -Force }
+        New-Item -ItemType Directory $folder | Out-Null
+        $url = "https://github.com/$MapImages/archive/refs/heads/main.zip"
+        if (Get-Command curl.exe -ErrorAction SilentlyContinue) {       # it shows how much it has downloaded. GitHub doesn't send the zip's size, so there's no progress bar
+            Write-Host "  Downloading $url"
+            curl.exe -fL -o "$folder/images.zip" $url
+            if ($LASTEXITCODE -ne 0) { throw "The download didn't work." }
+        } else { Download $url "$folder/images.zip" }
+        Write-Host "  Unzipping"
+        [IO.Compression.ZipFile]::ExtractToDirectory("$folder/images.zip", "$folder/new")
+        $new = Get-ChildItem -LiteralPath "$folder/new" -Directory | Select-Object -First 1
+        Backup-Item "custom/#jumphud-tempus-map-images"        # so undo removes it
+        Move-Item -LiteralPath $new.FullName -Destination "$Tf/custom/#jumphud-tempus-map-images"      # the # makes TF2 read it before the HUD
+        Write-Host "  Installed to tf/custom/#jumphud-tempus-map-images"
+    } catch {
+        if ($_.Exception.Message -eq "No answer.") { throw }
+        Write-Host "  Couldn't $(if ($name) { 'update' } else { 'install' }) the images: $($_.Exception.Message)" -ForegroundColor Yellow
+        Write-Host "  JumpHUD itself is installed. You can get them from https://github.com/$MapImages"
+    } finally {
+        if (Test-Path -LiteralPath $folder) { Remove-Item -LiteralPath $folder -Recurse -Force -ErrorAction SilentlyContinue }
+    }
 }
 
 
@@ -408,12 +528,19 @@ function Update-Hud {
     elseif ($version) { Write-Host "You have v$version. The latest version is $($latest.Tag)." }
     else { Write-Host "Couldn't find the version of the JumpHUD you have. The latest version is $($latest.Tag)." }
 
-    if (-not (Ask "Download $($latest.Tag)$(if ($version) { ', and the version you have to see what you changed' })?")) { Stop-Here "Nothing was changed." }
+    if (-not (Ask "Download $($latest.Tag)?")) { Stop-Here "Nothing was changed." }
     if (-not $Zip) { Download $latest.Url "$Work/new.zip"; Unzip "$Work/new.zip" "new" | Out-Null }
     $new = (Get-ChildItem -LiteralPath "$Work/new" -Recurse -Filter info.vdf | Select-Object -First 1).DirectoryName
     if (-not (Test-Path -LiteralPath "$new/cfg/#user")) { Stop-Here "$($latest.Tag) is too old for this updater, which needs v3.1.0 or later. Nothing was changed." }
     $newFiles = @(List-Files $new)
-    $old = if ($version) { Get-OldRelease $version }
+
+    # finding the player's edits needs the version they have
+    $old = $null; $merge = $false
+    if ($version) {
+        Title "Your edits"
+        $merge = Ask "Merge your edits to the HUD's files into the new version?$(if (-not $OldZip) { " This also downloads v$version, to find them." })"
+        if ($merge) { $old = Get-OldRelease $version }
+    }
 
     # what the player changed
     $files = List-Files "$new/cfg/#user"
@@ -426,7 +553,8 @@ function Update-Hud {
         if ($old) {
             $edited = @(Find-Edited $old)
             $added = @(Find-Added $old | Where-Object { -not (Test-Path -LiteralPath "$new/$_") })
-        } else { Write-Host "This updater can't tell which HUD files you changed. Your whole old HUD will be in the backup." }
+        } elseif ($version -and -not $merge) { Write-Host "Your edits to other HUD files won't be in the new version. Your whole old HUD will be in the backup." }
+        else { Write-Host "This updater can't tell which HUD files you changed. Your whole old HUD will be in the backup." }
         Write-Host "Your configs, which will be kept: $($mine.Count)"; Show-List @($mine.Keys)
         if ($old) {
             Write-Host "Other HUD files you edited: $($edited.Count)"; Show-List $edited
@@ -434,14 +562,20 @@ function Update-Hud {
         }
         if (-not (Ask "Continue?")) { Stop-Here "Nothing was changed." }
 
-        if ($edited) {
-            if (Ask "Put your edits to the $($edited.Count) HUD files into the new version?") { Merge-Edits $edited $old $new }
-            else { $edited | ForEach-Object { $Redo.Add("$_ (you chose not to keep it)") } }
-        }
+        if ($edited) { Merge-Edits $edited $old $new }
         if ($added) {
-            Write-Host "If you've unzipped updates over an old version, the files you added can be leftovers from it, which can break the HUD. Then answer n."
+            Write-Host "If you've unzipped updates over an old version, the files you added can be leftovers from it, which can break the HUD."
             if (Ask "Copy the $($added.Count) files you added into the new version?") { foreach ($file in $added) { Copy-To "$Hud/$file" "$new/$file" } }
         }
+    }
+
+    $others = @(Find-OtherHuds $hudFolder)
+    if ($others.Count) {
+        Title "Other HUDs"
+        Write-Host "These other HUDs in tf/custom clash with JumpHUD, as TF2 mixes their files:"
+        Show-List $others
+        if (Ask "Move them to tf/custom_backup?") { $script:MoveHuds = $others }
+        else { Write-Host "  They stay where they are. JumpHUD may not work until you move them." }
     }
 
     Title "Backup"
@@ -453,14 +587,14 @@ function Update-Hud {
         $line = "jh_$($Classes[$class])_config"
         if (-not (Test-Path -LiteralPath "$Tf/$path") -or (Read-Text "$Tf/$path") -notmatch "(?m)^[^/\r\n]*\b$line\b") { $classConfigs[$path] = $line }
     }
-    if (-not (Ask "Back up your HUD, its saved settings and your class configs to $($Backup.Replace("/", "\"))?")) { Stop-Here "The updater doesn't go on without a backup. Nothing was changed." }
+    Write-Host "Backing up your HUD, its saved settings and your class configs to $($Backup.Replace("/", "\"))"
     New-Item -ItemType Directory -Force $Backup | Out-Null
     foreach ($path in @(@("custom/$hudFolder", "custom/jumphud") | Select-Object -Unique) + @("custom/#jumphud_config", "cfg/jumphud") + @($classConfigs.Keys | Where-Object { $_ -notlike "custom/jumphud/*" })) { Backup-Item $path }
     $script:Changing = $true        # from here on, stopping puts the backup back
+    if ($MoveHuds.Count) { Move-OtherHuds }
 
     Title "Your configs"
-    Write-Host "The configs you can edit go in tf/custom/#jumphud_config/cfg/#user, apart from the HUD, so updates never touch them."
-    if (-not (Ask "$(if ($mine.Count) { "Move your $($mine.Count) edited configs there, and add" } else { 'Add' }) the default ones you don't have yet?")) { Stop-Here "The update would remove your configs from the HUD's folder, so it stopped." }
+    Write-Host "Your jumphud config goes in tf/custom/#jumphud_config/cfg/#user."
     foreach ($file in $files) {
         $to = "$Tf/custom/#jumphud_config/cfg/#user/$file"
         if ($mine.Contains($file)) { Write-Text $to $mine[$file] } elseif (Test-Path -LiteralPath "$new/cfg/#user/$file") { Copy-To "$new/cfg/#user/$file" $to }
@@ -475,17 +609,13 @@ function Update-Hud {
     Copy-To $new "$Tf/custom/jumphud"
 
     $fixes = Fix-Saves
-    if ($fixes.Count) {
-        Title "Saved settings"
-        if (Ask "$($fixes.Count) saved settings use file names that changed. Fix them?") { foreach ($path in $fixes.Keys) { Write-Text $path "$($fixes[$path])`r`n" } }
-        else { Write-Host "  Pick your mode, shader and viewmodel settings again in the HUD's menu." }
-    }
+    foreach ($path in $fixes.Keys) { Write-Text $path "$($fixes[$path])`r`n" }
 
     if ($classConfigs.Count) {
         Title "Class configs"
-        Write-Host "For your JumpHUD class configs to run when you spawn, these files need one more line at the end:"
+        Write-Host "For your JumpHUD class configs to run on spawn, these files need one more line at the end:"
         foreach ($path in $classConfigs.Keys) { Write-Host "    tf/$path$(if (-not (Test-Path -LiteralPath "$Tf/$path")) { ' (new file)' }):  $($classConfigs[$path])" }
-        if (Ask "Add these lines?") {
+        if (Ask "Add them?") {
             foreach ($path in $classConfigs.Keys) {
                 $text = if (Test-Path -LiteralPath "$Tf/$path") { Read-Text "$Tf/$path" } else { "" }
                 if ($text -and -not $text.EndsWith("`n")) { $text += "`r`n" }
@@ -495,6 +625,7 @@ function Update-Hud {
     }
     Set-Keys
     $script:Changing = $false
+    Add-MapImages
 
     Title "Done: JumpHUD $($latest.Tag) is installed"
     if ($Redo.Count) {
@@ -510,7 +641,7 @@ function Undo-Update {
     $last = Get-ChildItem -LiteralPath "$Tf/jumphud_backups" -Directory -ErrorAction SilentlyContinue | Where-Object { Test-Path -LiteralPath "$($_.FullName)/items.txt" } | Sort-Object Name | Select-Object -Last 1
     if (-not $last) { Stop-Here "There's no backup to go back to." }
     Write-Host "The last backup is from $($last.Name). These go back to how they were then:"
-    Get-Content -LiteralPath "$($last.FullName)/items.txt" | ForEach-Object { Write-Host "    tf/$(($_ -split ' ', 2)[1])" }
+    Get-Content -LiteralPath "$($last.FullName)/items.txt" | ForEach-Object { Write-Host "    tf/$((($_ -split ' ', 2)[1] -split '\|')[0])" }
     if (-not (Ask "Go back to it? What you have now is kept in the backup's before_undo folder.")) { Stop-Here "Nothing was changed." }
     Wait-ForGameToClose
     Restore-Backup $last.FullName
@@ -518,6 +649,7 @@ function Undo-Update {
 }
 
 $Changing = $false
+$MoveHuds = @()         # other HUDs in tf/custom to move away
 $exitCode = 0
 try {
     Write-Host "JumpHUD updater" -ForegroundColor Cyan

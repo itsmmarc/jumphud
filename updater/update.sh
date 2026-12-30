@@ -1,20 +1,22 @@
 #!/usr/bin/env bash
 # JumpHUD installer and updater for Linux. Start it with: bash update.sh. update.bat does the same on Windows.
 #
-# What it does, asking before each step:
+# What it does, asking before it downloads, merges or replaces anything:
 #   1. finds Team Fortress 2
-#   2. compares your JumpHUD with the release you have, to find what you changed
-#   3. downloads the latest release
-#   4. merges your changes into it
-#   5. makes a backup
-#   6. moves your configs to tf/custom/#jumphud_config, where updates never touch them
-#   7. replaces the HUD
-#   8. fixes saved settings that use old file names
-#   9. adds a line to your class configs, so your JumpHUD class configs run
-#  10. sets up your keys for the input display, timers and mirror world
-#  11. installs the HUD's fonts
+#   2. downloads the latest release
+#   3. downloads the release you have and compares your JumpHUD with it, to find what you changed
+#   4. merges your changes into the latest release
+#   5. asks to move other HUDs in tf/custom to tf/custom_backup, as they clash with JumpHUD
+#   6. makes a backup
+#   7. moves your configs to tf/custom/#jumphud_config, where updates never touch them
+#   8. replaces the HUD
+#   9. fixes saved settings that use old file names
+#  10. adds a line to your class configs, so your JumpHUD class configs run
+#  11. sets up your keys for the input display, timers and mirror world
+#  12. installs the HUD's fonts
+#  13. offers the add-on with loading screen images for Tempus maps, or updates it if you have it
 #
-# Nothing in your Team Fortress 2 folder changes before step 5.
+# Nothing in your Team Fortress 2 folder changes before step 6.
 #
 # Options:
 #   --undo          restore the last backup
@@ -25,10 +27,12 @@
 
 export LC_ALL=C     # treats every character in your files as it is, and sorts the same everywhere
 repo="https://api.github.com/repos/itsmmarc/jumphud/releases"
+map_images="itsmmarc/jumphud-tempus-map-images"        # the add-on with loading screen images
 classes="scout:scout soldier:soldier pyro:pyro demoman:demo heavyweapons:heavy engineer:engineer medic:medic sniper:sniper spy:spy"  # file name:name in jh_<name>_config
 started_from="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 work="$(mktemp -d)"     # downloads go here. Deleted at the end
 changing=""             # set while your files are being changed
+move_huds=()            # other HUDs in tf/custom to move away
 redo=()                 # your edits that couldn't be put in the new version
 
 
@@ -104,18 +108,24 @@ find_hud_folder() {
 # A backup is a folder with the files as they were, and items.txt, which lists what the update touched:
 #   old custom/jumphud      it was there before, so undo puts it back
 #   new cfg/scout.cfg       it wasn't there before, so undo removes it
+#   moved custom/otherhud|custom_backup/otherhud        it was moved, so undo moves it back
 
 backup_item() {
     if [ -e "$tf/$1" ]; then must copy_to "$tf/$1" "$backup/$1"; echo "old $1" >> "$backup/items.txt"
     else echo "new $1" >> "$backup/items.txt"; fi
 }
 restore_backup() {
-    local kind path
+    local kind path moved_to
     while read -r kind path; do
+        if [ "$kind" = moved ]; then
+            moved_to="${path#*|}"; path="${path%%|*}"
+            [ -e "$tf/$moved_to" ] || continue      # the player has already moved it
+        fi
         if [ -e "$tf/$path" ]; then     # what undo replaces is kept too
             mkdir -p "$(dirname "$1/before_undo/$path")" && mv "$tf/$path" "$1/before_undo/$path" || return 1
         fi
         if [ "$kind" = old ]; then copy_to "$1/$path" "$tf/$path" || return 1; fi
+        if [ "$kind" = moved ]; then mv "$tf/$moved_to" "$tf/$path" || return 1; fi
     done < "$1/items.txt"
     mv "$1/items.txt" "$1/items_undone.txt"
 }
@@ -151,8 +161,9 @@ wait_for_game_to_close() {
 
 # Player configs are handled apart from the HUD's files
 player_configs='^cfg/(#user/|USER_(jump|casual)config\.cfg|speedocolour\.cfg|#(jump|casual)config\.cfg|#(jump|casual)_class_config/|#tempus_speedo_config\.cfg|#thirdperson_camera\.cfg)'
+# The game makes the .cache files (sound/sound.cache) itself
 find_edited() {
-    comm -12 <(list_files "$1") <(list_files "$hud") | grep -vE "$player_configs" |
+    comm -12 <(list_files "$1") <(list_files "$hud") | grep -vE "$player_configs" | grep -v '\.cache$' |
         while read -r file; do same_file "$1/$file" "$hud/$file" || echo "$file"; done
 }
 find_added() { comm -13 <(list_files "$1") <(list_files "$hud") | grep -vE "$player_configs" | grep -vE '\.cache$|^\.git|^tools/'; }
@@ -183,7 +194,7 @@ get_git() {
     elif command -v dnf > /dev/null; then install="sudo dnf install git"
     elif command -v pacman > /dev/null; then install="sudo pacman -S git"
     elif command -v zypper > /dev/null; then install="sudo zypper install git"; fi
-    echo "Merging needs Git, a free tool that combines two versions of a file. It isn't installed."
+    echo "Merging requires Git to combine two versions of a file."
     if [ -z "$install" ]; then
         read -r -p "Install it with your package manager, then press Enter, or press Enter to go on without it " || stop "No answer."
     elif ask "Install it with '$install'?"; then $install; fi
@@ -210,8 +221,30 @@ merge_edits() {
     done
 }
 
-# The folders and mods in tf/custom, in the order the game reads them: the first one with a file wins
-custom_folders() { (cd "$tf/custom" 2>/dev/null && for f in *; do if [ -d "$f" ] || [[ "$f" == *.vpk ]]; then echo "$f"; fi; done | sort -f); }
+# Other HUDs in tf/custom. Every full HUD has a hudlayout.res, and add-ons and mods don't
+find_other_huds() {      # JumpHUD's folder
+    local folder
+    while read -r folder; do
+        case "$folder" in "$1"|jumphud|"#jumphud_config") continue ;; esac
+        if [ -f "$tf/custom/$folder/scripts/hudlayout.res" ]; then echo "$folder"; fi
+    done < <(custom_folders)
+}
+move_other_huds() {
+    local name to
+    must mkdir -p "$tf/custom_backup"
+    for name in "${move_huds[@]}"; do
+        to="custom_backup/$name"
+        [ ! -e "$tf/$to" ] || to+="_$(basename "$backup")"       # there's one from before
+        must mv "$tf/custom/$name" "$tf/$to"
+        echo "moved custom/$name|$to" >> "$backup/items.txt"
+        echo "  Moved tf/custom/$name to tf/$to"
+    done
+}
+
+# The folders and mods in tf/custom, in the order the game reads them: the first one with a file wins.
+# HUDs that are about to be moved away don't count
+custom_folders() { all_custom_folders | if [ ${#move_huds[@]} -gt 0 ]; then grep -vxF "$(printf '%s\n' "${move_huds[@]}")"; else cat; fi; }
+all_custom_folders() { (cd "$tf/custom" 2>/dev/null && for f in *; do if [ -d "$f" ] || [[ "$f" == *.vpk ]]; then echo "$f"; fi; done | sort -f); }
 
 # What each #user file was called before v3.1.0, and before v2.5.0
 old_names() {
@@ -298,7 +331,7 @@ find_class_config() {
 
 # ---- Keys ------------------------------------------------------------------------------------------------------------
 # The input display, timers and mirror world only work with keys bound to JumpHUD's commands (+jh_attack),
-# which do the same as TF2's (+attack). The binds go in the player's jump.cfg and casual.cfg, on the keys they already use.
+# which do the same as TF2's (+attack). The binds go in the player's configs in #user, on the keys they already use.
 
 # Prints the binds in a config: the key, a tab, the command. If a key is there twice, the last one counts, like in the game
 read_binds() {
@@ -334,10 +367,29 @@ add_binds() {      # file, lines
     { printf '\r\n// Added by the JumpHUD updater\r\n'; printf '%s\r\n' "$@"; } >> "$file" || stop "Couldn't write $file."
 }
 
+# The same for a mode. In Casual Mode, jump and last weapon stay TF2's, as JumpHUD's can't close taunts and menus
+mode_command() {      # mode, command
+    local new
+    new="$(hud_command "$2")" || return 1
+    if [ "$1" = casual ]; then case "$new" in +jh_jump|jh_lastinv) new="$2" ;; esac; fi
+    echo "$new"
+}
+# Class configs run after jump.cfg and casual.cfg, so their binds win. Finds the ones that use TF2's commands, and prints
+# the binds to add to the class's config in #user, which runs last.
+find_class_binds() {      # user folder, mode, class
+    local key command new
+    { read_binds "$tf/$(find_class_config "$3")"; read_binds "$1/$2/$3.cfg"; } |
+        awk -F'\t' '!($1 in binds) { order[++count] = $1 } { binds[$1] = $2 } END { for (i = 1; i <= count; i++) print order[i] "\t" binds[order[i]] }' |
+        while IFS=$'\t' read -r key command; do
+            new="$(mode_command "$2" "$command")" || continue
+            if [ "$new" != "$command" ]; then echo "bind \"$key\" \"$new\""; fi
+        done
+}
+
 set_keys() {
     local user="$tf/custom/#jumphud_config/cfg/#user" config="$tf/cfg/config.cfg"      # where TF2 saves the player's keys
-    local key command new class path order=() change=() jump=() casual=() clashes=()
-    local -A keys=() in_jump=() in_casual=()
+    local key command mode class file where order=() change=() jump=() casual=() lines=() class_files=() class_list=()
+    local -A keys=() in_jump=() in_casual=() class_add=()
     [ -n "$(read_binds "$config")" ] || config="$tf/cfg/config_default.cfg"
     while IFS=$'\t' read -r key command; do order+=("$key"); keys[$key]="$command"; done < <(read_binds "$config")
     [ ${#order[@]} -gt 0 ] || return 0
@@ -346,43 +398,127 @@ set_keys() {
 
     # the keys to change. The ones jump.cfg binds are the player's choice
     for key in "${order[@]}"; do
-        if [ -z "${in_jump[$key]}" ] && hud_command "${keys[$key]}" > /dev/null; then change+=("$key"); fi
+        if [ -z "${in_jump[$key]}" ] && hud_command "${keys[$key]}" > /dev/null; then
+            change+=("$key")
+            jump+=("bind \"$key\" \"$(mode_command jump "${keys[$key]}")\"")
+            [ -n "${in_casual[$key]}" ] || casual+=("bind \"$key\" \"$(mode_command casual "${keys[$key]}")\"")
+        fi
     done
-    if [ ${#change[@]} -gt 0 ]; then
-        title "Your keys"
-        echo "The input display, timers and mirror world need your keys to use JumpHUD's commands."
-        echo "They do the same as TF2's, and your keys stay where they are:"
-        for key in "${change[@]}"; do printf '    %-12s %s  ->  %s\n' "${key^^}" "${keys[$key]}" "$(hud_command "${keys[$key]}")"; done
-        echo "In Casual Mode, jump and last weapon stay TF2's, as JumpHUD's can't close taunts and menus."
-        if ask "Add these to your jump.cfg and casual.cfg?"; then
-            for key in "${change[@]}"; do
-                new="$(hud_command "${keys[$key]}")"
-                jump+=("bind \"$key\" \"$new\"")
-                case "$new" in +jh_jump|jh_lastinv) new="${keys[$key]}" ;; esac
-                [ -n "${in_casual[$key]}" ] || casual+=("bind \"$key\" \"$new\"")
-            done
-        else echo "  You can do it later at the top of TF2's keyboard settings."; fi
-    fi
+    for mode in jump casual; do
+        for class in $classes; do
+            file="$mode/${class%:*}.cfg"
+            mapfile -t lines < <(find_class_binds "$user" "$mode" "${class%:*}")
+            [ ${#lines[@]} -gt 0 ] || continue
+            class_files+=("$file"); class_add[$file]="$(printf '%s\n' "${lines[@]}")"
+            class_list+=("$(printf '%-24s %s' "$file" "$(sed -E 's/^bind "(.+)" "(.+)"$/\1 \2/' <<< "${class_add[$file]}" | paste -sd, | sed 's/,/, /g')")")
+        done
+    done
+    [ $((${#change[@]} + ${#class_files[@]})) -gt 0 ] || return 0
 
-    [ ${#jump[@]} -gt 0 ] || return 0
+    title "Your keys"
+    echo "Many features require JumpHUD's custom binds."
+    echo "Your existing config files won't be touched:"
+    for key in "${change[@]}"; do printf '    %-12s %s  ->  %s\n' "${key^^}" "${keys[$key]}" "$(hud_command "${keys[$key]}")"; done
+    if [ ${#class_files[@]} -gt 0 ]; then
+        echo "Your class configs bind keys to TF2's commands, so these go in #user too:"
+        show_list "${class_list[@]}"
+    fi
+    where=""
+    [ ${#change[@]} -eq 0 ] || where="jump.cfg and casual.cfg"
+    [ ${#class_files[@]} -eq 0 ] || where="${where:+$where, and your }JumpHUD class configs"
+    if ! ask "Add these to your $where?"; then
+        echo "  You can do it later at the top of TF2's keyboard settings."
+        echo "  Or by editing tf/custom/#jumphud_config/."
+        return 0
+    fi
 
     backup_item cfg/config.cfg      # TF2 saves the new keys in it, so undo has to put it back
     add_binds "$user/jump.cfg" "${jump[@]}"
     add_binds "$user/casual.cfg" "${casual[@]}"
-    echo "  Your keys change the next time you start TF2. If you ever remove JumpHUD, reset them in TF2's keyboard settings."
-
-    # class configs run later, so their binds win
-    for class in $classes; do
-        for path in "$(find_class_config "${class%:*}")" "custom/#jumphud_config/cfg/#user/jump/${class%:*}.cfg"; do
-            while IFS=$'\t' read -r key command; do
-                if new="$(hud_command "$command")"; then clashes+=("tf/$path: ${key^^} is $command. JumpHUD's is $new"); fi
-            done < <(read_binds "$tf/$path")
-        done
+    for file in "${class_files[@]}"; do
+        mapfile -t lines <<< "${class_add[$file]}"
+        add_binds "$user/$file" "${lines[@]}"
     done
-    if [ ${#clashes[@]} -gt 0 ]; then
-        echo "  These class configs change keys back to TF2's commands when you spawn. Edit them if you don't want that:"
-        show_list "${clashes[@]}"
+    echo "  Your keys change the next time you start TF2. If you ever remove JumpHUD, reset them in TF2's keyboard settings."
+}
+
+
+# ---- Map images ------------------------------------------------------------------------------------------------------
+# An add-on with loading screen images for Tempus maps. It has no releases, so this gets its main branch.
+# The HUD is already installed by now, so if this doesn't work the update still counts
+
+# Prints the add-on's folder in tf/custom, or nothing if it isn't installed
+find_map_images() {
+    local folder
+    while read -r folder; do
+        [ -d "$tf/custom/$folder" ] || continue
+        if [[ "${folder,,}" == *tempus-map-images* ]] || grep -qs jumphud_tempus_map_images "$tf/custom/$folder/info.vdf"; then echo "$folder"; return; fi
+    done < <(custom_folders)
+}
+# Prints the hash Git has for a file, to tell if it's the same as the one on GitHub without downloading it
+git_hash() {
+    local file="$1"
+    if is_text "$file"; then tr -d '\r' < "$file" > "$work/hash"; file="$work/hash"; fi
+    { printf 'blob %s\0' "$(stat -c %s "$file")"; cat "$file"; } | sha1sum | cut -d' ' -f1
+}
+# Writes the add-on's files on GitHub to $work/images: hash, size, path. Sets images_commit
+list_map_images() {
+    curl -fsSL -o "$work/images.json" "https://api.github.com/repos/$map_images/git/trees/main?recursive=1" || return 1
+    ! grep -q '"truncated": *true' "$work/images.json" || return 1
+    images_commit="$(grep -m 1 '"sha"' "$work/images.json" | cut -d'"' -f4)"
+    # folders have no size, so only files are printed
+    awk -F'"' '$2 == "path" { path = $4 } $2 == "sha" { sha = $4 } $2 == "size" { gsub(/[^0-9]/, "", $3); print sha, $3, path }' "$work/images.json" |
+        grep -vE '^[^ ]+ [^ ]+ (\.git|tools/)|\.cache$' > "$work/images"
+}
+# Downloads only the files that are new or changed. Files that aren't in the add-on any more are left alone
+update_map_images() {
+    local addon="custom/$1" folder="$tf/jumphud_download" sha size path total=0 files=() shas=() i
+    if [ -e "$tf/$addon/.git" ]; then echo "  Your $1 folder is a Git checkout. Update it with git pull instead."; return 0; fi
+    echo "  Checking for new images"
+    list_map_images || return 1
+    while read -r sha size path; do
+        if [ -f "$tf/$addon/$path" ] && [ "$(git_hash "$tf/$addon/$path")" = "$sha" ]; then continue; fi
+        files+=("$path"); shas+=("$sha"); total=$((total + size))
+    done < "$work/images"
+    if [ ${#files[@]} -eq 0 ]; then echo "  Your images are up to date."; return 0; fi
+    echo "  Downloading ${#files[@]} new or changed files, $(awk "BEGIN { printf \"%.1f\", $total / 1048576 }") MB"
+    rm -rf "$folder"
+    for path in "${files[@]}"; do
+        printf 'url = "https://raw.githubusercontent.com/%s/%s/%s"\noutput = "%s"\n' "$map_images" "$images_commit" "${path// /%20}" "$path"
+    done > "$work/downloads"
+    mkdir -p "$folder" && (cd "$folder" && curl -fsSL --fail-early --create-dirs -K "$work/downloads") || return 1
+    for i in "${!files[@]}"; do [ "$(git_hash "$folder/${files[i]}")" = "${shas[i]}" ] || return 1; done
+    for path in "${files[@]}"; do backup_item "$addon/$path"; copy_to "$folder/$path" "$tf/$addon/$path" || return 1; done
+    echo "  Updated tf/$addon"
+}
+get_map_images() {
+    local folder="$tf/jumphud_download" new        # on the game's drive, as it's big. Deleted at the end
+    rm -rf "$folder" && mkdir -p "$folder" || return 1
+    local url="https://github.com/$map_images/archive/refs/heads/main.zip"
+    echo "  Downloading $url"
+    curl -fL -o "$folder/images.zip" "$url" || return 1     # GitHub doesn't send the zip's size, so a progress bar wouldn't work
+    echo "  Unzipping"
+    unzip -q -DD "$folder/images.zip" -d "$folder/new" || return 1
+    new="$(hud_in "$folder/new")"
+    [ -n "$new" ] || return 1
+    backup_item "custom/#jumphud-tempus-map-images"        # so undo removes it
+    mv "$new" "$tf/custom/#jumphud-tempus-map-images"      # the # makes TF2 read it before the HUD
+}
+add_map_images() {
+    local name size what=install
+    name="$(find_map_images)"
+    title "Tempus loading screen images"
+    if [ -n "$name" ]; then
+        what=update
+        if update_map_images "$name"; then rm -rf "$tf/jumphud_download"; return 0; fi
+    elif list_map_images; then
+        size="$(awk '{ size += $2 } END { printf "%.0f", size / 1048576 }' "$work/images")"
+        echo "There's an add-on with loading screen images for every map on Tempus."
+        ask "Install it? $size MB." || return 0
+        if get_map_images; then echo "  Installed to tf/custom/#jumphud-tempus-map-images"; rm -rf "$tf/jumphud_download"; return 0; fi
     fi
+    rm -rf "$tf/jumphud_download"
+    echo "  Couldn't $what the images. JumpHUD itself is installed. You can get them from https://github.com/$map_images"
 }
 
 
@@ -408,12 +544,19 @@ update_hud() {
         else echo "Couldn't find the version of the JumpHUD you have. The latest version is $latest_tag."; fi
     else echo "JumpHUD isn't installed. The latest version is $latest_tag."; fi
 
-    ask "Download $latest_tag${version:+, and the version you have to see what you changed}?" || stop "Nothing was changed."
+    ask "Download $latest_tag?" || stop "Nothing was changed."
     if [ -z "$zip" ]; then { download "$latest_url" "$work/new.zip" && unzip_to "$work/new.zip" new; } || stop "The download didn't work. Nothing was changed."; fi
     new="$(hud_in "$work/new")"
     [ -d "$new/cfg/#user" ] || stop "$latest_tag is too old for this updater, which needs v3.1.0 or later. Nothing was changed."
     list_files "$new" > "$work/new_files"
-    [ -z "$version" ] || get_old_release "$version"
+
+    # finding the player's edits needs the version they have
+    local merge="" also=""
+    if [ -n "$version" ]; then
+        title "Your edits"
+        [ -n "$old_zip" ] || also=" This also downloads v$version, to find them."
+        if ask "Merge your edits to the HUD's files into the new version?$also"; then merge=yes; get_old_release "$version"; fi
+    fi
 
     # what the player changed
     files=()
@@ -427,6 +570,7 @@ update_hud() {
         if [ -n "$old" ]; then
             mapfile -t edited < <(find_edited "$old")
             mapfile -t added < <(find_added "$old" | while read -r file; do [ -e "$new/$file" ] || echo "$file"; done)
+        elif [ -n "$version" ] && [ -z "$merge" ]; then echo "Your edits to other HUD files won't be in the new version. Your whole old HUD will be in the backup."
         else echo "This updater can't tell which HUD files you changed. Your whole old HUD will be in the backup."; fi
         echo "Your configs, which will be kept: ${#mine[@]}"; show_list "${mine[@]}"
         if [ -n "$old" ]; then
@@ -435,14 +579,21 @@ update_hud() {
         fi
         ask "Continue?" || stop "Nothing was changed."
 
-        if [ ${#edited[@]} -gt 0 ]; then
-            if ask "Put your edits to the ${#edited[@]} HUD files into the new version?"; then merge_edits
-            else for file in "${edited[@]}"; do redo+=("$file (you chose not to keep it)"); done; fi
-        fi
+        [ ${#edited[@]} -eq 0 ] || merge_edits
         if [ ${#added[@]} -gt 0 ]; then
-            echo "If you've unzipped updates over an old version, the files you added can be leftovers from it, which can break the HUD. Then answer n."
+            echo "If you've unzipped updates over an old version, the files you added can be leftovers from it, which can break the HUD."
             if ask "Copy the ${#added[@]} files you added into the new version?"; then for file in "${added[@]}"; do must copy_to "$hud/$file" "$new/$file"; done; fi
         fi
+    fi
+
+    local others=()
+    mapfile -t others < <(find_other_huds "$hud_folder")
+    if [ ${#others[@]} -gt 0 ]; then
+        title "Other HUDs"
+        echo "These other HUDs in tf/custom clash with JumpHUD, as TF2 mixes their files:"
+        show_list "${others[@]}"
+        if ask "Move them to tf/custom_backup?"; then move_huds=("${others[@]}")
+        else echo "  They stay where they are. JumpHUD may not work until you move them."; fi
     fi
 
     title "Backup"
@@ -454,18 +605,17 @@ update_hud() {
         path="${path/#"custom/$hud_folder/"/custom/jumphud/}"
         if ! grep -qE "^[^/]*\bjh_${class#*:}_config\b" "$tf/$path" 2> /dev/null; then class_paths+=("$path"); class_lines+=("jh_${class#*:}_config"); fi
     done
-    ask "Back up your HUD, its saved settings and your class configs to $backup?" || stop "The updater doesn't go on without a backup. Nothing was changed."
+    echo "Backing up your HUD, its saved settings and your class configs to $backup"
     must mkdir -p "$backup"
     [ "$hud_folder" = jumphud ] || backup_item "custom/$hud_folder"
     for path in custom/jumphud "custom/#jumphud_config" cfg/jumphud "${class_paths[@]}"; do
         case "$path" in custom/jumphud/*) ;; *) backup_item "$path" ;; esac
     done
     changing=yes        # from here on, stopping puts the backup back
+    [ ${#move_huds[@]} -eq 0 ] || move_other_huds
 
     title "Your configs"
-    echo "The configs you can edit go in tf/custom/#jumphud_config/cfg/#user, apart from the HUD, so updates never touch them."
-    if [ ${#mine[@]} -gt 0 ]; then ask "Move your ${#mine[@]} edited configs there, and add the default ones you don't have yet?"
-    else ask "Add the default ones you don't have yet?"; fi || stop "The update would remove your configs from the HUD's folder, so it stopped."
+    echo "Your jumphud config goes in tf/custom/#jumphud_config/cfg/#user."
     for file in "${files[@]}"; do
         path="$work/mine/$file"
         [ -f "$path" ] || path="$new/cfg/#user/$file"
@@ -483,17 +633,14 @@ update_hud() {
     local saves name new_name
     saves="$(find_old_saves)"
     if [ -n "$saves" ]; then
-        title "Saved settings"
-        if ask "$(wc -l <<< "$saves" | tr -d ' ') saved settings use file names that changed. Fix them?"; then
-            while read -r name new_name; do printf '%s\r\n' "$new_name" > "$tf/cfg/jumphud/$name.txt" || stop "Couldn't write $name.txt."; done <<< "$saves"
-        else echo "  Pick your mode, shader and viewmodel settings again in the HUD's menu."; fi
+        while read -r name new_name; do printf '%s\r\n' "$new_name" > "$tf/cfg/jumphud/$name.txt" || stop "Couldn't write $name.txt."; done <<< "$saves"
     fi
 
     if [ ${#class_paths[@]} -gt 0 ]; then
         title "Class configs"
-        echo "For your JumpHUD class configs to run when you spawn, these files need one more line at the end:"
+        echo "For your JumpHUD class configs to run on spawn, these files need one more line at the end:"
         for i in "${!class_paths[@]}"; do echo "    tf/${class_paths[i]}$([ -f "$tf/${class_paths[i]}" ] || echo ' (new file)'):  ${class_lines[i]}"; done
-        if ask "Add these lines?"; then
+        if ask "Add them?"; then
             for i in "${!class_paths[@]}"; do
                 path="$tf/${class_paths[i]}"
                 must mkdir -p "$(dirname "$path")"
@@ -512,6 +659,8 @@ update_hud() {
         command -v fc-cache > /dev/null && fc-cache -f
     fi
 
+    add_map_images
+
     title "Done: JumpHUD $latest_tag is installed"
     if [ ${#redo[@]} -gt 0 ]; then
         echo "These edits aren't in the new version. Your files are in the backup if you want to redo them:"
@@ -527,7 +676,7 @@ undo_update() {
     for folder in "$tf"/jumphud_backups/*/; do [ ! -f "$folder/items.txt" ] || last="${folder%/}"; done
     [ -n "$last" ] || stop "There's no backup to go back to."
     echo "The last backup is from $(basename "$last"). These go back to how they were then:"
-    sed -E "s#^(old|new) #    tf/#" "$last/items.txt"
+    sed -E 's#^(old|new|moved) #    tf/#; s/\|.*//' "$last/items.txt"
     ask "Go back to it? What you have now is kept in the backup's before_undo folder." || stop "Nothing was changed."
     wait_for_game_to_close
     must restore_backup "$last"
@@ -550,7 +699,7 @@ main() {
     done
     echo "JumpHUD updater"
     for tool in curl unzip; do command -v $tool > /dev/null || stop "This needs $tool. Install it with your package manager, then try again."; done
-    trap 'rm -rf "$work"' EXIT
+    trap 'rm -rf "$work" "${tf:-$work}/jumphud_download"' EXIT
     trap 'stop "Cancelled."' INT TERM
     cd /        # this folder may get replaced
     [ -n "$tf" ] || find_tf

@@ -41,7 +41,7 @@ With the class configs set up, the rocket firing speed timer is on for Soldier a
 
 # BINDS
 
-The updater can set up the movement, attack and weapon slot binds for you, on the keys you already use. It adds them to `jump.cfg` and `casual.cfg`.
+The updater can set up the movement, attack and weapon slot binds for you, on the keys you already use. It adds them to `jump.cfg` and `casual.cfg`. If your class configs bind those keys to TF2's commands, it adds JumpHUD's to the matching files in `#user/jump/` and `#user/casual/` too, as those run last.
 
 A full list of the binds added to the settings menu can be seen in `jumphud/scripts/kb_act.lst`
 
