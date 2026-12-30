@@ -67,3 +67,38 @@ event DemoPipeTimerHideBar
 {
     Animate          PipeTimerContainer_Charge       Alpha    0         Linear    0.0     0.0
 }
+
+// ===========================================================================================================================
+// CLEAR ALL TIMERS
+// ===========================================================================================================================
+// Spawning cancels every animation, including the line that hides a bar once it's full, so a bar that was filling would freeze
+// on screen. Run by HudSpyDisguiseHide (hudanimations_misc.txt), as anything started from a class config is cancelled too.
+event Timers_Clear
+{
+    RunEventChild    HudPlayerStatus                 RocketTimer_Clear      0.0
+    RunEventChild    HudDemomanPipes                 DemoTimers_Clear       0.0
+    RunEventChild    MainMenuOverride                Timers_Ready           0.0
+}
+
+event RocketTimer_Clear
+{
+    Animate          RocketTimer                     Alpha    0         Linear    0.0     0.0
+}
+
+event DemoTimers_Clear
+{
+    Animate          StickyTimer                     Alpha    0         Linear    0.0     0.0
+    Animate          NumPipesLabel                   FGColor  White     Linear    0.0     0.0
+    Animate          PipeTimer                       Alpha    0         Linear    0.0     0.0
+    Animate          DemoPipeTimerBar                Wide     0         Linear    0.0     0.0
+    Animate          DemoPipeTimerBarFlash           Alpha    0         Linear    0.0     0.0
+    Animate          DemoPipeTimerBar_Charge         Wide     0         Linear    0.0     0.0
+    Animate          DemoPipeTimerBarFlash_Charge    Alpha    0         Linear    0.0     0.0
+}
+
+// The next shot fills its bar straight away (cfg/jh/binds/slots_timers.cfg)
+event Timers_Ready
+{
+    FireCommand      0.0                             "engine jhj_rt_ready"
+    FireCommand      0.0                             "engine jhj_st_ready"
+}
