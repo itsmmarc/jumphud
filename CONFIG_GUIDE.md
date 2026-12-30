@@ -33,7 +33,9 @@ In Jump Mode these lines also apply the Tempus speedo's color and position, turn
 
 ## Timers per class
 
-With the class configs set up, the rocket firing speed timer is on for Soldier and off for Demoman, and the sticky arm timer is the other way around. To change that, add `jh_rockettimer_on`, `jh_rockettimer_off`, `jh_stickytimer_on` or `jh_stickytimer_off` to a class's file in `#user/jump/`. The sticky timer lines also switch the sticky count's arming color. Without class configs both timers run for every class.
+With the class configs set up, the rocket firing speed timer is on for Soldier and off for every other class. To change that, add `jh_rockettimer_on` or `jh_rockettimer_off` to a class's file in `#user/jump/`. Without class configs it runs for every class.
+
+The sticky arm timer and pipe timer only show for Demoman. Turn them on or off in HUD Settings.
 
 ## Tempus speedo
 

@@ -29,7 +29,7 @@ Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte
 | rocketTimer | toggle | `jh_rockettimer_{visible\|invisible}` | `jh_rockettimer_visible.txt` | On by default (empty). Also switched per class by `jh_rockettimer_{on\|off}` in `cfg/jh/modes/jump.cfg`: both must be on. |
 | rocketTimerStyle | Horizontal, Vertical | `jh_rockettimer_{horizontal\|vertical}` | `jh_rockettimer_style.txt` | An empty file means Horizontal. Vertical is `resource/ui/custom/rockettimer/vertical.res` |
 | rocketTimerColor / rocketTimerFlash / rocketTimerOutline | colours | `jh_color_rtimer_{main\|flash\|line}_<color>` | `jh_color_rtimer_{main\|flash\|line}.txt` | The fill, its color for the last 0.15 seconds, and the lines at its ends |
-| stickyTimer | toggle | `jh_stickytimer_{visible\|invisible}` | `jh_stickytimer_visible.txt` | On by default (empty). Also switched per class by `jh_stickytimer_{on\|off}` in `cfg/jh/modes/jump.cfg`: both must be on. |
+| stickyTimer | toggle | `jh_stickytimer_{visible\|invisible}` | `jh_stickytimer_visible.txt` | On by default (empty). Only shows for Demoman, as it's inside `HudDemomanPipes`. |
 | stickyTimerStyle | Horizontal, Vertical | `jh_stickytimer_{horizontal\|vertical}` | `jh_stickytimer_style.txt` | An empty file means Horizontal. Vertical is `resource/ui/custom/stickytimer/vertical.res` |
 | stickyTimerColor / stickyTimerFlash / stickyTimerOutline | colours | `jh_color_stimer_{main\|flash\|line}_<color>` | `jh_color_stimer_{main\|flash\|line}.txt` | The fill, its color for the last 0.15 seconds, and the lines at its ends |
 | pipeTimer | toggle | `jh_pipetimer_{visible\|invisible}` | `jh_pipetimer_visible.txt` | On by default (empty). |
