@@ -1086,7 +1086,7 @@
 						"Tall"	"36"
 						"MouseInputEnabled"	"0"
 						"Font"	"Menu_Tag"
-						"LabelText"	"v3.0.3"
+						"LabelText"	"v3.1.0"
 						"TextAlignment"	"east"
 						"FGColor"	"Button_Panel_Heading"
 					}
