@@ -26,13 +26,13 @@ Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte
 | inputSize | Small, Medium, Large | `jh_skeys_size_{small\|med\|large}` | `jh_skeys_size.txt` | |
 | inputPosition | 4 corners | `jh_skeys_position_{tl\|tr\|bl\|br}` | `jh_skeys_position.txt` | |
 | inputColor | colours | `jh_color_skeys_<color>` | `jh_color_skeys.txt` | |
-| rocketTimer | toggle | `jh_rockettimer_{visible\|invisible}` | `jh_rockettimer_visible.txt` | On by default (empty). Also switched per class by `jh_rockettimer_{on\|off}` in `cfg/jh/modes/jump.cfg`: both must be on. |
+| rocketTimer | toggle | `jh_rockettimer_{visible\|invisible}` | `jh_rockettimer_visible.txt` | Off by default (empty). Also switched per class by `jh_rockettimer_{on\|off}` in `cfg/jh/modes/jump.cfg`: both must be on. |
 | rocketTimerStyle | Horizontal, Vertical | `jh_rockettimer_{horizontal\|vertical}` | `jh_rockettimer_style.txt` | An empty file means Horizontal. Vertical is `resource/ui/custom/rockettimer/vertical.res` |
 | rocketTimerColor / rocketTimerFlash / rocketTimerOutline | colours | `jh_color_rtimer_{main\|flash\|line}_<color>` | `jh_color_rtimer_{main\|flash\|line}.txt` | The fill, its color for the last 0.15 seconds, and the lines at its ends |
-| stickyTimer | toggle | `jh_stickytimer_{visible\|invisible}` | `jh_stickytimer_visible.txt` | On by default (empty). Only shows for Demoman, as it's inside `HudDemomanPipes`. |
+| stickyTimer | toggle | `jh_stickytimer_{visible\|invisible}` | `jh_stickytimer_visible.txt` | Off by default (empty). Only shows for Demoman, as it's inside `HudDemomanPipes`. |
 | stickyTimerStyle | Horizontal, Vertical | `jh_stickytimer_{horizontal\|vertical}` | `jh_stickytimer_style.txt` | An empty file means Horizontal. Vertical is `resource/ui/custom/stickytimer/vertical.res` |
 | stickyTimerColor / stickyTimerFlash / stickyTimerOutline | colours | `jh_color_stimer_{main\|flash\|line}_<color>` | `jh_color_stimer_{main\|flash\|line}.txt` | The fill, its color for the last 0.15 seconds, and the lines at its ends |
-| pipeTimer | toggle | `jh_pipetimer_{visible\|invisible}` | `jh_pipetimer_visible.txt` | On by default (empty). |
+| pipeTimer | toggle | `jh_pipetimer_{visible\|invisible}` | `jh_pipetimer_visible.txt` | Off by default (empty). On `#base`s `resource/ui/custom/pipetimer/visible.res`, the picked type, over `pipetimer_hidden.res` |
 | pipeStyle | Crosshair Bar, Charge Bar, Separate Bar | `jh_pipetimer_type_{crosshair\|charge\|center}` | `jh_pipetimer_type.txt` | An empty file means Crosshair Bar (`pipetimer_base.res`). Charge Bar = `pipetimer_chargeslot.res`, Separate Bar = `pipetimer_center.res`, which hide it |
 | pipeColor / pipeFlash / pipeOutline | colours | `jh_color_pipetimer_{main\|flsh\|line}_<color>` | `jh_color_pipetimer_{main\|flash\|line}.txt` | Outline (Crosshair Bar's end lines) only shows in the menu for Crosshair Bar |
 | holdResetTime | 0.2s–1.0s | `jh_holdreset_t_{2…10}` | `jh_holdreset_time.txt` | Tenths of a second; an empty file means 0.6. The file holds `jh_holdreset_s_<n>`, which points `±jh_holdreset` at that time's events in `hudanimations_holdreset.txt`; `jh_state.cfg` execs it at startup |
@@ -61,7 +61,7 @@ Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte
 | Mockup id | Options | Alias | Log file | Notes |
 | --- | --- | --- | --- | --- |
 | shader | None, Mirror World, Exposure + 9 | `jh_shader_{none\|mirrorworld\|exposure\|celshade\|...\|redtint}` | `jh_shader.txt`, `jh_shader_visiblity.txt` | Mirror World is a tile (mockup e1b7a4f): `jh_shader_mirrorworld` logs `#base shader_mirrorworld.res` into `jh_shader.txt` and runs `jh_mirrorworld_on` (mouse, keys, main menu flip). Every other tile and None run `jh_shader_unmirror` first, which `jh_mirrorworld.cfg` points at `jh_mirrorworld_off` and `jh_mirrorworld_off.cfg` empties (both run at startup through `jh_mirrorworld_config.txt`). None turns visibility off. Each log also sets the pause menu's overlay (`MainMenuOverride > CustomShaderOverlay > SubButton`, in-game only), so every shader shows there; `hudlayout_customization.res` leaves its image and visible to `shader.res`. `jh_shader_mirrorworld.txt` and `jh_shader_mirrorworld_menu.txt` are no longer read. Exposure is the HUD's own shader (`shaders/fxc/exposure_ps20b.vcs`, source and build line in `tools/shadersrc/exposure/`); its tile image `shader-exposure.webp` was made by running the shader's maths on `shader-none.webp`. |
-| luxels | Default, Glass, Clear | `jh_luxels_{default\|glass\|glassclear}` | `jh_luxels.txt` | |
+| luxels | Default, Glass, Clear | `jh_luxels_{default\|glass\|glassclear}` | `jh_luxels.txt` | An empty file means Glass |
 | triggers | Default, Hex | `jh_triggers_{default\|hex}` | `jh_triggers.txt` | |
 | tools | Default, Tile | `jh_toolsblack_*` + `jh_toolswhite_*` | `jh_toolsblack.txt`, `jh_toolswhite.txt` | **GAP**: needs one alias that sets both. |
 | rocketColor | Default, Rainbow, colours | `jh_rocket_fire_{default\|rainbow\|<color>}` | `jh_rocketfiretrails.txt` | |

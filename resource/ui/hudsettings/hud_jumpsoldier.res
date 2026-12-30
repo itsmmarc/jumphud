@@ -977,7 +977,6 @@
 										"ZPos"	"10"
 										"Wide"	"298"
 										"Tall"	"24"
-										"Visible"	"0"
 										"Font"	"Menu_Option"
 										"LabelText"	""
 										"Command"	"engine jh_rockettimer_visible; jh_m_rockettimer_on; jh_m_pending_on; jh_m_pop_clear; hud_reloadscheme; jh_m_anim"
@@ -1023,6 +1022,7 @@
 										"ZPos"	"10"
 										"Wide"	"298"
 										"Tall"	"24"
+										"Visible"	"0"
 										"Font"	"Menu_Option"
 										"LabelText"	""
 										"Command"	"engine jh_rockettimer_invisible; jh_m_rockettimer_off; jh_m_pending_on; jh_m_pop_clear; hud_reloadscheme; jh_m_anim"
@@ -1082,7 +1082,6 @@
 										"ZPos"	"3"
 										"Wide"	"14"
 										"Tall"	"14"
-										"Visible"	"0"
 										"MouseInputEnabled"	"0"
 										"Fill"
 										{
@@ -1135,6 +1134,7 @@
 										"ZPos"	"5"
 										"Wide"	"22"
 										"Tall"	"22"
+										"Visible"	"0"
 										"MouseInputEnabled"	"0"
 										"Glow1"
 										{

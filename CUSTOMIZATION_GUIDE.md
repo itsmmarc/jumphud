@@ -124,7 +124,7 @@ The input display only works with the HUD's binds (see [Binds](#binds)). It uses
 
 | Option                                                     | Choices              | Default    |
 | ---------------------------------------------------------- | -------------------- | ---------- |
-| Rocket Firing Speed Timer > Show Rocket Firing Speed Timer | On, off              | On         |
+| Rocket Firing Speed Timer > Show Rocket Firing Speed Timer | On, off              | Off        |
 | Rocket Firing Speed Timer > Style                          | Horizontal, Vertical | Horizontal |
 | Rocket Firing Speed Timer > Main Color                     | Standard colors      | Blue       |
 | Rocket Firing Speed Timer > Flash Color                    | Standard colors      | Green      |
@@ -144,12 +144,12 @@ The rocket firing speed timer only works with the HUD's binds (see [Binds](#bind
 | Sticky Count > Show 0 Stickies           | On, off                                            | Off           |
 | Sticky Count > 0 Stickies Color          | Standard colors                                    | White         |
 | Sticky Count > Sticky Arming Color       | Standard colors                                    | Grey          |
-| Sticky Arm Timer > Show Sticky Arm Timer | On, off                                            | On            |
+| Sticky Arm Timer > Show Sticky Arm Timer | On, off                                            | Off           |
 | Sticky Arm Timer > Style                 | Horizontal, Vertical                               | Horizontal    |
 | Sticky Arm Timer > Main Color            | Standard colors                                    | Blue          |
 | Sticky Arm Timer > Flash Color           | Standard colors                                    | Green         |
 | Sticky Arm Timer > Outline Color         | Standard colors                                    | White         |
-| Pipe Timer > Show Pipe Timer             | On, off                                            | On            |
+| Pipe Timer > Show Pipe Timer             | On, off                                            | Off           |
 | Pipe Timer > Type                        | Crosshair Bar, Charge Bar, Separate Bar            | Crosshair Bar |
 | Pipe Timer > Main Color                  | Standard colors                                    | Blue          |
 | Pipe Timer > Flash Color                 | Standard colors                                    | Green         |
@@ -367,7 +367,7 @@ You can only use one shader at a time. Some are very dark, so try using them wit
 
 | Option   | Choices               | Default |
 | -------- | --------------------- | ------- |
-| Luxels   | Default, Glass, Clear | Default |
+| Luxels   | Default, Glass, Clear | Glass   |
 | Triggers | Default, Hex          | Hex     |
 | Tools    | Default, Tile         | Default |
 

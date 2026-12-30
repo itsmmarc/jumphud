@@ -1,6 +1,7 @@
-#base "../../../../cfg/jumphud/jh_pipetimer_visible.txt"
 #base "../../../../cfg/jumphud/jh_color_pipetimer_main.txt"
 #base "../../../../cfg/jumphud/jh_color_pipetimer_flash.txt"
 #base "../../../../cfg/jumphud/jh_color_pipetimer_line.txt"
+#base "../../../../cfg/jumphud/jh_pipetimer_visible.txt"
+#base "pipetimer_hidden.res"
 #base "../../../../cfg/jumphud/jh_pipetimer_type.txt"
 #base "pipetimer_base.res"

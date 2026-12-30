@@ -417,7 +417,7 @@
                   "type": "toggle",
                   "id": "rocketTimer",
                   "label": "Show Rocket Firing Speed Timer",
-                  "default": true
+                  "default": false
                 },
                 {
                   "type": "choice",
@@ -515,7 +515,7 @@
                   "type": "toggle",
                   "id": "stickyTimer",
                   "label": "Show Sticky Arm Timer",
-                  "default": true
+                  "default": false
                 },
                 {
                   "type": "choice",
@@ -556,7 +556,7 @@
                   "type": "toggle",
                   "id": "pipeTimer",
                   "label": "Show Pipe Timer",
-                  "default": true
+                  "default": false
                 },
                 {
                   "type": "choice",
@@ -1808,7 +1808,7 @@
                     "Glass",
                     "Clear"
                   ],
-                  "default": "Default",
+                  "default": "Glass",
                   "tags": [
                     "Jump only"
                   ]

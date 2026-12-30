@@ -1,5 +1,5 @@
 "#base"         "../../../../cfg/jumphud/jh_luxels.txt"
-"#base"         "debugluxels_default.vmt"
+"#base"         "glass.vmt"
 "UnlitGeneric"
 {
     "$translucent"          "1"

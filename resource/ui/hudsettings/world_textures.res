@@ -1084,6 +1084,7 @@
 											"ZPos"	"12"
 											"Wide"	"68"
 											"Tall"	"68"
+											"Visible"	"0"
 											"Bar"
 											{
 												"ControlName"	"EditablePanel"
@@ -1358,7 +1359,6 @@
 											"ZPos"	"12"
 											"Wide"	"68"
 											"Tall"	"68"
-											"Visible"	"0"
 											"Bar"
 											{
 												"ControlName"	"EditablePanel"
