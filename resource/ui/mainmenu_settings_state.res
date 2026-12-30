@@ -95,6 +95,7 @@
 "#base"         "../../../../cfg/jumphud/jh_m_tspeedoxoff.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_tspeedocolor.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_tspeedoadditive.txt"
+"#base"         "../../../../cfg/jumphud/jh_m_tspeedosuffix.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_tspeedoauto.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_tspeedospawn.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_tempusspeedobg.txt"

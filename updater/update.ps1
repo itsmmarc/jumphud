@@ -26,7 +26,7 @@ param(
     [string]$StartedFrom,   # set by update.bat
     [switch]$HandedOff      # set by an older updater that started this one
 )
-$UpdaterVersion = 1         # add 1 with every change to the updater, here and in update.sh. Older updaters look for this line
+$UpdaterVersion = 2         # add 1 with every change to the updater, here and in update.sh. Older updaters look for this line
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"    # downloads are much slower with the progress bar
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12

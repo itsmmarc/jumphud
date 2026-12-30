@@ -26,7 +26,7 @@
 #   --zip FILE      install this JumpHUD zip instead of downloading the latest
 #   --old-zip FILE  the zip of the version you have, instead of downloading it
 
-updater_version=1   # add 1 with every change to the updater, here and in update.ps1. Older updaters look for this line
+updater_version=2   # add 1 with every change to the updater, here and in update.ps1. Older updaters look for this line
 export LC_ALL=C     # treats every character in your files as it is, and sorts the same everywhere
 repo="https://api.github.com/repos/itsmmarc/jumphud/releases"
 map_images="itsmmarc/jumphud-tempus-map-images"        # the add-on with loading screen images

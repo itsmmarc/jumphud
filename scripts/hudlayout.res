@@ -74,11 +74,6 @@
 "#base"         "../../../cfg/jumphud/jh_tempusspeedobg.txt"
 "#base"         "../resource/ui/tempusspeedobg_base.res"
 // =========================================================
-// SLOT KEY MENUS
-// =========================================================
-// saveloc, visuals, spray, timer and speedo position. Here so they also show while spectating
-"#base"         "../resource/ui/slotmenus.res"
-// =========================================================
 // TRANSPARENT VIEWMODELS
 // =========================================================
 "#base"         "../../../cfg/jumphud/jh_transparent_viewmodels.txt"
@@ -86,6 +81,11 @@
 // SPEEDOS
 // =========================================================
 "#base"         "../resource/ui/speedo.res"
+// =========================================================
+// SLOT KEY MENUS
+// =========================================================
+// here and not in hudplayerclass.res, which is hidden while dead or spectating
+"#base"         "../resource/ui/slotmenus.res"
 // =========================================================
 // MAIN FONT ALIGNMENT
 // =========================================================

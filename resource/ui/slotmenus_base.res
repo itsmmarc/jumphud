@@ -3,7 +3,7 @@
 // Hidden until their keys are pressed (hudanimations_slotmenus.txt). Animations can't change a label's text, so each slot
 // number is 11 labels in the same place, and only the selected one shows. On and Off are two, or for a cvar, two
 // CvarToggleCheckButtons, which follow it by themselves. Visuals' two pages are panels in the same place.
-// They're in their own panel in scripts/hudlayout.res, as HUD elements like HudPlayerStatus hide while spectating or dead.
+// SlotMenus is a panel of its own in scripts/hudlayout.res, as the game hides HudPlayerStatus while dead or spectating.
 // =====================================================================================================================
 "slotmenus_base.res"
 {

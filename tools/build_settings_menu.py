@@ -59,7 +59,7 @@ LIST_W = WELL_W - PREVIEW_W
 LIST_H = H - WELL_Y - RIM
 PREVIEW_H = PREVIEW_W * 3 // 4       # the preview is 4:3
 FOOTER = 4 + 36 + 4
-VERSION = "v3.1.0"                   # MenuHeader.svelte's version label
+VERSION = "v3.1.1"                   # MenuHeader.svelte's version label
 PREFIX = "jh_m"
 GLYPH_FONT = "Crosshair_Size_18"
 FONT_LIST_W, FONT_ROWS = 200, 10     # the font list: wide enough for the names and digits, 10 rows then it scrolls
@@ -107,7 +107,7 @@ _shorts = {}
 # over the limits: jh_m_view_sprays_tempussprays, jh_m_view_speedos_tempusspeedo and the section's longer settings
 SHORT_NAMES = {"tempusSprays": "tsprays", "tempusSpeedo": "tspeedo",
                **{f"tempusSpeedo{k}": f"tspeedo{k.lower()}" for k in ("Yoff", "Xoff", "Color", "Additive", "Lines", "Rounded", "Opacity",
-                                                                    "Auto", "Spawn")}}
+                                                                    "Auto", "Spawn", "Suffix")}}
 
 
 def short(name):
@@ -159,6 +159,8 @@ def default_command(sid):
         return f"jh_tspeedo_{a}p_reset; jh_m_t{a}_sd"     # not the 0.67 pick, which saves and sends it
     if s["type"] == "speedoToggles":   # also what its keys do next
         return f"{real_command(sid, s['default'])}; jh_m_ts_s_{TS.SPAWN[s['default']]}"
+    if sid == "tempusSpeedoSuffix":
+        return "jh_tspeedo_suffix_reset"     # not the On pick, which saves it
     return real_command(sid, s["default"])
 
 
@@ -520,9 +522,9 @@ section_notes = {
 
 
 section_notes[("speedos", "tempusSpeedo")] = notes_panel("Notes_tempusSpeedo", lambda c, y: info_notes(c, [
-    ("Color & Position", [
-        "After you pick a color or position, the hud will automatically set them every time you spawn using /speedo_yoff, "
-        "/speedo_xoff, and /speedocustom."])], y))
+    ("Color, Position, & Suffix", [
+        "After you change the color, position, or suffix, the hud will automatically set them every time you spawn using "
+        "/speedo_yoff, /speedo_xoff, /speedocustom, and /speedosuffix."])], y))
 
 
 def class_notes(c, y):
