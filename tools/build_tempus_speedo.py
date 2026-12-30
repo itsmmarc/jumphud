@@ -10,6 +10,7 @@ DEFAULT_X = 0.4555                   # sm_speedo_xoff's default: where the text'
 CENTER = "c"                         # sm_speedo_xoff -1, exactly centered: only the Speedo Position menu picks it
 XS = [*range(101), CENTER]           # the horizontal positions, in hundredths
 DEFAULT_COLOR = "255 50 50 255"      # the plugin's own color: only how the menu shows Default, never sent
+BG_PAD = 2                           # how far the background starts before the text. At the default on 16:9, it's centered
 BG_TALL = {1: 24, 2: 42, 3: 60}      # the background for 1, 2 or 3 speedos (resource/ui/tempusspeedobg_base.res)
 OPACITIES = {"lightest": "TransparentLightestBlack", "light": "TransparentLightBlack",
              "medium": "TransparentMediumBlack", "dark": "TransparentBlack", "black": "Black"}
@@ -30,15 +31,15 @@ def bg_top(v, lines):
 
 
 def bg_left(v):
-    """The background's xpos for a horizontal position. It's 80 wide and centered at the default, so its left edge is 0.5 -
-    0.4555 of the screen past the text's position, less 40. That depends on the screen's width, so it's a fraction of it. It
-    stops at the screen's edges, as TF2 keeps the text on the screen (at 0.9 it's within 5 units of the right one, at any
-    width from 4:3 to 16:9)."""
+    """The background's xpos for a horizontal position: BG_PAD left of the text. The plugin puts the text's left edge at a
+    fraction of the screen's width, so this is one too: anything measured from the center only lines up at one aspect ratio.
+    Near the right edge TF2 keeps the text on the screen. Where that starts depends on the width: from 0.88 at 4:3, 0.91 at
+    16:9 and 0.93 at 21:9."""
     if v == CENTER:
         return "cs-0.5"
-    if v < 2 or v >= 90:
-        return "0" if v < 2 else "rs1"
-    return f"p{v / 100 + 0.5 - DEFAULT_X:.4f}-40"
+    if v == 0 or v >= 92:
+        return "0" if v == 0 else "rs1"
+    return f"p{v / 100:.2f}-{BG_PAD}"
 
 
 def value(v):
