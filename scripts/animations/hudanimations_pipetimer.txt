@@ -6,7 +6,7 @@
 //
 // Animate searches the whole HUD for its panel, from the top, for every line. That stutters when it's run on a key press.
 // So each event here only does a RunEventChild to the HUD element that holds the panels, and the event it runs is searched for
-// in there. The element has to be a direct child of the viewport (HudPlayerStatus, HudDemomanPipes), as only those are cached.
+// in there. The element has to be a direct child of the viewport (HudPlayerStatus, HudDemomanPipes, SlotMenus), as only those are cached.
 
 // A pipe was fired. Firing another one runs this again, which drops everything still queued here and restarts the bar.
 event DemoPipeTimerStart

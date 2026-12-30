@@ -140,7 +140,7 @@ def write(path, lines):
 # ---------------------------------------------------------------------------------------------------------------------
 # The panels
 # ---------------------------------------------------------------------------------------------------------------------
-def block(name, keys, children=(), depth=1):
+def block(name, keys, children=(), depth=2):
     pad = "    " * depth
     out = [f'{pad}"{name}"', pad + "{"]
     out += [f'{pad}    "{k}"'.ljust(len(pad) + 36) + f'"{v}"' for k, v in keys]
@@ -253,8 +253,11 @@ def panels():
         "// Hidden until their keys are pressed (hudanimations_slotmenus.txt). Animations can't change a label's text, so each slot",
         "// number is 11 labels in the same place, and only the selected one shows. On and Off are two, or for a cvar, two",
         "// CvarToggleCheckButtons, which follow it by themselves. Visuals' two pages are panels in the same place.",
+        "// They're in their own panel in scripts/hudlayout.res, as HUD elements like HudPlayerStatus hide while spectating or dead.",
         "// " + "=" * 117,
-        '"slotmenus_base.res"', "{", *(line for menu in MENUS for line in panel(menu)), "}"])
+        '"slotmenus_base.res"', "{", '    "SlotMenus"', "    {",
+        *(f'        "{k}"'.ljust(40) + f'"{v}"' for k, v in [("ControlName", "EditablePanel"), *box(0, 0, 1, "f0", 480), ("PaintBackground", 0)]),
+        *(line for menu in MENUS for line in panel(menu)), "    }", "}"])
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -268,8 +271,8 @@ def event(name, lines):
     return [f"event {name}", "{", *lines, "}", ""]
 
 
-def in_status(name, inner, lines):
-    return event(name, [f"    RunEventChild    HudPlayerStatus    {inner}    0.0"]) + event(inner, lines)
+def in_menus(name, inner, lines):
+    return event(name, [f"    RunEventChild    SlotMenus    {inner}    0.0"]) + event(inner, lines)
 
 
 def show_state(prefix, on):
@@ -279,49 +282,49 @@ def show_state(prefix, on):
 def animations():
     out = ["// " + "=" * 123, f"// SLOT KEY MENUS. {MADE}", "// " + "=" * 123,
            "// The panels are in resource/ui/slotmenus_base.res, and cfg/jh/binds/slotmenus.cfg runs these.",
-           "// Each event only passes on to one inside HudPlayerStatus: see hudanimations_pipetimer.txt for why", "",
+           "// Each event only passes on to one inside SlotMenus: see hudanimations_pipetimer.txt for why", "",
            "// Opening also takes over the slot keys (jh_slm_opened). It's done from here because testhudanim needs sv_cheats 1: without it,",
            "// the menu can't show, so the keys have to stay as they are."]
     out += event("SlotMenu_Keys", ['    FireCommand      0.0    "engine jh_slm_opened"'])
     for menu in MENUS:
         name = f"{menu.name}Menu"
         out.append(f"// {menu.title}")
-        out += event(f"{name}_Open", [f"    RunEventChild    HudPlayerStatus     {name}_Show    0.0",
+        out += event(f"{name}_Open", [f"    RunEventChild    SlotMenus           {name}_Show    0.0",
                                       "    RunEventChild    MainMenuOverride    SlotMenu_Keys    0.0001"])
         out += event(f"{name}_Show", [animate(name, 255)])
-        out += in_status(f"{name}_Close", f"{name}_Hide", [animate(name, 0)])
+        out += in_menus(f"{name}_Close", f"{name}_Hide", [animate(name, 0)])
         out.append("// A key was pressed: its text lights up and fades")
         for page in range(1, len(pages(menu)) + 1):
             for key, row in keys(menu, page):
                 rid = row_id(key, page)
                 if not row.closes:
-                    out += in_status(f"{name}_Press_{rid}", f"{name}_Pulse_{rid}", [animate(f"{menu.name}Pulse_{rid}", *step) for step in PULSE])
+                    out += in_menus(f"{name}_Press_{rid}", f"{name}_Pulse_{rid}", [animate(f"{menu.name}Pulse_{rid}", *step) for step in PULSE])
         if menu.page2:
             out.append("// Its pages")
             for page in (1, 2):
-                out += in_status(f"{name}_Page_{page}", f"{name}_PageShow_{page}",
-                                 [animate(f"{menu.name}Page_{p}", 255 if p == page else 0) for p in (1, 2)])
+                out += in_menus(f"{name}_Page_{page}", f"{name}_PageShow_{page}",
+                                [animate(f"{menu.name}Page_{p}", 255 if p == page else 0) for p in (1, 2)])
     out.append("// Saveloc's selected slots")
     for slot in ("Save", "Tele"):
         for n in SLOTS:
-            out += in_status(f"SavelocMenu_{slot}_{n}", f"SavelocMenu_{slot}Show_{n}",
-                             [animate(f"Saveloc{slot}_{i}", 255 if i == n else 0) for i in SLOTS])
+            out += in_menus(f"SavelocMenu_{slot}_{n}", f"SavelocMenu_{slot}Show_{n}",
+                            [animate(f"Saveloc{slot}_{i}", 255 if i == n else 0) for i in SLOTS])
     out.append("// Visuals' Map text and Water particles")
     for state in ("MapText", "Particles"):
         for label in ("On", "Off"):
-            out += in_status(f"VisualsMenu_{state}_{label}", f"VisualsMenu_{state}Show_{label}", show_state(f"Visuals{state}", label == "On"))
+            out += in_menus(f"VisualsMenu_{state}_{label}", f"VisualsMenu_{state}Show_{label}", show_state(f"Visuals{state}", label == "On"))
     out.append("// Spray's Fullbright and Wallhack")
     for mode in ("None", *(suffix for _, suffix, _ in SPRAY_MODES)):
-        out += in_status(f"SprayMenu_Mode_{mode}", f"SprayMenu_ModeShow_{mode}",
-                         [ln for _, suffix, _ in SPRAY_MODES for ln in show_state(f"Spray{suffix}", suffix == mode)])
+        out += in_menus(f"SprayMenu_Mode_{mode}", f"SprayMenu_ModeShow_{mode}",
+                        [ln for _, suffix, _ in SPRAY_MODES for ln in show_state(f"Spray{suffix}", suffix == mode)])
     out.append("// Speedo Position's values. Each event picks one label of a part, or none. A digit hides the word and the other way around")
     for value, parts in VALUES.items():
         for part, labels in parts.items():
             for n in labels:
                 p = f"SpeedoPos{value}_"
                 others = [f"{p}{o}{i}" for o in parts if o != part and "Word" in (o, part) for i in parts[o]]
-                out += in_status(f"SpeedoPosMenu_{value}_{part}{n}", f"SpeedoPosMenu_{value}Show_{part}{n}",
-                                 [animate(f"{p}{part}{i}", 255 if i == n else 0) for i in labels] + [animate(o, 0) for o in others])
+                out += in_menus(f"SpeedoPosMenu_{value}_{part}{n}", f"SpeedoPosMenu_{value}Show_{part}{n}",
+                                [animate(f"{p}{part}{i}", 255 if i == n else 0) for i in labels] + [animate(o, 0) for o in others])
     write("scripts/animations/hudanimations_slotmenus.txt", out[:-1])
 
 
@@ -378,7 +381,7 @@ def config():
     note("The open menu is logged, so it's still there after hud_reloadscheme. Empty means closed. #based by resource/ui/slotmenus.res")
     add("jh_slm_clear", "sixense_clear_bindings", "sixense_write_bindings jumphud/jh_slotmenus.txt")
     add("jh_slm_log", "con_logfile cfg/jumphud/jh_slotmenus.txt")
-    add("jh_slm_write", "jh_slm_clear", "jh_slm_log", "echo X", "echo {", "jh_slm_part", "echo }}", "console_unlog")
+    add("jh_slm_write", "jh_slm_clear", "jh_slm_log", "echo X", "echo {", "echo SlotMenus", "echo {", "jh_slm_part", "echo }}}", "console_unlog")
     note("Runs when something a menu shows has changed (jh_slm_new, while one is open)")
     add("jh_slm_update", "jh_slm_anims", "jh_slm_write")
 

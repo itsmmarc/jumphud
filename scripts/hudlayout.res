@@ -74,6 +74,11 @@
 "#base"         "../../../cfg/jumphud/jh_tempusspeedobg.txt"
 "#base"         "../resource/ui/tempusspeedobg_base.res"
 // =========================================================
+// SLOT KEY MENUS
+// =========================================================
+// saveloc, visuals, spray, timer and speedo position. Here so they also show while spectating
+"#base"         "../resource/ui/slotmenus.res"
+// =========================================================
 // TRANSPARENT VIEWMODELS
 // =========================================================
 "#base"         "../../../cfg/jumphud/jh_transparent_viewmodels.txt"

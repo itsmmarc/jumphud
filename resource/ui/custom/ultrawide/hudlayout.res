@@ -6,6 +6,10 @@
     {
         "xpos"          "c-213"
     }
+    "SlotMenus"    // the slot key menus are 5 in from its left
+    {
+        "xpos"          "c-427"
+    }
     "HudMenu"
     {
         "xpos"          "c-427"
