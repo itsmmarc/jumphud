@@ -278,7 +278,7 @@ TAG = f'''		"Notifications_ShowButtonPanel"	// TF2 shows it while there's a noti
 		{{
 			"ControlName"	"EditablePanel"
 			"FieldName"	"Notifications_ShowButtonPanel"
-			"XPos"	"-{TAG_X}"	// a pinned panel's offsets are subtracted from the sibling's corner 
+			"XPos"	"-{TAG_X}"	// a pinned panel's offsets are subtracted from the sibling's corner
 			"YPos"	"-{TAG_Y}"
 			"ZPos"	"16"
 			"Wide"	"{TAG_W}"

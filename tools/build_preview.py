@@ -1261,7 +1261,7 @@ def _retall(block, tall, path):
     import re
     out, n = re.subn(r'("tall"\s+)"\d+"', lambda m: f'{m.group(1)}"{tall}"', block, flags=re.I)
     assert n == 1, (path, block)
-    return out.splitlines()
+    return [re.sub(r"(?<=\S)\s+//.*", "", ln) for ln in out.splitlines()]      # the source font keeps its comments
 
 
 def write_fonts():

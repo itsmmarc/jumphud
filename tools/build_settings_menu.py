@@ -1396,7 +1396,7 @@ def write_fonts():
     for font, key_ in SHOWCASE.items():
         m = re.search(r'"Showcase_%s"\s*\{(.*?)\n        \}' % key_, show, re.S)
         assert m, key_
-        block = re.sub(r'("tall"\s+)"\d+"', r'\1"13"', m.group(1), flags=re.I)
+        block = re.sub(r'("tall"\s+)"\d+"', r'\1"13"', re.sub(r"[ \t]*//[^\r\n]*", "", m.group(1)), flags=re.I)
         out += [f'        "{font_scheme_name(font)}"' + f"\t// {font}","        {" + block.rstrip(), "        }"]
     # laid out like the rest of the file (its formatter): keys at 16, values at 36
     out = [re.sub(r'^\s*("[^"]+")\s+(".*)$', lambda m: " " * 16 + f"{m.group(1):<20}{m.group(2)}", line)

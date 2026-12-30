@@ -31,7 +31,7 @@
                 "name"              "NK57 Monospace Sc Rg"
                 "Tall"              "4"
                 "antialias"         "1"
-                "weight"            "0"    // set so the fallback's 400 doesn't apply
+                "weight"            "0"
             }
         }
         "Preview_Mono_7"
@@ -41,7 +41,7 @@
                 "name"              "NK57 Monospace Sc Rg"
                 "Tall"              "7"
                 "antialias"         "1"
-                "weight"            "0"    // set so the fallback's 400 doesn't apply
+                "weight"            "0"
             }
         }
         "Preview_Mono_9"
@@ -51,7 +51,7 @@
                 "name"              "NK57 Monospace Sc Rg"
                 "Tall"              "9"
                 "antialias"         "1"
-                "weight"            "0"    // set so the fallback's 400 doesn't apply
+                "weight"            "0"
             }
         }
         "Preview_Mono_22"
@@ -61,7 +61,7 @@
                 "name"              "NK57 Monospace Sc Rg"
                 "Tall"              "22"
                 "antialias"         "1"
-                "weight"            "0"    // set so the fallback's 400 doesn't apply
+                "weight"            "0"
             }
         }
         // <<< HUD Settings preview fonts

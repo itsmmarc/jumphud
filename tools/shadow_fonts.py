@@ -69,7 +69,7 @@ def sync(path):
         out.extend(block)
         indent, q1, q2 = m.group(1), m.group(2), m.group(4)
         out.append(f"{indent}{q1}{name}{SUFFIX}{q2}" + ("" if copied else NOTE))
-        out.extend(block[1:])
+        out.extend(re.sub(r"(?<=\S)\s+//.*", "", ln) for ln in block[1:])   # the source font keeps its comments
         copied.append(name)
         i = end + 1
     new = nl.join(out)
