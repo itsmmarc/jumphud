@@ -3,7 +3,7 @@
 #
 # What it does, asking before it downloads, merges or replaces anything:
 #   1. finds Team Fortress 2
-#   2. downloads the latest release
+#   2. downloads the latest release. If that has a newer updater, the newer one does the rest
 #   3. downloads the release you have and compares your JumpHUD with it, to find what you changed
 #   4. merges your changes into the latest release
 #   5. asks to move other HUDs in tf/custom to tf/custom_backup, as they clash with JumpHUD
@@ -26,6 +26,7 @@
 #   --zip FILE      install this JumpHUD zip instead of downloading the latest
 #   --old-zip FILE  the zip of the version you have, instead of downloading it
 
+updater_version=1   # add 1 with every change to the updater, here and in update.ps1. Older updaters look for this line
 export LC_ALL=C     # treats every character in your files as it is, and sorts the same everywhere
 repo="https://api.github.com/repos/itsmmarc/jumphud/releases"
 map_images="itsmmarc/jumphud-tempus-map-images"        # the add-on with loading screen images
@@ -565,6 +566,34 @@ add_map_images() {
 }
 
 
+# ---- A newer updater -------------------------------------------------------------------------------------------------
+# A release can need steps this updater doesn't know, so if it comes with a newer one, that one does the update.
+# tools/updater.md lists what has to stay the same for this to work
+
+# The version of the updater in a release, or 0 if it has none
+read_updater_version() {
+    local found
+    found="$(sed -nE 's/^updater_version=([0-9]+).*/\1/p' "$1" 2>/dev/null | head -n 1)"
+    echo "${found:-0}"
+}
+# Runs the updater in $new with the zip that's already downloaded
+start_new_updater() {
+    local name options=(--handed-off --tf "$tf" --zip "$1" --started-from "$started_from")
+    [ -z "$old_zip" ] || options+=(--old-zip "$old_zip")
+    echo "$latest_tag has a newer updater, which will do the rest."
+    trap : INT TERM         # the new updater handles these
+    bash "$new/updater/update.sh" "${options[@]}" || exit
+    [ ! -e "$started_from/../.git" ] || return 0
+
+    # the updater that was started can be outside the HUD, where the update doesn't replace it
+    for name in update.bat update.ps1 update.sh; do
+        if [ -f "$started_from/$name" ] && [ -f "$new/updater/$name" ]; then
+            cp "$new/updater/$name" "$started_from/$name" || echo "Couldn't update $started_from/$name."
+        fi
+    done
+}
+
+
 # ---- The update ------------------------------------------------------------------------------------------------------
 
 update_hud() {
@@ -588,9 +617,13 @@ update_hud() {
         else echo "Couldn't find the version of the JumpHUD you have. The latest version is $latest_tag."; fi
     else echo "JumpHUD isn't installed. The latest version is $latest_tag."; fi
 
-    ask "Download $latest_tag?" || stop "Nothing was changed."
+    [ -n "$handed_off" ] || ask "Download $latest_tag?" || stop "Nothing was changed."
     if [ -z "$zip" ]; then { download "$latest_url" "$work/new.zip" && unzip_to "$work/new.zip" new; } || stop "The download didn't work. Nothing was changed."; fi
     new="$(hud_in "$work/new")"
+    if [ -z "$handed_off" ] && [ "$(read_updater_version "$new/updater/update.sh")" -gt "$updater_version" ]; then
+        start_new_updater "${zip:-$work/new.zip}"
+        return
+    fi
     [ -d "$new/cfg/#user" ] || stop "$latest_tag is too old for this updater, which needs v3.1.0 or later. Nothing was changed."
     list_files "$new" > "$work/new_files"
 
@@ -736,7 +769,7 @@ undo_update() {
 
 main() {
     local undo=""
-    tf=""; zip=""; old_zip=""; pre_release=""
+    tf=""; zip=""; old_zip=""; pre_release=""; handed_off=""
     while [ $# -gt 0 ]; do
         case "$1" in
             --undo)    undo=yes ;;
@@ -744,6 +777,8 @@ main() {
             --tf)      tf="$(cd "$2" && pwd)" || exit 1; shift ;;
             --zip)     zip="$(realpath "$2")"; shift ;;
             --old-zip) old_zip="$(realpath "$2")"; shift ;;
+            --handed-off)   handed_off=yes ;;               # these two are set by an older updater that started this one
+            --started-from) started_from="$2"; shift ;;
             *) echo "I don't know the option $1. The options are at the top of update.sh."; exit 1 ;;
         esac
         shift

@@ -2,7 +2,7 @@
 #
 # What it does, asking before it downloads, merges or replaces anything:
 #   1. finds Team Fortress 2
-#   2. downloads the latest release
+#   2. downloads the latest release. If that has a newer updater, the newer one does the rest
 #   3. downloads the release you have and compares your JumpHUD with it, to find what you changed
 #   4. merges your changes into the latest release
 #   5. asks to move other HUDs in tf/custom to tf/custom_backup, as they clash with JumpHUD
@@ -23,8 +23,10 @@ param(
     [switch]$PreRelease,    # install the newest release even if it's a pre-release, for testing
     [string]$Zip,           # install this JumpHUD zip instead of downloading the latest
     [string]$OldZip,        # the zip of the version you have, instead of downloading it
-    [string]$StartedFrom    # set by update.bat
+    [string]$StartedFrom,   # set by update.bat
+    [switch]$HandedOff      # set by an older updater that started this one
 )
+$UpdaterVersion = 1         # add 1 with every change to the updater, here and in update.sh. Older updaters look for this line
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"    # downloads are much slower with the progress bar
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -36,6 +38,7 @@ $Classes = [ordered]@{ scout = "scout"; soldier = "soldier"; pyro = "pyro"; demo
                        engineer = "engineer"; medic = "medic"; sniper = "sniper"; spy = "spy" }     # file name = name in jh_<name>_config
 $TextFiles = ".cfg", ".res", ".txt", ".vmt", ".vdf", ".rc", ".lst", ".md"
 $Work = Join-Path $env:LOCALAPPDATA "jumphud_updater_files"    # downloads go here, not in the temp folder, as cleaners delete files with old dates from it
+$HandOff = "${Work}_new"                                # a newer updater runs from here
 $Latin1 = [Text.Encoding]::GetEncoding(28591)           # reads and writes every character unchanged
 $LogName = "jumphud_update_log.txt"
 
@@ -552,6 +555,37 @@ function Add-MapImages {
 }
 
 
+# ---- A newer updater -------------------------------------------------------------------------------------------------
+# A release can need steps this updater doesn't know, so if it comes with a newer one, that one does the update.
+# tools/updater.md lists what has to stay the same for this to work
+
+# The version of the updater in a release, or 0 if it has none
+function Read-UpdaterVersion($script) {
+    if ((Test-Path -LiteralPath $script) -and (Read-Text $script) -match '(?m)^\$UpdaterVersion = (\d+)') { return [int]$Matches[1] }
+    return 0
+}
+# Runs the updater in $new with the zip that's already downloaded
+function Start-NewUpdater($new, $zipFile) {
+    Write-Host "$($latest.Tag) has a newer updater, which will do the rest."
+    if (Test-Path -LiteralPath $HandOff) { Remove-Item -LiteralPath $HandOff -Recurse -Force }
+    Copy-To "$new/updater" "$HandOff/updater"       # out of $Work, as the new updater empties that
+    Copy-To $zipFile "$HandOff/new.zip"
+    $from = if ($StartedFrom) { $StartedFrom } else { $PSScriptRoot }
+    $options = "-HandedOff", "-Tf", $Tf.TrimEnd("\"), "-Zip", "$HandOff/new.zip", "-StartedFrom", $from
+    if ($OldZip) { $options += "-OldZip", (Resolve-Path -LiteralPath $OldZip).Path }
+    powershell -NoProfile -ExecutionPolicy Bypass -File "$HandOff/updater/update.ps1" @options
+    $script:exitCode = $LASTEXITCODE
+    if ($exitCode -ne 0 -or (Test-Path -LiteralPath "$from/../.git")) { return }
+
+    # the updater that was started can be outside the HUD, where the update doesn't replace it
+    try {
+        foreach ($name in "update.bat", "update.ps1", "update.sh") {
+            if ((Test-Path -LiteralPath "$from/$name") -and (Test-Path -LiteralPath "$HandOff/updater/$name")) { Copy-Item -LiteralPath "$HandOff/updater/$name" "$from/$name" -Force }
+        }
+    } catch { Write-Host "Couldn't update the updater in ${from}: $($_.Exception.Message)" -ForegroundColor Yellow }
+}
+
+
 # ---- The update ------------------------------------------------------------------------------------------------------
 
 function Update-Hud {
@@ -571,9 +605,13 @@ function Update-Hud {
     elseif ($version) { Write-Host "You have v$version. The latest version is $($latest.Tag)." }
     else { Write-Host "Couldn't find the version of the JumpHUD you have. The latest version is $($latest.Tag)." }
 
-    if (-not (Ask "Download $($latest.Tag)?")) { Stop-Here "Nothing was changed." }
+    if (-not $HandedOff -and -not (Ask "Download $($latest.Tag)?")) { Stop-Here "Nothing was changed." }
     if (-not $Zip) { Download $latest.Url "$Work/new.zip"; Unzip "$Work/new.zip" "new" | Out-Null }
     $new = (Get-ChildItem -LiteralPath "$Work/new" -Recurse -Filter info.vdf | Select-Object -First 1).DirectoryName
+    if (-not $HandedOff -and (Read-UpdaterVersion "$new/updater/update.ps1") -gt $UpdaterVersion) {
+        Start-NewUpdater $new $(if ($Zip) { $Zip } else { "$Work/new.zip" })
+        return
+    }
     if (-not (Test-Path -LiteralPath "$new/cfg/#user")) { Stop-Here "$($latest.Tag) is too old for this updater, which needs v3.1.0 or later. Nothing was changed." }
     $newFiles = @(List-Files $new)
 
@@ -717,5 +755,6 @@ try {
     }
 } finally {
     if (Test-Path -LiteralPath $Work) { Remove-Item -LiteralPath $Work -Recurse -Force -ErrorAction SilentlyContinue }
+    if (-not $HandedOff -and (Test-Path -LiteralPath $HandOff)) { Remove-Item -LiteralPath $HandOff -Recurse -Force -ErrorAction SilentlyContinue }
 }
 exit $exitCode

@@ -11,6 +11,17 @@ The updater depends on these:
 3. The files in `updater/` are attached as `jumphud-updater.zip`. That name must not start with `jumphud-v`.
 4. The release isn't marked as a pre-release: the updater only installs the latest full release, unless it's started with `-PreRelease` / `--pre-release`.
 
+## Updating the updater
+
+Add 1 to `$UpdaterVersion` in `update.ps1` and `updater_version` in `update.sh` with every release that changes the updater. If the downloaded release has a higher number than the updater that's running, the release's updater does the rest, and replaces the one that was started. The updater in v3.1.0-Pre-Release and earlier can't do this.
+
+Updaters that players already have depend on these, so never change them:
+
+- the repo's location, and the zip's name and folder (step 2 above)
+- `info.vdf` in the HUD's folder, only once in the zip
+- `updater/update.ps1` and `updater/update.sh` in the zip, with the version at the start of a line: `$UpdaterVersion = 1`, `updater_version=1`
+- the options `-HandedOff -Tf -Zip -StartedFrom -OldZip` and `--handed-off --tf --zip --started-from --old-zip`
+
 ## Pre-releases
 
 1. `version.cfg` says `Release-v<version>-Pre-Release` (`-Pre-Release-2` for the next one), and the tag is the same without `Release-`. Never use the final version's number: updating to the final release would then compare the player's files with the wrong release.
