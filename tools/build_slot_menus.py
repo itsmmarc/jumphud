@@ -29,6 +29,8 @@ STRIP_WIDE, STRIP_TALL = 24, 8
 PULSE_COPIES = 4
 PULSE = [(255, "Linear", 0.0, 0.0), (0, "Linear", 0.0, 0.3)]     # alpha, interpolator, delay, time
 
+FADE_IN, FADE_OUT = 0.1, 0.1    # seconds a menu takes to open and close
+
 # What a row shows on its right:
 #   slot   "Save" or "Tele": the selected slot's number
 #   cvar   On or Off, read from the cvar itself, so it's right whatever changed it
@@ -267,6 +269,11 @@ def animate(name, value, how="Linear", delay=0.0, time=0.0):
     return f"    Animate          {name:<20}    Alpha    {value:<4}    {how:<8}    {delay}    {time}"
 
 
+# For two events that animate the same panel: both would run at once, as starting one doesn't cancel the other
+def stop(name):
+    return f"    StopEvent        {name}    0.0"
+
+
 def event(name, lines):
     return [f"event {name}", "{", *lines, "}", ""]
 
@@ -291,8 +298,8 @@ def animations():
         out.append(f"// {menu.title}")
         out += event(f"{name}_Open", [f"    RunEventChild    {HOLDER}           {name}_Show    0.0",
                                       "    RunEventChild    MainMenuOverride    SlotMenu_Keys    0.0001"])
-        out += event(f"{name}_Show", [animate(name, 255)])
-        out += in_holder(f"{name}_Close", f"{name}_Hide", [animate(name, 0)])
+        out += event(f"{name}_Show", [stop(f"{name}_Hide"), animate(name, 255, time=FADE_IN)])
+        out += in_holder(f"{name}_Close", f"{name}_Hide", [stop(f"{name}_Show"), animate(name, 0, time=FADE_OUT)])
         out.append("// A key was pressed: its text lights up and fades")
         for page in range(1, len(pages(menu)) + 1):
             for key, row in keys(menu, page):
