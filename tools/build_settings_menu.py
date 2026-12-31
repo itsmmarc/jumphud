@@ -1035,11 +1035,21 @@ def swatch_box(name, x, y, size, look):
 
 
 def spray_binds(y):
-    """SprayBinds.svelte: every +jh_spraypaint_<colour> bind (rainbow first, like cfg/jh/core/spraylist.cfg), 2 columns, each
-    with its colour, under an example bind. Returns (panel, height)."""
+    """SprayBinds.svelte: +jh_spraypaint and the menu that picks its colour (cfg/jh/binds/slotmenus.cfg), then every
+    +jh_spraypaint_<colour> bind (rainbow first, like cfg/jh/core/spraylist.cfg), 2 columns, each with its colour, under an example. Returns (panel, height)."""
     p = box("SprayBinds", 0, y, LIST_W, 0, 1)
     yy = 2
-    text = "Bind a key to one of the following."  # SprayBinds.svelte's text
+    text = "Bind a key to spray and a key to pick the color in-game."  # SprayBinds.svelte's text
+    p.add(wrapped("MenuText", LABEL_X, yy, TEXT_W, text))
+    yy += text_lines(text) * LINE + 4
+    for name, what, command in (("Spray", "Spray:", "bind t +jh_spraypaint"), ("Menu", "Pick color:", "bind c jh_spraypaintmenu")):
+        p.add(label(f"{name}Label", LABEL_X, yy, 70, LINE, 1, what, "Menu_Item", C_LABEL),
+              command_field(f"{name}Cmd", LABEL_X + 72, yy, TEXT_W - 72, command))
+        yy += LINE + 4
+    text = "The menu needs your slot keys bound to jh_slot1 to jh_slot10."
+    p.add(wrapped("KeysText", LABEL_X, yy, TEXT_W, text))
+    yy += text_lines(text) * LINE + 4 + 6
+    text = "Or bind a key to a single color."
     p.add(wrapped("Text", LABEL_X, yy, TEXT_W, text))
     yy += text_lines(text) * LINE + 4
     p.add(label("Example", LABEL_X, yy, 70, LINE, 1, "For example:", "Menu_Item", C_LABEL),
@@ -1737,7 +1747,7 @@ write_textures()
 write_fonts()
 build_preview.write_fonts()
 write_res(HUD / "resource/ui/mainmenu_settings.res", [safemode], [
-    f"HUD SETTINGS MENU, built from the jumphud-svelte mockup ({DATA['source']}) by tools/build_settings_menu.py.",
+    "HUD SETTINGS MENU, built from the jumphud-svelte mockup by tools/build_settings_menu.py.",
     "Tune values there or in tools/menu_kit.py, or note hand edits before regenerating.",
     "Loaded by mainmenuoverride.res after mainmenu_settings_state.res (its logged files). HUD SETTINGS opens it",
     "(cl_mainmenu_safemode 1 shows the SafeMode panel).",
@@ -1746,7 +1756,7 @@ SPLIT_DIR.mkdir(exist_ok=True)
 for old in SPLIT_DIR.glob("*.res"):
     old.unlink()
 for panel, path in splits:
-    write_split(panel, path, [f"HUD SETTINGS MENU: {panel.name}, from mainmenu_settings.res ({DATA['source']}), made by",
+    write_split(panel, path, [f"HUD SETTINGS MENU: {panel.name}, from mainmenu_settings.res, made by",
                               "tools/build_settings_menu.py. #base'd by a logged file (jh_m_view) while it shows."])
 # jh_m_pop and jh_m_view last: jh_m_view #bases the split files, whose keys would otherwise outrank the settings' own logged
 # files (the first value found wins). jh_m_pop before jh_m_view, so an open popover outranks its hidden default in the list's file.
@@ -1756,7 +1766,7 @@ write_state(HUD / "resource/ui/mainmenu_settings_state.res",
 CFG_MAX = 1024 * 1024
 menu_header = [
     "=" * 100,
-    f"HUD SETTINGS MENU (resource/ui/mainmenu_settings.res). Made by tools/build_settings_menu.py from {DATA['source']}.",
+    "HUD SETTINGS MENU (resource/ui/mainmenu_settings.res). Made by tools/build_settings_menu.py.",
     "Exec'd by jh_setup.cfg. Don't edit: change tools/settings_aliases.py or the builder and rebuild.",
     "=" * 100,
 ]
@@ -1777,4 +1787,4 @@ for name, body in menu_cfgs.items():
 write_cfg(HUD / ANIM_FILE, ["=" * 100, "HUD SETTINGS MENU: shows a pick without a HUD reload. Made by tools/build_settings_menu.py (tools/menu_anims.py):",
                             "change it there. Loaded by scripts/hudanimations_manifest.txt.", "=" * 100], events.lines)
 write_hover_textures()
-print(f"{len(LogFile.all)} logged files, {len(_previews)} tile images; {DATA['source']}")
+print(f"{len(LogFile.all)} logged files, {len(_previews)} tile images")

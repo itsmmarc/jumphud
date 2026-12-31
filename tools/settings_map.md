@@ -1,6 +1,6 @@
 # HUD Settings map
 
-Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte.ts`, as of commit `de2917b`) to the HUD alias that sets it and the file it logs to in `tf/cfg/jumphud/`. Used to build the new HUD Settings menu.
+Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte.ts`) to the HUD alias that sets it and the file it logs to in `tf/cfg/jumphud/`. Used to build the new HUD Settings menu.
 
 `alias_families.py` in this folder lists every alias family in `cfg/jh/settings/` and the file it logs to, which helps when updating this map. Run it from the HUD root: `python tools/alias_families.py cfg/jh/settings/*.cfg`.
 
@@ -83,7 +83,7 @@ Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte
 
 ## Sprays page
 
-The page's sections are Spraypaint, Weapon Sprays and Spray Binds. The mockup dropped Spraypaint's Color setting, since each `+jh_spraypaint_<color>` bind has its own colour. The HUD's `jh_color_sprayp_*` aliases and `+jh_spraypaint` are still there. The mockup says `+jh_spraypaint` is being removed, but that hasn't been done.
+The page's sections are Spraypaint, Weapon Sprays and Spray Binds. The mockup dropped Spraypaint's Color setting, since each `+jh_spraypaint_<color>` bind has its own colour. `+jh_spraypaint` uses the color picked in the in-game Spraypaint menu (`jh_spraypaintmenu`, `tools/build_slot_menus.py`).
 
 | Mockup id | Options | Alias | Log file | Notes |
 | --- | --- | --- | --- | --- |

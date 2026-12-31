@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU: List_hud_jumpdemoman, from mainmenu_settings.res (jumphud-svelte 4860f2a), made by
+// HUD SETTINGS MENU: List_hud_jumpdemoman, from mainmenu_settings.res, made by
 // tools/build_settings_menu.py. #base'd by a logged file (jh_m_view) while it shows.
 "hud_jumpdemoman.res"
 {

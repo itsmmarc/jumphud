@@ -49,6 +49,10 @@
         {
             "xpos"          "c-422"
         }
+        "SprayPaintMenu"
+        {
+            "xpos"          "c-422"
+        }
         "TimerMenu"
         {
             "xpos"          "c-422"

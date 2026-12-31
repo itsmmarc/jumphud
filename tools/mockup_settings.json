@@ -1,5 +1,4 @@
 {
-  "source": "jumphud-svelte 4860f2a",
   "repo": "D:/Files/_DEV/jumphud-svelte",
   "pages": [
     {
@@ -2047,7 +2046,12 @@
                   ],
                   "default": "Medium"
                 }
-              ],
+              ]
+            },
+            {
+              "id": "spraypaintBinds",
+              "title": "Binds",
+              "settings": [],
               "info": "sprayBinds"
             }
           ]

@@ -85,6 +85,7 @@ Menus you use with your slot keys, without opening the pause menu. They work in 
 - jh_savelocmenu // Save, teleport and change slots
 - jh_visualsmenu // Triggers, fullbright, clip brushes, luxels, map text, viewmodels, fog, water, props and brush models
 - jh_spraymenu // Tempus sprays
+- jh_spraypaintmenu // Color of `+jh_spraypaint`
 - jh_timermenu // Tempus timer, noclip and bounce checks
 - jh_speedomenu // Move the Tempus speedo
 
@@ -95,23 +96,26 @@ Then bind your slot keys to these. They work as normal while the menus are close
 - jh_slot1 to jh_slot9 // Slots 1 to 9
 - jh_slot10 // Slot 0
 
-| Key | Saveloc                                | Visuals         | Spray        | Timer             | Speedo Position |
-| --- | -------------------------------------- | --------------- | ------------ | ----------------- | --------------- |
-| 1   | Save to the selected save slot         | Toggle triggers | Wood         | Set start         | Step size       |
-| 2   | Next save slot                         | Fullbright      | WoodL        | Clear start       | Center          |
-| 3   | Previous save slot                     | Clip brushes    | Concrete     | Reset             | Reset           |
-| 4   | Teleport to the selected teleport slot | Luxels          | Dev Blu      | Toggle timer      |                 |
-| 5   | Next teleport slot                     | Map text        | Dev Red      | Noclip            |                 |
-| 6   | Previous teleport slot                 | Viewmodels      | Fullbright   | Toggle Tempus HUD |                 |
-| 7   |                                        |                 | Wallhack     | Bounce check      |                 |
-| 8   |                                        |                 | Clear sprays | Bounce check 2    |                 |
-| 0   | Close                                  | Close           | Close        | Close             | Close           |
+| Key | Saveloc                                | Visuals         | Spray        | Spraypaint    | Timer             | Speedo Position |
+| --- | -------------------------------------- | --------------- | ------------ | ------------- | ----------------- | --------------- |
+| 1   | Save to the selected save slot         | Toggle triggers | Wood         | Color         | Set start         | Step size       |
+| 2   | Next save slot                         | Fullbright      | WoodL        | Color         | Clear start       | Center          |
+| 3   | Previous save slot                     | Clip brushes    | Concrete     | Color         | Reset             | Reset           |
+| 4   | Teleport to the selected teleport slot | Luxels          | Dev Blu      | Color         | Toggle timer      |                 |
+| 5   | Next teleport slot                     | Map text        | Dev Red      | Color         | Noclip            |                 |
+| 6   | Previous teleport slot                 | Viewmodels      | Fullbright   | Fullbright    | Toggle Tempus HUD |                 |
+| 7   |                                        |                 | Wallhack     | Wallhack      | Bounce check      |                 |
+| 8   |                                        |                 | Clear sprays | Previous page | Bounce check 2    |                 |
+| 9   |                                        |                 |              | Next page     |                   |                 |
+| 0   | Close                                  | Close           | Close        | Close         | Close             | Close           |
 
 The bounce checks close the Timer menu, since they open their own menu in the same place.
 
 Opening the Speedo Position menu turns on the Tempus speedo. While it's open, your movement keys move the Tempus speedo instead of you: forward and back for up and down, left and right for sideways. They need to be bound to `+jh_forward`, `+jh_back`, `+jh_moveleft` and `+jh_moveright` (or the null movement ones). Step size switches between 0.01 and 0.10 of the screen for each press, Center centers it horizontally, and Reset puts it back to the Tempus default. The position is saved. You can also open this menu with Move Speedo in HUD Settings > Speedos > Tempus Speedo. The speedo's background moves when you close the menu.
 
 In the Spray menu, Fullbright and Wallhack change which version of each spray you use. Turning one on turns the other off, and both are off each time you start the game.
+
+The Spraypaint menu picks what `+jh_spraypaint` sprays: one of 20 colors over four pages, with Fullbright or Wallhack if you turn one on. The strip next to its title is the picked color. It's back to normal blue each time you start the game. The binds for a single color, such as `+jh_spraypaint_red`, don't change.
 
 The Saveloc menu uses the same slots (0-10) as the pause menu, `jh_saveloc` and `jh_tele`. The pause menu shows a slot you picked here after the HUD next reloads.
 

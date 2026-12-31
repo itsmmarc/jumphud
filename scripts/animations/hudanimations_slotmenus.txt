@@ -417,6 +417,326 @@ event SprayMenu_Pulse_8
     Animate          SprayPulse_8            Alpha    0       Linear      0.0    0.3
 }
 
+// Spraypaint
+event SprayPaintMenu_Open
+{
+    RunEventChild    SlotMenus           SprayPaintMenu_Show    0.0
+    RunEventChild    MainMenuOverride    SlotMenu_Keys    0.0001
+}
+
+event SprayPaintMenu_Show
+{
+    StopEvent        SprayPaintMenu_Hide    0.0
+    Animate          SprayPaintMenu          Alpha    255     Linear      0.0    0.1
+}
+
+event SprayPaintMenu_Close
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_Hide    0.0
+}
+
+event SprayPaintMenu_Hide
+{
+    StopEvent        SprayPaintMenu_Show    0.0
+    Animate          SprayPaintMenu          Alpha    0       Linear      0.0    0.1
+}
+
+// A key was pressed: its text lights up and fades
+event SprayPaintMenu_Press_1
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_Pulse_1    0.0
+}
+
+event SprayPaintMenu_Pulse_1
+{
+    Animate          SprayPaintPulse_1       Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPulse_1       Alpha    0       Linear      0.0    0.3
+}
+
+event SprayPaintMenu_Press_2
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_Pulse_2    0.0
+}
+
+event SprayPaintMenu_Pulse_2
+{
+    Animate          SprayPaintPulse_2       Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPulse_2       Alpha    0       Linear      0.0    0.3
+}
+
+event SprayPaintMenu_Press_3
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_Pulse_3    0.0
+}
+
+event SprayPaintMenu_Pulse_3
+{
+    Animate          SprayPaintPulse_3       Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPulse_3       Alpha    0       Linear      0.0    0.3
+}
+
+event SprayPaintMenu_Press_4
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_Pulse_4    0.0
+}
+
+event SprayPaintMenu_Pulse_4
+{
+    Animate          SprayPaintPulse_4       Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPulse_4       Alpha    0       Linear      0.0    0.3
+}
+
+event SprayPaintMenu_Press_5
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_Pulse_5    0.0
+}
+
+event SprayPaintMenu_Pulse_5
+{
+    Animate          SprayPaintPulse_5       Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPulse_5       Alpha    0       Linear      0.0    0.3
+}
+
+event SprayPaintMenu_Press_6
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_Pulse_6    0.0
+}
+
+event SprayPaintMenu_Pulse_6
+{
+    Animate          SprayPaintPulse_6       Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPulse_6       Alpha    0       Linear      0.0    0.3
+}
+
+event SprayPaintMenu_Press_7
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_Pulse_7    0.0
+}
+
+event SprayPaintMenu_Pulse_7
+{
+    Animate          SprayPaintPulse_7       Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPulse_7       Alpha    0       Linear      0.0    0.3
+}
+
+event SprayPaintMenu_Press_2_1
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_Pulse_2_1    0.0
+}
+
+event SprayPaintMenu_Pulse_2_1
+{
+    Animate          SprayPaintPulse_2_1     Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPulse_2_1     Alpha    0       Linear      0.0    0.3
+}
+
+event SprayPaintMenu_Press_2_2
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_Pulse_2_2    0.0
+}
+
+event SprayPaintMenu_Pulse_2_2
+{
+    Animate          SprayPaintPulse_2_2     Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPulse_2_2     Alpha    0       Linear      0.0    0.3
+}
+
+event SprayPaintMenu_Press_2_3
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_Pulse_2_3    0.0
+}
+
+event SprayPaintMenu_Pulse_2_3
+{
+    Animate          SprayPaintPulse_2_3     Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPulse_2_3     Alpha    0       Linear      0.0    0.3
+}
+
+event SprayPaintMenu_Press_2_4
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_Pulse_2_4    0.0
+}
+
+event SprayPaintMenu_Pulse_2_4
+{
+    Animate          SprayPaintPulse_2_4     Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPulse_2_4     Alpha    0       Linear      0.0    0.3
+}
+
+event SprayPaintMenu_Press_2_5
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_Pulse_2_5    0.0
+}
+
+event SprayPaintMenu_Pulse_2_5
+{
+    Animate          SprayPaintPulse_2_5     Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPulse_2_5     Alpha    0       Linear      0.0    0.3
+}
+
+event SprayPaintMenu_Press_3_1
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_Pulse_3_1    0.0
+}
+
+event SprayPaintMenu_Pulse_3_1
+{
+    Animate          SprayPaintPulse_3_1     Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPulse_3_1     Alpha    0       Linear      0.0    0.3
+}
+
+event SprayPaintMenu_Press_3_2
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_Pulse_3_2    0.0
+}
+
+event SprayPaintMenu_Pulse_3_2
+{
+    Animate          SprayPaintPulse_3_2     Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPulse_3_2     Alpha    0       Linear      0.0    0.3
+}
+
+event SprayPaintMenu_Press_3_3
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_Pulse_3_3    0.0
+}
+
+event SprayPaintMenu_Pulse_3_3
+{
+    Animate          SprayPaintPulse_3_3     Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPulse_3_3     Alpha    0       Linear      0.0    0.3
+}
+
+event SprayPaintMenu_Press_3_4
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_Pulse_3_4    0.0
+}
+
+event SprayPaintMenu_Pulse_3_4
+{
+    Animate          SprayPaintPulse_3_4     Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPulse_3_4     Alpha    0       Linear      0.0    0.3
+}
+
+event SprayPaintMenu_Press_3_5
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_Pulse_3_5    0.0
+}
+
+event SprayPaintMenu_Pulse_3_5
+{
+    Animate          SprayPaintPulse_3_5     Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPulse_3_5     Alpha    0       Linear      0.0    0.3
+}
+
+event SprayPaintMenu_Press_4_1
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_Pulse_4_1    0.0
+}
+
+event SprayPaintMenu_Pulse_4_1
+{
+    Animate          SprayPaintPulse_4_1     Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPulse_4_1     Alpha    0       Linear      0.0    0.3
+}
+
+event SprayPaintMenu_Press_4_2
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_Pulse_4_2    0.0
+}
+
+event SprayPaintMenu_Pulse_4_2
+{
+    Animate          SprayPaintPulse_4_2     Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPulse_4_2     Alpha    0       Linear      0.0    0.3
+}
+
+event SprayPaintMenu_Press_4_3
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_Pulse_4_3    0.0
+}
+
+event SprayPaintMenu_Pulse_4_3
+{
+    Animate          SprayPaintPulse_4_3     Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPulse_4_3     Alpha    0       Linear      0.0    0.3
+}
+
+event SprayPaintMenu_Press_4_4
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_Pulse_4_4    0.0
+}
+
+event SprayPaintMenu_Pulse_4_4
+{
+    Animate          SprayPaintPulse_4_4     Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPulse_4_4     Alpha    0       Linear      0.0    0.3
+}
+
+event SprayPaintMenu_Press_4_5
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_Pulse_4_5    0.0
+}
+
+event SprayPaintMenu_Pulse_4_5
+{
+    Animate          SprayPaintPulse_4_5     Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPulse_4_5     Alpha    0       Linear      0.0    0.3
+}
+
+// Its pages
+event SprayPaintMenu_Page_1
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_PageShow_1    0.0
+}
+
+event SprayPaintMenu_PageShow_1
+{
+    Animate          SprayPaintPage_1        Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPage_2        Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPage_3        Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPage_4        Alpha    0       Linear      0.0    0.0
+}
+
+event SprayPaintMenu_Page_2
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_PageShow_2    0.0
+}
+
+event SprayPaintMenu_PageShow_2
+{
+    Animate          SprayPaintPage_1        Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPage_2        Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPage_3        Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPage_4        Alpha    0       Linear      0.0    0.0
+}
+
+event SprayPaintMenu_Page_3
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_PageShow_3    0.0
+}
+
+event SprayPaintMenu_PageShow_3
+{
+    Animate          SprayPaintPage_1        Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPage_2        Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPage_3        Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPage_4        Alpha    0       Linear      0.0    0.0
+}
+
+event SprayPaintMenu_Page_4
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_PageShow_4    0.0
+}
+
+event SprayPaintMenu_PageShow_4
+{
+    Animate          SprayPaintPage_1        Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPage_2        Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPage_3        Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPage_4        Alpha    255     Linear      0.0    0.0
+}
+
 // Timer
 event TimerMenu_Open
 {
@@ -1090,6 +1410,627 @@ event SprayMenu_ModeShow_WH
     Animate          SprayFB_Off             Alpha    255     Linear      0.0    0.0
     Animate          SprayWH_On              Alpha    255     Linear      0.0    0.0
     Animate          SprayWH_Off             Alpha    0       Linear      0.0    0.0
+}
+
+// SprayPaint's Fullbright and Wallhack
+event SprayPaintMenu_Mode_None
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_ModeShow_None    0.0
+}
+
+event SprayPaintMenu_ModeShow_None
+{
+    Animate          SprayPaintFB_On         Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintFB_Off        Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintWH_On         Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintWH_Off        Alpha    255     Linear      0.0    0.0
+}
+
+event SprayPaintMenu_Mode_FB
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_ModeShow_FB    0.0
+}
+
+event SprayPaintMenu_ModeShow_FB
+{
+    Animate          SprayPaintFB_On         Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintFB_Off        Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintWH_On         Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintWH_Off        Alpha    255     Linear      0.0    0.0
+}
+
+event SprayPaintMenu_Mode_WH
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_ModeShow_WH    0.0
+}
+
+event SprayPaintMenu_ModeShow_WH
+{
+    Animate          SprayPaintFB_On         Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintFB_Off        Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintWH_On         Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintWH_Off        Alpha    0       Linear      0.0    0.0
+}
+
+// SprayPaint's picked color
+event SprayPaintMenu_Color_White
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_ColorShow_White    0.0
+}
+
+event SprayPaintMenu_ColorShow_White
+{
+    Animate          SprayPaintPicked_White    Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPicked_Tan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Grey    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Black    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Maroon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Red    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Salmon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Orange    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Yellow    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Olive    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Green    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Forest    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Teal    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Cyan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Blue    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Navy    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Purple    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Violet    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Pink    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Magenta    Alpha    0       Linear      0.0    0.0
+}
+
+event SprayPaintMenu_Color_Tan
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_ColorShow_Tan    0.0
+}
+
+event SprayPaintMenu_ColorShow_Tan
+{
+    Animate          SprayPaintPicked_White    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Tan    Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPicked_Grey    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Black    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Maroon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Red    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Salmon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Orange    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Yellow    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Olive    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Green    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Forest    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Teal    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Cyan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Blue    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Navy    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Purple    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Violet    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Pink    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Magenta    Alpha    0       Linear      0.0    0.0
+}
+
+event SprayPaintMenu_Color_Grey
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_ColorShow_Grey    0.0
+}
+
+event SprayPaintMenu_ColorShow_Grey
+{
+    Animate          SprayPaintPicked_White    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Tan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Grey    Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPicked_Black    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Maroon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Red    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Salmon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Orange    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Yellow    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Olive    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Green    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Forest    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Teal    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Cyan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Blue    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Navy    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Purple    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Violet    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Pink    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Magenta    Alpha    0       Linear      0.0    0.0
+}
+
+event SprayPaintMenu_Color_Black
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_ColorShow_Black    0.0
+}
+
+event SprayPaintMenu_ColorShow_Black
+{
+    Animate          SprayPaintPicked_White    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Tan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Grey    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Black    Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPicked_Maroon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Red    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Salmon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Orange    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Yellow    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Olive    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Green    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Forest    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Teal    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Cyan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Blue    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Navy    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Purple    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Violet    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Pink    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Magenta    Alpha    0       Linear      0.0    0.0
+}
+
+event SprayPaintMenu_Color_Maroon
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_ColorShow_Maroon    0.0
+}
+
+event SprayPaintMenu_ColorShow_Maroon
+{
+    Animate          SprayPaintPicked_White    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Tan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Grey    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Black    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Maroon    Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPicked_Red    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Salmon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Orange    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Yellow    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Olive    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Green    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Forest    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Teal    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Cyan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Blue    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Navy    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Purple    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Violet    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Pink    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Magenta    Alpha    0       Linear      0.0    0.0
+}
+
+event SprayPaintMenu_Color_Red
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_ColorShow_Red    0.0
+}
+
+event SprayPaintMenu_ColorShow_Red
+{
+    Animate          SprayPaintPicked_White    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Tan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Grey    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Black    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Maroon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Red    Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPicked_Salmon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Orange    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Yellow    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Olive    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Green    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Forest    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Teal    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Cyan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Blue    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Navy    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Purple    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Violet    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Pink    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Magenta    Alpha    0       Linear      0.0    0.0
+}
+
+event SprayPaintMenu_Color_Salmon
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_ColorShow_Salmon    0.0
+}
+
+event SprayPaintMenu_ColorShow_Salmon
+{
+    Animate          SprayPaintPicked_White    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Tan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Grey    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Black    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Maroon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Red    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Salmon    Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPicked_Orange    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Yellow    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Olive    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Green    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Forest    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Teal    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Cyan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Blue    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Navy    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Purple    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Violet    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Pink    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Magenta    Alpha    0       Linear      0.0    0.0
+}
+
+event SprayPaintMenu_Color_Orange
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_ColorShow_Orange    0.0
+}
+
+event SprayPaintMenu_ColorShow_Orange
+{
+    Animate          SprayPaintPicked_White    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Tan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Grey    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Black    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Maroon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Red    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Salmon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Orange    Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPicked_Yellow    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Olive    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Green    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Forest    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Teal    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Cyan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Blue    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Navy    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Purple    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Violet    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Pink    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Magenta    Alpha    0       Linear      0.0    0.0
+}
+
+event SprayPaintMenu_Color_Yellow
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_ColorShow_Yellow    0.0
+}
+
+event SprayPaintMenu_ColorShow_Yellow
+{
+    Animate          SprayPaintPicked_White    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Tan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Grey    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Black    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Maroon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Red    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Salmon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Orange    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Yellow    Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPicked_Olive    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Green    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Forest    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Teal    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Cyan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Blue    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Navy    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Purple    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Violet    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Pink    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Magenta    Alpha    0       Linear      0.0    0.0
+}
+
+event SprayPaintMenu_Color_Olive
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_ColorShow_Olive    0.0
+}
+
+event SprayPaintMenu_ColorShow_Olive
+{
+    Animate          SprayPaintPicked_White    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Tan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Grey    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Black    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Maroon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Red    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Salmon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Orange    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Yellow    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Olive    Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPicked_Green    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Forest    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Teal    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Cyan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Blue    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Navy    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Purple    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Violet    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Pink    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Magenta    Alpha    0       Linear      0.0    0.0
+}
+
+event SprayPaintMenu_Color_Green
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_ColorShow_Green    0.0
+}
+
+event SprayPaintMenu_ColorShow_Green
+{
+    Animate          SprayPaintPicked_White    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Tan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Grey    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Black    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Maroon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Red    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Salmon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Orange    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Yellow    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Olive    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Green    Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPicked_Forest    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Teal    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Cyan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Blue    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Navy    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Purple    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Violet    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Pink    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Magenta    Alpha    0       Linear      0.0    0.0
+}
+
+event SprayPaintMenu_Color_Forest
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_ColorShow_Forest    0.0
+}
+
+event SprayPaintMenu_ColorShow_Forest
+{
+    Animate          SprayPaintPicked_White    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Tan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Grey    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Black    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Maroon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Red    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Salmon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Orange    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Yellow    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Olive    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Green    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Forest    Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPicked_Teal    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Cyan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Blue    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Navy    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Purple    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Violet    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Pink    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Magenta    Alpha    0       Linear      0.0    0.0
+}
+
+event SprayPaintMenu_Color_Teal
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_ColorShow_Teal    0.0
+}
+
+event SprayPaintMenu_ColorShow_Teal
+{
+    Animate          SprayPaintPicked_White    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Tan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Grey    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Black    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Maroon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Red    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Salmon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Orange    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Yellow    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Olive    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Green    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Forest    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Teal    Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPicked_Cyan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Blue    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Navy    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Purple    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Violet    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Pink    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Magenta    Alpha    0       Linear      0.0    0.0
+}
+
+event SprayPaintMenu_Color_Cyan
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_ColorShow_Cyan    0.0
+}
+
+event SprayPaintMenu_ColorShow_Cyan
+{
+    Animate          SprayPaintPicked_White    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Tan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Grey    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Black    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Maroon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Red    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Salmon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Orange    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Yellow    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Olive    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Green    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Forest    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Teal    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Cyan    Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPicked_Blue    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Navy    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Purple    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Violet    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Pink    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Magenta    Alpha    0       Linear      0.0    0.0
+}
+
+event SprayPaintMenu_Color_Blue
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_ColorShow_Blue    0.0
+}
+
+event SprayPaintMenu_ColorShow_Blue
+{
+    Animate          SprayPaintPicked_White    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Tan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Grey    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Black    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Maroon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Red    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Salmon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Orange    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Yellow    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Olive    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Green    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Forest    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Teal    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Cyan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Blue    Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPicked_Navy    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Purple    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Violet    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Pink    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Magenta    Alpha    0       Linear      0.0    0.0
+}
+
+event SprayPaintMenu_Color_Navy
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_ColorShow_Navy    0.0
+}
+
+event SprayPaintMenu_ColorShow_Navy
+{
+    Animate          SprayPaintPicked_White    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Tan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Grey    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Black    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Maroon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Red    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Salmon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Orange    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Yellow    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Olive    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Green    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Forest    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Teal    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Cyan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Blue    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Navy    Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPicked_Purple    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Violet    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Pink    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Magenta    Alpha    0       Linear      0.0    0.0
+}
+
+event SprayPaintMenu_Color_Purple
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_ColorShow_Purple    0.0
+}
+
+event SprayPaintMenu_ColorShow_Purple
+{
+    Animate          SprayPaintPicked_White    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Tan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Grey    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Black    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Maroon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Red    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Salmon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Orange    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Yellow    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Olive    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Green    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Forest    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Teal    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Cyan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Blue    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Navy    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Purple    Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPicked_Violet    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Pink    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Magenta    Alpha    0       Linear      0.0    0.0
+}
+
+event SprayPaintMenu_Color_Violet
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_ColorShow_Violet    0.0
+}
+
+event SprayPaintMenu_ColorShow_Violet
+{
+    Animate          SprayPaintPicked_White    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Tan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Grey    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Black    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Maroon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Red    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Salmon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Orange    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Yellow    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Olive    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Green    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Forest    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Teal    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Cyan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Blue    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Navy    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Purple    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Violet    Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPicked_Pink    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Magenta    Alpha    0       Linear      0.0    0.0
+}
+
+event SprayPaintMenu_Color_Pink
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_ColorShow_Pink    0.0
+}
+
+event SprayPaintMenu_ColorShow_Pink
+{
+    Animate          SprayPaintPicked_White    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Tan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Grey    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Black    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Maroon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Red    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Salmon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Orange    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Yellow    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Olive    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Green    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Forest    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Teal    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Cyan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Blue    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Navy    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Purple    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Violet    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Pink    Alpha    255     Linear      0.0    0.0
+    Animate          SprayPaintPicked_Magenta    Alpha    0       Linear      0.0    0.0
+}
+
+event SprayPaintMenu_Color_Magenta
+{
+    RunEventChild    SlotMenus    SprayPaintMenu_ColorShow_Magenta    0.0
+}
+
+event SprayPaintMenu_ColorShow_Magenta
+{
+    Animate          SprayPaintPicked_White    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Tan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Grey    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Black    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Maroon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Red    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Salmon    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Orange    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Yellow    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Olive    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Green    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Forest    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Teal    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Cyan    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Blue    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Navy    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Purple    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Violet    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Pink    Alpha    0       Linear      0.0    0.0
+    Animate          SprayPaintPicked_Magenta    Alpha    255     Linear      0.0    0.0
 }
 
 // Speedo Position's values. Each event picks one label of a part, or none. A digit hides the word and the other way around

@@ -421,7 +421,9 @@ Transparent viewmodels also change some graphics settings, including bloom, HDR,
 | ------ | -------------------- | ------- |
 | Size   | Small, Medium, Large | Medium  |
 
-Each spraypaint color has its own bind: `+jh_spraypaint_rainbow`, or `+jh_spraypaint_<color>` with a standard color in lowercase, for example `bind t +jh_spraypaint_blue`. Add `FB` for a fullbright version (unlit, so it ignores the map's lighting) or `WH` for a wallhack version (also drawn through walls), for example `+jh_spraypaint_blueFB` or `+jh_spraypaint_rainbowWH`. The section lists them all. Click one to show it in the console, where you can copy it.
+Bind a key to `+jh_spraypaint` to spray, and one to `jh_spraypaintmenu` to pick its color in-game. It's blue until you pick another. The menu needs your slot keys bound to `jh_slot1` to `jh_slot10`.
+
+Or bind a key to a single color: `+jh_spraypaint_rainbow`, or `+jh_spraypaint_<color>` with a standard color in lowercase, for example `bind t +jh_spraypaint_blue`. Add `FB` for a fullbright version (unlit, so it ignores the map's lighting) or `WH` for a wallhack version (also drawn through walls), for example `+jh_spraypaint_blueFB` or `+jh_spraypaint_rainbowWH`. The section lists them all. Click one to show it in the console, where you can copy it.
 
 ## Weapon Sprays
 
@@ -472,7 +474,7 @@ You can also bind:
 - **Movement:** null movement, CTap, crouch jump, JDS, TEB, jump bug, thirdperson and noclip
 - **Timer:** restart run (press or hold), set start, toggle timer, save location, teleport, the saveloc and timer menus (toggle) and toggle the Tempus HUD
 - **Utility:** bounce checks, toggle viewmodels, show triggers and the visuals menu (toggle)
-- **Spraypaint and sprays:** spraypaint colors, Tempus sprays and the spray menu (toggle)
+- **Spraypaint and sprays:** spraypaint colors, the spraypaint menu (toggle), Tempus sprays and the spray menu (toggle)
 - **Speedos:** toggle soldier, demo or bar speedos
 
 See the [config guide](CONFIG_GUIDE.md) for commands and example configs. The full list is in `jumphud/scripts/kb_act.lst`.
