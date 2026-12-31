@@ -33,6 +33,7 @@ from pathlib import Path
 
 import build_preview
 import build_tempus_speedo as TS
+import menu_anims
 import menu_controls
 import menu_kit
 import settings_aliases as SA
@@ -166,13 +167,34 @@ def default_command(sid):
 
 POSITIONS = {"tempusSpeedoYoff": "y", "tempusSpeedoXoff": "x"}      # position_aliases's settings -> their aliases' letter
 # Settings whose picks change the speedo previews' materials (they #base the HUD's speedo files): picking one reloads
-# them, so the preview shows it straight away
-SPEEDO_RELOAD = {s["id"] for p in DATA["pages"] if p["id"] == "speedos" for sec in p["sections"]
-                 if sec["id"] != "tempusSpeedo" for g in sec["groups"] for s in g["settings"]} | {"mainFont", "shadowStyle"}
+# them, so the preview shows it straight away. Not the Shadows checkboxes, which only show and hide panels
+SPEEDO_RELOAD = ({s["id"] for p in DATA["pages"] if p["id"] == "speedos" for sec in p["sections"]
+                  if sec["id"] != "tempusSpeedo" for g in sec["groups"] for s in g["settings"]} | {"mainFont", "shadowStyle"}) - {"soldierShadows", "demomanShadows"}
 # The mockup's appliesNow: picking one runs its command straight away, so it doesn't light Apply Changes
 APPLIES_NOW = {sid for sid, s in SETTINGS.items() if s.get("appliesNow")}
 
 # (setting id, value) -> the alias that logs picking it, so the preview's changes can be added to that log
+# Every pick shows with a HUD animation instead of a reload (menu_anims.py), except these settings': they resize or restyle
+# parts of the preview with many panels, which animations can't do and copies of them for every option would be too many
+RELOAD_IDS = {"xhairStyle", "xhairSize", "hitStyle", "hitSize", "inputSize", "inputPosition", "soldierSize", "demomanSize",
+              "shadowStyle"}
+assert RELOAD_IDS <= set(SETTINGS), RELOAD_IDS - set(SETTINGS)
+ANIM_FILE = "scripts/animations/hudanimations_settings_menu.txt"
+
+
+def anim_event(alias):
+    """The event that shows what a log alias logs."""
+    return "JH_M_" + alias.removeprefix(PREFIX + "_")
+
+
+TINT_IDS = {"tempusSpeedoOpacity"}     # settings that change colours in the preview, besides the colour pickers
+
+
+def tint(sid, alias):
+    """What a colour pick adds, so jh_m_tint_<section> can set it again (menu_anims.AGAIN)."""
+    return f"alias jh_m_t_{short(sid)} testhudanim {anim_event(alias)}"
+
+
 PICKS = {}
 
 
@@ -203,6 +225,10 @@ class SettingsMenu(Menu):
             cmds.append("jh_m_ts_match")   # the background's Height follows the speedos (spawn_row)
         if name in SPEEDO_RELOAD:
             cmds.append("jh_m_speedo_reload")
+        if name in TINT_IDS:
+            cmds.append(tint(name, alias))
+        if alias and value is not None and name not in RELOAD_IDS and self.alias(name) in {log.name for log in LogFile.all}:
+            cmds.append(f"testhudanim {anim_event(alias)}")
         cmds.append(f"{self.popup.name}_clear")   # a click anywhere in the menu closes an open popover
         return "; ".join(cmds)
 
@@ -293,12 +319,12 @@ menu = SettingsMenu(frame, popup)
 menu.origin = (0, 0)
 # While a row's popover is open, a click outside the list only closes it (the list's own Catch covers the list). Below
 # the lists (z 30), whose popovers have to stay clickable, and above the header (20) and the preview column (5).
-frame_catch = click("Catch", 0, 0, W, H, 25, f"{popup.name}_clear", pressed=False, visible=False)
+frame_catch = click("FrameCatch", 0, 0, W, H, 25, f"{popup.name}_clear", pressed=False, visible=False)
 frame.add(frame_catch)
 # and the menu outside the list dims, just under it: the list's own Catch dims the list (the lists are see-through, so
 # dimming the whole frame would dim the list twice). The strips beside and under the list are placed in a box at the
 # list's corner, so their edges meet the list's at every resolution (WELL_X + LIST_W can round 1 px off WELL_X, then LIST_W)
-frame_dim = box("PopoverDim", 0, 0, "f0", "f0", 24, visible=False, MouseInputEnabled=0)
+frame_dim = box("FrameDim", 0, 0, "f0", "f0", 24, visible=False, MouseInputEnabled=0)
 frame_dim.add(fill("Top", 0, 0, "f0", WELL_Y, 0, C_POPOVER_DIM),
               fill("Left", 0, WELL_Y, WELL_X, "f0", 0, C_POPOVER_DIM),
               box("Well", WELL_X, WELL_Y, "f0", "f0", 0, MouseInputEnabled=0).add(
@@ -354,10 +380,10 @@ reset_x = close_x - 8 - reset_w
 header.add(label("Version", reset_x - 8 - 40, 0, 40, HEADER, 3, VERSION, "Menu_Tag", C_LABEL, "east"),
            key_shadow("CloseShadow", close_x, 8, 20, 20, 3),
            key("Close", close_x, 8, 20, 20, 3, "r",
-               f"{CLOSE_MENU}; {popup.name}_clear", font="Menu_Close",
+               f"{CLOSE_MENU}; {popup.name}_clear; jh_m_late", font="Menu_Close",
                kind="danger", round_bg="Header"))
 # Close only closes: no reload (hand-tuned in the .res, 2026-12-09; key() would add one)
-child(child(header, "Close"), "Click").keys["Command"] = f"engine {CLOSE_MENU}; {popup.name}_clear;"
+child(child(header, "Close"), "Click").keys["Command"] = f"engine {CLOSE_MENU}; {popup.name}_clear; jh_m_late"
 frame.add(header)
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -418,7 +444,7 @@ GOOD, CLOSE, NONE = "m0reGreen", "m0reBlue", [("None", None)]
 pv.add(grid_lines("Backdrop", 0, NOTES_Y, PREVIEW_W, NOTES_H, 0, "frame", 36),
        image("Sink", 0, NOTES_Y, PREVIEW_W, SINK, 1, IMG + "shadow_sink"),
        image("SinkLeft", 0, NOTES_Y, SINK_LEFT, NOTES_H, 1, IMG + "shadow_sink_left"))
-notes_box = box("Notes", 0, NOTES_Y, PREVIEW_W, NOTES_H, 2)
+notes_box = box("SectionNotes", 0, NOTES_Y, PREVIEW_W, NOTES_H, 2)
 notes_tall = [("f0", "[!$LINUX]"), ("f25", "[$LINUX]")] if LINUX_NOTE else "f0"
 notes_in = box("Inner", 0, linux_shift(0), "f0", notes_tall, 1, ProportionalToParent=1)
 notes_box.add(notes_in)
@@ -570,7 +596,7 @@ foot = box("Footer", 0, LIST_H - FOOTER, PREVIEW_W, FOOTER, 3, PaintBackground=1
 foot.add(bordered("Frame", 0, 0, PREVIEW_W, FOOTER, 1, B_FOOTER_FRAME),   # its edge all round, like the title bar's
          grid_lines("Gaps", 1, 1, PREVIEW_W - 1, FOOTER - 1, 0, "section", 400, top=0))
 aw = PREVIEW_W - 8
-apply_cmd = f"jh_reloadkeymaterials; jh_m_pending_clear; {popup.name}_clear; {CLOSE_MENU}"
+apply_cmd = f"alias jh_m_late; jh_reloadkeymaterials; jh_m_pending_clear; {popup.name}_clear; {CLOSE_MENU}"
 apply_key = box("Apply", 4, 5, aw, 36, 2)
 lit = box("Lit", 0, 0, aw, 36, 12, visible=False, MouseInputEnabled=0)
 lit.add(image("Face", 0, 0, aw, 36, 1, IMG + "lit"), *raised_edge(B_LIT_RAISED),
@@ -660,7 +686,7 @@ def shared_color(sid, s, w, y):
         for v in [*extras, *COLORS]:
             v4 = v[:4].lower()
             psel.value(f"jh_m_c{k}l_{v4}", selection(v))
-            color_lines.append(f'alias jh_m_c{k}s_{v4} "jh_m_c{k}l_{v4}; alias jh_m_c{k}_re jh_m_c{k}_{v4}"')
+            color_lines.append(f'alias jh_m_c{k}s_{v4} "jh_m_c{k}l_{v4}; alias jh_m_c{k}_re jh_m_c{k}_{v4}; alias jh_m_psel_show testhudanim {anim_event(f"jh_m_c{k}l_{v4}")}"')
             color_lines.append(f'alias jh_m_c{k}_{v[:4].lower()} ""')     # until a picker is opened
         color_lines.append(f'alias jh_m_c{k}_re ""')     # until a picker is opened
         pickers[key_] = dict(k=k, pop=pop)
@@ -679,6 +705,8 @@ def shared_color(sid, s, w, y):
         pick = f"jh_m_{short(sid)}_p_{v4}"
         cmds = [real_command(sid, v), log_alias, f"{word}_clear", f"{word}_log", f"echo jh_m_c{k}s_{v4}", "console_unlog",
                 "" if sid in APPLIES_NOW else "jh_m_pending_on", f"{popup.name}_clear"] + (["jh_m_speedo_reload"] if sid in SPEEDO_RELOAD else [])
+        cmds.append(tint(sid, log_alias))
+        cmds.append(f"testhudanim {anim_event(log_alias)}")     # the picker's tiles run jh_m_refresh after it
         color_lines.extend(chain(pick, [cm for cm in cmds if cm]))
         binds.append(f"alias jh_m_c{k}_{v4} {pick}")
     color_lines.extend(chain(f"jh_m_{short(sid)}_b", binds))
@@ -765,7 +793,7 @@ def button_row(sid, s, w, y):
     """The button that opens an in-game slot key menu (build_slot_menus.py): it closes this menu and the pause menu first. Not the
     menu's own bind, which would close it if it was already open."""
     alias = f"jh_m_{s['opens']}menu"
-    color_lines.append(f'alias {alias} "{CLOSE_MENU}; {popup.name}_clear; gameui_hide; jh_slm_{s["opens"]}_show"')
+    color_lines.append(f'alias {alias} "{CLOSE_MENU}; {popup.name}_clear; jh_m_late; gameui_hide; jh_slm_{s["opens"]}_show"')
     for i in s["sets"]:
         position_aliases(i)
     return menu_button(sid, s["label"], w, y, s["notes"], alias, s["text"])
@@ -790,12 +818,13 @@ def spawn_row(sid, s, w, y):
             + f'; alias jh_m_ts_match jh_m_ts_l{len(v)}"')
         color_lines.extend(chain(f"jh_m_ts_p_{n}", [
             real_command(sid, v), alias, f"{word}_clear", f"{word}_log", f"echo jh_m_ts_s_{n}", "console_unlog",
-            f"jh_m_ts_s_{n}", "jh_m_ts_match", f"{popup.name}_clear"]))
+            f"jh_m_ts_s_{n}", "jh_m_ts_match", f"testhudanim {anim_event(alias)}", f"{popup.name}_clear"]))
     lines = SETTINGS["tempusSpeedoLines"]["options"]
     color_lines.append('alias jh_m_ts_l0 ""')
     for i, option in enumerate(lines):
         color_lines.append(f'alias jh_m_ts_l{i + 1} "{real_command("tempusSpeedoLines", option)}; '
-                           f'{menu.alias("tempusSpeedoLines", f"o{i}")}; jh_m_pending_on"')
+                           f'{menu.alias("tempusSpeedoLines", f"o{i}")}; jh_m_pending_on; '
+                           f'testhudanim {anim_event(menu.alias("tempusSpeedoLines", f"o{i}"))}"')
     color_lines.extend(f'alias jh_m_ts_{k} ""' for k in ("kh", "kv", "ka", "match"))   # the next lines set them
     startup_lines.extend([f"jh_m_ts_s_{TS.SPAWN[s['default']]}", f"exec jumphud/{word}.txt"])
     return row, h
@@ -1353,6 +1382,78 @@ for cond, changes in shown_when:
             log_owner[PICKS[(cond["id"], v)]].values[PICKS[(cond["id"], v)]].extend(changes)
 
 # ---------------------------------------------------------------------------------------------------------------------
+# Animations instead of reloads: a pick runs its event, then jh_m_refresh, which only reloads if events can't run. The HUD
+# behind the menu gets its reload when the menu closes (jh_m_late). Popovers run jh_m_repaint, the same without that reload
+# ---------------------------------------------------------------------------------------------------------------------
+# (the positions are set in the game, not here)
+anim_logs = {sid: logs[menu.alias(sid)] for sid in SETTINGS
+             if menu.alias(sid) in logs and sid not in RELOAD_IDS and sid not in POSITIONS}
+touched = menu_anims.index(LogFile.all)
+for log in [*anim_logs.values(), psel, pending, restart, popup]:
+    menu_anims.stack_all(log, touched)
+events = menu_anims.Events(safemode, LogFile.all)
+events.lines += ["// What a reload would show, for the picks and popovers that don't need one. Opening the menu runs JH_M_Probe: testhudanim",
+                 "// needs sv_cheats 1, so jh_m_probed only runs if the events work (jh_m_refresh, cfg/jh/menu/settings_menu.cfg)",
+                 "event JH_M_Probe", "{", "\tRunEventChild MainMenuOverride JH_M_Probed 0", "}",
+                 "event JH_M_Probed", "{", '\tFireCommand 0 "engine jh_m_probed"', "}"]
+for log in (pending, restart):
+    for alias, changes in log.values.items():
+        events.add(anim_event(alias), changes)
+for sid, log in anim_logs.items():
+    runs = ([] if sid in APPLIES_NOW else [anim_event("jh_m_pending_on")]) + ([anim_event("jh_m_restart_on")] if sid in RESTART_IDS else [])
+    for alias in log.values:
+        events.option(anim_event(alias), log, alias, runs)
+# the colour pickers' picked tile: jh_m_psel is shared, but only one picker is open, so each event sets its own picker
+for p in pickers.values():
+    mine = [a for a in psel.values if a.startswith(f"jh_m_c{p['k']}l_")]
+    for alias in mine:
+        events.option(anim_event(alias), psel, alias, among=mine)
+# popovers: opening one, and closing whichever is open, in a list or in the header (None)
+closing = {}
+for alias, changes in popup.values.items():
+    events.add(anim_event(alias), changes)
+    where = next((q.name for p, k, v in changes for q in p.path_panels() if q.name.startswith("List_")), None)
+    closing.setdefault(where, []).extend((p, "Visible", 0) for p, k, v in changes if k == "Visible")
+for where, changes in closing.items():
+    events.add(f"JH_M_close_{where}", changes)
+events.add("JH_M_close", [c for changes in closing.values() for c in changes])
+coloured = {sid for sid, log in anim_logs.items() if any(k in menu_anims.COLOURS for c in log.values.values() for _, k, _ in c)}
+assert coloured <= TINT_IDS | set(picker_of), f"add to TINT_IDS: {coloured - TINT_IDS - set(picker_of)}"
+tint_lines, tint_of = [], {}        # a list's name -> its jh_m_tint alias
+for (pid, sec_id), o in sections.items():
+    mine = [f"jh_m_t_{short(s['id'])}" for g in o["sec"]["groups"] for s in g["settings"] if s["id"] in coloured]
+    if mine:
+        name = tint_of[lists[(pid, sec_id)].name] = f"jh_m_tint_{short(sec_id)}"
+        tint_lines += [f'alias {n} ""' for n in mine] + chain(name, mine) + chain(f"{name}_no", [f"alias {n}" for n in mine])
+# a reload shows the picks from their files, so nothing needs setting again (and after a Reset, nothing may be)
+tint_lines += chain("jh_m_tint_none", [f"{n}_no" for n in tint_of.values()])
+tiles = tuple(f"jh_m_c{p['k']}_" for p in pickers.values())
+again = {f"jh_m_{short(sid)}_re" for sid in anim_logs} | {f"jh_m_ts_k{c}" for c in "hva"}     # aliases that run a pick
+for p in menu_anims.subtree(safemode):
+    cmd = p.keys.get("Command") or ""
+    if not cmd.endswith((RELOAD, menu_kit.RELOAD)):
+        continue
+    runs = cmd.removeprefix("engine ").split("; ")[:-1]
+    up = p.path_panels()
+    inside = any(q.name.startswith("Pop_") for q in up)
+    where = next((q.name for q in up if q.name.startswith("List_")), None)
+    opened = next((r for r in runs if r in popup.values), None)
+    if opened:
+        runs += [f"testhudanim {anim_event(opened)}"] + (["jh_m_psel_show"] if any(r.startswith("jh_m_c") and "s_" in r for r in runs) else [])
+        runs.append("jh_m_repaint")
+    elif runs == [f"{popup.name}_clear"]:
+        runs += [f"testhudanim JH_M_close_{where}" if inside or where else "testhudanim JH_M_close", "jh_m_repaint"]
+    elif any(r.startswith("testhudanim JH_M_") or r in again for r in runs) or (len(runs) == 1 and runs[0].startswith(tiles)):
+        runs += ([f"testhudanim JH_M_close_{where}"] if inside else []) + ["jh_m_refresh"]
+    else:
+        continue        # opens a section, resets, or is one of RELOAD_IDS
+    if where in tint_of and runs[0] != f"{popup.name}_clear":     # not for closing a popover, which shows nothing new
+        runs.insert(-1, tint_of[where])
+    p.keys["Command"] = "engine " + "; ".join(runs)
+screen_catch = child(safemode, "Catch")
+screen_catch.keys["Command"] += "; testhudanim JH_M_close"
+
+# ---------------------------------------------------------------------------------------------------------------------
 # Reset All and section Resets
 # ---------------------------------------------------------------------------------------------------------------------
 setting_logs = [log for log in LogFile.all if log not in (popup, view, pending, restart, psel)]
@@ -1426,6 +1527,18 @@ preview_lines = (["", "// The preview: reload the speedo previews' materials (su
           'alias jh_m_anim_go_menu "testhudanim JH_PreviewHit_Start; toggle sv_cheats; testhudanim JH_PreviewHit_Start; toggle sv_cheats"',
           'alias jh_m_anim_end_menu "testhudanim JH_PreviewHit_Stop; toggle sv_cheats; testhudanim JH_PreviewHit_Stop; toggle sv_cheats"',
           'alias jh_m_anim_go "jh_m_anim_go_plain"', 'alias jh_m_anim_end "jh_m_anim_end_plain"'])
+preview_lines += ["", "// Showing a pick without a reload (menu_anims.py). Opening the menu runs jh_m_probe (resource/gamemenu.res): if",
+                  "// testhudanim works (sv_cheats 1), jh_m_refresh does nothing but leave a reload for when the menu closes",
+                  "// (jh_m_late), so the HUD gets the settings. If not, every pick reloads. jh_m_repaint is for popovers, which change",
+                  "// nothing in the HUD. jh_m_psel_show moves a colour picker's picked tile, when it opens.",
+                  'alias jh_m_probe "alias jh_m_refresh jh_m_refresh_reload; alias jh_m_repaint jh_m_refresh_reload; testhudanim JH_M_Probe"',
+                  'alias jh_m_probed "alias jh_m_refresh jh_m_refresh_later; alias jh_m_repaint"',
+                  f'alias jh_m_refresh_reload "{RELOAD}; jh_m_tint_none; jh_m_anim"',
+                  'alias jh_m_refresh_later "alias jh_m_late jh_m_late_reload"',
+                  f'alias jh_m_late_reload "alias jh_m_late; {RELOAD}; jh_m_tint_none"',
+                  'alias jh_m_refresh "jh_m_refresh_reload"', 'alias jh_m_repaint "jh_m_refresh_reload"', 'alias jh_m_psel_show ""',
+                  "// The colours picked since the last reload, set again after a click that may show something (menu_anims.AGAIN)",
+                  *tint_lines, 'alias jh_m_late ""']
 body_lines = new_lines + file_lines + color_lines + preview_lines + reset_lines
 for log in LogFile.all:
     body_lines += aliases(log)
@@ -1585,9 +1698,9 @@ def write_textures():
 # Write
 # ---------------------------------------------------------------------------------------------------------------------
 # ---------------------------------------------------------------------------------------------------------------------
-# Split files: every click reloads the menu, so each open section's list and each popover is in its own file in
-# resource/ui/hudsettings/, and the view and popover files #base only the one that shows. The main file keeps the frame,
-# the header, the preview column, the closed lists, and a hidden stub for each split panel.
+# Split files: a reload reads the whole menu, so each open section's list is in its own file in resource/ui/hudsettings/,
+# with its popovers (so they can open with an animation), and the view file #bases only the one that shows. The main file
+# keeps the frame, the header, the preview column, the closed lists, and a hidden stub for each split list.
 # ---------------------------------------------------------------------------------------------------------------------
 SPLIT_DIR = HUD / "resource/ui/hudsettings"
 splits = []
@@ -1597,24 +1710,16 @@ def split(panel, file):
     splits.append(menu_kit.split_panel(panel, SPLIT_DIR / file, f"../../custom/{HUD.name}/resource/ui/hudsettings/{file}"))
 
 
-def split_popovers(parent, prefix):
-    for pop in [c for c in parent.children if c.name.startswith("Pop_")]:
-        split(pop, f"{prefix}{pop.name[4:].lower()}.res")
-
-
 for (pid, sid), lst in lists.items():
     if sid is not None:
-        name = f"{short(pid)}_{short(sid)}"
-        split_popovers(child(lst, "Content"), name + "_")   # first, so the list's file has their stubs
-        split(lst, name + ".res")
-split_popovers(frame, "")
+        split(lst, f"{short(pid)}_{short(sid)}.res")     # with its popovers, so they can open without a reload
 
 
 
 def restart_anim(panel):
     cmd = panel.keys.get("Command")
     if isinstance(cmd, str) and (cmd.rstrip("; ").endswith(RELOAD) or cmd.rstrip("; ").endswith("jh_reload_keepmenu")):
-        panel.keys["Command"] = cmd.rstrip("; ") + "; jh_m_anim"
+        panel.keys["Command"] = cmd.rstrip("; ") + "; jh_m_tint_none; jh_m_anim"
     for c in panel.children:
         restart_anim(c)
 
@@ -1639,9 +1744,9 @@ for old in SPLIT_DIR.glob("*.res"):
     old.unlink()
 for panel, path in splits:
     write_split(panel, path, [f"HUD SETTINGS MENU: {panel.name}, from mainmenu_settings.res ({DATA['source']}), made by",
-                              "tools/build_settings_menu.py. #base'd by a logged file (jh_m_view or jh_m_pop) while it shows."])
-# jh_m_pop and jh_m_view last: they #base the split files, whose keys would otherwise outrank the settings' own logged
-# files (the first value found wins). jh_m_pop before jh_m_view, so an open popover outranks its stub in the list's file.
+                              "tools/build_settings_menu.py. #base'd by a logged file (jh_m_view) while it shows."])
+# jh_m_pop and jh_m_view last: jh_m_view #bases the split files, whose keys would otherwise outrank the settings' own logged
+# files (the first value found wins). jh_m_pop before jh_m_view, so an open popover outranks its hidden default in the list's file.
 write_state(HUD / "resource/ui/mainmenu_settings_state.res",
             [log for log in LogFile.all if log not in (popup, view)] + [popup, view], "../../../../cfg/jumphud/")
 # two files: TF2 won't exec one over 1 MB ("file size larger than 1 MB!"), and then none of its aliases exist
@@ -1666,5 +1771,7 @@ for name, body in menu_cfgs.items():
     write_cfg(HUD / "cfg/jh/menu" / name, menu_header, body)
     size = (HUD / "cfg/jh/menu" / name).stat().st_size
     assert size < CFG_MAX, f"{name} is {size} bytes: TF2 won't exec more than {CFG_MAX}, split it further"
+write_cfg(HUD / ANIM_FILE, ["=" * 100, "HUD SETTINGS MENU: shows a pick without a HUD reload. Made by tools/build_settings_menu.py (tools/menu_anims.py):",
+                            "change it there. Loaded by scripts/hudanimations_manifest.txt.", "=" * 100], events.lines)
 write_hover_textures()
 print(f"{len(LogFile.all)} logged files, {len(_previews)} tile images; {DATA['source']}")

@@ -74,7 +74,7 @@
     "HUDSettings"
     {
         "label"             "HUD Settings"
-        "Command"           "engine alias jh_m_anim_go jh_m_anim_go_plain; alias jh_m_anim_end jh_m_anim_end_plain; cl_mainmenu_safemode 1; mat_queue_mode 0; gameui_preventescape"
+        "Command"           "engine alias jh_m_anim_go jh_m_anim_go_plain; alias jh_m_anim_end jh_m_anim_end_plain; jh_m_probe; cl_mainmenu_safemode 1; mat_queue_mode 0; gameui_preventescape"
         "OnlyInGame"        "1"
     }
     "Quit"
@@ -131,7 +131,7 @@
     "HUDSettings_AtMenu"
     {
         "label"             "HUD Settings"
-        "Command"           "engine alias jh_m_anim_go jh_m_anim_go_menu; alias jh_m_anim_end jh_m_anim_end_menu; cl_mainmenu_safemode 1; mat_queue_mode 0; gameui_preventescape"   // the preview blink may flip sv_cheats here (jh/menu/settings_menu.cfg)
+        "Command"           "engine alias jh_m_anim_go jh_m_anim_go_menu; alias jh_m_anim_end jh_m_anim_end_menu; jh_m_probe; cl_mainmenu_safemode 1; mat_queue_mode 0; gameui_preventescape"   // the preview blink may flip sv_cheats here (jh/menu/settings_menu.cfg)
         "OnlyAtMenu"        "1"
     }
     // ====================================================================================================================================================

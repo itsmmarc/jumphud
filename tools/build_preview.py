@@ -475,7 +475,7 @@ def _casual(screen):
 
     names = [("Soldier", "HUDRedTeamSolid"), ("Demoman", "HUDBlueTeamSolid")]
     chat_w, chat_h = 200, 2 * LINE
-    chat = pbox("Chat", 9, 480 - 361 - chat_h, chat_w, chat_h, 1)
+    chat = pbox("CasualChat", 9, 480 - 361 - chat_h, chat_w, chat_h, 1)
     for i, (name, color) in enumerate(names):
         w = verdana_width(name, 6)
         chat.add(text(plabel(f"Name{i}", 0, i * LINE, w + 4, LINE, 1, name, color, par=(chat_w, chat_h)), "Chat", T_CHAT),
@@ -941,7 +941,9 @@ def _bars(screen, notes):
                         if key_ not in nodes:
                             s_, vals = conds[k]
                             # shown while the setting has one of vals
-                            g = full(f"If_{s_}_{'_'.join(str(v).lower() for v in vals)}", ProportionalToParent=1)
+                            # numbered below the first level, as animations find it by name (menu_anims.py)
+                            g = full(f"If_{s_}_{'_'.join(str(v).lower() for v in vals)}" + (f"_{k + 1}" if k else ""),
+                                     ProportionalToParent=1)
                             on(s_, lambda v, g=g, vals=vals: [(g, "Visible", int(v in vals))])
                             nodes[conds[:k]].add(g)
                             nodes[key_] = g

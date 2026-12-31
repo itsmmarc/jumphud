@@ -163,6 +163,14 @@ class Panel:
             p = p.parent
         return names[::-1]
 
+    def path_panels(self):
+        """This panel and its parents, from the panel up."""
+        out, p = [], self
+        while p:
+            out.append(p)
+            p = p.parent
+        return out
+
     def signal_level(self):
         """The number of parents up to MainMenuOverride: a button's ActionSignalLevel."""
         return len(self.path()) - 1
@@ -879,7 +887,7 @@ def kv_echoes(changes):
 
 
 # Panels written to their own file (split_panel): id(panel) -> the #base path from tf/cfg/jumphud/. A logged value that
-# shows one (Visible 1) also #bases its file, so the game only reads the open section and popover.
+# shows one (Visible 1) also #bases its file, so the game only reads the open section.
 SPLITS = {}
 
 

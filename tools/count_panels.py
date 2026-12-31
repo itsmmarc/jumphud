@@ -1,5 +1,5 @@
 # Counts the panels each setting row and popover makes in a generated menu .res, by control type, to find what's worth
-# merging. Usage, from the HUD root: python tools/count_panels.py [resource/ui/mainmenu_settings.res]
+# merging. Usage, from the HUD root: python tools/count_panels.py [file.res ...] (default: the settings menu and its sections)
 import json
 import re
 import sys
@@ -7,11 +7,11 @@ from collections import defaultdict
 from pathlib import Path
 
 HUD = Path(__file__).resolve().parent.parent
-path = Path(sys.argv[1]) if len(sys.argv) > 1 else HUD / "resource/ui/mainmenu_settings.res"
-tokens = re.findall(r'"([^"]*)"|([{}])', re.sub(r"//[^\n]*", "", path.read_text(encoding="utf-8")))
+paths = [Path(a) for a in sys.argv[1:]] or [HUD / "resource/ui/mainmenu_settings.res",
+                                            *sorted((HUD / "resource/ui/hudsettings").glob("*.res"))]
 
 
-def parse(i):
+def parse(tokens, i):
     """Returns ({name: [children dicts]}, next index); a panel is a dict with its keys and '_children'."""
     node = {"_children": []}
     while i < len(tokens):
@@ -19,7 +19,7 @@ def parse(i):
         if brace == "}":
             return node, i + 1
         if tokens[i + 1][1] == "{":
-            child, i = parse(i + 2)
+            child, i = parse(tokens, i + 2)
             child["_name"] = word
             node["_children"].append(child)
         else:
@@ -28,7 +28,10 @@ def parse(i):
     return node, i
 
 
-root, _ = parse(0)
+root = {"_children": []}
+for path in paths:
+    text = re.sub(r"//[^\n]*", "", path.read_text(encoding="utf-8"))
+    root["_children"] += parse(re.findall(r'"([^"]*)"|([{}])', text), 0)[0]["_children"]
 
 
 def count(p):
@@ -60,7 +63,7 @@ for p in walk(root):
     elif n.startswith("Pop_Picker"):         # a shared colour picker (build_settings_menu.shared_color)
         pops["color picker"].append((n[4:], count(p)))
 total = sum(1 for _ in walk(root)) - 1
-print(f"{path.name}: {total} panels")
+print(f"{len(paths)} files: {total} panels")
 for title, table in (("rows", rows), ("popovers", pops)):
     print(f"\n{title}: type, count, panels each (min-max), total")
     for k, v in sorted(table.items(), key=lambda kv: -sum(n for _, n in kv[1])):

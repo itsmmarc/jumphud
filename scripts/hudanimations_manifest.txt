@@ -45,6 +45,7 @@
     "file"          "scripts/animations/hudanimations_stickytimer.txt"
     "file"          "scripts/animations/hudanimations_slotmenus.txt"
     "file"          "scripts/animations/hudanimations_settings.txt"
+    "file"          "scripts/animations/hudanimations_settings_menu.txt"
     // ===============================================================
     // OTHER ANIMATIONS
     // ===============================================================

@@ -22,8 +22,10 @@ From the HUD root:
 | `tools/build_preview.py`                      | The preview (HudScene and the world previews), its textures and its Preview_* fonts                |
 | `tools/menu_controls.py`, `tools/menu_kit.py` | The controls and drawing helpers, shared with the test bed (`build_settings_test.py`)              |
 | `resource/ui/mainmenu_settings.res`           | The menu: MainMenuOverride's `SafeMode` panel, which HUD SETTINGS shows (`cl_mainmenu_safemode 1`) |
-| `resource/ui/hudsettings/`                    | Each open section's list and each popover, `#base`d by `jh_m_view` / `jh_m_pop` only while shown   |
+| `resource/ui/hudsettings/`                    | Each open section's list, with its popovers, `#base`d by `jh_m_view` only while it's open           |
 | `resource/ui/mainmenu_settings_state.res`     | `#base` lines for its logged files                                                                 |
+| `tools/menu_anims.py`                         | Makes the events that show a pick without a reload (`scripts/animations/hudanimations_settings_menu.txt`) |
+| `tools/check_menu_anims.py`                   | Clicks through the menu without the game, and compares every click with what a reload would show   |
 | `cfg/jh/menu/settings_menu.cfg`, `cfg/jh/menu/settings_menu_logs.cfg` | Its aliases, exec'd by `cfg/jh_setup.cfg`. Two files because TF2 won't exec one over 1 MB (the builder checks) |
 | `tools/build_resolution_prompt.py`            | The first-run resolution prompt (`resource/ui/mainmenu_resolution_prompt.res`), uses the menu's hover textures |
 | `tools/make_frame_borders.py`                 | Display > Resolution: FrameBorder's header lines per screen height (`resource/ui/custom/frameborder/`) |
@@ -59,15 +61,33 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
   height, at least the list's (so a short section doesn't scroll, and its popovers have room below it). `restrict_width 0`, or TF2 narrows every child by the scroll bar's width, shown or not
   (`CExScrollingEditablePanel::PerformLayout`, `tf_controls.cpp`). Each panel keeps its own scroll position. The font
   list's scroll panel works the same way.
-- **Split files.** Every click reloads the menu, so only what shows is read. The main file keeps the frame, header,
-  preview column and each page's closed list. Each open section's list (`<page>_<section>.res`) and each popover
-  (`<page>_<section>_<popover>.res`, `resetall.res`) is in `resource/ui/hudsettings/`, and a logged value that shows
+- **Split files.** A reload reads the whole menu, so only the open section is in it. The main file keeps the frame, header,
+  preview column and each page's closed list. Each open section's list, with its popovers
+  (`<page>_<section>.res`), is in `resource/ui/hudsettings/`, and a logged value that shows
   one (`Visible 1`) starts with `echo #base; echo ../../custom/jumphud/resource/ui/hudsettings/<file>` (`menu_kit.SPLITS`).
   Where each was, its parent keeps a hidden stub (its ControlName and `Visible 0`): TF2 keeps a panel it made once,
   with its last settings, after its block stops loading. A split file names its parents as blocks with no keys, since a
   `#base`d file's keys outrank the menu's. `jh_m_pop` and `jh_m_view` are the state file's last `#base` lines, or the
   split files' defaults would outrank the settings' logged picks. `jh_m_pop` comes first, so an open popover outranks
-  its stub in the list's file. The logs aimed at a list that isn't open land on its stub, which ignores them.
+  its hidden default in the list's file. The logs aimed at a list that isn't open land on its stub, which ignores them.
+- **Animations instead of reloads** (`tools/menu_anims.py`, checked in-game 2026-12-31: under a frame, where a reload took
+  about 840 ms). A pick logs its files as usual, then runs `testhudanim JH_M_<pick>` and `jh_m_refresh` instead of
+  `hud_reloadscheme`. A popover runs `JH_M_open_<setting>` and `jh_m_repaint`.
+  - The events come from the same changes as the logged files, plus the defaults of what the setting's other options change.
+    They set visibility, colours, positions and sizes in whole units. The build stops if two settings change the same thing.
+  - They can't set text, images, fonts, pins or positions that are a fraction of the parent. `menu_anims.stack()` replaces
+    such a panel with a box (`<name>_V`) holding a copy for each value, and the options change which copy shows.
+  - `RELOAD_IDS` in the builder still reload: they'd need too many copies (crosshair and hitmarker style and size, input
+    display size and position, speedo sizes, font shadow). So do opening a section, which loads its file, and the Resets.
+  - `testhudanim` needs `sv_cheats 1`. Opening the menu runs `jh_m_probe`: only if its event runs do `jh_m_refresh` and
+    `jh_m_repaint` stop reloading.
+  - The HUD behind the menu gets the settings from a reload when the menu closes (`jh_m_late`, or Apply Changes).
+  - TF2 sets a panel's colours from the .res when it first shows, over what an animation set while it was hidden. So colour
+    events run again after 0.01 and 0.06 s, and `jh_m_tint_<section>` repeats the colours picked since the last reload after
+    each click.
+  - Events find panels by name, so names on the way to an animated panel have to be unique (the build stops if not). A
+    renamed panel's old logs do nothing, so those settings show their default in the menu until they're picked again.
+  - After a rebuild, run `python tools/check_menu_anims.py` [clicks per section] [seed].
 - **Popovers** share `jh_m_pop`, so only one is open. Row popovers are inside their panel's `Content`, so they scroll
   with their row. A closed one is hidden at the top, and opening it logs its position. They open down unless that goes
   past the section's end or the menu's bottom (scrolled to the top), and up only if they fit in the section, like the
@@ -82,7 +102,7 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
 - **Picking the current option again** runs it again, so a player can reapply their font (or anything else) after an
   update changed what it does, without picking something else first. A selected option's On layer takes the mouse,
   so it gets the option's own command (`menu_controls._repick`). The colour grid and the glyph picker have one
-  Selected layer pinned to the pick, so it runs `jh_m_c<k>_re` / `jh_m_<id>_re`, which opening the picker points at
+  `Picked` layer moved over the pick, so it runs `jh_m_c<k>_re` / `jh_m_<id>_re`, which opening the picker points at
   the current value's command: `jh_m_c<k>s_<colour>` (default first, then the word file's) and, for glyphs,
   `jh_m_<id>_r<i>` (picking writes it to the word file `jh_m_<id>_o`) both set it.
 - **Selected options** are `selected_button()`: the face with the lamp drawn in, and a button holding the text with the
@@ -133,7 +153,7 @@ logged files from hudlayout.res (tested in-game: without it, nothing changed unt
   (`spray_families`, `spray_layout`): its 68 x 82 tile (image and name bar), then its FB and WH versions as tiles
   with a 20-unit strip of the same image (the full image in a box the strip's height, which clips it) over their name
   bar. The strips are short so the popover (363) fits the list's Content (387) with its shadow: at 32 it was 411 and
-  sat 32 above the Content's top. Two Selected layers, one per tile size, are pinned to the picked tile; picking logs
+  sat 32 above the Content's top. Two Picked layers, one per tile size, are moved over the picked tile; picking logs
   the thumbnail's `Image`. The tile names use the 8 font (`Menu_Tag`), which fits WallhackLarge on one line. The Spray
   Binds page shows each texture's thumbnail and name once, with its three binds under it, 2 textures a row, and the
   preview's grid shows only the 7 sprays with their own image. Thumbnails are hand-made VMTs in `materials/vgui/logos/jh/settings/sprays/` (`<name in lower case>.vmt`,

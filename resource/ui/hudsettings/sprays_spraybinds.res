@@ -1,5 +1,5 @@
 // HUD SETTINGS MENU: List_sprays_spraybinds, from mainmenu_settings.res (jumphud-svelte 2d76e85 (with uncommitted changes)), made by
-// tools/build_settings_menu.py. #base'd by a logged file (jh_m_view or jh_m_pop) while it shows.
+// tools/build_settings_menu.py. #base'd by a logged file (jh_m_view) while it shows.
 "sprays_spraybinds.res"
 {
 	"MainMenuOverride"
@@ -63,7 +63,7 @@
 							"Visible"	"0"
 							"Font"	"Menu_Option"
 							"LabelText"	""
-							"Command"	"engine jh_m_pop_clear; hud_reloadscheme; jh_m_anim"
+							"Command"	"engine jh_m_pop_clear; testhudanim JH_M_close_List_sprays_spraybinds; jh_m_repaint"
 							"ActionSignalLevel"	"5"
 							"Sound_Depressed"	""
 							"PaintBackground"	"1"
@@ -139,7 +139,7 @@
 								"Tall"	"28"
 								"Font"	"Menu_Option"
 								"LabelText"	""
-								"Command"	"engine jh_m_view_sprays_spraypaint; jh_m_pop_clear; alias jh_m_anim; jh_m_anim_stop; hud_reloadscheme; jh_m_anim"
+								"Command"	"engine jh_m_view_sprays_spraypaint; jh_m_pop_clear; alias jh_m_anim; jh_m_anim_stop; hud_reloadscheme; jh_m_tint_none; jh_m_anim"
 								"ActionSignalLevel"	"6"
 								"Sound_Depressed"	"UI/buttonclick.wav"
 								"PaintBackground"	"1"
@@ -264,7 +264,7 @@
 								"Tall"	"28"
 								"Font"	"Menu_Option"
 								"LabelText"	""
-								"Command"	"engine jh_m_view_sprays_tsprays; jh_m_pop_clear; alias jh_m_anim; jh_m_anim_stop; hud_reloadscheme; jh_m_anim"
+								"Command"	"engine jh_m_view_sprays_tsprays; jh_m_pop_clear; alias jh_m_anim; jh_m_anim_stop; hud_reloadscheme; jh_m_tint_none; jh_m_anim"
 								"ActionSignalLevel"	"6"
 								"Sound_Depressed"	"UI/buttonclick.wav"
 								"PaintBackground"	"1"
@@ -389,7 +389,7 @@
 								"Tall"	"28"
 								"Font"	"Menu_Option"
 								"LabelText"	""
-								"Command"	"engine jh_m_view_sprays; jh_m_pop_clear; alias jh_m_anim; jh_m_anim_stop; hud_reloadscheme; jh_m_anim"
+								"Command"	"engine jh_m_view_sprays; jh_m_pop_clear; alias jh_m_anim; jh_m_anim_stop; hud_reloadscheme; jh_m_tint_none; jh_m_anim"
 								"ActionSignalLevel"	"6"
 								"Sound_Depressed"	"UI/buttonclick.wav"
 								"PaintBackground"	"1"
