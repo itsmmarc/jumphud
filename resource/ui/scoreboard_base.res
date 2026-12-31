@@ -13,7 +13,7 @@
         "Visible"                           "1"
         "Enabled"                           "1"
         "medal_width"                       "0"
-        "medal_column_width"                "0"
+        "medal_column_width"                "4" // this makes space for the friend indicator
         "avatar_width"                      "28"
         "spacer"                            "8"    // at least ScrollBar.Wide (colors_scheme.res), or the scroll bar cuts off Ping
         "name_width"                        "118"
