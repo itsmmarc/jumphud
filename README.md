@@ -15,7 +15,7 @@ A Team Fortress 2 HUD packed with features designed for use on Tempus jump serve
 
 ### With the Updater (recommended)
 
-It installs JumpHUD, or updates it and keeps your configs and edits. It can also set up your keys needed for many of JumpHUD's features, matching your existing config. It asks before it downloads, merges or replaces anything, and always makes a backup first.
+It installs JumpHUD, or updates it and keeps your configs and edits. It can also set up your keys needed for many of JumpHUD's features, matching your existing config. It keeps itself up to date, asks before it downloads, merges or replaces anything else, and always backs up your HUD and configs first.
 
 1. Download [`jumphud-updater.zip`](https://github.com/itsmmarc/jumphud/releases/latest/download/jumphud-updater.zip) from the [latest release](https://github.com/itsmmarc/jumphud/releases/latest) and unzip it anywhere
 

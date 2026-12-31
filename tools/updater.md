@@ -1,6 +1,6 @@
 # Updater
 
-`updater/update.ps1` (started by `update.bat`) and `updater/update.sh` do the same steps in the same order. Change both together.
+`updater/update.ps1` (started by `update.bat`) and `updater/update.sh` do the same steps in the same order. Change both together. `updater.drawio` is a flow chart of them (open it at app.diagrams.net): update it when the steps change.
 
 ## Each release
 
@@ -8,19 +8,22 @@ The updater depends on these:
 
 1. `cfg/jh/core/version.cfg` says `Release-v<version>`, and the tag is `v<version>`. It downloads the player's version by that tag to see what they changed. Older releases have it in other files, listed in `Read-Version` / `read_version`. If two releases show the same version, add them to `Get-OldRelease` / `get_old_release`.
 2. The HUD's zip is attached to the release, named `jumphud-v<version>.zip`, with one `jumphud` folder in it.
-3. The files in `updater/` are attached as `jumphud-updater.zip`. That name must not start with `jumphud-v`.
+3. The files in `updater/` are attached as `jumphud-updater.zip`, in an `updater` folder. Updaters download this first to see if there's a newer one. That name must not start with `jumphud-v`.
 4. The release isn't marked as a pre-release: the updater only installs the latest full release, unless it's started with `-PreRelease` / `--pre-release`.
 
 ## Updating the updater
 
-Add 1 to `$UpdaterVersion` in `update.ps1` and `updater_version` in `update.sh` with every release that changes the updater. If the downloaded release has a higher number than the updater that's running, the release's updater does the rest, and replaces the one that was started. The updater in v3.1.0-Pre-Release and earlier can't do this.
+Add 1 to `$UpdaterVersion` in `update.ps1` and `updater_version` in `update.sh` with every release that changes the updater. Before anything else, the updater downloads `jumphud-updater.zip` from the latest release. If that has a higher number, it does everything instead, and replaces the one that was started once it's done. So a new updater can go out without a new HUD release: replace `jumphud-updater.zip` on the latest one.
+
+Version 3 and earlier only look in the HUD's zip, after the player agrees to download it. This one still does that too, for `-Zip` and if the first check doesn't work. An updater that's started with a zip doesn't ask to download the HUD again. The updater in v3.1.0-Pre-Release and earlier can't do this.
 
 Updaters that players already have depend on these, so never change them:
 
 - the repo's location, and the zip's name and folder (step 2 above)
 - `info.vdf` in the HUD's folder, only once in the zip
 - `updater/update.ps1` and `updater/update.sh` in the zip, with the version at the start of a line: `$UpdaterVersion = 1`, `updater_version=1`
-- the options `-HandedOff -Tf -Zip -StartedFrom -OldZip` and `--handed-off --tf --zip --started-from --old-zip`
+- `jumphud-updater.zip`'s name, and the `updater` folder in it
+- the options `-HandedOff -Tf -Zip -StartedFrom -OldZip -PreRelease` and `--handed-off --tf --zip --started-from --old-zip --pre-release`
 
 ## Pre-releases
 
@@ -41,7 +44,7 @@ A folder in `tf/custom` with `scripts/hudlayout.res` counts as another HUD, and 
 
 ## Tempus map images
 
-The updater offers the add-on if it isn't in `tf/custom` yet, and downloads the `main` branch of `itsmmarc/jumphud-tempus-map-images`. If it's there, the updater compares it with `main` by Git's file hashes and downloads only the files that are new or changed, without asking. Pushing to `main` is all it takes to release new images. `tools/`, `sound.cache` and Git checkouts are skipped, and files removed from `main` stay on the player's side.
+The updater offers the add-on if it isn't in `tf/custom` yet, and downloads the `main` branch of `itsmmarc/jumphud-tempus-map-images`. If it's there, the updater compares it with `main` by Git's file hashes and downloads only the files that are new or changed, without asking. If the player already has the latest release, it checks the images first and asks to update or install only them; saying no goes on to the question about reinstalling the HUD. Pushing to `main` is all it takes to release new images. `tools/`, `sound.cache` and Git checkouts are skipped, and files removed from `main` stay on the player's side. The images aren't backed up, as they're about 1 GB, so undo leaves them as they are.
 
 ## Configs from before v3.1.0
 

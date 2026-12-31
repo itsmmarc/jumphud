@@ -1,8 +1,9 @@
 # JumpHUD installer and updater for Windows. Start it by double-clicking update.bat. update.sh does the same on Linux.
 #
-# What it does, asking before it downloads, merges or replaces anything:
+# First it checks for a newer updater. If there is one, that one does everything instead.
+# What it does then, asking before it downloads, merges or replaces anything:
 #   1. finds Team Fortress 2
-#   2. downloads the latest release. If that has a newer updater, the newer one does the rest
+#   2. downloads the latest release
 #   3. downloads the release you have and compares your JumpHUD with it, to find what you changed
 #   4. merges your changes into the latest release
 #   5. asks to move other HUDs in tf/custom to tf/custom_backup, as they clash with JumpHUD
@@ -15,6 +16,7 @@
 #  12. offers the add-on with loading screen images for Tempus maps, or updates it if you have it
 #  13. saves a list of your edits that were kept, merged or discarded to jumphud_update_log.txt, next to this file
 #
+# If you already have the latest release, it offers to do only step 12 first.
 # Nothing in your Team Fortress 2 folder changes before step 6. To go back to your last backup: update.bat -Undo
 
 param(
@@ -26,7 +28,7 @@ param(
     [string]$StartedFrom,   # set by update.bat
     [switch]$HandedOff      # set by an older updater that started this one
 )
-$UpdaterVersion = 3         # add 1 with every change to the updater, here and in update.sh. Older updaters look for this line
+$UpdaterVersion = 4         # add 1 with every change to the updater, here and in update.sh. Older updaters look for this line
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"    # downloads are much slower with the progress bar
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -213,8 +215,9 @@ function Get-OldRelease($version) {
 # Player configs are handled apart from the HUD's files
 function Is-PlayerConfig($file) { $file -match '^cfg/(#user/|USER_(jump|casual)config\.cfg|speedocolour\.cfg|#(jump|casual)config\.cfg|#(jump|casual)_class_config/|#tempus_speedo_config\.cfg|#thirdperson_camera\.cfg)' }
 # The game makes the .cache files (sound/sound.cache) itself
+# The updater replaces its own files, so those aren't the player's edits
 function Find-Edited($old) {
-    List-Files $old | Where-Object { -not (Is-PlayerConfig $_) -and $_ -notmatch '\.cache$' -and (Test-Path -LiteralPath "$Hud/$_") -and -not (Same-File "$old/$_" "$Hud/$_") }
+    List-Files $old | Where-Object { -not (Is-PlayerConfig $_) -and $_ -notmatch '\.cache$|^updater/update\.' -and (Test-Path -LiteralPath "$Hud/$_") -and -not (Same-File "$old/$_" "$Hud/$_") }
 }
 function Find-Added($old) {
     List-Files $Hud | Where-Object { -not (Is-PlayerConfig $_) -and $_ -notmatch "\.cache$|^\.git|^tools/|^updater/$LogName" -and -not (Test-Path -LiteralPath "$old/$_") }
@@ -498,6 +501,7 @@ function Set-Keys {
 # ---- Map images ------------------------------------------------------------------------------------------------------
 # An add-on with loading screen images for Tempus maps. It has no releases, so this gets its main branch.
 # The HUD is already installed by now, so if this doesn't work the update still counts
+# The images are too big to back up, so undo leaves them alone
 
 # The add-on's folder in tf/custom, or nothing if it isn't installed
 function Find-MapImages {
@@ -514,8 +518,9 @@ function Get-GitHash($path) {
     $null = $sha.TransformFinalBlock($bytes, 0, $bytes.Length)
     return [BitConverter]::ToString($sha.Hash).Replace("-", "").ToLower()
 }
+function Start-ImagesOnly { $script:ImagesOnly = $true; Wait-ForGameToClose }
 # Downloads only the files that are new or changed. Files that aren't in the add-on any more are left alone
-function Update-MapImages($name) {
+function Update-MapImages($name, $only) {
     $addon = "custom/$name"
     if (Test-Path -LiteralPath "$Tf/$addon/.git") { Write-Host "  Your $name folder is a Git checkout. Update it with git pull instead."; return }
     Write-Host "  Checking for new images"
@@ -524,7 +529,13 @@ function Update-MapImages($name) {
     $files = @($latest.tree | Where-Object { $_.type -eq "blob" -and $_.path -notmatch '^\.git|^tools/|\.cache$' -and
         -not ((Test-Path -LiteralPath "$Tf/$addon/$($_.path)") -and (Get-GitHash "$Tf/$addon/$($_.path)") -eq $_.sha) })
     if (-not $files.Count) { Write-Host "  Your images are up to date."; return }
-    Write-Host ("  Downloading {0} new or changed files, {1:0.0} MB" -f $files.Count, (($files | Measure-Object size -Sum).Sum / 1MB))
+    $size = "{0} new or changed files, {1:0.0} MB" -f $files.Count, (($files | Measure-Object size -Sum).Sum / 1MB)
+    if ($only) {
+        Write-Host "There's an update for your images: $size."
+        if (-not (Ask "Update only the images, without reinstalling JumpHUD?")) { return }
+        Start-ImagesOnly
+    }
+    Write-Host "  Downloading $size"
     $web = New-Object Net.WebClient
     foreach ($file in $files) {
         $to = "$Tf/jumphud_download/$($file.path)"
@@ -532,18 +543,20 @@ function Update-MapImages($name) {
         $web.DownloadFile("https://raw.githubusercontent.com/$MapImages/$($latest.sha)/$([Uri]::EscapeUriString($file.path))", $to)
         if ((Get-GitHash $to) -ne $file.sha) { throw "$($file.path) didn't download properly." }
     }
-    foreach ($file in $files) { Backup-Item "$addon/$($file.path)"; Copy-To "$Tf/jumphud_download/$($file.path)" "$Tf/$addon/$($file.path)" }
+    foreach ($file in $files) { Copy-To "$Tf/jumphud_download/$($file.path)" "$Tf/$addon/$($file.path)" }
     Write-Host "  Updated tf/$addon"
 }
-function Add-MapImages {
+# With -Only, it asks to do this instead of a full update, and sets $ImagesOnly if the player says yes
+function Add-MapImages([switch]$Only) {
     $name = Find-MapImages
     Title "Tempus loading screen images"
     $folder = "$Tf/jumphud_download"        # on the game's drive, as it's big
     try {
-        if ($name) { Update-MapImages $name; return }
+        if ($name) { Update-MapImages $name $Only; return }
         $size = ((Invoke-RestMethod "https://api.github.com/repos/$MapImages/git/trees/main?recursive=1" -UseBasicParsing).tree | Measure-Object size -Sum).Sum / 1MB
         Write-Host "There's an add-on with loading screen images for every map on Tempus."
-        if (-not (Ask ("Install it? {0:0} MB." -f $size))) { return }
+        if (-not (Ask ("$(if ($Only) { 'Install only this, without reinstalling JumpHUD?' } else { 'Install it?' }) {0:0} MB." -f $size))) { return }
+        if ($Only) { Start-ImagesOnly }
 
         if (Test-Path -LiteralPath $folder) { Remove-Item -LiteralPath $folder -Recurse -Force }
         New-Item -ItemType Directory $folder | Out-Null
@@ -556,7 +569,6 @@ function Add-MapImages {
         Write-Host "  Unzipping"
         [IO.Compression.ZipFile]::ExtractToDirectory("$folder/images.zip", "$folder/new")
         $new = Get-ChildItem -LiteralPath "$folder/new" -Directory | Select-Object -First 1
-        Backup-Item "custom/#jumphud-tempus-map-images"        # so undo removes it
         Move-Item -LiteralPath $new.FullName -Destination "$Tf/custom/#jumphud-tempus-map-images"      # the # makes TF2 read it before the HUD
         Write-Host "  Installed to tf/custom/#jumphud-tempus-map-images"
     } catch {
@@ -578,14 +590,25 @@ function Read-UpdaterVersion($script) {
     if ((Test-Path -LiteralPath $script) -and (Read-Text $script) -match '(?m)^\$UpdaterVersion = (\d+)') { return [int]$Matches[1] }
     return 0
 }
-# Runs the updater in $new with the zip that's already downloaded
+# Downloads the latest updater, which is small. Returns the folder it's in if it's newer than this one
+function Find-NewUpdater {
+    Write-Host "Checking for a newer updater"
+    try {
+        $release = if ($PreRelease) { "download/$(Get-NewestTag)" } else { "latest/download" }
+        (New-Object Net.WebClient).DownloadFile("https://github.com/itsmmarc/jumphud/releases/$release/jumphud-updater.zip", "$Work/updater.zip")
+        [IO.Compression.ZipFile]::ExtractToDirectory("$Work/updater.zip", "$Work/new_updater")
+        if ((Read-UpdaterVersion "$Work/new_updater/updater/update.ps1") -gt $UpdaterVersion) { return "$Work/new_updater" }
+    } catch { Write-Host "  Couldn't check: $($_.Exception.Message)" -ForegroundColor Yellow }
+}
+# Runs the updater in $new, with the HUD's zip if it's already downloaded
 function Start-NewUpdater($new, $zipFile) {
-    Write-Host "$($latest.Tag) has a newer updater, which will do the rest."
+    Write-Host "There's a newer updater, which will do the rest."
     if (Test-Path -LiteralPath $HandOff) { Remove-Item -LiteralPath $HandOff -Recurse -Force }
     Copy-To "$new/updater" "$HandOff/updater"       # out of $Work, as the new updater empties that
-    Copy-To $zipFile "$HandOff/new.zip"
     $from = if ($StartedFrom) { $StartedFrom } else { $PSScriptRoot }
-    $options = "-HandedOff", "-Tf", $Tf.TrimEnd("\"), "-Zip", "$HandOff/new.zip", "-StartedFrom", $from
+    $options = "-HandedOff", "-StartedFrom", $from
+    if ($Tf) { $options += "-Tf", (Resolve-Path -LiteralPath $Tf).Path.TrimEnd("\") }
+    if ($zipFile) { Copy-To $zipFile "$HandOff/new.zip"; $options += "-Zip", "$HandOff/new.zip" } elseif ($PreRelease) { $options += "-PreRelease" }
     if ($OldZip) { $options += "-OldZip", (Resolve-Path -LiteralPath $OldZip).Path }
     powershell -NoProfile -ExecutionPolicy Bypass -File "$HandOff/updater/update.ps1" @options
     $script:exitCode = $LASTEXITCODE
@@ -619,8 +642,15 @@ function Update-Hud {
     elseif ($version) { Write-Host "You have v$version. The latest version is $($latest.Tag)." }
     else { Write-Host "Couldn't find the version of the JumpHUD you have. The latest version is $($latest.Tag)." }
 
-    $question = if ($version -and "v$version" -eq $latest.Tag) { "You already have the latest version. Check your configs and binds are set up properly, and reinstall it?" } else { "Download $($latest.Tag)?" }
-    if (-not $HandedOff -and -not (Ask $question)) { Stop-Here "Nothing was changed." }
+    $agreed = $HandedOff -and $Zip      # the older updater has already asked, and downloaded it
+    $upToDate = $version -and "v$version" -eq $latest.Tag
+    if ($upToDate -and -not $agreed) {
+        Add-MapImages -Only
+        if ($ImagesOnly) { return }
+        Title "JumpHUD"
+    }
+    $question = if ($upToDate) { "You already have the latest version. Check your configs and binds are set up properly, and reinstall it?" } else { "Download $($latest.Tag)?" }
+    if (-not $agreed -and -not (Ask $question)) { Stop-Here "Nothing was changed." }
     if (-not $Zip) { Download $latest.Url "$Work/new.zip"; Unzip "$Work/new.zip" "new" | Out-Null }
     $new = (Get-ChildItem -LiteralPath "$Work/new" -Recurse -Filter info.vdf | Select-Object -First 1).DirectoryName
     if (-not $HandedOff -and (Read-UpdaterVersion "$new/updater/update.ps1") -gt $UpdaterVersion) {
@@ -761,14 +791,19 @@ function Undo-Update {
 }
 
 $Changing = $false
+$ImagesOnly = $false    # the player chose to update only the map images
 $MoveHuds = @()         # other HUDs in tf/custom to move away
 $exitCode = 0
 try {
     Write-Host "JumpHUD updater" -ForegroundColor Cyan
     if (Test-Path -LiteralPath $Work) { Remove-Item -LiteralPath $Work -Recurse -Force }
     New-Item -ItemType Directory $Work | Out-Null
-    $Tf = if ($Tf) { (Resolve-Path -LiteralPath $Tf).Path } else { Find-Tf }
-    if ($Undo) { Undo-Update } else { Update-Hud }
+    $newUpdater = if (-not $Undo -and -not $Zip -and -not $HandedOff) { Find-NewUpdater }
+    if ($newUpdater) { Start-NewUpdater $newUpdater }
+    else {
+        $Tf = if ($Tf) { (Resolve-Path -LiteralPath $Tf).Path } else { Find-Tf }
+        if ($Undo) { Undo-Update } else { Update-Hud }
+    }
 } catch {
     $exitCode = 1
     Write-Host "`n$($_.Exception.Message)" -ForegroundColor Yellow

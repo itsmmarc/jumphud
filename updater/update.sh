@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # JumpHUD installer and updater for Linux. Start it with: bash update.sh. update.bat does the same on Windows.
 #
-# What it does, asking before it downloads, merges or replaces anything:
+# First it checks for a newer updater. If there is one, that one does everything instead.
+# What it does then, asking before it downloads, merges or replaces anything:
 #   1. finds Team Fortress 2
-#   2. downloads the latest release. If that has a newer updater, the newer one does the rest
+#   2. downloads the latest release
 #   3. downloads the release you have and compares your JumpHUD with it, to find what you changed
 #   4. merges your changes into the latest release
 #   5. asks to move other HUDs in tf/custom to tf/custom_backup, as they clash with JumpHUD
@@ -17,6 +18,7 @@
 #  13. offers the add-on with loading screen images for Tempus maps, or updates it if you have it
 #  14. saves a list of your edits that were kept, merged or discarded to jumphud_update_log.txt, next to this file
 #
+# If you already have the latest release, it offers to do only step 13 first.
 # Nothing in your Team Fortress 2 folder changes before step 6.
 #
 # Options:
@@ -26,7 +28,7 @@
 #   --zip FILE      install this JumpHUD zip instead of downloading the latest
 #   --old-zip FILE  the zip of the version you have, instead of downloading it
 
-updater_version=3   # add 1 with every change to the updater, here and in update.ps1. Older updaters look for this line
+updater_version=4   # add 1 with every change to the updater, here and in update.ps1. Older updaters look for this line
 export LC_ALL=C     # treats every character in your files as it is, and sorts the same everywhere
 repo="https://api.github.com/repos/itsmmarc/jumphud/releases"
 map_images="itsmmarc/jumphud-tempus-map-images"        # the add-on with loading screen images
@@ -34,6 +36,7 @@ classes="scout:scout soldier:soldier pyro:pyro demoman:demo heavyweapons:heavy e
 started_from="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 work="$(mktemp -d)"     # downloads go here. Deleted at the end
 changing=""             # set while your files are being changed
+images_only=""          # set if you chose to update only the map images
 move_huds=()            # other HUDs in tf/custom to move away
 kept=(); merged=()      # your edits that are in the new version
 redo=()                 # your edits that couldn't be put in the new version
@@ -166,8 +169,9 @@ wait_for_game_to_close() {
 # Player configs are handled apart from the HUD's files
 player_configs='^cfg/(#user/|USER_(jump|casual)config\.cfg|speedocolour\.cfg|#(jump|casual)config\.cfg|#(jump|casual)_class_config/|#tempus_speedo_config\.cfg|#thirdperson_camera\.cfg)'
 # The game makes the .cache files (sound/sound.cache) itself
+# The updater replaces its own files, so those aren't the player's edits
 find_edited() {
-    comm -12 <(list_files "$1") <(list_files "$hud") | grep -vE "$player_configs" | grep -v '\.cache$' |
+    comm -12 <(list_files "$1") <(list_files "$hud") | grep -vE "$player_configs" | grep -vE '\.cache$|^updater/update\.' |
         while read -r file; do same_file "$1/$file" "$hud/$file" || echo "$file"; done
 }
 find_added() { comm -13 <(list_files "$1") <(list_files "$hud") | grep -vE "$player_configs" | grep -vE "\.cache$|^\.git|^tools/|^updater/$log_name"; }
@@ -519,6 +523,7 @@ set_keys() {
 # ---- Map images ------------------------------------------------------------------------------------------------------
 # An add-on with loading screen images for Tempus maps. It has no releases, so this gets its main branch.
 # The HUD is already installed by now, so if this doesn't work the update still counts
+# The images are too big to back up, so undo leaves them alone
 
 # Prints the add-on's folder in tf/custom, or nothing if it isn't installed
 find_map_images() {
@@ -543,6 +548,7 @@ list_map_images() {
     awk -F'"' '$2 == "path" { path = $4 } $2 == "sha" { sha = $4 } $2 == "size" { gsub(/[^0-9]/, "", $3); print sha, $3, path }' "$work/images.json" |
         grep -vE '^[^ ]+ [^ ]+ (\.git|tools/)|\.cache$' > "$work/images"
 }
+start_images_only() { images_only=yes; wait_for_game_to_close; }
 # Downloads only the files that are new or changed. Files that aren't in the add-on any more are left alone
 update_map_images() {
     local addon="custom/$1" folder="$tf/jumphud_download" sha size path total=0 files=() shas=() i
@@ -554,14 +560,20 @@ update_map_images() {
         files+=("$path"); shas+=("$sha"); total=$((total + size))
     done < "$work/images"
     if [ ${#files[@]} -eq 0 ]; then echo "  Your images are up to date."; return 0; fi
-    echo "  Downloading ${#files[@]} new or changed files, $(awk "BEGIN { printf \"%.1f\", $total / 1048576 }") MB"
+    size="${#files[@]} new or changed files, $(awk "BEGIN { printf \"%.1f\", $total / 1048576 }") MB"
+    if [ -n "$2" ]; then
+        echo "There's an update for your images: $size."
+        ask "Update only the images, without reinstalling JumpHUD?" || return 0
+        start_images_only
+    fi
+    echo "  Downloading $size"
     rm -rf "$folder"
     for path in "${files[@]}"; do
         printf 'url = "https://raw.githubusercontent.com/%s/%s/%s"\noutput = "%s"\n' "$map_images" "$images_commit" "${path// /%20}" "$path"
     done > "$work/downloads"
     mkdir -p "$folder" && (cd "$folder" && curl -fsSL --fail-early --create-dirs -K "$work/downloads") || return 1
     for i in "${!files[@]}"; do [ "$(git_hash "$folder/${files[i]}")" = "${shas[i]}" ] || return 1; done
-    for path in "${files[@]}"; do backup_item "$addon/$path"; copy_to "$folder/$path" "$tf/$addon/$path" || return 1; done
+    for path in "${files[@]}"; do copy_to "$folder/$path" "$tf/$addon/$path" || return 1; done
     echo "  Updated tf/$addon"
 }
 get_map_images() {
@@ -574,20 +586,22 @@ get_map_images() {
     unzip -q -DD "$folder/images.zip" -d "$folder/new" || return 1
     new="$(hud_in "$folder/new")"
     [ -n "$new" ] || return 1
-    backup_item "custom/#jumphud-tempus-map-images"        # so undo removes it
     mv "$new" "$tf/custom/#jumphud-tempus-map-images"      # the # makes TF2 read it before the HUD
 }
+# With "only", it asks to do this instead of a full update, and sets images_only if the player says yes
 add_map_images() {
-    local name size what=install
+    local name size what=install question="Install it?"
     name="$(find_map_images)"
     title "Tempus loading screen images"
     if [ -n "$name" ]; then
         what=update
-        if update_map_images "$name"; then rm -rf "$tf/jumphud_download"; return 0; fi
+        if update_map_images "$name" "$1"; then rm -rf "$tf/jumphud_download"; return 0; fi
     elif list_map_images; then
         size="$(awk '{ size += $2 } END { printf "%.0f", size / 1048576 }' "$work/images")"
         echo "There's an add-on with loading screen images for every map on Tempus."
-        ask "Install it? $size MB." || return 0
+        [ -z "$1" ] || question="Install only this, without reinstalling JumpHUD?"
+        ask "$question $size MB." || return 0
+        [ -z "$1" ] || start_images_only
         if get_map_images; then echo "  Installed to tf/custom/#jumphud-tempus-map-images"; rm -rf "$tf/jumphud_download"; return 0; fi
     fi
     rm -rf "$tf/jumphud_download"
@@ -605,11 +619,27 @@ read_updater_version() {
     found="$(sed -nE 's/^updater_version=([0-9]+).*/\1/p' "$1" 2>/dev/null | head -n 1)"
     echo "${found:-0}"
 }
-# Runs the updater in $new with the zip that's already downloaded
+# Downloads the latest updater, which is small. Sets new to the folder it's in if it's newer than this one
+find_new_updater() {
+    local release=latest/download tag
+    echo "Checking for a newer updater"
+    new=""
+    if [ -n "$pre_release" ]; then
+        tag="$(newest_tag)"
+        release="download/$tag"
+    fi
+    if curl -fsSL -o "$work/updater.zip" "https://github.com/itsmmarc/jumphud/releases/$release/jumphud-updater.zip" && unzip -q -DD "$work/updater.zip" -d "$work/new_updater"; then
+        if [ "$(read_updater_version "$work/new_updater/updater/update.sh")" -gt "$updater_version" ]; then new="$work/new_updater"; fi
+    else echo "  Couldn't check."; fi
+    [ -n "$new" ]
+}
+# Runs the updater in $new, with the HUD's zip if it's already downloaded
 start_new_updater() {
-    local name options=(--handed-off --tf "$tf" --zip "$1" --started-from "$started_from")
+    local name options=(--handed-off --started-from "$started_from")
+    [ -z "$tf" ] || options+=(--tf "$tf")
+    if [ -n "$1" ]; then options+=(--zip "$1"); elif [ -n "$pre_release" ]; then options+=(--pre-release); fi
     [ -z "$old_zip" ] || options+=(--old-zip "$old_zip")
-    echo "$latest_tag has a newer updater, which will do the rest."
+    echo "There's a newer updater, which will do the rest."
     trap : INT TERM         # the new updater handles these
     bash "$new/updater/update.sh" "${options[@]}" || exit
     [ ! -e "$started_from/../.git" ] || return 0
@@ -646,9 +676,17 @@ update_hud() {
         else echo "Couldn't find the version of the JumpHUD you have. The latest version is $latest_tag."; fi
     else echo "JumpHUD isn't installed. The latest version is $latest_tag."; fi
 
-    local question="Download $latest_tag?"
-    if [ -n "$version" ] && [ "v$version" = "$latest_tag" ]; then question="You already have the latest version. Check your configs and binds are set up properly, and reinstall it?"; fi
-    [ -n "$handed_off" ] || ask "$question" || stop "Nothing was changed."
+    local question="Download $latest_tag?" agreed=""
+    if [ -n "$handed_off" ] && [ -n "$zip" ]; then agreed=yes; fi      # the older updater has already asked, and downloaded it
+    if [ -n "$version" ] && [ "v$version" = "$latest_tag" ]; then
+        if [ -z "$agreed" ]; then
+            add_map_images only
+            [ -z "$images_only" ] || return 0
+            title "JumpHUD"
+        fi
+        question="You already have the latest version. Check your configs and binds are set up properly, and reinstall it?"
+    fi
+    [ -n "$agreed" ] || ask "$question" || stop "Nothing was changed."
     if [ -z "$zip" ]; then { download "$latest_url" "$work/new.zip" && unzip_to "$work/new.zip" new; } || stop "The download didn't work. Nothing was changed."; fi
     new="$(hud_in "$work/new")"
     if [ -z "$handed_off" ] && [ "$(read_updater_version "$new/updater/update.sh")" -gt "$updater_version" ]; then
@@ -834,6 +872,7 @@ main() {
     trap 'rm -rf "$work" "${tf:-$work}/jumphud_download"' EXIT
     trap 'stop "Cancelled."' INT TERM
     cd /        # this folder may get replaced
+    if [ -z "$undo$zip$handed_off" ] && find_new_updater; then start_new_updater; return; fi
     [ -n "$tf" ] || find_tf
     if [ -n "$undo" ]; then undo_update; else update_hud; fi
 }
