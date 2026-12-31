@@ -21,7 +21,7 @@ It installs JumpHUD, or updates it and keeps your configs and edits. It can also
 
 2. **Windows:** double-click `update.bat`
 
-   **Linux:** run `bash update.sh` in a terminal
+      **Linux:** run `bash update.sh` in a terminal
 
 For later updates, run it from `tf/custom/jumphud/updater/`. To go back to your last backup, run `update.bat -Undo` or `bash update.sh --undo`.
 
@@ -98,13 +98,16 @@ Check out the [config guide](https://github.com/itsmmarc/jumphud/wiki/config_gui
 Custom tool textures (triggers, toolsblack, & toolswhite) do not work on maps that have packed textures. You can check if the current map packs these textures using `mat_texture_list 1`, finding the texture, and checking its path.  
 After leaving a map using packed textures you must click the `Apply Changes` button in HUD Settings to reapply custom tool textures.
 
-Custom tool textures cause errors when packing textures for map in Hammer. You can fix this by temporarily removing jumphud from your custom folder.
-
 Mirror world does not flip the game's audio, damage indicators, or damage numbers.
 
-HUD speedos start to flicker more the longer a map has been running. This is due to limitations with VMT material proxy scripting.
-
 Tempus HUD elements are stubborn and sometimes reset to their natural colour. Turning the Tempus HUD on and off usually fixes this.
+
+Packing a map with CompilePal fails with the error `Inclusions require a FileLoader`. To fix this, exclude the HUD's folder:
+
+1. In Compile Pal's `CONFIG` tab, select the preset you compile with, then the `PACK` process.
+2. Click the `+` next to Parameters and add `Exclude Directory`.
+3. Enter the path to jumphud, e.g. `C:\Program Files (x86)\Steam\steamapps\common\Team Fortress 2\tf\custom\jumphud`
+4. If it still doesn't work, just move the `jumphud` folder out of `tf\custom` while compiling.
 
 _If you run into any other problems, please leave a message in the [Discord](https://discord.gg/s6yJMGecMZ)._
 

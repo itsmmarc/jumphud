@@ -374,7 +374,7 @@ You can only use one shader at a time. Some are very dark, so try using them wit
 
 **Tools** changes both toolsblack and toolswhite. Use the hotbar on the pause menu to show triggers and luxels.
 
-Custom trigger and tools textures don't work on maps that include their own versions. After leaving one of these maps, click **Apply Changes** to get your textures back. They can also cause errors when packing a map in Hammer. See the known issues in the [README](README.md) for a fix.
+Custom trigger and tools textures don't work on maps that include their own versions. After leaving one of these maps, click **Apply Changes** to get your textures back. They also cause errors when packing a map with Compile Pal. See the known issues in the [README](README.md) for a fix.
 
 ## Projectiles
 
@@ -387,16 +387,16 @@ Custom trigger and tools textures don't work on maps that include their own vers
 
 ## Visibility
 
-| Option                         | What it changes           |
-| ------------------------------ | ------------------------- |
+| Option                         | What it changes                                  |
+| ------------------------------ | ------------------------------------------------ |
 | Map > Draw Fog                 | `fog_enable`, and `fog_override` as its opposite |
-| Map > Draw Brush Models        | `r_drawbrushmodels`       |
-| Water > Draw Water             | `mat_drawwater`           |
-| Water > Draw Water Fog         | `fog_enable_water_fog`    |
-| Water > Draw Water Particles   | Water particles           |
-| Props > Draw Static Props      | `r_drawstaticprops`       |
-| Props > Draw Detail Props      | `r_drawdetailprops`       |
-| Props > Draw Overlay Fragments | `r_renderoverlayfragment` |
+| Map > Draw Brush Models        | `r_drawbrushmodels`                              |
+| Water > Draw Water             | `mat_drawwater`                                  |
+| Water > Draw Water Fog         | `fog_enable_water_fog`                           |
+| Water > Draw Water Particles   | Water particles                                  |
+| Props > Draw Static Props      | `r_drawstaticprops`                              |
+| Props > Draw Detail Props      | `r_drawdetailprops`                              |
+| Props > Draw Overlay Fragments | `r_renderoverlayfragment`                        |
 
 All are on by default. Some of these cvars may be restricted by the server or need `sv_cheats 1`.
 
@@ -434,7 +434,7 @@ Each spraypaint color has its own bind: `+jh_spraypaint_rainbow`, or `+jh_sprayp
 
 The sprays are Wood, WoodL, Concrete, DevBlu and DevRed, each with a fullbright (FB) and a wallhack (WH) version, plus WallhackLarge, Golly, GooseGang and GooseGangLg. The menu marks fullbright and wallhack sprays with a badge.
 
-`/spray` (`sm_spray`) on Tempus servers sprays one of three decals, depending on the weapon you're holding. **Default** keeps that weapon's normal decal (a blue circle, the tools hint texture and the crouch rocket jump achievement icon). JumpHUD replaces those materials (`hud/obj_circle_blue`, `tools/toolshint` and `vgui/achievements/tf_soldier_crouch_rocket_jump`) with the sprays you pick. Click **Apply Changes** to load them; on servers without `sv_cheats` they apply the next time you start the game. The Melee Spray also changes that achievement's icon in the achievements list, and replacing `tools/toolshint` can cause errors when packing a map in Hammer, like the other tools textures.
+`/spray` (`sm_spray`) on Tempus servers sprays one of three decals, depending on the weapon you're holding. **Default** keeps that weapon's normal decal (a blue circle, the tools hint texture and the crouch rocket jump achievement icon). JumpHUD replaces those materials with the sprays you pick. Click **Apply Changes** to load them; on servers without `sv_cheats` they apply the next time you start the game. The Melee Spray also changes that achievement's icon in the achievements list, and replacing `tools/toolshint` causes errors when packing a map with Compile Pal, like the other tools textures (see the known issues in the [README](README.md) for a fix).
 
 ## Spray Binds
 
