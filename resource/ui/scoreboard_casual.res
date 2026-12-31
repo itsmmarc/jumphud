@@ -5,7 +5,7 @@
     "Scores"
     {
         "medal_width"                       "28"
-        "medal_column_width"                "28"
+        "medal_column_width"                "28"    // also sets the size of the medals
         "nemesis_width"                     "15"
         "killstreak_width"                  "18"
         "killstreak_image_width"            "15"
@@ -14,11 +14,13 @@
     // PLAYER LISTS
     "BluePlayerList"
     {
+        "XPos"                              "-2"    // further left, the screen edge cuts off the medals
         "Wide"                              "308"
         "Tall"                              "209"
     }
     "RedPlayerList"    // its headings are behind ScoreBand, at 244 their line shows at 720p
     {
+        "XPos"                              "-2"
         "YPos"                              "245"
         "Wide"                              "308"
         "Tall"                              "209"
