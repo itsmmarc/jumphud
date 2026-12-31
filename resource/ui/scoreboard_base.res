@@ -191,7 +191,7 @@
     {
         "ControlName"                       "CExLabel"
         "FieldName"                         "MapTimeLabel"
-        "XPos"                              "-10"
+        "XPos"                              "-20"    // leaves room for MapTime
         "YPos"                              "0"
         "ZPos"                              "3"
         "Wide"                              "100"
@@ -200,7 +200,7 @@
         "Enabled"                           "1"
         "Font"                              "ScoreboardVerySmall"
         "FGColor"                           "Button_Panel_Heading"
-        "LabelText"                         "Current map time:"
+        "LabelText"                         "Map uptime:"
         "TextAlignment"                     "east"
         "Pin_To_Sibling"                    "MapName"
         "Pin_Corner_To_Sibling"             "PIN_TOPRIGHT"
@@ -223,7 +223,7 @@
         "Enabled"                           "1"
         "Font"                              "ScoreboardVerySmall_Shadow"
         "FGColor"                           "Main_Shadow"
-        "LabelText"                         "Current map time:"
+        "LabelText"                         "Map uptime:"
         "TextAlignment"                     "east"
         "Pin_To_Sibling"                    "MapTimeLabel"
         "if_mvm"
@@ -231,14 +231,14 @@
             "Visible"                       "0"
         }
     }
-    "MapTime"    // the minutes start at its left edge, so two digits end where the text above does
+    "MapTime"    // HH:MM, drawn by materials/speedo/time/math.vmt; its digits end where the text above does
     {
         "ControlName"                       "EditablePanel"
         "FieldName"                         "MapTime"
-        "XPos"                              "32"
+        "XPos"                              "42"
         "YPos"                              "-1"
         "ZPos"                              "3"
-        "Wide"                              "30"
+        "Wide"                              "40"
         "Tall"                              "7"
         "Visible"                           "1"
         "Enabled"                           "1"
@@ -251,20 +251,36 @@
             "FieldName"                     "d_l"
             "XPos"                          "0"
             "YPos"                          "0"
-            "Wide"                          "f0"
+            "Wide"                          "30"
             "Tall"                          "f0"
             "Visible"                       "1"
             "Enabled"                       "1"
             "ProportionalToParent"          "1"
             "image"                         "../speedo/time/d_l"
         }
+        "Colon"
+        {
+            "ControlName"                   "CExLabel"
+            "FieldName"                     "Colon"
+            "XPos"                          "8"
+            "YPos"                          "0"
+            "Wide"                          "2"
+            "Tall"                          "6"     // under f0, to raise the dots to the digits' baseline
+            "Visible"                       "1"
+            "Enabled"                       "1"
+            "ProportionalToParent"          "1"
+            "Font"                          "ScoreboardVerySmall"
+            "FGColor"                       "White"
+            "LabelText"                     ":"
+            "TextAlignment"                 "center"
+        }
         "d_r"
         {
             "ControlName"                   "CTFImagePanel"
             "FieldName"                     "d_r"
-            "XPos"                          "0"
+            "XPos"                          "10"
             "YPos"                          "0"
-            "Wide"                          "f0"
+            "Wide"                          "30"
             "Tall"                          "f0"
             "Visible"                       "1"
             "Enabled"                       "1"
