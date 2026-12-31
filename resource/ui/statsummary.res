@@ -210,6 +210,36 @@
 			"TextAlignment"							"north"
 		}
 	}
+	// Behind the map's name and the loading window (loadingdialogvac.res), whose black it has to match. Made by tools/make_loading_fade.py
+	// Drawn twice, or an edge shows where the solid black starts
+	"LoadingFade"
+	{
+		"ControlName"								"ImagePanel"
+		"FieldName"									"LoadingFade"
+		"XPos"										"0"
+		"YPos"										"r104"
+		"ZPos"										"45"
+		"Wide"										"f0"
+		"Tall"										"104"
+		"Visible"									"1"
+		"Enabled"									"1"
+		"Image"										"logos/jh/loading/fade"
+		"ScaleImage"								"1"
+	}
+	"LoadingFade2"
+	{
+		"ControlName"								"ImagePanel"
+		"FieldName"									"LoadingFade2"
+		"XPos"										"0"
+		"YPos"										"r104"
+		"ZPos"										"45"
+		"Wide"										"f0"
+		"Tall"										"104"
+		"Visible"									"1"
+		"Enabled"									"1"
+		"Image"										"logos/jh/loading/fade"
+		"ScaleImage"								"1"
+	}
 	"OnYourWayLabel"
 	{
 		"ControlName"								"CExLabel"
@@ -230,35 +260,36 @@
 	{
 		"ControlName"								"CExLabel"
 		"FieldName"									"MapLabel"
-		"XPos"										"cs-0.5"
-		"YPos"										"60"
+		"XPos"										"8"
+		"YPos"										"r35"
 		"ZPos"										"50"
-		"Wide"										"f0"
-		"Tall"										"40"
+		"Wide"										"f16"
+		"Tall"										"28"
 		"Visible"									"1"
 		"Enabled"									"1"
 		"AllCaps"									"1"
 		"ProportionalToParent"						"1"
-		"Font"										"TeamMenuBold"
+		"Font"										"Preview_Main_28"	// the main font (ui/custom/fonts/)
 		"LabelText"									"%maplabel%"
-		"TextAlignment"								"center"
+		"TextAlignment"								"west"
+		"FGColor"									"Button_Icon"
 	}
 	"MapType"
 	{
 		"ControlName"								"CExLabel"
 		"FieldName"									"MapType"
-		"XPos"										"cs-0.5"
-		"YPos"										"25"
+		"XPos"										"8"
+		"YPos"										"r49"
 		"ZPos"										"50"
-		"Wide"										"f0"
-		"Tall"										"40"
+		"Wide"										"f16"
+		"Tall"										"16"
 		"Visible"									"1"
 		"Enabled"									"1"
 		"AllCaps"									"1"
 		"ProportionalToParent"						"1"
-		"Font"										"TeamMenuBold"
+		"Font"										"m0refont12"
 		"LabelText"									"%maptype%"
-		"TextAlignment"								"center"
+		"TextAlignment"								"west"
 		"FGColor"									"Gray"
 	}
 	"StatData"  // disabled
