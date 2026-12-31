@@ -101,4 +101,5 @@ event Timers_Ready
 {
     FireCommand      0.0                             "engine jhj_rt_ready"
     FireCommand      0.0                             "engine jhj_st_ready"
+    FireCommand      0.0                             "engine jh_hotbar_spawn"    // not a timer: cfg/jh/menu/hotbar.cfg
 }

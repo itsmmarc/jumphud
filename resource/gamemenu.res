@@ -197,28 +197,28 @@
     "MapText_Click"
     {
         "label"             "E"
-        "Command"           "engine jh_hudmessage_toggle; jh_reload_keepmenu"
+        "Command"           "engine jh_hudmessage_toggle; jh_hotbar_sync"
         "tooltip"           "Show Map Text Pop-Ups"
         "OnlyInGame"        "1"	// TEMP: test the hotbar at the main menu
     }
     "Health_Click"
     {
         "label"             "g"
-        "Command"           "engine jh_health_toggle; jh_reload_keepmenu"
+        "Command"           "engine jh_health_toggle; jh_hotbar_reload"
         "tooltip"           "Show Health Value"
         "OnlyInGame"        "1"	// TEMP: test the hotbar at the main menu
     }
     "Inputs_Click"
     {
         "label"             "0"
-        "Command"           "engine jh_skeys_toggle; jh_reload_keepmenu"
+        "Command"           "engine jh_skeys_toggle; jh_hotbar_reload"
         "tooltip"           "Show Input Display"
         "OnlyInGame"        "1"	// TEMP: test the hotbar at the main menu
     }
     "Ammo_Click"
     {
         "label"             "#"
-        "Command"           "engine jh_ammo_toggle; jh_reload_keepmenu"
+        "Command"           "engine jh_ammo_toggle; jh_hotbar_reload"
         "tooltip"           "Show Ammo"
         "OnlyInGame"        "1"	// TEMP: test the hotbar at the main menu
     }
@@ -261,28 +261,28 @@
     "Soldier_Click"
     {
         "label"             "N"
-        "Command"           "engine jh_speedo_s_toggle; jh_reload_keepmenu"
+        "Command"           "engine jh_speedo_s_toggle; jh_hotbar_reload"
         "tooltip"           "Show Soldier Speedos"
         "OnlyInGame"        "1"	// TEMP: test the hotbar at the main menu
     }
     "Demo_Click"
     {
         "label"             "R"
-        "Command"           "engine jh_speedo_d_toggle; jh_reload_keepmenu"
+        "Command"           "engine jh_speedo_d_toggle; jh_hotbar_reload"
         "tooltip"           "Show Demo Speedos"
         "OnlyInGame"        "1"	// TEMP: test the hotbar at the main menu
     }
     "Bars_Click"
     {
         "label"             "F"
-        "Command"           "engine jh_bspeedos_toggle; jh_reload_keepmenu"
+        "Command"           "engine jh_bspeedos_toggle; jh_hotbar_reload"
         "tooltip"           "Show Bar Speedos"
         "OnlyInGame"        "1"	// TEMP: test the hotbar at the main menu
     }
     "HudOff_Click"
     {
         "label"             "2"
-        "Command"           "engine jh_speedos_off; jh_reload_keepmenu"
+        "Command"           "engine jh_speedos_off; jh_hotbar_reload"
         "tooltip"           "Disable HUD Speedos"
         "OnlyInGame"        "1"	// TEMP: test the hotbar at the main menu
     }
@@ -331,14 +331,14 @@
     "SaveSlot_Click"
     {
         "label"             ""
-        "Command"           "engine jh_hotbar_savemenu; jh_reload_keepmenu"
+        "Command"           "engine jh_hotbar_savemenu; jh_hotbar_sync"
         "tooltip"           "Select Save Slot"
         "OnlyInGame"        "1"	// TEMP: test the hotbar at the main menu
     }
     "TeleSlot_Click"
     {
         "label"             ""
-        "Command"           "engine jh_hotbar_telemenu; jh_reload_keepmenu"
+        "Command"           "engine jh_hotbar_telemenu; jh_hotbar_sync"
         "tooltip"           "Select Teleport Slot"
         "OnlyInGame"        "1"	// TEMP: test the hotbar at the main menu
     }
@@ -353,77 +353,77 @@
     "LS0_Click"
     {
         "label"             "0"
-        "Command"           "engine jh_save_0; jh_reload_keepmenu"
+        "Command"           "engine jh_save_0; jh_hotbar_sync"
         "tooltip"           "Select Save 0"
         "OnlyInGame"        "1"
     }
     "LS1_Click"
     {
         "label"             "1"
-        "Command"           "engine jh_save_1; jh_reload_keepmenu"
+        "Command"           "engine jh_save_1; jh_hotbar_sync"
         "tooltip"           "Select Save 1"
         "OnlyInGame"        "1"
     }
     "LS2_Click"
     {
         "label"             "2"
-        "Command"           "engine jh_save_2; jh_reload_keepmenu"
+        "Command"           "engine jh_save_2; jh_hotbar_sync"
         "tooltip"           "Select Save 2"
         "OnlyInGame"        "1"
     }
     "LS3_Click"
     {
         "label"             "3"
-        "Command"           "engine jh_save_3; jh_reload_keepmenu"
+        "Command"           "engine jh_save_3; jh_hotbar_sync"
         "tooltip"           "Select Save 3"
         "OnlyInGame"        "1"
     }
     "LS4_Click"
     {
         "label"             "4"
-        "Command"           "engine jh_save_4; jh_reload_keepmenu"
+        "Command"           "engine jh_save_4; jh_hotbar_sync"
         "tooltip"           "Select Save 4"
         "OnlyInGame"        "1"
     }
     "LS5_Click"
     {
         "label"             "5"
-        "Command"           "engine jh_save_5; jh_reload_keepmenu"
+        "Command"           "engine jh_save_5; jh_hotbar_sync"
         "tooltip"           "Select Save 5"
         "OnlyInGame"        "1"
     }
     "LS6_Click"
     {
         "label"             "6"
-        "Command"           "engine jh_save_6; jh_reload_keepmenu"
+        "Command"           "engine jh_save_6; jh_hotbar_sync"
         "tooltip"           "Select Save 6"
         "OnlyInGame"        "1"
     }
     "LS7_Click"
     {
         "label"             "7"
-        "Command"           "engine jh_save_7; jh_reload_keepmenu"
+        "Command"           "engine jh_save_7; jh_hotbar_sync"
         "tooltip"           "Select Save 7"
         "OnlyInGame"        "1"
     }
     "LS8_Click"
     {
         "label"             "8"
-        "Command"           "engine jh_save_8; jh_reload_keepmenu"
+        "Command"           "engine jh_save_8; jh_hotbar_sync"
         "tooltip"           "Select Save 8"
         "OnlyInGame"        "1"
     }
     "LS9_Click"
     {
         "label"             "9"
-        "Command"           "engine jh_save_9; jh_reload_keepmenu"
+        "Command"           "engine jh_save_9; jh_hotbar_sync"
         "tooltip"           "Select Save 9"
         "OnlyInGame"        "1"
     }
     "LS10_Click"
     {
         "label"             "10"
-        "Command"           "engine jh_save_10; jh_reload_keepmenu"
+        "Command"           "engine jh_save_10; jh_hotbar_sync"
         "tooltip"           "Select Save 10"
         "OnlyInGame"        "1"
     }
@@ -437,77 +437,77 @@
     "LT0_Click"
     {
         "label"             "0"
-        "Command"           "engine jh_tele_0; jh_reload_keepmenu"
+        "Command"           "engine jh_tele_0; jh_hotbar_sync"
         "tooltip"           "Select Teleport 0"
         "OnlyInGame"        "1"
     }
     "LT1_Click"
     {
         "label"             "1"
-        "Command"           "engine jh_tele_1; jh_reload_keepmenu"
+        "Command"           "engine jh_tele_1; jh_hotbar_sync"
         "tooltip"           "Select Teleport 1"
         "OnlyInGame"        "1"
     }
     "LT2_Click"
     {
         "label"             "2"
-        "Command"           "engine jh_tele_2; jh_reload_keepmenu"
+        "Command"           "engine jh_tele_2; jh_hotbar_sync"
         "tooltip"           "Select Teleport 2"
         "OnlyInGame"        "1"
     }
     "LT3_Click"
     {
         "label"             "3"
-        "Command"           "engine jh_tele_3; jh_reload_keepmenu"
+        "Command"           "engine jh_tele_3; jh_hotbar_sync"
         "tooltip"           "Select Teleport 3"
         "OnlyInGame"        "1"
     }
     "LT4_Click"
     {
         "label"             "4"
-        "Command"           "engine jh_tele_4; jh_reload_keepmenu"
+        "Command"           "engine jh_tele_4; jh_hotbar_sync"
         "tooltip"           "Select Teleport 4"
         "OnlyInGame"        "1"
     }
     "LT5_Click"
     {
         "label"             "5"
-        "Command"           "engine jh_tele_5; jh_reload_keepmenu"
+        "Command"           "engine jh_tele_5; jh_hotbar_sync"
         "tooltip"           "Select Teleport 5"
         "OnlyInGame"        "1"
     }
     "LT6_Click"
     {
         "label"             "6"
-        "Command"           "engine jh_tele_6; jh_reload_keepmenu"
+        "Command"           "engine jh_tele_6; jh_hotbar_sync"
         "tooltip"           "Select Teleport 6"
         "OnlyInGame"        "1"
     }
     "LT7_Click"
     {
         "label"             "7"
-        "Command"           "engine jh_tele_7; jh_reload_keepmenu"
+        "Command"           "engine jh_tele_7; jh_hotbar_sync"
         "tooltip"           "Select Teleport 7"
         "OnlyInGame"        "1"
     }
     "LT8_Click"
     {
         "label"             "8"
-        "Command"           "engine jh_tele_8; jh_reload_keepmenu"
+        "Command"           "engine jh_tele_8; jh_hotbar_sync"
         "tooltip"           "Select Teleport 8"
         "OnlyInGame"        "1"
     }
     "LT9_Click"
     {
         "label"             "9"
-        "Command"           "engine jh_tele_9; jh_reload_keepmenu"
+        "Command"           "engine jh_tele_9; jh_hotbar_sync"
         "tooltip"           "Select Teleport 9"
         "OnlyInGame"        "1"
     }
     "LT10_Click"
     {
         "label"             "10"
-        "Command"           "engine jh_tele_10; jh_reload_keepmenu"
+        "Command"           "engine jh_tele_10; jh_hotbar_sync"
         "tooltip"           "Select Teleport 10"
         "OnlyInGame"        "1"
     }
