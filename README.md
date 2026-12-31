@@ -13,19 +13,19 @@ A Team Fortress 2 HUD packed with features designed for use on Tempus jump serve
 
 ## Installation
 
-### With the updater (recommended)
+### With the Updater (recommended)
 
-It installs JumpHUD, or updates it and keeps your configs and edits. It can also set up your keys for the input display, timers, mirror world and in-game menus. It asks before it downloads, merges or replaces anything, and always makes a backup first. If you have another HUD in `tf/custom`, it offers to move it to `tf/custom_backup`.
+It installs JumpHUD, or updates it and keeps your configs and edits. It can also set up your keys needed for many of JumpHUD's features, matching your existing config. It asks before it downloads, merges or replaces anything, and always makes a backup first.
 
-1. Download `jumphud-updater.zip` from the [latest release](https://github.com/itsmmarc/jumphud/releases/latest) and unzip it anywhere
+1. Download [`jumphud-updater.zip`](https://github.com/itsmmarc/jumphud/releases/latest/download/jumphud-updater.zip) from the [latest release](https://github.com/itsmmarc/jumphud/releases/latest) and unzip it anywhere
 
 2. **Windows:** double-click `update.bat`
 
       **Linux:** run `bash update.sh` in a terminal
 
-For later updates, run it from `tf/custom/jumphud/updater/`. To go back to your last backup, run `update.bat -Undo` or `bash update.sh --undo`.
+To go back to your last backup, run `update.bat -Undo` or `bash update.sh --undo`.
 
-### By hand
+### Manually
 
 1. Download the [latest release](https://github.com/itsmmarc/jumphud/releases/latest)
 
@@ -73,13 +73,15 @@ _If you run into any other problems, please leave a message in the [Discord](htt
 
 - Spraypaint binds with various colours and sizes, and custom textures for Tempus weapon sprays
 
-- Custom textures for triggers and other tool textures
+- Bindable custom ingame menus for sprays, visual settings, saveloc management, and more
 
-- Color customization options for rockets, stickybombs, damage indicator, & many other hud elements
+- Custom textures for triggers, luxels, and other tool textures
+
+- Color customization options for rockets, stickybombs, damage indicators, & many other hud elements
 
 - Many useful binds added to TF2's keyboard settings such as ctap, toggle thirdperson, and hold to restart run
 
-- A hotbar on the pause menu for toggling speedos, showing map triggers, managing save locations, and more
+- A hotbar on the pause menu for toggling speedos, visual settings, hud elements, managing save locations, and more
 
 ## Customization
 
@@ -89,13 +91,11 @@ Click **HUD Settings** in the menu for options for speedos, fonts, crosshairs, s
 
 Modify the Tempus speedo colour & position in HUD Settings > Speedos > Tempus Speedo
 
-Adjust the highlight ranges of HUD speedo's dynamic colors in `jumphud/materials/speedo/colors/ranges/`
-
 Check out the [config guide](https://github.com/itsmmarc/jumphud/wiki/config_guide) to see what else you can modify to take full advantage of JumpHUD
 
 ## Known Issues/Limitations:
 
-Custom tool textures (triggers, toolsblack, & toolswhite) do not work on maps that have packed textures. You can check if the current map packs these textures using `mat_texture_list 1`, finding the texture, and checking its path.  
+Custom tool textures (triggers, toolsblack, & toolswhite) don't work on maps that pack these textures. You can check if the current map packs these textures using `mat_texture_list 1`, finding the texture, and checking its file path.  
 After leaving a map using packed textures you must click the `Apply Changes` button in HUD Settings to reapply custom tool textures.
 
 Mirror world does not flip the game's audio, damage indicators, or damage numbers.
@@ -119,7 +119,7 @@ Click on the JumpHUD logo icon to switch the hud into casual mode, you can switc
 
 #### Why isn't the HUD's input display / pipe timer / mirror world working?
 
-For input display, pipe timer, and mirror world, you must rebind your keys with the binds found at the top of the settings menu. Check out the [config guide](https://github.com/itsmmarc/jumphud/wiki/config_guide) to see how to update your config to use these.
+For input display, pipe timer, and mirror world, you must rebind your keys with the binds found at the top of the settings menu. Use the [updater](https://github.com/itsmmarc/jumphud/releases/latest/download/jumphud-updater.zip) which sets this up for you, or check out the [config guide](https://github.com/itsmmarc/jumphud/wiki/config_guide) to see how to manually update your config to use these.
 
 ---
 
