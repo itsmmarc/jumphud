@@ -43,6 +43,12 @@ A folder in `tf/custom` with `scripts/hudlayout.res` counts as another HUD, and 
 
 The updater offers the add-on if it isn't in `tf/custom` yet, and downloads the `main` branch of `itsmmarc/jumphud-tempus-map-images`. If it's there, the updater compares it with `main` by Git's file hashes and downloads only the files that are new or changed, without asking. Pushing to `main` is all it takes to release new images. `tools/`, `sound.cache` and Git checkouts are skipped, and files removed from `main` stay on the player's side.
 
+## Configs from before v3.1.0
+
+The updater looks for the old config names (`#jumpconfig.cfg`) if a `#user` file is missing or has no commands in it, in the HUD or in `#jumphud_config`. That way it also finds them if the player unzipped the new version by hand. Binds that the updater added itself don't count as commands, and stay above the old config's lines.
+
+It looks in `tf/custom` first, then in `tf/jumphud_backups`. Updaters before version 3 missed the old configs if the player had unzipped the new version over an old one, so then only the backup has them. Only backups whose HUD folder has `cfg/#user` too are used: in the others, the old configs were moved properly, and a config that's empty now is one the player emptied. This only works if the `#user` files in a release have nothing but comments in them, so keep them that way.
+
 ## Keys
 
 The updater reads the player's keys from `tf/cfg/config.cfg` and adds the HUD's versions to `#user/jump.cfg` and `#user/casual.cfg`. Keys that a class config binds to TF2's commands are added to `#user/jump/<class>.cfg` and `#user/casual/<class>.cfg` too. A new bind that replaces a TF2 command goes in `Get-HudCommand` / `hud_command`.

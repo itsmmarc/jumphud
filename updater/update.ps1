@@ -26,7 +26,7 @@ param(
     [string]$StartedFrom,   # set by update.bat
     [switch]$HandedOff      # set by an older updater that started this one
 )
-$UpdaterVersion = 2         # add 1 with every change to the updater, here and in update.sh. Older updaters look for this line
+$UpdaterVersion = 3         # add 1 with every change to the updater, here and in update.sh. Older updaters look for this line
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"    # downloads are much slower with the progress bar
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -342,22 +342,36 @@ function Remove-HudLines($text, $file) {
     return ($lines -join "`n").Trim() + "`n"
 }
 function Has-Commands($text) { [bool]($text.Split("`n") | Where-Object { $_.Trim() -and $_.Trim() -notmatch '^//' }) }
+# The binds Add-Binds put in a config. They don't count as the player's own commands
+$AddedBinds = '(?m)^// Added by the JumpHUD updater\r?\n(?:bind "[^"\r\n]+" "(?:\+?jh_\w+|\+jump|lastinv)"(?:\r?\n|\z))*'
+function Has-OwnCommands($path) { (Test-Path -LiteralPath $path) -and (Has-Commands ((Read-Text $path) -replace $AddedBinds, '')) }
 # The settings that came with the Tempus speedo config before v3.1.0
 function Is-OldDefault($text, $file) {
     if ($file -ne "tempus_speedo.cfg") { return $false }
     return -not ($text.Split("`n") | Where-Object { $_.Trim() -and $_.Trim() -notmatch '^//|^sm_speedocustom 255 255 255;?\s*(//.*)?$|^sm_speedo_yoff 0\.55\s*(//.*)?$' })
 }
 
-# Finds the player's version of each config: file in #user = its text. Configs they never changed aren't in it
-function Find-PlayerConfigs($files, $old) {
+# HUD folders in the backups that have both #user and the old configs, newest first. That's a new version unzipped over
+# an old one. Updaters before version 3 missed the old configs then, so the backup is the only place that has them
+function Find-MissedConfigs {
+    Get-ChildItem -LiteralPath "$Tf/jumphud_backups" -Directory -ErrorAction SilentlyContinue | Sort-Object Name -Descending | ForEach-Object {
+        Get-ChildItem -LiteralPath "$($_.FullName)/custom" -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne "#jumphud_config" -and (Test-Path -LiteralPath "$($_.FullName)/cfg/#user") } | ForEach-Object FullName
+    }
+}
+# Finds the player's version of each config: file in #user = its text. Configs they never changed aren't in it.
+# A new version unzipped by hand comes with #user files that have no commands, so then the old configs still count
+function Find-PlayerConfigs($files, $old, $new) {
     $mine = [ordered]@{}
+    $custom = @(Get-CustomFolders | ForEach-Object { "$Tf/custom/$_" })
+    $missed = @(Find-MissedConfigs)
     foreach ($file in $files) {
-        if (Test-Path -LiteralPath "$Hud/cfg/#user/$file") {
-            $same = $old -and (Test-Path -LiteralPath "$old/cfg/#user/$file") -and (Same-File "$old/cfg/#user/$file" "$Hud/cfg/#user/$file")
-            if (-not $same) { $mine[$file] = Read-Text "$Hud/cfg/#user/$file" }
-            continue
+        $current = "$Hud/cfg/#user/$file"
+        if (Test-Path -LiteralPath $current) {
+            $same = @($old, $new) | Where-Object { $_ -and (Test-Path -LiteralPath "$_/cfg/#user/$file") -and (Same-File "$_/cfg/#user/$file" $current) }
+            if (-not $same) { $mine[$file] = Read-Text $current }
+            if (Has-Commands (Read-Text $current)) { continue }
         }
-        $path = foreach ($name in Old-Names $file) { foreach ($folder in Get-CustomFolders) { "$Tf/custom/$folder/cfg/$name" } }
+        $path = foreach ($folders in $custom, $missed) { foreach ($name in Old-Names $file) { foreach ($folder in $folders) { "$folder/cfg/$name" } } }
         $path = $path | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
         if (-not $path) { continue }
         $text = Remove-HudLines (Read-Text $path) $file
@@ -605,7 +619,8 @@ function Update-Hud {
     elseif ($version) { Write-Host "You have v$version. The latest version is $($latest.Tag)." }
     else { Write-Host "Couldn't find the version of the JumpHUD you have. The latest version is $($latest.Tag)." }
 
-    if (-not $HandedOff -and -not (Ask "Download $($latest.Tag)?")) { Stop-Here "Nothing was changed." }
+    $question = if ($version -and "v$version" -eq $latest.Tag) { "You already have the latest version. Check your configs and binds are set up properly, and reinstall it?" } else { "Download $($latest.Tag)?" }
+    if (-not $HandedOff -and -not (Ask $question)) { Stop-Here "Nothing was changed." }
     if (-not $Zip) { Download $latest.Url "$Work/new.zip"; Unzip "$Work/new.zip" "new" | Out-Null }
     $new = (Get-ChildItem -LiteralPath "$Work/new" -Recurse -Filter info.vdf | Select-Object -First 1).DirectoryName
     if (-not $HandedOff -and (Read-UpdaterVersion "$new/updater/update.ps1") -gt $UpdaterVersion) {
@@ -626,8 +641,17 @@ function Update-Hud {
     # what the player changed
     $files = List-Files "$new/cfg/#user"
     if (Test-Path -LiteralPath "$Hud/cfg/#user") { $files = @($files) + @(List-Files "$Hud/cfg/#user") | Select-Object -Unique }
-    $files = @($files | Where-Object { -not (Test-Path -LiteralPath "$Tf/custom/#jumphud_config/cfg/#user/$_") })     # already moved
-    $mine = Find-PlayerConfigs $files $old
+    $moved = "$Tf/custom/#jumphud_config/cfg/#user"
+    $files = @($files | Where-Object { -not (Has-OwnCommands "$moved/$_") })     # the others have the player's commands already
+    $mine = Find-PlayerConfigs $files $old $new
+    # a config that was moved before but has none of the player's commands is only replaced if there's one that does
+    foreach ($file in $files) {
+        if (-not (Test-Path -LiteralPath "$moved/$file")) { continue }
+        if ($mine.Contains($file) -and (Has-Commands $mine[$file])) {
+            $binds = [regex]::Matches((Read-Text "$moved/$file"), $AddedBinds) | ForEach-Object { $_.Value.TrimEnd() + "`r`n`r`n" }
+            $mine[$file] = ($binds -join "") + $mine[$file]      # the player's own binds go last, so they win
+        } else { $mine.Remove($file); $files = @($files | Where-Object { $_ -ne $file }) }
+    }
     $edited = @(); $added = @()
     if ($installed) {
         Title "What you changed"

@@ -26,7 +26,7 @@
 #   --zip FILE      install this JumpHUD zip instead of downloading the latest
 #   --old-zip FILE  the zip of the version you have, instead of downloading it
 
-updater_version=2   # add 1 with every change to the updater, here and in update.ps1. Older updaters look for this line
+updater_version=3   # add 1 with every change to the updater, here and in update.ps1. Older updaters look for this line
 export LC_ALL=C     # treats every character in your files as it is, and sorts the same everywhere
 repo="https://api.github.com/repos/itsmmarc/jumphud/releases"
 map_images="itsmmarc/jumphud-tempus-map-images"        # the add-on with loading screen images
@@ -312,26 +312,55 @@ remove_hud_lines() {
     tr -d '\r' < "$1" | sed -E '/^\/\/=+$/{N;/\n\/\/\s*CLASS SPECIFIC/{N;d};P;D}' | grep -vE "$hud_lines" | sed '/./,$!d' | sed 's/$/\r/'
 }
 has_commands() { tr -d '\r' < "$1" | grep -qvE '^\s*(//|$)'; }
+# Splits a config into the binds the updater added before (added) and the rest (own). They don't count as the player's own commands
+split_binds() {
+    tr -d '\r' < "$2" | awk -v want="$1" '
+        /^\/\/ Added by the JumpHUD updater$/ { block = 1; if (want == "added") print; next }
+        block && /^bind "[^"]+" "([+]?jh_[a-z0-9_]+|[+]jump|lastinv)"$/ { if (want == "added") print; next }
+        { block = 0; if (want == "own") print }' | sed 's/$/\r/'
+}
+has_own_commands() { [ -f "$1" ] && has_commands <(split_binds own "$1"); }
 # The settings that came with the Tempus speedo config before v3.1.0
 is_old_default() { [ "$2" = tempus_speedo.cfg ] && ! tr -d '\r' < "$1" | grep -qvE '^\s*(//.*)?$|^sm_speedocustom 255 255 255;?\s*(//.*)?$|^sm_speedo_yoff 0\.55\s*(//.*)?$'; }
 
-# Copies the player's version of each config to $work/mine. Configs they never changed aren't in it
+# HUD folders in the backups that have both #user and the old configs, newest first. That's a new version unzipped over
+# an old one. Updaters before version 3 missed the old configs then, so the backup is the only place that has them
+find_missed_configs() {
+    local folder
+    for folder in "$tf/jumphud_backups"/*/custom/*/cfg/"#user"; do
+        folder="${folder%/cfg/#user}"
+        if [ -d "$folder" ] && [ "${folder##*/}" != "#jumphud_config" ]; then echo "$folder"; fi
+    done | sort -r
+}
+# Copies the player's version of each config to $work/mine. Configs they never changed aren't in it.
+# A new version unzipped by hand comes with #user files that have no commands, so then the old configs still count
 find_player_configs() {
-    local file folder path name found
+    local file folder path name found current release same custom missed
     mkdir -p "$work/mine"
+    mapfile -t custom < <(custom_folders | while read -r folder; do echo "$tf/custom/$folder"; done)
+    mapfile -t missed < <(find_missed_configs)
     for file in "${files[@]}"; do
-        if [ -f "$hud/cfg/#user/$file" ]; then
-            if [ -z "$old" ] || [ ! -f "$old/cfg/#user/$file" ] || ! same_file "$old/cfg/#user/$file" "$hud/cfg/#user/$file"; then
-                must copy_to "$hud/cfg/#user/$file" "$work/mine/$file"
-            fi
-            continue
+        current="$hud/cfg/#user/$file"
+        if [ -f "$current" ]; then
+            same=""
+            for release in "$old" "$new"; do
+                if [ -n "$release" ] && [ -f "$release/cfg/#user/$file" ] && same_file "$release/cfg/#user/$file" "$current"; then same=yes; fi
+            done
+            [ -n "$same" ] || must copy_to "$current" "$work/mine/$file"
+            if has_commands "$current"; then continue; fi
         fi
         found=""
         for name in $(old_names "$file"); do
-            while read -r folder; do
-                path="$tf/custom/$folder/cfg/$name"
+            for folder in "${custom[@]}"; do
+                path="$folder/cfg/$name"
                 if [ -z "$found" ] && [ -f "$path" ]; then found="$path"; fi
-            done < <(custom_folders)
+            done
+        done
+        for name in $(old_names "$file"); do
+            for folder in "${missed[@]}"; do
+                path="$folder/cfg/$name"
+                if [ -z "$found" ] && [ -f "$path" ]; then found="$path"; fi
+            done
         done
         [ -n "$found" ] || continue
         remove_hud_lines "$found" "$file" > "$work/config"
@@ -617,7 +646,9 @@ update_hud() {
         else echo "Couldn't find the version of the JumpHUD you have. The latest version is $latest_tag."; fi
     else echo "JumpHUD isn't installed. The latest version is $latest_tag."; fi
 
-    [ -n "$handed_off" ] || ask "Download $latest_tag?" || stop "Nothing was changed."
+    local question="Download $latest_tag?"
+    if [ -n "$version" ] && [ "v$version" = "$latest_tag" ]; then question="You already have the latest version. Check your configs and binds are set up properly, and reinstall it?"; fi
+    [ -n "$handed_off" ] || ask "$question" || stop "Nothing was changed."
     if [ -z "$zip" ]; then { download "$latest_url" "$work/new.zip" && unzip_to "$work/new.zip" new; } || stop "The download didn't work. Nothing was changed."; fi
     new="$(hud_in "$work/new")"
     if [ -z "$handed_off" ] && [ "$(read_updater_version "$new/updater/update.sh")" -gt "$updater_version" ]; then
@@ -637,11 +668,26 @@ update_hud() {
 
     # what the player changed
     files=()
-    while read -r file; do      # a file that's already in #jumphud_config was moved before
-        [ -f "$tf/custom/#jumphud_config/cfg/#user/$file" ] || files+=("$file")
+    local moved="$tf/custom/#jumphud_config/cfg/#user" found=()
+    while read -r file; do      # the others have the player's commands already
+        has_own_commands "$moved/$file" || files+=("$file")
     done < <({ list_files "$new/cfg/#user"; list_files "$hud/cfg/#user"; } | sort -u)
     find_player_configs
-    mapfile -t mine < <(list_files "$work/mine")
+    # a config that was moved before but has none of the player's commands is only replaced if there's one that does
+    found=("${files[@]}"); files=(); mine=()
+    for file in "${found[@]}"; do
+        path="$work/mine/$file"
+        if [ -f "$moved/$file" ]; then
+            if [ ! -f "$path" ] || ! has_commands "$path"; then continue; fi
+            split_binds added "$moved/$file" > "$work/config"
+            if [ -s "$work/config" ]; then      # the player's own binds go last, so they win
+                { printf '\r\n'; cat "$path"; } >> "$work/config"
+                must cp "$work/config" "$path"
+            fi
+        fi
+        files+=("$file")
+        [ ! -f "$path" ] || mine+=("$file")
+    done
     if [ -d "$hud" ]; then
         title "What you changed"
         if [ -n "$old" ]; then
