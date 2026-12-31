@@ -308,6 +308,15 @@
                 "antialias"         "1"
             }
         }
+        "m0refont11_Shadow"    // copy of m0refont11 for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "Roboto Black"
+                "tall"              "11"
+                "antialias"         "1"
+            }
+        }
         "m0refont11Shadow"
         {
             "1"
@@ -523,6 +532,24 @@
                 "antialias"         "1"
             }
         }
+        "m0refont40"
+        {
+            "1"
+            {
+                "name"              "Roboto Black"
+                "tall"              "40"
+                "antialias"         "1"
+            }
+        }
+        "m0refont40_Shadow"    // copy of m0refont40 for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "Roboto Black"
+                "tall"              "40"
+                "antialias"         "1"
+            }
+        }
         "m0refont48"
         {
             "1"
@@ -538,6 +565,15 @@
             {
                 "name"              "Roboto Black"
                 "tall"              "58"
+                "antialias"         "1"
+            }
+        }
+        "m0refont60"
+        {
+            "1"
+            {
+                "name"              "Roboto Black"
+                "tall"              "60"
                 "antialias"         "1"
             }
         }

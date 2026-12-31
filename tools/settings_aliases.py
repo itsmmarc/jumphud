@@ -141,7 +141,6 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "tempusSpeedoOpacity": {c: f"jh_tspeedobg_alpha_{k}" for k, c in OPACITIES.items()},
         "chatPosition": choices(["Top", "Bottom"], ["jh_chat_position_top", "jh_chat_position_bot"]),
         "teamStyle": choices(["Large", "Small"], ["jh_teamstatus_large", "jh_teamstatus_small"]),
-        "scoreboardStyle": choices(["Simple", "Detailed"], ["jh_scoreboard_detailed_off", "jh_scoreboard_detailed_on"]),
         "scoreboardMouse": cvar("tf_scoreboard_mouse_mode"),
         "scoreboardPing": cvar("tf_scoreboard_ping_as_text"),
         # TF2's own cvars, but for the font's size and edge and the healing color (cfg/jh/settings/damagenumbers.cfg)
@@ -266,7 +265,7 @@ NEW_ALIASES = {
 # object-contain ones are fitted inside the tile on the menu's surface colour, like the mockup's.
 CONTAIN = {"viewmodels", "tfXhairStyle"}
 ALIGN_RIGHT = {"viewmodels"}     # the launcher runs off the image's right edge, so it has to touch the tile's
-ALIGN_LEFT = {("scoreboardStyle", "Detailed")}
+ALIGN_LEFT = set()   # of (setting, option)
 
 # Section Reset buttons (hasPreset): the HUD's presets, run before the section's settings go back to their defaults
 SECTION_PRESETS = {"soldier": "jh_speedos_s_preset_jumphud", "demoman": "jh_speedos_d_preset_jumphud",

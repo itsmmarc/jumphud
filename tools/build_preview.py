@@ -22,7 +22,7 @@ from pathlib import Path
 import build_tempus_speedo as TS
 import menu_controls
 from menu_kit import C_MENU, C_TEXT, COLORS, HUD, IMG, Panel, box, image, label, text_width
-from vtf import texture
+from vtf import flipped as flipped_vmt, texture
 
 SW, SH = 640, 480                # the HUD screen the scene stands for (HudScene.svelte)
 PW, PH = 280, 210                # the preview, 4:3
@@ -1216,7 +1216,7 @@ def write_textures(repo):
     prev = assets / "previews"
     bg = assets / "backgrounds/inimica.png"   # backgrounds.ts: previewBackground
     _photo("background", bg, (2048, 2048), 4 / 3, comment="the scene's background, inimica (backgrounds.ts)")
-    _photo("background_flipped", bg, (1024, 1024), 4 / 3, flip=True, comment="the background under Mirror World")
+    flipped_vmt("background_flipped", "background", "made by tools/build_preview.py", FOLDER)   # under Mirror World
     for f in prev.glob("shader-*.webp"):
         opt = f.stem[len("shader-"):]
         if opt == "mirror-world":

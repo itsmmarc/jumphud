@@ -462,7 +462,7 @@
         "SectionedListPanel.SelectedTextColor"                  "Black"
         "SectionedListPanel.SelectedBGColor"                    "Gray"
         "SectionedListPanel.OutOfFocusSelectedTextColor"        "Black"
-        "SectionedListPanel.OutOfFocusSelectedBGColor"          "255 255 255 32"
+        "SectionedListPanel.OutOfFocusSelectedBGColor"          "255 255 255 6"
         "Slider.NobColor"                                       "Button_Icon"
         "Slider.TextColor"                                      "Button_Panel_Heading"
         "Slider.TrackColor"                                     "Toggle_Button_Edge"

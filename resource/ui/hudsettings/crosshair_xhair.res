@@ -1,4 +1,4 @@
-// HUD SETTINGS MENU: List_crosshair_xhair, from mainmenu_settings.res (jumphud-svelte 2d76e85 (with uncommitted changes)), made by
+// HUD SETTINGS MENU: List_crosshair_xhair, from mainmenu_settings.res (jumphud-svelte 4860f2a), made by
 // tools/build_settings_menu.py. #base'd by a logged file (jh_m_view) while it shows.
 "crosshair_xhair.res"
 {

@@ -167,7 +167,6 @@ The sticky arm timer uses the arm time of the stock Stickybomb Launcher and the 
 
 | Option                         | Choices               | Default |
 | ------------------------------ | --------------------- | ------- |
-| Scoreboard > Style             | Simple, Detailed      | Simple  |
 | Scoreboard > Allow Mouse Input | On, off (TF2 setting) |         |
 | Scoreboard > Show Ping As Text | On, off (TF2 setting) |         |
 

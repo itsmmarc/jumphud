@@ -1,5 +1,5 @@
 {
-  "source": "jumphud-svelte 2d76e85 (with uncommitted changes)",
+  "source": "jumphud-svelte 4860f2a",
   "repo": "D:/Files/_DEV/jumphud-svelte",
   "pages": [
     {
@@ -608,17 +608,6 @@
               "title": "Scoreboard",
               "settings": [
                 {
-                  "type": "choice",
-                  "control": "tiles",
-                  "id": "scoreboardStyle",
-                  "label": "Style",
-                  "options": [
-                    "Simple",
-                    "Detailed"
-                  ],
-                  "default": "Simple"
-                },
-                {
                   "type": "toggle",
                   "id": "scoreboardMouse",
                   "label": "Allow Mouse Input",
@@ -628,7 +617,7 @@
                   "type": "toggle",
                   "id": "scoreboardPing",
                   "label": "Show Ping As Text",
-                  "default": false
+                  "default": true
                 }
               ]
             },

@@ -1,10 +1,11 @@
-// HUD Settings preview: the background under Mirror World (made by tools/build_preview.py). DXT1, stretched; the panel scales it back.
+// made by tools/build_preview.py
 "UnlitGeneric"
 {
-	"$basetexture" "vgui/logos/jh/settings/preview/background_flipped"
+	"$basetexture" "vgui/logos/jh/settings/preview/background"
 	"$vertexcolor" 1
 	"$vertexalpha" 1
 	"$no_fullbright" 1
 	"$ignorez" 1
 	"$translucent" 1
+	"$basetexturetransform" "center .5 .5 scale -1 1 rotate 0 translate 0 0"
 }

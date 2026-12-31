@@ -45,7 +45,7 @@ from menu_kit import (B_EDGE, B_SWATCH_SMALL, B_LINE_LEFT, B_LIT_RAISED, B_POPOV
                       LABEL_X, RIGHT, ROW, SWATCH_W, TAG_PAD, LogFile, Panel, aliases, bordered, box, child, click, fill, grid_lines,
                       hover_image, image, key, key_shadow, label, raised_edge, settings_block, text_width, write_cfg, write_split,
                       write_hover_textures, write_res, write_state)
-from vtf import lerp, texture
+from vtf import flipped, lerp, texture
 from make_menu_textures import SINK, SINK_LEFT
 
 DATA = json.loads((HUD / "tools/mockup_settings.json").read_text(encoding="utf-8"))
@@ -917,6 +917,9 @@ def write_previews():
     from PIL import Image
     tw, th = 68, 52
     for sid, option, name in _previews:
+        if option == "Mirror World":
+            flipped("shader_mirror_world", "shader_none", "made by tools/build_settings_menu.py", "logos/jh/settings/previews")
+            continue
         src = Image.open(PREVIEWS / f"{name}.webp").convert("RGBA")
         if sid in SA.CONTAIN:
             canvas = Image.new("RGBA", (tw * 8, th * 8), (42, 43, 36, 255))   # bg-dev-surface

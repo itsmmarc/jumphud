@@ -374,6 +374,15 @@
                 "antialias"         "1"
             }
         }
+        "m0refont11_Shadow"    // copy of m0refont11 for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "Coolvetica Italic"
+                "tall"              "11"
+                "antialias"         "1"
+            }
+        }
         "m0refont11Shadow"
         {
             "1"
@@ -589,6 +598,24 @@
                 "antialias"         "1"
             }
         }
+        "m0refont40"
+        {
+            "1"
+            {
+                "name"              "Coolvetica Italic"
+                "tall"              "40"
+                "antialias"         "1"
+            }
+        }
+        "m0refont40_Shadow"    // copy of m0refont40 for shadow labels, made by tools/shadow_fonts.py
+        {
+            "1"
+            {
+                "name"              "Coolvetica Italic"
+                "tall"              "40"
+                "antialias"         "1"
+            }
+        }
         "m0refont48"
         {
             "1"
@@ -604,6 +631,15 @@
             {
                 "name"              "Coolvetica Italic"
                 "tall"              "58"
+                "antialias"         "1"
+            }
+        }
+        "m0refont60"
+        {
+            "1"
+            {
+                "name"              "Coolvetica Italic"
+                "tall"              "60"
                 "antialias"         "1"
             }
         }
@@ -2465,6 +2501,17 @@
             }
         }
         "ScoreboardVerySmall"	// spectators
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Medium"
+                "Tall"              "10"
+                "weight"            "400"
+                "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "ScoreboardVerySmall_Shadow"    // copy of ScoreboardVerySmall for shadow labels, made by tools/shadow_fonts.py
         {
             "1"
             {
