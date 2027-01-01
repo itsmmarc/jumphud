@@ -514,6 +514,16 @@
                 "antialias"         "1"
             }
         }
+        "m0refont20_Shadow"
+        {
+            "1"
+            {
+                "name"              "Roboto Condensed Bold" [$WINDOWS]
+                "name"              "Roboto Condensed" [$LINUX]
+                "tall"              "20"
+                "antialias"         "1"
+            }
+        }
         "m0refont24"
         {
             "1"

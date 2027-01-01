@@ -41,6 +41,7 @@ Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte
 | tempusBackground | toggle | `jh_tempusbg_{enable\|disable}` | `jh_tempusbg_scheme.txt`, `jh_tempusbg_panel.txt` | Restart |
 | chatPosition | Top, Bottom | `jh_chat_position_{top\|bot}` | `jh_chat_position.txt` | |
 | teamStyle | Large, Small | `jh_teamstatus_{large\|small}` | `jh_teamstatus.txt` | |
+| scoreboardLayout | Stacked, Left to Right | `jh_scoreboard_split_{off\|on}` | `jh_scoreboard_split.txt`, `jh_scoreboard_split_c.txt` | Empty files mean Stacked. The second is for Casual, loaded by `scoreboard_casual.res`. Not for MvM |
 | scoreboardMouse | toggle | Cvar `tf_scoreboard_mouse_mode` | | |
 | scoreboardPing | toggle | Cvar `tf_scoreboard_ping_as_text` | | |
 | damageNumbers / healingNumbers / damageBatching | toggles | Cvars `hud_combattext`, `hud_combattext_healing`, `hud_combattext_batching` | | |

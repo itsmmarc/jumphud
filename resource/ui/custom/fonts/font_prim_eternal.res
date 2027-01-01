@@ -514,6 +514,16 @@
                 "antialias"         "1"
             }
         }
+        "m0refont20_Shadow"
+        {
+            "1"
+            {
+            "name"          "Eternal UI 2 Regular" [$WINDOWS]
+            "name"          "Eternal UI 2" [$LINUX]
+                "tall"              "20"
+                "antialias"         "1"
+            }
+        }
         "m0refont24"
         {
             "1"

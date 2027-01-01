@@ -222,6 +222,8 @@
         "HudBlack"                                      "65 65 65 255"
         "ProgressBarBlue"                               "90 122 143 255"
         "CreditsGreen"                                  "49 150 66 255"
+        "CreditsGood"                                   "96 205 112 255"    // the MvM scoreboard's credits
+        "CreditsBad"                                    "255 84 84 255"
         "Gray"                                          "174 178 178 255"
         "Blank"                                         "0 0 0 0"
         "ForTesting"                                    "255 0 0 32"

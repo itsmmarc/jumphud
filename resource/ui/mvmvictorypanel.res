@@ -7,7 +7,7 @@
 		"XPos"										"cs-0.5"
 		"YPos"										"cs-0.5"
 		"Wide"										"310"
-		"Tall"										"70"
+		"Tall"										"76"
 		"Visible"									"1"
 		"painbackground"							"1"
 		"painbackgroundtype"						"0"
@@ -34,6 +34,7 @@
 			"FieldName"								"HeaderContainer"
 			"XPos"									"0"
 			"YPos"									"0"
+			"ZPos"									"5"
 			"Wide"									"f0"
 			"Tall"									"20"
 			"Visible"								"1"
@@ -74,44 +75,25 @@
 				"FGColor"							"Main_Shadow_Transparent"
 			}
 		}
-		"CreditLabel"
-		{
-			"ControlName"							"CExLabel"
-			"FieldName"								"CreditLabel"
-			"XPos"									"0"
-			"YPos"									"20"
-			"Wide"									"f40"
-			"Tall"									"12"
-			"AllCaps"								"1"
-			"ProportionalToParent"					"1"
-			"Font"									"m0refont12"
-			"LabelText"								"#TF_PVE_Currency"
-			"TextAlignment"							"center"
-			"FGColor"								"White"
-
-			"painbackground"						"1"
-			"painbackgroundtype"					"0"
-			"BGColor_Override"						"TransparentMediumBlack"
-		}
-		"CreditContainer"
+		"CreditContainer" // its header is behind HeaderContainer, and its width cuts off the grade (mvmcreditsubpanel.res)
 		{
 			"ControlName"							"CCreditDisplayPanel"
 			"FieldName"								"CreditContainer"
-			"XPos"									"3"
-			"YPos"									"22"
-			"Wide"									"f45"
-			"Tall"									"44"
+			"XPos"									"10"
+			"YPos"									"0"
+			"Wide"									"91"
+			"Tall"									"109"
 			"Visible"								"1"
 			"ProportionalToParent"					"1"
 		}
-		"TotalGameCreditSpendPanel"
+		"TotalGameCreditSpendPanel" // its rows start at 76 (mvmcreditspendpanel.res)
 		{
 			"ControlName"							"CCreditSpendPanel"
 			"FieldName"								"TotalGameCreditSpendPanel"
-			"XPos"									"3"
-			"YPos"									"22"
-			"Wide"									"f45"
-			"Tall"									"44"
+			"XPos"									"140"
+			"YPos"									"-53"
+			"Wide"									"91"
+			"Tall"									"109"
 			"Visible"								"1"
 			"ProportionalToParent"					"1"
 		}

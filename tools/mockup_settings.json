@@ -151,6 +151,35 @@
           "title": "General",
           "groups": [
             {
+              "id": "scoreboard",
+              "title": "Scoreboard",
+              "settings": [
+                {
+                  "type": "choice",
+                  "control": "tiles",
+                  "id": "scoreboardLayout",
+                  "label": "Layout",
+                  "options": [
+                    "Stacked",
+                    "Left to Right"
+                  ],
+                  "default": "Stacked"
+                },
+                {
+                  "type": "toggle",
+                  "id": "scoreboardMouse",
+                  "label": "Allow Mouse Input",
+                  "default": false
+                },
+                {
+                  "type": "toggle",
+                  "id": "scoreboardPing",
+                  "label": "Show Ping As Text",
+                  "default": true
+                }
+              ]
+            },
+            {
               "id": "chat",
               "title": "Chat",
               "settings": [
@@ -602,24 +631,6 @@
             "Casual only"
           ],
           "groups": [
-            {
-              "id": "scoreboard",
-              "title": "Scoreboard",
-              "settings": [
-                {
-                  "type": "toggle",
-                  "id": "scoreboardMouse",
-                  "label": "Allow Mouse Input",
-                  "default": false
-                },
-                {
-                  "type": "toggle",
-                  "id": "scoreboardPing",
-                  "label": "Show Ping As Text",
-                  "default": true
-                }
-              ]
-            },
             {
               "id": "damageNumbers",
               "title": "Damage Numbers",

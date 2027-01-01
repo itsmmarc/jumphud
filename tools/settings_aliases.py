@@ -141,6 +141,7 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "tempusSpeedoOpacity": {c: f"jh_tspeedobg_alpha_{k}" for k, c in OPACITIES.items()},
         "chatPosition": choices(["Top", "Bottom"], ["jh_chat_position_top", "jh_chat_position_bot"]),
         "teamStyle": choices(["Large", "Small"], ["jh_teamstatus_large", "jh_teamstatus_small"]),
+        "scoreboardLayout": choices(["Stacked", "Left to Right"], ["jh_scoreboard_split_off", "jh_scoreboard_split_on"]),
         "scoreboardMouse": cvar("tf_scoreboard_mouse_mode"),
         "scoreboardPing": cvar("tf_scoreboard_ping_as_text"),
         # TF2's own cvars, but for the font's size and edge and the healing color (cfg/jh/settings/damagenumbers.cfg)
@@ -262,6 +263,7 @@ NEW_ALIASES = {
 
 
 # Tiles' images: the mockup's previews (src/lib/assets/previews/<id>-<option>.webp), made into textures by the builder
+UNCOMPRESSED = {"scoreboardLayout"}   # DXT1 would smudge its text and edges
 CONTAIN = {"viewmodels", "tfXhairStyle"}
 ALIGN_RIGHT = {"viewmodels"}     # the launcher runs off the image's right edge, so it has to touch the tile's
 ALIGN_LEFT = set()   # of (setting, option)

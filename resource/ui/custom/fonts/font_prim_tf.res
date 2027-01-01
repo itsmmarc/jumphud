@@ -468,6 +468,15 @@
                 "antialias"         "1"
             }
         }
+        "m0refont20_Shadow"
+        {
+            "1"
+            {
+                "name"              "TF2 Build"
+                "tall"              "20"
+                "antialias"         "1"
+            }
+        }
         "m0refont24"
         {
             "1"

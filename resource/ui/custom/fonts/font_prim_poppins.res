@@ -507,6 +507,16 @@
                 "antialias"         "1"
             }
         }
+        "m0refont20_Shadow"
+        {
+            "1"
+            {
+                "name"              "Poppins Black Italic" [$WINDOWS]
+                "name"              "Poppins" [$LINUX]
+                "tall"              "27"
+                "antialias"         "1"
+            }
+        }
         "m0refont24"
         {
             "1"

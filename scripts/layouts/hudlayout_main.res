@@ -281,8 +281,8 @@
     {
         "ControlName"                   "CCurrencyStatusPanel"
         "fieldName"                     "CurrencyStatusPanel"
-        "xpos"                          "5"
-        "ypos"                          "5"
+        "xpos"                          "c83"
+        "ypos"                          "357"
         "wide"                          "100"
         "tall"                          "18"
         "visible"                       "0"

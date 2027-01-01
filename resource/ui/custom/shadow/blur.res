@@ -18,6 +18,13 @@
                 "blur"              "2"
             }
         }
+        "Grade40_Shadow"
+        {
+            "1"
+            {
+                "blur"              "2"
+            }
+        }
         "HudFontMediumBigBold_Shadow"
         {
             "1"
@@ -89,6 +96,13 @@
             }
         }
         "m0refont18_Shadow"
+        {
+            "1"
+            {
+                "blur"              "2"
+            }
+        }
+        "m0refont20_Shadow"
         {
             "1"
             {

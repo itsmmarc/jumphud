@@ -1,0 +1,10 @@
+// made by tools/make_scoreboard_textures.py
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/scoreboard/band_split"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

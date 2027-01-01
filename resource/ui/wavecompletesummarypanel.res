@@ -211,19 +211,38 @@
 			"paintBackgroundtype"					"0"
 			"BGColor_Override"						"TransparentLightBlack"
 		}
-		"RatingText"
+		// TF2 only sets the letter, so it's two labels in fonts that each draw some of them (tools/make_grade_fonts.py)
+		"RatingText" // B to F: the font's A and + are blank
 		{
 			"ControlName"							"CExLabel"
 			"FieldName"								"RatingText"
 			"XPos"									"0"
 			"YPos"									"15"
+			"ZPos"									"3"
 			"Wide"									"40"
 			"Tall"									"20"
-			"AllCaps"								"1"
-			"Font"									"m0refont18"
+			"Visible"								"1"
+			"Enabled"								"1"
+			"Font"									"Grade18_Bad"
 			"LabelText"								"%ratingscore%"
 			"TextAlignment"							"center"
-			"FGColor"								"White"
+			"FGColor"								"Red"
+		}
+		"RatingTextGood" // A and A+: the font's other letters are blank
+		{
+			"ControlName"							"CExLabel"
+			"FieldName"								"RatingTextGood"
+			"XPos"									"0"
+			"YPos"									"15"
+			"ZPos"									"4"
+			"Wide"									"40"
+			"Tall"									"20"
+			"Visible"								"1"
+			"Enabled"								"1"
+			"Font"									"Grade18_Good"
+			"LabelText"								"%ratingscore%"
+			"TextAlignment"							"center"
+			"FGColor"								"CreditsGreen"
 		}
 	}
 	"RespecBackground"

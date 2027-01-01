@@ -534,6 +534,15 @@
                 "antialias"         "1"
             }
         }
+        "m0refont20_Shadow"
+        {
+            "1"
+            {
+                "name"              "Coolvetica Italic"
+                "tall"              "20"
+                "antialias"         "1"
+            }
+        }
         "m0refont24"
         {
             "1"
@@ -2497,6 +2506,64 @@
                 "Tall"              "6"
                 "weight"            "400"
                 "additive"          "0"
+                "antialias"         "1"
+            }
+        }
+        "Grade40"    // MvM grades, which aren't in the Main Font. This one is only for its shadow
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
+                "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]
+                "tall"              "40"
+                "antialias"         "1"
+            }
+        }
+        "Grade40_Shadow"
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
+                "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]
+                "tall"              "40"
+                "antialias"         "1"
+            }
+        }
+        "Grade40_Good"
+        {
+            "1"
+            {
+                "name"              "JH Grade Good"
+                "tall"              "40"
+                "antialias"         "1"
+            }
+        }
+        "Grade40_Bad"
+        {
+            "1"
+            {
+                "name"              "JH Grade Bad"
+                "tall"              "40"
+                "antialias"         "1"
+            }
+        }
+        "Grade18_Good"
+        {
+            "1"
+            {
+                "name"              "JH Grade Good"
+                "tall"              "18"
+                "antialias"         "1"
+            }
+        }
+        "Grade18_Bad"
+        {
+            "1"
+            {
+                "name"              "JH Grade Bad"
+                "tall"              "18"
                 "antialias"         "1"
             }
         }

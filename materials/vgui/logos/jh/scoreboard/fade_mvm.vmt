@@ -1,0 +1,11 @@
+// made by tools/make_scoreboard_textures.py
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/scoreboard/fade_mvm"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$alpha" 0.58
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

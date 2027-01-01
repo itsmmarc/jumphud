@@ -876,7 +876,7 @@ def preview_image(sid, option):
 
 
 def write_previews():
-    """Each tile's image: the mockup's preview, cropped or fitted to 68 x 52, then stretched to a 128 x 128 texture."""
+    """Each tile's image: the mockup's preview, cropped or fitted to 68 x 52, then stretched to a 256 x 256 texture."""
     from PIL import Image
     tw, th = 68, 52
     for sid, option, name in _previews:
@@ -896,12 +896,12 @@ def write_previews():
             cw, ch = tw / scale, th / scale
             left = 0 if (sid, option) in SA.ALIGN_LEFT else (src.width - cw) / 2
             img = src.crop((round(left), round((src.height - ch) / 2), round(left + cw), round((src.height + ch) / 2)))
-        img = img.resize((128, 128), Image.LANCZOS)
+        img = img.resize((256, 256), Image.LANCZOS)
         px = img.load()
-        rows = [[px[x, y] for x in range(128)] for y in range(128)]
-        texture(name.replace("-", "_").lower(), 128, 128, rows,
+        rows = [[px[x, y] for x in range(256)] for y in range(256)]
+        texture(name.replace("-", "_").lower(), 256, 256, rows,
                 MADE,
-                folder="logos/jh/settings/previews", compress=True)
+                folder="logos/jh/settings/previews", compress=sid not in SA.UNCOMPRESSED)
 
 
 # ---------------------------------------------------------------------------------------------------------------------

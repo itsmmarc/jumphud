@@ -223,6 +223,16 @@
             "Font"          "resource/scheme/fonts/jh_menu_glyphs.ttf"
             "Name"          "JH Menu Glyphs"
         }
+        "111"   // MvM grades: only A and + (tools/make_grade_fonts.py)
+        {
+            "Font"          "resource/scheme/fonts/jh_grade_good.ttf"
+            "Name"          "JH Grade Good"
+        }
+        "112"   // MvM grades: everything but A and +
+        {
+            "Font"          "resource/scheme/fonts/jh_grade_bad.ttf"
+            "Name"          "JH Grade Bad"
+        }
         "105"
         {
             "Font"          "resource/scheme/fonts/surface_uber_icons.ttf"

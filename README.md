@@ -135,4 +135,6 @@ For input display, pipe timer, and mirror world, you must rebind your keys with 
 
 [fishcrit's HUD input display](https://github.com/fishcrit/tf2-hud-inputdisplay)
 
+[CosmosHUD's Casual & MvM Scoreboard Layouts](https://github.com/VermilionCosmos/CosmosHUD)
+
 [200's Seamless Hexagon Force Field textures](https://tf2maps.net/downloads/seamless-hexagon-force-field-textures.2947/)
