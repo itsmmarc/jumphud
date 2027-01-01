@@ -25,7 +25,7 @@
 	}
     "CMainTargetID"
 	{
-		"ypos"										"c135"
+		"ypos"										"c132"
 	}
 	"CSpectatorTargetID"
 	{
@@ -33,7 +33,7 @@
 	}
 	"CSecondaryTargetID"
 	{
-		"ypos"										"c165"
+		"ypos"										"c162"
 	}
     "HudControlPointIcons"
     {

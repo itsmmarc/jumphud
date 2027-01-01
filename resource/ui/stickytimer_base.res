@@ -4,12 +4,12 @@
     {
         "controlName"               "EditablePanel"
         "fieldName"                 "StickyTimer"
-        "visible"                   "1"
+        "visible"                   "0"	// shown by jh_stickytimer_visible (HUD Settings)
         "enabled"                   "1"
         "wide"                      "22"	// also the fill's target width in hudanimations_stickytimer.txt
         "tall"                      "2"
         "xpos"                      "cs-0.5"
-        "ypos"                      "cs-0.5+14"	// same spot as RocketTimer, they run on different weapon slots
+        "ypos"                      "cs-0.5-31"	// same spot as RocketTimer (+14), they run on different weapon slots: HudDemomanPipes is at 45
         "alpha"                     "0"	// animated, shown while filling
         "paintBackground"           "0"
         "StickyTimer_BG"

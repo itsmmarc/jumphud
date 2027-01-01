@@ -1,6 +1,6 @@
 # HUD Settings map
 
-Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte.ts`, as of commit `de2917b`) to the HUD alias that sets it and the file it logs to in `tf/cfg/jumphud/`. Used to build the new HUD Settings menu.
+Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte.ts`) to the HUD alias that sets it and the file it logs to in `tf/cfg/jumphud/`. Used to build the new HUD Settings menu.
 
 `alias_families.py` in this folder lists every alias family in `cfg/jh/settings/` and the file it logs to, which helps when updating this map. Run it from the HUD root: `python tools/alias_families.py cfg/jh/settings/*.cfg`.
 
@@ -26,13 +26,13 @@ Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte
 | inputSize | Small, Medium, Large | `jh_skeys_size_{small\|med\|large}` | `jh_skeys_size.txt` | |
 | inputPosition | 4 corners | `jh_skeys_position_{tl\|tr\|bl\|br}` | `jh_skeys_position.txt` | |
 | inputColor | colours | `jh_color_skeys_<color>` | `jh_color_skeys.txt` | |
-| rocketTimer | toggle | `jh_rockettimer_{visible\|invisible}` | `jh_rockettimer_visible.txt` | On by default (empty). Also switched per class by `jh_rockettimer_{on\|off}` in `cfg/jh/modes/jump.cfg`: both must be on. |
+| rocketTimer | toggle | `jh_rockettimer_{visible\|invisible}` | `jh_rockettimer_visible.txt` | Off by default (empty). Also switched per class by `jh_rockettimer_{on\|off}` in `cfg/jh/modes/jump.cfg`: both must be on. |
 | rocketTimerStyle | Horizontal, Vertical | `jh_rockettimer_{horizontal\|vertical}` | `jh_rockettimer_style.txt` | An empty file means Horizontal. Vertical is `resource/ui/custom/rockettimer/vertical.res` |
 | rocketTimerColor / rocketTimerFlash / rocketTimerOutline | colours | `jh_color_rtimer_{main\|flash\|line}_<color>` | `jh_color_rtimer_{main\|flash\|line}.txt` | The fill, its color for the last 0.15 seconds, and the lines at its ends |
-| stickyTimer | toggle | `jh_stickytimer_{visible\|invisible}` | `jh_stickytimer_visible.txt` | On by default (empty). Also switched per class by `jh_stickytimer_{on\|off}` in `cfg/jh/modes/jump.cfg`: both must be on. |
+| stickyTimer | toggle | `jh_stickytimer_{visible\|invisible}` | `jh_stickytimer_visible.txt` | Off by default (empty). Only shows for Demoman, as it's inside `HudDemomanPipes`. |
 | stickyTimerStyle | Horizontal, Vertical | `jh_stickytimer_{horizontal\|vertical}` | `jh_stickytimer_style.txt` | An empty file means Horizontal. Vertical is `resource/ui/custom/stickytimer/vertical.res` |
 | stickyTimerColor / stickyTimerFlash / stickyTimerOutline | colours | `jh_color_stimer_{main\|flash\|line}_<color>` | `jh_color_stimer_{main\|flash\|line}.txt` | The fill, its color for the last 0.15 seconds, and the lines at its ends |
-| pipeTimer | toggle | `jh_pipetimer_{visible\|invisible}` | `jh_pipetimer_visible.txt` | On by default (empty). |
+| pipeTimer | toggle | `jh_pipetimer_{visible\|invisible}` | `jh_pipetimer_visible.txt` | Off by default (empty). On `#base`s `resource/ui/custom/pipetimer/visible.res`, the picked type, over `pipetimer_hidden.res` |
 | pipeStyle | Crosshair Bar, Charge Bar, Separate Bar | `jh_pipetimer_type_{crosshair\|charge\|center}` | `jh_pipetimer_type.txt` | An empty file means Crosshair Bar (`pipetimer_base.res`). Charge Bar = `pipetimer_chargeslot.res`, Separate Bar = `pipetimer_center.res`, which hide it |
 | pipeColor / pipeFlash / pipeOutline | colours | `jh_color_pipetimer_{main\|flsh\|line}_<color>` | `jh_color_pipetimer_{main\|flash\|line}.txt` | Outline (Crosshair Bar's end lines) only shows in the menu for Crosshair Bar |
 | holdResetTime | 0.2s–1.0s | `jh_holdreset_t_{2…10}` | `jh_holdreset_time.txt` | Tenths of a second; an empty file means 0.6. The file holds `jh_holdreset_s_<n>`, which points `±jh_holdreset` at that time's events in `hudanimations_holdreset.txt`; `jh_state.cfg` execs it at startup |
@@ -41,7 +41,6 @@ Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte
 | tempusBackground | toggle | `jh_tempusbg_{enable\|disable}` | `jh_tempusbg_scheme.txt`, `jh_tempusbg_panel.txt` | Restart |
 | chatPosition | Top, Bottom | `jh_chat_position_{top\|bot}` | `jh_chat_position.txt` | |
 | teamStyle | Large, Small | `jh_teamstatus_{large\|small}` | `jh_teamstatus.txt` | |
-| scoreboardStyle | Simple, Detailed | `jh_scoreboard_detailed_{off\|on}` | `jh_scoreboard_detailed.txt` | |
 | scoreboardMouse | toggle | Cvar `tf_scoreboard_mouse_mode` | | |
 | scoreboardPing | toggle | Cvar `tf_scoreboard_ping_as_text` | | |
 | damageNumbers / healingNumbers / damageBatching | toggles | Cvars `hud_combattext`, `hud_combattext_healing`, `hud_combattext_batching` | | |
@@ -61,16 +60,18 @@ Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte
 | Mockup id | Options | Alias | Log file | Notes |
 | --- | --- | --- | --- | --- |
 | shader | None, Mirror World, Exposure + 9 | `jh_shader_{none\|mirrorworld\|exposure\|celshade\|...\|redtint}` | `jh_shader.txt`, `jh_shader_visiblity.txt` | Mirror World is a tile (mockup e1b7a4f): `jh_shader_mirrorworld` logs `#base shader_mirrorworld.res` into `jh_shader.txt` and runs `jh_mirrorworld_on` (mouse, keys, main menu flip). Every other tile and None run `jh_shader_unmirror` first, which `jh_mirrorworld.cfg` points at `jh_mirrorworld_off` and `jh_mirrorworld_off.cfg` empties (both run at startup through `jh_mirrorworld_config.txt`). None turns visibility off. Each log also sets the pause menu's overlay (`MainMenuOverride > CustomShaderOverlay > SubButton`, in-game only), so every shader shows there; `hudlayout_customization.res` leaves its image and visible to `shader.res`. `jh_shader_mirrorworld.txt` and `jh_shader_mirrorworld_menu.txt` are no longer read. Exposure is the HUD's own shader (`shaders/fxc/exposure_ps20b.vcs`, source and build line in `tools/shadersrc/exposure/`); its tile image `shader-exposure.webp` was made by running the shader's maths on `shader-none.webp`. |
-| luxels | Default, Glass, Clear | `jh_luxels_{default\|glass\|glassclear}` | `jh_luxels.txt` | |
+| luxels | Default, Glass, Clear | `jh_luxels_{default\|glass\|glassclear}` | `jh_luxels.txt` | An empty file means Glass |
 | triggers | Default, Hex | `jh_triggers_{default\|hex}` | `jh_triggers.txt` | |
 | tools | Default, Tile | `jh_toolsblack_*` + `jh_toolswhite_*` | `jh_toolsblack.txt`, `jh_toolswhite.txt` | **GAP**: needs one alias that sets both. |
 | rocketColor | Default, Rainbow, colours | `jh_rocket_fire_{default\|rainbow\|<color>}` | `jh_rocketfiretrails.txt` | |
 | rocketTrails | toggle | `jh_rocket_trails_{on\|off}` | `jh_rocketrails.txt` | |
 | stickyColor | Default, Rainbow, colours | `jh_stickybomb_*` | `jh_stickybombs.txt` | The aliases exist; only the menu row is new. |
 | stickyTrailColor | Default, Rainbow, colours | `jh_stickytrail_*` | `jh_stickytrails.txt` | Same as above. |
+| drawFog | toggle | Cvar `fog_enable`, and `fog_override` as its opposite | | One click toggles both; the box shows `fog_enable`. Off is `fog_override 1`, `fog_enable 0` |
+| drawBrushModels | toggle | Cvar `r_drawbrushmodels` | | |
 | drawWater | toggle | Cvar `mat_drawwater` | | |
 | drawWaterFog | toggle | Cvar `fog_enable_water_fog` | | |
-| drawWaterParticles | toggle | `jh_water_particles_{on\|off}` | `jh_water_particles*.txt` | |
+| drawWaterParticles | toggle | `jh_water_particles_{on\|off}` | `jh_water_particles*.txt` | The in-game Visuals menu has it too, and reloads its materials straight away (`jh_slm_particles_*`) |
 | drawStaticProps | toggle | Cvar `r_drawstaticprops` | | |
 | drawDetailProps | toggle | Cvar `r_drawdetailprops` | | |
 | drawOverlays | toggle | Cvar `r_renderoverlayfragment` | | |
@@ -82,14 +83,14 @@ Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte
 
 ## Sprays page
 
-The page's sections are Spraypaint, Weapon Sprays and Spray Binds. The mockup dropped Spraypaint's Color setting, since each `+jh_spraypaint_<color>` bind has its own colour. The HUD's `jh_color_sprayp_*` aliases and `+jh_spraypaint` are still there. The mockup says `+jh_spraypaint` is being removed, but that hasn't been done.
+The page's sections are Spraypaint, Weapon Sprays and Spray Binds. The mockup dropped Spraypaint's Color setting, since each `+jh_spraypaint_<color>` bind has its own colour. `+jh_spraypaint` uses the color picked in the in-game Spraypaint menu (`jh_spraypaintmenu`, `tools/build_slot_menus.py`).
 
 | Mockup id | Options | Alias | Log file | Notes |
 | --- | --- | --- | --- | --- |
 | spraySize | Small, Medium, Large | `jh_sprayp_size_{small\|default\|large}` | `jh_spraypaint_size.txt` | Medium → `default` (clears the file). |
 | tempusSpray1-3 | Default, the 19 `cfg/jh/core/spraylist.cfg` names | `jh_tspray<n>_{default\|<name in lower case>}` | `jh_tspray<n>.txt` | Works on Linux (tested 2026-12-16). The Tempus plugin's three decals (1 `hud/obj_circle_blue.vmt`, 2 `tools/toolshint.vmt`, 3 `vgui/achievements/tf_soldier_crouch_rocket_jump.vmt`) are **patch** materials: they `#base` the log file, then `<name>_default.vmt`, whose `include` is `<name>_orig.vmt` (the game's original). Picking a spray logs `x { include materials/<Name>.vmt }`, so the spray's own shader is used (the FB and WH ones and WallhackLarge are UnlitGeneric; the WH ones add `$ignorez`). All but WallhackLarge and Golly are 4096 units across (texture width x `$decalscale`: 4 for the 1024 textures, 8 for the 512 dev ones), tiled at `scale` = 2 x `$decalscale`. Aliases in `cfg/jh/settings/jumpsettings.cfg`; applied by `jh_reloadkeymaterials` (tested on the main menu 2026-12-09 with ImagePanels showing the three materials). |
 
-The Spraypaint section's bind list (`SprayBinds`) and the Spray Binds section (`TempusSprayBinds`) have no settings. They're the mockup's group `info` blocks: the commands, as buttons that print them to the console and open it (`build_settings_menu.spray_binds`, `tempus_spray_binds`).
+The Spraypaint section's bind list (`SprayBinds`) and the Spray Binds section (`SprayMenuBind`, `TempusSprayBinds`) have no settings. They're the mockup's group `info` blocks: the commands, as buttons that print them to the console and open it (`build_settings_menu.spray_binds`, `spray_menu_bind`, `tempus_spray_binds`).
 
 ## Speedos page
 
@@ -120,6 +121,7 @@ The Spraypaint section's bind list (`SprayBinds`) and the Spray Binds section (`
 | tempusSpeedoXoff | 0.00 to 1.00 in 0.01 steps, Center | `jh_tspeedo_xp_{0-100\|c}` | `jh_tspeedo_x.txt`, `jh_tspeedobg_x.txt` | The same with `sm_speedo_xoff`, whose default is 0.4555. The background's `xpos` is a fraction of the screen's width (`bg_left`), since the position is one too |
 | tempusSpeedoColor | Default, Rainbow, colours | `jh_tspeedo_cp_{default\|rainbow\|<color>}` | `jh_tspeedo_c.txt` | Holds `jh_tspeedo_c_<color>`. Empty is Default, which sends no colour on spawn; picking it runs `sm_speedored` twice to go back to the plugin default. Rainbow runs `sm_speedocustom` first, as `sm_speedorainbow` only toggles |
 | tempusSpeedoAdditive | toggle | `jh_tspeedo_additive_{on\|off}` | `jh_tspeedo_additive.txt` | `additive` on the `CenterPrintText` font, `#base`d in `clientscheme.res` above the font files, which all set it to 1 (the default), so only off is logged. Needs a restart |
+| tempusSpeedoSuffix | toggle | `jh_tspeedo_suffix_{on\|off}` | `jh_tspeedo_suffix.txt` | Holds `jh_tspeedo_suffix_{1\|0}`, which runs `sm_speedosuffix`. `jh_tempusspeedo_apply` execs it. Empty is never picked: nothing is sent on spawn. Reset empties it and sends 1 once (`jh_tspeedo_suffix_reset`) |
 | tempusSpeedoAuto | toggle | `jh_tspeedo_auto_{on\|off}` | `jh_tspeedo_auto.txt` | Holds `jh_tspeedo_s_go`, which sends the picked speedos. `jh_tempusspeedo_spawn` execs it, in the class configs only: with the hotbar's speedo keys it would undo them. Empty is off: nothing is sent |
 | tempusSpeedoSpawn | any of H, V, A | `jh_tspeedo_sp_{off\|h\|v\|a\|hv\|ha\|va\|hva}` | `jh_tspeedo_spawn.txt` | Holds `jh_tspeedo_sw_<speedos>`, which points `jh_tspeedo_s_go` at `jh_tspeedo_s_<speedos>` (`sm_hspeedo`, `sm_vspeedo` and `sm_aspeedo`, each 1 or 0). Empty is H |
 | tempusSpeedoBg | toggle | `jh_tempusspeedobg_{on\|off}` | `jh_tempusspeedobg.txt` | Shows `tempusspeedobg_base.res`, which `scripts/hudlayout.res` always loads |

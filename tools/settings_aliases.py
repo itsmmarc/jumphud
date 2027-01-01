@@ -6,6 +6,7 @@
 #   {"Option": "command", ...}           a choice: the command for each option
 #   toggle("on command", "off command")  a logged toggle
 #   cvar("name")                         a CvarToggleCheckButton or CvarSlider: no alias
+#   cvar("name", opposite="other")       a toggle whose click also toggles other, which holds the opposite value
 #   color("prefix_", extras)             a colour: prefix + the colour's name (jh_color_skeys_white), extras for Default...
 #   speedo("prefix_", rainbow)           a speedo's colour: prefix + dynamic or a colour name; rainbow: Rainbow's alias
 # A command can be "" (the option only changes the menu, like a default with nothing to clear) or several commands.
@@ -21,8 +22,8 @@ def toggle(on, off):
     return {"kind": "toggle", True: on, False: off}
 
 
-def cvar(name):
-    return {"kind": "cvar", "cvar": name}
+def cvar(name, opposite=None):
+    return {"kind": "cvar", "cvar": name, "opposite": opposite}
 
 
 def color(prefix, **extras):
@@ -132,6 +133,7 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "tempusSpeedoXoff": {TS.value(v): f"jh_tspeedo_xp_{v}" for v in TS.XS},
         "tempusSpeedoColor": color("jh_tspeedo_cp_", Default="jh_tspeedo_cp_default", Rainbow="jh_tspeedo_cp_rainbow"),
         "tempusSpeedoAdditive": toggle("jh_tspeedo_additive_on", "jh_tspeedo_additive_off"),
+        "tempusSpeedoSuffix": toggle("jh_tspeedo_suffix_on", "jh_tspeedo_suffix_off"),
         "tempusSpeedoAuto": toggle("jh_tspeedo_auto_on", "jh_tspeedo_auto_off"),
         "tempusSpeedoSpawn": {s: f"jh_tspeedo_sp_{n}" for s, n in SPAWN.items()},
         "tempusSpeedoLines": choices(["1 Speedo", "2 Speedos", "3 Speedos"], [f"jh_tspeedobg_lines_{n}" for n in (1, 2, 3)]),
@@ -139,7 +141,6 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "tempusSpeedoOpacity": {c: f"jh_tspeedobg_alpha_{k}" for k, c in OPACITIES.items()},
         "chatPosition": choices(["Top", "Bottom"], ["jh_chat_position_top", "jh_chat_position_bot"]),
         "teamStyle": choices(["Large", "Small"], ["jh_teamstatus_large", "jh_teamstatus_small"]),
-        "scoreboardStyle": choices(["Simple", "Detailed"], ["jh_scoreboard_detailed_off", "jh_scoreboard_detailed_on"]),
         "scoreboardMouse": cvar("tf_scoreboard_mouse_mode"),
         "scoreboardPing": cvar("tf_scoreboard_ping_as_text"),
         # TF2's own cvars, but for the font's size and edge and the healing color (cfg/jh/settings/damagenumbers.cfg)
@@ -171,6 +172,9 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "rocketTrails": toggle("jh_rocket_trails_on", "jh_rocket_trails_off"),
         "stickyColor": color("jh_stickybomb_", Default="jh_stickybomb_default", Rainbow="jh_stickybomb_rainbow"),
         "stickyTrailColor": color("jh_stickytrail_", Default="jh_stickytrail_default", Rainbow="jh_stickytrail_rainbow"),
+        # fog_enable does nothing without fog_override. TF2's defaults are fog_enable 1 and fog_override 0 (the map's fog)
+        "drawFog": cvar("fog_enable", opposite="fog_override"),
+        "drawBrushModels": cvar("r_drawbrushmodels"),
         "drawWater": cvar("mat_drawwater"),
         "drawWaterFog": cvar("fog_enable_water_fog"),
         "drawWaterParticles": toggle("jh_water_particles_on", "jh_water_particles_off"),
@@ -260,7 +264,7 @@ NEW_ALIASES = {
 # Tiles' images: the mockup's previews (src/lib/assets/previews/<id>-<option>.webp), made into textures by the builder
 CONTAIN = {"viewmodels", "tfXhairStyle"}
 ALIGN_RIGHT = {"viewmodels"}     # the launcher runs off the image's right edge, so it has to touch the tile's
-ALIGN_LEFT = {("scoreboardStyle", "Detailed")}
+ALIGN_LEFT = set()   # of (setting, option)
 
 # Section Reset buttons (hasPreset): the HUD's presets, run before the section's settings go back to their defaults
 SECTION_PRESETS = {"soldier": "jh_speedos_s_preset_jumphud", "demoman": "jh_speedos_d_preset_jumphud",

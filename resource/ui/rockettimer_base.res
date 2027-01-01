@@ -4,7 +4,7 @@
     {
         "controlName"               "EditablePanel"
         "fieldName"                 "RocketTimer"
-        "visible"                   "1"
+        "visible"                   "0"	// shown by jh_rockettimer_visible (HUD Settings)
         "enabled"                   "1"
         "wide"                      "22"	// also the fill's target width in hudanimations_rockettimer.txt
         "tall"                      "2"

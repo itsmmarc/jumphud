@@ -87,8 +87,8 @@ def write_vtf_photo(path, im, compress=False):
     Path(path).write_bytes(header + data)
 
 
-def write_vmt(path, texture, comment):
-    """texture: the path under materials/, without the extension."""
+def write_vmt(path, texture, comment, flip=False):
+    """texture: the path under materials/, without the extension. flip: mirrored left to right."""
     Path(path).write_text(
         f"// {comment}\n"
         '"UnlitGeneric"\n'
@@ -99,6 +99,7 @@ def write_vmt(path, texture, comment):
         '\t"$no_fullbright" 1\n'
         '\t"$ignorez" 1\n'
         '\t"$translucent" 1\n'
+        + ('\t"$basetexturetransform" "center .5 .5 scale -1 1 rotate 0 translate 0 0"\n' if flip else "") +
         "}\n",
         encoding="utf-8",
     )
@@ -109,6 +110,11 @@ def texture(name, width, height, pixels, comment, folder="logos/jh/settings", ti
     base = MATERIALS / folder / name
     write_vtf(base.with_suffix(".vtf"), width, height, pixels, tile, compress)
     write_vmt(base.with_suffix(".vmt"), f"vgui/{folder}/{name}", comment)
+
+
+def flipped(name, source, comment, folder):
+    """A material that shows another one's texture mirrored, so it needs no .vtf of its own."""
+    write_vmt(MATERIALS / folder / f"{name}.vmt", f"vgui/{folder}/{source}", comment, flip=True)
 
 
 def hex_rgba(color, alpha=255):

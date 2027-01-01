@@ -10,14 +10,14 @@
 event StickyTimer_Fill
 {
     StopEvent        StickyTimer_Watch   0.0
-    RunEventChild    HudPlayerStatus     StickyTimer_FillBar    0.0
+    RunEventChild    HudDemomanPipes     StickyTimer_FillBar    0.0
     RunEventChild    HudDemomanPipes     StickyCount_Fired      0.0
     // The launcher can fire again before the sticky is armed
     StopEvent        StickyTimer_Watch   0.6
     RunEventChild    MainMenuOverride    StickyTimer_Ready      0.6
 }
 
-// The bar itself, run inside HudPlayerStatus: see hudanimations_pipetimer.txt for why
+// The bar itself, run inside HudDemomanPipes: see hudanimations_pipetimer.txt for why
 event StickyTimer_FillBar
 {
     Animate          StickyTimer         Alpha                  255       Linear    0.0     0.0

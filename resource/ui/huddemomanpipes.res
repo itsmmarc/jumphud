@@ -6,5 +6,6 @@
 #base "../../../../cfg/jumphud/jh_font_prim_align_demopipes.txt"   // Coolvetica Italic logs demopipes_font_prim_unalign.res
 #base "custom/demopipes/demopipes_font_prim_align.res"   // centred for every other main font
 #base pipetimer.res
+#base stickytimer.res
 
 #base huddemomanpipes_base.res

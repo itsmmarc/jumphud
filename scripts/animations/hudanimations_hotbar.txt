@@ -1,0 +1,1484 @@
+// ===========================================================================================================================
+// PAUSE MENU HOTBAR. Made by tools/build_hotbar_anims.py: change it there.
+// ===========================================================================================================================
+// Shows the hotbar's clicks (resource/ui/mainmenu_hotbar.res) without a HUD reload, or before it. Run by cfg/jh/menu/hotbar.cfg
+// and cfg/jh/binds/saveloc.cfg, which also log each change so a reload shows the same.
+// testhudanim needs sv_cheats 1, and this only runs if it worked: the next click can use animations (jh_hotbar_ready)
+event Hotbar_Check
+{
+    RunEventChild    MainMenuOverride    Hotbar_CheckRun    0.0
+}
+
+event Hotbar_CheckRun
+{
+    FireCommand      0.0    "engine jh_hotbar_ready"
+}
+
+// The same, then a reload once the key has had time to light up
+event Hotbar_Reload
+{
+    RunEventChild    MainMenuOverride    Hotbar_ReloadRun    0.0
+}
+
+event Hotbar_ReloadRun
+{
+    FireCommand      0.0    "engine jh_hotbar_ready"
+    FireCommand      0.05    "engine jh_reload_keepmenu"
+}
+
+// Toggles
+event Hotbar_Soldier_On
+{
+    RunEventChild    MainMenuOverride    Hotbar_SoldierKey_On    0.0
+}
+
+event Hotbar_SoldierKey_On
+{
+    SetVisible       Soldier_On    1    0.0
+}
+
+event Hotbar_Soldier_Off
+{
+    RunEventChild    MainMenuOverride    Hotbar_SoldierKey_Off    0.0
+}
+
+event Hotbar_SoldierKey_Off
+{
+    SetVisible       Soldier_On    0    0.0
+}
+
+event Hotbar_Demo_On
+{
+    RunEventChild    MainMenuOverride    Hotbar_DemoKey_On    0.0
+}
+
+event Hotbar_DemoKey_On
+{
+    SetVisible       Demo_On    1    0.0
+}
+
+event Hotbar_Demo_Off
+{
+    RunEventChild    MainMenuOverride    Hotbar_DemoKey_Off    0.0
+}
+
+event Hotbar_DemoKey_Off
+{
+    SetVisible       Demo_On    0    0.0
+}
+
+event Hotbar_Bars_On
+{
+    RunEventChild    MainMenuOverride    Hotbar_BarsKey_On    0.0
+}
+
+event Hotbar_BarsKey_On
+{
+    SetVisible       Bars_On    1    0.0
+}
+
+event Hotbar_Bars_Off
+{
+    RunEventChild    MainMenuOverride    Hotbar_BarsKey_Off    0.0
+}
+
+event Hotbar_BarsKey_Off
+{
+    SetVisible       Bars_On    0    0.0
+}
+
+event Hotbar_Inputs_On
+{
+    RunEventChild    MainMenuOverride    Hotbar_InputsKey_On    0.0
+}
+
+event Hotbar_InputsKey_On
+{
+    SetVisible       Inputs_On    1    0.0
+}
+
+event Hotbar_Inputs_Off
+{
+    RunEventChild    MainMenuOverride    Hotbar_InputsKey_Off    0.0
+}
+
+event Hotbar_InputsKey_Off
+{
+    SetVisible       Inputs_On    0    0.0
+}
+
+event Hotbar_Health_On
+{
+    RunEventChild    MainMenuOverride    Hotbar_HealthKey_On    0.0
+}
+
+event Hotbar_HealthKey_On
+{
+    SetVisible       Health_On    1    0.0
+}
+
+event Hotbar_Health_Off
+{
+    RunEventChild    MainMenuOverride    Hotbar_HealthKey_Off    0.0
+}
+
+event Hotbar_HealthKey_Off
+{
+    SetVisible       Health_On    0    0.0
+}
+
+event Hotbar_Ammo_On
+{
+    RunEventChild    MainMenuOverride    Hotbar_AmmoKey_On    0.0
+}
+
+event Hotbar_AmmoKey_On
+{
+    SetVisible       Ammo_On    1    0.0
+}
+
+event Hotbar_Ammo_Off
+{
+    RunEventChild    MainMenuOverride    Hotbar_AmmoKey_Off    0.0
+}
+
+event Hotbar_AmmoKey_Off
+{
+    SetVisible       Ammo_On    0    0.0
+}
+
+// Map Text also sizes the messages' panel, like hudmessage_on.res and hudmessage_off.res: 2000 is wider than any screen
+event Hotbar_MapText_On
+{
+    RunEventChild    MainMenuOverride    Hotbar_MapTextKey_On    0.0
+    Animate          HudMessage    Wide    2000    Linear    0.0    0.0
+    Animate          HudMessage    Tall    480    Linear    0.0    0.0
+}
+
+event Hotbar_MapTextKey_On
+{
+    SetVisible       MapText_On    1    0.0
+}
+
+event Hotbar_MapText_Off
+{
+    RunEventChild    MainMenuOverride    Hotbar_MapTextKey_Off    0.0
+    Animate          HudMessage    Wide    0    Linear    0.0    0.0
+    Animate          HudMessage    Tall    0    Linear    0.0    0.0
+}
+
+event Hotbar_MapTextKey_Off
+{
+    SetVisible       MapText_On    0    0.0
+}
+
+// Slot lists
+event Hotbar_SaveMenu
+{
+    RunEventChild    MainMenuOverride    Hotbar_SaveMenu_Show    0.0
+}
+
+event Hotbar_SaveMenu_Show
+{
+    SetVisible       SaveMenu    1    0.0
+    SetVisible       TeleMenu    0    0.0
+}
+
+event Hotbar_TeleMenu
+{
+    RunEventChild    MainMenuOverride    Hotbar_TeleMenu_Show    0.0
+}
+
+event Hotbar_TeleMenu_Show
+{
+    SetVisible       SaveMenu    0    0.0
+    SetVisible       TeleMenu    1    0.0
+}
+
+event Hotbar_CloseMenus
+{
+    RunEventChild    MainMenuOverride    Hotbar_CloseMenus_Show    0.0
+}
+
+event Hotbar_CloseMenus_Show
+{
+    SetVisible       SaveMenu    0    0.0
+    SetVisible       TeleMenu    0    0.0
+}
+
+// Picked slots: the dropdown's number, the list's marker, and the large bar's key (resource/ui/mainmenu_largesaves.res)
+event Hotbar_Save_0
+{
+    RunEventChild    MainMenuOverride    Hotbar_Save_0_Show    0.0
+}
+
+event Hotbar_Save_0_Show
+{
+    RunEventChild    SaveSlot    Hotbar_Save_0_Value    0.0
+    RunEventChild    SaveMenu    Hotbar_Save_0_List    0.0
+    RunEventChild    LargeSaves    Hotbar_Save_0_Large    0.0
+}
+
+event Hotbar_Save_0_Value
+{
+    SetVisible       SaveSlot_Value_0    1    0.0
+    SetVisible       SaveSlot_Value_1    0    0.0
+    SetVisible       SaveSlot_Value_2    0    0.0
+    SetVisible       SaveSlot_Value_3    0    0.0
+    SetVisible       SaveSlot_Value_4    0    0.0
+    SetVisible       SaveSlot_Value_5    0    0.0
+    SetVisible       SaveSlot_Value_6    0    0.0
+    SetVisible       SaveSlot_Value_7    0    0.0
+    SetVisible       SaveSlot_Value_8    0    0.0
+    SetVisible       SaveSlot_Value_9    0    0.0
+    SetVisible       SaveSlot_Value_10    0    0.0
+}
+
+event Hotbar_Save_0_List
+{
+    Animate          Selected    YPos    1    Linear    0.0    0.0
+    SetVisible       Selected_Value_0    1    0.0
+    SetVisible       Selected_Value_1    0    0.0
+    SetVisible       Selected_Value_2    0    0.0
+    SetVisible       Selected_Value_3    0    0.0
+    SetVisible       Selected_Value_4    0    0.0
+    SetVisible       Selected_Value_5    0    0.0
+    SetVisible       Selected_Value_6    0    0.0
+    SetVisible       Selected_Value_7    0    0.0
+    SetVisible       Selected_Value_8    0    0.0
+    SetVisible       Selected_Value_9    0    0.0
+    SetVisible       Selected_Value_10    0    0.0
+}
+
+event Hotbar_Save_0_Large
+{
+    SetVisible       LS0_On    1    0.0
+    SetVisible       LS1_On    0    0.0
+    SetVisible       LS2_On    0    0.0
+    SetVisible       LS3_On    0    0.0
+    SetVisible       LS4_On    0    0.0
+    SetVisible       LS5_On    0    0.0
+    SetVisible       LS6_On    0    0.0
+    SetVisible       LS7_On    0    0.0
+    SetVisible       LS8_On    0    0.0
+    SetVisible       LS9_On    0    0.0
+    SetVisible       LS10_On    0    0.0
+}
+
+event Hotbar_Save_1
+{
+    RunEventChild    MainMenuOverride    Hotbar_Save_1_Show    0.0
+}
+
+event Hotbar_Save_1_Show
+{
+    RunEventChild    SaveSlot    Hotbar_Save_1_Value    0.0
+    RunEventChild    SaveMenu    Hotbar_Save_1_List    0.0
+    RunEventChild    LargeSaves    Hotbar_Save_1_Large    0.0
+}
+
+event Hotbar_Save_1_Value
+{
+    SetVisible       SaveSlot_Value_0    0    0.0
+    SetVisible       SaveSlot_Value_1    1    0.0
+    SetVisible       SaveSlot_Value_2    0    0.0
+    SetVisible       SaveSlot_Value_3    0    0.0
+    SetVisible       SaveSlot_Value_4    0    0.0
+    SetVisible       SaveSlot_Value_5    0    0.0
+    SetVisible       SaveSlot_Value_6    0    0.0
+    SetVisible       SaveSlot_Value_7    0    0.0
+    SetVisible       SaveSlot_Value_8    0    0.0
+    SetVisible       SaveSlot_Value_9    0    0.0
+    SetVisible       SaveSlot_Value_10    0    0.0
+}
+
+event Hotbar_Save_1_List
+{
+    Animate          Selected    YPos    17    Linear    0.0    0.0
+    SetVisible       Selected_Value_0    0    0.0
+    SetVisible       Selected_Value_1    1    0.0
+    SetVisible       Selected_Value_2    0    0.0
+    SetVisible       Selected_Value_3    0    0.0
+    SetVisible       Selected_Value_4    0    0.0
+    SetVisible       Selected_Value_5    0    0.0
+    SetVisible       Selected_Value_6    0    0.0
+    SetVisible       Selected_Value_7    0    0.0
+    SetVisible       Selected_Value_8    0    0.0
+    SetVisible       Selected_Value_9    0    0.0
+    SetVisible       Selected_Value_10    0    0.0
+}
+
+event Hotbar_Save_1_Large
+{
+    SetVisible       LS0_On    0    0.0
+    SetVisible       LS1_On    1    0.0
+    SetVisible       LS2_On    0    0.0
+    SetVisible       LS3_On    0    0.0
+    SetVisible       LS4_On    0    0.0
+    SetVisible       LS5_On    0    0.0
+    SetVisible       LS6_On    0    0.0
+    SetVisible       LS7_On    0    0.0
+    SetVisible       LS8_On    0    0.0
+    SetVisible       LS9_On    0    0.0
+    SetVisible       LS10_On    0    0.0
+}
+
+event Hotbar_Save_2
+{
+    RunEventChild    MainMenuOverride    Hotbar_Save_2_Show    0.0
+}
+
+event Hotbar_Save_2_Show
+{
+    RunEventChild    SaveSlot    Hotbar_Save_2_Value    0.0
+    RunEventChild    SaveMenu    Hotbar_Save_2_List    0.0
+    RunEventChild    LargeSaves    Hotbar_Save_2_Large    0.0
+}
+
+event Hotbar_Save_2_Value
+{
+    SetVisible       SaveSlot_Value_0    0    0.0
+    SetVisible       SaveSlot_Value_1    0    0.0
+    SetVisible       SaveSlot_Value_2    1    0.0
+    SetVisible       SaveSlot_Value_3    0    0.0
+    SetVisible       SaveSlot_Value_4    0    0.0
+    SetVisible       SaveSlot_Value_5    0    0.0
+    SetVisible       SaveSlot_Value_6    0    0.0
+    SetVisible       SaveSlot_Value_7    0    0.0
+    SetVisible       SaveSlot_Value_8    0    0.0
+    SetVisible       SaveSlot_Value_9    0    0.0
+    SetVisible       SaveSlot_Value_10    0    0.0
+}
+
+event Hotbar_Save_2_List
+{
+    Animate          Selected    YPos    33    Linear    0.0    0.0
+    SetVisible       Selected_Value_0    0    0.0
+    SetVisible       Selected_Value_1    0    0.0
+    SetVisible       Selected_Value_2    1    0.0
+    SetVisible       Selected_Value_3    0    0.0
+    SetVisible       Selected_Value_4    0    0.0
+    SetVisible       Selected_Value_5    0    0.0
+    SetVisible       Selected_Value_6    0    0.0
+    SetVisible       Selected_Value_7    0    0.0
+    SetVisible       Selected_Value_8    0    0.0
+    SetVisible       Selected_Value_9    0    0.0
+    SetVisible       Selected_Value_10    0    0.0
+}
+
+event Hotbar_Save_2_Large
+{
+    SetVisible       LS0_On    0    0.0
+    SetVisible       LS1_On    0    0.0
+    SetVisible       LS2_On    1    0.0
+    SetVisible       LS3_On    0    0.0
+    SetVisible       LS4_On    0    0.0
+    SetVisible       LS5_On    0    0.0
+    SetVisible       LS6_On    0    0.0
+    SetVisible       LS7_On    0    0.0
+    SetVisible       LS8_On    0    0.0
+    SetVisible       LS9_On    0    0.0
+    SetVisible       LS10_On    0    0.0
+}
+
+event Hotbar_Save_3
+{
+    RunEventChild    MainMenuOverride    Hotbar_Save_3_Show    0.0
+}
+
+event Hotbar_Save_3_Show
+{
+    RunEventChild    SaveSlot    Hotbar_Save_3_Value    0.0
+    RunEventChild    SaveMenu    Hotbar_Save_3_List    0.0
+    RunEventChild    LargeSaves    Hotbar_Save_3_Large    0.0
+}
+
+event Hotbar_Save_3_Value
+{
+    SetVisible       SaveSlot_Value_0    0    0.0
+    SetVisible       SaveSlot_Value_1    0    0.0
+    SetVisible       SaveSlot_Value_2    0    0.0
+    SetVisible       SaveSlot_Value_3    1    0.0
+    SetVisible       SaveSlot_Value_4    0    0.0
+    SetVisible       SaveSlot_Value_5    0    0.0
+    SetVisible       SaveSlot_Value_6    0    0.0
+    SetVisible       SaveSlot_Value_7    0    0.0
+    SetVisible       SaveSlot_Value_8    0    0.0
+    SetVisible       SaveSlot_Value_9    0    0.0
+    SetVisible       SaveSlot_Value_10    0    0.0
+}
+
+event Hotbar_Save_3_List
+{
+    Animate          Selected    YPos    49    Linear    0.0    0.0
+    SetVisible       Selected_Value_0    0    0.0
+    SetVisible       Selected_Value_1    0    0.0
+    SetVisible       Selected_Value_2    0    0.0
+    SetVisible       Selected_Value_3    1    0.0
+    SetVisible       Selected_Value_4    0    0.0
+    SetVisible       Selected_Value_5    0    0.0
+    SetVisible       Selected_Value_6    0    0.0
+    SetVisible       Selected_Value_7    0    0.0
+    SetVisible       Selected_Value_8    0    0.0
+    SetVisible       Selected_Value_9    0    0.0
+    SetVisible       Selected_Value_10    0    0.0
+}
+
+event Hotbar_Save_3_Large
+{
+    SetVisible       LS0_On    0    0.0
+    SetVisible       LS1_On    0    0.0
+    SetVisible       LS2_On    0    0.0
+    SetVisible       LS3_On    1    0.0
+    SetVisible       LS4_On    0    0.0
+    SetVisible       LS5_On    0    0.0
+    SetVisible       LS6_On    0    0.0
+    SetVisible       LS7_On    0    0.0
+    SetVisible       LS8_On    0    0.0
+    SetVisible       LS9_On    0    0.0
+    SetVisible       LS10_On    0    0.0
+}
+
+event Hotbar_Save_4
+{
+    RunEventChild    MainMenuOverride    Hotbar_Save_4_Show    0.0
+}
+
+event Hotbar_Save_4_Show
+{
+    RunEventChild    SaveSlot    Hotbar_Save_4_Value    0.0
+    RunEventChild    SaveMenu    Hotbar_Save_4_List    0.0
+    RunEventChild    LargeSaves    Hotbar_Save_4_Large    0.0
+}
+
+event Hotbar_Save_4_Value
+{
+    SetVisible       SaveSlot_Value_0    0    0.0
+    SetVisible       SaveSlot_Value_1    0    0.0
+    SetVisible       SaveSlot_Value_2    0    0.0
+    SetVisible       SaveSlot_Value_3    0    0.0
+    SetVisible       SaveSlot_Value_4    1    0.0
+    SetVisible       SaveSlot_Value_5    0    0.0
+    SetVisible       SaveSlot_Value_6    0    0.0
+    SetVisible       SaveSlot_Value_7    0    0.0
+    SetVisible       SaveSlot_Value_8    0    0.0
+    SetVisible       SaveSlot_Value_9    0    0.0
+    SetVisible       SaveSlot_Value_10    0    0.0
+}
+
+event Hotbar_Save_4_List
+{
+    Animate          Selected    YPos    65    Linear    0.0    0.0
+    SetVisible       Selected_Value_0    0    0.0
+    SetVisible       Selected_Value_1    0    0.0
+    SetVisible       Selected_Value_2    0    0.0
+    SetVisible       Selected_Value_3    0    0.0
+    SetVisible       Selected_Value_4    1    0.0
+    SetVisible       Selected_Value_5    0    0.0
+    SetVisible       Selected_Value_6    0    0.0
+    SetVisible       Selected_Value_7    0    0.0
+    SetVisible       Selected_Value_8    0    0.0
+    SetVisible       Selected_Value_9    0    0.0
+    SetVisible       Selected_Value_10    0    0.0
+}
+
+event Hotbar_Save_4_Large
+{
+    SetVisible       LS0_On    0    0.0
+    SetVisible       LS1_On    0    0.0
+    SetVisible       LS2_On    0    0.0
+    SetVisible       LS3_On    0    0.0
+    SetVisible       LS4_On    1    0.0
+    SetVisible       LS5_On    0    0.0
+    SetVisible       LS6_On    0    0.0
+    SetVisible       LS7_On    0    0.0
+    SetVisible       LS8_On    0    0.0
+    SetVisible       LS9_On    0    0.0
+    SetVisible       LS10_On    0    0.0
+}
+
+event Hotbar_Save_5
+{
+    RunEventChild    MainMenuOverride    Hotbar_Save_5_Show    0.0
+}
+
+event Hotbar_Save_5_Show
+{
+    RunEventChild    SaveSlot    Hotbar_Save_5_Value    0.0
+    RunEventChild    SaveMenu    Hotbar_Save_5_List    0.0
+    RunEventChild    LargeSaves    Hotbar_Save_5_Large    0.0
+}
+
+event Hotbar_Save_5_Value
+{
+    SetVisible       SaveSlot_Value_0    0    0.0
+    SetVisible       SaveSlot_Value_1    0    0.0
+    SetVisible       SaveSlot_Value_2    0    0.0
+    SetVisible       SaveSlot_Value_3    0    0.0
+    SetVisible       SaveSlot_Value_4    0    0.0
+    SetVisible       SaveSlot_Value_5    1    0.0
+    SetVisible       SaveSlot_Value_6    0    0.0
+    SetVisible       SaveSlot_Value_7    0    0.0
+    SetVisible       SaveSlot_Value_8    0    0.0
+    SetVisible       SaveSlot_Value_9    0    0.0
+    SetVisible       SaveSlot_Value_10    0    0.0
+}
+
+event Hotbar_Save_5_List
+{
+    Animate          Selected    YPos    81    Linear    0.0    0.0
+    SetVisible       Selected_Value_0    0    0.0
+    SetVisible       Selected_Value_1    0    0.0
+    SetVisible       Selected_Value_2    0    0.0
+    SetVisible       Selected_Value_3    0    0.0
+    SetVisible       Selected_Value_4    0    0.0
+    SetVisible       Selected_Value_5    1    0.0
+    SetVisible       Selected_Value_6    0    0.0
+    SetVisible       Selected_Value_7    0    0.0
+    SetVisible       Selected_Value_8    0    0.0
+    SetVisible       Selected_Value_9    0    0.0
+    SetVisible       Selected_Value_10    0    0.0
+}
+
+event Hotbar_Save_5_Large
+{
+    SetVisible       LS0_On    0    0.0
+    SetVisible       LS1_On    0    0.0
+    SetVisible       LS2_On    0    0.0
+    SetVisible       LS3_On    0    0.0
+    SetVisible       LS4_On    0    0.0
+    SetVisible       LS5_On    1    0.0
+    SetVisible       LS6_On    0    0.0
+    SetVisible       LS7_On    0    0.0
+    SetVisible       LS8_On    0    0.0
+    SetVisible       LS9_On    0    0.0
+    SetVisible       LS10_On    0    0.0
+}
+
+event Hotbar_Save_6
+{
+    RunEventChild    MainMenuOverride    Hotbar_Save_6_Show    0.0
+}
+
+event Hotbar_Save_6_Show
+{
+    RunEventChild    SaveSlot    Hotbar_Save_6_Value    0.0
+    RunEventChild    SaveMenu    Hotbar_Save_6_List    0.0
+    RunEventChild    LargeSaves    Hotbar_Save_6_Large    0.0
+}
+
+event Hotbar_Save_6_Value
+{
+    SetVisible       SaveSlot_Value_0    0    0.0
+    SetVisible       SaveSlot_Value_1    0    0.0
+    SetVisible       SaveSlot_Value_2    0    0.0
+    SetVisible       SaveSlot_Value_3    0    0.0
+    SetVisible       SaveSlot_Value_4    0    0.0
+    SetVisible       SaveSlot_Value_5    0    0.0
+    SetVisible       SaveSlot_Value_6    1    0.0
+    SetVisible       SaveSlot_Value_7    0    0.0
+    SetVisible       SaveSlot_Value_8    0    0.0
+    SetVisible       SaveSlot_Value_9    0    0.0
+    SetVisible       SaveSlot_Value_10    0    0.0
+}
+
+event Hotbar_Save_6_List
+{
+    Animate          Selected    YPos    97    Linear    0.0    0.0
+    SetVisible       Selected_Value_0    0    0.0
+    SetVisible       Selected_Value_1    0    0.0
+    SetVisible       Selected_Value_2    0    0.0
+    SetVisible       Selected_Value_3    0    0.0
+    SetVisible       Selected_Value_4    0    0.0
+    SetVisible       Selected_Value_5    0    0.0
+    SetVisible       Selected_Value_6    1    0.0
+    SetVisible       Selected_Value_7    0    0.0
+    SetVisible       Selected_Value_8    0    0.0
+    SetVisible       Selected_Value_9    0    0.0
+    SetVisible       Selected_Value_10    0    0.0
+}
+
+event Hotbar_Save_6_Large
+{
+    SetVisible       LS0_On    0    0.0
+    SetVisible       LS1_On    0    0.0
+    SetVisible       LS2_On    0    0.0
+    SetVisible       LS3_On    0    0.0
+    SetVisible       LS4_On    0    0.0
+    SetVisible       LS5_On    0    0.0
+    SetVisible       LS6_On    1    0.0
+    SetVisible       LS7_On    0    0.0
+    SetVisible       LS8_On    0    0.0
+    SetVisible       LS9_On    0    0.0
+    SetVisible       LS10_On    0    0.0
+}
+
+event Hotbar_Save_7
+{
+    RunEventChild    MainMenuOverride    Hotbar_Save_7_Show    0.0
+}
+
+event Hotbar_Save_7_Show
+{
+    RunEventChild    SaveSlot    Hotbar_Save_7_Value    0.0
+    RunEventChild    SaveMenu    Hotbar_Save_7_List    0.0
+    RunEventChild    LargeSaves    Hotbar_Save_7_Large    0.0
+}
+
+event Hotbar_Save_7_Value
+{
+    SetVisible       SaveSlot_Value_0    0    0.0
+    SetVisible       SaveSlot_Value_1    0    0.0
+    SetVisible       SaveSlot_Value_2    0    0.0
+    SetVisible       SaveSlot_Value_3    0    0.0
+    SetVisible       SaveSlot_Value_4    0    0.0
+    SetVisible       SaveSlot_Value_5    0    0.0
+    SetVisible       SaveSlot_Value_6    0    0.0
+    SetVisible       SaveSlot_Value_7    1    0.0
+    SetVisible       SaveSlot_Value_8    0    0.0
+    SetVisible       SaveSlot_Value_9    0    0.0
+    SetVisible       SaveSlot_Value_10    0    0.0
+}
+
+event Hotbar_Save_7_List
+{
+    Animate          Selected    YPos    113    Linear    0.0    0.0
+    SetVisible       Selected_Value_0    0    0.0
+    SetVisible       Selected_Value_1    0    0.0
+    SetVisible       Selected_Value_2    0    0.0
+    SetVisible       Selected_Value_3    0    0.0
+    SetVisible       Selected_Value_4    0    0.0
+    SetVisible       Selected_Value_5    0    0.0
+    SetVisible       Selected_Value_6    0    0.0
+    SetVisible       Selected_Value_7    1    0.0
+    SetVisible       Selected_Value_8    0    0.0
+    SetVisible       Selected_Value_9    0    0.0
+    SetVisible       Selected_Value_10    0    0.0
+}
+
+event Hotbar_Save_7_Large
+{
+    SetVisible       LS0_On    0    0.0
+    SetVisible       LS1_On    0    0.0
+    SetVisible       LS2_On    0    0.0
+    SetVisible       LS3_On    0    0.0
+    SetVisible       LS4_On    0    0.0
+    SetVisible       LS5_On    0    0.0
+    SetVisible       LS6_On    0    0.0
+    SetVisible       LS7_On    1    0.0
+    SetVisible       LS8_On    0    0.0
+    SetVisible       LS9_On    0    0.0
+    SetVisible       LS10_On    0    0.0
+}
+
+event Hotbar_Save_8
+{
+    RunEventChild    MainMenuOverride    Hotbar_Save_8_Show    0.0
+}
+
+event Hotbar_Save_8_Show
+{
+    RunEventChild    SaveSlot    Hotbar_Save_8_Value    0.0
+    RunEventChild    SaveMenu    Hotbar_Save_8_List    0.0
+    RunEventChild    LargeSaves    Hotbar_Save_8_Large    0.0
+}
+
+event Hotbar_Save_8_Value
+{
+    SetVisible       SaveSlot_Value_0    0    0.0
+    SetVisible       SaveSlot_Value_1    0    0.0
+    SetVisible       SaveSlot_Value_2    0    0.0
+    SetVisible       SaveSlot_Value_3    0    0.0
+    SetVisible       SaveSlot_Value_4    0    0.0
+    SetVisible       SaveSlot_Value_5    0    0.0
+    SetVisible       SaveSlot_Value_6    0    0.0
+    SetVisible       SaveSlot_Value_7    0    0.0
+    SetVisible       SaveSlot_Value_8    1    0.0
+    SetVisible       SaveSlot_Value_9    0    0.0
+    SetVisible       SaveSlot_Value_10    0    0.0
+}
+
+event Hotbar_Save_8_List
+{
+    Animate          Selected    YPos    129    Linear    0.0    0.0
+    SetVisible       Selected_Value_0    0    0.0
+    SetVisible       Selected_Value_1    0    0.0
+    SetVisible       Selected_Value_2    0    0.0
+    SetVisible       Selected_Value_3    0    0.0
+    SetVisible       Selected_Value_4    0    0.0
+    SetVisible       Selected_Value_5    0    0.0
+    SetVisible       Selected_Value_6    0    0.0
+    SetVisible       Selected_Value_7    0    0.0
+    SetVisible       Selected_Value_8    1    0.0
+    SetVisible       Selected_Value_9    0    0.0
+    SetVisible       Selected_Value_10    0    0.0
+}
+
+event Hotbar_Save_8_Large
+{
+    SetVisible       LS0_On    0    0.0
+    SetVisible       LS1_On    0    0.0
+    SetVisible       LS2_On    0    0.0
+    SetVisible       LS3_On    0    0.0
+    SetVisible       LS4_On    0    0.0
+    SetVisible       LS5_On    0    0.0
+    SetVisible       LS6_On    0    0.0
+    SetVisible       LS7_On    0    0.0
+    SetVisible       LS8_On    1    0.0
+    SetVisible       LS9_On    0    0.0
+    SetVisible       LS10_On    0    0.0
+}
+
+event Hotbar_Save_9
+{
+    RunEventChild    MainMenuOverride    Hotbar_Save_9_Show    0.0
+}
+
+event Hotbar_Save_9_Show
+{
+    RunEventChild    SaveSlot    Hotbar_Save_9_Value    0.0
+    RunEventChild    SaveMenu    Hotbar_Save_9_List    0.0
+    RunEventChild    LargeSaves    Hotbar_Save_9_Large    0.0
+}
+
+event Hotbar_Save_9_Value
+{
+    SetVisible       SaveSlot_Value_0    0    0.0
+    SetVisible       SaveSlot_Value_1    0    0.0
+    SetVisible       SaveSlot_Value_2    0    0.0
+    SetVisible       SaveSlot_Value_3    0    0.0
+    SetVisible       SaveSlot_Value_4    0    0.0
+    SetVisible       SaveSlot_Value_5    0    0.0
+    SetVisible       SaveSlot_Value_6    0    0.0
+    SetVisible       SaveSlot_Value_7    0    0.0
+    SetVisible       SaveSlot_Value_8    0    0.0
+    SetVisible       SaveSlot_Value_9    1    0.0
+    SetVisible       SaveSlot_Value_10    0    0.0
+}
+
+event Hotbar_Save_9_List
+{
+    Animate          Selected    YPos    145    Linear    0.0    0.0
+    SetVisible       Selected_Value_0    0    0.0
+    SetVisible       Selected_Value_1    0    0.0
+    SetVisible       Selected_Value_2    0    0.0
+    SetVisible       Selected_Value_3    0    0.0
+    SetVisible       Selected_Value_4    0    0.0
+    SetVisible       Selected_Value_5    0    0.0
+    SetVisible       Selected_Value_6    0    0.0
+    SetVisible       Selected_Value_7    0    0.0
+    SetVisible       Selected_Value_8    0    0.0
+    SetVisible       Selected_Value_9    1    0.0
+    SetVisible       Selected_Value_10    0    0.0
+}
+
+event Hotbar_Save_9_Large
+{
+    SetVisible       LS0_On    0    0.0
+    SetVisible       LS1_On    0    0.0
+    SetVisible       LS2_On    0    0.0
+    SetVisible       LS3_On    0    0.0
+    SetVisible       LS4_On    0    0.0
+    SetVisible       LS5_On    0    0.0
+    SetVisible       LS6_On    0    0.0
+    SetVisible       LS7_On    0    0.0
+    SetVisible       LS8_On    0    0.0
+    SetVisible       LS9_On    1    0.0
+    SetVisible       LS10_On    0    0.0
+}
+
+event Hotbar_Save_10
+{
+    RunEventChild    MainMenuOverride    Hotbar_Save_10_Show    0.0
+}
+
+event Hotbar_Save_10_Show
+{
+    RunEventChild    SaveSlot    Hotbar_Save_10_Value    0.0
+    RunEventChild    SaveMenu    Hotbar_Save_10_List    0.0
+    RunEventChild    LargeSaves    Hotbar_Save_10_Large    0.0
+}
+
+event Hotbar_Save_10_Value
+{
+    SetVisible       SaveSlot_Value_0    0    0.0
+    SetVisible       SaveSlot_Value_1    0    0.0
+    SetVisible       SaveSlot_Value_2    0    0.0
+    SetVisible       SaveSlot_Value_3    0    0.0
+    SetVisible       SaveSlot_Value_4    0    0.0
+    SetVisible       SaveSlot_Value_5    0    0.0
+    SetVisible       SaveSlot_Value_6    0    0.0
+    SetVisible       SaveSlot_Value_7    0    0.0
+    SetVisible       SaveSlot_Value_8    0    0.0
+    SetVisible       SaveSlot_Value_9    0    0.0
+    SetVisible       SaveSlot_Value_10    1    0.0
+}
+
+event Hotbar_Save_10_List
+{
+    Animate          Selected    YPos    161    Linear    0.0    0.0
+    SetVisible       Selected_Value_0    0    0.0
+    SetVisible       Selected_Value_1    0    0.0
+    SetVisible       Selected_Value_2    0    0.0
+    SetVisible       Selected_Value_3    0    0.0
+    SetVisible       Selected_Value_4    0    0.0
+    SetVisible       Selected_Value_5    0    0.0
+    SetVisible       Selected_Value_6    0    0.0
+    SetVisible       Selected_Value_7    0    0.0
+    SetVisible       Selected_Value_8    0    0.0
+    SetVisible       Selected_Value_9    0    0.0
+    SetVisible       Selected_Value_10    1    0.0
+}
+
+event Hotbar_Save_10_Large
+{
+    SetVisible       LS0_On    0    0.0
+    SetVisible       LS1_On    0    0.0
+    SetVisible       LS2_On    0    0.0
+    SetVisible       LS3_On    0    0.0
+    SetVisible       LS4_On    0    0.0
+    SetVisible       LS5_On    0    0.0
+    SetVisible       LS6_On    0    0.0
+    SetVisible       LS7_On    0    0.0
+    SetVisible       LS8_On    0    0.0
+    SetVisible       LS9_On    0    0.0
+    SetVisible       LS10_On    1    0.0
+}
+
+event Hotbar_Tele_0
+{
+    RunEventChild    MainMenuOverride    Hotbar_Tele_0_Show    0.0
+}
+
+event Hotbar_Tele_0_Show
+{
+    RunEventChild    TeleSlot    Hotbar_Tele_0_Value    0.0
+    RunEventChild    TeleMenu    Hotbar_Tele_0_List    0.0
+    RunEventChild    LargeSaves    Hotbar_Tele_0_Large    0.0
+}
+
+event Hotbar_Tele_0_Value
+{
+    SetVisible       TeleSlot_Value_0    1    0.0
+    SetVisible       TeleSlot_Value_1    0    0.0
+    SetVisible       TeleSlot_Value_2    0    0.0
+    SetVisible       TeleSlot_Value_3    0    0.0
+    SetVisible       TeleSlot_Value_4    0    0.0
+    SetVisible       TeleSlot_Value_5    0    0.0
+    SetVisible       TeleSlot_Value_6    0    0.0
+    SetVisible       TeleSlot_Value_7    0    0.0
+    SetVisible       TeleSlot_Value_8    0    0.0
+    SetVisible       TeleSlot_Value_9    0    0.0
+    SetVisible       TeleSlot_Value_10    0    0.0
+}
+
+event Hotbar_Tele_0_List
+{
+    Animate          Selected    YPos    1    Linear    0.0    0.0
+    SetVisible       Selected_Value_0    1    0.0
+    SetVisible       Selected_Value_1    0    0.0
+    SetVisible       Selected_Value_2    0    0.0
+    SetVisible       Selected_Value_3    0    0.0
+    SetVisible       Selected_Value_4    0    0.0
+    SetVisible       Selected_Value_5    0    0.0
+    SetVisible       Selected_Value_6    0    0.0
+    SetVisible       Selected_Value_7    0    0.0
+    SetVisible       Selected_Value_8    0    0.0
+    SetVisible       Selected_Value_9    0    0.0
+    SetVisible       Selected_Value_10    0    0.0
+}
+
+event Hotbar_Tele_0_Large
+{
+    SetVisible       LT0_On    1    0.0
+    SetVisible       LT1_On    0    0.0
+    SetVisible       LT2_On    0    0.0
+    SetVisible       LT3_On    0    0.0
+    SetVisible       LT4_On    0    0.0
+    SetVisible       LT5_On    0    0.0
+    SetVisible       LT6_On    0    0.0
+    SetVisible       LT7_On    0    0.0
+    SetVisible       LT8_On    0    0.0
+    SetVisible       LT9_On    0    0.0
+    SetVisible       LT10_On    0    0.0
+}
+
+event Hotbar_Tele_1
+{
+    RunEventChild    MainMenuOverride    Hotbar_Tele_1_Show    0.0
+}
+
+event Hotbar_Tele_1_Show
+{
+    RunEventChild    TeleSlot    Hotbar_Tele_1_Value    0.0
+    RunEventChild    TeleMenu    Hotbar_Tele_1_List    0.0
+    RunEventChild    LargeSaves    Hotbar_Tele_1_Large    0.0
+}
+
+event Hotbar_Tele_1_Value
+{
+    SetVisible       TeleSlot_Value_0    0    0.0
+    SetVisible       TeleSlot_Value_1    1    0.0
+    SetVisible       TeleSlot_Value_2    0    0.0
+    SetVisible       TeleSlot_Value_3    0    0.0
+    SetVisible       TeleSlot_Value_4    0    0.0
+    SetVisible       TeleSlot_Value_5    0    0.0
+    SetVisible       TeleSlot_Value_6    0    0.0
+    SetVisible       TeleSlot_Value_7    0    0.0
+    SetVisible       TeleSlot_Value_8    0    0.0
+    SetVisible       TeleSlot_Value_9    0    0.0
+    SetVisible       TeleSlot_Value_10    0    0.0
+}
+
+event Hotbar_Tele_1_List
+{
+    Animate          Selected    YPos    17    Linear    0.0    0.0
+    SetVisible       Selected_Value_0    0    0.0
+    SetVisible       Selected_Value_1    1    0.0
+    SetVisible       Selected_Value_2    0    0.0
+    SetVisible       Selected_Value_3    0    0.0
+    SetVisible       Selected_Value_4    0    0.0
+    SetVisible       Selected_Value_5    0    0.0
+    SetVisible       Selected_Value_6    0    0.0
+    SetVisible       Selected_Value_7    0    0.0
+    SetVisible       Selected_Value_8    0    0.0
+    SetVisible       Selected_Value_9    0    0.0
+    SetVisible       Selected_Value_10    0    0.0
+}
+
+event Hotbar_Tele_1_Large
+{
+    SetVisible       LT0_On    0    0.0
+    SetVisible       LT1_On    1    0.0
+    SetVisible       LT2_On    0    0.0
+    SetVisible       LT3_On    0    0.0
+    SetVisible       LT4_On    0    0.0
+    SetVisible       LT5_On    0    0.0
+    SetVisible       LT6_On    0    0.0
+    SetVisible       LT7_On    0    0.0
+    SetVisible       LT8_On    0    0.0
+    SetVisible       LT9_On    0    0.0
+    SetVisible       LT10_On    0    0.0
+}
+
+event Hotbar_Tele_2
+{
+    RunEventChild    MainMenuOverride    Hotbar_Tele_2_Show    0.0
+}
+
+event Hotbar_Tele_2_Show
+{
+    RunEventChild    TeleSlot    Hotbar_Tele_2_Value    0.0
+    RunEventChild    TeleMenu    Hotbar_Tele_2_List    0.0
+    RunEventChild    LargeSaves    Hotbar_Tele_2_Large    0.0
+}
+
+event Hotbar_Tele_2_Value
+{
+    SetVisible       TeleSlot_Value_0    0    0.0
+    SetVisible       TeleSlot_Value_1    0    0.0
+    SetVisible       TeleSlot_Value_2    1    0.0
+    SetVisible       TeleSlot_Value_3    0    0.0
+    SetVisible       TeleSlot_Value_4    0    0.0
+    SetVisible       TeleSlot_Value_5    0    0.0
+    SetVisible       TeleSlot_Value_6    0    0.0
+    SetVisible       TeleSlot_Value_7    0    0.0
+    SetVisible       TeleSlot_Value_8    0    0.0
+    SetVisible       TeleSlot_Value_9    0    0.0
+    SetVisible       TeleSlot_Value_10    0    0.0
+}
+
+event Hotbar_Tele_2_List
+{
+    Animate          Selected    YPos    33    Linear    0.0    0.0
+    SetVisible       Selected_Value_0    0    0.0
+    SetVisible       Selected_Value_1    0    0.0
+    SetVisible       Selected_Value_2    1    0.0
+    SetVisible       Selected_Value_3    0    0.0
+    SetVisible       Selected_Value_4    0    0.0
+    SetVisible       Selected_Value_5    0    0.0
+    SetVisible       Selected_Value_6    0    0.0
+    SetVisible       Selected_Value_7    0    0.0
+    SetVisible       Selected_Value_8    0    0.0
+    SetVisible       Selected_Value_9    0    0.0
+    SetVisible       Selected_Value_10    0    0.0
+}
+
+event Hotbar_Tele_2_Large
+{
+    SetVisible       LT0_On    0    0.0
+    SetVisible       LT1_On    0    0.0
+    SetVisible       LT2_On    1    0.0
+    SetVisible       LT3_On    0    0.0
+    SetVisible       LT4_On    0    0.0
+    SetVisible       LT5_On    0    0.0
+    SetVisible       LT6_On    0    0.0
+    SetVisible       LT7_On    0    0.0
+    SetVisible       LT8_On    0    0.0
+    SetVisible       LT9_On    0    0.0
+    SetVisible       LT10_On    0    0.0
+}
+
+event Hotbar_Tele_3
+{
+    RunEventChild    MainMenuOverride    Hotbar_Tele_3_Show    0.0
+}
+
+event Hotbar_Tele_3_Show
+{
+    RunEventChild    TeleSlot    Hotbar_Tele_3_Value    0.0
+    RunEventChild    TeleMenu    Hotbar_Tele_3_List    0.0
+    RunEventChild    LargeSaves    Hotbar_Tele_3_Large    0.0
+}
+
+event Hotbar_Tele_3_Value
+{
+    SetVisible       TeleSlot_Value_0    0    0.0
+    SetVisible       TeleSlot_Value_1    0    0.0
+    SetVisible       TeleSlot_Value_2    0    0.0
+    SetVisible       TeleSlot_Value_3    1    0.0
+    SetVisible       TeleSlot_Value_4    0    0.0
+    SetVisible       TeleSlot_Value_5    0    0.0
+    SetVisible       TeleSlot_Value_6    0    0.0
+    SetVisible       TeleSlot_Value_7    0    0.0
+    SetVisible       TeleSlot_Value_8    0    0.0
+    SetVisible       TeleSlot_Value_9    0    0.0
+    SetVisible       TeleSlot_Value_10    0    0.0
+}
+
+event Hotbar_Tele_3_List
+{
+    Animate          Selected    YPos    49    Linear    0.0    0.0
+    SetVisible       Selected_Value_0    0    0.0
+    SetVisible       Selected_Value_1    0    0.0
+    SetVisible       Selected_Value_2    0    0.0
+    SetVisible       Selected_Value_3    1    0.0
+    SetVisible       Selected_Value_4    0    0.0
+    SetVisible       Selected_Value_5    0    0.0
+    SetVisible       Selected_Value_6    0    0.0
+    SetVisible       Selected_Value_7    0    0.0
+    SetVisible       Selected_Value_8    0    0.0
+    SetVisible       Selected_Value_9    0    0.0
+    SetVisible       Selected_Value_10    0    0.0
+}
+
+event Hotbar_Tele_3_Large
+{
+    SetVisible       LT0_On    0    0.0
+    SetVisible       LT1_On    0    0.0
+    SetVisible       LT2_On    0    0.0
+    SetVisible       LT3_On    1    0.0
+    SetVisible       LT4_On    0    0.0
+    SetVisible       LT5_On    0    0.0
+    SetVisible       LT6_On    0    0.0
+    SetVisible       LT7_On    0    0.0
+    SetVisible       LT8_On    0    0.0
+    SetVisible       LT9_On    0    0.0
+    SetVisible       LT10_On    0    0.0
+}
+
+event Hotbar_Tele_4
+{
+    RunEventChild    MainMenuOverride    Hotbar_Tele_4_Show    0.0
+}
+
+event Hotbar_Tele_4_Show
+{
+    RunEventChild    TeleSlot    Hotbar_Tele_4_Value    0.0
+    RunEventChild    TeleMenu    Hotbar_Tele_4_List    0.0
+    RunEventChild    LargeSaves    Hotbar_Tele_4_Large    0.0
+}
+
+event Hotbar_Tele_4_Value
+{
+    SetVisible       TeleSlot_Value_0    0    0.0
+    SetVisible       TeleSlot_Value_1    0    0.0
+    SetVisible       TeleSlot_Value_2    0    0.0
+    SetVisible       TeleSlot_Value_3    0    0.0
+    SetVisible       TeleSlot_Value_4    1    0.0
+    SetVisible       TeleSlot_Value_5    0    0.0
+    SetVisible       TeleSlot_Value_6    0    0.0
+    SetVisible       TeleSlot_Value_7    0    0.0
+    SetVisible       TeleSlot_Value_8    0    0.0
+    SetVisible       TeleSlot_Value_9    0    0.0
+    SetVisible       TeleSlot_Value_10    0    0.0
+}
+
+event Hotbar_Tele_4_List
+{
+    Animate          Selected    YPos    65    Linear    0.0    0.0
+    SetVisible       Selected_Value_0    0    0.0
+    SetVisible       Selected_Value_1    0    0.0
+    SetVisible       Selected_Value_2    0    0.0
+    SetVisible       Selected_Value_3    0    0.0
+    SetVisible       Selected_Value_4    1    0.0
+    SetVisible       Selected_Value_5    0    0.0
+    SetVisible       Selected_Value_6    0    0.0
+    SetVisible       Selected_Value_7    0    0.0
+    SetVisible       Selected_Value_8    0    0.0
+    SetVisible       Selected_Value_9    0    0.0
+    SetVisible       Selected_Value_10    0    0.0
+}
+
+event Hotbar_Tele_4_Large
+{
+    SetVisible       LT0_On    0    0.0
+    SetVisible       LT1_On    0    0.0
+    SetVisible       LT2_On    0    0.0
+    SetVisible       LT3_On    0    0.0
+    SetVisible       LT4_On    1    0.0
+    SetVisible       LT5_On    0    0.0
+    SetVisible       LT6_On    0    0.0
+    SetVisible       LT7_On    0    0.0
+    SetVisible       LT8_On    0    0.0
+    SetVisible       LT9_On    0    0.0
+    SetVisible       LT10_On    0    0.0
+}
+
+event Hotbar_Tele_5
+{
+    RunEventChild    MainMenuOverride    Hotbar_Tele_5_Show    0.0
+}
+
+event Hotbar_Tele_5_Show
+{
+    RunEventChild    TeleSlot    Hotbar_Tele_5_Value    0.0
+    RunEventChild    TeleMenu    Hotbar_Tele_5_List    0.0
+    RunEventChild    LargeSaves    Hotbar_Tele_5_Large    0.0
+}
+
+event Hotbar_Tele_5_Value
+{
+    SetVisible       TeleSlot_Value_0    0    0.0
+    SetVisible       TeleSlot_Value_1    0    0.0
+    SetVisible       TeleSlot_Value_2    0    0.0
+    SetVisible       TeleSlot_Value_3    0    0.0
+    SetVisible       TeleSlot_Value_4    0    0.0
+    SetVisible       TeleSlot_Value_5    1    0.0
+    SetVisible       TeleSlot_Value_6    0    0.0
+    SetVisible       TeleSlot_Value_7    0    0.0
+    SetVisible       TeleSlot_Value_8    0    0.0
+    SetVisible       TeleSlot_Value_9    0    0.0
+    SetVisible       TeleSlot_Value_10    0    0.0
+}
+
+event Hotbar_Tele_5_List
+{
+    Animate          Selected    YPos    81    Linear    0.0    0.0
+    SetVisible       Selected_Value_0    0    0.0
+    SetVisible       Selected_Value_1    0    0.0
+    SetVisible       Selected_Value_2    0    0.0
+    SetVisible       Selected_Value_3    0    0.0
+    SetVisible       Selected_Value_4    0    0.0
+    SetVisible       Selected_Value_5    1    0.0
+    SetVisible       Selected_Value_6    0    0.0
+    SetVisible       Selected_Value_7    0    0.0
+    SetVisible       Selected_Value_8    0    0.0
+    SetVisible       Selected_Value_9    0    0.0
+    SetVisible       Selected_Value_10    0    0.0
+}
+
+event Hotbar_Tele_5_Large
+{
+    SetVisible       LT0_On    0    0.0
+    SetVisible       LT1_On    0    0.0
+    SetVisible       LT2_On    0    0.0
+    SetVisible       LT3_On    0    0.0
+    SetVisible       LT4_On    0    0.0
+    SetVisible       LT5_On    1    0.0
+    SetVisible       LT6_On    0    0.0
+    SetVisible       LT7_On    0    0.0
+    SetVisible       LT8_On    0    0.0
+    SetVisible       LT9_On    0    0.0
+    SetVisible       LT10_On    0    0.0
+}
+
+event Hotbar_Tele_6
+{
+    RunEventChild    MainMenuOverride    Hotbar_Tele_6_Show    0.0
+}
+
+event Hotbar_Tele_6_Show
+{
+    RunEventChild    TeleSlot    Hotbar_Tele_6_Value    0.0
+    RunEventChild    TeleMenu    Hotbar_Tele_6_List    0.0
+    RunEventChild    LargeSaves    Hotbar_Tele_6_Large    0.0
+}
+
+event Hotbar_Tele_6_Value
+{
+    SetVisible       TeleSlot_Value_0    0    0.0
+    SetVisible       TeleSlot_Value_1    0    0.0
+    SetVisible       TeleSlot_Value_2    0    0.0
+    SetVisible       TeleSlot_Value_3    0    0.0
+    SetVisible       TeleSlot_Value_4    0    0.0
+    SetVisible       TeleSlot_Value_5    0    0.0
+    SetVisible       TeleSlot_Value_6    1    0.0
+    SetVisible       TeleSlot_Value_7    0    0.0
+    SetVisible       TeleSlot_Value_8    0    0.0
+    SetVisible       TeleSlot_Value_9    0    0.0
+    SetVisible       TeleSlot_Value_10    0    0.0
+}
+
+event Hotbar_Tele_6_List
+{
+    Animate          Selected    YPos    97    Linear    0.0    0.0
+    SetVisible       Selected_Value_0    0    0.0
+    SetVisible       Selected_Value_1    0    0.0
+    SetVisible       Selected_Value_2    0    0.0
+    SetVisible       Selected_Value_3    0    0.0
+    SetVisible       Selected_Value_4    0    0.0
+    SetVisible       Selected_Value_5    0    0.0
+    SetVisible       Selected_Value_6    1    0.0
+    SetVisible       Selected_Value_7    0    0.0
+    SetVisible       Selected_Value_8    0    0.0
+    SetVisible       Selected_Value_9    0    0.0
+    SetVisible       Selected_Value_10    0    0.0
+}
+
+event Hotbar_Tele_6_Large
+{
+    SetVisible       LT0_On    0    0.0
+    SetVisible       LT1_On    0    0.0
+    SetVisible       LT2_On    0    0.0
+    SetVisible       LT3_On    0    0.0
+    SetVisible       LT4_On    0    0.0
+    SetVisible       LT5_On    0    0.0
+    SetVisible       LT6_On    1    0.0
+    SetVisible       LT7_On    0    0.0
+    SetVisible       LT8_On    0    0.0
+    SetVisible       LT9_On    0    0.0
+    SetVisible       LT10_On    0    0.0
+}
+
+event Hotbar_Tele_7
+{
+    RunEventChild    MainMenuOverride    Hotbar_Tele_7_Show    0.0
+}
+
+event Hotbar_Tele_7_Show
+{
+    RunEventChild    TeleSlot    Hotbar_Tele_7_Value    0.0
+    RunEventChild    TeleMenu    Hotbar_Tele_7_List    0.0
+    RunEventChild    LargeSaves    Hotbar_Tele_7_Large    0.0
+}
+
+event Hotbar_Tele_7_Value
+{
+    SetVisible       TeleSlot_Value_0    0    0.0
+    SetVisible       TeleSlot_Value_1    0    0.0
+    SetVisible       TeleSlot_Value_2    0    0.0
+    SetVisible       TeleSlot_Value_3    0    0.0
+    SetVisible       TeleSlot_Value_4    0    0.0
+    SetVisible       TeleSlot_Value_5    0    0.0
+    SetVisible       TeleSlot_Value_6    0    0.0
+    SetVisible       TeleSlot_Value_7    1    0.0
+    SetVisible       TeleSlot_Value_8    0    0.0
+    SetVisible       TeleSlot_Value_9    0    0.0
+    SetVisible       TeleSlot_Value_10    0    0.0
+}
+
+event Hotbar_Tele_7_List
+{
+    Animate          Selected    YPos    113    Linear    0.0    0.0
+    SetVisible       Selected_Value_0    0    0.0
+    SetVisible       Selected_Value_1    0    0.0
+    SetVisible       Selected_Value_2    0    0.0
+    SetVisible       Selected_Value_3    0    0.0
+    SetVisible       Selected_Value_4    0    0.0
+    SetVisible       Selected_Value_5    0    0.0
+    SetVisible       Selected_Value_6    0    0.0
+    SetVisible       Selected_Value_7    1    0.0
+    SetVisible       Selected_Value_8    0    0.0
+    SetVisible       Selected_Value_9    0    0.0
+    SetVisible       Selected_Value_10    0    0.0
+}
+
+event Hotbar_Tele_7_Large
+{
+    SetVisible       LT0_On    0    0.0
+    SetVisible       LT1_On    0    0.0
+    SetVisible       LT2_On    0    0.0
+    SetVisible       LT3_On    0    0.0
+    SetVisible       LT4_On    0    0.0
+    SetVisible       LT5_On    0    0.0
+    SetVisible       LT6_On    0    0.0
+    SetVisible       LT7_On    1    0.0
+    SetVisible       LT8_On    0    0.0
+    SetVisible       LT9_On    0    0.0
+    SetVisible       LT10_On    0    0.0
+}
+
+event Hotbar_Tele_8
+{
+    RunEventChild    MainMenuOverride    Hotbar_Tele_8_Show    0.0
+}
+
+event Hotbar_Tele_8_Show
+{
+    RunEventChild    TeleSlot    Hotbar_Tele_8_Value    0.0
+    RunEventChild    TeleMenu    Hotbar_Tele_8_List    0.0
+    RunEventChild    LargeSaves    Hotbar_Tele_8_Large    0.0
+}
+
+event Hotbar_Tele_8_Value
+{
+    SetVisible       TeleSlot_Value_0    0    0.0
+    SetVisible       TeleSlot_Value_1    0    0.0
+    SetVisible       TeleSlot_Value_2    0    0.0
+    SetVisible       TeleSlot_Value_3    0    0.0
+    SetVisible       TeleSlot_Value_4    0    0.0
+    SetVisible       TeleSlot_Value_5    0    0.0
+    SetVisible       TeleSlot_Value_6    0    0.0
+    SetVisible       TeleSlot_Value_7    0    0.0
+    SetVisible       TeleSlot_Value_8    1    0.0
+    SetVisible       TeleSlot_Value_9    0    0.0
+    SetVisible       TeleSlot_Value_10    0    0.0
+}
+
+event Hotbar_Tele_8_List
+{
+    Animate          Selected    YPos    129    Linear    0.0    0.0
+    SetVisible       Selected_Value_0    0    0.0
+    SetVisible       Selected_Value_1    0    0.0
+    SetVisible       Selected_Value_2    0    0.0
+    SetVisible       Selected_Value_3    0    0.0
+    SetVisible       Selected_Value_4    0    0.0
+    SetVisible       Selected_Value_5    0    0.0
+    SetVisible       Selected_Value_6    0    0.0
+    SetVisible       Selected_Value_7    0    0.0
+    SetVisible       Selected_Value_8    1    0.0
+    SetVisible       Selected_Value_9    0    0.0
+    SetVisible       Selected_Value_10    0    0.0
+}
+
+event Hotbar_Tele_8_Large
+{
+    SetVisible       LT0_On    0    0.0
+    SetVisible       LT1_On    0    0.0
+    SetVisible       LT2_On    0    0.0
+    SetVisible       LT3_On    0    0.0
+    SetVisible       LT4_On    0    0.0
+    SetVisible       LT5_On    0    0.0
+    SetVisible       LT6_On    0    0.0
+    SetVisible       LT7_On    0    0.0
+    SetVisible       LT8_On    1    0.0
+    SetVisible       LT9_On    0    0.0
+    SetVisible       LT10_On    0    0.0
+}
+
+event Hotbar_Tele_9
+{
+    RunEventChild    MainMenuOverride    Hotbar_Tele_9_Show    0.0
+}
+
+event Hotbar_Tele_9_Show
+{
+    RunEventChild    TeleSlot    Hotbar_Tele_9_Value    0.0
+    RunEventChild    TeleMenu    Hotbar_Tele_9_List    0.0
+    RunEventChild    LargeSaves    Hotbar_Tele_9_Large    0.0
+}
+
+event Hotbar_Tele_9_Value
+{
+    SetVisible       TeleSlot_Value_0    0    0.0
+    SetVisible       TeleSlot_Value_1    0    0.0
+    SetVisible       TeleSlot_Value_2    0    0.0
+    SetVisible       TeleSlot_Value_3    0    0.0
+    SetVisible       TeleSlot_Value_4    0    0.0
+    SetVisible       TeleSlot_Value_5    0    0.0
+    SetVisible       TeleSlot_Value_6    0    0.0
+    SetVisible       TeleSlot_Value_7    0    0.0
+    SetVisible       TeleSlot_Value_8    0    0.0
+    SetVisible       TeleSlot_Value_9    1    0.0
+    SetVisible       TeleSlot_Value_10    0    0.0
+}
+
+event Hotbar_Tele_9_List
+{
+    Animate          Selected    YPos    145    Linear    0.0    0.0
+    SetVisible       Selected_Value_0    0    0.0
+    SetVisible       Selected_Value_1    0    0.0
+    SetVisible       Selected_Value_2    0    0.0
+    SetVisible       Selected_Value_3    0    0.0
+    SetVisible       Selected_Value_4    0    0.0
+    SetVisible       Selected_Value_5    0    0.0
+    SetVisible       Selected_Value_6    0    0.0
+    SetVisible       Selected_Value_7    0    0.0
+    SetVisible       Selected_Value_8    0    0.0
+    SetVisible       Selected_Value_9    1    0.0
+    SetVisible       Selected_Value_10    0    0.0
+}
+
+event Hotbar_Tele_9_Large
+{
+    SetVisible       LT0_On    0    0.0
+    SetVisible       LT1_On    0    0.0
+    SetVisible       LT2_On    0    0.0
+    SetVisible       LT3_On    0    0.0
+    SetVisible       LT4_On    0    0.0
+    SetVisible       LT5_On    0    0.0
+    SetVisible       LT6_On    0    0.0
+    SetVisible       LT7_On    0    0.0
+    SetVisible       LT8_On    0    0.0
+    SetVisible       LT9_On    1    0.0
+    SetVisible       LT10_On    0    0.0
+}
+
+event Hotbar_Tele_10
+{
+    RunEventChild    MainMenuOverride    Hotbar_Tele_10_Show    0.0
+}
+
+event Hotbar_Tele_10_Show
+{
+    RunEventChild    TeleSlot    Hotbar_Tele_10_Value    0.0
+    RunEventChild    TeleMenu    Hotbar_Tele_10_List    0.0
+    RunEventChild    LargeSaves    Hotbar_Tele_10_Large    0.0
+}
+
+event Hotbar_Tele_10_Value
+{
+    SetVisible       TeleSlot_Value_0    0    0.0
+    SetVisible       TeleSlot_Value_1    0    0.0
+    SetVisible       TeleSlot_Value_2    0    0.0
+    SetVisible       TeleSlot_Value_3    0    0.0
+    SetVisible       TeleSlot_Value_4    0    0.0
+    SetVisible       TeleSlot_Value_5    0    0.0
+    SetVisible       TeleSlot_Value_6    0    0.0
+    SetVisible       TeleSlot_Value_7    0    0.0
+    SetVisible       TeleSlot_Value_8    0    0.0
+    SetVisible       TeleSlot_Value_9    0    0.0
+    SetVisible       TeleSlot_Value_10    1    0.0
+}
+
+event Hotbar_Tele_10_List
+{
+    Animate          Selected    YPos    161    Linear    0.0    0.0
+    SetVisible       Selected_Value_0    0    0.0
+    SetVisible       Selected_Value_1    0    0.0
+    SetVisible       Selected_Value_2    0    0.0
+    SetVisible       Selected_Value_3    0    0.0
+    SetVisible       Selected_Value_4    0    0.0
+    SetVisible       Selected_Value_5    0    0.0
+    SetVisible       Selected_Value_6    0    0.0
+    SetVisible       Selected_Value_7    0    0.0
+    SetVisible       Selected_Value_8    0    0.0
+    SetVisible       Selected_Value_9    0    0.0
+    SetVisible       Selected_Value_10    1    0.0
+}
+
+event Hotbar_Tele_10_Large
+{
+    SetVisible       LT0_On    0    0.0
+    SetVisible       LT1_On    0    0.0
+    SetVisible       LT2_On    0    0.0
+    SetVisible       LT3_On    0    0.0
+    SetVisible       LT4_On    0    0.0
+    SetVisible       LT5_On    0    0.0
+    SetVisible       LT6_On    0    0.0
+    SetVisible       LT7_On    0    0.0
+    SetVisible       LT8_On    0    0.0
+    SetVisible       LT9_On    0    0.0
+    SetVisible       LT10_On    1    0.0
+}

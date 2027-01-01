@@ -1,12 +1,5 @@
 # The HUD Settings menu's preview. Used by build_settings_menu.py; it has no command line of its own.
-#
-# How it works in TF2 (tools/settings_menu.md has more):
-# - The HUD pages show a "Screen" box that stands for a 640 x 480 screen. Its parts are placed in fractions of their parent,
-#   so jh_m_view zooms in by moving and resizing only the Screen, and setting each label's font (Preview_*).
-# - Each setting's logged file (jh_m_<id>) also logs what differs from the default's preview. Where a section and a setting
-#   both decide whether something shows, they're nested boxes, since two logs can't share a key.
-# - Speedos and speedo bars use materials/vgui/logos/jh/custom/, which cycle sample speeds and #base the same files as the
-#   HUD's, so they change when the materials are reloaded.
+# How it works: tools/settings_menu.md (The preview).
 import math
 import re
 from pathlib import Path
@@ -14,7 +7,7 @@ from pathlib import Path
 import build_tempus_speedo as TS
 import menu_controls
 from menu_kit import C_MENU, C_TEXT, COLORS, HUD, IMG, Panel, box, image, label, text_width
-from vtf import texture
+from vtf import flipped as flipped_vmt, texture
 
 SW, SH = 640, 480                # the HUD screen the scene stands for (HudScene.svelte)
 PW, PH = 280, 210                # the preview, 4:3
@@ -267,7 +260,8 @@ def _hud(screen, notes):
     on("tempusBackground", lambda v: [(side_bg, "Visible", int(v)), (centre_bg, "Visible", int(v))])
 
     # the Tempus plugin's speedo, in its own section and the overview, 3 below the top of its background
-    # (tempusspeedobg_base.res). A label per set of speedos, since a log can't write a text with spaces.
+    # (tempusspeedobg_base.res). Its text is a JH_Speedo_* token (resource/chat_english.txt), since a log can't write
+    # spaces or line breaks.
     ts_view = full("TempusSpeedo", 3)
     screen.add(ts_view)
     on_view(lambda vk: [(ts_view, "Visible", int(hud_view(vk, None, "tempusSpeedo")))])
@@ -283,17 +277,22 @@ def _hud(screen, notes):
     # the text: a box per number of speeds, at its position, so moving it logs one key each
     ts_text, ts_texts = {}, []
     for n in TS.BG_TALL:
-        ts_text[n] = pbox(f"Text{n}", 300, 322, 40, 24 * n, 2)
+        ts_text[n] = pbox(f"Text{n}", 280 + TS.BG_PAD, 322, 120, 24 * n, 2)
         ts_view.add(ts_text[n])
 
     def ts_label(parent, letters):
         """The speeds for letters, twice: Additive Color needs its own font, and jh_m_view already sets each label's."""
         pair = [text(Panel(name, "CExLabel", 0, 0, "f0", "f0", 1, MouseInputEnabled=0,
-                           LabelText=" ".join({"H": "520", "V": "390", "A": "650"}[c] for c in letters),
-                           TextAlignment="north", FGColor=TS.DEFAULT_COLOR, CenterWrap=1), family, T_SPEEDOBG)
+                           FGColor=TS.DEFAULT_COLOR), family, T_SPEEDOBG)
                 for name, family in (("Speeds", "Center"), ("SpeedsAdd", "CenterAdd"))]
         parent.add(*pair)
         ts_texts.append(pair)
+        # Center centers each line. Elsewhere they're left aligned, and H on its own, which has no "H:", starts 9 further in
+        indent = round(9 * PW / SW) if letters == "H" else 0
+        on("tempusSpeedoXoff", lambda v: [(t, k, x) for t in pair for k, x in zip(
+            ("TextAlignment", "Wrap", "CenterWrap", "XPos"),
+            ("north", 0, 1, 0) if v == "Center" else ("north-west", 1, 0, indent))])
+        on("tempusSpeedoSuffix", lambda v: [(t, "LabelText", f"#JH_Speedo_{letters}{'_Suffix' if v else ''}") for t in pair])
 
     for n in TS.BG_TALL:
         auto_on, auto_off, section = full("AutoOn", 1), full("AutoOff", 1), full("Section", 1)
@@ -317,7 +316,8 @@ def _hud(screen, notes):
 
     def ts_across(v):
         left = 280 if v in ("", "Center") else min(max(280 + (float(v) - TS.DEFAULT_X) * SW, 0), SW - 80)
-        return [c for n in TS.BG_TALL for c in ((ts_bgs[n], "XPos", pf(left / SW)), (ts_text[n], "XPos", pf((left + 20) / SW)))]
+        text_left = left - 20 if v == "Center" else left + TS.BG_PAD     # its box is 120 wide, the background 80
+        return [c for n in TS.BG_TALL for c in ((ts_bgs[n], "XPos", pf(left / SW)), (ts_text[n], "XPos", pf(text_left / SW)))]
     on("tempusSpeedoXoff", ts_across)
     on("tempusSpeedoAdditive", lambda v: [c for t in ts_texts for c in ((t[0], "Visible", int(not v)), (t[1], "Visible", int(v)))])
     on("tempusSpeedoColor", lambda v: [
@@ -447,7 +447,7 @@ def _casual(screen):
 
     names = [("Soldier", "HUDRedTeamSolid"), ("Demoman", "HUDBlueTeamSolid")]
     chat_w, chat_h = 200, 2 * LINE
-    chat = pbox("Chat", 9, 480 - 361 - chat_h, chat_w, chat_h, 1)
+    chat = pbox("CasualChat", 9, 480 - 361 - chat_h, chat_w, chat_h, 1)
     for i, (name, color) in enumerate(names):
         w = verdana_width(name, 6)
         chat.add(text(plabel(f"Name{i}", 0, i * LINE, w + 4, LINE, 1, name, color, par=(chat_w, chat_h)), "Chat", T_CHAT),
@@ -888,7 +888,9 @@ def _bars(screen, notes):
                         if key_ not in nodes:
                             s_, vals = conds[k]
                             # shown while the setting has one of vals
-                            g = full(f"If_{s_}_{'_'.join(str(v).lower() for v in vals)}", ProportionalToParent=1)
+                            # numbered below the first level, as animations find it by name (menu_anims.py)
+                            g = full(f"If_{s_}_{'_'.join(str(v).lower() for v in vals)}" + (f"_{k + 1}" if k else ""),
+                                     ProportionalToParent=1)
                             on(s_, lambda v, g=g, vals=vals: [(g, "Visible", int(v in vals))])
                             nodes[conds[:k]].add(g)
                             nodes[key_] = g
@@ -1155,7 +1157,7 @@ def write_textures(repo):
     prev = assets / "previews"
     bg = assets / "backgrounds/inimica.png"   # backgrounds.ts: previewBackground
     _photo("background", bg, (2048, 2048), 4 / 3)
-    _photo("background_flipped", bg, (1024, 1024), 4 / 3, flip=True)
+    flipped_vmt("background_flipped", "background", "made by tools/build_preview.py", FOLDER)   # under Mirror World
     for f in prev.glob("shader-*.webp"):
         opt = f.stem[len("shader-"):]
         if opt == "mirror-world":

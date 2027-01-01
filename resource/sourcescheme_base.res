@@ -146,6 +146,24 @@
                 "weight"        "500"
             }
         }
+        "LoadingWindow"  // loadingdialogvac.res and loadingdialognobanner.res
+        {
+            "1"
+            {
+                "name"      "IBM Plex Sans Condensed Regular" [$WINDOWS]
+                "name"      "IBM Plex Sans Condensed" [$LINUX]
+                "Tall"          "24"
+                "antialias"     "1"
+                "weight"        "400"
+            }
+            "2"
+            {
+                "name"          "Tahoma" [!$POSIX]
+                "name"          "Verdana" [$POSIX]
+                "tall"          "22"
+                "weight"        "500"
+            }
+        }
         "DefaultBold"
         {
             "1"

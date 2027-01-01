@@ -133,9 +133,11 @@ def toggle(menu, name, text, w, y, default=False, log=None, note=None):
     return row, h
 
 
-def cvar_toggle(menu, name, text, w, y, cvar, note=None):
+def cvar_toggle(menu, name, text, w, y, cvar, note=None, opposite=None):
     """A cvar toggle. It has the logged checkbox's layers, but each one that changes is a CvarToggleCheckButton, so it always
-    shows the real value. The row's click just toggles the cvar, so it doesn't need a reload. note: a second line under the label."""
+    shows the real value. The row's click just toggles the cvar, so it doesn't need a reload. note: a second line under the label.
+    opposite: a cvar holding the opposite value, which the click toggles too."""
+    command = f"toggle {cvar}" + (f"; toggle {opposite}" if opposite else "")
     h = NOTE_ROW if note else ROW
     cy = (h - CHECK) // 2
     row = box(name, 0, y, w, h, 1)
@@ -162,7 +164,7 @@ def cvar_toggle(menu, name, text, w, y, cvar, note=None):
     glow.add(*[layer(n, i + 1, g, "Menu_Check_Glow", CHECK + 8, "Blank", c)
                for i, (n, g, c) in enumerate(CHECK_GLOW)])
     # One click for both states, so its hover image has no glow: a ticked box loses its glow while hovered
-    row.add(click("Click", 0, 0, w, h, 10, f"toggle {cvar}", _row_hover(w, x, cy, False, h), reload=False),
+    row.add(click("Click", 0, 0, w, h, 10, command, _row_hover(w, x, cy, False, h), reload=False),
             *_labels(text, w, note), off, top, glow)
     return row, h
 
@@ -385,8 +387,8 @@ def _control_key(name, x, y, w, h, command=None, danger=False):
 
 
 def _color_grid(b, top, chosen, picks, close, again=None):
-    """The 20 colours as small radio tiles, 5 a row. One Selected layer is pinned to the chosen tile, so picking a colour only
-    logs the pin and the name. picks(colour) gives a tile's command; clicking the chosen one runs again, or close without it."""
+    """The 20 colours as small radio tiles, 5 a row. One Selected layer is moved to the chosen tile, so picking a colour only
+    logs the position and the name. picks(colour) gives a tile's command; clicking the chosen one runs again, or close without it."""
     th = COLOR_SWATCH_H + COLOR_BAR_H
     for i, colour in enumerate(COLORS):
         x, y = 3 + (i % 5) * (COLOR_TILE_W + 2), top + (i // 5) * (th + 2)
@@ -394,9 +396,10 @@ def _color_grid(b, top, chosen, picks, close, again=None):
                         picks(colour), False, fill("Swatch", 0, 0, COLOR_TILE_W, COLOR_SWATCH_H, 1, f"m0re{colour}"))
         t.children = [p for p in t.children if p.name != "On"]  # one Selected layer is shared instead
         b.add(t)
-    sel = box("Selected", 0, 0, COLOR_TILE_W, th, 5, visible=chosen is not None, MouseInputEnabled=1,
-              Pin_To_Sibling=f"Tile_{chosen or COLORS[0]}", Pin_Corner_To_Sibling="PIN_TOPLEFT",
-              Pin_To_Sibling_Corner="PIN_TOPLEFT")
+    # moved by position: an animation can't set a pin (menu_anims.py). Not named Selected, as logs from when it was
+    # pinned would still pin it
+    at = child(b, f"Tile_{chosen or COLORS[0]}").keys
+    sel = box("Picked", at["XPos"], at["YPos"], COLOR_TILE_W, th, 5, visible=chosen is not None, MouseInputEnabled=1)
     # the bar over the whole tile, so hovering the colour lights it too
     name_bar = selected_button("Name", 0, 0, COLOR_TILE_W, th, 5, chosen or COLORS[0], "Menu_Option", "bottom_edge",
                                command=again or close, bar=(COLOR_SWATCH_H, COLOR_BAR_H))
@@ -496,7 +499,8 @@ def color_picker(menu, b, extras, default_look, dynamic, picks, close, chosen, n
         changes = [(child(items[e], "On"), "Visible", int(value == e)) for e in extras]
         changes.append((sel, "Visible", int(value in COLORS)))
         if value in COLORS:
-            changes += [(sel, "Pin_To_Sibling", f"Tile_{value}"), (sel_name, "LabelText", value)]
+            tile = child(b, f"Tile_{value}").keys
+            changes += [(sel, "XPos", tile["XPos"]), (sel, "YPos", tile["YPos"]), (sel_name, "LabelText", value)]
         return changes
 
     return selection
@@ -698,7 +702,7 @@ def sprays(menu, name, text, w, y, options, default, images, default_text, strip
     """A spray picker: a 44-unit thumbnail of the pick, two rows tall, and a popover with a Default item (the slot's own decal,
     named default_text) and then the sprays as image tiles (spray_layout). options[0] is "Default"; images[i]: option i's
     thumbnail; strips[i], if any: a version's own strip image (4:1), in place of the clipped thumbnail. A Selected layer for each
-    tile size is pinned to the picked tile. The names are in Menu_Tag, the size that fits the longest on one line."""
+    tile size moves to the picked tile. The names are in Menu_Tag, the size that fits the longest on one line."""
     assert options[0] == "Default"
     log = LogFile(menu.alias(name))
     h = NOTE_ROW
@@ -750,9 +754,7 @@ def sprays(menu, name, text, w, y, options, default, images, default_text, strip
     # the selected tile, one for each tile size: clicking it picks that spray again, or closes the picker
     def selected(sel_name, ih, first):
         th = ih + SPRAY_BAR_H
-        sel = box(sel_name, 0, 0, tw, th, 5, visible=d == first, MouseInputEnabled=1,
-                  Pin_To_Sibling=f"Tile{first}", Pin_Corner_To_Sibling="PIN_TOPLEFT",
-                  Pin_To_Sibling_Corner="PIN_TOPLEFT")
+        sel = box(sel_name, *tiles[options[first]][:2], tw, th, 5, visible=d == first, MouseInputEnabled=1)
         bar = selected_button("Name", 0, 0, tw, th, 5, options[first], "Menu_Tag", "bottom_edge",
                               command=rp["again"] if rp else f"{menu.popup.name}_clear", bar=(ih, SPRAY_BAR_H))
         sel.add(bar, bordered("Frame", 0, 0, tw, th, 6, B_TILE_ON), rounded(tw, th, 7, "Popover", "Lamp_Edge"))
@@ -762,8 +764,8 @@ def sprays(menu, name, text, w, y, options, default, images, default_text, strip
     is_strip = [False] + [tiles[o][2] for o in options[1:]]
     first_tile = next(i for i in range(1, len(options)) if not is_strip[i])
     first_strip = next(i for i in range(1, len(options)) if is_strip[i])
-    sel_tile, bar_tile = selected("Selected", SPRAY_IMG_H, d if d and not is_strip[d] else first_tile)
-    sel_strip, bar_strip = selected("Selected_Strip", SPRAY_STRIP_H, d if is_strip[d] else first_strip)
+    sel_tile, bar_tile = selected("Picked", SPRAY_IMG_H, d if d and not is_strip[d] else first_tile)
+    sel_strip, bar_strip = selected("Picked_Strip", SPRAY_STRIP_H, d if is_strip[d] else first_strip)
     sel_tile.keys["Visible"] = int(d != 0 and not is_strip[d])
     sel_strip.keys["Visible"] = int(is_strip[d])
     for i, option in enumerate(options):
@@ -774,7 +776,7 @@ def sprays(menu, name, text, w, y, options, default, images, default_text, strip
                     if b_.keys.get("Visible", 1) != int(b_.name == f"Badge_{spray_kind(option)}")]
         if i:
             sel, bar = (sel_strip, bar_strip) if is_strip[i] else (sel_tile, bar_tile)
-            changes += [(sel, "Pin_To_Sibling", f"Tile{i}"), (bar.text, "LabelText", option)]
+            changes += [(sel, "XPos", tiles[option][0]), (sel, "YPos", tiles[option][1]), (bar.text, "LabelText", option)]
         log.value(menu.alias(name, f"o{i}"), [] if i == d else changes)
     return row, h
 
@@ -833,7 +835,7 @@ def reset_control(menu, name, x, y, text, title, message, reset_command, bw=None
     btn_y = msg_y + msg_h + 8
     dh = btn_y + btn_h + 8
     ox, oy = menu.origin
-    ctl, opened, ctl_click = _control_key("Control", x, y, bw, 20, danger=True)
+    ctl, opened, ctl_click = _control_key("ResetControl", x, y, bw, 20, danger=True)
     b, open_alias = menu.popover(name, ox + x + bw - dw, oy + y + 20, dw, dh, opened)
     ctl_click.keys["Command"] = f"engine {open_alias}; jh_reload_keepmenu"
     ctl.add(key_text("Text", bw, 20, 13, text, "Menu_Option", C_TEXT))

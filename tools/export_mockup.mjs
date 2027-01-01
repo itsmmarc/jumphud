@@ -7,7 +7,6 @@
 // It loads the modules through the mockup's own Vite setup (SvelteKit's $lib alias, Svelte runes), so it needs the
 // mockup's node_modules (npm install there).
 import { createRequire } from "node:module";
-import { execSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -29,11 +28,6 @@ try {
     const settings = await server.ssrLoadModule("/src/lib/mockups/settings.svelte.ts");
     const fonts = await server.ssrLoadModule("/src/lib/mockups/fonts.ts");
     const colors = await server.ssrLoadModule("/src/lib/m0reColors.ts");
-    let commit = "unknown";
-    try {
-        commit = execSync("git rev-parse --short HEAD", { cwd: repo }).toString().trim();
-        if (execSync("git status --porcelain src", { cwd: repo }).toString().trim()) commit += " (with uncommitted changes)";
-    } catch {}
     // Speedo static colours, and what a menu button's menu sets, aren't on a page; getSetting finds them
     const hidden = [];
     for (const page of settings.pages)
@@ -44,7 +38,6 @@ try {
                     if (s.type === "button") hidden.push(...s.sets.map(settings.getSetting));
                 }
     const out = {
-        source: `jumphud-svelte ${commit}`,
         repo: repo.replaceAll("\\", "/"),
         pages: settings.pages,
         hidden,
@@ -60,7 +53,7 @@ try {
     };
     writeFileSync(join(here, "mockup_settings.json"), JSON.stringify(out, null, 2) + "\n");
     const count = settings.pages.flatMap((p) => p.sections.flatMap((s) => s.groups.flatMap((g) => g.settings))).length;
-    console.log(`${out.source}: ${settings.pages.length} pages, ${count} settings -> tools/mockup_settings.json`);
+    console.log(`${settings.pages.length} pages, ${count} settings -> tools/mockup_settings.json`);
 } finally {
     await server.close();
 }

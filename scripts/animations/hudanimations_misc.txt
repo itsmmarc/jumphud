@@ -7,8 +7,11 @@ event HudSpyDisguiseChanged
     RunEvent      HudSpyDisguiseHide             0.7
 }
 
+// The game also runs this on every spawn and HUD reload (CHud::ResetHUD), straight after cancelling every animation, and then
+// finishes it instantly. So it's where the timers are cleared (hudanimations_pipetimer.txt)
 event HudSpyDisguiseHide
 {
+    RunEvent      Timers_Clear                   0.0
     Animate       PlayerStatusSpyOutlineImage    Position    "-150 rs1"           Linear    0.0      0.2
     Animate       PlayerStatusSpyOutlineImage    Size        "55 55"              Linear    0.0      0.2
     Animate       PlayerStatusSpyOutlineImage    Alpha       255                  Linear    0.2      0.1

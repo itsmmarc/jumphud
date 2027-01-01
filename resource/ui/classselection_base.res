@@ -210,6 +210,89 @@
         "Pin_To_Sibling_Corner"						"PIN_CENTER_BOTTOM"
     }
 
+    //==================================================================================================================================================
+    // ROTATING LAUNCHERS
+    // ui_class01.mdl is an invisible spinning "weapon_bone" (tools/build_weapon_spin.py) that the game's launchers attach to
+    //==================================================================================================================================================
+    "RocketLauncherModel"
+    {
+        "ControlName"								"CModelPanel"
+        "FieldName"									"RocketLauncherModel"
+        "XPos"										"c-148"
+        "YPos"										"95"
+        "ZPos"										"8"
+        "Wide"										"120"
+        "Tall"										"90"
+        "Visible"									"1"
+        "Enabled"									"1"
+        "fov"										"30"
+        "MouseInputEnabled"							"0"
+
+        "Model"
+        {
+            "modelname"								"models/vgui/ui_class01.mdl"
+            "skin"									"0"
+            "angles_x"								"0"
+            "angles_y"								"0"
+            "angles_z"								"0"
+            "origin_x"								"130"
+            "origin_y"								"0"
+            "origin_z"								"0"
+            "spotlight"								"1"
+
+            "animation"
+            {
+                "name"								"spin"
+                "sequence"							"rocketlauncher"
+                "default"							"1"
+            }
+            "attached_model"
+            {
+                "modelname"							"models/weapons/c_models/c_rocketlauncher/c_rocketlauncher.mdl"
+                "skin"								"0"
+            }
+        }
+    }
+    "StickyLauncherModel"
+    {
+        "ControlName"								"CModelPanel"
+        "FieldName"									"StickyLauncherModel"
+        "XPos"										"c25"
+        "YPos"										"95"
+        "ZPos"										"8"
+        "Wide"										"120"
+        "Tall"										"90"
+        "Visible"									"1"
+        "Enabled"									"1"
+        "fov"										"30"
+        "MouseInputEnabled"							"0"
+
+        "Model"
+        {
+            "modelname"								"models/vgui/ui_class01.mdl"
+            "skin"									"0"
+            "angles_x"								"0"
+            "angles_y"								"0"
+            "angles_z"								"0"
+            "origin_x"								"130"
+            "origin_y"								"0"
+            "origin_z"								"0"
+            "spotlight"								"1"
+
+            "animation"
+            {
+                "name"								"spin"
+                "sequence"							"stickybomb_launcher"
+                "default"							"1"
+            }
+            "attached_model"
+            {
+                "modelname"							"models/weapons/c_models/c_stickybomb_launcher/c_stickybomb_launcher.mdl"
+                "skin"								"0"
+            }
+        }
+    }
+
 // CASUAL CLASS SELECTION
     "Scout"
     {

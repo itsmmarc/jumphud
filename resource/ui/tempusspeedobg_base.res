@@ -19,7 +19,7 @@
         "Lines1"	// 1 speedo
         {
             "ControlName"                   "EditablePanel"
-            "xpos"                          "cs-0.5"
+            "xpos"                          "p0.4555-2"	// sm_speedo_xoff 0.4555, less 2 (jh_tspeedobg_x.txt)
             "ypos"                          "319"	// sm_speedo_yoff 0.67 (jh_tspeedobg_y.txt)
             "zpos"                          "1"
             "proportionaltoparent"          "1"
@@ -36,7 +36,7 @@
         "Lines2"	// 2 speedos
         {
             "ControlName"                   "EditablePanel"
-            "xpos"                          "cs-0.5"
+            "xpos"                          "p0.4555-2"	// sm_speedo_xoff 0.4555, less 2 (jh_tspeedobg_x.txt)
             "ypos"                          "319"	// sm_speedo_yoff 0.67 (jh_tspeedobg_y.txt)
             "zpos"                          "1"
             "proportionaltoparent"          "1"
@@ -53,7 +53,7 @@
         "Lines3"	// 3 speedos
         {
             "ControlName"                   "EditablePanel"
-            "xpos"                          "cs-0.5"
+            "xpos"                          "p0.4555-2"	// sm_speedo_xoff 0.4555, less 2 (jh_tspeedobg_x.txt)
             "ypos"                          "319"	// sm_speedo_yoff 0.67 (jh_tspeedobg_y.txt)
             "zpos"                          "1"
             "proportionaltoparent"          "1"

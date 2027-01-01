@@ -1,4 +1,4 @@
-# Writes cfg/jh/settings/tempusspeedo.cfg: the Tempus speedo's position, color, additive and background aliases
+# Writes cfg/jh/settings/tempusspeedo.cfg: the Tempus speedo's position, color, suffix, additive and background aliases
 # (HUD Settings > Speedos > Tempus Speedo). Usage, from the HUD root: python tools/build_tempus_speedo.py
 # build_settings_menu.py and build_preview.py import the positions from here.
 import re
@@ -10,6 +10,7 @@ DEFAULT_X = 0.4555                   # sm_speedo_xoff's default: where the text'
 CENTER = "c"                         # sm_speedo_xoff -1, exactly centered: only the Speedo Position menu picks it
 XS = [*range(101), CENTER]           # the horizontal positions, in hundredths
 DEFAULT_COLOR = "255 50 50 255"      # the plugin's own color: only how the menu shows Default, never sent
+BG_PAD = 2                           # how far the background starts before the text. At the default on 16:9, it's centered
 BG_TALL = {1: 24, 2: 42, 3: 60}      # the background for 1, 2 or 3 speedos (resource/ui/tempusspeedobg_base.res)
 OPACITIES = {"lightest": "TransparentLightestBlack", "light": "TransparentLightBlack",
              "medium": "TransparentMediumBlack", "dark": "TransparentBlack", "black": "Black"}
@@ -30,13 +31,13 @@ def bg_top(v, lines):
 
 
 def bg_left(v):
-    """The background's xpos for a horizontal position, as a fraction of the screen's width. It's 80 wide and centered at the
-    default. It stops at the screen's edges, as TF2 keeps the text on the screen."""
+    """The background's xpos for a horizontal position: BG_PAD left of the text, which the plugin puts at a fraction of the
+    screen's width. It stops at the right edge, as TF2 keeps the text on the screen."""
     if v == CENTER:
         return "cs-0.5"
-    if v < 2 or v >= 90:
-        return "0" if v < 2 else "rs1"
-    return f"p{v / 100 + 0.5 - DEFAULT_X:.4f}-40"
+    if v == 0 or v >= 92:
+        return "0" if v == 0 else "rs1"
+    return f"p{v / 100:.2f}-{BG_PAD}"
 
 
 def value(v):
@@ -61,7 +62,7 @@ def main():
     out = [rule, "// TEMPUS SPEEDO (HUD Settings > Speedos > Tempus Speedo). Made by tools/build_tempus_speedo.py: change it there.",
            "// jh_tspeedo_y_<n>, jh_tspeedo_x_<n> and jh_tspeedo_c_<color> only run the Tempus command. The ones with a p (yp, xp, cp) also save it.",
            "// The saved files hold one alias name and are exec'd. An empty file sends nothing, so the player's own configs aren't overridden.",
-           "// jh_tempusspeedo_load runs the saved position and color, then the player's own (#user/tempus_speedo.cfg).",
+           "// jh_tempusspeedo_load runs the saved position, color and suffix, then the player's own (#user/tempus_speedo.cfg).",
            "// jh_tempusspeedo_spawn turns on the speedos picked for Auto enable speedos on spawn. Not run by the hotbar's buttons, as it would undo them.", rule]
 
     def files(*names):
@@ -69,13 +70,13 @@ def main():
             out.append(f'alias {n}_clear "sixense_clear_bindings; sixense_write_bindings jumphud/{n}.txt"')
             out.append(f'alias {n}_log "con_logfile cfg/jumphud/{n}.txt"')
 
-    files("jh_tspeedo_y", "jh_tspeedo_x", "jh_tspeedo_c", "jh_tspeedo_additive", "jh_tspeedobg_y", "jh_tspeedobg_x", "jh_tspeedobg_lines", "jh_tspeedobg_round", "jh_tspeedobg_alpha",
+    files("jh_tspeedo_y", "jh_tspeedo_x", "jh_tspeedo_c", "jh_tspeedo_suffix", "jh_tspeedo_additive", "jh_tspeedobg_y", "jh_tspeedobg_x", "jh_tspeedobg_lines", "jh_tspeedobg_round", "jh_tspeedobg_alpha",
           "jh_tspeedo_spawn", "jh_tspeedo_auto")
-    out += ["", 'alias jh_tempusspeedo_apply "exec jumphud/jh_tspeedo_y.txt; exec jumphud/jh_tspeedo_x.txt; exec jumphud/jh_tspeedo_c.txt"',
+    out += ["", 'alias jh_tempusspeedo_apply "exec jumphud/jh_tspeedo_y.txt; exec jumphud/jh_tspeedo_x.txt; exec jumphud/jh_tspeedo_c.txt; exec jumphud/jh_tspeedo_suffix.txt"',
             "// a position and color set in the player's file replace the ones picked in the menu",
             'alias jh_tempusspeedo_load "jh_tempusspeedo_apply; exec #user/tempus_speedo.cfg"',
-            "// back to the defaults (jh_customization_reset). Sends nothing to the server",
-            'alias jh_tempusspeedo_reset "jh_tspeedo_yp_reset; jh_tspeedo_xp_reset; jh_tspeedo_cp_default; jh_tspeedo_additive_on; jh_tspeedobg_lines_clear; '
+            "// back to the defaults (jh_customization_reset). Only the color and suffix are sent to the server",
+            'alias jh_tempusspeedo_reset "jh_tspeedo_yp_reset; jh_tspeedo_xp_reset; jh_tspeedo_cp_default; jh_tspeedo_suffix_reset; jh_tspeedo_additive_on; jh_tspeedobg_lines_clear; '
             'jh_tspeedobg_round_clear; jh_tspeedobg_alpha_clear; jh_tspeedo_auto_clear; jh_tspeedo_spawn_clear"']
 
     out += ["", "// AUTO ENABLE ON SPAWN. jh_tspeedo_s_<speedos> sets all three, so the ones that aren't picked turn off.",
@@ -98,6 +99,12 @@ def main():
         n = c.lower()
         out.append(f'alias jh_tspeedo_cp_{n} "jh_tspeedo_c_clear; jh_tspeedo_c_log; echo jh_tspeedo_c_{n}; console_unlog; jh_tspeedo_c_{n}"')
     out.append('alias jh_tspeedo_cp_default "jh_tspeedo_c_clear; sm_speedored; sm_speedored"    // the second sm_speedored goes back to the plugin default')
+
+    out += ["", "// SUFFIX: the u/s after each speed, on by default. Picking either saves it, so an empty file (never picked, or Reset) sends nothing on spawn"]
+    for n, state in ((1, "on"), (0, "off")):
+        out.append(f'alias jh_tspeedo_suffix_{n} "sm_speedosuffix {n}"')
+        out.append(f'alias jh_tspeedo_suffix_{state} "jh_tspeedo_suffix_clear; jh_tspeedo_suffix_log; echo jh_tspeedo_suffix_{n}; console_unlog; jh_tspeedo_suffix_{n}"')
+    out.append('alias jh_tspeedo_suffix_reset "jh_tspeedo_suffix_clear; jh_tspeedo_suffix_1"    // the saved file stays empty, like Default color')
 
     out += ["", "// ADDITIVE COLOR: \"additive\" on the CenterPrintText font (resource/clientscheme.res), 1 by default. Only changes after a restart",
             'alias jh_tspeedo_additive_on "jh_tspeedo_additive_clear"',

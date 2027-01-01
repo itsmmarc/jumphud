@@ -1,5 +1,4 @@
 {
-  "source": "jumphud-svelte 4fbcec2",
   "repo": "D:/Files/_DEV/jumphud-svelte",
   "pages": [
     {
@@ -417,7 +416,7 @@
                   "type": "toggle",
                   "id": "rocketTimer",
                   "label": "Show Rocket Firing Speed Timer",
-                  "default": true
+                  "default": false
                 },
                 {
                   "type": "choice",
@@ -515,7 +514,7 @@
                   "type": "toggle",
                   "id": "stickyTimer",
                   "label": "Show Sticky Arm Timer",
-                  "default": true
+                  "default": false
                 },
                 {
                   "type": "choice",
@@ -556,7 +555,7 @@
                   "type": "toggle",
                   "id": "pipeTimer",
                   "label": "Show Pipe Timer",
-                  "default": true
+                  "default": false
                 },
                 {
                   "type": "choice",
@@ -608,17 +607,6 @@
               "title": "Scoreboard",
               "settings": [
                 {
-                  "type": "choice",
-                  "control": "tiles",
-                  "id": "scoreboardStyle",
-                  "label": "Style",
-                  "options": [
-                    "Simple",
-                    "Detailed"
-                  ],
-                  "default": "Simple"
-                },
-                {
                   "type": "toggle",
                   "id": "scoreboardMouse",
                   "label": "Allow Mouse Input",
@@ -628,7 +616,7 @@
                   "type": "toggle",
                   "id": "scoreboardPing",
                   "label": "Show Ping As Text",
-                  "default": false
+                  "default": true
                 }
               ]
             },
@@ -1294,6 +1282,13 @@
                 },
                 {
                   "type": "toggle",
+                  "id": "tempusSpeedoSuffix",
+                  "label": "Speedo Suffix",
+                  "default": true,
+                  "appliesNow": true
+                },
+                {
+                  "type": "toggle",
                   "id": "tempusSpeedoAuto",
                   "label": "Auto enable speedos on spawn",
                   "default": false,
@@ -1808,7 +1803,7 @@
                     "Glass",
                     "Clear"
                   ],
-                  "default": "Default",
+                  "default": "Glass",
                   "tags": [
                     "Jump only"
                   ]
@@ -1906,6 +1901,24 @@
           "id": "visibility",
           "title": "Visibility",
           "groups": [
+            {
+              "id": "map",
+              "title": "Map",
+              "settings": [
+                {
+                  "type": "toggle",
+                  "id": "drawFog",
+                  "label": "Draw Fog",
+                  "default": true
+                },
+                {
+                  "type": "toggle",
+                  "id": "drawBrushModels",
+                  "label": "Draw Brush Models",
+                  "default": true
+                }
+              ]
+            },
             {
               "id": "water",
               "title": "Water",
@@ -2033,7 +2046,12 @@
                   ],
                   "default": "Medium"
                 }
-              ],
+              ]
+            },
+            {
+              "id": "spraypaintBinds",
+              "title": "Binds",
+              "settings": [],
               "info": "sprayBinds"
             }
           ]
@@ -2148,7 +2166,14 @@
           ],
           "groups": [
             {
-              "id": "sprayBinds",
+              "id": "sprayMenu",
+              "title": "Spray Menu",
+              "settings": [],
+              "info": "sprayMenuBind"
+            },
+            {
+              "id": "sprayCommands",
+              "title": "Spray Commands",
               "settings": [],
               "info": "tempusSprayBinds"
             }
@@ -2398,6 +2423,8 @@
     "tfXhairRed",
     "tfXhairGreen",
     "tfXhairBlue",
+    "drawFog",
+    "drawBrushModels",
     "drawWater",
     "drawWaterFog",
     "drawStaticProps",

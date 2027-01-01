@@ -60,6 +60,13 @@
                 "blur"              "0"
             }
         }
+        "m0refont11_Shadow"
+        {
+            "1"
+            {
+                "blur"              "0"
+            }
+        }
         "m0refont12_Shadow"
         {
             "1"
@@ -95,6 +102,13 @@
                 "blur"              "0"
             }
         }
+        "m0refont40_Shadow"
+        {
+            "1"
+            {
+                "blur"              "0"
+            }
+        }
         "MatchSummaryStatsAndMedals_Shadow"
         {
             "1"
@@ -124,6 +138,13 @@
             }
         }
         "Score_Small_Shadow"
+        {
+            "1"
+            {
+                "blur"              "0"
+            }
+        }
+        "ScoreboardVerySmall_Shadow"
         {
             "1"
             {

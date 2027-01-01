@@ -81,6 +81,11 @@
 // =========================================================
 "#base"         "../resource/ui/speedo.res"
 // =========================================================
+// SLOT KEY MENUS
+// =========================================================
+// here and not in hudplayerclass.res, which is hidden while dead or spectating
+"#base"         "../resource/ui/slotmenus.res"
+// =========================================================
 // MAIN FONT ALIGNMENT
 // =========================================================
 // Centred for every main font but Coolvetica Italic, which logs hudlayout_font_prim_unalign.res. Below casual and health,

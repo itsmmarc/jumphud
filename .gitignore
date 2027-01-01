@@ -3,3 +3,4 @@ sound.cache
 tools/__pycache__/
 .claude/
 .vscode/
+updater/jumphud_update_log.txt

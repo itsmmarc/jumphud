@@ -337,6 +337,16 @@
                 "antialias"         "1"
             }
         }
+        "m0refont11_Shadow"
+        {
+            "1"
+            {
+                "name"              "IBM Plex Mono Regular" [$WINDOWS]
+                "name"              "IBM Plex Mono" [$LINUX]
+                "tall"              "11"
+                "antialias"         "1"
+            }
+        }
         "m0refont11Shadow"
         {
             "1"
@@ -575,6 +585,26 @@
                 "antialias"         "1"
             }
         }
+        "m0refont40"
+        {
+            "1"
+            {
+                "name"              "IBM Plex Mono Regular" [$WINDOWS]
+                "name"              "IBM Plex Mono" [$LINUX]
+                "tall"              "40"
+                "antialias"         "1"
+            }
+        }
+        "m0refont40_Shadow"
+        {
+            "1"
+            {
+                "name"              "IBM Plex Mono Regular" [$WINDOWS]
+                "name"              "IBM Plex Mono" [$LINUX]
+                "tall"              "40"
+                "antialias"         "1"
+            }
+        }
         "m0refont48"
         {
             "1"
@@ -592,6 +622,16 @@
                 "name"              "IBM Plex Mono Regular" [$WINDOWS]
                 "name"              "IBM Plex Mono" [$LINUX]
                 "tall"              "58"
+                "antialias"         "1"
+            }
+        }
+        "m0refont60"
+        {
+            "1"
+            {
+                "name"              "IBM Plex Mono Regular" [$WINDOWS]
+                "name"              "IBM Plex Mono" [$LINUX]
+                "tall"              "60"
                 "antialias"         "1"
             }
         }

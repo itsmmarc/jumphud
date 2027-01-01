@@ -6,7 +6,7 @@
         "wide"                      "2"
         "tall"                      "22"	// also the fill's start in hudanimations_stickytimer.txt
         "xpos"                      "cs-0.5+14"	// right of the crosshair, as far out as the horizontal bar is below it
-        "ypos"                      "cs-0.5"
+        "ypos"                      "cs-0.5-45"	// centred on the screen: HudDemomanPipes is at 45
         "StickyTimer_Fill"
         {
             "visible"                   "0"

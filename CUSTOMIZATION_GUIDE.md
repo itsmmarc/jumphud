@@ -124,7 +124,7 @@ The input display only works with the HUD's binds (see [Binds](#binds)). It uses
 
 | Option                                                     | Choices              | Default    |
 | ---------------------------------------------------------- | -------------------- | ---------- |
-| Rocket Firing Speed Timer > Show Rocket Firing Speed Timer | On, off              | On         |
+| Rocket Firing Speed Timer > Show Rocket Firing Speed Timer | On, off              | Off        |
 | Rocket Firing Speed Timer > Style                          | Horizontal, Vertical | Horizontal |
 | Rocket Firing Speed Timer > Main Color                     | Standard colors      | Blue       |
 | Rocket Firing Speed Timer > Flash Color                    | Standard colors      | Green      |
@@ -144,12 +144,12 @@ The rocket firing speed timer only works with the HUD's binds (see [Binds](#bind
 | Sticky Count > Show 0 Stickies           | On, off                                            | Off           |
 | Sticky Count > 0 Stickies Color          | Standard colors                                    | White         |
 | Sticky Count > Sticky Arming Color       | Standard colors                                    | Grey          |
-| Sticky Arm Timer > Show Sticky Arm Timer | On, off                                            | On            |
+| Sticky Arm Timer > Show Sticky Arm Timer | On, off                                            | Off           |
 | Sticky Arm Timer > Style                 | Horizontal, Vertical                               | Horizontal    |
 | Sticky Arm Timer > Main Color            | Standard colors                                    | Blue          |
 | Sticky Arm Timer > Flash Color           | Standard colors                                    | Green         |
 | Sticky Arm Timer > Outline Color         | Standard colors                                    | White         |
-| Pipe Timer > Show Pipe Timer             | On, off                                            | On            |
+| Pipe Timer > Show Pipe Timer             | On, off                                            | Off           |
 | Pipe Timer > Type                        | Crosshair Bar, Charge Bar, Separate Bar            | Crosshair Bar |
 | Pipe Timer > Main Color                  | Standard colors                                    | Blue          |
 | Pipe Timer > Flash Color                 | Standard colors                                    | Green         |
@@ -167,7 +167,6 @@ The sticky arm timer uses the arm time of the stock Stickybomb Launcher and the 
 
 | Option                         | Choices               | Default |
 | ------------------------------ | --------------------- | ------- |
-| Scoreboard > Style             | Simple, Detailed      | Simple  |
 | Scoreboard > Allow Mouse Input | On, off (TF2 setting) |         |
 | Scoreboard > Show Ping As Text | On, off (TF2 setting) |         |
 
@@ -257,6 +256,7 @@ These change the Tempus plugin's own speedo, which you turn on with the Tempus s
 | Position                     | Move Speedo opens the in-game Speedo Position menu          | Not set  |
 | Color                        | Default, Rainbow, standard colors                           | Default  |
 | Additive Color               | On, off (**Restart**)                                       | On       |
+| Speedo Suffix                | On, off. Shows u/s after each speed                         | On       |
 | Auto enable speedos on spawn | On, off                                                     | Off      |
 | Speedos                      | H, V and A, each on or off (only shown with auto enable on) | H        |
 | Background > Show Background | On, off                                                     | Off      |
@@ -272,7 +272,7 @@ These change the Tempus plugin's own speedo, which you turn on with the Tempus s
 
 **Auto enable speedos on spawn** turns on the speedos you pick (H: horizontal, V: vertical, A: absolute) and turns off the others. It needs the class configs in the [config guide](CONFIG_GUIDE.md). Picking speedos also sets the background's Height to fit them, which you can still change after.
 
-Position and color apply as soon as you pick them. They're applied again when you use the Tempus speedo keys, and when you spawn if you've set up the class configs in the [config guide](CONFIG_GUIDE.md).
+Position, color and suffix apply as soon as you pick them. They're applied again when you use the Tempus speedo keys, and when you spawn if you've set up the class configs in the [config guide](CONFIG_GUIDE.md).
 
 # Dynamic color ranges
 
@@ -367,13 +367,13 @@ You can only use one shader at a time. Some are very dark, so try using them wit
 
 | Option   | Choices               | Default |
 | -------- | --------------------- | ------- |
-| Luxels   | Default, Glass, Clear | Default |
+| Luxels   | Default, Glass, Clear | Glass   |
 | Triggers | Default, Hex          | Hex     |
 | Tools    | Default, Tile         | Default |
 
 **Tools** changes both toolsblack and toolswhite. Use the hotbar on the pause menu to show triggers and luxels.
 
-Custom trigger and tools textures don't work on maps that include their own versions. After leaving one of these maps, click **Apply Changes** to get your textures back. They can also cause errors when packing a map in Hammer. See the known issues in the [README](README.md) for a fix.
+Custom trigger and tools textures don't work on maps that include their own versions. After leaving one of these maps, click **Apply Changes** to get your textures back. They also cause errors when packing a map with Compile Pal. See the known issues in the [README](README.md) for a fix.
 
 ## Projectiles
 
@@ -386,14 +386,16 @@ Custom trigger and tools textures don't work on maps that include their own vers
 
 ## Visibility
 
-| Option                         | What it changes           |
-| ------------------------------ | ------------------------- |
-| Water > Draw Water             | `mat_drawwater`           |
-| Water > Draw Water Fog         | `fog_enable_water_fog`    |
-| Water > Draw Water Particles   | Water particles           |
-| Props > Draw Static Props      | `r_drawstaticprops`       |
-| Props > Draw Detail Props      | `r_drawdetailprops`       |
-| Props > Draw Overlay Fragments | `r_renderoverlayfragment` |
+| Option                         | What it changes                                  |
+| ------------------------------ | ------------------------------------------------ |
+| Map > Draw Fog                 | `fog_enable`, and `fog_override` as its opposite |
+| Map > Draw Brush Models        | `r_drawbrushmodels`                              |
+| Water > Draw Water             | `mat_drawwater`                                  |
+| Water > Draw Water Fog         | `fog_enable_water_fog`                           |
+| Water > Draw Water Particles   | Water particles                                  |
+| Props > Draw Static Props      | `r_drawstaticprops`                              |
+| Props > Draw Detail Props      | `r_drawdetailprops`                              |
+| Props > Draw Overlay Fragments | `r_renderoverlayfragment`                        |
 
 All are on by default. Some of these cvars may be restricted by the server or need `sv_cheats 1`.
 
@@ -419,7 +421,9 @@ Transparent viewmodels also change some graphics settings, including bloom, HDR,
 | ------ | -------------------- | ------- |
 | Size   | Small, Medium, Large | Medium  |
 
-Each spraypaint color has its own bind: `+jh_spraypaint_rainbow`, or `+jh_spraypaint_<color>` with a standard color in lowercase, for example `bind t +jh_spraypaint_blue`. Add `FB` for a fullbright version (unlit, so it ignores the map's lighting) or `WH` for a wallhack version (also drawn through walls), for example `+jh_spraypaint_blueFB` or `+jh_spraypaint_rainbowWH`. The section lists them all. Click one to show it in the console, where you can copy it.
+Bind a key to `+jh_spraypaint` to spray, and one to `jh_spraypaintmenu` to pick its color in-game. It's blue until you pick another. The menu needs your slot keys bound to `jh_slot1` to `jh_slot10`.
+
+Or bind a key to a single color: `+jh_spraypaint_rainbow`, or `+jh_spraypaint_<color>` with a standard color in lowercase, for example `bind t +jh_spraypaint_blue`. Add `FB` for a fullbright version (unlit, so it ignores the map's lighting) or `WH` for a wallhack version (also drawn through walls), for example `+jh_spraypaint_blueFB` or `+jh_spraypaint_rainbowWH`. The section lists them all. Click one to show it in the console, where you can copy it.
 
 ## Weapon Sprays
 
@@ -431,7 +435,7 @@ Each spraypaint color has its own bind: `+jh_spraypaint_rainbow`, or `+jh_sprayp
 
 The sprays are Wood, WoodL, Concrete, DevBlu and DevRed, each with a fullbright (FB) and a wallhack (WH) version, plus WallhackLarge, Golly, GooseGang and GooseGangLg. The menu marks fullbright and wallhack sprays with a badge.
 
-`/spray` (`sm_spray`) on Tempus servers sprays one of three decals, depending on the weapon you're holding. **Default** keeps that weapon's normal decal (a blue circle, the tools hint texture and the crouch rocket jump achievement icon). JumpHUD replaces those materials (`hud/obj_circle_blue`, `tools/toolshint` and `vgui/achievements/tf_soldier_crouch_rocket_jump`) with the sprays you pick. Click **Apply Changes** to load them; on servers without `sv_cheats` they apply the next time you start the game. The Melee Spray also changes that achievement's icon in the achievements list, and replacing `tools/toolshint` can cause errors when packing a map in Hammer, like the other tools textures.
+`/spray` (`sm_spray`) on Tempus servers sprays one of three decals, depending on the weapon you're holding. **Default** keeps that weapon's normal decal (a blue circle, the tools hint texture and the crouch rocket jump achievement icon). JumpHUD replaces those materials with the sprays you pick. Click **Apply Changes** to load them; on servers without `sv_cheats` they apply the next time you start the game. The Melee Spray also changes that achievement's icon in the achievements list, and replacing `tools/toolshint` causes errors when packing a map with Compile Pal, like the other tools textures (see the known issues in the [README](README.md) for a fix).
 
 ## Spray Binds
 
@@ -470,7 +474,7 @@ You can also bind:
 - **Movement:** null movement, CTap, crouch jump, JDS, TEB, jump bug, thirdperson and noclip
 - **Timer:** restart run (press or hold), set start, toggle timer, save location, teleport, the saveloc and timer menus (toggle) and toggle the Tempus HUD
 - **Utility:** bounce checks, toggle viewmodels, show triggers and the visuals menu (toggle)
-- **Spraypaint and sprays:** spraypaint colors, Tempus sprays and the spray menu (toggle)
+- **Spraypaint and sprays:** spraypaint colors, the spraypaint menu (toggle), Tempus sprays and the spray menu (toggle)
 - **Speedos:** toggle soldier, demo or bar speedos
 
 See the [config guide](CONFIG_GUIDE.md) for commands and example configs. The full list is in `jumphud/scripts/kb_act.lst`.
