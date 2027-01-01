@@ -1,4 +1,4 @@
-// the loading screen: a random frame, picked again for each map (made by tools/make_backgrounds.py)
+// a random frame, picked again for each map (made by tools/make_backgrounds.py)
 "UnlitGeneric"
 {
 	"$baseTexture"			"console/loading_bg"

@@ -1,11 +1,9 @@
-"""Builds the in-game slot key menus (Jump Mode): Saveloc, Visuals, Spray, Spraypaint, Timer and Speedo Position. The player binds a key to
-each one (jh_savelocmenu, jh_visualsmenu, jh_spraymenu, jh_spraypaintmenu, jh_timermenu, jh_speedomenu), which opens and closes it, and their slot keys to jh_slot1 to
-jh_slot10. While a menu is open, those keys run its options. Only one is open at a time. It writes:
+"""Builds the in-game slot key menus (Jump Mode): Saveloc, Visuals, Spray, Spraypaint, Timer and Speedo Position. A bind opens
+and closes each one, and while it's open, jh_slot1 to jh_slot10 run its options. It writes:
   resource/ui/slotmenus_base.res                  the panels (slotmenus.res #bases it after the logged file)
   scripts/animations/hudanimations_slotmenus.txt  what shows and hides their parts
   cfg/jh/binds/slotmenus.cfg                      the binds and what the keys do
-They're styled like SourceMod's menus, which TF2's HudMenu draws: the same font (Default, the Mono Font), colors (MenuColor,
-ItemColor and MenuBoxBg in colors_scheme.res) and brighter text when an option is picked.
+They're styled like SourceMod's menus (MenuColor, ItemColor and MenuBoxBg in colors_scheme.res).
 Usage, from the HUD root: python tools/build_slot_menus.py
 """
 from collections import namedtuple
@@ -18,14 +16,12 @@ PAD_X, PAD_Y = 8, 7
 ROW, GAP = 10, 7            # a row (as in HudMenu, with the default Mono Font), and the space between groups
 TEXT_TALL = 20              # labels, centered on their row
 NUMBER_WIDE = 30
-# On and Off start here from the menu's right edge, and aren't right-aligned like the slot numbers: a CvarToggleCheckButton is
-# always west. "Off" is 16 wide in the widest Mono Font.
+# On and Off start here from the menu's right edge: a CvarToggleCheckButton can't be right-aligned
 STATE_X, STATE_WIDE = 25, 24
 VALUE_X, VALUE_WIDE = 46, 40  # the same for Speedo Position's values, up to "Default": 38 wide
 CHECK = 14                  # where a CvarToggleCheckButton's text starts: see cvar_toggle in tools/menu_controls.py
 STRIP_WIDE, STRIP_TALL = 24, 8
-# HudMenu shows a picked option by drawing its text up to 7 more times on top, which makes ItemColor solid and the edges bolder.
-# Here, 4 copies in one panel show at once and fade. The game's MenuPulse lasts a second, too long for a menu that stays open.
+# A picked option gets brighter: 4 copies of its text show at once and fade
 PULSE_COPIES = 4
 PULSE = [(255, "Linear", 0.0, 0.0), (0, "Linear", 0.0, 0.3)]     # alpha, interpolator, delay, time
 
@@ -43,8 +39,8 @@ Row = namedtuple("Row", "text command slot cvar state spray closes value color",
 # key: in its aliases. name: starts its panels and events. moves: rows above the others, for the movement keys, which run
 # jh_slm_go_<way> instead of moving the player while it's open
 # runs: a command to run when it opens
-# more: the groups of each page after the first. Like in SourceMod's menus, 8 is the previous page and 9 the next, white when
-# there's none that way. Pages need as many rows and groups, so the keys below stay in place. Opening the menu starts on the first
+# more: the groups of each page after the first, switched with 8 and 9. Pages need as many rows and groups, so the keys below
+# stay in place
 # fixed: groups under the pages' own, the same on every page
 Menu = namedtuple("Menu", "key name title wide groups moves runs more fixed", defaults=((), None, (), ()))
 
@@ -56,10 +52,9 @@ COLORS = ["White", "Tan", "Grey", "Black", "Maroon", "Red", "Salmon", "Orange", 
 START_COLOR = "Blue"
 COLOR_PAGES = [[[Row(c, f"jh_slm_pcolor_{c.lower()}", color=c) for c in COLORS[i:i + 5]]] for i in range(0, len(COLORS), 5)]
 
-# Speedo Position's values: the row's name -> its parts, each a set of labels in the same place with one showing at most. A
-# position is three digits, so it doesn't take a label per position. Each digit's label has spaces before it to put it in
-# its place in any Mono Font. The space after keeps KeyValues from reading the text as a number, which would drop the others
-# and show 0.01 as 0.010000.
+# Speedo Position's values: the row's name -> its parts, each a set of labels in the same place with one showing at most.
+# A digit's label has spaces before it to put it in its place, and one after it so KeyValues doesn't read it as a number (0.01
+# would show as 0.010000).
 DIGITS = {"I": {n: f"{n}. " for n in (0, 1)}, "T": {n: f"  {n} " for n in range(10)}, "H": {n: f"   {n} " for n in range(10)}}
 VALUES = {"Y": {"Word": {"Default": "Default"}, **DIGITS},
           "X": {"Word": {"Default": "Default", "Center": "Center"}, **DIGITS},
@@ -196,8 +191,7 @@ def color_strip(name, color, x, y):
 
 
 def cvar_text(name, label, cvar, off, on):
-    """Text that's in one color while the cvar is off and another while it's on. It starts CHECK in, after its own check box,
-    which the panel it's in clips off (cvar_toggle in tools/menu_controls.py explains the numbers)."""
+    """Text that's in one color while the cvar is off and another while it's on (see cvar_toggle in tools/menu_controls.py)."""
     return (name, [("ControlName", "CvarToggleCheckButton"), *box(-CHECK, 0, 1, CHECK + STATE_WIDE, TEXT_TALL), ("cvar_name", cvar),
                    ("smallcheckimage", 1), ("textinsetx", -6), ("Font", "Default"), ("LabelText", label), ("PaintBackground", 0),
                    ("FGColor", off), ("defaultFgColor_override", off), ("armedFgColor_override", off),
@@ -338,7 +332,8 @@ def animations():
                                       "    RunEventChild    MainMenuOverride    SlotMenu_Keys    0.0001"])
         out += event(f"{name}_Show", [stop(f"{name}_Hide"), animate(name, 255, time=FADE_IN)])
         out += in_holder(f"{name}_Close", f"{name}_Hide", [stop(f"{name}_Show"), animate(name, 0, time=FADE_OUT)])
-        out.append("// A key was pressed: its text lights up and fades")
+        if menu is MENUS[0]:
+            out.append("// A key was pressed: its text lights up and fades")
         for page in range(1, len(pages(menu)) + 1):
             for key, row in own_keys(menu, page):
                 rid = row_id(menu, key, page)
@@ -368,7 +363,7 @@ def animations():
     for color in COLORS:
         out += in_holder(f"SprayPaintMenu_Color_{color}", f"SprayPaintMenu_ColorShow_{color}",
                          [animate(f"SprayPaintPicked_{c}", 255 if c == color else 0) for c in COLORS])
-    out.append("// Speedo Position's values. Each event picks one label of a part, or none. A digit hides the word and the other way around")
+    out.append("// Speedo Position's values. Each event picks one label of a part, or none.")
     for value, parts in VALUES.items():
         for part, labels in parts.items():
             for n in labels:
@@ -410,26 +405,26 @@ def config():
     for menu in MENUS:
         add(f"jh_{menu.key}menu", f"jh_slm_{menu.key}")
 
-    note("Jump Mode turns them on. Casual Mode turns them off, before setting its own jh_slot1 to 3")
+    note("On in Jump Mode, off in Casual Mode (before it sets its own jh_slot1 to 3)")
     add("jh_slm_on", "alias jh_slm_ready jh_slm_ready_on", "jh_slm_exit")
     add("jh_slm_off", "alias jh_slm_ready jh_slm_ready_off", "jh_slm_exit")
     note("What the menus' binds do while none is open")
     add("jh_slm_ready_on", *(f"alias jh_slm_{menu.key} jh_slm_{menu.key}_open" for menu in MENUS))
     add("jh_slm_ready_off", *(f"alias jh_slm_{menu.key} jh_slm_none" for menu in MENUS))
 
-    note("Closes the open one. Clearing jh_slm_opened means closing it before it has opened can't leave the slot keys taken.")
+    note("Closes the open one. Clearing jh_slm_opened stops it taking the slot keys if it's closed before it has opened")
     add("jh_slm_close", "alias jh_slm_opened jh_slm_none", "alias jh_slm_new jh_slm_none", "jh_slm_ready", "jh_slm_keys_slots",
         "jh_slm_moves", "jh_slm_hide", "alias jh_slm_hide jh_slm_none", "jh_slm_clear")
     add("jh_slm_hide", "")
-    note("Closing for good, not to open another. If the Tempus speedo was moved, its background follows with a HUD reload. When",
-         "another menu opens instead, that waits until it's logged (jh_slm_<menu>_take), or the reload would hide it.")
+    note("Closing for good, not to open another. If the Tempus speedo was moved, its background follows with a HUD reload.",
+         "When another menu opens instead, that waits until it's logged (jh_slm_<menu>_take), or the reload would hide it")
     add("jh_slm_exit", "jh_slm_close", "jh_slm_reload")
     add("jh_slm_moved", "alias jh_slm_reload jh_slm_reload_now")
     add("jh_slm_reload_now", "alias jh_slm_reload jh_slm_none", "hud_reloadscheme")
     add("jh_slm_reload", "")
     add("jh_slm_keys_slots", *(f"alias jh_slot{k} jhj_slot{k}" for k in (1, 2, 3)), *(f"alias jh_slot{k} slot{k}" for k in range(4, 11)))
 
-    note("The open menu is logged, so it's still there after hud_reloadscheme. Empty means closed. #based by resource/ui/slotmenus.res")
+    note("The open menu, logged so it survives hud_reloadscheme. Empty means closed. #based by resource/ui/slotmenus.res")
     add("jh_slm_clear", "sixense_clear_bindings", "sixense_write_bindings jumphud/jh_slotmenus.txt")
     add("jh_slm_log", "con_logfile cfg/jumphud/jh_slotmenus.txt")
     add("jh_slm_write", "jh_slm_clear", "jh_slm_log", "echo X", "echo {", f"echo {HOLDER}", "echo {", "jh_slm_part", "echo }}}", "console_unlog")
@@ -448,8 +443,7 @@ def config():
     shows = {"saveloc": ["save", "tele"], "visuals": ["maptext", "particles"], "spray": ["mode"], "spraypaint": ["pcolor", "pmode"], "timer": [], "speedo": ["y", "x", "step"]}
     for menu in MENUS:
         m, name = f"jh_slm_{menu.key}", f"{menu.name}Menu"
-        note(f"{menu.title}. Opening closes any other, shows the menu's state, then the menu. {name}_Open runs jh_slm_opened, which",
-             "takes the slot keys.")
+        note(menu.title + (f". {name}_Open (hudanimations_slotmenus.txt) runs jh_slm_opened, which takes the slot keys" if menu is MENUS[0] else ""))
         add(f"{m}_open", "jh_slm_close", *([f"{m}_set_1"] if menu.more else []), f"alias jh_slm_opened {m}_take", f"alias jh_slm_hide testhudanim {name}_Close", f"{m}_anims",
             f"testhudanim {name}_Open")
         add(f"{m}_take", "alias jh_slm_opened jh_slm_none", f"alias {m} jh_slm_exit", f"alias jh_slm_anims {m}_anims",
@@ -478,7 +472,7 @@ def config():
                 add(f"{m}_{rid}", *(["jh_slm_close", row.command] if row.closes else [row.command, f"testhudanim {name}_Press_{rid}"]))
 
     for slot, what in (("save", "Save"), ("tele", "Tele")):
-        note(f"Saveloc's {slot} slots. jh_{slot}_<n> (saveloc.cfg) runs jh_slm_{slot}_<n>, so the pause menu and this one pick the same slot")
+        note(f"Saveloc's {slot} slots, run by jh_{slot}_<n> (saveloc.cfg)")
         for n in SLOTS:
             add(f"jh_slm_{slot}_{n}", f"alias jh_slm_{slot}_next jh_{slot}_{(n + 1) % 11}", f"alias jh_slm_{slot}_prev jh_{slot}_{(n - 1) % 11}",
                 f"alias jh_slm_{slot}_anim testhudanim SavelocMenu_{what}_{n}", f"alias jh_slm_{slot}_part jh_slm_{slot}_part_{n}",
@@ -487,16 +481,15 @@ def config():
         for n in SLOTS[1:]:
             add(f"jh_slm_{slot}_part_{n}", *alpha(f"Saveloc{what}_0", 0), *alpha(f"Saveloc{what}_{n}", 255))
 
-    note("Visuals' Map text. jh_hudmessage_toggle (cfg/jh/settings/health_maptext.cfg) runs these, so the pause menu's button counts too")
+    note("Visuals' Map text, run by jh_hudmessage_toggle (cfg/jh/settings/health_maptext.cfg)")
     for state in ("on", "off"):
         add(f"jh_slm_maptext_{state}", f"alias jh_slm_maptext_anim testhudanim VisualsMenu_MapText_{state.title()}",
             f"alias jh_slm_maptext_part jh_slm_maptext_p_{state}", "jh_slm_new")
     add("jh_slm_maptext_p_on", "")
     add("jh_slm_maptext_p_off", *alpha("VisualsMapText_On", 0), *alpha("VisualsMapText_Off", 255))
 
-    note("Visuals' Water particles. jh_water_particles_<on|off> (cfg/jh/settings/visuals.cfg) runs these, so HUD Settings counts too.",
-         "Its key also sets HUD Settings' checkbox, reloads the particles' materials, and reloads the HUD when the menu closes, so",
-         "the checkbox shows it")
+    note("Visuals' Water particles, run by jh_water_particles_<on|off> (cfg/jh/settings/visuals.cfg).",
+         "Its key also sets HUD Settings' checkbox, which shows it after the reload when the menu closes")
     for state, other in (("on", "off"), ("off", "on")):
         add(f"jh_slm_particles_{state}", f"alias jh_slm_particles_anim testhudanim VisualsMenu_Particles_{state.title()}",
             f"alias jh_slm_particles_part jh_slm_particles_p_{state}", f"alias jh_slm_particles_go jh_slm_particles_to_{other}", "jh_slm_new")
@@ -505,8 +498,8 @@ def config():
     add("jh_slm_particles_p_on", "")
     add("jh_slm_particles_p_off", *alpha("VisualsParticles_On", 0), *alpha("VisualsParticles_Off", 255))
 
-    note("Spray's Fullbright and Wallhack. They pick which version of each spray its key uses. No spray is both, so each turns the other",
-         "off. jh_slm_mode_<fb|wh> is what its key runs next")
+    note("Spray's Fullbright and Wallhack. No spray is both, so each turns the other off.",
+         "jh_slm_mode_<fb|wh> is what its key runs next")
     for mode, suffix in [("none", ""), *((key, suffix) for key, suffix, _ in SPRAY_MODES)]:
         add(f"jh_slm_set_{mode}", *(f"alias jh_slm_paint_{i} sm_spray {name}{suffix}" for i, (_, name) in enumerate(SPRAYS, 1)),
             f"jh_slm_set_{mode}_2")
@@ -515,8 +508,8 @@ def config():
             "jh_slm_new")
         add(f"jh_slm_mode_p_{mode}", *(alpha(f"Spray{suffix}_On", 255) + alpha(f"Spray{suffix}_Off", 0) if suffix else [""]))
 
-    note("Spraypaint's color, and its Fullbright and Wallhack, which turn each other off. +jh_spraypaint (which spraypaint.cfg leaves to",
-         "this) runs the mode's +jh_slm_paint<_mode>, and each color sets all three. -jh_spraypaint in spraypaint.cfg stops them all")
+    note("Spraypaint's color, and its Fullbright and Wallhack, which turn each other off. +jh_spraypaint runs the mode's",
+         "+jh_slm_paint<_mode>, and each color sets all three. -jh_spraypaint is in spraypaint.cfg")
     for c in COLORS:
         n = c.lower()
         add(f"jh_slm_pcolor_{n}", f"alias +jh_slm_paint +jh_spraypaint_{c}",
@@ -531,9 +524,8 @@ def config():
             "jh_slm_new")
         add(f"jh_slm_pmode_p_{mode}", *(alpha(f"SprayPaint{suffix}_On", 255) + alpha(f"SprayPaint{suffix}_Off", 0) if suffix else [""]))
 
-    note("Speedo Position takes the movement keys (and the null movement ones) while it's open. Only the presses: releasing a key",
-         "still does what it did, so one that was held when the menu opened doesn't get stuck. Jump Mode picks jh_slm_moves_side",
-         "(cfg/jh/modes/keys.cfg, keys_mirror.cfg).")
+    note("Speedo Position takes the movement keys while it's open. Only the presses, so a key held when it opens doesn't get stuck.",
+         "Jump Mode picks jh_slm_moves_side (cfg/jh/modes/keys.cfg, keys_mirror.cfg)")
     ways = {"forward": "up", "back": "down", "moveleft": "left", "moveright": "right"}
     add("jh_slm_moves_on", "alias jh_slm_moves jh_slm_moves_off", *(f"alias +jh_{k} jh_slm_go_{way}" for k, way in ways.items()), "jh_slm_moves_on_2")
     add("jh_slm_moves_on_2", *(f"alias +jh_null_{k} jh_slm_go_{way}" for k, way in ways.items()))
@@ -543,7 +535,7 @@ def config():
     for side, (left, right) in (("normal", ("moveleft", "moveright")), ("mirror", ("moveright", "moveleft"))):
         add(f"jh_slm_side_{side}", *(f"alias +jh_{null}{k} +jhj_{null}{to}" for null in ("", "null_") for k, to in (("moveleft", left), ("moveright", right))))
     add("jh_slm_moves_side", "jh_slm_side_normal")
-    note("Each press runs one of the settings menu's position steps (jh_m_t<y|x>_k<0-3>: -.10, -.01, +.01, +.10 in settings_menu.cfg)")
+    note("Each press runs a position step from settings_menu.cfg: jh_m_t<y|x>_k<0-3> (-.10, -.01, +.01, +.10)")
     for way in ways.values():
         add(f"jh_slm_go_{way}", f"jh_slm_{way}", "jh_slm_moved")
     for size, other, low, high in ((1, 10, 1, 2), (10, 1, 0, 3)):
@@ -552,10 +544,10 @@ def config():
             f"alias jh_slm_step_anim testhudanim SpeedoPosMenu_Step_Size{size}", f"alias jh_slm_step_part jh_slm_step_p_{size}", "jh_slm_new")
     add("jh_slm_step_p_1", "")
     add("jh_slm_step_p_10", *alpha("SpeedoPosStep_Size1", 0), *alpha("SpeedoPosStep_Size10", 255))
-    note("Reset puts the plugin's own position back and empties the saved one, in HUD Settings too")
+    note("Reset puts the plugin's own position back and empties the saved one")
     add("jh_slm_pos_reset", "jh_tspeedo_yp_reset", "jh_tspeedo_xp_reset", *(f"jh_m_tspeedo{a}off{o}_clear" for a in "yx" for o in ("", "_o")),
         "jh_m_ty_sd", "jh_m_tx_sd", "jh_tspeedo_defaults", "jh_slm_moved")
-    note("The positions it shows. settings_menu.cfg runs jh_slm_<y|x>_<n> when one is picked and when the game starts, d for none")
+    note("The positions it shows, run by settings_menu.cfg (d for none)")
     for a in "yx":
         for v in ["d", *(range(101) if a == "y" else TS.XS)]:
             words = {"d": "Default", TS.CENTER: "Center"}
@@ -566,7 +558,7 @@ def config():
             add(f"jh_slm_{a}_p_{v}", *([""] if v == "d" else alpha(f"SpeedoPos{a.upper()}_WordDefault", 0)
                                         + [c for n in labels for c in alpha(f"SpeedoPos{a.upper()}_{n}", 255)]))
 
-    note("Start closed and off until a mode loads, on slot 0 like jh_saveloc and jh_tele, with map text on (jh_setup.cfg turns it on too)")
+    note("Start closed and off until a mode loads")
     out += ["jh_slm_off", "jh_slm_save_0", "jh_slm_tele_0", "jh_slm_maptext_on", "jh_slm_particles_on", "jh_slm_set_none", f"jh_slm_pcolor_{START_COLOR.lower()}", "jh_slm_pset_none",
             "jh_slm_step_1", "jh_slm_y_d", "jh_slm_x_d"]
     write("cfg/jh/binds/slotmenus.cfg", out)

@@ -4,7 +4,7 @@
     {
         "White"                                 "255 255 255 255"
         "OffWhite"                              "216 216 216 255"
-        "DullWhite"                             "36 37 33 255"	// the chat box's background (hud_basechat.cpp reads its RGB and fades the alpha 0-127): the console's well, SS_Frame_Active
+        "DullWhite"                             "36 37 33 255"	// the chat box's background (hud_basechat.cpp fades its alpha 0-127): SS_Frame_Active
         "Orange"                                "255 155 0 255"
         "TransparentBlack"                      "0 0 0 128"
         "Black"                                 "0 0 0 255"
@@ -72,7 +72,7 @@
         "SS_Well_Bottom"                        "46 47 42 255"
         "SS_Text_Entry"                         "229 228 214 255"	// text box text
         "SS_Text_Entry_Selected"                "29 32 21 255"	// text box highlighted text
-        "SS_Text_Entry_BG"                      "27 28 24 255"	// the typing field: shows 20 21 17, like the history\'s fill (the game\'s black at half alpha over the well)
+        "SS_Text_Entry_BG"                      "27 28 24 255"	// the typing field
         "SS_Text_Entry_BG_Selected"             "142 194 36 255"	// text box selected text bg
         "SS_Console_Text_BG"                    "24 25 22 160"	// console background
         "SS_Console_Text_Selected"              "29 32 21 255"	// selected text in console
@@ -415,20 +415,17 @@
         "ComboBoxBorder"                "DepressedBorder"
         "BrowserBorder"                 "DepressedBorder"
         "PropertySheetBorder"           "RaisedBorder"
-        // The console window's borders (sourcescheme_base.res): the chat filter button is a key, the history and the typing field
-        // are sunk in like the console's text area (the game draws the history's border only while typing)
-        "NoBorder"                    // HudChat's border (basechat_base.res): nothing. Missing, it fell back to BaseBorder's edge, shown even while not typing
+        // The console window's borders (sourcescheme_base.res)
+        "NoBorder"                    // HudChat's border (basechat_base.res): nothing. Without it, BaseBorder's edge shows while not typing
         {
             "backgroundtype"    "0"
         }
-        "ScrollBarSliderBorder"       // the history's scrollbar nob: nothing, just its SS_ScrollBar fill. Missing, the nob falls back to
-        {                             // ButtonBorder and draws the chat window's 9-slice frame squeezed into the bar
+        "ScrollBarSliderBorder"       // the history's scrollbar nob: nothing. Without it, it falls back to ButtonBorder
+        {
             "backgroundtype"    "0"
         }
-        "ButtonBorder"                // the chat window's frame: only the filter button uses it, stretched behind the chat as its background
-        {                             // (basechat_base.res). The console's FrameBorder as a 9-slice (tools/make_chat_frame.py): the 1440p set,
-                                      // and the Resolution setting picks another (resource/ui/custom/chatframe/). Line borders here are a
-                                      // unit thick and their offsets scale, so they can't draw clean corners
+        "ButtonBorder"                // the chat window's frame: the filter button uses it, stretched behind the chat (basechat_base.res)
+        {                             // Made by tools/make_chat_frame.py; the Resolution setting picks another set (resource/ui/custom/chatframe/)
             "bordertype"                "scalable_image"
             "backgroundtype"            "0"
             "color"                     "White"
@@ -439,8 +436,8 @@
             "draw_corner_height"        "4"
         }
         "ButtonKeyFocusBorder"          "ButtonBorder"
-        "HistoryBorder"               // the chat history, sunk in like the console's text area, drawn only while typing (basechat_base.res).
-        {                             // A 9-slice (tools/make_chat_frame.py, the 1440p set): 1 px edge, inner shadow along the top and left
+        "HistoryBorder"               // the chat history, drawn only while typing (tools/make_chat_frame.py)
+        {
             "bordertype"                "scalable_image"
             "backgroundtype"            "0"
             "color"                     "White"

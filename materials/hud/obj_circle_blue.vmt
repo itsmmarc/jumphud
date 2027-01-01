@@ -1,7 +1,6 @@
 /////////////////////////////////////////////////////////////////////////////////////
 // TEMPUS WEAPON SPRAY 1 (primary): the Tempus spray plugin's decal for /spray with the primary weapon.
-// A patch material: jh_tspray1.txt (HUD Settings > Sprays) logs the "include" of the picked spray,
-// so the spray's own shader is used (LightmappedGeneric, or UnlitGeneric for the FB ones).
+// A patch material: jh_tspray1.txt (HUD Settings > Sprays) logs the "include" of the picked spray.
 // Empty means obj_circle_blue_default.vmt, the game's original material.
 /////////////////////////////////////////////////////////////////////////////////////
 #base ../../../../cfg/jumphud/jh_tspray1.txt

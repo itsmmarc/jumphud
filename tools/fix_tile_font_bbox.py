@@ -1,17 +1,7 @@
 """Set the hotbar's tile icon fonts' bounding box to span their win metrics (resource/scheme/fonts/jh_tile_icons_*), in place.
 
-Why: TF2 sizes a font differently on each platform.
-- Windows (GDI): `tall` is the cell, usWinAscent + usWinDescent, and the baseline sits usWinAscent down.
-- Linux (FreeType), measured in-game: `tall` is the font's bounding box (head yMin..yMax; FontBBox for CFF), and the
-  baseline sits yMax down.
-The tile fonts are built for Windows: each tile icon's advance is a tile (30 units) at tall 24, with its ink centred
-in the cell. Their bounding box is smaller than their win metrics (449 vs 544 units in M), so on Linux they drew
-12-20% larger: the advance outgrew the 31-unit key, the label then started the text at the key's left edge
-instead of centring it (icons shifted right and clipped), and the baseline moved (icons sat high).
-
-This only changes the declared bounding box to span the win metrics, so Linux scales and places them as
-Windows does. Glyphs, advances and the family name are unchanged. Windows ignores the bbox and draws the patched
-fonts the same (tested), so both platforms load the same files. Running it twice changes nothing.
+TF2 sizes a font by its win metrics on Windows, but by its bounding box on Linux, so there the icons came out too large, and
+shifted. Windows ignores the bounding box. Running it twice changes nothing.
 
 Run from the HUD root after changing a tile font: python3 tools/fix_tile_font_bbox.py
 Needs fontTools.

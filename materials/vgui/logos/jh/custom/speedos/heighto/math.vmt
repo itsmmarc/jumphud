@@ -32,7 +32,7 @@
         // TEXTURE TRANSFORMATION VARIABLES
         // ==============================================================
         "$totalWidth"                           "256"
-        "$width"                                "35"	// change depending on font: IBM Plex Sans Condensed's, the default (an empty jh_font_width.txt)
+        "$width"                                "35"	// change depending on font (this is IBM Plex Sans Condensed's, the default)
         "$center"                               "[0.5 0.5]"
         "$scale"                                "[1 1]"
         "$rotate"                               "0"
@@ -217,7 +217,7 @@
                         "lessEqualVar"                  "$debugSpeed"
                         "greaterVar"                    "$debugVSpeed"
                 }
-                // the still previews' fixed speed ($debugSpeed, like the clock's $debugTime): before the colours and the
+                // the still previews' fixed speed ($debugSpeed): before the colours and the
                 // rounding, which read $frame
                 "SelectFirstIfNonZero"
                 {
@@ -326,8 +326,7 @@
                 // ==============================================================
                 // MARK: SPEEDO RAINBOW
                 // ==============================================================
-                // Same color on every speedo: Sine reads only game time, so each material
-                // computes the same value each frame (a per-material random walk drifts apart).
+                // Sine reads only game time, so every speedo has the same color
                 // RED: sum of three sines on game time, clamped to 0-1
                 "Sine"
                 {

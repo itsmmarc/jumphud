@@ -5,7 +5,7 @@
 		"ControlName"								"ImagePanel"
 		"FieldName"									"LoadoutCustomBackground"
 		"XPos"										"cs-0.5"
-		"YPos"										"-38"   // 1080p. The subpages sit in charinfopanel's Sheet, a few units down depending on the height: cfg/jumphud/jh_inventorybg.txt (the Resolution setting, jh_resolution_<height>) sets the YPos that lines up
+		"YPos"										"-38"   // 1080p's. The Resolution setting logs the YPos for other heights (cfg/jumphud/jh_inventorybg.txt)
 		"ZPos"										"-3"
 		"Wide"										"1150"
 		"Tall"										"647"

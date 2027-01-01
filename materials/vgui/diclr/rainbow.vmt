@@ -16,8 +16,7 @@
                 // ==============================================================
                 // RAINBOW
                 // ==============================================================
-                // The speedo rainbow (materials/speedo/heighto/math.vmt), shifted 105.5s in time so the
-                // damage indicator moves on its own rather than matching the speedos or the other rainbows.
+                // The speedo rainbow (materials/speedo/heighto/math.vmt), shifted in time so the rainbows don't match.
                 // Offsets: speedos 0, damage indicator 105.5, stickies 236, rocket fire 368.
                 // RED: sum of three sines on game time, clamped to 0-1
                 "Sine"

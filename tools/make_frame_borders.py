@@ -1,9 +1,7 @@
 """Writes FrameBorder's lines for each screen height (the Display > Resolution setting).
 
-Sourcescheme windows are laid out in pixels scaled by QuickPropScale: x1 up to 1080p, x(height / 1080) above it, truncated
-(measured x1.33 at 1440p; Frame::PaintBackground fills the caption from QuickPropScale(5) to QuickPropScale(28), down
-and in from each side, which gives the measured rows 6 to 36). Border lines are 1 px at every height and paint over the
-title, so the top of the border is drawn per height:
+Sourcescheme windows are laid out in pixels: x1 up to 1080p, x(height / 1080) above it, truncated (Q below). Border lines are
+1 px at every height and paint over the title, so the top of the border is drawn per height:
 
     row 0                 the edge
     row 1                 the rim's highlight
@@ -12,14 +10,10 @@ title, so the top of the border is drawn per height:
     rows Q(28) .. Q(33)-1 rim, under the caption
     row Q(33)             the rim's dark bottom line, then the well's shadow under it (inside the side rims)
 
-The fill also starts Q(5) in from each side. Where that's past the default 7 px side rims (2160p: 10), the well showed in
-a strip beside the fill (user-tested at 2160p), so there the side rims widen to meet it, and the bottom rim with them.
-Line offsets don't scale like the lines: they're doubled at 2160p (offset_scale), so the inner lines' offsets are halved.
+The fill also starts Q(5) in from each side. Where that's past the 7 px side rims (2160p), they widen to meet it.
 
-At 1440p this is the hand-made version that lined up in-game. Each goes in resource/ui/custom/frameborder/<height>.res,
-which jh_resolution_<height> logs a #base line for (cfg/jh/settings/tfsettings.cfg); heights up to 1080p share
-1080.res. The default (an empty log) is resource/sourcescheme_base.res's plain top: rim above the caption fill only,
-which looks right at any height, so a first launch looks fine before the restart that applies the prompt's pick.
+Each goes in resource/ui/custom/frameborder/<height>.res, which jh_resolution_<height> logs a #base line for
+(cfg/jh/settings/tfsettings.cfg); heights up to 1080p share 1080.res. An empty log is resource/sourcescheme_base.res's plain top.
 
 Usage, from the HUD root: python tools/make_frame_borders.py
 """
@@ -45,9 +39,8 @@ def rim(height):
 
 
 def offset_scale(height):
-    """Line offsets are scaled by a whole number, unlike the lines (1 px) and the caption: offset 8 started 8 px in at
-    1440p, but 11 and 10 started 22 and 20 px in at 2160p (both measured from screenshots, 2026-12-13). The code is in
-    vgui2.dll, not the SDK, so int(height / 1080) is a fit to those two."""
+    """Line offsets are scaled by a whole number, unlike the lines (1 px) and the caption. int(height / 1080) is a fit to what
+    1440p and 2160p show, as the code isn't in the SDK."""
     return max(1, int(height / 1080))
 
 
@@ -66,8 +59,7 @@ def top(height):
     rows += [("SS_Rim", 1, 1)] * (q(height, 5) - 2)
     rows += [("Blank", 0, 0)] * (q(height, 28) - q(height, 5))
     rows += [("SS_Rim", 1, 1)] * (q(height, 33) - q(height, 28))
-    # one pixel past the side rims at 1440p and below (the hand-made 8 at 1440p); where offsets double (2160p), the
-    # nearest is flush with the rims
+    # one pixel past the side rims, or flush with them where offsets double (2160p)
     a = inner(height, r + 1)
     rows += [("SS_Rim_Bottom", a, a), ("SS_Well_Shadow", a, a)]
     return [line(i, *row) for i, row in enumerate(rows, 1)]

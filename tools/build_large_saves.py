@@ -1,15 +1,10 @@
 """Builds resource/ui/mainmenu_largesaves.res: the large saveloc bar (HUD Settings > Jump > Hotbar > Use Large Saveloc Hotbar).
 
-Layout from the old jumphud's Save Locations bar (v2.6.4, mainmenuoverride_base.res): top centre, a row of save slots 0-10 then
-the Save key, and under it a row of teleport slots 0-10 then the Teleport key. Styled like the main menu hotbar, 10% smaller
-(resource/ui/mainmenu_hotbar.res): its Inset Well panel, heading and grid, and each key is a copy of a hotbar key. Slots are
-toggle keys whose _On layer shows the selected slot (logged by jh_lsave_sel_N / jh_ltele_sel_N, cfg/jh/binds/saveloc.cfg); Save and
-Teleport are stateless keys like the hotbar's.
+A row of save slots 0-10 then the Save key, and under it the same for Teleport. Each key is a copy of a main menu hotbar key
+(resource/ui/mainmenu_hotbar.res), 10% smaller. A slot's _On layer shows it's selected (cfg/jh/binds/saveloc.cfg).
 
-The bar is LargeSaves, a gamemenu.res entry (OnlyInGame, so it hides at the main menu, like Hotbar), and each key's click is a
-gamemenu.res entry (<key>_Click). It's 0 x 0 here, so it's hidden; resource/ui/custom/largesaves/largesaves_on.res, #based by
-cfg/jumphud/jh_largesaves.txt while the setting is on, gives it its size (keep it in step with BAR_W x BAR_H) and hides the hotbar's
-Saves group.
+LargeSaves and each key's click (<key>_Click) are gamemenu.res entries. The bar is 0 x 0 here:
+resource/ui/custom/largesaves/largesaves_on.res gives it its size, which has to match BAR_W x BAR_H.
 
 Run from the HUD root: python tools/build_large_saves.py
 """
@@ -27,8 +22,7 @@ BAR_W = 6 + GRID_W + 6      # 6 in from the edge, like the hotbar's groups
 BAR_H = 20 + GRID_H + 6     # as the hotbar: heading at 6, grid at 20, 6 under it
 SLOT_FONT = "Button_Letter_17"   # Button_Letter (19) and Button_Icon_H24 at 90%, for the smaller tiles
 ACTION_FONT = "Button_Icon_H22"
-# the pressed key's shadow is a fixed-size blurred glyph (Toggle_Button_Shadow): at the hotbar's 30 its square ends 11.5 under the key's top;
-# keep that in proportion to the key
+# the pressed key's shadow is a fixed-size blurred glyph (Toggle_Button_Shadow): keep it in proportion to the key
 SHADOW_Y = round(11.5 * KEY / 30 - 60.5)
 
 
@@ -116,7 +110,7 @@ def grid():
                        "BGColor_Override": "Toggle_Button_Edge"}}
     for row, (prefix, action, icon) in enumerate([("LS", "LSave", "a"), ("LT", "LTele", "e")]):
         for n in range(SLOTS):
-            # slot 0 is the default: an empty selection file (startup clears it, as jh_saveloc / jh_tele go back to slot 0)
+            # slot 0 is the default: an empty selection file
             g[f"{prefix}{n}"] = key(f"{prefix}{n}", n, row, SLOT_FONT, str(n), True, on=n == 0)
         g[action] = key(action, SLOTS, row, ACTION_FONT, icon, False)
     return g
@@ -156,7 +150,6 @@ def write(name, block, depth):
 
 HEADER = f"""// ==================================================================================================================================================
 // LARGE SAVELOC BAR, built by tools/build_large_saves.py (edit that, then rebuild). HUD Settings > Jump > Hotbar > Use Large Saveloc Hotbar.
-// The old jumphud's Save Locations layout (slots 0-10 and Save, then slots 0-10 and Teleport) in the hotbar's style; each key copies a hotbar key.
 // Hidden (0 x 0) unless cfg/jumphud/jh_largesaves.txt #bases resource/ui/custom/largesaves/largesaves_on.res. The selected slots' _On layers
 // are logged by jh_lsave_sel_N and jh_ltele_sel_N (cfg/jh/binds/saveloc.cfg), #based before this file.
 // ==================================================================================================================================================

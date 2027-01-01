@@ -4,9 +4,9 @@
 // The bar is full 2.15 seconds after a pipe is fired.
 // "PIPETIMER" in cfg/jh/binds/slots_timers.cfg runs DemoPipeTimerStart, Show and Hide
 //
-// Animate searches the whole HUD for its panel, from the top, for every line. That stutters when it's run on a key press.
-// So each event here only does a RunEventChild to the HUD element that holds the panels, and the event it runs is searched for
-// in there. The element has to be a direct child of the viewport (HudPlayerStatus, HudDemomanPipes), as only those are cached.
+// Animate searches the whole HUD for its panel, which stutters when it's run on a key press.
+// So each event here only does a RunEventChild to the HUD element that holds the panels.
+// It has to be a direct child of the viewport (HudPlayerStatus, HudDemomanPipes), as only those are cached.
 
 // A pipe was fired. Firing another one runs this again, which drops everything still queued here and restarts the bar.
 event DemoPipeTimerStart
@@ -20,7 +20,7 @@ event DemoPipeTimerFill
     Animate          PipeTimer                       Alpha    255       Linear    0.0     0.0
     Animate          PipeTimer_Fill                  Wide     0         Linear    0.0     0.0
     Animate          PipeTimer_Fill                  Wide     22        Linear    0.0     2.15
-    // The flash: a second fill on top in its own color, moving with the first and shown for the last 0.15 seconds
+    // The flash: a second fill on top, shown for the last 0.15 seconds
     Animate          PipeTimer_Flash                 Alpha    0         Linear    0.0     0.0
     Animate          PipeTimer_Flash                 Wide     0         Linear    0.0     0.0
     Animate          PipeTimer_Flash                 Wide     22        Linear    0.0     2.15

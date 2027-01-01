@@ -1,10 +1,7 @@
 """Builds scripts/animations/hudanimations_hotbar.txt: the pause menu hotbar's clicks, shown without waiting for a HUD reload.
-
-The hotbar's aliases log each change (cfg/jh/menu/hotbar.cfg, cfg/jh/binds/saveloc.cfg), so it's right after a reload, and run an
-event here that shows the same change straight away. The save and teleport slots and Map Text don't reload at all. The other
-toggles light their key, then reload, as their panels are only loaded while they're on.
-
-Run from the HUD root: python tools/build_hotbar_anims.py
+Run by cfg/jh/menu/hotbar.cfg and cfg/jh/binds/saveloc.cfg. Most toggles still reload after lighting their key, as their panels are
+only loaded while they're on.
+Usage, from the HUD root: python tools/build_hotbar_anims.py
 """
 from pathlib import Path
 

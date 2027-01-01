@@ -26,7 +26,7 @@ event StickyTimer_FillBar
     // Style: Vertical's fill (resource/ui/custom/stickytimer/vertical.res)
     Animate          StickyTimer_FillVertical    YPos           22        Linear    0.0     0.0
     Animate          StickyTimer_FillVertical    YPos           0         Linear    0.0     0.81
-    // The flash: a second fill on top in its own color, moving with the first and shown for the last 0.15 seconds
+    // The flash: a second fill on top, shown for the last 0.15 seconds
     Animate          StickyTimer_Flash   Alpha                  0         Linear    0.0     0.0
     Animate          StickyTimer_Flash   Wide                   0         Linear    0.0     0.0
     Animate          StickyTimer_Flash   Wide                   22        Linear    0.0     0.81

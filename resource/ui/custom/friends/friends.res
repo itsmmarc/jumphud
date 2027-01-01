@@ -1,8 +1,7 @@
 // ==================================================================================================================================================
-// PAUSE MENU WINDOW, built by tools/build_menu_window.py from the jumphud-svelte mockup (the Header Bell layout, Inset Well panels).
+// PAUSE MENU WINDOW, built by tools/build_menu_window.py.
 // Tune values there, or note hand edits before regenerating.
-// The friends list's window (HUD Settings > HUD > General > Miscellaneous > Friends List). #based by
-// cfg/jumphud/jh_friends.txt only while the setting is on (jh_friends_on), since the list costs performance.
+// The friends list's window. #based by cfg/jumphud/jh_friends.txt only while the setting is on (jh_friends_on), since the list costs performance.
 // ==================================================================================================================================================
 "Resource/UI/MainMenuOverride.res"
 {

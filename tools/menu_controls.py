@@ -1,11 +1,8 @@
-# The settings rows of a menu, one function per control type in the jumphud-svelte mockup (SettingRow.svelte and
-# friends). Each returns a row Panel and its height, adds its popover to the menu, and records the aliases that log it.
-# Used by build_settings_test.py (and later the HUD Settings menu); it has no command line of its own.
+# The settings rows of a menu, one function per control type. Each returns a row Panel and its height, adds its popover to the
+# menu, and records the aliases that log it. Used by build_settings_test.py and build_settings_menu.py.
 #
-# Layers, bottom to top: a control's faces, its click area (an image button whose hover image has the lamp drawn in, and
-# whose borders draw the thin highlight and outline lines over it), then its labels with mouse input off (a click
-# button's hover image would cover its own text), then the On layer (selected look), which takes the mouse so a selected
-# key doesn't light up, then edges and rounded-corner masks.
+# Layers, bottom to top: a control's faces, its click area (an image button), its labels with mouse input off (a click button's
+# hover image would cover its own text), the On layer (selected look, which takes the mouse), then edges and corner masks.
 from menu_kit import (settings_block, selected_button, C_HOVER_TEXT, FORCE_HOVER, B_BAR, B_BAR_SHADE, B_RAISED, B_BUTTON_DOWN, B_EDGE, B_EDGES, B_LIT_RAISED,
                       B_LINE_TOP, B_LINE_BOTTOM, B_PANELS_SHADOW, B_POPOVER_SHADOW, B_SUNKEN, B_SUNKEN_TOP, B_SWATCH, B_SWATCH_OPEN,
                       B_SWATCH_SMALL, B_TILE, B_TILE_ON, C_CHECK_OFF, C_POPOVER_DIM, C_CONTROL, C_DANGER, C_EDGE, C_LABEL, C_LAMP,
@@ -17,8 +14,8 @@ from menu_kit import (settings_block, selected_button, C_HOVER_TEXT, FORCE_HOVER
 
 
 class Menu:
-    """Holds what the rows share: the panel popovers go in (popovers can't be inside a row, because TF2 clips panels to
-    their parent), the shared popover file, and the alias prefix."""
+    """Holds what the rows share: the panel popovers go in (TF2 clips panels to their parent, so they can't be inside a row),
+    the shared popover file, and the alias prefix."""
 
     def __init__(self, frame, popup, prefix):
         self.frame = frame
@@ -29,10 +26,8 @@ class Menu:
         return "_".join([self.prefix, *parts]).lower()
 
     def popover(self, name, x, y, w, h, opens, ctl_h=20):
-        """A popover's Box at (x, y) in the frame, over a full-size Catch that closes it without flashing (and dims the
-        frame behind it), with the
-        mockup's soft shadow under it. opens: the control's Open layer. ctl_h: the control's height (the HUD Settings
-        menu opens a popover above it if it won't fit below). Returns (Box, open alias)."""
+        """A popover's Box at (x, y) in the frame, over a full-size Catch that closes it (and dims the frame behind it). opens: the
+        control's Open layer. ctl_h: the control's height. Returns (Box, open alias)."""
         pop = box(f"Pop_{name}", 0, 0, "f0", "f0", 50, visible=False, ProportionalToParent=1)
         pop.add(click("Catch", 0, 0, "f0", "f0", 0, f"{self.popup.name}_clear", pressed=False, dim=C_POPOVER_DIM,
                       ProportionalToParent=1))
@@ -55,16 +50,15 @@ class Menu:
         return f"{alias}; {self.popup.name}_clear"
 
     def repick(self, name, acts, default):
-        """For a picker with one Selected layer pinned to the picked option (glyphs): how clicking that layer picks the
-        option again. acts[i]: option i's command. Returns {"open": commands opening the picker adds, "pick": [what
-        picking option i adds], "again": the Selected layer's command}, or None, so clicking it only closes the picker.
-        The HUD Settings menu's Menu fills it in."""
+        """For a picker with one Selected layer pinned to the picked option (glyphs): how clicking that layer picks the option again.
+        acts[i]: option i's command. Returns {"open": commands opening the picker adds, "pick": [what picking option i adds],
+        "again": the Selected layer's command}, or None, so clicking it only closes the picker."""
         return None
 
 
 def _repick(on, c):
     """Clicking a selected option (its On layer, which takes the mouse) does what clicking the option does, so picking
-    the current option again still runs its alias (say, to reapply a font after an update changed it)."""
+    it again still runs its alias."""
     on.text.keys["Command"] = c.keys["Command"]
 
 
@@ -76,8 +70,7 @@ NOTE_ROW = 2 * ROW   # a row with a note (SettingRow.svelte: h-48)
 
 
 def _labels(text, w, note=None, z=11):
-    """A row's label, or with a note (a line for what a tag can't say) the label and the note under it: the mockup's
-    11 label, a 2 gap and the 9 note, centred in the 48-tall row as one block (14 + 2 + 12, from 10 down)."""
+    """A row's label, or with a note the label and the note under it, centred in the 48-tall row as one block."""
     if not note:
         return [_label(text, w, z=z)]
     return [label("Label", LABEL_X, 10, w - LABEL_X, 14, z, text, "Menu_Label", C_LABEL),
@@ -89,10 +82,8 @@ def _row_hover(w, x, cy, glow, h):
 
 
 # A checkbox is drawn from font glyphs (make_menu_font.py), so the logged and cvar ones look the same: a cvar one is
-# CvarToggleCheckButtons, which can only colour text by their cvar. Every layer is a glyph in a box-sized cell, so they
-# all line up (an image and a glyph can land a pixel apart). All are below the row's click, whose hover image draws the
-# hover ring over them. Unticked: a dark box, its top shadow, a light ring. Ticked: the lit face (a box and 4 bands of
-# its gradient), a dark ring, the tick, and a glow round it (4 rings that stack, so it fades out).
+# CvarToggleCheckButtons, which can only colour text by their cvar. All its layers are below the row's click, whose hover image
+# draws the hover ring over them.
 CHECK_OFF = [("Fill", "n", C_CHECK_OFF), ("Shadow", "i", "Menu_Check_Shadow"), ("Ring", "c", C_CONTROL)]
 CHECK_ON = [("Lit", "n", "Menu_Check_Lit"), ("Lit1", "j", "Menu_Check_Lit1"), ("Lit2", "k", "Menu_Check_Lit2"),
             ("Lit3", "l", "Menu_Check_Lit3"), ("Lit4", "m", "Menu_Check_Lit4"), ("Ring", "c", C_EDGE),
@@ -118,9 +109,8 @@ def _check_on(x, y):
 
 
 def toggle(menu, name, text, w, y, default=False, log=None, note=None):
-    """A logged toggle: the whole row clicks, the checkbox is on the right. Two click areas, one shown while it's off
-    (turns it on) and one while it's on, so no state script is needed. note: a second line under the label (the row
-    is NOTE_ROW tall)."""
+    """A logged toggle: the whole row clicks. Two click areas, one shown while it's off and one while it's on, so no state
+    script is needed. note: a second line under the label (the row is NOTE_ROW tall)."""
     log = log or LogFile(menu.alias(name))
     h = NOTE_ROW if note else ROW
     cy = (h - CHECK) // 2
@@ -144,12 +134,9 @@ def toggle(menu, name, text, w, y, default=False, log=None, note=None):
 
 
 def cvar_toggle(menu, name, text, w, y, cvar, note=None, opposite=None):
-    """A cvar toggle. It has the logged checkbox's layers, but each one that changes is a CvarToggleCheckButton, which
-    draws its glyph as text coloured by whether the cvar is on, so it always shows the real value. They're right-aligned
-    in a panel the size of their glyph's cell, which clips off their own check boxes. The row's click just toggles
-    the cvar, so it doesn't need a reload. note: a second line under the label (the row is NOTE_ROW tall).
-    opposite: a cvar holding the opposite value, which the click toggles too. The box only shows cvar, so if the two
-    were set to the same value from the console, they stay the same."""
+    """A cvar toggle. It has the logged checkbox's layers, but each one that changes is a CvarToggleCheckButton, so it always
+    shows the real value. The row's click just toggles the cvar, so it doesn't need a reload. note: a second line under the label.
+    opposite: a cvar holding the opposite value, which the click toggles too."""
     command = f"toggle {cvar}" + (f"; toggle {opposite}" if opposite else "")
     h = NOTE_ROW if note else ROW
     cy = (h - CHECK) // 2
@@ -157,12 +144,9 @@ def cvar_toggle(menu, name, text, w, y, cvar, note=None, opposite=None):
     x = w - RIGHT - CHECK
 
     def layer(lname, z, glyph, font, size, off, on):
-        # The text starts after the button's own check box: the letter "g" in the scheme's Marlett, then 6 px
-        # (CHECK_INSET, CheckButton.cpp), always west (CheckButton::ApplySchemeSettings). With Marlett that's 64 px at
-        # 1080p and 83 at 1440p, no whole number of units, so a fixed shift only lined up at 1080p. smallcheckimage
-        # uses MarlettSmall instead, which fonts_scheme.res makes JH Menu Glyphs at 14 (its "g" is one CHECK cell),
-        # and textinsetx is in pixels (without use_proportional_insets), so -6 cancels the inset: the text starts
-        # exactly CHECK units in at any resolution
+        # The text starts after the button's own check box, then 6 px (CHECK_INSET), always west. smallcheckimage uses MarlettSmall
+        # (JH Menu Glyphs at 14 in fonts_scheme.res, its "g" one CHECK cell), and textinsetx is in pixels, so -6 cancels the inset: the
+        # text starts exactly CHECK units in at any resolution
         return Panel(lname, "CvarToggleCheckButton", -CHECK, 0, CHECK + size, size, z,
                      MouseInputEnabled=0, cvar_name=cvar, smallcheckimage=1, textinsetx=-6, Font=font, LabelText=glyph,
                      PaintBackground=0, FGColor=off, defaultFgColor_override=off, armedFgColor_override=off,
@@ -175,8 +159,7 @@ def cvar_toggle(menu, name, text, w, y, cvar, note=None, opposite=None):
     top.add(*[layer(n, i + 1, g, "Menu_Check", CHECK, "Blank", c) for i, (n, g, c) in enumerate(CHECK_ON[:5])],
             layer("Ring", 6, "c", "Menu_Check", CHECK, C_CONTROL, C_EDGE),
             layer("Tick", 7, "a", "Menu_Check", CHECK, "Blank", C_LIT_TEXT))
-    # below the box: snapped to whole pixels, the glow's rings land a pixel right of and below the box's, so above it
-    # they'd lighten its ring's right and bottom lines
+    # below the box, as the glow's rings land a pixel off and would lighten its edge
     glow = box("Check_Glow", x - 4, cy - 4, CHECK + 8, CHECK + 8, 2, MouseInputEnabled=0)
     glow.add(*[layer(n, i + 1, g, "Menu_Check_Glow", CHECK + 8, "Blank", c)
                for i, (n, g, c) in enumerate(CHECK_GLOW)])
@@ -212,8 +195,7 @@ def _starts(sizes):
 
 
 def segments(menu, name, text, w, y, options, default, stacked=None):
-    """Keys in a row, a tile each (SettingRow's Segments), in a strip with thin edges and rounded corners. Stacked under
-    the label when it doesn't fit beside it."""
+    """Keys in a row, a tile each, in a strip. Stacked under the label when it doesn't fit beside it."""
     log = LogFile(menu.alias(name))
     width = len(options) * TILE - 4
     if stacked is None:
@@ -232,9 +214,8 @@ def segments(menu, name, text, w, y, options, default, stacked=None):
 
 
 def speedo_toggles(name, text, w, y, letters, default, commands):
-    """Keys that can each be on or off, in one strip a tile wide (SettingRow's speedoToggles, the hotbar's H, V and A keys): dimmed
-    letters while off, the selected look while on. commands[i] switches letter i, on or off. Returns (row, height, the
-    keys' On layers)."""
+    """Keys that can each be on or off, in one strip a tile wide. commands[i] switches letter i, on or off. Returns (row, height,
+    the keys' On layers)."""
     width = TILE - 4
     row = box(name, 0, y, w, ROW, 1)
     strip = box("Strip", w - RIGHT - width, 2, width, 20, 1)
@@ -277,27 +258,22 @@ def grid(menu, name, text, w, y, options, default, columns=2):
 
 
 def _tile(name, x, y, w, h, z, text, font, bar_h, bg, command, is_selected, top=None):
-    """A radio tile (SettingRow's Tiles, PickerOptions' colours): top (its image or colour), a raised name bar, a thin
-    frame, and an On layer (selected: a lit frame, the bar sunk in with a lamp). Hovering lights the frame dimly and gives
-    the bar the hover face and lamp. bg: the background for its rounded corners. Returns (tile, click, on)."""
+    """A radio tile: top (its image or colour), a raised name bar, a thin frame, and an On layer. bg: the background for its
+    rounded corners. Returns (tile, click, on)."""
     bar = (0, h - bar_h, w, bar_h)
     t = box(name, x, y, w, h, z)
     # the hover image has the frame's hover colour, rounded, so the frame and corners are below the click
     c = click("Click", 0, 0, w, h, 10, command, hover_image("bar", (w, h, bar[1], bar_h)))
     on = box("On", 0, 0, w, h, 12, visible=is_selected)
-    # the bar sunk in with its lamp and text (selected_button over the whole tile, so hovering the top lights it too),
-    # then the lit frame
+    # the bar sunk in with its lamp and text (over the whole tile, so hovering the top lights it too), then the lit frame
     on.add(selected_button("Bar", 0, 0, w, h, 1, text, font, "bottom_edge", bar=(bar[1], bar_h)),
            bordered("Frame", 0, 0, w, h, 6, B_TILE_ON), rounded(w, h, 7, bg, "Lamp_Edge"))
     if top is not None:
         t.add(top)
-    # the bar's highlight and shadow line, inside the frame's sides (a line each). The shadow is below the click, so
-    # the hover image and its lamp cover it, like the mockup's lamp over its raised edge
-    # Both are 1 unit in from the sides (the frame line, 2 px at 1080p) and f2 wide, so they end at the right frame line
-    # however the tile's width snaps
+    # the bar's highlight and shadow line, inside the frame's sides. The shadow is below the click, so the hover image covers it.
+    # f2 wide, so they end at the right frame line however the tile's width snaps
     bevel = box("BevelClip", 0, bar[1], "f0", bar_h, 11, MouseInputEnabled=0)
-    # the highlight is the border's second line, which is 2 px and starts a pixel into the first: the panel is a unit
-    # (2 px) higher, inside a box at the bar's top that clips its first pixel, so 1 px shows (like the hotbar's)
+    # the highlight is the border's second line, 2 px, so a box at the bar's top clips its first pixel
     bevel.add(bordered("Bevel", 1, -1, "f2", bar_h + 1, 1, B_BAR))
     t.add(image("Bar", *bar, 2, IMG + "key"), bordered("Shade", 1, bar[1], "f2", bar_h, 3, B_BAR_SHADE),
           bordered("Frame", 0, 0, w, h, 8, B_TILE), rounded(w, h, 9, bg), c,
@@ -306,9 +282,8 @@ def _tile(name, x, y, w, h, z, text, font, bar_h, bg, command, is_selected, top=
 
 
 def tiles(menu, name, text, w, y, options, default, images, label_hidden=False, extras=None):
-    """Radio tiles with an image each (SettingRow's Tiles): a label row (left out with the mockup's isLabelHidden), then
-    72 x 72 tiles from the right, 4 a row, on their own background panels (the mockup's .menu-panels), so each image is
-    on one. extras: other changes to log with an option (option -> [(panel, key, value)])."""
+    """Radio tiles with an image each: a label row, then 72 x 72 tiles from the right, 4 a row. extras: other changes to log with
+    an option (option -> [(panel, key, value)])."""
     log = LogFile(menu.alias(name))
     columns = min(len(options), 4)
     top = 0 if label_hidden else ROW
@@ -338,9 +313,8 @@ def tiles(menu, name, text, w, y, options, default, images, label_hidden=False, 
 
 
 def slider(menu, name, text, w, y, cvar, low, high):
-    """A cvar slider. TF2 draws it; the mockup's number beside it isn't possible, since the menu can't read cvars."""
-    # TF2 draws the track 8 units from the slider's top and the range labels 12 below that, whatever its height, so
-    # it's 2 down to centre the track on the label, and tall enough for the labels under it
+    """A cvar slider, drawn by TF2. It has no number beside it, since the menu can't read cvars."""
+    # TF2 draws the track 8 units from the slider's top and the range labels 12 below that, whatever its height
     h = ROW + 10
     row = box(name, 0, y, w, h, 1)
     row.add(_label(text, w, z=1),
@@ -350,8 +324,8 @@ def slider(menu, name, text, w, y, cvar, low, high):
 
 
 def menu_button(name, text, w, y, notes, command, button):
-    """A row whose button opens another menu (SettingRow.svelte's "button"): the label, two notes under it, and a key a tile
-    wide. The command has no HUD reload added, as the other menu logs itself after this one has closed."""
+    """A row whose button opens another menu: the label, two notes under it, and a key a tile wide. The command has no HUD reload
+    added, as the other menu logs itself after this one has closed."""
     row = box(name, 0, y, w, NOTE_ROW, 1)
     x, cy = w - RIGHT - 68, (NOTE_ROW - 20) // 2
     assert len(notes) == 2, name
@@ -369,13 +343,13 @@ STEPS_W, THUMB_W, THUMB_PAD = 140, 8, 2     # StepSlider.svelte; the thumb's ima
 
 
 def step_slider(menu, name, text, w, y, options, default, captions, show_value=False):
-    """A slider with a step per option (StepSlider.svelte): a see-through button each, which logs where the thumb goes.
-    captions: the texts under its first and last steps. show_value: the picked option between them."""
+    """A slider with a step per option: a see-through button each, which logs where the thumb goes. captions: the texts under its
+    first and last steps. show_value: the picked option between them."""
     log = LogFile(menu.alias(name))
     row = box(name, 0, y, w, NOTE_ROW, 1)
     ctl = box("Control", w - RIGHT - STEPS_W, (NOTE_ROW - 34) // 2, STEPS_W, 34, 2)
     n = len(options)
-    # each step's 1-unit mark. The thumb is centred on its middle, half a unit in, which is drawn into the thumb's image
+    # each step's 1-unit mark. The thumb is centred on its middle
     centers = [round(THUMB_W / 2 + (STEPS_W - THUMB_W - 1) / (n - 1) * i) for i in range(n)]
     edges = [0] + [(a + b) // 2 for a, b in zip(centers, centers[1:])] + [STEPS_W]
     # the track's image is a unit taller, for the light line under it
@@ -400,12 +374,10 @@ def step_slider(menu, name, text, w, y, options, default, captions, show_value=F
 
 
 def _control_key(name, x, y, w, h, command=None, danger=False):
-    """A button that opens a popover (a dropdown, the glyph picker, Reset): a raised key, its click, and an Open layer
-    that sinks it while its popover is open. Labels added to it go above the Open layer (z 13), so they still show. Returns (key, open layer,
-    click)."""
+    """A button that opens a popover: a raised key, its click, and an Open layer that sinks it while its popover is open. Labels
+    added to it go above the Open layer (z 13). Returns (key, open layer, click)."""
     k = box(name, x, y, w, h, 2)
-    # the edge and corners are below the click, so the hover image's rounded outline isn't cut by them; its highlight
-    # is in the image too
+    # the edge and corners are below the click, so the hover image's rounded outline isn't cut by them
     c = click("Click", 0, 0, w, h, 10, command, hover_image("ring", (w, h, danger)), down=B_BUTTON_DOWN)
     opened = box("Open", 0, 0, w, h, 12, visible=False, MouseInputEnabled=0)
     opened.add(image("Face", 0, 0, w, h, 1, IMG + "key_down"), bordered("Shadow", 0, 0, w, h, 2, B_BUTTON_DOWN),
@@ -415,9 +387,8 @@ def _control_key(name, x, y, w, h, command=None, danger=False):
 
 
 def _color_grid(b, top, chosen, picks, close, again=None):
-    """The 20 colours as small radio tiles, 5 a row (PickerOptions.svelte). One Selected layer is pinned to the chosen
-    tile's place, so picking a colour only logs the position and the name. picks(colour) gives a tile's command; clicking the chosen
-    one runs again (picks it again), or close (closes the picker) without it."""
+    """The 20 colours as small radio tiles, 5 a row. One Selected layer is moved to the chosen tile, so picking a colour only
+    logs the position and the name. picks(colour) gives a tile's command; clicking the chosen one runs again, or close without it."""
     th = COLOR_SWATCH_H + COLOR_BAR_H
     for i, colour in enumerate(COLORS):
         x, y = 3 + (i % 5) * (COLOR_TILE_W + 2), top + (i // 5) * (th + 2)
@@ -429,8 +400,7 @@ def _color_grid(b, top, chosen, picks, close, again=None):
     # pinned would still pin it
     at = child(b, f"Tile_{chosen or COLORS[0]}").keys
     sel = box("Picked", at["XPos"], at["YPos"], COLOR_TILE_W, th, 5, visible=chosen is not None, MouseInputEnabled=1)
-    # the bar (selected_button: sunk, lamp, name) over the whole tile, so hovering the colour lights it too; clicking
-    # anywhere on the chosen tile picks it again (or closes the picker)
+    # the bar over the whole tile, so hovering the colour lights it too
     name_bar = selected_button("Name", 0, 0, COLOR_TILE_W, th, 5, chosen or COLORS[0], "Menu_Option", "bottom_edge",
                                command=again or close, bar=(COLOR_SWATCH_H, COLOR_BAR_H))
     name_label = name_bar.text
@@ -458,8 +428,8 @@ def _swatch(extra, default_look, dynamic):
 
 
 def color_row(name, text, w, y, default="White", extras=(), dynamic=None):
-    """A colour control's row (SettingRow's colour rows, SpeedoColorRow), without its picker. Returns (row, its click
-    (no command yet), the control's Open layer, look(value): the changes that show value on the control)."""
+    """A colour control's row, without its picker. Returns (row, its click (no command yet), the control's Open layer, look(value):
+    the changes that show value on the control)."""
     x = w - RIGHT - SWATCH_W
     row = box(name, 0, y, w, ROW, 1)
     ctl = box("Control", x, 2, SWATCH_W, 20, 2)
@@ -480,7 +450,7 @@ def color_row(name, text, w, y, default="White", extras=(), dynamic=None):
     opened.add(bordered("Edge", 0, 0, SWATCH_W, 20, 1, B_SWATCH_OPEN), rounded(SWATCH_W, 20, 2, "Section", "Lamp"))
     ctl.add(colour, rainbow, *word_labels.values(), *stripes, bordered("Edge", 0, 0, SWATCH_W, 20, 6, B_SWATCH),
             rounded(SWATCH_W, 20, 7, "Section", "Control"), opened)
-    # The click is 1 unit bigger all round, so its hover outline is outside the control, like the mockup's outline
+    # The click is 1 unit bigger all round, so its hover outline is outside the control
     c = click("Click", x - 1, 1, SWATCH_W + 2, 22, 10, None, hover_image("outline", (SWATCH_W + 2, 22)), pressed=False)
     row.add(_label(text, w, z=1), ctl, c)
 
@@ -504,10 +474,9 @@ def picker_size(extras):
 
 
 def color_picker(menu, b, extras, default_look, dynamic, picks, close, chosen, name=None, again=None):
-    """A colour picker's content in its popover Box b (PickerOptions.svelte): extras as list items, then the colours.
-    picks(value): an item's or tile's command. Clicking the chosen item picks it again; clicking the chosen colour runs
-    again (its command, which has to know which colour is chosen), or close without it. chosen: the value shown as
-    picked in the .res. Returns selection(value): the changes that show value as picked."""
+    """A colour picker's content in its popover Box b: extras as list items, then the colours. picks(value): an item's or tile's
+    command. Clicking the chosen item picks it again; clicking the chosen colour runs again, or close without it. chosen: the value
+    shown as picked in the .res. Returns selection(value): the changes that show value as picked."""
     bw, _ = picker_size(extras)
     items, grid_top = {}, 3
     if extras:
@@ -538,9 +507,8 @@ def color_picker(menu, b, extras, default_look, dynamic, picks, close, chosen, n
 
 
 def color(menu, name, text, w, y, default="White", extras=(), default_look="m0reWhite", dynamic=None):
-    """A colour control and its own picker (the test bed's). extras go above the colours as list items (Default,
-    Rainbow, Disabled; Dynamic and Rainbow for a speedo). dynamic: the 3 colours a speedo's Dynamic stripes show. The
-    HUD Settings menu shares pickers instead (build_settings_menu.py, shared_color)."""
+    """A colour control and its own picker (the test bed's). extras go above the colours as list items. dynamic: the 3 colours a
+    speedo's Dynamic stripes show. The HUD Settings menu shares pickers instead (build_settings_menu.py, shared_color)."""
     log = LogFile(menu.alias(name))
     row, c, opened, look = color_row(name, text, w, y, default, extras, dynamic)
     x = w - RIGHT - SWATCH_W
@@ -559,18 +527,15 @@ def color(menu, name, text, w, y, default="White", extras=(), default_look="m0re
     return row, ROW
 
 
-HEADING = 12   # a list group's heading (PickerOptions.svelte's h-11, 24.75 px at 1080p): 12 keeps items whole pixels apart
+HEADING = 12   # a list group's heading: 12 keeps items whole pixels apart
 
 
 def dropdown(menu, name, text, w, y, options, default, fonts=None, max_rows=None, list_w=None, groups=None, keys=None):
-    """A dropdown and its list. Each option has its own value label in the control and an On layer in the list, since an
-    option's text can have spaces and can't be logged. fonts: each option's scheme font (the mockup's font list, which
-    shows each font in itself and its digits on the right). max_rows: the list scrolls past that many items (a
-    CExScrollingEditablePanel inside the popover). list_w: the popover's width (the control's by default).
-    groups: [{title, options}] puts a small heading over each group (the mockup's optionGroups), like the colour
-    pickers' Static heading; in a scrolling list the headings scroll with it. keys: a short name per option for its
-    panels and alias (Item_<key>, Value_<key>), in place of its index, so a logged pick still lights the right option
-    after the list is reordered."""
+    """A dropdown and its list. Each option has its own value label in the control and an On layer in the list, since an option's
+    text can have spaces and can't be logged. fonts: each option's scheme font. max_rows: the list scrolls past that many items.
+    list_w: the popover's width (the control's by default). groups: [{title, options}] puts a small heading over each group. keys:
+    a short name per option for its panels and alias, in place of its index, so a logged pick still lights the right option after
+    the list is reordered."""
     log = LogFile(menu.alias(name))
     x = w - RIGHT - DROPDOWN_W
     row = box(name, 0, y, w, ROW, 1)
@@ -597,9 +562,7 @@ def dropdown(menu, name, text, w, y, options, default, fonts=None, max_rows=None
     gy, i, items, extras = x0, 0, [], []
     for g, (title, opts) in enumerate(groups):
         if title:
-            # the hotbar's heading text with a line under it, like the colour pickers' Static label
-            # 1 unit down, so it has room under the item above; the line is the panel's bottom pixel, flush with
-            # the first item (a top border on a short panel can't land on the item's edge at every resolution)
+            # 1 unit down, so it has room under the item above; the line is the panel's bottom pixel, flush with the first item
             extras += [label(f"Heading{g}", x0 + 5, gy + 1, iw - 10, HEADING - 2, 2, title, "Menu_Option_Small", C_LABEL,
                              "south-west"),
                        bordered(f"HeadingLine{g}", x0, gy, iw, HEADING, 1, B_LINE_BOTTOM)]
@@ -623,8 +586,7 @@ def dropdown(menu, name, text, w, y, options, default, fonts=None, max_rows=None
     if scrolls:
         sp = Panel("Scroll", "CExScrollingEditablePanel", 1, 1, lw - 2, shown_h, 1, PaintBackground=0,
                    restrict_width=0)
-        # the items are in one box with no YPos, so a hud_reloadscheme doesn't put them back at the top while the
-        # scroll bar stays where it was (see build_settings_menu.scroll_panel)
+        # the items are in one box with no YPos, so it stays in step with the scroll bar (see build_settings_menu.scroll_panel)
         content = box("Content", 0, 0, lw - 2, full_h, 1)
         del content.keys["YPos"]
         content.add(*items, *extras)
@@ -644,8 +606,8 @@ def dropdown(menu, name, text, w, y, options, default, fonts=None, max_rows=None
 
 
 def glyphs(menu, name, text, w, y, options, default, font="Crosshair_Size_18", columns=11):
-    """A crosshair picker: the control shows the glyph, and its popover is a grid of flat glyph cells that rise on hover
-    (the mockup's menu-glyph). One Selected layer is pinned to the chosen cell and logs the glyph as its text."""
+    """A crosshair picker: the control shows the glyph, and its popover is a grid of flat glyph cells. One Selected layer is
+    pinned to the chosen cell and logs the glyph as its text."""
     log = LogFile(menu.alias(name))
     x = w - RIGHT - SWATCH_W
     row = box(name, 0, y, w, ROW, 1)
@@ -667,7 +629,7 @@ def glyphs(menu, name, text, w, y, options, default, font="Crosshair_Size_18", c
         cx, cy = 3 + (i % columns) * (GLYPH_CELL + 1), 3 + (i // columns) * (GLYPH_CELL + 1)
         b.add(key(f"Cell{i}", cx, cy, GLYPH_CELL, GLYPH_CELL, 1, g, f"{acts[i]}; {rp['pick'][i]}" if rp else acts[i],
                   font=font, kind="glyph"))
-    # one selected() button pinned to the chosen cell: clicking it picks that glyph again (or closes the picker)
+    # pinned to the chosen cell: clicking it picks that glyph again (or closes the picker)
     sel = selected_button("Selected", 0, 0, GLYPH_CELL, GLYPH_CELL, 5, default, font, "bottom", shadow=B_SUNKEN_TOP,
                    command=rp["again"] if rp else f"{menu.popup.name}_clear", Pin_To_Sibling=f"Cell{d}", Pin_Corner_To_Sibling="PIN_TOPLEFT",
                    Pin_To_Sibling_Corner="PIN_TOPLEFT")
@@ -681,12 +643,11 @@ def glyphs(menu, name, text, w, y, options, default, font="Crosshair_Size_18", c
 
 SPRAY_SWATCH = 44                    # a spray picker's thumbnail control (SettingRow.svelte's size-44)
 SPRAY_TILE_W, SPRAY_IMG_H, SPRAY_BAR_H = 68, 66, 16   # a spray tile: its image (the frame covers 1 all round) and name
-# an FB or WH tile's image: a strip of its texture's (the mockup's h-18, plus the frame). Short, so the popover (363)
-# fits the list's Content (387) with its shadow
+# an FB or WH tile's image: a strip of its texture's. Short, so the popover (363) fits the list's Content (387)
 SPRAY_STRIP_H = 20
 SPRAY_COLUMNS = 4
-# SprayBadge.svelte: a spray that draws unlike the rest gets a 15-unit badge 2 in from its image's top right corner,
-# outlined like a word tag: the Utilities Fullbright icon ("F" in JumpHUDIcons) or the eye ("@" in m0rehud_icons)
+# a spray that draws unlike the rest gets a 15-unit badge 2 in from its image's top right corner: the Fullbright icon ("F" in
+# JumpHUDIcons) or the eye ("@" in m0rehud_icons)
 BADGE = 15
 BADGES = {"fullbright": ("F", "Menu_Badge_Icons"), "wallhack": ("@", "Menu_Badge_Symbols")}
 BADGE_COMPACT = 12  # SprayBadge's compact size, to sit beside a 12-tall command field; its fonts are 8 (*_Small)
@@ -716,15 +677,13 @@ SPRAY_VERSIONS = ("FB", "WH", "Lg")
 
 
 def spray_families(names):
-    """settings.svelte.ts sprayFamilies: the sprays with their own image, in order, each with its FB, WH and Lg (large)
-    versions (which share it). Returns [(name, [versions])]."""
+    """The sprays with their own image, in order, each with its FB, WH and Lg (large) versions. Returns [(name, [versions])]."""
     return [(n, [n + v for v in SPRAY_VERSIONS if n + v in names]) for n in names if not n.endswith(SPRAY_VERSIONS)]
 
 
 def spray_layout(names, top):
-    """PickerOptions.svelte's spray grid under its Sprays line (top: the first unit under the line): a column per
-    texture, 4 a band, its tile and then its versions' strip tiles under it; each band as tall as its tallest column.
-    Returns ({name: (x, y, is_strip)}, popover width, popover height)."""
+    """The spray picker's grid (top: the first unit under the Sprays line): a column per texture, 4 a band, its tile and then its
+    versions' strip tiles under it. Returns ({name: (x, y, is_strip)}, popover width, popover height)."""
     th, sh = SPRAY_IMG_H + SPRAY_BAR_H, SPRAY_STRIP_H + SPRAY_BAR_H
     fams = spray_families(names)
     tiles, y = {}, top + 1
@@ -740,15 +699,10 @@ def spray_layout(names, top):
 
 
 def sprays(menu, name, text, w, y, options, default, images, default_text, strips=None):
-    """A spray picker (the mockup's "sprays" control): a 44-unit thumbnail of the pick, two rows tall, and a popover with
-    a Default item (the slot's own decal, named default_text, with its thumbnail) and then the sprays as image tiles like
-    the colour picker, a column per texture (spray_layout): its tile, then its FB and WH versions as tiles with a strip
-    of its image (the image at full size in a box the strip's height, which clips it). options[0] is "Default";
-    images[i]: option i's thumbnail; strips[i], if any: a version's own strip image (4:1), shown whole in its strip in
-    place of the clipped thumbnail. A Selected layer for each tile size moves to the picked tile, and picking logs
-    the thumbnail's image, so the row shows the pick.
-    The tile names are in the 8 font (Menu_Tag), the size that fits the longest (WallhackLarge) on one line in a tile:
-    the mockup wraps its 9, but two-line names would make the popover taller."""
+    """A spray picker: a 44-unit thumbnail of the pick, two rows tall, and a popover with a Default item (the slot's own decal,
+    named default_text) and then the sprays as image tiles (spray_layout). options[0] is "Default"; images[i]: option i's
+    thumbnail; strips[i], if any: a version's own strip image (4:1), in place of the clipped thumbnail. A Selected layer for each
+    tile size moves to the picked tile. The names are in Menu_Tag, the size that fits the longest on one line."""
     assert options[0] == "Default"
     log = LogFile(menu.alias(name))
     h = NOTE_ROW
@@ -785,8 +739,7 @@ def sprays(menu, name, text, w, y, options, default, images, default_text, strip
     for i, option in enumerate(options[1:], 1):
         tx, ty, strip = tiles[option]
         ih = SPRAY_STRIP_H if strip else SPRAY_IMG_H
-        # a strip: the image at full size, centred in a box the strip's height, which clips it; or its own strip image
-        # (4:1), as tall as the strip and centred across it, so the box clips its sides a little
+        # a strip: the image at full size, centred in a box that clips it; or its own strip image (4:1)
         strip_img = strips[i] if strips else None
         top = box("Strip", 0, 0, tw, ih, 1, MouseInputEnabled=0).add(
             image("Image", (tw - ih * 4) // 2, 0, ih * 4, ih, 1, strip_img) if strip_img else
@@ -798,8 +751,7 @@ def sprays(menu, name, text, w, y, options, default, images, default_text, strip
         t.children = [p for p in t.children if p.name != "On"]  # the Selected layers are shared instead
         b.add(t)
 
-    # the selected tile (like _color_grid's), one for each tile size: clicking it picks that spray again, or closes the
-    # picker
+    # the selected tile, one for each tile size: clicking it picks that spray again, or closes the picker
     def selected(sel_name, ih, first):
         th = ih + SPRAY_BAR_H
         sel = box(sel_name, *tiles[options[first]][:2], tw, th, 5, visible=d == first, MouseInputEnabled=1)
@@ -833,14 +785,12 @@ RESTART_GLYPH = "R"   # JH Menu Glyphs' circular arrow (make_menu_font.py), in M
 
 
 def tag_width(tag):
-    """A tag's width. Widths are measured from the font files, since auto_wide_tocontents and pinning misplaced them
-    in-game."""
+    """A tag's width, measured from the font files, since auto_wide_tocontents and pinning misplace them in-game."""
     return 12 if tag == "Restart" else text_width(tag, "Medium", 10) + 2 * TAG_PAD + 2
 
 
 def tag_label(name, x, y, z, tag):
-    """One tag (Tags.svelte), 12 tall. Restart is a solid square with the restart arrow, because the player has to do
-    something; the notice above Apply Changes explains it. The others are outlined words."""
+    """One tag, 12 tall. Restart is a solid square with the restart arrow; the others are outlined words."""
     if tag == "Restart":
         return label(name, x, y, 12, 12, z, RESTART_GLYPH, "Menu_Restart", C_MENU, "center", PaintBackground=1,
                      BGColor_Override=C_TEXT, PaintBorder=1, border="Menu_Tag_Solid")
@@ -861,8 +811,7 @@ def tags_row(menu, name, text, w, y, tags):
 
 
 def linux_stripe(always=False):
-    """Marks a row that may not work on Linux (GroupList.svelte): a 2-unit stripe in its left padding. Shown only on Linux,
-    unless always (for testing on Windows)."""
+    """Marks a row that may not work on Linux: a 2-unit stripe in its left padding. Shown only on Linux, unless always."""
     visible = 1 if always else [(0, "[!$LINUX]"), (1, "[$LINUX]")]
     return fill("Linux", 6, 0, 2, ROW, 20, C_DANGER, visible=visible)
 
@@ -876,13 +825,12 @@ def text_click(c, text, font, colour, hover_colour):
 
 
 def reset_control(menu, name, x, y, text, title, message, reset_command, bw=None):
-    """A Reset key (h 20, red on hover) and its confirm dialog (ResetButton.svelte), the dialog right-aligned under it. x, y:
-    the key in its parent, which is at menu.origin. Returns (key, its shadow). The dialog is laid out like the mockup's: 8
-    padding, a 14 title, a 10 message (as many lines as it wraps to), then Cancel and a lit Reset."""
+    """A Reset key and its confirm dialog, right-aligned under it. x, y: the key in its parent, which is at menu.origin. Returns
+    (key, its shadow)."""
     bw = bw or text_width(text, "Medium", 13) + 12 + 2
     dw = 200
     lines = wrap_lines(message, dw - 16)
-    title_h, msg_h, btn_h = 17, 12 * lines, 24     # text lines are 1.2 x their size, like the mockup's
+    title_h, msg_h, btn_h = 17, 12 * lines, 24
     msg_y = 8 + title_h + 4
     btn_y = msg_y + msg_h + 8
     dh = btn_y + btn_h + 8
@@ -893,9 +841,8 @@ def reset_control(menu, name, x, y, text, title, message, reset_command, bw=None
     ctl.add(key_text("Text", bw, 20, 13, text, "Menu_Option", C_TEXT))
     half = (dw - 16 - 4) // 2
     confirm = box("Confirm", 8 + half + 4, btn_y, half, btn_h, 2)
-    # Its text is the click's own, so it can turn white on hover. A button's image draws over its text, so the hover
-    # image is only the outline, lamp and highlight, the red face is its hover background (flat, its gradient's middle),
-    # and a mask above rounds that background's corners.
+    # Its text is the click's own, so it can turn white on hover. A button's image draws over its text, so the hover image is only
+    # the outline, lamp and highlight, and the red face is its hover background
     c = text_click(click("Click", 0, 0, half, btn_h, 10, menu.act(name, None, reset_command, close=True),
                          hover_image("ring", (half, btn_h, True, False)), down=B_BUTTON_DOWN),
                    "Reset", "Menu_Button", C_LIT_TEXT, C_HOVER_TEXT)
@@ -905,7 +852,7 @@ def reset_control(menu, name, x, y, text, title, message, reset_command, bw=None
         c.keys.update(DefaultBGColor_Override="Menu_Danger_Face", DefaultFGColor_Override=C_HOVER_TEXT)
     confirm.add(image("Face", 0, 0, half, btn_h, 1, IMG + "lit"), *raised_edge(B_LIT_RAISED),
                 rounded(half, btn_h, 9, "Popover"), c, rounded(half, btn_h, 11, "Popover", "None", name="Corners"))
-    # the labels are a little taller than the mockup's lines, since a TF2 font's tall is 1.31 x its size
+    # a TF2 font's tall is 1.31 x its size
     b.add(label("Title", 8, 7, dw - 16, title_h + 2, 1, title, "Menu_Group", C_TEXT),
           label("Message", 8, msg_y - 1, dw - 16, 13 * lines, 1, message, "Menu_Item", C_LABEL, "north-west", wrap=1),
           key_shadow("CancelShadow", 8, btn_y, half, btn_h, 1), key_shadow("ConfirmShadow", 8 + half + 4, btn_y, half, btn_h, 1),

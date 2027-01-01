@@ -1,4 +1,4 @@
-// HUD Settings menu (made by tools/menu_kit.py): a colour control's hover outline, 70 x 22 units: 2 units wide, rounded by 3. Scaled.
+// made by tools/menu_kit.py
 "UnlitGeneric"
 {
 	"$basetexture" "vgui/logos/jh/settings/hover_menu/outline_70x22"

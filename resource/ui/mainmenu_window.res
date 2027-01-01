@@ -1,5 +1,5 @@
 // ==================================================================================================================================================
-// PAUSE MENU WINDOW, built by tools/build_menu_window.py from the jumphud-svelte mockup (the Header Bell layout, Inset Well panels).
+// PAUSE MENU WINDOW, built by tools/build_menu_window.py.
 // Tune values there, or note hand edits before regenerating.
 // Loaded by mainmenuoverride.res and scripts/hudlayout.res, after jh_mmoverride_casual.txt: mainmenuoverride_casual.res
 // changes a few keys here in Casual Mode. The notification tag is in mainmenu_window_tag.res. The friends list's

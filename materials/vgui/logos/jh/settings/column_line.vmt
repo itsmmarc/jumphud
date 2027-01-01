@@ -1,4 +1,4 @@
-// HUD Settings menu: the line between the list and the preview column (border-l). A 9-slice: 6 px corners drawn 2 units.
+// made by tools/make_menu_textures.py
 "UnlitGeneric"
 {
 	"$basetexture" "vgui/logos/jh/settings/column_line"

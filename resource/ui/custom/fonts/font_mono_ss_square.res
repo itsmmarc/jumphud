@@ -11,7 +11,7 @@
                 "outline"           "1"
                 "dropshadow"        "0"
                 "antialias"         "1"
-                "weight"            "0"    // set so the IBM Plex Mono default (font_mono_ss_plexmono.res, the fallback) doesn't change it
+                "weight"            "0"    // set so the IBM Plex Mono fallback (font_mono_ss_plexmono.res) doesn't change it
             }
         }
         "ConsoleText"
@@ -21,7 +21,7 @@
                 "name"          "square_edit"
                 "Tall"          "16"
                 "weight"        "0"
-                "antialias"         "0"    // set so the IBM Plex Mono default (font_mono_ss_plexmono.res, the fallback) doesn't change it
+                "antialias"         "0"
             }
         }
     }

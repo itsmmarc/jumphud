@@ -1,4 +1,4 @@
-// The HUD Settings preview of the horizontal bar with Class: Soldier: Soldier's ranges, 1100 in the middle
+// hspeedo_bar_preview with Class: Soldier
 // ==============================================================
 // TRANSPARENCY
 // --------------------------------------------------------------
@@ -32,7 +32,7 @@
     "$speed"                "0"
     "$speedScaled"          "0"
     "$speedMax"             "-1"
-    "$speedScale"           "-0.000227272727273"	// the real Soldier bar's scale (speedo/bar/hspeedo_bar_sol): 1 / 4400, so 1100 is in the middle and 2200 at the cap
+    "$speedScale"           "-0.000227272727273"	// the real Soldier bar's scale (speedo/bar/hspeedo_bar_sol)
     "$center"               "[0.5 0.5]"
     "$scale"                "[1 1]"
     "$rotate"               "0"
@@ -202,8 +202,7 @@
             "resultVar"         "$speed"
         }
                 // ==============================================================
-                // Same color on every speedo: Sine reads only game time, so each material
-                // computes the same value each frame (a per-material random walk drifts apart).
+                // Sine reads only game time, so every speedo has the same color
                 // RED: sum of three sines on game time, clamped to 0-1
                 "Sine"
                 {

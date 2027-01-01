@@ -1,41 +1,9 @@
 // ==================================================================================================================================================
-// MAIN MENU HOTBAR: the pause menu's jump tools in one bar at the bottom, styled like the mockups' Dev Keys theme (jumphud-svelte, the New layout)
-// Loaded by mainmenuoverride.res, and hides the old accordions. Speedos, Utilities and Saves, left to right in order of use.
-// - Cvar toggles (Luxels, Clips, Fullbright): stacked CvarToggleCheckButtons with mouse input off, which follow the cvar every frame. Their pressed face is 4 bands (_Body, _Band2-4: Toggle_Button_On1-4) standing in for the logged toggles' key_down gradient.
-// - Slot lists: items 16 apart (36 px at 1080p) on Button_Panel_Background, with Divider_N images (1 px lines) between them and the HUD Settings menu's list hover images (tools/build_settings_test.py makes list_39x16).
-// - Keys are 31 wide on a 30 grid, stacked left to right (ZPos = column), so each covers the pixel a 30-wide key leaves bare before its neighbour's edge.
-//   CheckButton never paints a background or border, so each layer is text: filled squares (Toggle_Button_Fill), a blurred square (Toggle_Button_Shadow)
-//   and the icon. Under them is the key's face (_Face); _Body is see-through while off, pressed while on.
-//   A CheckButton's text starts after its check box plus a fixed 6 px (CHECK_INSET), which doesn't scale. Each layer has smallcheckimage 1
-//   (MarlettSmall: an empty 1 em box, 14 units) and textinsetx -6 (raw px, cancelling the inset), so its text starts exactly 14 units in at any
-//   resolution and its box draws nothing; XPos then shifts it into place (as in the HUD Settings menu, tools/settings_test_bed.md).
-// - Key faces and the slot lists match the HUD Settings menu (tools/settings_test_bed.md): every key's face (_Face) is its gradient
-//   (logos/jh/settings/key), a pressed face (_OnBody) its sunk gradient, and a list's selected item is sunk in with no dividers. The hotbar keeps its
-//   unlit lamps, since its keys are toggles.
-// - Logged toggles (Soldier, Demo, Bars, Map text, Health, Ammo, Inputs): the same layers as labels, plus an _On panel of pressed-key layers.
-//   cfg/jh/menu/hotbar.cfg logs its visibility from the HUD's own _on/_off aliases.
-// - Loading: mainmenuoverride.res (when the menu is created) and scripts/hudlayout.res (on hud_reloadscheme) both load the logged files, then this
-//   complete file, which holds the defaults (an empty logged file). Keep every panel complete here: a block that's partial after merging resets
-//   keys it leaves out (visible, pin_to_sibling, a label's font and fgcolor). The panels are inside a MainMenuOverride block for that reason.
-// - Buttons without state (HUD/Tempus speedo Off, the Tempus speedos, Tempus HUD, Triggers, Sprays, Save, Teleport): the key with a full-strength
-//   icon. The Tempus speedos are server toggles, so the HUD can't show their state.
-// - Every tile: the top highlight is a border (_Bevel, Toggle_Button_Bevel), the click button is a gamemenu.res entry (hover gradient image, press
-//   border), and _EdgeT and _EdgeL draw the tile's top and left grid edge, above the click button. GridEdgeR and _B draw the grid's
-//   right and bottom, in an extra unit outside the tiles. The edges are filled panels 1 unit thick: border lines are about 3 px thick
-//   in-game at 1440p and don't scale.
-// - Icons use the Button_Icon_* fonts: copies of the HUD's icon fonts where each tile icon is a tile wide with its ink centered. Tempus speedo
-//   letters use Button_Letter.
-// - Saves: the save and teleport keys, each with a slot dropdown (SaveSlot, TeleSlot). A dropdown opens its slot list (SaveMenu, TeleMenu, at the
-//   bottom of this file) through the shared submenu file, so only one list (or HUD settings list) is open at a time. The selected slot is logged
-//   by jh_save_sel_N and jh_tele_sel_N (cfg/jh/binds/saveloc.cfg): the dropdown's number (a _Value_N label per slot) and the list's
-//   Selected marker (moved to the item, with a Selected_Value_N per slot).
-// - Clicks show with an animation (scripts/animations/hudanimations_hotbar.txt), which can't change text: hence a label per slot.
-//   Use Large Saveloc Hotbar (resource/ui/custom/largesaves/largesaves_on.res) hides this Saves group and narrows this bar, and shows the large bar (mainmenu_largesaves.res).
-// - The panel is the mockup's Inset Well: a 3-unit rim a shade lighter (Button_Panel_Rim) around a well in the usual panel colour. Their lines
-//   are 9-slice textures (Rim, Well; made by tools/build_menu_window.py, shared with the pause menu window): 1 px lines and a 1-unit well
-//   shadow, crisp at the corners, where border lines would be a unit thick and overlap. The rim is darker toward the bottom (Shade, panel_shade); the
-//   well covers that.
-// - Each grid's outer corners are rounded by a border on a panel over it (GridRound, Toggle_Button_Grid_Round, logos/jh/hotbar/grid_round).
+// MAIN MENU HOTBAR: the pause menu's jump tools in one bar at the bottom. Large Saveloc Hotbar swaps its Saves group for mainmenu_largesaves.res.
+// Loaded by mainmenuoverride.res and scripts/hudlayout.res, after the logged files (cfg/jh/menu/hotbar.cfg, cfg/jh/binds/saveloc.cfg).
+// Clicks show with scripts/animations/hudanimations_hotbar.txt, which can't change text: hence a label per slot (_Value_N).
+// Keep every panel complete here, inside the MainMenuOverride block: a partial block resets the keys it leaves out.
+// Keys are 31 wide on a 30 grid, so each covers the pixel before its neighbour's edge. textinsetx -6 cancels a CheckButton's fixed 6 px inset.
 // ==================================================================================================================================================
 "Resource/UI/MainMenuOverride.res"
 {
@@ -80,7 +48,7 @@
                 "Image"               "logos/jh/hotbar/panel_shade"
                 "ScaleImage"          "1"
             }
-            "Rim"                     // the rim's lines: the dark edge, a highlight inside its top, a shadow inside its bottom (a 9-slice, so they're 1 px at 1440p)
+            "Rim"                     // the rim's lines (a 9-slice, tools/build_menu_window.py)
             {
                 "ControlName"         "EditablePanel"
                 "FieldName"           "Rim"
@@ -96,7 +64,7 @@
                 "PaintBorder"         "1"
                 "border"              "Button_Panel_Rim_Frame"
             }
-            "Well"                    // Inset Well: 3 inside the edge, in the usual panel colour, so the groups look the same. Covers Shade, so only the rim fades
+            "Well"                    // covers Shade, so only the rim fades
             {
                 "ControlName"         "EditablePanel"
                 "FieldName"           "Well"
@@ -261,7 +229,7 @@
                     "Tall"          "30"
                     "Visible"       "1"
                     "Enabled"       "1"
-                    "Soldier_Face"            // the key's face: the HUD Settings menu's gradient (--key)
+                    "Soldier_Face"            // the key's face
                     {
                         "ControlName"             "ImagePanel"
                         "FieldName"               "Soldier_Face"
@@ -357,7 +325,7 @@
                         "Enabled"                "1"
                         "MouseInputEnabled"      "0"
                         "ProportionalToParent"   "1"
-                        "Soldier_OnBody"          // the pressed face: the HUD Settings menu's sunk gradient (--key-down)
+                        "Soldier_OnBody"          // the pressed face
                         {
                             "ControlName"             "ImagePanel"
                             "FieldName"               "Soldier_OnBody"
@@ -551,7 +519,7 @@
                     "Tall"          "30"
                     "Visible"       "1"
                     "Enabled"       "1"
-                    "Demo_Face"               // the key's face: the HUD Settings menu's gradient (--key)
+                    "Demo_Face"
                     {
                         "ControlName"             "ImagePanel"
                         "FieldName"               "Demo_Face"
@@ -647,7 +615,7 @@
                         "Enabled"                "1"
                         "MouseInputEnabled"      "0"
                         "ProportionalToParent"   "1"
-                        "Demo_OnBody"             // the pressed face: the HUD Settings menu's sunk gradient (--key-down)
+                        "Demo_OnBody"
                         {
                             "ControlName"             "ImagePanel"
                             "FieldName"               "Demo_OnBody"
@@ -841,7 +809,7 @@
                     "Tall"          "30"
                     "Visible"       "1"
                     "Enabled"       "1"
-                    "Bars_Face"               // the key's face: the HUD Settings menu's gradient (--key)
+                    "Bars_Face"
                     {
                         "ControlName"             "ImagePanel"
                         "FieldName"               "Bars_Face"
@@ -937,7 +905,7 @@
                         "Enabled"                "1"
                         "MouseInputEnabled"      "0"
                         "ProportionalToParent"   "1"
-                        "Bars_OnBody"             // the pressed face: the HUD Settings menu's sunk gradient (--key-down)
+                        "Bars_OnBody"
                         {
                             "ControlName"             "ImagePanel"
                             "FieldName"               "Bars_OnBody"
@@ -1131,7 +1099,7 @@
                     "Tall"          "30"
                     "Visible"       "1"
                     "Enabled"       "1"
-                    "HudOff_Face"             // the key's face: the HUD Settings menu's gradient (--key)
+                    "HudOff_Face"
                     {
                         "ControlName"             "ImagePanel"
                         "FieldName"               "HudOff_Face"
@@ -1323,7 +1291,7 @@
                     "Tall"          "30"
                     "Visible"       "1"
                     "Enabled"       "1"
-                    "HSpeedo_Face"            // the key's face: the HUD Settings menu's gradient (--key)
+                    "HSpeedo_Face"
                     {
                         "ControlName"             "ImagePanel"
                         "FieldName"               "HSpeedo_Face"
@@ -1515,7 +1483,7 @@
                     "Tall"          "30"
                     "Visible"       "1"
                     "Enabled"       "1"
-                    "VSpeedo_Face"            // the key's face: the HUD Settings menu's gradient (--key)
+                    "VSpeedo_Face"
                     {
                         "ControlName"             "ImagePanel"
                         "FieldName"               "VSpeedo_Face"
@@ -1707,7 +1675,7 @@
                     "Tall"          "30"
                     "Visible"       "1"
                     "Enabled"       "1"
-                    "ASpeedo_Face"            // the key's face: the HUD Settings menu's gradient (--key)
+                    "ASpeedo_Face"
                     {
                         "ControlName"             "ImagePanel"
                         "FieldName"               "ASpeedo_Face"
@@ -1899,7 +1867,7 @@
                     "Tall"          "30"
                     "Visible"       "1"
                     "Enabled"       "1"
-                    "TempusOff_Face"          // the key's face: the HUD Settings menu's gradient (--key)
+                    "TempusOff_Face"
                     {
                         "ControlName"             "ImagePanel"
                         "FieldName"               "TempusOff_Face"
@@ -2149,7 +2117,7 @@
                     "Tall"          "30"
                     "Visible"       "1"
                     "Enabled"       "1"
-                    "MapText_Face"            // the key's face: the HUD Settings menu's gradient (--key)
+                    "MapText_Face"
                     {
                         "ControlName"             "ImagePanel"
                         "FieldName"               "MapText_Face"
@@ -2245,7 +2213,7 @@
                         "Enabled"                "1"
                         "MouseInputEnabled"      "0"
                         "ProportionalToParent"   "1"
-                        "MapText_OnBody"          // the pressed face: the HUD Settings menu's sunk gradient (--key-down)
+                        "MapText_OnBody"
                         {
                             "ControlName"             "ImagePanel"
                             "FieldName"               "MapText_OnBody"
@@ -2439,7 +2407,7 @@
                     "Tall"          "30"
                     "Visible"       "1"
                     "Enabled"       "1"
-                    "Health_Face"             // the key's face: the HUD Settings menu's gradient (--key)
+                    "Health_Face"
                     {
                         "ControlName"             "ImagePanel"
                         "FieldName"               "Health_Face"
@@ -2535,7 +2503,7 @@
                         "Enabled"                "1"
                         "MouseInputEnabled"      "0"
                         "ProportionalToParent"   "1"
-                        "Health_OnBody"           // the pressed face: the HUD Settings menu's sunk gradient (--key-down)
+                        "Health_OnBody"
                         {
                             "ControlName"             "ImagePanel"
                             "FieldName"               "Health_OnBody"
@@ -2729,7 +2697,7 @@
                     "Tall"          "30"
                     "Visible"       "1"
                     "Enabled"       "1"
-                    "Ammo_Face"            // the key's face: the HUD Settings menu's gradient (--key)
+                    "Ammo_Face"
                     {
                         "ControlName"             "ImagePanel"
                         "FieldName"               "Ammo_Face"
@@ -2825,7 +2793,7 @@
                         "Enabled"                "1"
                         "MouseInputEnabled"      "0"
                         "ProportionalToParent"   "1"
-                        "Ammo_OnBody"          // the pressed face: the HUD Settings menu's sunk gradient (--key-down)
+                        "Ammo_OnBody"
                         {
                             "ControlName"             "ImagePanel"
                             "FieldName"               "Ammo_OnBody"
@@ -3019,7 +2987,7 @@
                     "Tall"          "30"
                     "Visible"       "1"
                     "Enabled"       "1"
-                    "Inputs_Face"             // the key's face: the HUD Settings menu's gradient (--key)
+                    "Inputs_Face"
                     {
                         "ControlName"             "ImagePanel"
                         "FieldName"               "Inputs_Face"
@@ -3115,7 +3083,7 @@
                         "Enabled"                "1"
                         "MouseInputEnabled"      "0"
                         "ProportionalToParent"   "1"
-                        "Inputs_OnBody"           // the pressed face: the HUD Settings menu's sunk gradient (--key-down)
+                        "Inputs_OnBody"
                         {
                             "ControlName"             "ImagePanel"
                             "FieldName"               "Inputs_OnBody"
@@ -3309,7 +3277,7 @@
                     "Tall"          "30"
                     "Visible"       "1"
                     "Enabled"       "1"
-                    "TempusHud_Face"          // the key's face: the HUD Settings menu's gradient (--key)
+                    "TempusHud_Face"
                     {
                         "ControlName"             "ImagePanel"
                         "FieldName"               "TempusHud_Face"
@@ -3501,7 +3469,7 @@
                     "Tall"          "30"
                     "Visible"       "1"
                     "Enabled"       "1"
-                    "Luxels_Face"             // the key's face: the HUD Settings menu's gradient (--key)
+                    "Luxels_Face"
                     {
                         "ControlName"             "ImagePanel"
                         "FieldName"               "Luxels_Face"
@@ -3542,7 +3510,7 @@
                         "depressedFgColor_override"   "Toggle_Button_On1"
                         "ProportionalToParent"        "1"
                     }
-                    "Luxels_Band2"              // the pressed face from 8 units down, a shade lighter (the logged toggles' key_down gradient)
+                    "Luxels_Band2"              // the pressed face's bands from here down, each a shade lighter
                     {
                         "ControlName"                   "EditablePanel"
                         "FieldName"                     "Luxels_Band2"
@@ -3582,7 +3550,7 @@
                             "ProportionalToParent"        "1"
                         }
                     }
-                    "Luxels_Band3"              // the pressed face from 15 units down, a shade lighter (the logged toggles' key_down gradient)
+                    "Luxels_Band3"
                     {
                         "ControlName"                   "EditablePanel"
                         "FieldName"                     "Luxels_Band3"
@@ -3622,7 +3590,7 @@
                             "ProportionalToParent"        "1"
                         }
                     }
-                    "Luxels_Band4"              // the pressed face from 23 units down, a shade lighter (the logged toggles' key_down gradient)
+                    "Luxels_Band4"
                     {
                         "ControlName"                   "EditablePanel"
                         "FieldName"                     "Luxels_Band4"
@@ -3785,7 +3753,7 @@
                         "Font"                        "Button_Icon_J24"
                         "LabelText"                   "L"
                         "TextAlignment"               "center"
-                        "textinsetx"                  "-8"    // 2 px more: centred like the hover icon (a label) on a fresh load; hud_reloadscheme draws it 1 px right
+                        "textinsetx"                  "-8"    // 2 px more: centred like the hover icon on a fresh load
                         "textinsety"                  "0"
                         "PaintBackground"             "0"
                         "FGColor"                     "Toggle_Button_Icon_Off"
@@ -3904,7 +3872,7 @@
                     "Tall"          "30"
                     "Visible"       "1"
                     "Enabled"       "1"
-                    "Fullbright_Face"         // the key's face: the HUD Settings menu's gradient (--key)
+                    "Fullbright_Face"
                     {
                         "ControlName"             "ImagePanel"
                         "FieldName"               "Fullbright_Face"
@@ -3945,7 +3913,7 @@
                         "depressedFgColor_override"   "Toggle_Button_On1"
                         "ProportionalToParent"        "1"
                     }
-                    "Fullbright_Band2"          // the pressed face from 8 units down, a shade lighter (the logged toggles' key_down gradient)
+                    "Fullbright_Band2"
                     {
                         "ControlName"                   "EditablePanel"
                         "FieldName"                     "Fullbright_Band2"
@@ -3985,7 +3953,7 @@
                             "ProportionalToParent"        "1"
                         }
                     }
-                    "Fullbright_Band3"          // the pressed face from 15 units down, a shade lighter (the logged toggles' key_down gradient)
+                    "Fullbright_Band3"
                     {
                         "ControlName"                   "EditablePanel"
                         "FieldName"                     "Fullbright_Band3"
@@ -4025,7 +3993,7 @@
                             "ProportionalToParent"        "1"
                         }
                     }
-                    "Fullbright_Band4"          // the pressed face from 23 units down, a shade lighter (the logged toggles' key_down gradient)
+                    "Fullbright_Band4"
                     {
                         "ControlName"                   "EditablePanel"
                         "FieldName"                     "Fullbright_Band4"
@@ -4188,7 +4156,7 @@
                         "Font"                        "Button_Icon_J24"
                         "LabelText"                   "F"
                         "TextAlignment"               "center"
-                        "textinsetx"                  "-8"    // 2 px more: centred like the hover icon (a label) on a fresh load; hud_reloadscheme draws it 1 px right
+                        "textinsetx"                  "-8"
                         "textinsety"                  "0"
                         "PaintBackground"             "0"
                         "FGColor"                     "Toggle_Button_Icon_Off"
@@ -4307,7 +4275,7 @@
                     "Tall"          "30"
                     "Visible"       "1"
                     "Enabled"       "1"
-                    "Clips_Face"              // the key's face: the HUD Settings menu's gradient (--key)
+                    "Clips_Face"
                     {
                         "ControlName"             "ImagePanel"
                         "FieldName"               "Clips_Face"
@@ -4348,7 +4316,7 @@
                         "depressedFgColor_override"   "Toggle_Button_On1"
                         "ProportionalToParent"        "1"
                     }
-                    "Clips_Band2"               // the pressed face from 8 units down, a shade lighter (the logged toggles' key_down gradient)
+                    "Clips_Band2"
                     {
                         "ControlName"                   "EditablePanel"
                         "FieldName"                     "Clips_Band2"
@@ -4388,7 +4356,7 @@
                             "ProportionalToParent"        "1"
                         }
                     }
-                    "Clips_Band3"               // the pressed face from 15 units down, a shade lighter (the logged toggles' key_down gradient)
+                    "Clips_Band3"
                     {
                         "ControlName"                   "EditablePanel"
                         "FieldName"                     "Clips_Band3"
@@ -4428,7 +4396,7 @@
                             "ProportionalToParent"        "1"
                         }
                     }
-                    "Clips_Band4"               // the pressed face from 23 units down, a shade lighter (the logged toggles' key_down gradient)
+                    "Clips_Band4"
                     {
                         "ControlName"                   "EditablePanel"
                         "FieldName"                     "Clips_Band4"
@@ -4591,7 +4559,7 @@
                         "Font"                        "Button_Icon_J24"
                         "LabelText"                   "B"
                         "TextAlignment"               "center"
-                        "textinsetx"                  "-8"    // 2 px more: centred like the hover icon (a label) on a fresh load; hud_reloadscheme draws it 1 px right
+                        "textinsetx"                  "-8"
                         "textinsety"                  "0"
                         "PaintBackground"             "0"
                         "FGColor"                     "Toggle_Button_Icon_Off"
@@ -4710,7 +4678,7 @@
                     "Tall"          "30"
                     "Visible"       "1"
                     "Enabled"       "1"
-                    "Triggers_Face"           // the key's face: the HUD Settings menu's gradient (--key)
+                    "Triggers_Face"
                     {
                         "ControlName"             "ImagePanel"
                         "FieldName"               "Triggers_Face"
@@ -4902,7 +4870,7 @@
                     "Tall"          "30"
                     "Visible"       "1"
                     "Enabled"       "1"
-                    "Sprays_Face"             // the key's face: the HUD Settings menu's gradient (--key)
+                    "Sprays_Face"
                     {
                         "ControlName"             "ImagePanel"
                         "FieldName"               "Sprays_Face"
@@ -5163,7 +5131,7 @@
                         "Tall"          "30"
                         "Visible"       "1"
                         "Enabled"       "1"
-                        "Save_Face"               // the key's face: the HUD Settings menu's gradient (--key)
+                        "Save_Face"
                         {
                             "ControlName"             "ImagePanel"
                             "FieldName"               "Save_Face"
@@ -5355,7 +5323,7 @@
                         "Tall"          "30"
                         "Visible"       "1"
                         "Enabled"       "1"
-                        "Tele_Face"               // the key's face: the HUD Settings menu's gradient (--key)
+                        "Tele_Face"
                         {
                             "ControlName"             "ImagePanel"
                             "FieldName"               "Tele_Face"
@@ -5548,7 +5516,7 @@
                     "Tall"          "30"
                     "Visible"       "1"
                     "Enabled"       "1"
-                    "SaveSlot_Face"           // the key's face: the HUD Settings menu's gradient (--key)
+                    "SaveSlot_Face"
                     {
                         "ControlName"             "ImagePanel"
                         "FieldName"               "SaveSlot_Face"
@@ -5934,7 +5902,7 @@
                     "Tall"          "30"
                     "Visible"       "1"
                     "Enabled"       "1"
-                    "TeleSlot_Face"           // the key's face: the HUD Settings menu's gradient (--key)
+                    "TeleSlot_Face"
                     {
                         "ControlName"             "ImagePanel"
                         "FieldName"               "TeleSlot_Face"
@@ -6370,7 +6338,7 @@
                 "LabelText"           ""
                 "Command"             "engine jh_hotbar_closemenus; jh_hotbar_sync"
                 "ActionSignalLevel"   "2"
-                "PaintBackground"     "1"   // dims the menu behind the open list (Menu_Popover_Dim, as in the HUD Settings menu)
+                "PaintBackground"     "1"   // dims the menu behind the open list
                 "DefaultBGColor_Override" "Menu_Popover_Dim"
                 "ArmedBGColor_Override" "Menu_Popover_Dim"
                 "DepressedBGColor_Override" "Menu_Popover_Dim"
@@ -7262,7 +7230,7 @@
                         "border"                  "Button_Press"
                         "ProportionalToParent"    "1"
                     }
-                    "Selected_Value_0"          // its text and lamp: a button, so hovering it lights it like the HUD Settings menu's selected items, and clicking it closes the list
+                    "Selected_Value_0"          // a button, so hovering it lights it and clicking it closes the list
                     {
                         "ControlName"                 "CExImageButton"
                         "FieldName"                   "Selected_Value_0"
@@ -7824,7 +7792,7 @@
                         }
                     }
                 }
-                "Divider_1"  // the 1 px line between items, like the HUD Settings menu's lists (menu_kit.list_dividers)
+                "Divider_1"  // the 1 px line between items (menu_kit.list_dividers)
                 {
                     "ControlName"                   "ImagePanel"
                     "FieldName"                     "Divider_1"
@@ -8003,7 +7971,7 @@
                 "LabelText"           ""
                 "Command"             "engine jh_hotbar_closemenus; jh_hotbar_sync"
                 "ActionSignalLevel"   "2"
-                "PaintBackground"     "1"   // dims the menu behind the open list (Menu_Popover_Dim, as in the HUD Settings menu)
+                "PaintBackground"     "1"   // dims the menu behind the open list
                 "DefaultBGColor_Override" "Menu_Popover_Dim"
                 "ArmedBGColor_Override" "Menu_Popover_Dim"
                 "DepressedBGColor_Override" "Menu_Popover_Dim"
@@ -8895,7 +8863,7 @@
                         "border"                  "Button_Press"
                         "ProportionalToParent"    "1"
                     }
-                    "Selected_Value_0"          // its text and lamp: a button, so hovering it lights it like the HUD Settings menu's selected items, and clicking it closes the list
+                    "Selected_Value_0"          // a button, so hovering it lights it and clicking it closes the list
                     {
                         "ControlName"                 "CExImageButton"
                         "FieldName"                   "Selected_Value_0"
@@ -9457,7 +9425,7 @@
                         }
                     }
                 }
-                "Divider_1"  // the 1 px line between items, like the HUD Settings menu's lists (menu_kit.list_dividers)
+                "Divider_1"  // the 1 px line between items (menu_kit.list_dividers)
                 {
                     "ControlName"                   "ImagePanel"
                     "FieldName"                     "Divider_1"

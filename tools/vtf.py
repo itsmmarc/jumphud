@@ -1,12 +1,8 @@
 # Writes VTF textures (version 7.2, one mip level) and their VMTs.
 # Used by the other tools in this folder; it has no command line of its own.
 #
-# Formats (checked by encoding every menu texture as DXT and comparing, 2026-12-06): the menu's dark gradients band and
-# shift hue in DXT1's 5-6-5 colours, and its rounded-corner masks and thin lines go blocky, so they're uncompressed:
-# BGR888 when opaque (exact, a quarter smaller), BGRA8888 with alpha. Photos (the tiles' previews) look the same in
-# DXT1, at an eighth of the size, so texture(compress=True) uses it for them.
-# DXT1 is encoded by ImageMagick (cluster fit), not Pillow: measured on the menu backgrounds (2026-12-11), Pillow's
-# encoder is 4-9 dB PSNR worse, and that's what made DXT1 look blocky in gradients.
+# The menu's gradients, corner masks and thin lines go blocky in DXT1, so they're uncompressed. Photos use texture(compress=True).
+# DXT1 is encoded by ImageMagick, as Pillow's encoder is blocky in gradients.
 import io
 import struct
 import subprocess
@@ -70,8 +66,7 @@ def write_vtf(path, width, height, pixels, tile=False, compress=False):
 
 def write_vtf_photo(path, im, compress=False):
     """A PIL image (or a list of them, the frames of an animated VTF, $frame picks one) as an opaque VTF, one mip
-    level: write_vtf for big photos, without a pixel list. BGR888 (uncompressed, exact) unless compress, then DXT1
-    (an eighth of the size; fine for detailed photos, but it mottles and tints near-black gradients)."""
+    level: write_vtf for big photos, without a pixel list. Uncompressed unless compress, then DXT1."""
     frames = [f.convert("RGB") for f in (im if isinstance(im, list) else [im])]
     w, h = frames[0].size
     assert all(f.size == (w, h) for f in frames), f"{path}: frames differ in size"

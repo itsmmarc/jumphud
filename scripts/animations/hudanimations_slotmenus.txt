@@ -126,7 +126,6 @@ event VisualsMenu_Hide
     Animate          VisualsMenu             Alpha    0       Linear      0.0    0.1
 }
 
-// A key was pressed: its text lights up and fades
 event VisualsMenu_Press_1
 {
     RunEventChild    SlotMenus    VisualsMenu_Pulse_1    0.0
@@ -328,7 +327,6 @@ event SprayMenu_Hide
     Animate          SprayMenu               Alpha    0       Linear      0.0    0.1
 }
 
-// A key was pressed: its text lights up and fades
 event SprayMenu_Press_1
 {
     RunEventChild    SlotMenus    SprayMenu_Pulse_1    0.0
@@ -441,7 +439,6 @@ event SprayPaintMenu_Hide
     Animate          SprayPaintMenu          Alpha    0       Linear      0.0    0.1
 }
 
-// A key was pressed: its text lights up and fades
 event SprayPaintMenu_Press_1
 {
     RunEventChild    SlotMenus    SprayPaintMenu_Pulse_1    0.0
@@ -761,7 +758,6 @@ event TimerMenu_Hide
     Animate          TimerMenu               Alpha    0       Linear      0.0    0.1
 }
 
-// A key was pressed: its text lights up and fades
 event TimerMenu_Press_1
 {
     RunEventChild    SlotMenus    TimerMenu_Pulse_1    0.0
@@ -852,7 +848,6 @@ event SpeedoPosMenu_Hide
     Animate          SpeedoPosMenu           Alpha    0       Linear      0.0    0.1
 }
 
-// A key was pressed: its text lights up and fades
 event SpeedoPosMenu_Press_1
 {
     RunEventChild    SlotMenus    SpeedoPosMenu_Pulse_1    0.0
@@ -2033,7 +2028,7 @@ event SprayPaintMenu_ColorShow_Magenta
     Animate          SprayPaintPicked_Magenta    Alpha    255     Linear      0.0    0.0
 }
 
-// Speedo Position's values. Each event picks one label of a part, or none. A digit hides the word and the other way around
+// Speedo Position's values. Each event picks one label of a part, or none.
 event SpeedoPosMenu_Y_WordDefault
 {
     RunEventChild    SlotMenus    SpeedoPosMenu_YShow_WordDefault    0.0

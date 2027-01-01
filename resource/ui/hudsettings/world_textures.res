@@ -1,5 +1,5 @@
-// HUD SETTINGS MENU: List_world_textures, from mainmenu_settings.res, made by
-// tools/build_settings_menu.py. #base'd by a logged file (jh_m_view) while it shows.
+// HUD SETTINGS MENU: List_world_textures, from mainmenu_settings.res, made by tools/build_settings_menu.py.
+// #base'd by a logged file (jh_m_view) while it shows.
 "world_textures.res"
 {
 	"MainMenuOverride"

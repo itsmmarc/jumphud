@@ -1,5 +1,5 @@
 // ADVANCED OPTIONS DIALOG in the HUD Settings menu's style, built by tools/build_advanced_options.py.
-// Tune values there, or note hand edits before regenerating. The rows are made by the game's code.
+// Tune values there, or note hand edits before regenerating.
 "Resource/UI/TFAdvancedOptionsDialog.res"
 {
 	"TFAdvancedOptionsDialog"
@@ -681,7 +681,7 @@
 			"YPos"	"10"	// the shadow's 6 units, then 4 of padding inside the box
 			"ZPos"	"2"
 			"Wide"	"220"
-			"Tall"	"38"	// ignored: TF2 sizes the label to its wrapped text. One line + 2 x ypos clears the border's 32-unit corners
+			"Tall"	"38"	// ignored: TF2 sizes the label to its wrapped text
 			"MouseInputEnabled"	"0"
 			"Font"	"Menu_Option_Small"
 			"LabelText"	"%tiptext%"

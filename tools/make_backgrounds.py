@@ -6,17 +6,11 @@
 #   <name>_widescreen.vtf  the whole image stretched to 4096 x 2048 (4 MiB)
 #   <name>.vtf             a centre 4:3 crop at 2048 x 2048 (2 MiB)
 #   a VMT for each (copied from Valve's)
-# DXT1 with no mips. Compared with BGR888 on 2026-12-11 (ImageMagick's encoder, see vtf.py): 41-46 dB PSNR at 1440p,
-# no visible difference even brightened, since the screenshots are busy enough to hide the 4 x 4 blocks.
-# loading_bg stays uncompressed BGR888 (96 MiB): its frames are 95-99% near-black gradients, which DXT1 mottles and
-# tints (red and purple lost on the dark walls).
+# They're DXT1. loading_bg stays uncompressed, as its near-black gradients go blotchy in DXT1.
 #
-# loading_bg (statsummary.res's loading screen) is one 4096 x 2048 VTF with a frame per image (LOADING_OLD, then LOADING's), and its VMT
-# shows a random one. UniformNoise gives a new number every frame, so the VMT keeps one ($pick) and takes a new one only
-# when map time (CurrentTime) drops from over 1 second to under it, which happens once at the start of each load.
-# Measured 2026-12-11 (listen server): map time stays under 1 s for the first ~20 s of a load, then steps up. About 20 s
-# in, the game also resets the material's variables to their starting values, which counts as a first draw and picks
-# again, so most loads switch image once, ~7 s before the end. Nothing in a VMT survives that reset.
+# loading_bg (statsummary.res's loading screen) is one VTF with a frame per image, and its VMT shows a random one. UniformNoise
+# changes every frame, so the VMT keeps one ($pick), and takes a new one only when map time drops under 1 second. The game
+# also resets the material's variables once during a load, which picks again.
 from pathlib import Path
 
 from PIL import Image
@@ -27,8 +21,7 @@ ASSETS = Path("D:/Gaming/TF2 Stuff/Assets/Backgrounds")
 SHOTS = Path("D:/Marcus/Desktop/bgs/mainmenu")
 BACKGROUNDS = {   # background_<name>: its image, in chapterbackgrounds.txt's order. None: no original found, the VTFs
                   # are kept as they are (only the VMTs are written)
-    "ambition": None,   # only a decode of the DXT1 VTF exists (E:/Files/_DEV/jumphud bgs/ambition.png); both of
-                        # its VTFs are that 4096 x 2048 image, so narrow screens get it squashed, not cropped
+    "ambition": None,   # only a decode of the DXT1 VTF exists, so narrow screens get it squashed, not cropped
     "wamps": ASSETS / "wamps_bg2.jpg",
     "orbital": SHOTS / "20250620232354_1.jpg",
     "kestrel": SHOTS / "20251204173533_1.jpg",
@@ -37,7 +30,7 @@ BACKGROUNDS = {   # background_<name>: its image, in chapterbackgrounds.txt's or
 LOADING = Path("D:/Marcus/Desktop/bgs/loading")
 LOADING_OLD = ASSETS / "wampsloading_new2.jpg"   # the HUD's earlier loading screen, kept as the first frame
 LOADING_SKIP = {"20250628150518_1.jpg",   # left out to keep loading_bg.vtf under GitHub's 100 MB file limit (5 frames is 120 MiB)
-                "lilith.png"}             # removed 2026-12-15
+                "lilith.png"}
 ITEMS = Path("D:/Marcus/Desktop/bgs/inventory/stratos.png")   # console/items_bg: the inventory background (inventorybackground_base.res)
 VMT = """"UnlitGeneric"
 {{
@@ -50,7 +43,7 @@ VMT = """"UnlitGeneric"
 }}
 """
 CONSOLE = HUD / "materials" / "console"
-LOADING_VMT = """// the loading screen: a random frame, picked again for each map (made by tools/make_backgrounds.py)
+LOADING_VMT = """// a random frame, picked again for each map (made by tools/make_backgrounds.py)
 "UnlitGeneric"
 {{
 	"$baseTexture"			"console/loading_bg"
@@ -119,6 +112,6 @@ print(f"{ITEMS.name} -> console/items_bg")
 
 entries = "".join(f'\t{i}\t"{n}"\n' for i, n in enumerate(names, 1))
 (HUD / "scripts" / "chapterbackgrounds.txt").write_text(
-    "// the main menu backgrounds: one is picked at launch (made by tools/make_backgrounds.py)\n"
+    "// made by tools/make_backgrounds.py: one is picked at launch\n"
     f'"chapters"\n{{\n{entries}}}\n"BackgroundMaps"\n{{\n{entries}}}\n', encoding="utf-8")
 print(f"scripts/chapterbackgrounds.txt: {len(names)} backgrounds")

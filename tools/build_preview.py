@@ -1,20 +1,5 @@
-# The HUD Settings menu's preview (the mockup's Preview.svelte, HudScene.svelte and their parts). Used by
-# build_settings_menu.py, which puts it in the preview column and logs its changes; it has no command line of its own.
-#
-# How it works in TF2 (tools/settings_menu.md has more):
-# - The HUD pages show a HUD scene in a "Screen" box that stands for a 640 x 480 screen. Every part is placed in
-#   fractions of its parent ("p" positions and sizes, ProportionalToParent), so zooming in on a section only moves and
-#   resizes the Screen. jh_m_view does that, and shows and hides what only some sections show.
-# - Text can't scale, so jh_m_view also sets each label's font: Preview_* fonts at each zoom's size. The Main and Mono
-#   ones are in every font file (preview_fonts.py), so they follow the font settings after a restart, like the HUD.
-# - Each setting's logged file (jh_m_<id>) also changes the preview: a setting's state is a function of its value, the
-#   default's is written into the file, and every other option logs what differs from it. Where a section and a setting
-#   both decide whether something shows, they're nested boxes (each log owns one), since two logs can't share a key.
-#   The "nothing selected" notes are a box per setting, nested, so a note only shows when all of them agree.
-# - Speedos and speedo bars use the old menu's preview materials (materials/vgui/logos/jh/custom/), which cycle sample
-#   speeds through the colour ranges with proxies. They #base the same files as the HUD's speedo materials (static
-#   colours, dynamic colours, rounding, Rainbow, which is a random walk that doesn't need real speeds), so they change
-#   when Apply Changes reloads the materials, not on every click.
+# The HUD Settings menu's preview. Used by build_settings_menu.py; it has no command line of its own.
+# How it works: tools/settings_menu.md (The preview).
 import math
 import re
 from pathlib import Path
@@ -28,24 +13,22 @@ SW, SH = 640, 480                # the HUD screen the scene stands for (HudScene
 PW, PH = 280, 210                # the preview, 4:3
 FOLDER = "logos/jh/settings/preview"
 PIMG = FOLDER + "/"
+MADE = "made by tools/build_preview.py"
 SPEEDO_IMG = "logos/jh/custom/speedos/"
 BAR_IMG = "logos/jh/custom/barspeedos/"
 
-# Preview.svelte's views: a HUD page's section -> (class, zoom, the screen height centred). Others show the overview.
+# a HUD page's section -> (class, zoom, the screen height centred). Others show the overview.
 HUD_PAGES = ("hud", "speedos", "crosshair")
 VIEWS = {None: ("soldier", 1, 240), "fonts": ("soldier", 1.6, 330), "general": ("demoman", 1, 240),
          "casual": ("soldier", 1, 240), "jump": ("demoman", 1, 240), "jumpSoldier": ("soldier", 1, 240),
          "jumpDemoman": ("demoman", 1, 240), "soldier": ("soldier", 2, 300), "demoman": ("demoman", 2, 300),
          "bars": ("demoman", 2, 270), "tempusSpeedo": ("soldier", 1, 240), "xhair": ("soldier", 5, 240),
          "other": ("soldier", 1, 240)}    # a section with no view of its own: the overview, without the Tempus speedo
-# TF2 Crosshair shows the overview (the user's choice: the menu can't read TF2's crosshair cvars, so there's nothing to
-# zoom in on)
+# TF2 Crosshair shows the overview, as the menu can't read TF2's crosshair cvars
 CROSSHAIR_VIEWS = ("xhair",)
 # the speedo sections animate their speedos; everywhere else they're still (HudScene.svelte's isMoving)
 MOVING_VIEWS = ("soldier", "demoman", "bars")
-# Font heights. The HUD's own where it has one (ammo Ingame_Large 32, reserve and stickies Ingame_Medium 20, the
-# Tempus panels' Default and HudHintText 10), else the mockup's CSS size x 1.14 (how the mockup's sizes relate to
-# the HUD's), and Verdana's cell height (1.215 em) for the chat.
+# Font heights: the HUD's own where it has one, else sized to look right beside it
 T_AMMO, T_RESERVE, T_CLOCK, T_SPEEDOBG, T_KEY, T_MONO, T_CHAT = 32, 20, 20, 18, 8, 10, 6 * 1.215
 TEAM_H = {"Large": 26, "Small": 15}
 MONO_ADVANCE = 4.8               # a mono character at the mockup's text-u-8 (0.6 em)
@@ -105,8 +88,7 @@ def plabel(name, x, y, w, h, z, text, color, align="west", par=(SW, SH), **kw):
 
 
 def pline(name, x, y, length, z, across, par, color=WHITE):
-    """A thin line (the mockup's 0.67 units, at least a pixel): one unit thick, which stays whole at every zoom, since a
-    fraction of a small bar truncates to 0 pixels at 720p."""
+    """A thin line, one unit thick at every zoom, since a fraction of a small bar truncates to 0 pixels at 720p."""
     p = pfill(name, x, y, length if across else 1, 1 if across else length, z, color, par)
     p.keys["Tall" if across else "Wide"] = 1
     return p
@@ -123,7 +105,7 @@ def full(name, z=1, **kw):
 _settings = {}      # setting id -> [fn(value) -> [(panel, key, value)]]
 _views = []         # [fn(view key) -> [(panel, key, value)]]
 _texts = []         # (label, font family, tall at zoom 1 in HUD units)
-FONTS = set()       # (family, tall) used: Main, Mono, Chat and Glyph fonts, written by preview_fonts.py
+FONTS = set()       # (family, tall) used: Main, Mono, Chat and Glyph fonts, written by write_fonts
 
 
 def on(sid, fn):
@@ -205,8 +187,7 @@ def _hud(screen, notes):
     hud_view = lambda vk, *sids: vk[0] == "hud" and vk[1] in sids   # noqa: E731
     demo_view = lambda vk: vk[0] == "hud" and cls_of(vk) == "demoman"   # noqa: E731
 
-    # Team Status, in the General section: the image's top 26 (Large) or 15 (Small) of 320 x 53.3 (it has a grey
-    # background below). The textures are cropped to that, so each fills its panel.
+    # Team Status, in the General section. The textures are cropped to the image's top 26 (Large) or 15 (Small) units.
     ts = pbox("TeamStatus", 160, 0, 320, TEAM_H["Large"], 2, visible=False)
     team = {style: pimage(style, 0, 0, 320, TEAM_H["Large"], 1, PIMG + f"team_{style.lower()}", par=(320, TEAM_H["Large"]))
             for style in TEAM_H}
@@ -278,12 +259,9 @@ def _hud(screen, notes):
     jump_only(centre)
     on("tempusBackground", lambda v: [(side_bg, "Visible", int(v)), (centre_bg, "Visible", int(v))])
 
-    # the Tempus plugin's speedo, in its own section and the overview, in CenterPrintText like the real one (it's in the font
-    # files, so it follows Main Font), 3 below the top of the background (tempusspeedobg_base.res). With Auto enable
-    # speedos on spawn it shows the picked ones. Without it, its own section shows as many as the Height fits and the
-    # overview shows none, as in the game. The speeds are one label, so each font's own line height spaces them. Its
-    # text is a JH_Speedo_* token in resource/chat_english.txt, which has the line breaks: a log can't write those or
-    # spaces, but it can write the token's name, so Speedo Suffix swaps it for the one with u/s.
+    # the Tempus plugin's speedo, in its own section and the overview, 3 below the top of its background
+    # (tempusspeedobg_base.res). Its text is a JH_Speedo_* token (resource/chat_english.txt), since a log can't write
+    # spaces or line breaks.
     ts_view = full("TempusSpeedo", 3)
     screen.add(ts_view)
     on_view(lambda vk: [(ts_view, "Visible", int(hud_view(vk, None, "tempusSpeedo")))])
@@ -310,7 +288,6 @@ def _hud(screen, notes):
         parent.add(*pair)
         ts_texts.append(pair)
         # Center centers each line. Elsewhere they're left aligned, and H on its own, which has no "H:", starts 9 further in
-        # (measured in-game). That's in the preview's units, as both views that show it are at zoom 1.
         indent = round(9 * PW / SW) if letters == "H" else 0
         on("tempusSpeedoXoff", lambda v: [(t, k, x) for t in pair for k, x in zip(
             ("TextAlignment", "Wrap", "CenterWrap", "XPos"),
@@ -349,8 +326,7 @@ def _hud(screen, notes):
     on("tempusSpeedoRounded", lambda v: [(b, "PaintBackgroundType", 2 if v else 0) for b in ts_bgs.values()])
     on("tempusSpeedoOpacity", lambda v: [(b, "BGColor_Override", v) for b in ts_bgs.values()])
 
-    # TF2's crosshair, while the HUD's is off (not in the crosshair sections). Always the default style and size: the
-    # menu can't read TF2's crosshair cvars.
+    # TF2's crosshair, while the HUD's is off. Always the default, as the menu can't read TF2's crosshair cvars.
     tfx = pbox("TfCrosshair", 304, 224, 32, 32, 6)
     tfx_img = pimage("Image", 0, 0, 32, 32, 1, PIMG + "tf_crosshair", par=(32, 32))
     tfx.add(tfx_img)
@@ -390,13 +366,12 @@ def _hud(screen, notes):
     # shown as while a sticky arms, like the sticky timer below
     on("stickyArmColor", lambda v: [(sticky, "FGColor", look(v, "Grey"))])
 
-    # Demoman's charge meter: 140 x 4 at 250, 359, a third full in General and the Jump sections, with the markers
-    # (siblings, not children of a painted panel: children of the painted background came out thinner in-game)
+    # Demoman's charge meter, with the markers as siblings (children of a painted background come out thinner)
     charge_view = pbox("Charge", 0, 0, SW, SH, 3)
     charge_show = full("Show", 1)
     charge = pbox("Bar", 250, 359, 140, 4, 1)
     charge_fill = pfill("Fill", 0, 0, 140 / 3, 4, 1, WHITE, par=(140, 4))
-    # the markers are siblings too (in a box of their own they came out misplaced), 1 unit wide like the HUD's
+    # the markers are siblings too (in a box of their own they came out misplaced)
     markers = [pline(f"M{i}", mx, 0, 4, 2, False, (140, 4), BLACK_25 if i % 2 else "174 178 178 255")
                for i, mx in enumerate([0, 18, 35, 52, 70, 87, 105, 122, 139])]
     charge.add(pfill("Bg", 0, 0, 140, 4, 0, BLACK_25, par=(140, 4)), charge_fill, *markers)
@@ -408,8 +383,7 @@ def _hud(screen, notes):
     on("stickyChargeBar", lambda v: [(charge_show, "Visible", int(v))])
     on("chargeMarkers", lambda v: [(m, "Visible", int(v)) for m in markers])
 
-    # the rocket and sticky timers (rockettimer_base.res, stickytimer_base.res), only in Jump Soldier and Jump Demoman, 60% and
-    # 30% full: 22 x 2 at 309, 253, or Vertical's 2 x 22 at 333, 229 (custom/<timer>/vertical.res), which fills upwards
+    # the rocket and sticky timers (rockettimer_base.res, stickytimer_base.res, custom/<timer>/vertical.res)
     for panel, sid, section, full_part in (("RocketTimer", "rocketTimer", "jumpSoldier", 0.6),
                                            ("StickyTimer", "stickyTimer", "jumpDemoman", 0.3)):
         timer_view = pbox(panel, 0, 0, SW, SH, 3)
@@ -434,8 +408,7 @@ def _hud(screen, notes):
         on(f"{sid}Color", lambda v, fills=timer_fills: [(p, "BGColor_Override", look(v, "Blue")) for p in fills])
         on(f"{sid}Outline", lambda v, lines=timer_lines: [(p, "BGColor_Override", look(v, "White")) for p in lines])
 
-    # the pipe timer, 86% full in the Jump Demoman section. Separate Bar: 91 x 4 at 275, 303. Crosshair Bar: 22 x 2 at
-    # 309, 257, 4 below the sticky timer. Charge Bar isn't shown
+    # the pipe timer, in the Jump Demoman section. Charge Bar isn't shown
     pipe_view = pbox("Pipe", 0, 0, SW, SH, 3)
     pipe_show = full("Show", 1)
     pipe = pbox("Bar", 275, 303, 91, 4, 1)
@@ -467,8 +440,7 @@ def _hud(screen, notes):
 
 
 def _casual(screen):
-    """CasualHud.svelte: what the Casual section shows instead of the jump parts. The "current" layout in the mockup's
-    hudLayouts.ts, on a 640-wide screen: health, and always the reserve ammo. The crosshair and Team Status are _hud's."""
+    """What the Casual section shows instead of the jump parts. The crosshair and Team Status are _hud's."""
     view = pbox("Casual", 0, 0, SW, SH, 4)
     screen.add(view)
     on_view(lambda vk: [(view, "Visible", int(vk == ("hud", "casual")))])
@@ -495,8 +467,7 @@ def _casual(screen):
             line.add(text(plabel(name, x, 0, tw + 4, 12, 1, t, color, par=(w, 12)), "Main", 10))
         view.add(line)
 
-    # damage and healing numbers, which float above whoever was hit or healed. A label per edge, since Size sets the font.
-    # Always shown: the menu can't read their cvars.
+    # damage and healing numbers. A label per edge, since Size sets the font. Always shown, as the menu can't read their cvars
     s = PW / SW * VIEWS["casual"][1]
     numbers = {}     # edge -> its labels
     for name, x, t in (("Damage", 345, "-85"), ("Healing", 255, "+25")):
@@ -523,9 +494,8 @@ def _casual(screen):
 
 
 def _crosshair(screen, notes):
-    """The HUD's crosshair (Crosshair.svelte). Its font sets its size, so each zoom has its own copy (Glyph fonts at that
-    zoom's sizes), shown by the view. The Crosshair section shows one crosshair with the flash and hitmarker blinking
-    over it (scripts/animations/hudanimations_settings.txt)."""
+    """The HUD's crosshair. Its font sets its size, so each zoom has its own copy. The Crosshair section shows one with the flash
+    and hitmarker blinking over it (scripts/animations/hudanimations_settings.txt)."""
     groups = {"a": [None, "other", "tempusSpeedo", "general", "casual", "jump", "jumpSoldier", "jumpDemoman"], "b": ["fonts"], "c": ["soldier", "demoman", "bars"], "x": ["xhair"]}
     glyphs = []     # (label, role, scale)
     for g, views in groups.items():
@@ -537,13 +507,9 @@ def _crosshair(screen, notes):
             gb.add(lbl)
             glyphs.append((lbl, "xhair", s))
         else:
-            # Two crosshairs, stacked 22 units above and below the centre (two size-32 glyphs don't touch, and both
-            # stay inside the 96 units the 5x zoom shows): the static crosshair on top, and below it the one the flash
-            # and hitmarker blink over (scripts/animations/hudanimations_settings.txt). With Flash and Hitmarker both
-            # off, the lower one hides and the static one moves to the centre.
-            # A box shows by one setting, so "flash or hit on" is two branches: flash on, or flash off and hit on;
-            # each holds its own copy of the static and resting crosshairs. The flash and hitmarker stay single panels
-            # (animations find them by name in MainMenuOverride) and hide by their own settings.
+            # Two crosshairs: the static one on top, and below it the one the flash and hitmarker blink over. With both off, the lower
+            # one hides and the static one moves to the centre. A box shows by one setting, so "flash or hit on" is two branches. The flash
+            # and hitmarker stay single panels, as animations find them by name.
             def xlabel(name, y, z, role, parent):
                 lbl = plabel(name, 280, y, 80, 80, z, "I", "m0reWhite", "center")
                 lbl.keys["XPos"] = "cs-0.5"     # centred exactly (a p position truncates)
@@ -583,8 +549,7 @@ def _crosshair(screen, notes):
     return nest
 
 
-# the damage indicator's shape (HudScene.svelte's .damage): 13 wide at its far end, 70% of that near the crosshair, from
-# 53 to 104 above the middle, turned 40 degrees clockwise. Fades out towards the far end, at 75%.
+# the damage indicator's shape, turned 40 degrees clockwise
 DAMAGE_ANGLE = 40
 
 
@@ -627,12 +592,8 @@ def _speedo_material(cls, kind):
 
 
 def _speedos(screen, notes, cls):
-    """SpeedoStack.svelte: the class's slots, 18 tall and 72 wide at Medium, centred 54 below the middle (the HUD's
-    speedos panel). Each slot holds every speedo it can show, the picked one shown, as CTFImagePanels like the HUD's.
-    Hidden in the Tempus Speedo section, so only the plugin's speedo shows there.
-    Two copies: still (the 4th sample speed, d_l_still) and moving, which only the speedo sections show. The shadows
-    are s_l / s_r, which #base the HUD's shadow style files (Blur's blurred digits, offset 0; Offset's sharp ones, 1 down
-    and right), in Main_Shadow like the HUD's."""
+    """The class's slots, like the HUD's speedos panel. Each holds every speedo it can show. Two copies: still (d_l_still) and
+    moving, which only the speedo sections show. The shadows (s_l, s_r) #base the HUD's shadow style files."""
     rows = 4 if cls == "soldier" else 3
     kinds = [k for k in SPEEDO_TYPES if cls == "soldier" or k != "Heighto"]
     stacks, shadow_boxes, slot_kinds = [], [], {n: [] for n in range(1, rows + 1)}
@@ -641,9 +602,8 @@ def _speedos(screen, notes, cls):
         stack = pbox("Stack", 0, 0, 72, rows * 18, 1)
         still = "" if moving else "_still"
         for n in range(1, rows + 1):
-            # like the HUD's slots (slot_1_base.res): the row is f0 wide and everything in it f0, so only the stack's
-            # own size is a fraction of the screen. Nested p boxes truncated differently at each resolution, moving
-            # the digits off the crosshair.
+            # like the HUD's slots (slot_1_base.res): only the stack's own size is a fraction of the screen, as nested p boxes truncate
+            # differently at each resolution
             slot = Panel(f"Slot{n}", "EditablePanel", 0, pf((n - 1) / rows), "f0", pf(1 / rows), 1, MouseInputEnabled=0,
                          ProportionalToParent=1)
             digits = full("Digits", 2, ProportionalToParent=1)
@@ -686,8 +646,7 @@ def _speedos(screen, notes, cls):
                                              (st, "Wide", pf(w / SW)), (st, "Tall", pf(h / SH)))]
     on(f"{cls}Size", size_state)
     on(f"{cls}Shadows", lambda v: [(s, "Visible", int(v)) for s in shadow_boxes])
-    # Blur's digits have their offset built in (speedo_blur.res puts the shadows at 0 0); Offset moves them 1 unit.
-    # Disabled clears Main_Shadow in the scheme, so it shows after a restart, like the HUD's.
+    # Blur's digits have their offset built in; Offset moves them 1 unit
     on("shadowStyle", lambda v: [c for s in shadow_boxes for c in (
         (s, "XPos", 0 if v == "Blur" else pf(1 / 72)), (s, "YPos", 0 if v == "Blur" else pf(1 / 18)))])
     _note_nest(notes, f"{cls.capitalize()}None", f"No {cls.capitalize()} speedos selected", ("hud", cls),
@@ -695,8 +654,7 @@ def _speedos(screen, notes, cls):
 
 
 def _skeys_keys():
-    """The HUD's input display keys, read from resource/ui/skeys_base.res so the preview can't drift from it: per key its
-    position and size in the pad, rounded corner mask, label (shown or not) and arrow image."""
+    """The HUD's input display keys, read from resource/ui/skeys_base.res: each one's position, size, corner mask, label and arrow."""
     src = (HUD / "resource/ui/skeys_base.res").read_text(encoding="utf-8")
     keys = []
     for m in re.finditer(r'"KeyPress_(\w+)_Container"\s*\{(.*?)\n\s{8}\}', src, re.S):
@@ -715,10 +673,7 @@ def _skeys_keys():
 
 
 def _input_display(screen, hud_view):
-    """The HUD's input display (resource/ui/skeys_base.res, read at build time): 90 square at Medium (70, 110), 5 from
-    its corner, keys placed in it like the HUD's (p sizes, cs-0.5 / rs1 positions, f0 children, rounded outer corners
-    by corner mask). Forward and right light up in the Jump section. The pad is pinned to its corner of a box 5 in from
-    the screen's edges (rs1: flush right or bottom, whatever its size)."""
+    """The HUD's input display (resource/ui/skeys_base.res), pinned to its corner of a box 5 in from the screen's edges."""
     area = pbox("Input", 5, 5, SW - 10, SH - 10, 4)
     pad = Panel("Pad", "EditablePanel", "rs1", "rs1", pf(90 / (SW - 10)), pf(90 / (SH - 10)), 1, MouseInputEnabled=0,
                 ProportionalToParent=1)
@@ -738,8 +693,7 @@ def _input_display(screen, hud_view):
                           ProportionalToParent=1, Image=k["image"], ScaleImage=1, DrawColor="Black"))
         pad.add(key)
         if k["text_shown"]:
-            # Ingame_Small: the main font at 8, whatever the pad's size (the view sets the zoom's copy). A sibling with
-            # the key's own position and size: an f0 label inside the p-sized key wasn't drawn in-game
+            # a sibling with the key's own position and size: an f0 label inside the p-sized key isn't drawn
             pad.add(text(Panel(f"{k['name']}_Text", "CExLabel", k["x"], k["y"], k["w"], k["h"], 2,
                                MouseInputEnabled=0, ProportionalToParent=1, LabelText=k["text"],
                                TextAlignment="center", FGColor="TransparentBlack"), "Main", T_KEY))
@@ -787,8 +741,8 @@ def _kv_parse(path):
 
 
 BARS_DIR = HUD / "speedo_b"
-# The bar settings that change speedo_b/'s files, their values and default (cfg/jh/settings/barspeedos.cfg)
-# In the order that shares the most condition boxes (_bars: 131 panels, against 141 in the menu's order)
+# The bar settings that change speedo_b/'s files, their values and default (cfg/jh/settings/barspeedos.cfg), in the order that
+# shares the most condition boxes
 BAR_SETTINGS = [("barMarkers", (True, False), True), ("barVertical", (True, False), True),
                 ("barClass", ("Demoman", "Soldier"), "Demoman"), ("barCompact", (False, True), False),
                 ("barHorizontal", (True, False), True), ("barBorders", ("Disabled", "Minimal", "Outlined"), "Minimal")]
@@ -822,7 +776,7 @@ def _size(v, parent):
 
 def _bar_leaves(c):
     """What the game draws for combination c: (path, x, y, w, h, order, image or colour) for each shown image or painted
-    panel, in the 180 x 180 barspeedos box. order: the draw order (each level's zpos, then file order)."""
+    panel, in the 180 x 180 barspeedos box. order: the draw order."""
     chain = [f["barspeedos"] for f in _bar_chain(c)]
     base = chain[-1]
     out = []
@@ -864,15 +818,9 @@ def _bar_leaves(c):
 
 
 def _bars(screen, notes):
-    """The speedo bars, built from the HUD's own files: speedo_b/speedo_bars_base.res and the files the bar settings
-    #base over it, merged in speedo_bars.res's order for every combination of the settings (_bar_chain). Each image
-    and painted panel goes where the game puts it in the 180 x 180 barspeedos box, with the same materials (the
-    overlays, and the markers, whose Precise range they read themselves), except the fills, which read the player's
-    speed: theirs are the preview's copies with the same scale (logos/jh/custom/barspeedos). The box sits where the
-    game puts it on a 640 x 480 screen (cs-0.5+45, cs-0.5-34), a few units taller at the top for vspeedo_overlay_right's
-    ypos -5. A part that a setting changes is copied once per combination of the settings it depends on, inside a box
-    per value (f0, so no p size is a fraction of another p-sized box); runs of parts with the same settings share
-    boxes, in draw order."""
+    """The speedo bars, built from the HUD's own files: speedo_b/speedo_bars_base.res and what the bar settings #base over it, for
+    every combination of the settings (_bar_chain). The fills use the preview's materials (logos/jh/custom/barspeedos). A part
+    that a setting changes is copied once per combination of the settings it depends on, inside a box per value."""
     import itertools
     names = [s for s, _, _ in BAR_SETTINGS]
     combos = [dict(zip(names, vals)) for vals in itertools.product(*(v for _, v, _ in BAR_SETTINGS))]
@@ -901,9 +849,8 @@ def _bars(screen, notes):
     values_of = {s: v for s, v, _ in BAR_SETTINGS}
 
     def cover(cis):
-        """Splits a set of combinations into boxes that don't overlap (each a set of values per setting, all their
-        combinations in the set), greedily, so each box can be shown by one chain of single-setting conditions. They
-        mustn't overlap, or a see-through part would draw twice."""
+        """Splits a set of combinations into boxes, so each can be shown by one chain of single-setting conditions. They mustn't
+        overlap, or a see-through part would draw twice."""
         left, boxes = set(cis), []
         while left:
             c = combos[min(left)]
@@ -921,8 +868,8 @@ def _bars(screen, notes):
                                if len(box_[s]) < len(values_of[s])))
         return boxes
 
-    # Each panel's siblings (one container's images) are a layer, in the game's draw order; inside one, the order
-    # doesn't matter (they're lines and markers at different places), so their condition boxes are shared as a tree
+    # Each panel's siblings are a layer, in the game's draw order. Inside one the order doesn't matter, so their condition boxes
+    # are shared as a tree
     layers = {}
     for path in sorted(states, key=lambda p: orders[p]):
         layers.setdefault(orders[path][:-1], []).append(path)
@@ -1014,9 +961,7 @@ def _world(world, notes, data, spray_image):
     world.add(rows)
     on_view(lambda vk: [(rows, "Visible", shown_in(("world", "textures"))(vk))])
 
-    # Viewmodels: right-handed on the right, see-through when Transparent, 3/5 of the height. They stay right-handed under
-    # Mirror World too (the mockup mirrors them; the user asked for right-handed). The menu can't read Show Viewmodels or
-    # Flip Viewmodels (cvars), so it always shows them, unflipped.
+    # Viewmodels: they stay right-handed under Mirror World, and always show, as the menu can't read the viewmodel cvars
     vms = full("Viewmodels", 1)
     vh = PH * 3 // 5
     op = image("Opaque", PW - vh, PH - vh, vh, vh, 1, PIMG + "viewmodel")
@@ -1026,7 +971,7 @@ def _world(world, notes, data, spray_image):
     on_view(lambda vk: [(vms, "Visible", shown_in(("world", "viewmodels"))(vk))])
     on("viewmodels", lambda v: [(p, "Visible", int(kind == v)) for kind, p in (("Opaque", op), ("Transparent", tr))])
 
-    # Projectiles and Visibility: no preview, as in the mockup (68a0a2f)
+    # Projectiles and Visibility: no preview
 
     _sprays(world, data, spray_image)
 
@@ -1035,13 +980,10 @@ SPRAY_STROKE = {"Small": 4, "Medium": 8, "Large": 12}
 
 
 def _sprays(world, data, spray_image):
-    """The Sprays page: Spraypaint's strokes at its size in some of the binds' colours, the Weapon Sprays side by side,
-    and in Spray Binds every spray the binds place. The overview shows the first two. The strokes sit in a band as tall
-    as the Large ones, so the size doesn't move the sprays under them."""
+    """The Sprays page: Spraypaint's strokes, the Weapon Sprays side by side, and in Spray Binds every spray the binds place."""
     band_w, band_h = round((PW - 16) * 0.8), 3 * 12 + 2 * 6
     strokes = box("Strokes", (PW - band_w) // 2, 0, band_w, band_h, 2, MouseInputEnabled=0)
-    # each stroke is a circle at each end and a bar between them, sized from the stroke's height: TF2's rounded
-    # background (PaintBackgroundType 2) has a fixed corner radius, which broke the ends of the thin sizes
+    # each stroke is a circle at each end and a bar between them, as TF2's rounded background has a fixed corner radius
     colours = ("m0reRed", "m0reGreen", "m0reBlue")
     bars, parts = [], []
     for i, c in enumerate(colours):
@@ -1177,9 +1119,9 @@ def _fresh(name, *sources):
     return vtf_.exists() and all(vtf_.stat().st_mtime > Path(s).stat().st_mtime for s in sources)
 
 
-def _photo(name, src, size, crop_aspect, flip=False, comment="", compress=True, top=False):
-    """A photo, cropped to crop_aspect (centred like object-cover, or its top), stretched to size (a power of two; the
-    panel scales it back). DXT1, or uncompressed (BGR888) for the large previews, where DXT1's blocks showed."""
+def _photo(name, src, size, crop_aspect, flip=False, compress=True, top=False):
+    """A photo, cropped to crop_aspect and stretched to size (the panel scales it back). DXT1, or uncompressed for the large
+    previews, where DXT1's blocks showed."""
     from PIL import Image, ImageOps
     if _fresh(name, src, __file__):
         return
@@ -1197,16 +1139,15 @@ def _photo(name, src, size, crop_aspect, flip=False, comment="", compress=True, 
     im = im.resize(size, Image.LANCZOS).convert("RGBA")
     px = list(im.getdata())
     rows = [px[y * size[0]:(y + 1) * size[0]] for y in range(size[1])]
-    texture(name, size[0], size[1], rows, f"HUD Settings preview: {comment} (made by tools/build_preview.py). "
-            f"{'DXT1' if compress else 'Uncompressed'}, stretched; the panel scales it back.", folder=FOLDER,
+    texture(name, size[0], size[1], rows, MADE, folder=FOLDER,
             compress=compress)
 
 
-def _rgba(name, im, comment):
+def _rgba(name, im):
     im = im.convert("RGBA")
     px = list(im.getdata())
     rows = [px[y * im.width:(y + 1) * im.width] for y in range(im.height)]
-    texture(name, im.width, im.height, rows, f"HUD Settings preview: {comment} (made by tools/build_preview.py).",
+    texture(name, im.width, im.height, rows, MADE,
             folder=FOLDER)
 
 
@@ -1215,35 +1156,33 @@ def write_textures(repo):
     assets = Path(repo) / "src/lib/assets"
     prev = assets / "previews"
     bg = assets / "backgrounds/inimica.png"   # backgrounds.ts: previewBackground
-    _photo("background", bg, (2048, 2048), 4 / 3, comment="the scene's background, inimica (backgrounds.ts)")
+    _photo("background", bg, (2048, 2048), 4 / 3)
     flipped_vmt("background_flipped", "background", "made by tools/build_preview.py", FOLDER)   # under Mirror World
     for f in prev.glob("shader-*.webp"):
         opt = f.stem[len("shader-"):]
         if opt == "mirror-world":
             continue
-        _photo(f"shader_{opt.replace('-', '_')}", f, (1024, 512), 4 / 3, comment=f"the {opt} shader", compress=False)
-    _photo("shader_none_flipped", prev / "shader-none.webp", (1024, 512), 4 / 3, flip=True,
-           comment="Mirror World: the unshaded image, flipped", compress=False)
+        _photo(f"shader_{opt.replace('-', '_')}", f, (1024, 512), 4 / 3, compress=False)
+    _photo("shader_none_flipped", prev / "shader-none.webp", (1024, 512), 4 / 3, flip=True, compress=False)
     for sid in ("luxels", "triggers", "tools"):
         for f in prev.glob(f"{sid}-*.webp"):
-            _photo(f"{sid}_{f.stem[len(sid) + 1:].replace('-', '_')}", f, (1024, 256), 4, comment=f"a {sid} row",
+            _photo(f"{sid}_{f.stem[len(sid) + 1:].replace('-', '_')}", f, (1024, 256), 4,
                    compress=False)
     for style, h in TEAM_H.items():
         # the image's top h of 320 x 53.3 (HudScene.svelte crops it to the style's height)
-        _photo(f"team_{style.lower()}", prev / f"teamStyle-{style.lower()}.webp", (1024, 128), 320 / h, top=True,
-               comment=f"Team Status, {style}: its top {h} of 53.3 units")
+        _photo(f"team_{style.lower()}", prev / f"teamStyle-{style.lower()}.webp", (1024, 128), 320 / h, top=True)
     if not _fresh("viewmodel", prev / "viewmodels-opaque.webp", __file__):
         vm = Image.open(prev / "viewmodels-opaque.webp")
-        _rgba("viewmodel", vm, "the viewmodels")
+        _rgba("viewmodel", vm)
     if not _fresh("tf_crosshair", prev / "tfXhairStyle-default.webp", __file__):
-        _rgba("tf_crosshair", Image.open(prev / "tfXhairStyle-default.webp"), "TF2's default crosshair")
+        _rgba("tf_crosshair", Image.open(prev / "tfXhairStyle-default.webp"))
     if _fresh("circle", __file__):
         return
     n = 256     # drawn 4x, then halved twice
     # the spraypaint strokes' round ends: a white circle (drawcolor tints it)
     dot = Image.new("RGBA", (n, n), (255, 255, 255, 0))
     ImageDraw.Draw(dot).ellipse((0, 0, n - 1, n - 1), fill=(255, 255, 255, 255))
-    _rgba("circle", dot.resize((64, 64), Image.LANCZOS), "a spraypaint stroke's round end")
+    _rgba("circle", dot.resize((64, 64), Image.LANCZOS))
     # the damage indicator: its shape turned 40 degrees, fading towards its far end, 75% at most, white
     bx, by, side = _damage_box()
     a = math.radians(DAMAGE_ANGLE)
@@ -1266,8 +1205,7 @@ def write_textures(repo):
                             alpha += 0.75 * t
             row.append((255, 255, 255, round(255 * alpha / 16)))
         rows.append(row)
-    texture("damage", m, m, rows, "HUD Settings preview: the damage indicator, turned (made by tools/build_preview.py). "
-            "drawcolor tints it.", folder=FOLDER)
+    texture("damage", m, m, rows, MADE, folder=FOLDER)
     # its Rainbow: the HUD's rainbow proxies (materials/vgui/diclr/rainbow.vmt) on this texture
     src = (HUD / "materials/vgui/diclr/rainbow.vmt").read_text(encoding="utf-8")
     body = src[src.index('"UnlitGeneric"'):]
@@ -1275,8 +1213,7 @@ def write_textures(repo):
     body = body.replace("{", '{\n        "$0" "0"\n        "$1" "1"\n        "$2" "2"\n        "$translucent" "1"\n'
                         '        "$vertexalpha" "1"\n        "$ignorez" "1"', 1)
     (HUD / "materials/vgui" / FOLDER / "damage_rainbow.vmt").write_text(
-        "// HUD Settings preview: the damage indicator's Rainbow, the HUD's rainbow proxies (materials/vgui/diclr/"
-        "rainbow.vmt)\n// on the preview's turned texture, with the constants it uses (made by tools/build_preview.py)\n"
+        f"// {MADE}\n"
         + body, encoding="utf-8")
 
 
@@ -1314,8 +1251,7 @@ def _put_block(path, entries, indent):
         e = t.index(_END) + len(_END)
         t = t[:s] + block + t[e:]
     else:
-        # the Fonts block's closing brace: the second-to-last closing brace of the file, or the last one before
-        # BitmapFontFiles in a scheme file that has it
+        # the Fonts block's closing brace
         last = t.index('"BitmapFontFiles"') if '"BitmapFontFiles"' in t else t.rindex("}")
         close = t.rindex("}", 0, last)
         line_start = t.rindex(nl, 0, close) + len(nl)
@@ -1327,7 +1263,7 @@ def _retall(block, tall, path):
     import re
     out, n = re.subn(r'("tall"\s+)"\d+"', lambda m: f'{m.group(1)}"{tall}"', block, flags=re.I)
     assert n == 1, (path, block)
-    return out.splitlines()
+    return [re.sub(r"(?<=\S)\s+//.*", "", ln) for ln in out.splitlines()]      # the source font keeps its comments
 
 
 def write_fonts():
@@ -1361,9 +1297,7 @@ def write_fonts():
     scheme = HUD / "resource/scheme/fonts_scheme.res"
     xhair = (HUD / "resource/scheme/crosshairs_scheme.res").read_text(encoding="utf-8")
     glyph = _block_of(xhair, "Crosshair_Size_10")
-    # leave out its edge keys: clientscheme.res #bases fonts_scheme.res before jh_crosshair_edge.txt, so a copied
-    # "outline" "0" would win over the edge file's "1" (the HUD's own Crosshair_Size_* are in crosshairs_scheme.res,
-    # #based after it)
+    # leave out its edge keys, or a copied "outline" "0" would win over the edge file's "1"
     glyph = "\n".join(ln for ln in glyph.splitlines()
                       if not re.match(r'\s*"(outline|dropshadow)"', ln, re.I))
     chat = ["{", '"name" "Verdana"', '"tall" "0"', '"weight" "400"', '"antialias" "1"', "}"]

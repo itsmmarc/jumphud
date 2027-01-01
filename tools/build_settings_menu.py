@@ -1,4 +1,4 @@
-# Builds the HUD Settings menu from the jumphud-svelte mockup's layout, in the Dev Keys style.
+# Builds the HUD Settings menu from the jumphud-svelte mockup's layout.
 # Usage, from the HUD root:
 #   node tools/export_mockup.mjs        # when the mockup's layout changed: writes tools/mockup_settings.json
 #   python tools/build_settings_menu.py # then restart TF2 if fonts or textures changed, otherwise hud_reloadscheme
@@ -8,22 +8,13 @@
 #   tools/settings_aliases.py    what each option runs (the HUD's aliases, cvars, and aliases this menu adds)
 # Writes:
 #   resource/ui/mainmenu_settings.res        the menu (MainMenuOverride's SafeMode panel, which HUD SETTINGS opens)
-#   resource/ui/hudsettings/                 each open section's list and each popover, #base'd only while shown
+#   resource/ui/hudsettings/                 each open section's list with its popovers, #base'd only while shown
 #   resource/ui/mainmenu_settings_state.res  #base lines for its logged files, loaded before the panels
-#   cfg/jh/menu/settings_menu.cfg                 its aliases (exec'd by cfg/jh_setup.cfg), and the settings' own in
-#   cfg/jh/menu/settings_menu_logs.cfg            this one: TF2 won't exec a file over 1 MB
-#   materials/vgui/logos/jh/settings/previews/  tile images, from the mockup's previews
-#   resource/scheme/fonts_scheme.res         the font list's fonts (a block between markers)
-#   the preview (build_preview.py): its textures in materials/vgui/logos/jh/settings/preview/, and Preview_* fonts in
-#   marked blocks of fonts_scheme.res, the font_prim_* / font_mono_cs_* files and the crosshair edge files
+#   cfg/jh/menu/settings_menu.cfg            its aliases, and the settings' own in settings_menu_logs.cfg
+#   materials/vgui/logos/jh/settings/        tile images (previews/), the preview's textures (preview/) and others
+#   marked font blocks in resource/scheme/fonts_scheme.res, and the font_prim_*, font_mono_cs_* and crosshair edge files
 #
-# How it works in TF2 (tools/settings_menu.md has more):
-# - Each setting has a logged file (jh_m_<id>) holding which option the menu shows as picked. Picking an option runs the
-#   HUD's own alias (which changes the HUD), that file's alias, and jh_m_pending_on (lights Apply Changes).
-# - One file (jh_m_view) holds the page and open section. A page is a CExScrollingEditablePanel of sections. It counts
-#   hidden children in its scroll height, so closed sections are only their header and closed popovers sit at the top;
-#   opening one logs its real size and position.
-# - Popovers share one file (jh_m_pop), so only one is open. Row popovers are inside the page, so they scroll with it.
+# How it works: tools/settings_menu.md
 #
 # Before regenerating, diff the .res against the last generated version and move any hand-tuned values here or into
 # menu_kit.py, so they aren't lost.
@@ -48,11 +39,11 @@ from menu_kit import (B_EDGE, B_SWATCH_SMALL, B_LINE_LEFT, B_LIT_RAISED, B_POPOV
 from vtf import flipped, lerp, texture
 from make_menu_textures import SINK, SINK_LEFT
 
+MADE = "made by tools/build_settings_menu.py"
 DATA = json.loads((HUD / "tools/mockup_settings.json").read_text(encoding="utf-8"))
 W, H = 584, 432                      # HudSettings.svelte: fits 4:3 and 5:4, centred on wider screens
 HEADER, SECTION = 36, 28
-# Inset Well (themes.css, .menu-frame with a header): the title bar sits on a 3-unit rim like a plate, and the list and
-# preview column are in the well, 3 under it. The window keeps its size, so the list is 6 narrower.
+# Inset Well: the title bar sits on a 3-unit rim, and the list and preview column are in the well, 3 under it
 RIM = 3
 WELL_X, WELL_Y, WELL_W = RIM, RIM + HEADER + RIM, W - 2 * RIM
 PREVIEW_W = 280
@@ -74,8 +65,7 @@ HIDDEN = {s["id"]: s for s in DATA["hidden"]}
 # the saved files treat them like the others
 BUTTONS = {i: SETTINGS.pop(i) for i in [i for i, s in SETTINGS.items() if s["type"] == "button"]}
 SETTINGS.update({i: HIDDEN[i] for b in BUTTONS.values() for i in b["sets"]})
-# Settings that need a restart: tagged Restart themselves, or in a group or section that is. Changing one logs
-# jh_m_restart, which shows "Restart game to apply all changes" until the game restarts (jh_setup.cfg clears it).
+# Settings that need a restart. Changing one logs jh_m_restart, which shows a notice until the game restarts.
 RESTART_IDS = {s["id"] for p in DATA["pages"] for sec in p["sections"] for g in sec["groups"] for s in g["settings"]
                if "Restart" in s.get("tags", []) + g.get("tags", []) + sec.get("tags", [])}
 SPECS = SA.apply_specs(DATA["monoFonts"], DATA["mainFonts"], DATA["tempusSprayNames"])
@@ -89,8 +79,7 @@ def colour_name(value):
 
 
 def scheme_colour(look):
-    """A Default look as a .res colour: bg-m0re-white -> m0reWhite, rgb(255 50 50) -> 255 50 50 255. The second has spaces, so
-    it can be written in a .res but not logged."""
+    """A Default look as a .res colour: bg-m0re-white -> m0reWhite, rgb(255 50 50) -> 255 50 50 255."""
     m = re.fullmatch(r"rgb\((\d+ \d+ \d+)\)", look)
     return f"{m.group(1)} 255" if m else "m0re" + colour_name(look)
 
@@ -137,8 +126,7 @@ def real_command(sid, value):
     return spec[value]
 
 
-# Settings Reset All and section Resets leave alone (the mockup's noReset): TF2's own cvars and crosshair are the
-# player's config, not the HUD's
+# Settings the resets leave alone: TF2's own cvars and crosshair are the player's config, not the HUD's
 NO_RESET = set(DATA["noReset"])
 
 
@@ -166,11 +154,10 @@ def default_command(sid):
 
 
 POSITIONS = {"tempusSpeedoYoff": "y", "tempusSpeedoXoff": "x"}      # position_aliases's settings -> their aliases' letter
-# Settings whose picks change the speedo previews' materials (they #base the HUD's speedo files): picking one reloads
-# them, so the preview shows it straight away. Not the Shadows checkboxes, which only show and hide panels
+# Settings whose picks change the speedo previews' materials: picking one reloads them
 SPEEDO_RELOAD = ({s["id"] for p in DATA["pages"] if p["id"] == "speedos" for sec in p["sections"]
                   if sec["id"] != "tempusSpeedo" for g in sec["groups"] for s in g["settings"]} | {"mainFont", "shadowStyle"}) - {"soldierShadows", "demomanShadows"}
-# The mockup's appliesNow: picking one runs its command straight away, so it doesn't light Apply Changes
+# Picking one of these runs its command straight away, so it doesn't light Apply Changes
 APPLIES_NOW = {sid for sid, s in SETTINGS.items() if s.get("appliesNow")}
 
 # (setting id, value) -> the alias that logs picking it, so the preview's changes can be added to that log
@@ -200,7 +187,7 @@ PICKS = {}
 
 class SettingsMenu(Menu):
     """The test bed's Menu, plus: picking an option also runs the setting's own alias and lights Apply Changes, and a
-    popover can be inside a page (so it scrolls with its row), placed above its control if it won't fit below."""
+    popover can be inside a page, placed above its control if it won't fit below."""
 
     def __init__(self, frame, popup):
         super().__init__(frame, popup, PREFIX)
@@ -234,9 +221,7 @@ class SettingsMenu(Menu):
 
     def repick(self, name, acts, default):
         """A glyph picker's pinned Selected layer runs jh_m_<id>_re, which picking an option points at that option's
-        command (jh_m_<id>_a<i>) through jh_m_<id>_r<i>. Picking also writes jh_m_<id>_r<i> to the setting's word file,
-        and opening the picker runs the default's, then execs the file, so it's set after a restart too (like the
-        colour pickers' jh_m_c<k>s_<colour>)."""
+        command. It's also saved to the setting's word file, which opening the picker execs, so it's set after a restart too."""
         sid = short(name)
         word = word_files[name] = f"jh_m_{sid}_o"
         color_lines.append(f'alias jh_m_{sid}_re ""')     # until the picker is opened
@@ -248,8 +233,7 @@ class SettingsMenu(Menu):
                     again=f"jh_m_{sid}_re")
 
     def new_popover(self, name, w, h):
-        """A hidden popover in the Content, at its top: (its panel, its Box). The Content clips it, so opening it also
-        makes the Content tall enough for it (place)."""
+        """A hidden popover in the Content, at its top: (its panel, its Box). Opening it also makes the Content tall enough (place)."""
         pop = box(f"Pop_{name}", 0, 0, w + 16, h + 16, 50, visible=False, MouseInputEnabled=1)
         pop.add(bordered("Shadow", 0, 0, w + 16, h + 16, 1, B_POPOVER_SHADOW))
         b = box("Box", 8, 5, w, h, 2, PaintBackground=1, BGColor_Override=C_POPOVER, PaintBorder=1, border=B_EDGE)
@@ -261,13 +245,11 @@ class SettingsMenu(Menu):
         """The alias that opens pop for a control whose popover Box goes at (x, y), opens: its Open layer. ctl_h: the
         control's height (with the gap under it), the units above y."""
         top, bottom = self.section
-        # PopoverMenu.svelte: down, unless that goes past the end of its section or the menu's bottom (scrolled to the
-        # top); up only if it fits in its section. The control is the ctl_h units above y.
+        # down, unless that goes past the end of its section or the menu's bottom; up only if it fits in its section
         if y + h > min(bottom, LIST_H) and (y - ctl_h) - top >= h:
             y = y - ctl_h - h
-        # The Content clips it, and can't grow while it's open (TF2 kept scrolling as far as the grown height after it
-        # closed, tested in-game), so past the Content's end it opens up if it fits above its control, or else sits at
-        # the end
+        # The Content can't grow while it's open (TF2 keeps scrolling as far as the grown height after it closes), so past the
+        # Content's end it opens up if it fits, or else sits at the end
         if y + h + 3 > self.content_h:
             y = y - ctl_h - h if y - ctl_h - h >= 0 else self.content_h - h - 3
         changes = [(pop, "Visible", 1), (pop, "XPos", x - 8), (pop, "YPos", y - 5), (opens, "Visible", 1),
@@ -302,28 +284,24 @@ safemode.add(fill("Dim", 0, 0, "f0", "f0", 0, "TransparentLightBlack"),
 # and dimmed a bit more while a popover is open, like the menu under it (the Catches' C_POPOVER_DIM)
 screen_dim = fill("PopoverDim", 0, 0, "f0", "f0", 2, C_POPOVER_DIM, visible=False)
 safemode.add(screen_dim)
-# the rim (darker toward the bottom) and its edge, then the well with the grid in it (menu-tiled), like the pause menu
-# window's (build_menu_window.py), whose textures it shares
+# the rim and its edge, then the well, with build_menu_window.py's textures
 frame = box("Menu", "c-292", "c-216", W, H, 10, ProportionalToParent=1, PaintBackground=1,
             BGColor_Override="Button_Panel_Rim")
 safemode.add(frame)
 frame.add(image("Shade", 0, 0, W, H, 0, "logos/jh/hotbar/panel_shade"),
           bordered("Rim", 0, 0, W, H, 1, "Button_Panel_Rim_Frame"),
           bordered("Well", WELL_X, WELL_Y, WELL_W, LIST_H, 1, "Button_Panel_Well_Frame"),
-          # each column has its own grid in the well (themes.css, .menu-tiled): the list's starts from the right, like
-          # the sections' panels, and casts a soft shadow along its left (--sink-left), under the sections. The preview
-          # column's starts under the preview (PreviewColumn below).
+          # each column has its own grid in the well: the list's starts from the right, the preview column's under the preview
           grid_lines("Backdrop", WELL_X, WELL_Y, LIST_W, LIST_H, 2, "frame", 36, right=4),
           image("SinkLeft", WELL_X, WELL_Y, SINK_LEFT, LIST_H, 3, IMG + "shadow_sink_left"))
 menu = SettingsMenu(frame, popup)
 menu.origin = (0, 0)
-# While a row's popover is open, a click outside the list only closes it (the list's own Catch covers the list). Below
-# the lists (z 30), whose popovers have to stay clickable, and above the header (20) and the preview column (5).
+# While a row's popover is open, a click outside the list only closes it. Below the lists (z 30), and above the header (20)
+# and the preview column (5).
 frame_catch = click("FrameCatch", 0, 0, W, H, 25, f"{popup.name}_clear", pressed=False, visible=False)
 frame.add(frame_catch)
-# and the menu outside the list dims, just under it: the list's own Catch dims the list (the lists are see-through, so
-# dimming the whole frame would dim the list twice). The strips beside and under the list are placed in a box at the
-# list's corner, so their edges meet the list's at every resolution (WELL_X + LIST_W can round 1 px off WELL_X, then LIST_W)
+# and the menu outside the list dims (the list's own Catch dims the list). The strips are placed in a box at the list's corner,
+# so their edges meet the list's at every resolution.
 frame_dim = box("FrameDim", 0, 0, "f0", "f0", 24, visible=False, MouseInputEnabled=0)
 frame_dim.add(fill("Top", 0, 0, "f0", WELL_Y, 0, C_POPOVER_DIM),
               fill("Left", 0, WELL_Y, WELL_X, "f0", 0, C_POPOVER_DIM),
@@ -334,15 +312,13 @@ frame.add(frame_dim)
 
 
 def stacked_buttons(s):
-    """Whether a buttons row puts its keys under the label (SettingRow.svelte): three keys leave about 60 units for
-    the label, at rough widths of 6 a letter, 46 a word tag and 18 for Restart's square (its 12 and the 6 gap)."""
+    """Whether a buttons row puts its keys under the label: three keys leave about 60 units for the label."""
     tags_w = sum(18 if t == "Restart" else 46 for t in s.get("tags", []))
     return len(s["options"]) > 2 and len(s["label"]) * 6 + tags_w > 60
 
 
 def tags_at(parent, x, y, h, tags, z=3):
-    """Tags (Tags.svelte) from x: Restart a solid 12x12 square with the restart arrow, the others outlined words.
-    Returns the x after them."""
+    """Tags from x. Returns the x after them."""
     for i, tag in enumerate(tags or []):
         x += 6
         parent.add(menu_controls.tag_label(f"Tag{i}", x, y + (h - 12) // 2, z, tag))
@@ -382,7 +358,7 @@ header.add(label("Version", reset_x - 8 - 40, 0, 40, HEADER, 3, VERSION, "Menu_T
            key("Close", close_x, 8, 20, 20, 3, "r",
                f"{CLOSE_MENU}; {popup.name}_clear; jh_m_late", font="Menu_Close",
                kind="danger", round_bg="Header"))
-# Close only closes: no reload (hand-tuned in the .res, 2026-12-09; key() would add one)
+# Close only closes: no reload (key() would add one)
 child(child(header, "Close"), "Click").keys["Command"] = f"engine {CLOSE_MENU}; {popup.name}_clear; jh_m_late"
 frame.add(header)
 
@@ -393,7 +369,7 @@ pv = box("PreviewColumn", WELL_X + LIST_W, WELL_Y, PREVIEW_W, LIST_H, 5)
 # the preview's border draws over its panels (vgui paints a panel's border after its children), which it clips
 preview_box = box("Preview", 0, 0, PREVIEW_W, PREVIEW_H, 1, MouseInputEnabled=0, PaintBackground=1,
                   BGColor_Override="Button_Popover_Background", PaintBorder=1, border="InnerShadowBorder")
-pv.add(bordered("Line", 0, 0, 2, LIST_H, 9, B_COLUMN_LINE),   # a texel wide, the edge colour, like the mockup's border-l
+pv.add(bordered("Line", 0, 0, 2, LIST_H, 9, B_COLUMN_LINE),   # a texel wide, the edge colour
        preview_box, fill("PreviewEdge", 0, PREVIEW_H, PREVIEW_W, 1, 2, C_EDGE))
 
 
@@ -420,7 +396,7 @@ if LINUX_NOTE:
              label("Text", 14, 6, PREVIEW_W - 20, 13, 1, "Marked settings may be broken on Linux.", "Menu_Item",
                    C_LABEL))
     pv.add(note)
-# the Sprays page explains the badges on its spray images (PreviewColumn.svelte), under the Linux note when it shows
+# the Sprays page explains the badges on its spray images, under the Linux note when it shows
 LEGEND_Y = PREVIEW_H + 1
 legend = box("SprayLegend", 0, linux_shift(LEGEND_Y), PREVIEW_W, 46, 2, visible=False, MouseInputEnabled=0)
 for i, (kind, text) in enumerate([("fullbright", "Fullbright"), ("wallhack", "Wallhack")]):
@@ -430,17 +406,14 @@ for i, (kind, text) in enumerate([("fullbright", "Fullbright"), ("wallhack", "Wa
                      C_LABEL))
 pv.add(legend)
 
-# Notes about the open section, under the preview (PreviewColumn.svelte's Info, SpeedoInfo.svelte). The Notes box
-# reaches the footer, and the restart log shrinks it to end above the restart notice. Inside it, the Linux note's room
-# (while there is one) is a static [$LINUX] key, since a logged value can't hold one. Each note set is its own scroll panel (the mockup's
-# area scrolls when they don't fit), shown by jh_m_view. Mirror World's note shows only while its tile is picked too:
-# its box is inside one jh_m_view shows, and the shader's log shows the note itself.
+# Notes about the open section, under the preview, each its own scroll panel shown by jh_m_view. The Linux note's room is a
+# static [$LINUX] key, since a logged value can't hold one. Mirror World's note shows only while its tile is picked too.
 NOTES_Y = PREVIEW_H + 1
 NOTES_H = LIST_H - FOOTER - NOTES_Y
 INFO_W = PREVIEW_W - 12          # p-6
 INFO_HEAD, INFO_LINE, INFO_NOTE = 14, 13, 12    # Menu_Info_Heading (11), Menu_Item (10), Menu_Note (9) line heights
 GOOD, CLOSE, NONE = "m0reGreen", "m0reBlue", [("None", None)]
-# the empty space under the preview has its own grid from its top left, sunk below the preview and the column's line
+# the empty space under the preview has its own grid from its top left
 pv.add(grid_lines("Backdrop", 0, NOTES_Y, PREVIEW_W, NOTES_H, 0, "frame", 36),
        image("Sink", 0, NOTES_Y, PREVIEW_W, SINK, 1, IMG + "shadow_sink"),
        image("SinkLeft", 0, NOTES_Y, SINK_LEFT, NOTES_H, 1, IMG + "shadow_sink_left"))
@@ -452,8 +425,7 @@ pv.add(notes_box)
 
 
 def info_notes(parent, notes, y):
-    """PreviewColumn's Info: each note's heading and its lines (gap 10 between notes, 4 inside one). Returns the y
-    after them."""
+    """Each note's heading and its lines. Returns the y after them."""
     for i, (title, lines) in enumerate(notes):
         y += 10 if i else 0
         lines_n = menu_kit.wrap_lines(title, INFO_W, "Bold", INFO_HEAD)
@@ -468,8 +440,8 @@ def info_notes(parent, notes, y):
 
 
 def speedo_info(parent, blocks, y):
-    """SpeedoInfo.svelte: each block's title and units, then a two-column list (70 wide labels, gap 6), values in
-    fixed colours (a label can't follow the dynamic colours), a wrapped note under a row's values."""
+    """The speedos' info: each block's title and units, then a two-column list, values in fixed colours (a label can't follow the
+    dynamic colours), a wrapped note under a row's values."""
     dd_x, dd_w = 6 + 70 + 6, INFO_W - 70 - 6
     for i, (title, sub, rows) in enumerate(blocks):
         y += 10 if i else 0
@@ -581,8 +553,7 @@ notes_in.add(shader_notes)
 section_notes[("world", "shaders")] = shader_notes
 # what picking a tile also changes: Mirror World's note
 TILE_EXTRAS = {"shader": {"Mirror World": [(mirror_note, "Visible", 1)]}}
-# just above the footer while jh_m_restart is logged: explains the Restart tag's arrow, like the Linux note explains
-# its stripe. Apply Changes leaves it, since only a restart applies those settings.
+# just above the footer while jh_m_restart is logged: explains the Restart tag's arrow
 NOTICE_H = 24
 notice = box("RestartNotice", 0, LIST_H - FOOTER - NOTICE_H, PREVIEW_W, NOTICE_H, 3, visible=False,
              MouseInputEnabled=0)
@@ -590,8 +561,7 @@ notice.add(label("Icon", 6, (NOTICE_H - 12) // 2, 12, 12, 1, menu_controls.RESTA
                  "center"),
            label("Text", 24, 0, PREVIEW_W - 30, NOTICE_H, 1, "Restart game to apply all changes", "Menu_Item", C_LABEL))
 pv.add(notice)
-# the footer: one panel the size of the whole footer (its gaps along its top and left, inside the column's lines), an
-# edge above it
+# the footer: one panel the size of the whole footer, an edge above it
 foot = box("Footer", 0, LIST_H - FOOTER, PREVIEW_W, FOOTER, 3, PaintBackground=1, BGColor_Override=C_SECTION)
 foot.add(bordered("Frame", 0, 0, PREVIEW_W, FOOTER, 1, B_FOOTER_FRAME),   # its edge all round, like the title bar's
          grid_lines("Gaps", 1, 1, PREVIEW_W - 1, FOOTER - 1, 0, "section", 400, top=0))
@@ -722,11 +692,9 @@ color_opens = {}     # colour setting id -> its picker's place and its row's cli
 
 
 def hide_row(s, row, ry, rh, body, cont, later, content, content_h, top, bh):
-    """The mockup's shownWhen: the row only shows while another setting has a value. Every other value's log hides it
-    and moves what's under it up by its height: the rest of the section's body, the section's and body's heights, the
-    sections after it and the Content's shadow. A colour row under it gets a copy of its click that opens its picker that
-    much higher (a logged value can't hold a command, which has spaces), and the log swaps the clicks. Returns the
-    log's changes."""
+    """The mockup's shownWhen: the row only shows while another setting has a value. Every other value's log hides it and moves
+    what's under it up by its height. A colour row under it gets a copy of its click that opens its picker that much higher (a
+    logged value can't hold a command, which has spaces), and the log swaps the clicks. Returns the log's changes."""
     ch = [(row, "Visible", 0)]
     for c in body.children:
         cy = c.keys.get("YPos")
@@ -765,11 +733,9 @@ def hide_row(s, row, ry, rh, body, cont, later, content, content_h, top, bh):
 
 def position_aliases(sid):
     """The Tempus speedo's vertical (y) or horizontal (x) position, which has no row: the in-game Speedo Position menu
-    (build_slot_menus.py) runs these. jh_m_ty_p<n> picks a position: it runs the HUD's alias, logs
-    the preview, and saves jh_m_ty_s<n>, which points the menu's steps (jh_m_ty_k<i>: -.10, -.01, +.01, +.10) at the positions
-    they'd go to, and tells it what to show (jh_slm_y_<n>). x also has Center (c). The saved one is exec'd with this menu's cfg, so
-    the steps are right after a restart, without sending the server anything. Until one is picked nothing is sent, and the steps
-    and the preview start from the plugin's default."""
+    (build_slot_menus.py) runs these. jh_m_ty_p<n> picks a position: it runs the HUD's alias, logs the preview, and saves
+    jh_m_ty_s<n>, which points the menu's steps (jh_m_ty_k<i>) at the positions they'd go to, and tells it what to show
+    (jh_slm_y_<n>). The saved one is exec'd with this menu's cfg, so the steps are right after a restart."""
     a = POSITIONS[sid]
     log = LogFile(menu.alias(sid))
     word = word_files[sid] = f"jh_m_{short(sid)}_o"
@@ -800,11 +766,9 @@ def button_row(sid, s, w, y):
 
 
 def spawn_row(sid, s, w, y):
-    """The Tempus speedos to enable on spawn (the mockup's speedoToggles). jh_m_ts_p_<speedos> picks a set: it saves it, logs the
-    row and the preview, and runs jh_m_ts_s_<speedos>, which points the keys (jh_m_ts_k<letter>) at the sets they'd go
-    to, and jh_m_ts_match at the background Height that fits this one (matchTempusHeight in the mockup; none on leaves the
-    Height alone). The Height needs a HUD reload, so that lights Apply Changes. Like position_aliases, the last one is exec'd with
-    this menu's cfg, so the keys are right after a restart."""
+    """The Tempus speedos to enable on spawn. jh_m_ts_p_<speedos> picks a set: it saves it, logs the row and the preview, and runs
+    jh_m_ts_s_<speedos>, which points the keys (jh_m_ts_k<letter>) at the sets they'd go to, and jh_m_ts_match at the background
+    Height that fits this one. The last one is exec'd with this menu's cfg, so the keys are right after a restart."""
     row, h, ons = speedo_toggles(sid, s["label"], w, y, "HVA", s["default"], [f"jh_m_ts_k{c.lower()}" for c in "HVA"])
     log = LogFile(menu.alias(sid))
     word = word_files[sid] = f"jh_m_{short(sid)}_o"
@@ -912,8 +876,7 @@ def preview_image(sid, option):
 
 
 def write_previews():
-    """Each tile's image: the mockup's preview, cropped like its object-cover (or fitted, object-contain) to the tile's
-    image area (68 x 52), then stretched to a 128 x 128 texture, which the ImagePanel scales back."""
+    """Each tile's image: the mockup's preview, cropped or fitted to 68 x 52, then stretched to a 128 x 128 texture."""
     from PIL import Image
     tw, th = 68, 52
     for sid, option, name in _previews:
@@ -937,8 +900,7 @@ def write_previews():
         px = img.load()
         rows = [[px[x, y] for x in range(128)] for y in range(128)]
         texture(name.replace("-", "_").lower(), 128, 128, rows,
-                f"HUD Settings menu: the {option} tile of {sid} (made by tools/build_settings_menu.py from the mockup's "
-                f"previews). Stretched; the tile scales it back. DXT1, since photos look the same compressed.",
+                MADE,
                 folder="logos/jh/settings/previews", compress=True)
 
 
@@ -951,9 +913,8 @@ _spray_previews = {}
 
 
 def spray_image(name):
-    """A spray's thumbnail (SprayThumb.svelte): its hand-made preview VMT in logos/jh/settings/sprays/ (an UnlitGeneric
-    copy of the spray's texture, since the LightmappedGeneric decals draw black in vgui; default_<n> for a slot's own
-    decal), else the mockup's spray-<name>.webp if it has one, else a quiet checkerboard."""
+    """A spray's thumbnail: its hand-made VMT in logos/jh/settings/sprays/ (UnlitGeneric, since the LightmappedGeneric decals draw
+    black in vgui; default_<n> for a slot's own decal), else the mockup's spray-<name>.webp, else a checkerboard."""
     if (SPRAY_VMTS / f"{name.lower()}.vmt").exists():
         return f"{IMG}sprays/{name.lower()}"
     slug = f"spray-{name.lower().replace(' ', '-')}"
@@ -964,8 +925,7 @@ def spray_image(name):
 
 
 def spray_strip(name):
-    """A version's own image for its slim tile in a spray picker (SprayThumb.svelte's spray-strip-<name>.webp): a 4:1
-    <name>_strip VMT in logos/jh/settings/sprays/, when the middle of its texture isn't the part to show. None: the
+    """A version's own image for its slim tile in a spray picker: a 4:1 <name>_strip VMT in logos/jh/settings/sprays/. None: the
     tile shows the middle of its thumbnail."""
     return f"{IMG}sprays/{name.lower()}_strip" if (SPRAY_VMTS / f"{name.lower()}_strip.vmt").exists() else None
 
@@ -975,8 +935,7 @@ def write_spray_textures():
     from PIL import Image
     dark, light = (31, 32, 27, 255), (42, 43, 36, 255)
     rows = [[dark if (x // 8 + y // 8) % 2 == 0 else light for x in range(64)] for y in range(64)]
-    texture("spray_placeholder", 64, 64, rows, "HUD Settings menu: a spray with no thumbnail yet, a checkerboard "
-            "(made by tools/build_settings_menu.py). Scaled.")
+    texture("spray_placeholder", 64, 64, rows, MADE)
     for slug, name in _spray_previews.items():
         src = Image.open(PREVIEWS / f"{slug}.webp").convert("RGBA")
         side = min(src.size)
@@ -984,8 +943,7 @@ def write_spray_textures():
                         (src.height + side) // 2)).resize((128, 128), Image.LANCZOS)
         px = img.load()
         texture(slug.replace("-", "_"), 128, 128, [[px[x, y] for x in range(128)] for y in range(128)],
-                f"HUD Settings menu: the {name} spray's thumbnail (made by tools/build_settings_menu.py from the mockup's "
-                f"previews). DXT1.", folder="logos/jh/settings/previews", compress=True)
+                MADE, folder="logos/jh/settings/previews", compress=True)
 
 
 TEXT_W = LIST_W - LABEL_X - RIGHT   # text indented like the settings (pl-14 pr-6)
@@ -1007,13 +965,8 @@ def wrapped(name, x, y, w, text, colour=C_LABEL):
 
 
 def command_field(name, x, y, w, command):
-    """A command (CommandField.svelte), 12 tall, in the scheme's Default font, which the Mono Font setting sets
-    (resource/ui/custom/fonts/font_mono_cs_*.res), so it's in the HUD's mono font like the mockup's.
-    The mockup's is a field to copy from, but the keyboard never reaches a text panel on these menus, so Ctrl+C can't
-    work, and the copyable ones take the list's scroll wheel or can only be copied awkwardly (the test bed's Text fields,
-    user-tested 2026-12-09, tools/settings_test_bed.md). So clicking it prints the command to the console and opens
-    the console, where it can be copied. Its click is 1 unit bigger all round, with a colour control's hover outline.
-    A button passes the wheel on to its parent, so the list still scrolls over it."""
+    """A command, 12 tall, in the Mono Font setting's font. Ctrl+C can't work, as the keyboard never reaches a text panel on these
+    menus, so clicking it prints the command to the console and opens the console, where it can be copied."""
     field = box(name, x - 1, y - 1, w + 2, 14, 2)
     return field.add(label("Text", 1, 1, w, 12, 1, command, "Default", C_TEXT, inset=3, PaintBackground=1,
                            BGColor_Override=C_MENU),
@@ -1035,8 +988,8 @@ def swatch_box(name, x, y, size, look):
 
 
 def spray_binds(y):
-    """SprayBinds.svelte: +jh_spraypaint and the menu that picks its colour (cfg/jh/binds/slotmenus.cfg), then every
-    +jh_spraypaint_<colour> bind (rainbow first, like cfg/jh/core/spraylist.cfg), 2 columns, each with its colour, under an example. Returns (panel, height)."""
+    """+jh_spraypaint and its color menu's binds (cfg/jh/binds/slotmenus.cfg), then every +jh_spraypaint_<colour> bind,
+    2 columns, each with its colour, under an example. Returns (panel, height)."""
     p = box("SprayBinds", 0, y, LIST_W, 0, 1)
     yy = 2
     text = "Bind a key to spray and a key to pick the color in-game."  # SprayBinds.svelte's text
@@ -1063,7 +1016,7 @@ def spray_binds(y):
               command_field(f"Cmd_{look}", cx + 15, cy, col_w - 15, f"+jh_spraypaint_{look.lower()}"))
     rows = -(-len(looks) // 2)
     yy += rows * 12 + (rows - 1) * 2 + 4
-    # the FB and WH versions (cfg/jh/binds/spraypaint.cfg): a compact badge before each example, 2 units apart like the mockup
+    # the FB and WH versions (cfg/jh/binds/spraypaint.cfg): a compact badge before each example
     text = "You can also bind fullbright and wallhack sprays as follows."
     p.add(wrapped("AltText", LABEL_X, yy, TEXT_W, text))
     yy += text_lines(text) * LINE + 4
@@ -1097,9 +1050,8 @@ def spray_menu_bind(y):
 
 
 def tempus_spray_binds(y):
-    """TempusSprayBinds.svelte: an sm_spray bind for each spray in cfg/jh/core/spraylist.cfg, 2 columns of textures: its 44
-    thumbnail and name, then its bind, with its FB and WH binds under it (they share its image). Each row of 2 is as tall
-    as its taller texture. Returns (panel, height)."""
+    """An sm_spray bind for each spray in cfg/jh/core/spraylist.cfg, 2 columns of textures, with a texture's FB and WH binds
+    under it. Returns (panel, height)."""
     p = box("TempusSprayBinds", 0, y, LIST_W, 0, 1)
     yy = 2
     text = "Commands to spray surfaces on Tempus servers."  # TempusSprayBinds.svelte's text
@@ -1165,13 +1117,10 @@ def section_height(sec):
 
 
 def scroll_panel(name, visible, content_h):
-    """A page's list in one state (each open section has its own, so its content never moves). Returns its Content: one
-    box holding everything, with no YPos. A hud_reloadscheme (every click) puts each panel back where its .res says, but
-    the scroll bar keeps its value, so content placed directly in the list jumped back to the top while the bar stayed
-    scrolled. A panel with no YPos keeps its position (Panel::ApplySettings). TF2 measures the scroll height from the
-    Content's height: at least the list's, so a popover has room below a short section. A thin scroll bar sits in the list's right margin
-    (controls are 6 from the right). restrict_width 0: by default every child is made narrower by the scroll bar's
-    width, shown or not (CExScrollingEditablePanel::PerformLayout)."""
+    """A page's list in one state. Returns its Content: one box holding everything, with no YPos, as a panel without one keeps its
+    position through hud_reloadscheme (the scroll bar keeps its value too, so they'd get out of step). TF2 measures the scroll
+    height from the Content's height: at least the list's, so a popover has room below a short section. restrict_width 0: by
+    default every child is made narrower by the scroll bar's width."""
     lst = Panel(name, "CExScrollingEditablePanel", WELL_X, WELL_Y, LIST_W, LIST_H, 30, visible=visible, PaintBackground=0,
                 restrict_width=0)
     lst.add(settings_block("ScrollBar", XPos="rs1", YPos=0, Wide=4, Tall="f0", ZPos=1000, ProportionalToParent=1,
@@ -1179,7 +1128,7 @@ def scroll_panel(name, visible, content_h):
                                                            FGColor_Override="Button_Panel_Divider")))
     content = box("Content", 0, 0, LIST_W, max(content_h, LIST_H), 1)
     del content.keys["YPos"]
-    # the last section casts a soft shadow onto the grid below it (--drop; the others' are under the next section)
+    # the last section casts a soft shadow onto the grid below it
     content.add(image("Drop", 0, content_h, LIST_W, SINK, 0, IMG + "shadow_sink"))
     lst.add(content)
     frame.add(lst)
@@ -1187,8 +1136,7 @@ def scroll_panel(name, visible, content_h):
 
 
 def section_header(sec, k, top, body_h=None):
-    """A section's box at top: its header, and its body below when open (body_h). Returns (box, click): the click
-    opens it, or closes it when open."""
+    """A section's box at top: its header, and its body below when open. Returns (box, click)."""
     is_open = body_h is not None
     cont = box(f"Sec_{sec['id']}", 0, top, LIST_W, SECTION + (body_h or 0), 10 + k)
     title_w = text_width(sec["title"], "Bold", 23)
@@ -1524,26 +1472,23 @@ for f in (HUD / "cfg").rglob("*.cfg"):
     existing |= set(re.findall(r'(?m)^\s*alias\s+"?([\w.]+)"?', f.read_text(encoding="utf-8", errors="replace")))
 clash = [n for n in SA.NEW_ALIASES if n in existing]
 assert not clash, f"NEW_ALIASES already defined in cfg/: {clash}"
-preview_lines = (["", "// The preview: reload the speedo previews' materials (substring: every material under those folders, and the bars'",
-          "// real horizontal markers, which the preview uses and Precise moves), and the",
-          "// crosshair section's blink (jh_m_anim runs after each reload; the crosshair section points it at jh_m_anim_on)",
+preview_lines = (["", "// The preview: reloads the speedo previews' materials (by substring) and runs the crosshair section's blink",
+          "// (jh_m_anim runs after each reload; the crosshair section points it at jh_m_anim_on)",
           'alias jh_m_speedo_reload "mat_reloadmaterial logos/jh/custom/speedos; mat_reloadmaterial logos/jh/custom/barspeedos; mat_reloadmaterial speedo/bar/sweetspot_h"',
           'alias jh_m_anim ""', 'alias jh_m_anim_stop ""',
           'alias jh_m_anim_on "jh_m_anim_go; alias jh_m_anim_stop jh_m_anim_stop_on"',
           'alias jh_m_anim_stop_on "jh_m_anim_end; alias jh_m_anim_stop"',
-          "// testhudanim is a cheat. At the main menu (no server) sv_cheats can be flipped: run it, toggle, run it, toggle",
-          "// back, so one of the two runs whatever sv_cheats was, and it ends as it was. The blink then loops without",
-          "// cheats. resource/gamemenu.res points jh_m_anim_go/_end at the _menu pair from the main menu's HUD Settings",
-          "// button and at the plain pair from the in-game one (a server's sv_cheats is never touched).",
+          "// testhudanim needs sv_cheats 1. At the main menu: run it, toggle sv_cheats, run it, toggle back, so one of the two runs.",
+          "// resource/gamemenu.res points jh_m_anim_go/_end at the _menu pair there, and at the plain pair in-game",
+          "// (a server's sv_cheats is never touched).",
           'alias jh_m_anim_go_plain "testhudanim JH_PreviewHit_Start"',
           'alias jh_m_anim_end_plain "testhudanim JH_PreviewHit_Stop"',
           'alias jh_m_anim_go_menu "testhudanim JH_PreviewHit_Start; toggle sv_cheats; testhudanim JH_PreviewHit_Start; toggle sv_cheats"',
           'alias jh_m_anim_end_menu "testhudanim JH_PreviewHit_Stop; toggle sv_cheats; testhudanim JH_PreviewHit_Stop; toggle sv_cheats"',
           'alias jh_m_anim_go "jh_m_anim_go_plain"', 'alias jh_m_anim_end "jh_m_anim_end_plain"'])
-preview_lines += ["", "// Showing a pick without a reload (menu_anims.py). Opening the menu runs jh_m_probe (resource/gamemenu.res): if",
-                  "// testhudanim works (sv_cheats 1), jh_m_refresh does nothing but leave a reload for when the menu closes",
-                  "// (jh_m_late), so the HUD gets the settings. If not, every pick reloads. jh_m_repaint is for popovers, which change",
-                  "// nothing in the HUD. jh_m_psel_show moves a colour picker's picked tile, when it opens.",
+preview_lines += ["", "// Showing a pick without a reload (menu_anims.py). Opening the menu runs jh_m_probe (resource/gamemenu.res): if testhudanim",
+                  "// works (sv_cheats 1), jh_m_refresh only leaves a reload for when the menu closes (jh_m_late). If not, every pick reloads.",
+                  "// jh_m_repaint is for popovers, which change nothing in the HUD. jh_m_psel_show moves a colour picker's picked tile.",
                   'alias jh_m_probe "alias jh_m_refresh jh_m_refresh_reload; alias jh_m_repaint jh_m_refresh_reload; testhudanim JH_M_Probe"',
                   'alias jh_m_probed "alias jh_m_refresh jh_m_refresh_later; alias jh_m_repaint"',
                   f'alias jh_m_refresh_reload "{RELOAD}; jh_m_tint_none; jh_m_anim"',
@@ -1590,19 +1535,18 @@ SHOWCASE = {"Coolvetica Italic": "Coolvetica_Italic", "Coolvetica Regular Bold":
 
 def write_fonts():
     show = (HUD / "tools/font_list_fonts.res").read_text(encoding="utf-8")
-    out = ["        // HUD Settings menu fonts (made by tools/build_settings_menu.py): the font list shows each font in",
-           "        // itself, at the list's size (10, so tall 13), from tools/font_list_fonts.res."]
+    out = ["        // The HUD Settings menu's font list, from tools/font_list_fonts.res (made by tools/build_settings_menu.py)"]
     out += ['        "Menu_Tab_Bold"\t// the current page tab (13)',
             "        {", '            "1"', "            {",
             '                "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]',
             '                "name"              "IBM Plex Sans Condensed" [$LINUX]',
-            '                "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight',
+            '                "weight"            "700" [$LINUX]',
             '                "tall"          "17"', '                "weight"        "700"', '                "antialias"     "1"',
             "            }", "        }"]
     for font, key_ in SHOWCASE.items():
         m = re.search(r'"Showcase_%s"\s*\{(.*?)\n        \}' % key_, show, re.S)
         assert m, key_
-        block = re.sub(r'("tall"\s+)"\d+"', r'\1"13"', m.group(1), flags=re.I)
+        block = re.sub(r'("tall"\s+)"\d+"', r'\1"13"', re.sub(r"[ \t]*//[^\r\n]*", "", m.group(1)), flags=re.I)
         out += [f'        "{font_scheme_name(font)}"' + f"\t// {font}","        {" + block.rstrip(), "        }"]
     # laid out like the rest of the file (its formatter): keys at 16, values at 36
     out = [re.sub(r'^\s*("[^"]+")\s+(".*)$', lambda m: " " * 16 + f"{m.group(1):<20}{m.group(2)}", line)
@@ -1634,7 +1578,7 @@ def write_step_slider():
         else:
             rows.append((255, 255, 255, 8 if u < 4 + 1 / 2.25 else 0))
     texture("step_track", 4, th, [[r] * 4 for r in rows],
-            "HUD Settings menu: a stepped slider's track (made by tools/build_settings_menu.py). In a 5-unit panel, scaled.")
+            MADE)
     w_u, h_u, pad, px_u = 13, 21, 2.5, 1 / 2.25   # the 8 x 16 thumb at (2.5, 1), and room for its shadow (0 1.5 2 black 50%)
     w, h, n = 64, 64, 4
     face0, face1, edge = (243, 242, 230), (185, 184, 166), menu_kit.EDGE_RGB
@@ -1660,13 +1604,11 @@ def write_step_slider():
             a = sum(g[1] for g in got) / len(got)
             row.append(tuple(round(sum(g[0][k] * g[1] for g in got) / (a * len(got))) if a else 0 for k in range(3)) + (round(255 * a),))
         rows.append(row)
-    texture("step_thumb", w, h, rows, "HUD Settings menu: a stepped slider's thumb and its shadow (made by "
-            "tools/build_settings_menu.py). In a 13 x 21 panel, 2.5 left of and 1 above the thumb.")
+    texture("step_thumb", w, h, rows, MADE)
 
 
 def write_textures():
-    # a tab's hover: the header's gradient lit green towards the bottom, and a dim lamp (themes.css .menu-tab:hover),
-    # opaque since TF2 blends in linear light; drawn on the tab's 1080p pixel grid
+    # a tab's hover, drawn on the tab's 1080p pixel grid. Opaque, since TF2 blends in linear light
     hp = hp_tab = int(HEADER * 2.25)
     top, bottom = (56, 58, 48, 255), (43, 44, 37, 255)   # the header's gradient
     green = (143, 195, 31)
@@ -1682,14 +1624,13 @@ def write_textures():
             rows.append(tuple(round(b * (1 - a) + g * a) for b, g in zip(base[:3], green)) + (255,))
     th = 128
     texture("tab_hover", 4, th, [[rows[int((y + 0.5) * hp / th)]] * 4 for y in range(th)],
-            "HUD Settings menu: a hovered page tab (made by tools/build_settings_menu.py).")
-    # The current tab: darker at the top, lit green at the bottom, and its lamp in the same rows as the hover's. Both
-    # images stretch over the same tab, so the lamps line up at any resolution; a whole-unit lamp panel didn't (at
-    # 1440p it was 9 px against the hover image's 8)
+            MADE)
+    # The current tab, with its lamp in the same rows as the hover's. Both images stretch over the same tab, so the lamps line
+    # up at any resolution
     rows = [(*menu_kit.LAMP_ON_RGB[:3], 255) if py >= hp_tab - 2 - lamp else lerp((0, 0, 0, 64), (*green, 51), py / (hp_tab - 1))
             for py in range(hp_tab)]
     texture("tab_on", 4, th, [[rows[int((y + 0.5) * hp_tab / th)]] * 4 for y in range(th)],
-            "HUD Settings menu: the current tab's glow and lamp (made by tools/build_settings_menu.py).")
+            MADE)
     write_step_slider()
     # Apply Changes while lit and hovered: the brighter lit gradient, a 1 px highlight, a 1 px shadow line
     ap = 36 * 2.25
@@ -1704,16 +1645,15 @@ def write_textures():
             c = lerp((178, 216, 95, 255), (141, 184, 58, 255), py / hp)
         rows.append(c)
     texture("lit_hover", 4, th, [[rows[int((y + 0.5) * hp / th)]] * 4 for y in range(th)],
-            "HUD Settings menu: Apply Changes while lit and hovered (made by tools/build_settings_menu.py).")
+            MADE)
 
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Write
 # ---------------------------------------------------------------------------------------------------------------------
 # ---------------------------------------------------------------------------------------------------------------------
-# Split files: a reload reads the whole menu, so each open section's list is in its own file in resource/ui/hudsettings/,
-# with its popovers (so they can open with an animation), and the view file #bases only the one that shows. The main file
-# keeps the frame, the header, the preview column, the closed lists, and a hidden stub for each split list.
+# Split files: a reload reads the whole menu, so each open section's list and its popovers are in their own file in
+# resource/ui/hudsettings/, and the view file #bases only the one that shows. The main file keeps a hidden stub for each.
 # ---------------------------------------------------------------------------------------------------------------------
 SPLIT_DIR = HUD / "resource/ui/hudsettings"
 splits = []
@@ -1756,13 +1696,13 @@ SPLIT_DIR.mkdir(exist_ok=True)
 for old in SPLIT_DIR.glob("*.res"):
     old.unlink()
 for panel, path in splits:
-    write_split(panel, path, [f"HUD SETTINGS MENU: {panel.name}, from mainmenu_settings.res, made by",
-                              "tools/build_settings_menu.py. #base'd by a logged file (jh_m_view) while it shows."])
+    write_split(panel, path, [f"HUD SETTINGS MENU: {panel.name}, from mainmenu_settings.res, made by tools/build_settings_menu.py.",
+                              "#base'd by a logged file (jh_m_view) while it shows."])
 # jh_m_pop and jh_m_view last: jh_m_view #bases the split files, whose keys would otherwise outrank the settings' own logged
 # files (the first value found wins). jh_m_pop before jh_m_view, so an open popover outranks its hidden default in the list's file.
 write_state(HUD / "resource/ui/mainmenu_settings_state.res",
             [log for log in LogFile.all if log not in (popup, view)] + [popup, view], "../../../../cfg/jumphud/")
-# two files: TF2 won't exec one over 1 MB ("file size larger than 1 MB!"), and then none of its aliases exist
+# two files: TF2 won't exec one over 1 MB
 CFG_MAX = 1024 * 1024
 menu_header = [
     "=" * 100,
@@ -1772,7 +1712,7 @@ menu_header = [
 ]
 menu_cfgs = {
     "settings_menu.cfg":
-        ["// Aliases the menu adds: GAP ones over the HUD's own, NEW ones log files nothing reads yet (the feature isn't built)"]
+        ["// Aliases the menu adds (GAP and NEW in tools/settings_aliases.py)"]
         + new_lines + file_lines + ["", "// Colour pickers (shared_color)"] + color_lines
         + preview_lines
         + ["", "// Reset All and the sections' Resets"] + reset_lines

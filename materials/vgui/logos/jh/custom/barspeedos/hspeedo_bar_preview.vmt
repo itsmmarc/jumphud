@@ -31,7 +31,7 @@
     "$speed"                "0"
     "$speedScaled"          "0"
     "$speedMax"             "-1"
-    "$speedScale"           "-0.000285714285714"	// the real bar's scale (hspeedo_bar_math): the panel is 180 long, so 1750 reaches 90, the bar's right cap
+    "$speedScale"           "-0.000285714285714"	// the real bar's scale (hspeedo_bar_math)
     "$center"               "[0.5 0.5]"
     "$scale"                "[1 1]"
     "$rotate"               "0"
@@ -201,8 +201,7 @@
             "resultVar"         "$speed"
         }
                 // ==============================================================
-                // Same color on every speedo: Sine reads only game time, so each material
-                // computes the same value each frame (a per-material random walk drifts apart).
+                // Sine reads only game time, so every speedo has the same color
                 // RED: sum of three sines on game time, clamped to 0-1
                 "Sine"
                 {

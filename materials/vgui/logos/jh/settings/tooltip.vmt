@@ -1,4 +1,4 @@
-// The pause menu's tooltip (border Menu_Tooltip): its box, edge, highlight and shadow. A 9-slice: 36 x 48 px corners drawn 12 x 16 units.
+// made by tools/make_menu_textures.py
 "UnlitGeneric"
 {
 	"$basetexture" "vgui/logos/jh/settings/tooltip"

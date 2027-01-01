@@ -1,4 +1,4 @@
-// HUD Settings menu: a raised button's shadow (0 1 1.5 black). 32 px corners drawn 3 units: the box is 2 in.
+// made by tools/make_menu_textures.py
 "UnlitGeneric"
 {
 	"$basetexture" "vgui/logos/jh/settings/shadow_key"

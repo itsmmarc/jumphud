@@ -1,7 +1,6 @@
 /////////////////////////////////////////////////////////////////////////////////////
 // TEMPUS WEAPON SPRAY 2 (secondary): the Tempus spray plugin's decal for /spray with the secondary weapon.
-// A patch material: jh_tspray2.txt (HUD Settings > Sprays) logs the "include" of the picked spray,
-// so the spray's own shader is used (LightmappedGeneric, or UnlitGeneric for the FB ones).
+// A patch material: jh_tspray2.txt (HUD Settings > Sprays) logs the "include" of the picked spray.
 // Empty means toolshint_default.vmt, the game's original material.
 /////////////////////////////////////////////////////////////////////////////////////
 #base ../../../../cfg/jumphud/jh_tspray2.txt

@@ -1,4 +1,4 @@
-// The in-game chat history's border at 1440p, sunk in like the console's text area: 12 px corners drawn 4 units. (made by tools/make_chat_frame.py)
+// made by tools/make_chat_frame.py
 "UnlitGeneric"
 {
 	"$basetexture" "vgui/logos/jh/chat/sunk_1440"

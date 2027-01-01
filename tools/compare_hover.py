@@ -10,7 +10,8 @@
 #   python tools/compare_hover.py --state rest          # both sections, not hovered
 #   python tools/compare_hover.py --section pickers --zoom 0 60 280 100 --zoom-scale 4
 #   python tools/compare_hover.py --no-tf2              # reuse the last TF2 captures, recapture the mockup
-#   python tools/compare_hover.py --section pickers --tag color --tf2-run jh_settest_open_color #       --mockup-click '[aria-label^=": Color,"]'        # with a popover open
+#   python tools/compare_hover.py --section pickers --tag color --tf2-run jh_settest_open_color \
+#       --mockup-click '[aria-label^=": Color,"]'        # with a popover open
 # Needs: pip install playwright pillow; python -m playwright install chromium. Starts the mockup's dev server itself.
 # Output: <out>/<section>_<state>.png (TF2 | mockup | difference), and the single captures next to it.
 import argparse, os, re, subprocess, sys, time, urllib.request
@@ -24,8 +25,7 @@ PORT = 5199
 W, H, PX = 584, 432, 2  # the test bed's frame in units, and the pixels per unit both captures are brought to
 SIZE = (W * PX, H * PX)
 
-# Makes every :hover rule match every element, keeping its specificity (an attribute selector counts the same as a
-# pseudo-class). Rewritten through the CSSOM, so linked sheets and rule order are kept; media queries aren't selectors.
+# Makes every :hover rule match every element, keeping its specificity (an attribute selector counts the same as a pseudo-class)
 FORCE_HOVER_JS = r"""() => {
     for (const el of document.querySelectorAll("*")) el.setAttribute("data-fh", "");
     let changed = 0, blocked = 0;
@@ -50,8 +50,8 @@ CVARS = {"tf_scoreboard_ping_as_text": "0", "viewmodel_fov": "54"}
 
 
 def preview(*args, capture=False, full=False):
-    # full: a full reload first (hud_reloadscheme; toggle mat_aaquality), which recreates the menu's panels. Needed when a
-    # plain CExButton's border_default changes (the forced hover's outlines): hud_reloadscheme doesn't reapply it.
+    # full: a full reload first, which recreates the menu's panels. Needed when a plain CExButton's border_default changes, as
+    # hud_reloadscheme doesn't reapply it.
     cmd = [sys.executable, str(PREVIEW), "--full-reload" if full else "--no-reload", *args] + (
         [] if capture else ["--no-capture"])
     r = subprocess.run(cmd, capture_output=True, text=True)

@@ -1,6 +1,5 @@
-// COMPACT: the vertical bar on its side, 2 units above the horizontal one, both 90 long (SpeedoBars.svelte in the
-// mockup). Each bar draws its own caps and outline, as when the other one is off. vspeedo_bar_h and the v_h markers
-// use a 1 / 4400 scale, so 1100 sits in the middle and 2200 at the right cap.
+// COMPACT: the vertical bar on its side, 2 units above the horizontal one, both 90 long.
+// vspeedo_bar_h and the v_h markers use a 1 / 4400 scale, so 1100 sits in the middle and 2200 at the right cap.
 // #based after the visibility files: speedo_bars_h_off.res moves the bar down to the bottom row and wins.
 "speedo_bars_compact.res"{
     "barspeedos"

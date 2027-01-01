@@ -1,7 +1,6 @@
 /////////////////////////////////////////////////////////////////////////////////////
 // TEMPUS WEAPON SPRAY 3 (melee): the Tempus spray plugin's decal for /spray with the melee weapon.
-// A patch material: jh_tspray3.txt (HUD Settings > Sprays) logs the "include" of the picked spray,
-// so the spray's own shader is used (LightmappedGeneric, or UnlitGeneric for the FB ones).
+// A patch material: jh_tspray3.txt (HUD Settings > Sprays) logs the "include" of the picked spray.
 // Empty means tf_soldier_crouch_rocket_jump_default.vmt, the game's original material.
 /////////////////////////////////////////////////////////////////////////////////////
 #base ../../../../../cfg/jumphud/jh_tspray3.txt

@@ -1,18 +1,11 @@
-# Builds resource/ui/explanationpopup.res: the controls of every CExplanationPopup with "res_file_controls" "1"
-# (globalexplanations.res): the first-run tips and TF2's casual/competitive ones. Styled like the pause menu window and
-# the Advanced Options dialog (tools/build_advanced_options.py), from the same menu_kit parts: an Inset Well (the popup
-# paints the rim, BGcolor_Override Button_Panel_Rim in globalexplanations.res), a title bar plate with the dialogs'
-# Close key, and Back/Next keys in the well. The tail is materials/vgui/callout_tail.vmt, in the rim colour.
+# Builds resource/ui/explanationpopup.res: the first-run tips and TF2's casual/competitive ones (globalexplanations.res).
+# Run from anywhere: python tools/build_explanation_popup.py. Restart TF2 if hover textures changed.
+# The tail is materials/vgui/callout_tail.vmt.
 #
 # How TF2 lays it out (econ_controls.cpp, CExplanationPopup):
-# - The popup grows from the callout point and sets its own height: the body's height + its YPos + 30 (Popup), so the
-#   bottom 30 units hold the position and the keys. Everything else is placed against the popup's edges (f, rs).
-# - OnSizeChanged moves four controls by name on every resize, whatever their XPos and YPos: PrevButton to the bottom
-#   left corner, NextButton to the bottom right, PositionLabel to the bottom middle and CloseButton to the top right.
-#   So each is a see-through box as big as its key plus the margin and the key's shadow, and the key's click sends its
-#   command to the popup (ActionSignalLevel counted up to it). SetControlVisible shows and hides the whole box.
-#
-# Run from anywhere: python tools/build_explanation_popup.py. Restart TF2 if hover textures changed.
+# - The popup's height is the body's height + its YPos + 30, so the bottom 30 units hold the position and the keys.
+# - It moves PrevButton, NextButton, PositionLabel and CloseButton to its corners by name, whatever their XPos and YPos. So
+#   each is a see-through box with a margin, and the key inside sends its command to the popup (ActionSignalLevel).
 import sys
 from pathlib import Path
 
@@ -34,11 +27,8 @@ SHADOW_L, SHADOW_T, SHADOW_B = 2, 1, 3      # how far key_shadow reaches past a 
 
 root = Panel("ExplanationPopup", None)      # the popup: its children are the file's top-level blocks
 
-# The frame is sized against the popup's edges, but those values are worked out once, when the controls load: at the
-# popup's Tall in globalexplanations.res the first time, at its last size after that. The popup then animates to its
-# own height, so the rim's bottom was cut off on a tip's first showing (user-tested). AutoResize keeps each one's
-# distance from the popup's right and bottom edges as it resizes (Panel::ApplyAutoResizeSettings): 3 down and right,
-# 1 right only (PinCorner 0, the top left, by default).
+# The popup animates to its own height after the controls load, so AutoResize keeps the frame's distance from its right and
+# bottom edges: 3 down and right, 1 right only.
 DOWN_RIGHT, RIGHT = 3, 1
 root.add(image("Shade", 0, 0, "f0", "f0", 0, "logos/jh/hotbar/panel_shade", AutoResize=DOWN_RIGHT),   # darker toward the bottom
          bordered("Rim", 0, 0, "f0", "f0", 1, "Button_Panel_Rim_Frame", AutoResize=DOWN_RIGHT),
@@ -84,7 +74,7 @@ for k, command in ((child(close, "Key"), "close"), (child(prev, "Key"), "prevexp
     child(k, "Click").keys["Command"] = command
 
 lines = ["// FIRST-RUN TIPS (CExplanationPopup controls) in the menu window's style, built by tools/build_explanation_popup.py.",
-         "// Tune values there, or note hand edits before regenerating. See the script for how TF2 lays these out.",
+         "// Tune values there, or note hand edits before regenerating.",
          '"Resource/UI/ExplanationPopup.res"', "{"]
 for c in root.children:
     _write_panel(c, 1, lines)

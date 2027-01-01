@@ -1,4 +1,4 @@
-// Main menu hotbar: the panel's darker bottom, like the mockups' Dev Keys frame
+// The hotbar panel's darker bottom
 "UnlitGeneric"
 {
 	"$basetexture" "vgui/logos/jh/hotbar/panel_shade"

@@ -1,4 +1,4 @@
-// The HUD page's still preview: a fixed speed ($debugSpeed, the 4th sample) (made by tools/build_preview.py)
+// made by tools/build_preview.py
 "#base"                 "main.vmt"
 
 "UnlitGeneric"

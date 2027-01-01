@@ -5,31 +5,31 @@
         // =========================================================================================================================
         // SOURCE SCHEME COLOR CUSTOMIZATION
         // =========================================================================================================================
-        "SS_Frame_Active"                       "36 37 33 255"	// main window background: Button_Panel_Background, shows 31 32 27
+        "SS_Frame_Active"                       "36 37 33 255"	// main window background: Button_Panel_Background
         "SS_Frame_Inactive"                     "36 37 33 255"
-        "SS_Title"                              "229 228 214 255"	// Button_Icon, shows 230 229 215
-        "SS_Title_Disabled"                     "139 142 124 255"	// Menu_Control, shows 140 143 125
-        "SS_ListBG"                             "24 25 22 150"	// Toggle_Button_Edge, shows 17 18 14
+        "SS_Title"                              "229 228 214 255"	// Button_Icon
+        "SS_Title_Disabled"                     "139 142 124 255"	// Menu_Control
+        "SS_ListBG"                             "24 25 22 150"	// Toggle_Button_Edge
         "SS_List_Text"                          "229 228 214 255"
-        "SS_List_Text_Armed"                    "29 32 21 255"	// Menu_Lit_Text, shows 23 26 13
-        "SS_List_Button"                        "44 45 39 240"	// server list & options menu background: Menu_Section_Background, shows 40 41 34
-        "SS_List_Button_Armed"                  "142 194 36 255"	// Toggle_Button_Lamp_On, shows 143 195 31
+        "SS_List_Text_Armed"                    "29 32 21 255"	// Menu_Lit_Text
+        "SS_List_Button"                        "44 45 39 240"	// server list & options menu background: Menu_Section_Background
+        "SS_List_Button_Armed"                  "142 194 36 255"	// Toggle_Button_Lamp_On
         "SS_Button_Text"                        "229 228 214 255"
         "SS_Button_Text_Armed"                  "29 32 21 255"
-        "SS_Button_BG"                          "59 61 51 255"	// button backgrounds: Toggle_Button_Off, shows 56 58 48
+        "SS_Button_BG"                          "59 61 51 255"	// button backgrounds: Toggle_Button_Off
         "SS_Button_BG_Armed"                    "142 194 36 255"
-        "SS_Sheet_Text"                         "180 182 164 255"	// tabs: Button_Panel_Heading, shows 181 183 165
-        "SS_Sheet_Text_Selected"                "178 216 95 255"	// Toggle_Button_Icon_On, shows 179 217 95
+        "SS_Sheet_Text"                         "180 182 164 255"	// tabs: Button_Panel_Heading
+        "SS_Sheet_Text_Selected"                "178 216 95 255"	// Toggle_Button_Icon_On
         "SS_CloseButton"                        "229 228 214 255"
         // right click menu also does dropdown lists
         "SS_RightClick_Menu_Text"               "229 228 214 255"
         "SS_RightClick_Menu_Text_Armed"         "29 32 21 255"
-        "SS_RightClick_Menu_BG"                 "46 47 41 255"	// Button_Popover_Background, shows 42 43 36
+        "SS_RightClick_Menu_BG"                 "46 47 41 255"	// Button_Popover_Background
         "SS_RightClick_Menu_BG_Armed"           "142 194 36 255"
-        "SS_RightClick_Menu_Divider"            "71 73 62 255"	// Button_Panel_Divider, shows 69 71 60
+        "SS_RightClick_Menu_Divider"            "71 73 62 255"	// Button_Panel_Divider
         "SS_CheckButton_Text"                   "229 228 214 255"
         "SS_CheckButton_Text_Armed"             "178 216 95 255"
-        "SS_CheckButton_BG"                     "28 29 25 255"	// Menu_Check_Off, shows 22 23 18
+        "SS_CheckButton_BG"                     "28 29 25 255"	// Menu_Check_Off
         "SS_CheckButton_Armed"                  "142 194 36 255"	// checkbox tick
         "SS_Combobox_BG"                        "0 0 0 0"
         "SS_Combobox_Arrow"                     "180 182 164 255"
@@ -53,18 +53,18 @@
         "SS_Divider"                            "71 73 62 255"	// Button_Panel_Divider
         "SS_CheckButton_Border"                 "139 142 124 255"	// checkbox outline: Menu_Control
         // border lines (the HUD Settings menu's keys, borders_scheme.res Menu_Button)
-        "SS_Edge"                               "24 25 22 255"	// outline: Toggle_Button_Edge, shows 17 18 14
-        "SS_Grid_Dark"                          "29 30 26 255"	// a window's edge: the menu's tile gap, dark (Menu_Grid_Frame_Dark, shows 23 24 19)
-        "SS_Grid_Light"                         "46 47 42 255"	// then light, inside it on the top and left (Menu_Grid_Frame_Light, shows 42 43 38)
+        "SS_Edge"                               "24 25 22 255"	// outline: Toggle_Button_Edge
+        "SS_Grid_Dark"                          "29 30 26 255"	// a window's edge: the menu's tile gap, dark (Menu_Grid_Frame_Dark)
+        "SS_Grid_Light"                         "46 47 42 255"	// then light, inside it on the top and left (Menu_Grid_Frame_Light)
         "SS_Bevel"                              "102 104 94 255"	// a key's top highlight: Toggle_Button_Bevel
-        "SS_Key_Dark"                           "43 45 39 255"	// a key's bottom shadow line: Menu_Key_Dark, shows 39 41 34
-        // a window's rim (FrameBorder): the hotbar's Inset Well colours (tools/make_frame_border.py), as they show
-        "SS_Rim"                                "46 47 41 255"	// Button_Panel_Rim, shows 42 43 36
-        "SS_Rim_Top"                            "70 71 65 255"	// white 12% over the rim, shows about 67 68 62
+        "SS_Key_Dark"                           "43 45 39 255"	// a key's bottom shadow line: Menu_Key_Dark
+        // a window's rim (FrameBorder): the hotbar's colours (tools/make_frame_border.py)
+        "SS_Rim"                                "46 47 41 255"	// Button_Panel_Rim
+        "SS_Rim_Top"                            "70 71 65 255"	// white 12% over the rim
         "SS_Rim_Top_Dim"                        "70 71 65 150"
-        "SS_Rim_Bottom"                         "28 29 25 255"	// black 30% over the rim's darkened bottom, shows 22 23 18
-        "SS_Well_Shadow"                        "26 26 24 255"	// the rim's shadow on the well, shows about 20 20 17
-        "SS_Well_Bottom"                        "46 47 42 255"	// white 5% over the well, shows 42 43 38
+        "SS_Rim_Bottom"                         "28 29 25 255"	// black 30% over the rim's darkened bottom
+        "SS_Well_Shadow"                        "26 26 24 255"	// the rim's shadow on the well
+        "SS_Well_Bottom"                        "46 47 42 255"	// white 5% over the well
         "SS_Sunk1"                              "0 0 0 120"	// inner shadow of a pressed key or a text box, line 1 to 3
         "SS_Sunk2"                              "0 0 0 60"
         "SS_Sunk3"                              "0 0 0 30"
@@ -823,8 +823,7 @@
     }
     "Borders"
     {
-        // Lines match the HUD Settings menu's keys (borders_scheme.res). A line is 2 px at 1080p and each one overlaps the last by 1 px.
-        // Buttons, the tabs and the dialogs are keys; text boxes, dropdowns and lists are sunk in like a pressed key; menus and tooltips are outlined.
+        // Lines match the HUD Settings menu's keys (borders_scheme.res). Each one overlaps the last by 1 px.
         "ButtonBorder"                // a button: edge, highlight and shadow line (Menu_Button)
         {
             "inset"     "0 0 1 1"
@@ -913,15 +912,9 @@
             "Top"       { "1" { "color" "SS_Edge" "offset" "0 0" } "2" { "color" "SS_Sunk1" "offset" "0 0" } "3" { "color" "SS_Sunk2" "offset" "0 0" } }
             "Bottom"    { "1" { "color" "Blank" "offset" "0 0" } }
         }
-        "FrameBorder"           // every window: an Inset Well panel like the hotbar and the pause menu window. Line borders are 1 px a line in
-        {                       // sourcescheme windows, which are laid out in pixels (x1.33 at 1440p), so this holds at any resolution; the old 9-slice
-                                // scaled with the screen while the title didn't. Lines paint over the title, so the title bar is the caption fill
-                                // (FrameTitleBar.BgColor, painted under the title: 5 to 27 px down and 7 px in at 1080p and below, 6 to 36 at 1440p),
-                                // and the lines draw only what the title never reaches: the edge, the top highlight and 4 px of rim above the fill,
-                                // 7 px of rim down the sides (meeting the fill), and the rim's dark line and the well's light one at the bottom.
-                                // Lines paint left, top, right, bottom, each over the last, so the offsets keep the edge and the highlight. The window
-                                // background is the well (Frame.BGColor). FrameBorder_Image below is the old 9-slice.
-            "backgroundtype"    "0"     // square: a panel takes its border's background type, and windows' is 2 (rounded)
+        "FrameBorder"           // every window: an Inset Well panel, like the hotbar and the pause menu window. Lines paint over the title, so these
+        {                       // only draw what it never reaches, and the title bar is the caption fill (FrameTitleBar.BgColor)
+            "backgroundtype"    "0"     // square: windows' own background type is 2 (rounded)
             "Left"      { "1" { "color" "SS_Edge" "offset" "0 0" } "2" { "color" "SS_Rim" "offset" "1 1" } "3" { "color" "SS_Rim" "offset" "1 1" } "4" { "color" "SS_Rim" "offset" "1 1" } "5" { "color" "SS_Rim" "offset" "1 1" } "6" { "color" "SS_Rim" "offset" "1 1" } "7" { "color" "SS_Rim" "offset" "1 1" } }
             "Top"       { 
                 "1" { "color" "SS_Edge" "offset" "0 0" } 
@@ -930,8 +923,7 @@
                 "4" { "color" "SS_Rim" "offset" "1 1" } 
                 "5" { "color" "SS_Rim" "offset" "1 1" } 
                 "6" { "color" "SS_Rim" "offset" "1 1" } 
-                // the plain top, under the caption fill: what an empty cfg/jumphud/jh_frameborder.txt means, so a first launch
-                // looks right before the restart. HUD Settings > General > Display > Resolution picks a header for the screen height
+                // the plain top, for an empty cfg/jumphud/jh_frameborder.txt. The Resolution setting picks a header for the screen height
                 // (resource/ui/custom/frameborder/, tools/make_frame_borders.py)
             }
             "Right" { 
@@ -954,21 +946,20 @@
                 "8" { "color" "SS_Rim_Top_Dim" "offset" "7 7" }
             }
         }
-        "FrameBorder_Image"     // OPTION: the 9-slice (tools/make_frame_border.py), 1 px lines at 1440p. Its rim scales with the screen while the title
-                                // doesn't, so it only fits at 1440p. To use it, name it FrameBorder and set Frame.BGColor and Frame.OutOfFocusBGColor to Blank.
+        "FrameBorder_Image"     // OPTION: a 9-slice (tools/make_frame_border.py), which only fits at 1440p. To use it, name it FrameBorder
+                                // and set Frame.BGColor and Frame.OutOfFocusBGColor to Blank.
         {
             "bordertype"            "scalable_image"
-            "backgroundtype"        "0"     // square: a panel takes its border's background type, and windows' is 2 (rounded)
+            "backgroundtype"        "0"
             "image"                 "logos/jh/settings/frame_border"
             "src_corner_width"      "15"    // at 3 px a unit: the 3-unit rim and the well's corner
-            "src_corner_height"     "48"    // the 15-unit top rim (centred on the title and the close button) and the well's 1-unit top shadow
+            "src_corner_height"     "48"    // the 15-unit top rim and the well's 1-unit top shadow
             "draw_corner_width"     "5"
             "draw_corner_height"    "16"
         }
-        "FrameBorder_Lines"     // OPTION: a HUD Settings menu tile's edge as plain 1 px lines (thinner than the menu's at 1080p and up).
-                                // To use it, name it FrameBorder (and the current one something else).
-        {                       // Dark then light on the top and left, the next tile's dark line on the right and bottom
-            "backgroundtype"    "0"     // square: a panel takes its border's background type, and windows' is 2 (rounded)
+        "FrameBorder_Lines"     // OPTION: plain 1 px lines. To use it, name it FrameBorder (and the current one something else).
+        {
+            "backgroundtype"    "0"
             "Left"      { "1" { "color" "SS_Grid_Dark" "offset" "0 0" } "2" { "color" "SS_Grid_Light" "offset" "0 0" } }
             "Top"       { "1" { "color" "SS_Grid_Dark" "offset" "0 0" } "2" { "color" "SS_Grid_Light" "offset" "0 0" } }
             "Right"     { "1" { "color" "SS_Grid_Dark" "offset" "0 0" } }

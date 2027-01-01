@@ -1,10 +1,8 @@
 """Rewrite the HUD Settings menu's logged picks (tf/cfg/jumphud/jh_m_*.txt) with the current aliases.
 
-A rebuild that renames or moves preview panels, or moves a setting to another section, leaves old picks pointing at panels that no longer exist, so the preview
-shows defaults until each setting is picked again. This finds, for every jh_m_<setting>.txt, the pick alias in
-cfg/jh/menu/settings_menu*.cfg whose output has the same control state (the part before the preview's keys), and writes what
-that alias writes now. The game isn't needed (RCON can't log anyway: echo output goes to the RCON client); run
-hud_reloadscheme afterwards. Only the menu's own jh_m_ files are written, never the HUD's settings.
+A rebuild that renames or moves preview panels leaves old picks pointing at panels that no longer exist. This finds, for every
+jh_m_<setting>.txt, the pick alias in cfg/jh/menu/settings_menu*.cfg with the same control state, and writes what that alias
+writes now. The game isn't needed; run hud_reloadscheme afterwards. Only the menu's own jh_m_ files are written.
 
     python tools/refresh_menu_logs.py          (from the HUD folder; -n lists what would change without writing)
 """
@@ -51,9 +49,8 @@ def simulate(alias):
 
 
 def control_part(text):
-    """The selection state: everything before the preview's keys, without whitespace or the closing braces (a pick
-    logged before the preview existed ends right after it). Which list and section the row is in is left out, so a pick
-    still matches after its setting moves to another section."""
+    """The selection state: everything before the preview's keys, without whitespace or the closing braces. Which list and section
+    the row is in is left out, so a pick still matches after its setting moves to another section."""
     state = re.sub(r"\s+", "", text.split("PreviewColumn")[0]).rstrip("}")
     return re.sub(r"\b(List|Sec)_\w+\{", r"\1{", state)
 

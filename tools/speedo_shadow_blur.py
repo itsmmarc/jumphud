@@ -1,24 +1,11 @@
 """Make the blurred speedo digit textures the Blur shadow style draws under the speedos.
 
-The digit textures (materials/vgui/logos/jh/s/fonts/<font>.vtf) come from the speedo digit generator, which has no blur.
-This reads each one and writes a copy to logos/jh/s/fonts_blur/<font>.vtf: the glyphs moved by the shadow's 1-unit offset,
-then their alpha blurred like a "blur" "2" font. It also writes materials/speedo/fonts_blur/<font>.vmt, which points at it
-(a copy of fonts/<font>.vmt).
+Reads each digit texture (materials/vgui/logos/jh/s/fonts/<font>.vtf) and writes a copy to logos/jh/s/fonts_blur/, moved by the
+shadow's 1-unit offset, then blurred like a "blur" "2" font. It also writes materials/speedo/fonts_blur/<font>.vmt. The copies
+keep the originals' layout, so the digit maths works on them unchanged.
 
-The copies keep the originals' layout (256 x 64, 111 frames, DXT5, the same header and flags), so the digit maths
-($width, $translate, $frame) works on them unchanged.
-
-Why the offset is in the texture: each shadow panel is clipped to its slot (slot_N_container),
-which is exactly the size of the digit frame. Moved 1 unit like the offset shadow, the texture's own edge would cut the
-blur inside the slot. With the offset in the texture, the Blur style puts Shadows_Container at 0 0
-(resource/ui/custom/shadow/speedo_blur.res), so the texture's edges are the slot's and the blur is only cut where the slot
-cuts it. The offset is 1 unit at Medium size; it scales with Small and Large like the digits.
-
-How strong: the label shadows' fonts get "blur" "2" (resource/ui/custom/shadow/blur.res). TF2 scales a proportional
-font's blur with the screen like its tall, so that's 2 units, and the font blur (vgui_surfacelib, as reimplemented in
-FWGS mainui_cpp CBaseFont::ApplyBlur) is a Gaussian of sigma blur / 2 = 1 unit, sampled from -blur to just under +blur,
-with weights that add up to a little under 1. The digits draw 256 texels across 72 units, so in texels that's
-resolution-independent: sigma 3.56, cut off at 7.
+The offset is in the texture because each shadow panel is clipped to its slot: moved 1 unit, the texture's own edge would cut the
+blur. So the Blur style puts Shadows_Container at 0 0 (resource/ui/custom/shadow/speedo_blur.res).
 
 Run from anywhere after the digit generator replaces a font texture, or to retune:
     python tools/speedo_shadow_blur.py
@@ -45,8 +32,8 @@ RADIUS = round(BLUR_UNITS * TEXELS_PER_UNIT)  # 7 texels each side
 
 
 def font_blur_gain():
-    """How much of the light vgui's blur keeps per axis: its 1-D weights (sampled per pixel, from -blur to blur - 1, with its
-    2.7 and 3.14) don't add up to exactly 1. Worked out at 1440p, where blur 2 is 6 px."""
+    """How much of the light vgui's blur keeps per axis: its 1-D weights don't add up to exactly 1. Worked out at 1440p, where blur
+    2 is 6 px."""
     blur_px = BLUR_UNITS * 3
     sigma2 = (blur_px / 2) ** 2
     return sum((1 / (2 * 3.14 * sigma2) ** 0.5) * 2.7 ** (-(v * v) / (2 * sigma2)) for v in range(-blur_px, blur_px))

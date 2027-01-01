@@ -1,4 +1,4 @@
-// HUD Settings preview: a spraypaint stroke's round end (made by tools/build_preview.py).
+// made by tools/build_preview.py
 "UnlitGeneric"
 {
 	"$basetexture" "vgui/logos/jh/settings/preview/circle"

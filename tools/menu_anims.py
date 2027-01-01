@@ -1,14 +1,6 @@
 # HUD animation events that show a change in the HUD Settings menu without hud_reloadscheme. Used by
 # build_settings_menu.py, which writes them to scripts/animations/hudanimations_settings_menu.txt.
-#
-# They're made from the same changes as the logged files, so what a click shows is what the next reload shows. A file only
-# holds what differs from the default, so an option's event also puts back everything the setting's other options change.
-#
-# Animations find panels by name (the first match anywhere below the panel an event runs on, ignoring case), and names
-# like Fill and On repeat, so an event goes down with RunEventChild through names that are unique where it looks.
-#
-# An animation can only set what's in ANIMATED. For anything else (text, images, fonts, positions that are a fraction of
-# the parent) stack() makes a copy of the panel for each value, and the options change which copy shows.
+# Checked by tools/check_menu_anims.py. How it works: tools/settings_menu.md (Animations instead of reloads).
 from menu_kit import Panel
 
 ANIMATED = {"BGColor_Override": "BgColor", "FGColor": "FgColor", "XPos": "XPos", "YPos": "YPos", "Wide": "Wide", "Tall": "Tall"}

@@ -4,5 +4,5 @@
 "UnlitGeneric"
 {
         "$rotate"                               "-90"	// bar_v's bottom-to-top fill runs left to right; the speed still moves $translate[1]
-        "$speedScale"                           "0.000227272727273"	// 1 / 4400: the panel is 180 long, so 2200 reaches 90 (the horizontal bar's right end, overlay_h_minimal_right) and 1100 sits in the middle
+        "$speedScale"                           "0.000227272727273"	// 1 / 4400: 1100 sits in the middle and 2200 at the right end
 }

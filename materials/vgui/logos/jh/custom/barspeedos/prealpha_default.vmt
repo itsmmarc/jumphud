@@ -1,5 +1,5 @@
-// The bar previews' opacity when Transparent is off: #based after jh_barspeedo_transparency.txt ($prealpha 0.5), so the
-// logged value wins. A key in the preview material's own block would beat both (a file's own keys come first).
+// #based after jh_barspeedo_transparency.txt ($prealpha 0.5), so the logged value wins. A key in the preview
+// material's own block would beat both.
 "UnlitGeneric"
 {
     "$prealpha"             "1"

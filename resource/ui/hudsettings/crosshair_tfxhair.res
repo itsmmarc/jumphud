@@ -1,5 +1,5 @@
-// HUD SETTINGS MENU: List_crosshair_tfxhair, from mainmenu_settings.res, made by
-// tools/build_settings_menu.py. #base'd by a logged file (jh_m_view) while it shows.
+// HUD SETTINGS MENU: List_crosshair_tfxhair, from mainmenu_settings.res, made by tools/build_settings_menu.py.
+// #base'd by a logged file (jh_m_view) while it shows.
 "crosshair_tfxhair.res"
 {
 	"MainMenuOverride"
