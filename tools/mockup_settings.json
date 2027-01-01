@@ -163,7 +163,13 @@
                     "Stacked",
                     "Left to Right"
                   ],
-                  "default": "Stacked"
+                  "default": "Left to Right"
+                },
+                {
+                  "type": "toggle",
+                  "id": "scoreboardDetails",
+                  "label": "Detailed Player Stats",
+                  "default": true
                 },
                 {
                   "type": "toggle",
@@ -175,6 +181,18 @@
                   "type": "toggle",
                   "id": "scoreboardPing",
                   "label": "Show Ping As Text",
+                  "default": true
+                }
+              ]
+            },
+            {
+              "id": "classMenu",
+              "title": "Class Menu",
+              "settings": [
+                {
+                  "type": "toggle",
+                  "id": "classModels",
+                  "label": "Enable 3D models",
                   "default": true
                 }
               ]

@@ -643,7 +643,25 @@
                 "antialias"         "1"
             }
         }
+        "m0refont58_Shadow"
+        {
+            "1"
+            {
+                "name"              "Coolvetica Italic"
+                "tall"              "58"
+                "antialias"         "1"
+            }
+        }
         "m0refont60"
+        {
+            "1"
+            {
+                "name"              "Coolvetica Italic"
+                "tall"              "60"
+                "antialias"         "1"
+            }
+        }
+        "m0refont60_Shadow"
         {
             "1"
             {
@@ -901,7 +919,27 @@
                 "antialias"         "1"
             }
         }
+        "ClassSymbols28_Shadow"
+        {
+            "1"
+            {
+                "name"              "TF2 Class Icons V3"
+                "tall"              "28" [$WINDOWS]
+                "tall"              "23" [$LINUX]
+                "antialias"         "1"
+            }
+        }
         "ClassSymbols30"
+        {
+            "1"
+            {
+                "name"              "TF2 Class Icons V3"
+                "tall"              "30" [$WINDOWS]
+                "tall"              "24" [$LINUX]
+                "antialias"         "1"
+            }
+        }
+        "ClassSymbols30_Shadow"
         {
             "1"
             {
@@ -922,6 +960,16 @@
             }
         }
         "ClassSymbols80"
+        {
+            "1"
+            {
+                "name"              "TF2 Class Icons V3"
+                "tall"              "80" [$WINDOWS]
+                "tall"              "64" [$LINUX]
+                "antialias"         "1"
+            }
+        }
+        "ClassSymbols80_Shadow"
         {
             "1"
             {

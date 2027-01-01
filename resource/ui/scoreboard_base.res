@@ -1,6 +1,6 @@
 // The scoreboard in Jump Mode, and the base of the other modes' and layouts' (scoreboard.res).
 // TF2 keeps a key's old value when a file stops setting it. So whatever one layout sets, the others set too, and "if_mvm" sets
-// what any of them change, as MvM only has one layout.
+// what any of them change.
 // The shadows' TextInsetX leaves room for their blur, as a label cuts off what's outside it.
 // The lists' columns, their order and their text colors are set in TF2's code.
 "Resource/UI/Scoreboard_Base.res"
@@ -29,15 +29,15 @@
     }
 
     // PLAYER LISTS: a linespacing under 16 cuts off the avatars, an avatar_width under 28 squashes them, and
-    // a score_width of 0 still draws the scores. They start outside the screen, so the line under the headings reaches its edge
+    // a score_width of 0 still draws the scores.
     "BluePlayerList"
     {
         "ControlName"                       "SectionedListPanel"
         "FieldName"                         "BluePlayerList"
-        "XPos"                              "-4"
-        "YPos"                              "6"
+        "XPos"                              "c-224"
+        "YPos"                              "143"
         "ZPos"                              "20"
-        "Wide"                              "200"
+        "Wide"                              "220"
         "Tall"                              "225"
         "Visible"                           "1"
         "Enabled"                           "1"
@@ -55,10 +55,10 @@
     {
         "ControlName"                       "SectionedListPanel"
         "FieldName"                         "RedPlayerList"
-        "XPos"                              "-4"
-        "YPos"                              "234"
+        "XPos"                              "c4"
+        "YPos"                              "143"
         "ZPos"                              "20"
-        "Wide"                              "200"
+        "Wide"                              "220"
         "Tall"                              "225"
         "Visible"                           "1"
         "Enabled"                           "1"
@@ -68,7 +68,7 @@
     }
 
     // DARK FADES BEHIND THE TEXT (tools/make_scoreboard_textures.py)
-    "ListsFade"    // starts to fade at 70% of its width, the lists' right edge
+    "ListsFade"    // only for the Stacked layout. Starts to fade at 70% of its width, the lists' right edge
     {
         "ControlName"                       "ImagePanel"
         "FieldName"                         "ListsFade"
@@ -77,7 +77,7 @@
         "ZPos"                              "-5"
         "Wide"                              "280"
         "Tall"                              "480"
-        "Visible"                           "1"
+        "Visible"                           "0"
         "Enabled"                           "1"
         "image"                             "logos/jh/scoreboard/fade_left"
         "scaleImage"                        "1"
@@ -95,7 +95,7 @@
         "ZPos"                              "-5"
         "Wide"                              "400"
         "Tall"                              "230"
-        "Visible"                           "1"
+        "Visible"                           "0"
         "Enabled"                           "1"
         "image"                             "logos/jh/scoreboard/fade_corner_top"
         "scaleImage"                        "1"
@@ -113,33 +113,33 @@
         "ZPos"                              "-5"
         "Wide"                              "f0"
         "Tall"                              "480"
-        "Visible"                           "0"
+        "Visible"                           "1"
         "Enabled"                           "1"
         "PaintBackground"                   "1"
         "PaintBackgroundType"               "0"
         "BGColor_Override"                  "TransparentMediumBlack"
         "if_mvm"
         {
-            "Visible"                           "0"
+            "Visible"                           "1"
         }
     }
 
-    // MATCH, TOP RIGHT
+    // MATCH, ABOVE THE LISTS
     "ServerLabel"
     {
         "ControlName"                       "CExLabel"
         "FieldName"                         "ServerLabel"
-        "XPos"                              "r432"
-        "YPos"                              "8"
+        "XPos"                              "c-224"
+        "YPos"                              "91"
         "ZPos"                              "3"
-        "Wide"                              "420"
+        "Wide"                              "448"
         "Tall"                              "10"
         "Visible"                           "1"
         "Enabled"                           "1"
         "Font"                              "ScoreboardVerySmall"
         "FGColor"                           "Button_Panel_Heading"
         "LabelText"                         "%server%"
-        "TextAlignment"                     "east"
+        "TextAlignment"                     "west"
         "if_mvm"
         {
             "XPos"                              "r203"
@@ -152,17 +152,17 @@
     {
         "ControlName"                       "CExLabel"
         "FieldName"                         "ServerLabelShadow"
-        "XPos"                              "-1"
+        "XPos"                              "2"
         "YPos"                              "-1"
         "ZPos"                              "2"
-        "Wide"                              "423"
+        "Wide"                              "451"
         "Tall"                              "10"
         "Visible"                           "1"
         "Enabled"                           "1"
         "Font"                              "ScoreboardVerySmall_Shadow"
         "FGColor"                           "Main_Shadow"
         "LabelText"                         "%server%"
-        "TextAlignment"                     "east"
+        "TextAlignment"                     "west"
         "Pin_To_Sibling"                    "ServerLabel"
         "textinsetx"                        "3"
         "use_proportional_insets"           "1"
@@ -173,21 +173,21 @@
             "XPos"                              "-1"
         }
     }
-    "MapName" // hidden in MvM, but MapTimeLabel is pinned to it
+    "MapName" // 90 less than the lists' width, for the times. Hidden in MvM, but MapTimeLabel is pinned to it
     {
         "ControlName"                       "CExLabel"
         "FieldName"                         "MapName"
-        "XPos"                              "r432"
-        "YPos"                              "17"
+        "XPos"                              "c-224"
+        "YPos"                              "100"
         "ZPos"                              "3"
-        "Wide"                              "420"
+        "Wide"                              "358"
         "Tall"                              "40"
         "Visible"                           "1"
         "Enabled"                           "1"
         "Font"                              "m0refont40"
         "FGColor"                           "Button_Icon"
         "LabelText"                         "%mapname%"
-        "TextAlignment"                     "east"
+        "TextAlignment"                     "west"
         "if_mvm"
         {
             "Visible"                           "0"
@@ -201,17 +201,17 @@
     {
         "ControlName"                       "CExLabel"
         "FieldName"                         "MapNameShadow"
-        "XPos"                              "-1"
+        "XPos"                              "2"
         "YPos"                              "-1"
         "ZPos"                              "2"
-        "Wide"                              "423"
+        "Wide"                              "361"
         "Tall"                              "40"
         "Visible"                           "1"
         "Enabled"                           "1"
         "Font"                              "m0refont40_Shadow"
         "FGColor"                           "Main_Shadow"
         "LabelText"                         "%mapname%"
-        "TextAlignment"                     "east"
+        "TextAlignment"                     "west"
         "Pin_To_Sibling"                    "MapName"
         "textinsetx"                        "3"
         "use_proportional_insets"           "1"
@@ -224,8 +224,8 @@
     {
         "ControlName"                       "CExLabel"
         "FieldName"                         "MapTimeLabel"
-        "XPos"                              "-20"    // leaves room for MapTime
-        "YPos"                              "0"
+        "XPos"                              "70"
+        "YPos"                              "-23"
         "ZPos"                              "3"
         "Wide"                              "100"
         "Tall"                              "10"
@@ -341,8 +341,8 @@
     {
         "ControlName"                       "CExLabel"
         "FieldName"                         "TimeLeft"
-        "XPos"                              "0"
-        "YPos"                              "10"
+        "XPos"                              "90"
+        "YPos"                              "-13"
         "ZPos"                              "3"
         "Wide"                              "200"
         "Tall"                              "10"
@@ -437,8 +437,8 @@
     {
         "ControlName"                       "CExLabel"
         "FieldName"                         "SpectatorsInQueue"
-        "XPos"                              "0"
-        "YPos"                              "23"
+        "XPos"                              "90"
+        "YPos"                              "243"
         "ZPos"                              "3"
         "Wide"                              "316"
         "Tall"                              "10"
@@ -485,10 +485,10 @@
     {
         "ControlName"                       "CExLabel"
         "FieldName"                         "Spectators"
-        "XPos"                              "8"
-        "YPos"                              "463"
+        "XPos"                              "c-224"
+        "YPos"                              "373"
         "ZPos"                              "3"
-        "Wide"                              "185"
+        "Wide"                              "448"
         "Tall"                              "10"
         "Visible"                           "1"
         "Enabled"                           "1"
@@ -498,9 +498,9 @@
         "TextAlignment"                     "west"
         "if_mvm"
         {
-            "XPos"                              "8"
-            "YPos"                              "463"
-            "Wide"                              "293"
+            "XPos"                              "c-304"
+            "YPos"                              "359"
+            "Wide"                              "284"
         }
     }
     "SpectatorsShadow"
@@ -510,7 +510,7 @@
         "XPos"                              "2"
         "YPos"                              "-1"
         "ZPos"                              "2"
-        "Wide"                              "188"
+        "Wide"                              "451"
         "Tall"                              "10"
         "Visible"                           "1"
         "Enabled"                           "1"
@@ -523,7 +523,7 @@
         "use_proportional_insets"           "1"
         "if_mvm"
         {
-            "Wide"                              "296"
+            "Wide"                              "287"
         }
     }
 
@@ -827,10 +827,10 @@
         "medal_width"                       "12"
         "medal_spacer_width"                "0"
         "spacer_width"                      "4"
-        "name_width"                        "70"
+        "name_width"                        "130"
         "class_width"                       "18"
-        "stat_width"                        "33"
-        "ping_width"                        "19"
+        "stat_width"                        "52"
+        "ping_width"                        "34"
         "if_mvm"
         {
             "Visible"           "1"

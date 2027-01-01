@@ -11,6 +11,27 @@
                 "blur"              "0"
             }
         }
+        "ClassSymbols28_Shadow"
+        {
+            "1"
+            {
+                "blur"              "0"
+            }
+        }
+        "ClassSymbols30_Shadow"
+        {
+            "1"
+            {
+                "blur"              "0"
+            }
+        }
+        "ClassSymbols80_Shadow"
+        {
+            "1"
+            {
+                "blur"              "0"
+            }
+        }
         "ClassSymbols120_Shadow"
         {
             "1"
@@ -117,6 +138,20 @@
             }
         }
         "m0refont40_Shadow"
+        {
+            "1"
+            {
+                "blur"              "0"
+            }
+        }
+        "m0refont58_Shadow"
+        {
+            "1"
+            {
+                "blur"              "0"
+            }
+        }
+        "m0refont60_Shadow"
         {
             "1"
             {

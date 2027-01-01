@@ -27,7 +27,7 @@
 		"Visible"									"1"
 		"Enabled"									"1"
 		"PaintBackground"							"1"
-		"BGColor_Override"							"TransparentMediumBlack"
+		"BGColor_Override"							"IsItTransparentBlack"
 	}
     "Void"
 	{
@@ -117,12 +117,23 @@
         "Tall"										"164"
         "Visible"									"1"
         "Enabled"									"1"
-        "LabelText"									""
+        "LabelText"									"#JH_Class_Icon_Soldier" // only for when 3D models are off. A plain letter turns into the class name after Casual mode
+        "TextAlignment"                             "center"
+        "TextInsetX"                                "0"
+        "TextInsetY"                                "0"
+        "Use_Proportional_Insets"                   "1"
+        "Font"                                      "ClassSymbols120"
         "Command"									"joinclass soldier"
         "stayselectedonclick"						"1"
         "selectonhover"								"1"
         "KeyboardInputEnabled"						"0"
 
+        "FGColor"                                   "Button_Icon"
+        "fgcolor_override"                          "Button_Icon"
+        "DefaultFGColor_Override"                   "Button_Icon"
+        "ArmedFGColor_Override"                     "Menu_Accent"
+        "DepressedFGColor_Override"                 "Menu_Accent"
+        "selectedFGColor_override"                  "Menu_Accent"
         "PaintBackground"							"0"
         "border_default"							"NoBorder"
         "border_selected"							"Class_Launcher_Light"
@@ -148,11 +159,23 @@
         "Tall"										"164"
         "Visible"									"1"
         "Enabled"									"1"
-        "LabelText"									""
+        "LabelText"									"#JH_Class_Icon_Demoman" // only for when 3D models are off. A plain letter turns into the class name after Casual mode
+        "TextAlignment"                             "center"
+        "TextInsetX"                                "0"
+        "TextInsetY"                                "0"
+        "Use_Proportional_Insets"                   "1"
+        "Font"                                      "ClassSymbols120"
         "Command"									"joinclass demoman"
         "stayselectedonclick"						"1"
         "selectonhover"								"1"
         "KeyboardInputEnabled"						"0"
+
+        "FGColor"                                   "Button_Icon"
+        "fgcolor_override"                          "Button_Icon"
+        "DefaultFGColor_Override"                   "Button_Icon"
+        "ArmedFGColor_Override"                     "Menu_Accent"
+        "DepressedFGColor_Override"                 "Menu_Accent"
+        "selectedFGColor_override"                  "Menu_Accent"
 
         "PaintBackground"							"0"
         "border_default"							"NoBorder"
@@ -166,98 +189,92 @@
         }
     }
 
+
     //==================================================================================================================================================
-    // ROTATING LAUNCHERS
-    // ui_class01.mdl is an invisible spinning "weapon_bone" (tools/build_weapon_spin.py) that the game's launchers attach to
+    // CLASS COUNTS
     //==================================================================================================================================================
-    "RocketLauncherModel"
+    "NumSoldier"
     {
-        "ControlName"								"CModelPanel"
-        "FieldName"									"RocketLauncherModel"
-        "XPos"										"c-50"
-        "YPos"										"62"
-        "ZPos"										"8"
-        "Wide"										"236"
-        "Tall"										"164"
-        "Visible"									"1"
-        "Enabled"									"1"
-        "fov"										"31"
-        "MouseInputEnabled"							"0"
-
-        "Model"
-        {
-            "modelname"								"models/vgui/ui_class01.mdl"
-            "skin"									"0"
-            "angles_x"								"0"
-            "angles_y"								"0"
-            "angles_z"								"0"
-            "origin_x"								"130"
-            "origin_y"								"0"
-            "origin_z"								"0"
-            "spotlight"								"1"
-
-            "animation"
-            {
-                "name"								"spin"
-                "sequence"							"rocketlauncher"
-                "default"							"1"
-            }
-            "attached_model"
-            {
-                "modelname"							"models/weapons/c_models/c_rocketlauncher/c_rocketlauncher.mdl"
-                "skin"								"0"
-            }
-        }
+        "ControlName"                               "CExLabel"
+        "FieldName"                                 "NumSoldier"
+        "XPos"                                      "c158"
+        "YPos"                                      "62"
+        "ZPos"                                      "9"
+        "Wide"                                      "30"
+        "Tall"                                      "164"
+        "Visible"                                   "1"
+        "Enabled"                                   "1"
+        "MouseInputEnabled"                         "0"
+        "LabelText"                                 "%numSoldier%"
+        "TextAlignment"                             "center"
+        "Font"                                      "m0refont16"
+        "FGColor"                                   "Class_Count"
     }
-    "StickyLauncherModel"
+    "NumSoldierShadow"
     {
-        "ControlName"								"CModelPanel"
-        "FieldName"									"StickyLauncherModel"
-        "XPos"										"c-50"
-        "YPos"										"230"
-        "ZPos"										"8"
-        "Wide"										"236"
-        "Tall"										"164"
-        "Visible"									"1"
-        "Enabled"									"1"
-        "fov"										"31"
-        "MouseInputEnabled"							"0"
-
-        "Model"
-        {
-            "modelname"								"models/vgui/ui_class01.mdl"
-            "skin"									"0"
-            "angles_x"								"0"
-            "angles_y"								"0"
-            "angles_z"								"0"
-            "origin_x"								"130"
-            "origin_y"								"0"
-            "origin_z"								"0"
-            "spotlight"								"1"
-
-            "animation"
-            {
-                "name"								"spin"
-                "sequence"							"stickybomb_launcher"
-                "default"							"1"
-            }
-            "attached_model"
-            {
-                "modelname"							"models/weapons/c_models/c_stickybomb_launcher/c_stickybomb_launcher.mdl"
-                "skin"								"0"
-            }
-        }
+        "ControlName"                               "CExLabel"
+        "FieldName"                                 "NumSoldierShadow"
+        "XPos"                                      "c159"
+        "YPos"                                      "63"
+        "ZPos"                                      "8"
+        "Wide"                                      "30"
+        "Tall"                                      "164"
+        "Visible"                                   "1"
+        "Enabled"                                   "1"
+        "MouseInputEnabled"                         "0"
+        "LabelText"                                 "%numSoldier%"
+        "TextAlignment"                             "center"
+        "TextInsetX"                                "0"
+        "Use_Proportional_Insets"                   "1"
+        "Font"                                      "m0refont16_Shadow"
+        "FGColor"                                   "Main_Shadow_Transparent"
+    }
+    "NumDemoman"
+    {
+        "ControlName"                               "CExLabel"
+        "FieldName"                                 "NumDemoman"
+        "XPos"                                      "c158"
+        "YPos"                                      "230"
+        "ZPos"                                      "9"
+        "Wide"                                      "30"
+        "Tall"                                      "164"
+        "Visible"                                   "1"
+        "Enabled"                                   "1"
+        "MouseInputEnabled"                         "0"
+        "LabelText"                                 "%numDemoman%"
+        "TextAlignment"                             "center"
+        "Font"                                      "m0refont16"
+        "FGColor"                                   "Class_Count"
+    }
+    "NumDemomanShadow"
+    {
+        "ControlName"                               "CExLabel"
+        "FieldName"                                 "NumDemomanShadow"
+        "XPos"                                      "c159"
+        "YPos"                                      "231"
+        "ZPos"                                      "8"
+        "Wide"                                      "30"
+        "Tall"                                      "164"
+        "Visible"                                   "1"
+        "Enabled"                                   "1"
+        "MouseInputEnabled"                         "0"
+        "LabelText"                                 "%numDemoman%"
+        "TextAlignment"                             "center"
+        "TextInsetX"                                "0"
+        "Use_Proportional_Insets"                   "1"
+        "Font"                                      "m0refont16_Shadow"
+        "FGColor"                                   "Main_Shadow_Transparent"
     }
 
     //==================================================================================================================================================
     // TEAMMATES
-    // The game fills these in order, and skips you
+    // Under the player model. The game fills these in order, and skips you
     //==================================================================================================================================================
     "countImage0"
     {
         "ControlName"								"CTFImagePanel"
         "FieldName"									"countImage0"
-        "XPos"										"c53"
+        "XPos"										"c-125"
         "YPos"										"408"
         "ZPos"										"4"
         "Wide"										"30"
@@ -269,7 +286,7 @@
     {
         "ControlName"								"CTFImagePanel"
         "FieldName"									"countImage1"
-        "XPos"										"c73"
+        "XPos"										"c-105"
         "YPos"										"408"
         "ZPos"										"4"
         "Wide"										"30"
@@ -281,7 +298,7 @@
     {
         "ControlName"								"CTFImagePanel"
         "FieldName"									"countImage2"
-        "XPos"										"c33"
+        "XPos"										"c-145"
         "YPos"										"408"
         "ZPos"										"4"
         "Wide"										"30"
@@ -293,7 +310,7 @@
     {
         "ControlName"								"CTFImagePanel"
         "FieldName"									"countImage3"
-        "XPos"										"c93"
+        "XPos"										"c-85"
         "YPos"										"408"
         "ZPos"										"4"
         "Wide"										"30"
@@ -305,7 +322,7 @@
     {
         "ControlName"								"CTFImagePanel"
         "FieldName"									"countImage4"
-        "XPos"										"c13"
+        "XPos"										"c-165"
         "YPos"										"408"
         "ZPos"										"4"
         "Wide"										"30"
@@ -317,7 +334,7 @@
     {
         "ControlName"								"CTFImagePanel"
         "FieldName"									"countImage5"
-        "XPos"										"c113"
+        "XPos"										"c-65"
         "YPos"										"408"
         "ZPos"										"4"
         "Wide"										"30"
@@ -329,7 +346,7 @@
     {
         "ControlName"								"CTFImagePanel"
         "FieldName"									"countImage6"
-        "XPos"										"c-7"
+        "XPos"										"c-185"
         "YPos"										"408"
         "ZPos"										"4"
         "Wide"										"30"
@@ -341,7 +358,7 @@
     {
         "ControlName"								"CTFImagePanel"
         "FieldName"									"countImage7"
-        "XPos"										"c133"
+        "XPos"										"c-45"
         "YPos"										"408"
         "ZPos"										"4"
         "Wide"										"30"
@@ -353,7 +370,7 @@
     {
         "ControlName"								"CTFImagePanel"
         "FieldName"									"countImage8"
-        "XPos"										"c-27"
+        "XPos"										"c-205"
         "YPos"										"408"
         "ZPos"										"4"
         "Wide"										"30"
@@ -365,7 +382,7 @@
     {
         "ControlName"								"CTFImagePanel"
         "FieldName"									"countImage9"
-        "XPos"										"c153"
+        "XPos"										"c-25"
         "YPos"										"408"
         "ZPos"										"4"
         "Wide"										"30"
@@ -377,7 +394,7 @@
     {
         "ControlName"								"CTFImagePanel"
         "FieldName"									"countImage10"
-        "XPos"										"c-47"
+        "XPos"										"c-225"
         "YPos"										"408"
         "ZPos"										"4"
         "Wide"										"30"
@@ -405,12 +422,6 @@
         "Visible"									"0"
         "Enabled"									"0"
     }
-    "NumSoldier"
-    {
-        "FieldName"									"NumSoldier"
-        "Visible"									"0"
-        "Enabled"									"0"
-    }
     "Pyro"
     {
         "FieldName"									"Pyro"
@@ -424,12 +435,6 @@
     "NumPyro"
     {
         "FieldName"									"NumPyro"
-        "Visible"									"0"
-        "Enabled"									"0"
-    }
-    "NumDemoman"
-    {
-        "FieldName"									"NumDemoman"
         "Visible"									"0"
         "Enabled"									"0"
     }
@@ -512,6 +517,291 @@
         "FieldName"									"NumSpy"
         "Visible"									"0"
         "Enabled"									"0"
+    }
+    "ScoutShadow"
+    {
+        "FieldName"                                 "ScoutShadow"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "SoldierShadow"
+    {
+        "ControlName"                               "CExLabel"
+        "FieldName"                                 "SoldierShadow"
+        "XPos"                                      "c-49"
+        "YPos"                                      "63"
+        "ZPos"                                      "5"
+        "Wide"                                      "236"
+        "Tall"                                      "164"
+        "Visible"                                   "1"
+        "Enabled"                                   "1"
+        "MouseInputEnabled"                         "0"
+        "LabelText"                                 "#JH_Class_Icon_Soldier"
+        "TextAlignment"                             "center"
+        "TextInsetX"                                "0"
+        "Use_Proportional_Insets"                   "1"
+        "Font"                                      "ClassSymbols120_Shadow"
+        "FGColor"                                   "Main_Shadow_Transparent"
+    }
+    "PyroShadow"
+    {
+        "FieldName"                                 "PyroShadow"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "DemomanShadow"
+    {
+        "ControlName"                               "CExLabel"
+        "FieldName"                                 "DemomanShadow"
+        "XPos"                                      "c-49"
+        "YPos"                                      "231"
+        "ZPos"                                      "5"
+        "Wide"                                      "236"
+        "Tall"                                      "164"
+        "Visible"                                   "1"
+        "Enabled"                                   "1"
+        "MouseInputEnabled"                         "0"
+        "LabelText"                                 "#JH_Class_Icon_Demoman"
+        "TextAlignment"                             "center"
+        "TextInsetX"                                "0"
+        "Use_Proportional_Insets"                   "1"
+        "Font"                                      "ClassSymbols120_Shadow"
+        "FGColor"                                   "Main_Shadow_Transparent"
+    }
+    "HeavyWeaponsShadow"
+    {
+        "FieldName"                                 "HeavyWeaponsShadow"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "EngineerShadow"
+    {
+        "FieldName"                                 "EngineerShadow"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "MedicShadow"
+    {
+        "FieldName"                                 "MedicShadow"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "SniperShadow"
+    {
+        "FieldName"                                 "SniperShadow"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "SpyShadow"
+    {
+        "FieldName"                                 "SpyShadow"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "NumScoutShadow"
+    {
+        "FieldName"                                 "NumScoutShadow"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "NumPyroShadow"
+    {
+        "FieldName"                                 "NumPyroShadow"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "NumHeavyWeaponsShadow"
+    {
+        "FieldName"                                 "NumHeavyWeaponsShadow"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "NumEngineerShadow"
+    {
+        "FieldName"                                 "NumEngineerShadow"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "NumMedicShadow"
+    {
+        "FieldName"                                 "NumMedicShadow"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "NumSniperShadow"
+    {
+        "FieldName"                                 "NumSniperShadow"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "NumSpyShadow"
+    {
+        "FieldName"                                 "NumSpyShadow"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    // the models are in classselection_models.res and classselection_models_casual.res, which are only loaded while 3D models are on
+    "RocketLauncherModel"
+    {
+        "FieldName"                                 "RocketLauncherModel"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "StickyLauncherModel"
+    {
+        "FieldName"                                 "StickyLauncherModel"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "ScattergunModel"
+    {
+        "FieldName"                                 "ScattergunModel"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "FlamethrowerModel"
+    {
+        "FieldName"                                 "FlamethrowerModel"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "MinigunModel"
+    {
+        "FieldName"                                 "MinigunModel"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "WrenchModel"
+    {
+        "FieldName"                                 "WrenchModel"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "MedigunModel"
+    {
+        "FieldName"                                 "MedigunModel"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "SniperRifleModel"
+    {
+        "FieldName"                                 "SniperRifleModel"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "KnifeModel"
+    {
+        "FieldName"                                 "KnifeModel"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "ScoutIcon"
+    {
+        "FieldName"                                 "ScoutIcon"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "ScoutIconShadow"
+    {
+        "FieldName"                                 "ScoutIconShadow"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "SoldierIcon"
+    {
+        "FieldName"                                 "SoldierIcon"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "SoldierIconShadow"
+    {
+        "FieldName"                                 "SoldierIconShadow"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "PyroIcon"
+    {
+        "FieldName"                                 "PyroIcon"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "PyroIconShadow"
+    {
+        "FieldName"                                 "PyroIconShadow"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "DemomanIcon"
+    {
+        "FieldName"                                 "DemomanIcon"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "DemomanIconShadow"
+    {
+        "FieldName"                                 "DemomanIconShadow"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "HeavyWeaponsIcon"
+    {
+        "FieldName"                                 "HeavyWeaponsIcon"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "HeavyWeaponsIconShadow"
+    {
+        "FieldName"                                 "HeavyWeaponsIconShadow"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "EngineerIcon"
+    {
+        "FieldName"                                 "EngineerIcon"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "EngineerIconShadow"
+    {
+        "FieldName"                                 "EngineerIconShadow"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "MedicIcon"
+    {
+        "FieldName"                                 "MedicIcon"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "MedicIconShadow"
+    {
+        "FieldName"                                 "MedicIconShadow"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "SniperIcon"
+    {
+        "FieldName"                                 "SniperIcon"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "SniperIconShadow"
+    {
+        "FieldName"                                 "SniperIconShadow"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "SpyIcon"
+    {
+        "FieldName"                                 "SpyIcon"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
+    }
+    "SpyIconShadow"
+    {
+        "FieldName"                                 "SpyIconShadow"
+        "Visible"                                   "0"
+        "Enabled"                                   "0"
     }
 
 //==================================================================================================================================================

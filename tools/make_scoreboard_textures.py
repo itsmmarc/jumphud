@@ -23,10 +23,10 @@ CORNER = [(0.40, 0.60), (0.52, 0.51), (0.70, 0.30), (0.88, 0.09), (1, 0)]
 # MVM_SOFT as strong behind the credits, and fades out from SOFT_TOP to the top
 MVM_H, SOLID, SOLID_END, MVM_SOFT, SOFT_TOP = 344, 140, 190, 0.65, 274
 
-# The score bands, in units: ScoreBand's width in scoreboard_casual_base.res and scoreboard_split_casual.res, and where the
-# slant is
+# The score bands, in units: ScoreBand's width in scoreboard_stacked_casual.res and scoreboard_casual_base.res, and where
+# the slant is
 BAND_H, RADIUS = 46, 8
-BAND, BAND_SPLIT = (312, 153.5), (618, 309)
+BAND, BAND_SPLIT = (311, 153.5), (618, 309)
 SEAM = (14, 14, 14)
 BLUE = ((104, 138, 161), (74, 101, 119))
 RED = ((201, 74, 75), (152, 45, 48))

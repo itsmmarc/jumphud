@@ -404,6 +404,148 @@
             "draw_corner_width"         "1"
             "draw_corner_height"        "1"
         }
+        "Class_Row_Light"       // behind the selected class in the Casual class menu (tools/make_classmenu_textures.py)
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "Class_Light"
+            "image"                     "logos/jh/classmenu/row_light"
+            "src_corner_width"          "2"
+            "src_corner_height"         "2"
+            "draw_corner_width"         "1"
+            "draw_corner_height"        "1"
+        }
+        "Team_Light"       // behind a hovered button without a slab in the team menu
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "Class_Light"
+            "image"                     "logos/jh/classmenu/text_light"
+            "src_corner_width"          "2"
+            "src_corner_height"         "2"
+            "draw_corner_width"         "1"
+            "draw_corner_height"        "1"
+        }
+        "Team_Light_Blue"
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "Team_Blue_Light"
+            "image"                     "logos/jh/classmenu/logo_light"
+            "src_corner_width"          "2"
+            "src_corner_height"         "2"
+            "draw_corner_width"         "1"
+            "draw_corner_height"        "1"
+        }
+        "Team_Light_Red"
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "Team_Red_Light"
+            "image"                     "logos/jh/classmenu/logo_light"
+            "src_corner_width"          "2"
+            "src_corner_height"         "2"
+            "draw_corner_width"         "1"
+            "draw_corner_height"        "1"
+        }
+        // The team menu's slanted slabs (tools/make_teammenu_textures.py). The slants are in the corners, so they only look right at
+        // the height they're made for: 88 for Jump's Left and Right, 84 for Casual's Blue and Red
+        "Team_Slab_Left"
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/teammenu/slab_left"
+            "src_corner_width"          "128"
+            "src_corner_height"         "96"
+            "draw_corner_width"         "44"
+            "draw_corner_height"        "33"
+        }
+        "Team_Slab_Left_Hover"
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/teammenu/slab_left_hover"
+            "src_corner_width"          "128"
+            "src_corner_height"         "96"
+            "draw_corner_width"         "44"
+            "draw_corner_height"        "33"
+        }
+        "Team_Slab_Right"
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/teammenu/slab_right"
+            "src_corner_width"          "128"
+            "src_corner_height"         "96"
+            "draw_corner_width"         "44"
+            "draw_corner_height"        "33"
+        }
+        "Team_Slab_Right_Hover"
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/teammenu/slab_right_hover"
+            "src_corner_width"          "128"
+            "src_corner_height"         "96"
+            "draw_corner_width"         "44"
+            "draw_corner_height"        "33"
+        }
+        "Team_Slab_Blue"
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "Team_Slab_Rest"
+            "image"                     "logos/jh/teammenu/slab_blue"
+            "src_corner_width"          "128"
+            "src_corner_height"         "64"
+            "draw_corner_width"         "42"
+            "draw_corner_height"        "21"
+        }
+        "Team_Slab_Blue_Hover"
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/teammenu/slab_blue"
+            "src_corner_width"          "128"
+            "src_corner_height"         "64"
+            "draw_corner_width"         "42"
+            "draw_corner_height"        "21"
+        }
+        "Team_Slab_Blue_Held"
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "Team_Slab_Pressed"
+            "image"                     "logos/jh/teammenu/slab_blue"
+            "src_corner_width"          "128"
+            "src_corner_height"         "64"
+            "draw_corner_width"         "42"
+            "draw_corner_height"        "21"
+        }
+        "Team_Slab_Red"
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "Team_Slab_Rest"
+            "image"                     "logos/jh/teammenu/slab_red"
+            "src_corner_width"          "128"
+            "src_corner_height"         "64"
+            "draw_corner_width"         "42"
+            "draw_corner_height"        "21"
+        }
+        "Team_Slab_Red_Hover"
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/teammenu/slab_red"
+            "src_corner_width"          "128"
+            "src_corner_height"         "64"
+            "draw_corner_width"         "42"
+            "draw_corner_height"        "21"
+        }
+        "Team_Slab_Red_Held"
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "Team_Slab_Pressed"
+            "image"                     "logos/jh/teammenu/slab_red"
+            "src_corner_width"          "128"
+            "src_corner_height"         "64"
+            "draw_corner_width"         "42"
+            "draw_corner_height"        "21"
+        }
         // 9-slice images (tools/make_menu_textures.py)
         "Menu_Popover_Shadow"        // a popover's soft shadow, on a panel 8 bigger all round and 3 lower
         {

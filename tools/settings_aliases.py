@@ -141,7 +141,9 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "tempusSpeedoOpacity": {c: f"jh_tspeedobg_alpha_{k}" for k, c in OPACITIES.items()},
         "chatPosition": choices(["Top", "Bottom"], ["jh_chat_position_top", "jh_chat_position_bot"]),
         "teamStyle": choices(["Large", "Small"], ["jh_teamstatus_large", "jh_teamstatus_small"]),
-        "scoreboardLayout": choices(["Stacked", "Left to Right"], ["jh_scoreboard_split_off", "jh_scoreboard_split_on"]),
+        "scoreboardLayout": choices(["Stacked", "Left to Right"], ["jh_scoreboard_stacked", "jh_scoreboard_split"]),
+        "scoreboardDetails": toggle("jh_scoreboard_details_on", "jh_scoreboard_details_off"),
+        "classModels": toggle("jh_classmodels_on", "jh_classmodels_off"),
         "scoreboardMouse": cvar("tf_scoreboard_mouse_mode"),
         "scoreboardPing": cvar("tf_scoreboard_ping_as_text"),
         # TF2's own cvars, but for the font's size and edge and the healing color (cfg/jh/settings/damagenumbers.cfg)

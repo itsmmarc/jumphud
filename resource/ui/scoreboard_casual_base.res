@@ -1,5 +1,5 @@
-// The scoreboard in Casual Mode, in the Stacked layout: what differs from scoreboard_base.res. Loaded by scoreboard_casual.res.
-// It also sets every key that scoreboard_split.res does, as that's loaded below it in the Left to Right layout.
+// The scoreboard in Casual Mode, in the Left to Right layout: what differs from scoreboard_base.res. Loaded by scoreboard_casual.res.
+// It also sets every key that scoreboard_stacked.res does, as that's loaded below it in the Stacked layout.
 "Resource/UI/Scoreboard_Casual_Base.res"
 {
     "Scores"
@@ -11,52 +11,52 @@
         "killstreak_image_width"            "15"
     }
 
-    // PLAYER LISTS
+    // PLAYER LISTS: 640 wide is all there is on 4:3
     "BluePlayerList"
     {
-        "XPos"                              "-2"    // further left, the screen edge cuts off the medals
-        "Wide"                              "308"
+        "XPos"                              "c-306"
+        "Wide"                              "302"
         "Tall"                              "209"
-        "YPos"                              "6"
+        "YPos"                              "103"
     }
-    "RedPlayerList"    // its headings are behind ScoreBand, at 244 their line shows at 720p
+    "RedPlayerList"
     {
-        "XPos"                              "-2"
-        "YPos"                              "245"
-        "Wide"                              "308"
+        "XPos"                              "c4"
+        "YPos"                              "103"
+        "Wide"                              "302"
         "Tall"                              "209"
     }
-    "ListsFade"    // starts to fade at 70% of its width, the lists' right edge
+    "ListsFade"    // only for the Stacked layout. Starts to fade at 70% of its width, the lists' right edge
     {
         "Wide"                              "434"
         "XPos"                              "0"
         "YPos"                              "0"
         "Tall"                              "480"
         "image"                             "logos/jh/scoreboard/fade_left"
-        "Visible"                           "1"
+        "Visible"                           "0"
     }
     "Dim"
     {
-        "Visible"                           "0"
+        "Visible"                           "1"
     }
     "MatchFade"
     {
-        "Visible"                           "1"
+        "Visible"                           "0"
     }
 
-    // SCORES, BETWEEN THE LISTS
+    // SCORES, ABOVE THE LISTS
     "ScoreBand"    // the slant and the rounded end are in the texture
     {
         "ControlName"                       "ImagePanel"
         "FieldName"                         "ScoreBand"
-        "XPos"                              "0"
-        "YPos"                              "212"
+        "XPos"                              "c-309"
+        "YPos"                              "57"
         "ZPos"                              "21"
-        "Wide"                              "312"
+        "Wide"                              "618"
         "Tall"                              "46"
         "Visible"                           "1"
         "Enabled"                           "1"
-        "image"                             "logos/jh/scoreboard/band"
+        "image"                             "logos/jh/scoreboard/band_split"
         "scaleImage"                        "1"
         "if_mvm"
         {
@@ -67,8 +67,8 @@
     {
         "ControlName"                       "CExLabel"
         "FieldName"                         "BlueTeamName"
-        "XPos"                              "14"
-        "YPos"                              "222"
+        "XPos"                              "c-295"
+        "YPos"                              "72"
         "ZPos"                              "22"
         "Wide"                              "64"
         "Tall"                              "16"
@@ -87,8 +87,8 @@
     {
         "ControlName"                       "CExLabel"
         "FieldName"                         "BlueTeamPlayerCount"
-        "XPos"                              "14"
-        "YPos"                              "237"
+        "XPos"                              "c-190"
+        "YPos"                              "74"
         "ZPos"                              "22"
         "Wide"                              "70"
         "Tall"                              "12"
@@ -97,7 +97,7 @@
         "Font"                              "m0refont11"
         "FGColor"                           "255 255 255 110"
         "LabelText"                         "%blueteamplayercount%"
-        "TextAlignment"                     "west"
+        "TextAlignment"                     "center"
         "if_mvm"
         {
             "Visible"                           "0"
@@ -107,8 +107,8 @@
     {
         "ControlName"                       "CExLabel"
         "FieldName"                         "BlueTeamScore"
-        "XPos"                              "31"
-        "YPos"                              "205"
+        "XPos"                              "c-122"
+        "YPos"                              "50"
         "ZPos"                              "22"
         "Wide"                              "100"
         "Tall"                              "60"
@@ -127,8 +127,8 @@
     {
         "ControlName"                       "CExLabel"
         "FieldName"                         "RedTeamName"
-        "XPos"                              "234"
-        "YPos"                              "222"
+        "XPos"                              "c231"
+        "YPos"                              "72"
         "ZPos"                              "22"
         "Wide"                              "64"
         "Tall"                              "16"
@@ -147,8 +147,8 @@
     {
         "ControlName"                       "CExLabel"
         "FieldName"                         "RedTeamPlayerCount"
-        "XPos"                              "228"
-        "YPos"                              "237"
+        "XPos"                              "c120"
+        "YPos"                              "74"
         "ZPos"                              "22"
         "Wide"                              "70"
         "Tall"                              "12"
@@ -157,7 +157,7 @@
         "Font"                              "m0refont11"
         "FGColor"                           "255 255 255 110"
         "LabelText"                         "%redteamplayercount%"
-        "TextAlignment"                     "east"
+        "TextAlignment"                     "center"
         "if_mvm"
         {
             "Visible"                           "0"
@@ -167,8 +167,8 @@
     {
         "ControlName"                       "CExLabel"
         "FieldName"                         "RedTeamScore"
-        "XPos"                              "176"
-        "YPos"                              "205"
+        "XPos"                              "c22"
+        "YPos"                              "50"
         "ZPos"                              "22"
         "Wide"                              "100"
         "Tall"                              "60"
@@ -184,64 +184,99 @@
         }
     }
 
-    // MATCH, TOP RIGHT: as wide as the space beside the lists on 4:3
+    // MATCH, UNDER THE LISTS
     "ServerLabel"
     {
-        "XPos"                              "r328"
-        "Wide"                              "316"
-        "YPos"                              "8"
-        "TextAlignment"                     "east"
+        "XPos"                              "c-304"
+        "Wide"                              "364"
+        "YPos"                              "319"
+        "TextAlignment"                     "west"
     }
     "ServerLabelShadow"
     {
-        "Wide"                              "319"
-        "TextAlignment"                     "east"
-        "XPos"                              "-1"
+        "Wide"                              "367"
+        "TextAlignment"                     "west"
+        "XPos"                              "2"
     }
     "MapName"
     {
-        "XPos"                              "r328"
-        "YPos"                              "19"
-        "Wide"                              "316"
+        "XPos"                              "c-304"
+        "YPos"                              "330"
+        "Wide"                              "364"
         "Tall"                              "26"
         "Font"                              "m0refont24"
-        "TextAlignment"                     "east"
+        "TextAlignment"                     "west"
     }
     "MapNameShadow"
     {
-        "Wide"                              "319"
+        "Wide"                              "367"
         "Tall"                              "26"
         "Font"                              "m0refont24_Shadow"
-        "TextAlignment"                     "east"
-        "XPos"                              "-1"
+        "TextAlignment"                     "west"
+        "XPos"                              "2"
     }
-    "MapTimeLabel"
+    "MapTimeLabel" // as wide as its text, as MapTime is pinned to its end
     {
-        "XPos"                              "-20"
+        "XPos"                              "0"
         "YPos"                              "0"
+        "TextAlignment"                     "west"
+        "auto_wide_tocontents"              "1"
+        "Pin_Corner_To_Sibling"             "PIN_TOPLEFT"
+        "Pin_To_Sibling_Corner"             "PIN_BOTTOMLEFT"
     }
-    "TimeLeft"
+    "MapTimeLabelShadow"
+    {
+        "TextAlignment"                     "west"
+        "XPos"                              "2"
+    }
+    "TimeLeftLabel"
     {
         "XPos"                              "0"
         "YPos"                              "10"
+        "TextAlignment"                     "west"
+        "auto_wide_tocontents"              "1"
+        "Pin_To_Sibling"                    "MapName"
+        "Pin_Corner_To_Sibling"             "PIN_TOPLEFT"
+        "Pin_To_Sibling_Corner"             "PIN_BOTTOMLEFT"
+    }
+    "TimeLeftLabelShadow"
+    {
+        "TextAlignment"                     "west"
+        "XPos"                              "2"
+    }
+    "TimeLeft"
+    {
+        "XPos"                              "2"
+        "YPos"                              "0"
+        "Pin_To_Sibling"                    "TimeLeftLabel"
+        "Pin_Corner_To_Sibling"             "PIN_TOPLEFT"
+        "Pin_To_Sibling_Corner"             "PIN_TOPRIGHT"
     }
     "SpectatorsInQueue"
     {
         "XPos"                              "0"
-        "YPos"                              "23"
+        "YPos"                              "38"
+        "TextAlignment"                     "west"
+        "Pin_Corner_To_Sibling"             "PIN_TOPLEFT"
+        "Pin_To_Sibling_Corner"             "PIN_BOTTOMLEFT"
+    }
+    "SpectatorsInQueueShadow"
+    {
+        "TextAlignment"                     "west"
+        "XPos"                              "2"
     }
     "Spectators"
     {
-        "Wide"                              "293"
-        "XPos"                              "8"
-        "YPos"                              "463"
+        "Wide"                              "364"
+        "XPos"                              "c-304"
+        "YPos"                              "384"
     }
     "SpectatorsShadow"
     {
-        "Wide"                              "296"
+        "Wide"                              "367"
     }
 
-    // YOUR STATS, BOTTOM RIGHT
+    // YOUR STATS, UNDER THE LISTS
     "StatsFade"
     {
         "ControlName"                       "ImagePanel"
@@ -251,7 +286,7 @@
         "ZPos"                              "-5"
         "Wide"                              "440"
         "Tall"                              "250"
-        "Visible"                           "1"
+        "Visible"                           "0"
         "Enabled"                           "1"
         "image"                             "logos/jh/scoreboard/fade_corner_bottom"
         "scaleImage"                        "1"
@@ -264,25 +299,24 @@
     {
         "ControlName"                       "ImagePanel"
         "FieldName"                         "HorizontalLine"
-        "XPos"                              "r244"
-        "YPos"                              "405"
+        "XPos"                              "0"
+        "YPos"                              "-36"
+        "Pin_To_Sibling"                    "LocalPlayerStatsPanel"
         "ZPos"                              "4"
         "Wide"                              "232"
         "Tall"                              "2"
         "Visible"                           "1"
         "Enabled"                           "1"
-        "if_mvm"
-        {
-            "XPos"                              "r244"
-            "YPos"                              "405"
-        }
     }
-    "LocalPlayerStatsPanel"    // the numbers are disabled labels, or TF2 makes them green
+    "LocalPlayerStatsPanel"    // pinned to a panel in scoreboard_casual.res. The numbers are disabled labels, or TF2 makes them green
     {
-        "XPos"                              "r244"
-        "YPos"                              "369"
+        "XPos"                              "0"
+        "YPos"                              "0"
         "Wide"                              "232"
         "Tall"                              "104"
+        "Pin_To_Sibling"                    "StatsTop"
+        "Pin_Corner_To_Sibling"             "PIN_TOPLEFT"
+        "Pin_To_Sibling_Corner"             "PIN_TOPLEFT"
         "KillsLabel"
         {
             "ControlName"                   "CExLabel"
@@ -1625,11 +1659,6 @@
             "Pin_To_Sibling"                "Backstabs"
             "textinsetx"                        "3"
             "use_proportional_insets"           "1"
-        }
-        "if_mvm"
-        {
-            "XPos"                              "r244"
-            "YPos"                              "369"
         }
     }
 }

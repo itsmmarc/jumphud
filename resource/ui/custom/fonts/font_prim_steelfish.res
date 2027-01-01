@@ -578,7 +578,25 @@
                 "antialias"         "1"
             }
         }
+        "m0refont58_Shadow"
+        {
+            "1"
+            {
+                "name"              "Steelfish ExtBd"
+                "tall"              "58"
+                "antialias"         "1"
+            }
+        }
         "m0refont60"
+        {
+            "1"
+            {
+                "name"              "Steelfish ExtBd"
+                "tall"              "60"
+                "antialias"         "1"
+            }
+        }
+        "m0refont60_Shadow"
         {
             "1"
             {

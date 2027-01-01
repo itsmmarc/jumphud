@@ -577,7 +577,25 @@
                 "antialias"         "1"
             }
         }
+        "m0refont58_Shadow"
+        {
+            "1"
+            {
+                "name"              "TF2 Build"
+                "tall"              "58"
+                "antialias"         "1"
+            }
+        }
         "m0refont60"
+        {
+            "1"
+            {
+                "name"              "TF2 Build"
+                "tall"              "60"
+                "antialias"         "1"
+            }
+        }
+        "m0refont60_Shadow"
         {
             "1"
             {

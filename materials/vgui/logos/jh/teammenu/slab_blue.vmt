@@ -1,0 +1,10 @@
+// made by tools/make_teammenu_textures.py
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/teammenu/slab_blue"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

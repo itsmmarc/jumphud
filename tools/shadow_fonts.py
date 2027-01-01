@@ -13,8 +13,8 @@ import re
 import sys
 
 FONTS = """
-ClassSymbols24 ClassSymbols120 Grade40 HudFontMediumBigBold HudFontMediumSmallBold HudFontSmallestBold HypnotizeIcons80
-Ingame_Large Ingame_Medium m0refont11 m0refont12 m0refont14 m0refont16 m0refont18 m0refont20 m0refont24 m0refont40 MatchSummaryStatsAndMedals
+ClassSymbols24 ClassSymbols28 ClassSymbols30 ClassSymbols80 ClassSymbols120 Grade40 HudFontMediumBigBold HudFontMediumSmallBold HudFontSmallestBold HypnotizeIcons80
+Ingame_Large Ingame_Medium m0refont11 m0refont12 m0refont14 m0refont16 m0refont18 m0refont20 m0refont24 m0refont40 m0refont58 m0refont60 MatchSummaryStatsAndMedals
 Score_ExtraLarge Score_Large Score_Medium Score_Small ScoreboardVerySmall Symbols14 Symbols16 Symbols20 Symbols24 Symbols28 TargetID TargetID_Medium TargetID_Small
 TeamName Uber_Spec_10
 """.split()

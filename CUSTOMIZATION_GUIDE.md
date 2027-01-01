@@ -81,17 +81,19 @@ On Linux, install the fonts in `resource/scheme/fonts/` first.
 
 ## General
 
-| Option                         | Choices                                                                       | Default |
-| ------------------------------ | ----------------------------------------------------------------------------- | ------- |
-| Scoreboard > Layout            | Stacked, Left to Right                                                        | Stacked |
-| Scoreboard > Allow Mouse Input | On, off (TF2 setting)                                                         |         |
-| Scoreboard > Show Ping As Text | On, off (TF2 setting)                                                         |         |
-| Chat > Position                | Top, Bottom                                                                   | Top     |
-| Team Status > Style            | Large, Small                                                                  | Large   |
-| Closed Captions                | On, off (TF2 setting)                                                         |         |
-| Show Player Model              | On, off (TF2 setting)                                                         |         |
-| Display > Resolution           | 2160p, 1440p, 1200p, 1080p, 1024p, 900p, 768p, 720p, 664p, 600p (**Restart**) | 1080p   |
-| Display > Move HUD Inward      | On, off                                                                       | Off     |
+| Option                             | Choices                                                                       | Default       |
+| ---------------------------------- | ----------------------------------------------------------------------------- | ------------- |
+| Scoreboard > Layout                | Stacked, Left to Right                                                        | Left to Right |
+| Scoreboard > Detailed Player Stats | On, off. Off only leaves kills, assists and deaths (Casual and MvM)           | On            |
+| Scoreboard > Allow Mouse Input     | On, off (TF2 setting)                                                         |               |
+| Scoreboard > Show Ping As Text     | On, off (TF2 setting)                                                         |               |
+| Class Menu > Enable 3D models      | On, off. Off shows class icons, and the weapon models aren't loaded           | On            |
+| Chat > Position                    | Top, Bottom                                                                   | Top           |
+| Team Status > Style                | Large, Small                                                                  | Large         |
+| Closed Captions                    | On, off (TF2 setting)                                                         |               |
+| Show Player Model                  | On, off (TF2 setting)                                                         |               |
+| Display > Resolution               | 2160p, 1440p, 1200p, 1080p, 1024p, 900p, 768p, 720p, 664p, 600p (**Restart**) | 1080p         |
+| Display > Move HUD Inward          | On, off                                                                       | Off           |
 
 **Layout** puts the teams above each other at the left, or next to each other. Each mode has its own version of both. MvM only has one layout.
 

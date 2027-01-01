@@ -635,7 +635,27 @@
                 "antialias"         "1"
             }
         }
+        "m0refont58_Shadow"
+        {
+            "1"
+            {
+                "name"              "Inter Tight Bold" [$WINDOWS]
+                "name"              "Inter Tight" [$LINUX]
+                "tall"              "58"
+                "antialias"         "1"
+            }
+        }
         "m0refont60"
+        {
+            "1"
+            {
+                "name"              "Inter Tight Bold" [$WINDOWS]
+                "name"              "Inter Tight" [$LINUX]
+                "tall"              "60"
+                "antialias"         "1"
+            }
+        }
+        "m0refont60_Shadow"
         {
             "1"
             {

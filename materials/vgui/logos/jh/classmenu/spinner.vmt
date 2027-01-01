@@ -1,0 +1,8 @@
+// made by tools/build_weapon_spin.py
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/blank"
+	"$model" 1
+	"$translucent" 1
+	"$alpha" 0
+}

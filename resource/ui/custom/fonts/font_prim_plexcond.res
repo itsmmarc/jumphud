@@ -693,6 +693,17 @@
                 "antialias"         "1"
             }
         }
+        "m0refont58_Shadow"
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
+                "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]
+                "tall"              "58"
+                "antialias"         "1"
+            }
+        }
         "m0refont60"
         {
             "1"
@@ -700,6 +711,17 @@
                 "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
                 "name"              "IBM Plex Sans Condensed" [$LINUX]
                 "weight"            "700" [$LINUX]   // Linux picks the Bold file by weight
+                "tall"              "60"
+                "antialias"         "1"
+            }
+        }
+        "m0refont60_Shadow"
+        {
+            "1"
+            {
+                "name"              "IBM Plex Sans Condensed Bold" [$WINDOWS]
+                "name"              "IBM Plex Sans Condensed" [$LINUX]
+                "weight"            "700" [$LINUX]
                 "tall"              "60"
                 "antialias"         "1"
             }

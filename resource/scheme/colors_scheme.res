@@ -123,6 +123,12 @@
         // MENUS
         // ----------------------------------------------------------------------------------
         "Menu_Accent"                                   "178 216 95 255"    // hovered and selected text
+        "Class_Count"                                   "255 255 255 70"    // the class menu's player counts
+        "Class_Light"                                   "233 247 196 255"   // behind the selected class in Casual, and a hovered button without a slab in the team menu
+        "Team_Blue_Light"                               "153 204 255 255"   // the Jump team menu's hovered BLU logo
+        "Team_Red_Light"                                "255 130 120 255"   // its hovered RED logo
+        "Team_Slab_Rest"                                "255 255 255 110"   // the Casual team menu's band. Tints its textures, so only the alpha matters
+        "Team_Slab_Pressed"                             "190 190 190 255"   // the same while held
         "Class_Selection"                               "142 194 36 255"    // the HUD Settings menu's lamp (Toggle_Button_Lamp_On)
         // BACKGROUNDS
         "Background_Main"                               "17 20 20 200"

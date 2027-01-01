@@ -5,6 +5,8 @@
 "#base"         "../../../../cfg/jumphud/jh_m_monofont.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_shadowstyle.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_scoreboardlayout.txt"
+"#base"         "../../../../cfg/jumphud/jh_m_scoreboarddetails.txt"
+"#base"         "../../../../cfg/jumphud/jh_m_classmodels.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_chatposition.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_teamstyle.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_consolelog.txt"
