@@ -16,6 +16,13 @@
             "bgcolor_override"  "blank"
         }
 
+        "TFPlayerModel"
+        {
+            "XPos"									"c-220"
+            "Wide"									"480"
+            "fov"									"50"
+        }
+
         "RocketLauncherModel"
         {
             "Visible"									"0"
@@ -25,6 +32,74 @@
         {
             "Visible"									"0"
             "Enabled"									"0"
+        }
+
+        // the game shows these, so they need to be off screen
+        "countImage0"
+        {
+            "XPos"									"9999"
+            "Wide"									"0"
+            "Tall"									"0"
+        }
+        "countImage1"
+        {
+            "XPos"									"9999"
+            "Wide"									"0"
+            "Tall"									"0"
+        }
+        "countImage2"
+        {
+            "XPos"									"9999"
+            "Wide"									"0"
+            "Tall"									"0"
+        }
+        "countImage3"
+        {
+            "XPos"									"9999"
+            "Wide"									"0"
+            "Tall"									"0"
+        }
+        "countImage4"
+        {
+            "XPos"									"9999"
+            "Wide"									"0"
+            "Tall"									"0"
+        }
+        "countImage5"
+        {
+            "XPos"									"9999"
+            "Wide"									"0"
+            "Tall"									"0"
+        }
+        "countImage6"
+        {
+            "XPos"									"9999"
+            "Wide"									"0"
+            "Tall"									"0"
+        }
+        "countImage7"
+        {
+            "XPos"									"9999"
+            "Wide"									"0"
+            "Tall"									"0"
+        }
+        "countImage8"
+        {
+            "XPos"									"9999"
+            "Wide"									"0"
+            "Tall"									"0"
+        }
+        "countImage9"
+        {
+            "XPos"									"9999"
+            "Wide"									"0"
+            "Tall"									"0"
+        }
+        "countImage10"
+        {
+            "XPos"									"9999"
+            "Wide"									"0"
+            "Tall"									"0"
         }
 
         "Scout"
@@ -114,6 +189,7 @@
             "selectonhover"								"1"
             "KeyboardInputEnabled"						"0"
 
+            "border_selected"						"NoBorder"
             "PaintBackground"							"0"
             "FGColor"									"White"
             "DefaultFGColor_Override"					"White"
@@ -250,6 +326,7 @@
             "selectonhover"								"1"
             "KeyboardInputEnabled"						"0"
 
+            "border_selected"						"NoBorder"
             "PaintBackground"							"0"
             "FGColor"									"White"
             "DefaultFGColor_Override"					"White"

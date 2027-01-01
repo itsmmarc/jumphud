@@ -87,8 +87,8 @@ def write_vtf_photo(path, im, compress=False):
     Path(path).write_bytes(header + data)
 
 
-def write_vmt(path, texture, comment, flip=False):
-    """texture: the path under materials/, without the extension. flip: mirrored left to right."""
+def write_vmt(path, texture, comment, flip=False, additive=False):
+    """texture: the path under materials/, without the extension. flip: mirrored left to right. additive: black is see-through."""
     Path(path).write_text(
         f"// {comment}\n"
         '"UnlitGeneric"\n'
@@ -98,18 +98,19 @@ def write_vmt(path, texture, comment, flip=False):
         '\t"$vertexalpha" 1\n'
         '\t"$no_fullbright" 1\n'
         '\t"$ignorez" 1\n'
-        '\t"$translucent" 1\n'
+        + ('\t"$additive" 1\n' if additive else '\t"$translucent" 1\n')
         + ('\t"$basetexturetransform" "center .5 .5 scale -1 1 rotate 0 translate 0 0"\n' if flip else "") +
         "}\n",
         encoding="utf-8",
     )
 
 
-def texture(name, width, height, pixels, comment, folder="logos/jh/settings", tile=False, compress=False):
+def texture(name, width, height, pixels, comment, folder="logos/jh/settings", tile=False, compress=False,
+            additive=False):
     """Writes materials/vgui/<folder>/<name>.vtf and .vmt. compress: DXT1, for opaque photos."""
     base = MATERIALS / folder / name
     write_vtf(base.with_suffix(".vtf"), width, height, pixels, tile, compress)
-    write_vmt(base.with_suffix(".vmt"), f"vgui/{folder}/{name}", comment)
+    write_vmt(base.with_suffix(".vmt"), f"vgui/{folder}/{name}", comment, additive=additive)
 
 
 def flipped(name, source, comment, folder):

@@ -394,6 +394,16 @@
             "Top"       { "1" { "color" "Blank" } }
             "Bottom"    { "1" { "color" "Blank" } }
         }
+        "Class_Launcher_Light"       // behind the selected launcher in the Jump class menu (tools/make_classmenu_textures.py)
+        {
+            "bordertype"                "scalable_image"
+            "color"                     "White"
+            "image"                     "logos/jh/classmenu/launcher_light"
+            "src_corner_width"          "2"
+            "src_corner_height"         "2"
+            "draw_corner_width"         "1"
+            "draw_corner_height"        "1"
+        }
         // 9-slice images (tools/make_menu_textures.py)
         "Menu_Popover_Shadow"        // a popover's soft shadow, on a panel 8 bigger all round and 3 lower
         {

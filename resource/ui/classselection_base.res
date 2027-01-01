@@ -50,16 +50,16 @@
 	{
 		"ControlName"								"CTFPlayerModelPanel"
 		"FieldName"									"TFPlayerModel"
-		"XPos"										"c-220"
+		"XPos"										"c-318" // at 4:3, a panel that starts off screen is squashed, so this is as wide as it can be
 		"YPos"										"20"
 		"ZPos"										"5"
-		"Wide"										"480"
+		"Wide"										"448"
 		"Tall"										"480"
 		"Visible"									"1"
 		"Enabled"									"1"
 
 		"render_texture"							"0"
-		"fov"										"50"
+		"fov"										"47"
 		"Allow_Rot"									"0"
 
 		"PaintBackground"							"0"
@@ -110,51 +110,29 @@
     {
         "ControlName"								"CExImageButton"
         "FieldName"									"Soldier"
-        "XPos"										"-27"
-        "YPos"										"0"
-        "ZPos"										"10"
-        "Wide"										"120"
-        "Tall"										"120"
+        "XPos"										"c-50"
+        "YPos"										"62"
+        "ZPos"										"6" // behind its launcher, so the light is too
+        "Wide"										"236"
+        "Tall"										"164"
         "Visible"									"1"
         "Enabled"									"1"
-        "LabelText"									"N" // rocket icon
-        "TextAlignment"								"center"
+        "LabelText"									""
         "Command"									"joinclass soldier"
-        "Font"										"ClassSymbols120"
         "stayselectedonclick"						"1"
         "selectonhover"								"1"
         "KeyboardInputEnabled"						"0"
 
         "PaintBackground"							"0"
-        "FGColor"									"White"
-        "DefaultFGColor_Override"					"White"
-        "ArmedFGColor_Override"						"Menu_Accent"
-        "DepressedFGColor_Override"					"Menu_Accent"
-        "selectedFGColor_override"					"Menu_Accent"
+        "border_default"							"NoBorder"
+        "border_selected"							"Class_Launcher_Light"
 
-        "Pin_To_Sibling"							"ClassesAnchor"
-        "pin_corner_to_sibling" "PIN_TOPRIGHT"
-        "pin_to_sibling_corner" "PIN_CENTER_TOP"
-    }
-    "NumSoldier"
-    {
-        "ControlName"								"CExLabel"
-        "FieldName"									"NumSoldier"
-        "XPos"										"1"
-        "YPos"										"-18"
-        "Wide"										"50"
-        "Tall"										"36"
-        "ZPos"										"6"
-        "Visible"									"1"
-        "Enabled"									"1"
-        "TextAlignment"								"center"
-        "LabelText"									"%numSoldier%"
-        "Font"										"Menu_Medium"
-        "FGColor"									"TransparentLightestWhite"
-
-        "Pin_To_Sibling"							"Soldier"
-        "Pin_Corner_To_Sibling"						"PIN_CENTER_TOP"
-        "Pin_To_Sibling_Corner"						"PIN_CENTER_BOTTOM"
+        "SubImage" // the game puts its own class image here while selected
+        {
+            "Visible"								"0"
+            "Wide"									"0"
+            "Tall"									"0"
+        }
     }
     //==================================================================================================================================================
     // DEMOMAN
@@ -163,51 +141,29 @@
     {
         "ControlName"								"CExImageButton"
         "FieldName"									"Demoman"
-        "XPos"										"25"
-        "YPos"										"0"
-        "ZPos"										"10"
-        "Wide"										"120"
-        "Tall"										"120"
+        "XPos"										"c-50"
+        "YPos"										"230"
+        "ZPos"										"6" // behind its launcher, so the light is too
+        "Wide"										"236"
+        "Tall"										"164"
         "Visible"									"1"
         "Enabled"									"1"
-        "LabelText"									"R" // sticky icon
-        "TextAlignment"								"center"
+        "LabelText"									""
         "Command"									"joinclass demoman"
-        "Font"										"ClassSymbols120"
         "stayselectedonclick"						"1"
         "selectonhover"								"1"
         "KeyboardInputEnabled"						"0"
 
         "PaintBackground"							"0"
-        "FGColor"									"White"
-        "DefaultFGColor_Override"					"White"
-        "ArmedFGColor_Override"						"Menu_Accent"
-        "DepressedFGColor_Override"					"Menu_Accent"
-        "selectedFGColor_override"					"Menu_Accent"
+        "border_default"							"NoBorder"
+        "border_selected"							"Class_Launcher_Light"
 
-        "Pin_To_Sibling"							"ClassesAnchor"
-        "pin_corner_to_sibling" "PIN_TOPLEFT"
-        "pin_to_sibling_corner" "PIN_CENTER_TOP"
-    }
-    "NumDemoman"
-    {
-        "ControlName"								"CExLabel"
-        "FieldName"									"NumDemoman"
-        "XPos"										"-5"
-        "YPos"										"-18"
-        "Wide"										"50"
-        "Tall"										"36"
-        "ZPos"										"6"
-        "Visible"									"1"
-        "Enabled"									"1"
-        "TextAlignment"								"center"
-        "LabelText"									"%numDemoman%"
-        "Font"										"Menu_Medium"
-        "FGColor"									"TransparentLightWhite"
-
-        "Pin_To_Sibling"							"Demoman"
-        "Pin_Corner_To_Sibling"						"PIN_CENTER_TOP"
-        "Pin_To_Sibling_Corner"						"PIN_CENTER_BOTTOM"
+        "SubImage" // the game puts its own class image here while selected
+        {
+            "Visible"								"0"
+            "Wide"									"0"
+            "Tall"									"0"
+        }
     }
 
     //==================================================================================================================================================
@@ -218,14 +174,14 @@
     {
         "ControlName"								"CModelPanel"
         "FieldName"									"RocketLauncherModel"
-        "XPos"										"c-148"
-        "YPos"										"95"
+        "XPos"										"c-50"
+        "YPos"										"62"
         "ZPos"										"8"
-        "Wide"										"120"
-        "Tall"										"90"
+        "Wide"										"236"
+        "Tall"										"164"
         "Visible"									"1"
         "Enabled"									"1"
-        "fov"										"30"
+        "fov"										"31"
         "MouseInputEnabled"							"0"
 
         "Model"
@@ -257,14 +213,14 @@
     {
         "ControlName"								"CModelPanel"
         "FieldName"									"StickyLauncherModel"
-        "XPos"										"c25"
-        "YPos"										"95"
+        "XPos"										"c-50"
+        "YPos"										"230"
         "ZPos"										"8"
-        "Wide"										"120"
-        "Tall"										"90"
+        "Wide"										"236"
+        "Tall"										"164"
         "Visible"									"1"
         "Enabled"									"1"
-        "fov"										"30"
+        "fov"										"31"
         "MouseInputEnabled"							"0"
 
         "Model"
@@ -293,11 +249,154 @@
         }
     }
 
+    //==================================================================================================================================================
+    // TEAMMATES
+    // The game fills these in order, and skips you
+    //==================================================================================================================================================
+    "countImage0"
+    {
+        "ControlName"								"CTFImagePanel"
+        "FieldName"									"countImage0"
+        "XPos"										"c53"
+        "YPos"										"408"
+        "ZPos"										"4"
+        "Wide"										"30"
+        "Tall"										"60"
+        "Visible"									"0"
+        "Enabled"									"1"
+    }
+    "countImage1"
+    {
+        "ControlName"								"CTFImagePanel"
+        "FieldName"									"countImage1"
+        "XPos"										"c73"
+        "YPos"										"408"
+        "ZPos"										"4"
+        "Wide"										"30"
+        "Tall"										"60"
+        "Visible"									"0"
+        "Enabled"									"1"
+    }
+    "countImage2"
+    {
+        "ControlName"								"CTFImagePanel"
+        "FieldName"									"countImage2"
+        "XPos"										"c33"
+        "YPos"										"408"
+        "ZPos"										"4"
+        "Wide"										"30"
+        "Tall"										"60"
+        "Visible"									"0"
+        "Enabled"									"1"
+    }
+    "countImage3"
+    {
+        "ControlName"								"CTFImagePanel"
+        "FieldName"									"countImage3"
+        "XPos"										"c93"
+        "YPos"										"408"
+        "ZPos"										"4"
+        "Wide"										"30"
+        "Tall"										"60"
+        "Visible"									"0"
+        "Enabled"									"1"
+    }
+    "countImage4"
+    {
+        "ControlName"								"CTFImagePanel"
+        "FieldName"									"countImage4"
+        "XPos"										"c13"
+        "YPos"										"408"
+        "ZPos"										"4"
+        "Wide"										"30"
+        "Tall"										"60"
+        "Visible"									"0"
+        "Enabled"									"1"
+    }
+    "countImage5"
+    {
+        "ControlName"								"CTFImagePanel"
+        "FieldName"									"countImage5"
+        "XPos"										"c113"
+        "YPos"										"408"
+        "ZPos"										"4"
+        "Wide"										"30"
+        "Tall"										"60"
+        "Visible"									"0"
+        "Enabled"									"1"
+    }
+    "countImage6"
+    {
+        "ControlName"								"CTFImagePanel"
+        "FieldName"									"countImage6"
+        "XPos"										"c-7"
+        "YPos"										"408"
+        "ZPos"										"4"
+        "Wide"										"30"
+        "Tall"										"60"
+        "Visible"									"0"
+        "Enabled"									"1"
+    }
+    "countImage7"
+    {
+        "ControlName"								"CTFImagePanel"
+        "FieldName"									"countImage7"
+        "XPos"										"c133"
+        "YPos"										"408"
+        "ZPos"										"4"
+        "Wide"										"30"
+        "Tall"										"60"
+        "Visible"									"0"
+        "Enabled"									"1"
+    }
+    "countImage8"
+    {
+        "ControlName"								"CTFImagePanel"
+        "FieldName"									"countImage8"
+        "XPos"										"c-27"
+        "YPos"										"408"
+        "ZPos"										"4"
+        "Wide"										"30"
+        "Tall"										"60"
+        "Visible"									"0"
+        "Enabled"									"1"
+    }
+    "countImage9"
+    {
+        "ControlName"								"CTFImagePanel"
+        "FieldName"									"countImage9"
+        "XPos"										"c153"
+        "YPos"										"408"
+        "ZPos"										"4"
+        "Wide"										"30"
+        "Tall"										"60"
+        "Visible"									"0"
+        "Enabled"									"1"
+    }
+    "countImage10"
+    {
+        "ControlName"								"CTFImagePanel"
+        "FieldName"									"countImage10"
+        "XPos"										"c-47"
+        "YPos"										"408"
+        "ZPos"										"4"
+        "Wide"										"30"
+        "Tall"										"60"
+        "Visible"									"0"
+        "Enabled"									"1"
+    }
+
 // CASUAL CLASS SELECTION
+// the game selects a class when the mouse is over its button, even a hidden one. A hidden button keeps its old area after
+// switching from casual, so the buttons stay visible with no size
     "Scout"
     {
         "FieldName"									"Scout"
-        "Visible"									"0"
+        "XPos"										"9999"
+        "YPos"										"9999"
+        "Wide"										"0"
+        "Tall"										"0"
+        "Visible"									"1"
         "Enabled"									"0"
     }
     "NumScout"
@@ -306,10 +405,20 @@
         "Visible"									"0"
         "Enabled"									"0"
     }
+    "NumSoldier"
+    {
+        "FieldName"									"NumSoldier"
+        "Visible"									"0"
+        "Enabled"									"0"
+    }
     "Pyro"
     {
         "FieldName"									"Pyro"
-        "Visible"									"0"
+        "XPos"										"9999"
+        "YPos"										"9999"
+        "Wide"										"0"
+        "Tall"										"0"
+        "Visible"									"1"
         "Enabled"									"0"
     }
     "NumPyro"
@@ -318,10 +427,20 @@
         "Visible"									"0"
         "Enabled"									"0"
     }
+    "NumDemoman"
+    {
+        "FieldName"									"NumDemoman"
+        "Visible"									"0"
+        "Enabled"									"0"
+    }
     "HeavyWeapons"
     {
         "FieldName"									"HeavyWeapons"
-        "Visible"									"0"
+        "XPos"										"9999"
+        "YPos"										"9999"
+        "Wide"										"0"
+        "Tall"										"0"
+        "Visible"									"1"
         "Enabled"									"0"
     }
     "NumHeavyWeapons"
@@ -333,7 +452,11 @@
     "Engineer"
     {
         "FieldName"									"Engineer"
-        "Visible"									"0"
+        "XPos"										"9999"
+        "YPos"										"9999"
+        "Wide"										"0"
+        "Tall"										"0"
+        "Visible"									"1"
         "Enabled"									"0"
     }
     "NumEngineer"
@@ -345,7 +468,11 @@
     "Medic"
     {
         "FieldName"									"Medic"
-        "Visible"									"0"
+        "XPos"										"9999"
+        "YPos"										"9999"
+        "Wide"										"0"
+        "Tall"										"0"
+        "Visible"									"1"
         "Enabled"									"0"
     }
     "NumMedic"
@@ -357,7 +484,11 @@
     "Sniper"
     {
         "FieldName"									"Sniper"
-        "Visible"									"0"
+        "XPos"										"9999"
+        "YPos"										"9999"
+        "Wide"										"0"
+        "Tall"										"0"
+        "Visible"									"1"
         "Enabled"									"0"
     }
     "NumSniper"
@@ -369,7 +500,11 @@
     "Spy"
     {
         "FieldName"									"Spy"
-        "Visible"									"0"
+        "XPos"										"9999"
+        "YPos"										"9999"
+        "Wide"										"0"
+        "Tall"										"0"
+        "Visible"									"1"
         "Enabled"									"0"
     }
     "NumSpy"
@@ -519,127 +654,6 @@
 	{
 		"ControlName"								"CTFImagePanel"
 		"FieldName"									"localPlayerBG"
-		"XPos"										"9999"
-		"YPos"										"9999"
-		"Wide"										"0"
-		"Tall"										"0"
-		"Visible"									"0"
-		"Enabled"									"0"
-	}
-	"countImage0"
-	{
-		"ControlName"								"CTFImagePanel"
-		"FieldName"									"countImage0"
-		"XPos"										"9999"
-		"YPos"										"9999"
-		"Wide"										"0"
-		"Tall"										"0"
-		"Visible"									"0"
-		"Enabled"									"0"
-	}
-	"countImage1"
-	{
-		"ControlName"								"CTFImagePanel"
-		"FieldName"									"countImage1"
-		"XPos"										"9999"
-		"YPos"										"9999"
-		"Wide"										"0"
-		"Tall"										"0"
-		"Visible"									"0"
-		"Enabled"									"0"
-	}
-	"countImage2"
-	{
-		"ControlName"								"CTFImagePanel"
-		"FieldName"									"countImage2"
-		"XPos"										"9999"
-		"YPos"										"9999"
-		"Wide"										"0"
-		"Tall"										"0"
-		"Visible"									"0"
-		"Enabled"									"0"
-	}
-	"countImage3"
-	{
-		"ControlName"								"CTFImagePanel"
-		"FieldName"									"countImage3"
-		"XPos"										"9999"
-		"YPos"										"9999"
-		"Wide"										"0"
-		"Tall"										"0"
-		"Visible"									"0"
-		"Enabled"									"0"
-	}
-	"countImage4"
-	{
-		"ControlName"								"CTFImagePanel"
-		"FieldName"									"countImage4"
-		"XPos"										"9999"
-		"YPos"										"9999"
-		"Wide"										"0"
-		"Tall"										"0"
-		"Visible"									"0"
-		"Enabled"									"0"
-	}
-	"countImage5"
-	{
-		"ControlName"								"CTFImagePanel"
-		"FieldName"									"countImage5"
-		"XPos"										"9999"
-		"YPos"										"9999"
-		"Wide"										"0"
-		"Tall"										"0"
-		"Visible"									"0"
-		"Enabled"									"0"
-	}
-	"countImage6"
-	{
-		"ControlName"								"CTFImagePanel"
-		"FieldName"									"countImage6"
-		"XPos"										"9999"
-		"YPos"										"9999"
-		"Wide"										"0"
-		"Tall"										"0"
-		"Visible"									"0"
-		"Enabled"									"0"
-	}
-	"countImage7"
-	{
-		"ControlName"								"CTFImagePanel"
-		"FieldName"									"countImage7"
-		"XPos"										"9999"
-		"YPos"										"9999"
-		"Wide"										"0"
-		"Tall"										"0"
-		"Visible"									"0"
-		"Enabled"									"0"
-	}
-	"countImage8"
-	{
-		"ControlName"								"CTFImagePanel"
-		"FieldName"									"countImage8"
-		"XPos"										"9999"
-		"YPos"										"9999"
-		"Wide"										"0"
-		"Tall"										"0"
-		"Visible"									"0"
-		"Enabled"									"0"
-	}
-	"countImage9"
-	{
-		"ControlName"								"CTFImagePanel"
-		"FieldName"									"countImage9"
-		"XPos"										"9999"
-		"YPos"										"9999"
-		"Wide"										"0"
-		"Tall"										"0"
-		"Visible"									"0"
-		"Enabled"									"0"
-	}
-	"countImage10"
-	{
-		"ControlName"								"CTFImagePanel"
-		"FieldName"									"countImage10"
 		"XPos"										"9999"
 		"YPos"										"9999"
 		"Wide"										"0"
