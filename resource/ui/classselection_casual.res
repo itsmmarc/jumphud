@@ -16,6 +16,17 @@
             "bgcolor_override"  "blank"
         }
 
+        "RocketLauncherModel"
+        {
+            "Visible"									"0"
+            "Enabled"									"0"
+        }
+        "StickyLauncherModel"
+        {
+            "Visible"									"0"
+            "Enabled"									"0"
+        }
+
         "Scout"
         {
             "ControlName"								"CExImageButton"
