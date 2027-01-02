@@ -47,6 +47,8 @@ To go back to your last backup, run `update.bat -Undo` or `bash update.sh --undo
 
 For loading screen images for every map on Tempus, download [this addon](https://github.com/itsmmarc/jumphud-tempus-map-images). The updater can install it for you, and keeps it up to date.
 
+<img src="https://github.com/itsmmarc/jumphud/wiki/screenshots/general/loading.png" width="600">
+
 ## Troubleshooting
 
 #### When I click the _X_ button nothing happens.
@@ -61,11 +63,11 @@ _If you run into any other problems, please leave a message in the [Discord](htt
 
 ## Features
 
-![Speedos Preview](https://raw.githubusercontent.com/wiki/itsmmarc/jumphud/screenshots/jump/speedospreview.webp)
-
 - Modular design allowing you to declutter or enable elements as you wish
 
 - Fully customizable speedos with dynamic color ranges
+
+<img src="https://github.com/itsmmarc/jumphud/wiki/screenshots/jump/speedo-settings.jpg" width="600">
 
 - Bar speedos designed to assist in demoman airpogo
 
@@ -75,6 +77,8 @@ _If you run into any other problems, please leave a message in the [Discord](htt
 
 - Bindable custom ingame menus for sprays, visual settings, saveloc management, and more
 
+<img src="https://github.com/itsmmarc/jumphud/wiki/screenshots/jump/ingame-menus.png" width="600">
+
 - Custom textures for triggers, luxels, and other tool textures
 
 - Color customization options for rockets, stickybombs, damage indicators, & many other hud elements
@@ -82,6 +86,8 @@ _If you run into any other problems, please leave a message in the [Discord](htt
 - Many useful binds added to TF2's keyboard settings such as ctap, toggle thirdperson, and hold to restart run
 
 - A hotbar on the pause menu for toggling speedos, visual settings, hud elements, managing save locations, and more
+
+<img src="https://github.com/itsmmarc/jumphud/wiki/screenshots/jump/pause.jpg" width="600">
 
 ## Customization
 
