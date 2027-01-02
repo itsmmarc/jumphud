@@ -140,6 +140,7 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "tempusSpeedoRounded": toggle("jh_tspeedobg_round_on", "jh_tspeedobg_round_off"),
         "tempusSpeedoOpacity": {c: f"jh_tspeedobg_alpha_{k}" for k, c in OPACITIES.items()},
         "chatPosition": choices(["Top", "Bottom"], ["jh_chat_position_top", "jh_chat_position_bot"]),
+        "chatStyle": choices(["Default", "Minimal"], ["jh_chat_style_default", "jh_chat_style_minimal"]),
         "teamStyle": choices(["Large", "Small"], ["jh_teamstatus_large", "jh_teamstatus_small"]),
         "scoreboardLayout": choices(["Stacked", "Left to Right"], ["jh_scoreboard_stacked", "jh_scoreboard_split"]),
         "scoreboardDetails": toggle("jh_scoreboard_details_on", "jh_scoreboard_details_off"),
@@ -265,7 +266,7 @@ NEW_ALIASES = {
 
 
 # Tiles' images: the mockup's previews (src/lib/assets/previews/<id>-<option>.webp), made into textures by the builder
-UNCOMPRESSED = {"scoreboardLayout"}   # DXT1 would smudge its text and edges
+UNCOMPRESSED = {"scoreboardLayout", "chatStyle"}   # DXT1 would smudge their text and edges
 CONTAIN = {"viewmodels", "tfXhairStyle"}
 ALIGN_RIGHT = {"viewmodels"}     # the launcher runs off the image's right edge, so it has to touch the tile's
 ALIGN_LEFT = set()   # of (setting, option)

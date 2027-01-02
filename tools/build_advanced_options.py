@@ -58,7 +58,7 @@ foot.add(bordered("Frame", 0, 0, WELL_W, FOOTER, 1, B_FOOTER_FRAME),
 aw = WELL_W - 8
 apply_key = box("Apply", 4, 5, aw, 36, 2)
 apply_key.add(image("Face", 0, 0, aw, 36, 1, IMG + "lit"), *raised_edge(B_LIT_RAISED),
-              click("Click", 0, 0, aw, 36, 10, None, IMG + "lit_hover", down=menu_kit.B_BUTTON_DOWN),
+              click("Click", 0, 0, aw, 36, 10, None, menu_kit.hover_image("lit", (aw, 36))),
               label("Text", 0, 0, aw, 36, 11, "Apply Changes", "Menu_Section", C_LIT_TEXT, "center"))
 foot.add(key_shadow("ApplyShadow", 4, 5, aw, 36, 1), apply_key)
 dialog.add(foot)

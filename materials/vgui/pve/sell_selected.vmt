@@ -1,0 +1,10 @@
+// made by tools/build_upgrade_menu.py
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/mvm/upgrades/sell_selected"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}

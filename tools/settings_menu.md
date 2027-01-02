@@ -10,7 +10,7 @@ From the HUD root:
    `src/lib/mockups/settings.svelte.ts`, `fonts.ts` and `m0reColors.ts`. It loads them through the mockup's own Vite
    setup, so the mockup needs `npm install`. The default repo path is `D:/Files/_DEV/jumphud-svelte`.
 2. `python tools/build_settings_menu.py` writes the menu, its cfg, the tile images, the font list's fonts, and its hover
-   images (`materials/vgui/logos/jh/settings/hover_menu/`).
+   images (`materials/vgui/logos/jh/settings/hover_menu/`). Held looks are images there too (`down_*`, `menu_kit.held_image`).
 3. Restart TF2 if fonts, colours, borders or textures changed. Otherwise `hud_reloadscheme` is enough.
 
 | File                                          | What                                                                                               |

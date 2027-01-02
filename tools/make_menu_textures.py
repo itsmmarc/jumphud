@@ -166,6 +166,15 @@ def edge_shadow(length_u, offset_u, sigma_u, alpha, px=64):
     return out
 
 
+def sunken():
+    """A sunk control's soft inner shadow, 9-slices drawn with 6-unit corners (Menu_Sunken, and Menu_Sunken_Key inside an edge)."""
+    from menu_kit import sunken_alpha
+    for name, inset in (("shadow_sunken", 0), ("shadow_sunken_key", 1)):
+        texture(name, 64, 64, [[(0, 0, 0, round(255 * (1 - (1 - sunken_alpha((x + 0.5) / 4, (y + 0.5) / 4, inset, inset, 16, 16))
+                                                       ** LINEAR_LIGHT))) for x in range(64)] for y in range(64)],
+                MADE)
+
+
 def soft_edges():
     sink = edge_shadow(SINK, 2 - 1, 4 / 2, 0.5)
     texture("shadow_sink", 4, 64, [[(0, 0, 0, a)] * 4 for a in sink],
@@ -240,6 +249,7 @@ def tooltip():
 
 if __name__ == "__main__":
     main()
+    sunken()
     soft_edges()
     frames()
     tooltip()

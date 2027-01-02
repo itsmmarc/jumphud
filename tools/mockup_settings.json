@@ -211,6 +211,20 @@
                     "Bottom"
                   ],
                   "default": "Top"
+                },
+                {
+                  "type": "choice",
+                  "control": "tiles",
+                  "id": "chatStyle",
+                  "label": "Style",
+                  "options": [
+                    "Default",
+                    "Minimal"
+                  ],
+                  "default": "Default",
+                  "tags": [
+                    "Restart"
+                  ]
                 }
               ]
             },

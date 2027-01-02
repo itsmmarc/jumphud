@@ -572,12 +572,10 @@ lit = box("Lit", 0, 0, aw, 36, 12, visible=False, MouseInputEnabled=0)
 lit.add(image("Face", 0, 0, aw, 36, 1, IMG + "lit"), *raised_edge(B_LIT_RAISED),
         label("Text", 0, 0, aw, 36, 11, "Apply Changes", "Menu_Section", "Menu_Lit_Text", "center"))
 apply_key.add(image("Face", 0, 0, aw, 36, 1, IMG + "key"), *raised_edge(B_RAISED),
-              click("Click", 0, 0, aw, 36, 10, apply_cmd, hover_image("ring", (aw, 36, False)),
-                    down=menu_kit.B_BUTTON_DOWN),
+              click("Click", 0, 0, aw, 36, 10, apply_cmd, hover_image("ring", (aw, 36, False))),
               label("Text", 0, 0, aw, 36, 11, "Apply Changes", "Menu_Section", C_TEXT, "center"), lit,
               # while there are changes: the lit key's own click, brighter on hover
-              click("ClickLit", 0, 0, aw, 36, 13, apply_cmd, IMG + "lit_hover", visible=False,
-                    down=menu_kit.B_BUTTON_DOWN),
+              click("ClickLit", 0, 0, aw, 36, 13, apply_cmd, hover_image("lit", (aw, 36)), visible=False),
               label("TextLit", 0, 0, aw, 36, 14, "Apply Changes", "Menu_Section", "Menu_Lit_Text", "center",
                     visible=False))
 foot.add(key_shadow("ApplyShadow", 4, 5, aw, 36, 1), apply_key)
@@ -972,7 +970,7 @@ def command_field(name, x, y, w, command):
                            BGColor_Override=C_MENU),
                      bordered("Edge", 1, 1, w, 12, 2, "Menu_Tag"),
                      click("Click", 0, 0, w + 2, 14, 3, f"echo {command}; showconsole",
-                           hover_image("outline", (w + 2, 14)), reload=False))
+                           hover_image("outline", (w + 2, 14)), reload=False, sinks=False))
 
 
 def swatch_box(name, x, y, size, look):
@@ -1632,20 +1630,6 @@ def write_textures():
     texture("tab_on", 4, th, [[rows[int((y + 0.5) * hp_tab / th)]] * 4 for y in range(th)],
             MADE)
     write_step_slider()
-    # Apply Changes while lit and hovered: the brighter lit gradient, a 1 px highlight, a 1 px shadow line
-    ap = 36 * 2.25
-    hp = int(ap)
-    rows = []
-    for py in range(hp):
-        if py == 2:
-            c = (209, 228, 169, 255)            # white 40% over the gradient's top
-        elif py == hp - 3:
-            c = (99, 129, 41, 255)              # black 30% over its bottom
-        else:
-            c = lerp((178, 216, 95, 255), (141, 184, 58, 255), py / hp)
-        rows.append(c)
-    texture("lit_hover", 4, th, [[rows[int((y + 0.5) * hp / th)]] * 4 for y in range(th)],
-            MADE)
 
 
 # ---------------------------------------------------------------------------------------------------------------------

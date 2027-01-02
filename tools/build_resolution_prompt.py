@@ -3,7 +3,7 @@
 cfg/jh/firstrun/firstrun.cfg runs jh_resprompt_show once. Picking a resolution runs the setting's alias, the HUD Settings menu's
 log alias for it and jh_resprompt_clear; Skip only hides it (cfg/jh/settings/tfsettings.cfg).
 
-It uses hover textures that build_settings_menu.py makes, checks that they exist, and writes none.
+Its hover textures are in materials/vgui/logos/jh/settings/hover_prompt/.
 
 Usage, from the HUD root: python tools/build_resolution_prompt.py
 """
@@ -14,7 +14,7 @@ from menu_kit import (HUD, IMG, ROW, C_LABEL, C_POPOVER_DIM, C_TEXT, B_POPOVER_S
                       key_shadow, label, rounded, wrap_lines, tracks, write_res)
 from menu_controls import tag_label
 
-menu_kit.HOVER_DIR = "hover_menu"     # the HUD Settings menu's hover textures
+menu_kit.HOVER_DIR = "hover_prompt"
 
 RESOLUTIONS = ["2160p", "1440p", "1200p", "1080p", "1024p", "900p", "768p", "720p", "664p", "600p"]
 # the HUD Settings menu's Resolution options (None first), whose item numbers its log aliases use
@@ -106,9 +106,7 @@ def main():
             key("Skip", skip_x, foot_y, SKIP_W, SKIP_H, 5, "Skip", "jh_resprompt_clear", font="Menu_Button",
                 kind="button", round_bg="Well"))
 
-    for name in menu_kit._hover_textures:
-        vtf = HUD / f"materials/vgui/{IMG}{menu_kit.HOVER_DIR}/{name}.vtf"
-        assert vtf.exists(), f"{vtf.name} is missing: build_settings_menu.py makes the hover textures"
+    menu_kit.write_hover_textures()
 
     write_res(OUT, [prompt], [
         "FIRST-RUN RESOLUTION PROMPT, made by tools/build_resolution_prompt.py.",

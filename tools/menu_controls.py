@@ -3,8 +3,8 @@
 #
 # Layers, bottom to top: a control's faces, its click area (an image button), its labels with mouse input off (a click button's
 # hover image would cover its own text), the On layer (selected look, which takes the mouse), then edges and corner masks.
-from menu_kit import (settings_block, selected_button, C_HOVER_TEXT, FORCE_HOVER, B_BAR, B_BAR_SHADE, B_RAISED, B_BUTTON_DOWN, B_EDGE, B_EDGES, B_LIT_RAISED,
-                      B_LINE_TOP, B_LINE_BOTTOM, B_PANELS_SHADOW, B_POPOVER_SHADOW, B_SUNKEN, B_SUNKEN_TOP, B_SWATCH, B_SWATCH_OPEN,
+from menu_kit import (settings_block, selected_button, C_HOVER_TEXT, FORCE_HOVER, B_BAR, B_BAR_SHADE, B_RAISED, B_EDGE, B_EDGES, B_LIT_RAISED,
+                      B_LINE_TOP, B_LINE_BOTTOM, B_PANELS_SHADOW, B_POPOVER_SHADOW, B_SUNKEN, B_SWATCH, B_SWATCH_OPEN,
                       B_SWATCH_SMALL, B_TILE, B_TILE_ON, C_CHECK_OFF, C_POPOVER_DIM, C_CONTROL, C_DANGER, C_EDGE, C_LABEL, C_LAMP,
                       C_LIT_TEXT, C_MENU, C_POPOVER, C_SECTION, C_SELECTED, C_TEXT, CHECK,
                       COLOR_BAR_H, COLOR_SWATCH_H, COLOR_TILE_W, COLORS, DROPDOWN_W, GLYPH_CELL, IMG, ITEM, LABEL_X,
@@ -378,10 +378,9 @@ def _control_key(name, x, y, w, h, command=None, danger=False):
     added to it go above the Open layer (z 13). Returns (key, open layer, click)."""
     k = box(name, x, y, w, h, 2)
     # the edge and corners are below the click, so the hover image's rounded outline isn't cut by them
-    c = click("Click", 0, 0, w, h, 10, command, hover_image("ring", (w, h, danger)), down=B_BUTTON_DOWN)
+    c = click("Click", 0, 0, w, h, 10, command, hover_image("ring", (w, h, danger)))
     opened = box("Open", 0, 0, w, h, 12, visible=False, MouseInputEnabled=0)
-    opened.add(image("Face", 0, 0, w, h, 1, IMG + "key_down"), bordered("Shadow", 0, 0, w, h, 2, B_BUTTON_DOWN),
-               rounded(w, h, 3))
+    opened.add(image("Face", 0, 0, w, h, 1, hover_image("down", (w, h, "open"))))
     k.add(image("Face", 0, 0, w, h, 1, IMG + "key"), *raised_edge(B_RAISED), rounded(w, h, 9), c, opened)
     return k, opened, c
 
@@ -630,7 +629,7 @@ def glyphs(menu, name, text, w, y, options, default, font="Crosshair_Size_18", c
         b.add(key(f"Cell{i}", cx, cy, GLYPH_CELL, GLYPH_CELL, 1, g, f"{acts[i]}; {rp['pick'][i]}" if rp else acts[i],
                   font=font, kind="glyph"))
     # pinned to the chosen cell: clicking it picks that glyph again (or closes the picker)
-    sel = selected_button("Selected", 0, 0, GLYPH_CELL, GLYPH_CELL, 5, default, font, "bottom", shadow=B_SUNKEN_TOP,
+    sel = selected_button("Selected", 0, 0, GLYPH_CELL, GLYPH_CELL, 5, default, font, "bottom", shadow=B_SUNKEN,
                    command=rp["again"] if rp else f"{menu.popup.name}_clear", Pin_To_Sibling=f"Cell{d}", Pin_Corner_To_Sibling="PIN_TOPLEFT",
                    Pin_To_Sibling_Corner="PIN_TOPLEFT")
     sel_glyph = sel.text
@@ -844,10 +843,10 @@ def reset_control(menu, name, x, y, text, title, message, reset_command, bw=None
     # Its text is the click's own, so it can turn white on hover. A button's image draws over its text, so the hover image is only
     # the outline, lamp and highlight, and the red face is its hover background
     c = text_click(click("Click", 0, 0, half, btn_h, 10, menu.act(name, None, reset_command, close=True),
-                         hover_image("ring", (half, btn_h, True, False)), down=B_BUTTON_DOWN),
+                         hover_image("ring", (half, btn_h, True, False))),
                    "Reset", "Menu_Button", C_LIT_TEXT, C_HOVER_TEXT)
-    c.keys.update(ArmedBGColor_Override="Menu_Danger_Face", DepressedBGColor_Override="Menu_Danger_Face",
-                  SelectedBGColor_Override="Menu_Danger_Face")
+    c.keys.update(ArmedBGColor_Override="Menu_Danger_Face", DepressedBGColor_Override="Menu_Danger_Down",
+                  SelectedBGColor_Override="Menu_Danger_Down")
     if FORCE_HOVER:
         c.keys.update(DefaultBGColor_Override="Menu_Danger_Face", DefaultFGColor_Override=C_HOVER_TEXT)
     confirm.add(image("Face", 0, 0, half, btn_h, 1, IMG + "lit"), *raised_edge(B_LIT_RAISED),

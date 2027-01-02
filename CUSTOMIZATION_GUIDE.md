@@ -89,6 +89,7 @@ On Linux, install the fonts in `resource/scheme/fonts/` first.
 | Scoreboard > Show Ping As Text     | On, off (TF2 setting)                                                         |               |
 | Class Menu > Enable 3D models      | On, off. Off shows class icons, and the weapon models aren't loaded           | On            |
 | Chat > Position                    | Top, Bottom                                                                   | Top           |
+| Chat > Style                       | Default, Minimal (**Restart**)                                                | Default       |
 | Team Status > Style                | Large, Small                                                                  | Large         |
 | Closed Captions                    | On, off (TF2 setting)                                                         |               |
 | Show Player Model                  | On, off (TF2 setting)                                                         |               |

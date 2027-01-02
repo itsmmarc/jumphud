@@ -8,6 +8,7 @@
 "#base"         "../../../../cfg/jumphud/jh_m_scoreboarddetails.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_classmodels.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_chatposition.txt"
+"#base"         "../../../../cfg/jumphud/jh_m_chatstyle.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_teamstyle.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_consolelog.txt"
 "#base"         "../../../../cfg/jumphud/jh_m_friendslist.txt"

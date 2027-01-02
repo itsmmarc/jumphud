@@ -63,8 +63,8 @@ C_LIT_TEXT = "Menu_Lit_Text"
 C_DANGER = "Menu_Danger"
 B_EDGE = "Toggle_Button_Edge"
 B_BEVEL = "Toggle_Button_Bevel"
-B_SUNKEN = "Button_Press"
-B_SUNKEN_TOP = "Menu_Sunken_Top"     # the same without its left lines, for a cell with no edge
+B_SUNKEN = "Menu_Sunken"             # --sunken: a soft inner shadow (shadow_sunken, a scalable_image)
+B_SUNKEN_KEY = "Menu_Sunken_Key"     # the same inside an edge on the left and top, for a key in a strip
 # Thin lines are borders (resource/scheme/borders_scheme.res), so they're a pixel or two at any resolution
 B_EDGES = {"LTRB": "Toggle_Button_Edge", "LTR": "Menu_Edge_LTR", "LTB": "Menu_Edge_LTB", "LT": "Menu_Edge_LT"}
 B_RAISED = "Menu_Raised"             # a key's highlight and shadow line, inside an edge on its top and bottom
@@ -73,7 +73,6 @@ B_RAISED_HOVER = "Menu_Raised_Hover"
 B_BUTTON = "Menu_Button"             # a standalone key: its edge, highlight and shadow line
 B_BUTTON_HOVER = "Menu_Button_Hover"
 B_DANGER_HOVER = "Menu_Danger_Hover"
-B_BUTTON_DOWN = "Menu_Button_Down"   # sunk in: open, or held
 B_TILE = "Menu_Tile"                 # a radio tile's frame: 2 px on the top and sides, 1 px below
 B_TILE_HOVER = "Menu_Tile_Hover"
 B_TILE_ON = "Menu_Tile_Selected"
@@ -287,12 +286,16 @@ def hover_image(kind, size):
     "outline" ((w, h)): a hover outline round a colour control, on a click 1 unit bigger all round (outline_texture)
     "row" ((w, check_x, check_y, glow[, h])): a toggle row's hover gradient with its checkbox's hover ring drawn in
     (row_hover_texture). glow: also the ticked checkbox's glow. h: the row's height, if not ROW
-    "step" ((w, h, mark_x, mark_y, mark_h)): a step of a stepped slider: its 1-unit mark lit"""
+    "step" ((w, h, mark_x, mark_y, mark_h)): a step of a stepped slider: its 1-unit mark lit
+    "lit" ((w, h)): a hovered lit key (Apply Changes)
+    "down" ((w, h, look)): a control held down or open (down_texture). held_image() picks it from the hover image"""
     if kind == "row":
         w, cx, cy, glow = size[:4]
         name = f"row_{w}x{cx}x{cy}" + ("_on" if glow else "") + (f"_h{size[4]}" if size[4:] else "")
     elif kind == "outline":
         name = f"outline_{size[0]}x{size[1]}"
+    elif kind == "down":
+        name = f"down_{size[2]}_{size[0]}x{size[1]}"
     elif kind == "ring":
         name = f"{'danger' if size[2] else 'button'}_{size[0]}x{size[1]}" + ("" if size[3:4] in ((), (True,)) else "_noface")
     elif kind == "list":
@@ -304,6 +307,25 @@ def hover_image(kind, size):
         name = f"{kind}_{'x'.join(map(str, size)) if isinstance(size, tuple) else size}"
     _hover_textures[name] = (kind, size)
     return f"{IMG}{HOVER_DIR}/{name}"
+
+
+def held_image(image, w, h):
+    """What a click area shows while it's held (the mockup's :active): sunk in, or its hover image for the kinds that don't sink."""
+    kind, size = _hover_textures.get(image.rsplit("/", 1)[-1], (None, None))
+    if kind == "ring":
+        look = "danger_text" if size[3:4] == (False,) else "danger" if size[2] else "key"
+        return hover_image("down", (*size[:2], look))
+    if kind == "lit":
+        return hover_image("down", (*size, "lit"))
+    if kind in ("key", "key_open"):
+        return hover_image("down", (w, h, "option"))
+    if kind == "glyph":
+        return hover_image("down", (size, size, "item"))
+    if kind == "list":
+        return hover_image("down", (*size[:2], "item_danger" if size[3:4] == (True,) else "item"))
+    if kind == "outline":
+        return hover_image("down", (*size, "swatch"))
+    return image
 
 
 def write_hover_textures():
@@ -319,6 +341,10 @@ def write_hover_textures():
             w, h, rows = row_hover_texture(*size)
         elif kind == "ring":
             w, h, rows = ring_texture(*size)
+        elif kind == "lit":
+            w, h, rows = ring_texture(*size, False, look=LIT_HOVER)
+        elif kind == "down":
+            w, h, rows = down_texture(*size)
         elif kind == "outline":
             w, h, rows = outline_texture(*size)
         elif kind == "bar":
@@ -380,18 +406,22 @@ def rounded_sdf(ux, uy, x0, y0, x1, y1, radius):
     return max(x0 - ux, ux - x1, y0 - uy, uy - y1)
 
 
-def ring_texture(w_u, h_u, danger, with_face=True):
+def ring_texture(w_u, h_u, danger, with_face=True, look=None):
     """A standalone key's hover image (hover_image "ring"), drawn on the key's 1080p pixel grid so its lines are crisp there.
     with_face=False leaves the face see-through, for a button that has text: its image is drawn over its text, so the face is
-    its hover background colour instead (text_click_ring)."""
+    its hover background colour instead (text_click_ring).
+    look: (edge, face, bevel or None, sunk) for a key without a lamp, instead of the hover colours."""
     face = DANGER_FACE if danger else HOVER_FACE
     edge = DANGER_EDGE if danger else HOVER_EDGE
     lamp = DANGER_LAMP if danger else HOVER_EDGE
     bevel = (116, 97, 89, 255) if danger else (108, 111, 98, 255)   # Menu_Danger_Bevel, Menu_Hover_Bevel as they show
+    sunk = False
+    if look:
+        edge, face, bevel, sunk = look
     from vtf import lerp
     scale = 2.25
     wp, hp = int(w_u * scale), int(h_u * scale)       # the panel in pixels at 1080p
-    radius, line, lamp_px = 2 * scale, 2, round(LAMP * scale)
+    radius, line, lamp_px = 2 * scale, 2, 0 if look else round(LAMP * scale)
     n = 4
     design = []
     for py in range(hp):
@@ -411,15 +441,74 @@ def ring_texture(w_u, h_u, danger, with_face=True):
                         c = edge
                     elif py >= hp - lamp_px:
                         c = lamp
-                    elif py == line:
+                    elif py == line and bevel:
                         c = bevel
                     else:
                         c = lerp(face[0], face[1], py / hp)
+                    if sunk and d < -line:
+                        a = sunken_alpha(ux / scale, uy / scale, *[line / scale] * 2, w_u - line / scale, h_u - line / scale)
+                        c = tuple(v * (1 - a) for v in c[:3])
                     acc = [a + v for a, v in zip(acc, c[:3])]
             row.append(tuple(round(a / inside) for a in acc) + (round(255 * inside / n / n),) if inside else (0, 0, 0, 0))
         design.append(row)
     # at least 1.6 texels a pixel, so filtering at each pixel's centre picks its own colour
     w, h, rows = _pixel_texture(design, wp, hp)
+    return w, h, rows
+
+
+def sunken_alpha(ux, uy, x0, y0, x1, y1):
+    """--sunken (inset 0 1 3, black 60%) at (ux, uy) in the box x0 y0 x1 y1, in units."""
+    import math
+    k = 1.5 * math.sqrt(2)          # CSS blur 3 is sigma 1.5
+    cover = lambda p, a, b: 0.5 * (math.erf((p - a) / k) - math.erf((p - b) / k))
+    return 0.6 * (1 - cover(ux, x0, x1) * cover(uy, y0 + 1, y1 + 1))
+
+
+def down_texture(w_u, h_u, look):
+    """A control held down (hover_image "down"). look: "key", "danger", "lit" or "open" (a standalone key, rounded, with its edge),
+    "option" (a key in a strip: the edge is a panel above it), "item" or "item_danger" (a list item or glyph cell),
+    "danger_text" (the edge and a see-through shadow, as it's drawn over the button's own text),
+    "swatch" (the same for a colour control, whose click is 1 unit bigger all round)."""
+    from vtf import lerp
+    edge = (*EDGE_RGB, 255)
+    rings = {"key": (HOVER_EDGE, KEY_DOWN), "danger": (DANGER_EDGE, DANGER_DOWN), "lit": (edge, (LIT_DOWN, LIT_DOWN)),
+             "open": (edge, KEY_DOWN)}
+    if look in rings:
+        return ring_texture(w_u, h_u, False, look=(*rings[look], None, True))
+    if look in ("danger_text", "swatch"):
+        if look == "swatch":
+            w, h, rows = outline_texture(w_u, h_u)
+            box_ = (2, 2, w_u - 2, h_u - 2)
+        else:
+            w, h, rows = ring_texture(w_u, h_u, True, look=(DANGER_EDGE, ((0, 0, 0, 0),) * 2, None, False))
+            # the face is black in the ring: only its edge stays
+            rows = [[px if px[0] else (0, 0, 0, 0) for px in row] for row in rows]
+            box_ = (1, 1, w_u - 1, h_u - 1)
+        out = []
+        for py, row in enumerate(rows):
+            uy = (py + 0.5) * h_u / h
+            out.append([])
+            for px, c in enumerate(row):
+                ux = (px + 0.5) * w_u / w
+                if c[3] or rounded_sdf(ux, uy, 0, 0, w_u, h_u, 3) > 0:
+                    out[-1].append(c)
+                else:             # 2.2: TF2 blends in linear light (make_menu_textures.LINEAR_LIGHT)
+                    out[-1].append((0, 0, 0, round(255 * (1 - (1 - sunken_alpha(ux, uy, *box_)) ** 2.2))))
+        return w, h, out
+    w, h = 16, 16
+    while w < w_u * 2 and w < 256:
+        w *= 2
+    while h < h_u * 3 and h < 128:
+        h *= 2
+    inset = 1 if look == "option" else 0
+    face = DANGER_DOWN if look == "item_danger" else KEY_DOWN
+    rows = []
+    for py in range(h):
+        uy, c = (py + 0.5) * h_u / h, lerp(face[0], face[1], (py + 0.5) / h)
+        rows.append([])
+        for px in range(w):
+            a = sunken_alpha((px + 0.5) * w_u / w, uy, inset, inset, w_u, h_u)
+            rows[-1].append(tuple(round(v * (1 - a)) for v in c[:3]) + (255,))
     return w, h, rows
 
 
@@ -463,6 +552,10 @@ def list_texture(w_u, h_u, first, danger=False):
 
 LAMP_ON_RGB = (143, 195, 31, 255)        # Toggle_Button_Lamp_On as it shows
 KEY_DOWN = ((22, 23, 18, 255), (35, 36, 30, 255))   # --key-down
+DANGER_DOWN = ((34, 18, 15, 255), (58, 29, 23, 255))   # --danger-down
+LIT_DOWN = (123, 162, 43, 255)                      # a held lit key
+# a hovered lit key (ring_texture look): its edge, face and highlight (white 40%)
+LIT_HOVER = ((*EDGE_RGB, 255), ((178, 216, 95, 255), (141, 184, 58, 255)), (209, 232, 159, 255), False)
 
 
 HOVER_TINT = (139, 194, 32)               # the hotbar's hover gradient (logos/jh/hotbar/hover)
@@ -499,7 +592,7 @@ def selected_texture(w_u, h_u, lamp, part, bar_top=0):
 
 
 def selected_button(name, x, y, w, h, z, text, font, lamp, visible=True, align="center", inset=0, command="", size=None,
-                    bar=None, shadow=B_SUNKEN, **kw):
+                    bar=None, shadow=B_SUNKEN_KEY, **kw):
     """A selected option: a box holding its face and a button over it with its text. command: what clicking it does. It takes the
     mouse, so the option under it doesn't light up. The box's .text is the button (whose LabelText a log can change).
     shadow: the button's inner shadow (not for a list item or a tile, which have their own).
@@ -507,7 +600,7 @@ def selected_button(name, x, y, w, h, z, text, font, lamp, visible=True, align="
     image or colour lights it too."""
     sw, sh = size or (w, h)            # its size in units, when w and h are f values
     tw = sw if lamp == "left" else 0
-    # A list item's lamp is above its inner shadow and a key's below it (the button's border, drawn over its image)
+    # The inner shadow is under the lamp and the text: a key's is the button's own border (paintfirst)
     left = lamp == "left"
     by, bh = bar or (0, sh)
     # the button's top: 0 or 1, whichever puts the bar's middle a whole number of units below the button's
@@ -661,27 +754,30 @@ def _pow2(units):
     return n
 
 
-def click(name, x, y, w, h, z, command, image=None, border=None, armed=None, down=B_SUNKEN, reload=True, visible=True,
-          pressed=True, dim=None, **kw):
+def click(name, x, y, w, h, z, command, image=None, border=None, armed=None, reload=True, visible=True,
+          pressed=True, dim=None, sinks=True, **kw):
     """The click area on top of a control, see-through until hovered. With an image (a hover_image) it's an image button with no
-    text, so labels go above it with mouse input off. border, armed and down are its borders at rest, hovered and held.
-    pressed=False keeps it see-through and silent while held, for a full-screen Catch. dim: a colour it always paints."""
+    text, so labels go above it with mouse input off. border and armed are its borders at rest and hovered. Held, it shows
+    held_image(), or its hover image if not sinks. pressed=False makes it silent, for a full-screen Catch. dim: a colour it
+    always paints."""
     cmd = f"engine {command}; {RELOAD}" if command and reload else (f"engine {command}" if command else "")
-    held = dim or ("Button_Press_Background" if pressed and image else "Blank")
+    size = kw.pop("size", (w, h))
+    held = held_image(image, *size) if image and sinks else image
     p = Panel(name, "CExImageButton" if image else "CExButton", x, y, w, h, z, visible,
               Font="Menu_Option", LabelText="", Command=cmd, ActionSignalLevel="AUTO",
               Sound_Depressed="UI/buttonclick.wav" if pressed else "", PaintBackground=1, PaintBorder=1,
               FGColor="Blank", DefaultFGColor_Override="Blank", ArmedFGColor_Override="Blank",
               DepressedFGColor_Override="Blank", SelectedFGColor_Override="Blank",
               DefaultBGColor_Override=dim or "Blank", ArmedBGColor_Override=dim or "Blank",
-              DepressedBGColor_Override=held, SelectedBGColor_Override=held,
+              DepressedBGColor_Override=dim or "Blank", SelectedBGColor_Override=dim or "Blank",
               border_default=border or "NoBorder", border_armed=armed or border or "NoBorder",
-              border_selected=(down if pressed and down else armed or border or "NoBorder"), **kw)
+              # a sunk key has no highlight
+              border_selected=("NoBorder" if held != image else armed or border or "NoBorder"), **kw)
     if FORCE_HOVER and (image or armed):
         p.keys["border_default"] = armed or border or "NoBorder"
     if image:
         p.keys.update(image_drawcolor="255 255 255 255", image_armedcolor="255 255 255 255",
-                      image_default=image if FORCE_HOVER else BLANK, image_armed=image, image_selected=BLANK)
+                      image_default=image if FORCE_HOVER else BLANK, image_armed=image, image_selected=held)
         p.add(Panel("SubImage", "ImagePanel", 0, 0, "f0", "f0", -1, MouseInputEnabled=0, ScaleImage=1,
                     ProportionalToParent=1))
     return p
@@ -716,14 +812,14 @@ def key(name, x, y, w, h, z, text, command, font="Menu_Option", selected=False, 
         k.add(image("Face", 0, 0, F, F, 1, IMG + "key"))
     if kind == "option":
         # a key with no bottom edge (a grid key above another) has nothing covering its lamp
-        c = click("Click", 0, 0, F, F, 10, command, hover_image("key" if "B" in edges else "key_open", h),
+        c = click("Click", 0, 0, F, F, 10, command, hover_image("key" if "B" in edges else "key_open", h), size=(w, h),
                   border=B_RAISED if "B" in edges else B_RAISED_OPEN, armed=B_RAISED_HOVER)
     elif kind == "glyph":
         # only the highlight: B_ITEM_HOVER's shadow line would cover the lamp's bottom line
         c = click("Click", 0, 0, F, F, 10, command, hover_image("glyph", h), armed=B_RAISED_HOVER)
     else:
         # the edge and corners are below the click, so the hover image's rounded outline isn't cut by them
-        c = click("Click", 0, 0, F, F, 10, command, hover_image("ring", (w, h, kind == "danger")), down=B_BUTTON_DOWN)
+        c = click("Click", 0, 0, F, F, 10, command, hover_image("ring", (w, h, kind == "danger")))
         k.add(*raised_edge(B_RAISED))
         if round_bg:
             k.add(rounded(w, h, 9, round_bg))

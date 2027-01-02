@@ -60,6 +60,7 @@
         "Menu_Key_Dark"                                 "43 45 39 255"      // a key's bottom shadow line
         "Menu_Hover_Bevel"                              "108 111 98 255"    // a hovered key's top highlight
         "Menu_Hover_Edge"                               "168 213 75 255"    // a hovered button's or colour control's outline
+        "Menu_Danger_Down"                              "46 24 19 255"      // a held danger key's face, flat
         "Menu_Danger_Bevel"                             "115 97 89 255"     // a hovered danger key's top highlight
         "Menu_Tile_Hover"                               "93 123 30 255"     // a hovered tile's frame
         "Menu_Lit_Bevel"                                "199 223 147 255"   // a lit key's top highlight

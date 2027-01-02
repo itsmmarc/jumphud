@@ -580,6 +580,87 @@
             "Enabled"               "1"
             "Image"                 "../hud/hud_mvm_bomb_upgrade_boss"
         }
+        "MvMUpgrade_buy_enabled"
+        {
+            "ControlName"           "ImagePanel"
+            "FieldName"             "MvMUpgrade_buy_enabled"
+            "XPos"                  "9999"
+            "Visible"               "1"
+            "Enabled"               "1"
+            "Image"                 "pve/buy_enabled"
+        }
+        "MvMUpgrade_buy_selected"
+        {
+            "ControlName"           "ImagePanel"
+            "FieldName"             "MvMUpgrade_buy_selected"
+            "XPos"                  "9999"
+            "Visible"               "1"
+            "Enabled"               "1"
+            "Image"                 "pve/buy_selected"
+        }
+        "MvMUpgrade_buy_disabled"
+        {
+            "ControlName"           "ImagePanel"
+            "FieldName"             "MvMUpgrade_buy_disabled"
+            "XPos"                  "9999"
+            "Visible"               "1"
+            "Enabled"               "1"
+            "Image"                 "pve/buy_disabled"
+        }
+        "MvMUpgrade_sell_enabled"
+        {
+            "ControlName"           "ImagePanel"
+            "FieldName"             "MvMUpgrade_sell_enabled"
+            "XPos"                  "9999"
+            "Visible"               "1"
+            "Enabled"               "1"
+            "Image"                 "pve/sell_enabled"
+        }
+        "MvMUpgrade_sell_selected"
+        {
+            "ControlName"           "ImagePanel"
+            "FieldName"             "MvMUpgrade_sell_selected"
+            "XPos"                  "9999"
+            "Visible"               "1"
+            "Enabled"               "1"
+            "Image"                 "pve/sell_selected"
+        }
+        "MvMUpgrade_sell_disabled"
+        {
+            "ControlName"           "ImagePanel"
+            "FieldName"             "MvMUpgrade_sell_disabled"
+            "XPos"                  "9999"
+            "Visible"               "1"
+            "Enabled"               "1"
+            "Image"                 "pve/sell_disabled"
+        }
+        "MvMUpgrade_upgrade_unowned"
+        {
+            "ControlName"           "ImagePanel"
+            "FieldName"             "MvMUpgrade_upgrade_unowned"
+            "XPos"                  "9999"
+            "Visible"               "1"
+            "Enabled"               "1"
+            "Image"                 "pve/upgrade_unowned"
+        }
+        "MvMUpgrade_upgrade_owned"
+        {
+            "ControlName"           "ImagePanel"
+            "FieldName"             "MvMUpgrade_upgrade_owned"
+            "XPos"                  "9999"
+            "Visible"               "1"
+            "Enabled"               "1"
+            "Image"                 "pve/upgrade_owned"
+        }
+        "MvMUpgrade_upgrade_purchased"
+        {
+            "ControlName"           "ImagePanel"
+            "FieldName"             "MvMUpgrade_upgrade_purchased"
+            "XPos"                  "9999"
+            "Visible"               "1"
+            "Enabled"               "1"
+            "Image"                 "pve/upgrade_purchased"
+        }
         "MvM_PowerUp_Building"
         {
             "ControlName"           "ImagePanel"

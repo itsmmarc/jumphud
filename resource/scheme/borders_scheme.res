@@ -96,20 +96,6 @@
             "Right"     { "1" { "color" "Blank" } }
             "Bottom"    { "1" { "color" "Blank" } }
         }
-        "Menu_Sunken_Top"            // Button_Press without its left lines, for a selected cell with no edge to hide them
-        {
-            "Top"
-            {
-                "1" { "color" "0 0 0 200" "offset" "0 0" }
-                "2" { "color" "0 0 0 150" "offset" "0 0" }
-                "3" { "color" "0 0 0 100" "offset" "0 0" }
-                "4" { "color" "0 0 0 60"  "offset" "0 0" }
-                "5" { "color" "0 0 0 30"  "offset" "0 0" }
-            }
-            "Left"      { "1" { "color" "Blank" } }
-            "Right"     { "1" { "color" "Blank" } }
-            "Bottom"    { "1" { "color" "Blank" } }
-        }
         "Menu_Tag"                   // a tag's outline, such as Jump only
         {
             "Left"      { "1" { "color" "Menu_Control" "offset" "0 0" } }
@@ -444,6 +430,139 @@
             "draw_corner_width"         "1"
             "draw_corner_height"        "1"
         }
+        // The MvM upgrade station's buttons (tools/build_upgrade_menu.py). The images are whole buttons, 36 tall, or 24 (_24)
+        "Upgrade_Key"
+        {
+            "bordertype"                "scalable_image"
+            "paintfirst"                "1"
+            "color"                     "White"
+            "image"                     "logos/jh/mvm/upgrades/key"
+            "src_corner_width"          "36"
+            "src_corner_height"         "36"
+            "draw_corner_width"         "12"
+            "draw_corner_height"        "12"
+        }
+        "Upgrade_Key_Hover"
+        {
+            "bordertype"                "scalable_image"
+            "paintfirst"                "1"
+            "color"                     "White"
+            "image"                     "logos/jh/mvm/upgrades/key_hover"
+            "src_corner_width"          "36"
+            "src_corner_height"         "36"
+            "draw_corner_width"         "12"
+            "draw_corner_height"        "12"
+        }
+        "Upgrade_Key_Down"
+        {
+            "bordertype"                "scalable_image"
+            "paintfirst"                "1"
+            "color"                     "White"
+            "image"                     "logos/jh/mvm/upgrades/key_down"
+            "src_corner_width"          "36"
+            "src_corner_height"         "36"
+            "draw_corner_width"         "12"
+            "draw_corner_height"        "12"
+        }
+        "Upgrade_Key_24"
+        {
+            "bordertype"                "scalable_image"
+            "paintfirst"                "1"
+            "color"                     "White"
+            "image"                     "logos/jh/mvm/upgrades/key_24"
+            "src_corner_width"          "36"
+            "src_corner_height"         "36"
+            "draw_corner_width"         "12"
+            "draw_corner_height"        "12"
+        }
+        "Upgrade_Key_Hover_24"
+        {
+            "bordertype"                "scalable_image"
+            "paintfirst"                "1"
+            "color"                     "White"
+            "image"                     "logos/jh/mvm/upgrades/key_hover_24"
+            "src_corner_width"          "36"
+            "src_corner_height"         "36"
+            "draw_corner_width"         "12"
+            "draw_corner_height"        "12"
+        }
+        "Upgrade_Key_Down_24"
+        {
+            "bordertype"                "scalable_image"
+            "paintfirst"                "1"
+            "color"                     "White"
+            "image"                     "logos/jh/mvm/upgrades/key_down_24"
+            "src_corner_width"          "36"
+            "src_corner_height"         "36"
+            "draw_corner_width"         "12"
+            "draw_corner_height"        "12"
+        }
+        "Upgrade_Danger_Hover"
+        {
+            "bordertype"                "scalable_image"
+            "paintfirst"                "1"
+            "color"                     "White"
+            "image"                     "logos/jh/mvm/upgrades/danger_hover"
+            "src_corner_width"          "36"
+            "src_corner_height"         "36"
+            "draw_corner_width"         "12"
+            "draw_corner_height"        "12"
+        }
+        "Upgrade_Danger_Down"
+        {
+            "bordertype"                "scalable_image"
+            "paintfirst"                "1"
+            "color"                     "White"
+            "image"                     "logos/jh/mvm/upgrades/danger_down"
+            "src_corner_width"          "36"
+            "src_corner_height"         "36"
+            "draw_corner_width"         "12"
+            "draw_corner_height"        "12"
+        }
+        "Upgrade_Lit"
+        {
+            "bordertype"                "scalable_image"
+            "paintfirst"                "1"
+            "color"                     "White"
+            "image"                     "logos/jh/mvm/upgrades/lit"
+            "src_corner_width"          "36"
+            "src_corner_height"         "36"
+            "draw_corner_width"         "12"
+            "draw_corner_height"        "12"
+        }
+        "Upgrade_Lit_Hover"
+        {
+            "bordertype"                "scalable_image"
+            "paintfirst"                "1"
+            "color"                     "White"
+            "image"                     "logos/jh/mvm/upgrades/lit_hover"
+            "src_corner_width"          "36"
+            "src_corner_height"         "36"
+            "draw_corner_width"         "12"
+            "draw_corner_height"        "12"
+        }
+        "Upgrade_Lit_Down"
+        {
+            "bordertype"                "scalable_image"
+            "paintfirst"                "1"
+            "color"                     "White"
+            "image"                     "logos/jh/mvm/upgrades/lit_down"
+            "src_corner_width"          "36"
+            "src_corner_height"         "36"
+            "draw_corner_width"         "12"
+            "draw_corner_height"        "12"
+        }
+        "Upgrade_Field"
+        {
+            "bordertype"                "scalable_image"
+            "paintfirst"                "1"
+            "color"                     "White"
+            "image"                     "logos/jh/mvm/upgrades/field"
+            "src_corner_width"          "18"
+            "src_corner_height"         "18"
+            "draw_corner_width"         "6"
+            "draw_corner_height"        "6"
+        }
         // The team menu's slanted slabs (tools/make_teammenu_textures.py). The slants are in the corners, so they only look right at
         // the height they're made for: 88 for Jump's Left and Right, 84 for Casual's Blue and Red
         "Team_Slab_Left"
@@ -556,6 +675,28 @@
             "src_corner_height"         "64"
             "draw_corner_width"         "12"
             "draw_corner_height"        "12"
+        }
+        "Menu_Sunken"                 // a selected control's soft inner shadow (make_menu_textures.py)
+        {
+            "bordertype"                "scalable_image"
+            "paintfirst"                "1"
+            "color"                     "White"
+            "image"                     "logos/jh/settings/shadow_sunken"
+            "src_corner_width"          "24"
+            "src_corner_height"         "24"
+            "draw_corner_width"         "6"
+            "draw_corner_height"        "6"
+        }
+        "Menu_Sunken_Key"             // the same inside the left and top edge of a key in a strip
+        {
+            "bordertype"                "scalable_image"
+            "paintfirst"                "1"
+            "color"                     "White"
+            "image"                     "logos/jh/settings/shadow_sunken_key"
+            "src_corner_width"          "24"
+            "src_corner_height"         "24"
+            "draw_corner_width"         "6"
+            "draw_corner_height"        "6"
         }
         "Menu_Key_Shadow"            // a raised button's soft shadow, on a panel 2 bigger all round and 1 lower
         {

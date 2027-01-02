@@ -40,6 +40,7 @@ Maps each setting in the jumphud-svelte mockup (`src/lib/mockups/settings.svelte
 | tempusPosition | 6 positions | `jh_tempus_sidepanel_{tl\|tr\|ml\|mr\|bl\|br}` | `jh_tempus_sidepanel_position.txt` | Middle Right is the default (`def`). |
 | tempusBackground | toggle | `jh_tempusbg_{enable\|disable}` | `jh_tempusbg_scheme.txt`, `jh_tempusbg_panel.txt` | Restart |
 | chatPosition | Top, Bottom | `jh_chat_position_{top\|bot}` | `jh_chat_position.txt` | |
+| chatStyle | Default, Minimal | `jh_chat_style_{default\|minimal}` | `jh_chat_style.txt`, `jh_chat_scheme.txt` | Restart. Image tiles. The chat from before 3.0.0, in `resource/ui/custom/chatstyle/`. The first is loaded by `basechat.res`, the second by `chatscheme.res` |
 | teamStyle | Large, Small | `jh_teamstatus_{large\|small}` | `jh_teamstatus.txt` | |
 | scoreboardLayout | Stacked, Left to Right | `jh_scoreboard_{stacked\|split}` | `jh_scoreboard_stack.txt`, `jh_scoreboard_stack_c.txt`, `jh_scoreboard_stack_m.txt` | Empty files mean Left to Right. The second is for Casual, loaded by `scoreboard_casual.res`, and the third for MvM, loaded by `mvmscoreboard.res` |
 | scoreboardDetails | toggle | `jh_scoreboard_details_{on\|off}` | `jh_scoreboard_simple.txt` | On by default (empty). Casual and MvM. Off logs `#base scoreboard_simple.res`, which makes `LocalPlayerStatsPanel` shorter. Its pins in `scoreboard_casual_base.res` and `scoreboard_stacked_casual.res` decide if it moves |

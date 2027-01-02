@@ -1,0 +1,10 @@
+// made by tools/menu_kit.py
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logos/jh/settings/hover/down_key_68x20"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$no_fullbright" 1
+	"$ignorez" 1
+	"$translucent" 1
+}
