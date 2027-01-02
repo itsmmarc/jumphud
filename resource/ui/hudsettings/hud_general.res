@@ -4006,6 +4006,24 @@
 											"FGColor"	"Menu_Lit_Text"
 										}
 									}
+									"Tag0"
+									{
+										"ControlName"	"CExLabel"
+										"XPos"	"111"
+										"YPos"	"6"
+										"ZPos"	"12"
+										"Wide"	"45"
+										"Tall"	"12"
+										"MouseInputEnabled"	"0"
+										"Font"	"Menu_Tag"
+										"LabelText"	"Casual only"
+										"TextAlignment"	"center"
+										"FGColor"	"Button_Panel_Heading"
+										"PaintBackground"	"0"
+										"BGColor_Override"	"Blank"
+										"PaintBorder"	"1"
+										"border"	"Menu_Tag"
+									}
 								}
 								"scoreboardMouse"
 								{
@@ -4872,7 +4890,7 @@
 										"Tall"	"24"
 										"MouseInputEnabled"	"0"
 										"Font"	"Menu_Label"
-										"LabelText"	"Enable 3D models"
+										"LabelText"	"3D Weapon Models"
 										"TextAlignment"	"west"
 										"FGColor"	"Button_Panel_Heading"
 									}

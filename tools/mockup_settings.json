@@ -169,7 +169,10 @@
                   "type": "toggle",
                   "id": "scoreboardDetails",
                   "label": "Detailed Player Stats",
-                  "default": true
+                  "default": true,
+                  "tags": [
+                    "Casual only"
+                  ]
                 },
                 {
                   "type": "toggle",
@@ -192,7 +195,7 @@
                 {
                   "type": "toggle",
                   "id": "classModels",
-                  "label": "Enable 3D models",
+                  "label": "3D Weapon Models",
                   "default": true
                 }
               ]

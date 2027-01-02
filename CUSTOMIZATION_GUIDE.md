@@ -84,10 +84,10 @@ On Linux, install the fonts in `resource/scheme/fonts/` first.
 | Option                             | Choices                                                                       | Default       |
 | ---------------------------------- | ----------------------------------------------------------------------------- | ------------- |
 | Scoreboard > Layout                | Screen Edge, Centered                                                         | Centered      |
-| Scoreboard > Detailed Player Stats | On, off. Off only leaves kills, assists and deaths (Casual and MvM)           | On            |
+| Scoreboard > Detailed Player Stats | On, off. Off only leaves kills, assists and deaths (**Casual**, also MvM)     | On            |
 | Scoreboard > Allow Mouse Input     | On, off (TF2 setting)                                                         |               |
 | Scoreboard > Show Ping As Text     | On, off (TF2 setting)                                                         |               |
-| Class Menu > Enable 3D models      | On, off. Off shows class icons, and the weapon models aren't loaded           | On            |
+| Class Menu > 3D Weapon Models      | On, off. Off shows class icons, and the weapon models aren't loaded           | On            |
 | Chat > Position                    | Top, Bottom                                                                   | Top           |
 | Chat > Style                       | Default, Minimal (**Restart**)                                                | Default       |
 | Team Status > Style                | Large, Small                                                                  | Large         |
