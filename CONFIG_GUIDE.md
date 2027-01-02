@@ -115,7 +115,7 @@ Opening the Speedo Position menu turns on the Tempus speedo. While it's open, yo
 
 In the Spray menu, Fullbright and Wallhack change which version of each spray you use. Turning one on turns the other off, and both are off each time you start the game.
 
-The Spraypaint menu picks what `+jh_spraypaint` sprays: one of 20 colors over four pages, with Fullbright or Wallhack if you turn one on. The strip next to its title is the picked color. It's back to normal blue each time you start the game. The binds for a single color, such as `+jh_spraypaint_red`, don't change.
+The Spraypaint menu picks what `+jh_spraypaint` sprays: one of 20 colors over four pages, with Fullbright or Wallhack if you turn one on. The strip next to its title is the picked color. Your pick is saved for the next time you start the game. The binds for a single color, such as `+jh_spraypaint_red`, don't change.
 
 The Saveloc menu uses the same slots (0-10) as the pause menu, `jh_saveloc` and `jh_tele`. The pause menu shows a slot you picked here after the HUD next reloads.
 

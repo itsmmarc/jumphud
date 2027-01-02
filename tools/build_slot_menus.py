@@ -50,7 +50,7 @@ SPRAY_MODES = [("fb", "FB", "Fullbright"), ("wh", "WH", "Wallhack")]     # alias
 COLORS = ["White", "Tan", "Grey", "Black", "Maroon", "Red", "Salmon", "Orange", "Yellow", "Olive",
           "Green", "Forest", "Teal", "Cyan", "Blue", "Navy", "Purple", "Violet", "Pink", "Magenta"]
 START_COLOR = "Blue"
-COLOR_PAGES = [[[Row(c, f"jh_slm_pcolor_{c.lower()}", color=c) for c in COLORS[i:i + 5]]] for i in range(0, len(COLORS), 5)]
+COLOR_PAGES = [[[Row(c, f"jh_slm_pcolor_{c.lower()}; jh_slm_psave", color=c) for c in COLORS[i:i + 5]]] for i in range(0, len(COLORS), 5)]
 
 # Speedo Position's values: the row's name -> its parts, each a set of labels in the same place with one showing at most.
 # A digit's label has spaces before it to put it in its place, and one after it so KeyValues doesn't read it as a number (0.01
@@ -95,7 +95,7 @@ MENUS = [
     ]),
     # Picks what +jh_spraypaint sprays. The title shows the picked color
     Menu("spraypaint", "SprayPaint", "Spraypaint", 110, COLOR_PAGES[0], more=COLOR_PAGES[1:], fixed=[
-        [Row(text, f"jh_slm_pmode_{key}", state=(suffix, False)) for key, suffix, text in SPRAY_MODES],
+        [Row(text, f"jh_slm_pmode_{key}; jh_slm_psave", state=(suffix, False)) for key, suffix, text in SPRAY_MODES],
     ]),
     Menu("timer", "Timer", "Timer", 116, [
         [Row("Set start", "sm_setstart"),
@@ -514,15 +514,23 @@ def config():
         n = c.lower()
         add(f"jh_slm_pcolor_{n}", f"alias +jh_slm_paint +jh_spraypaint_{c}",
             *(f"alias +jh_slm_paint_{key} +jh_spraypaint_{c}{suffix}" for key, suffix, _ in SPRAY_MODES),
-            f"alias jh_slm_pcolor_anim testhudanim SprayPaintMenu_Color_{c}", f"alias jh_slm_pcolor_part jh_slm_pcolor_p_{n}", "jh_slm_new")
+            f"alias jh_slm_pcolor_anim testhudanim SprayPaintMenu_Color_{c}", f"alias jh_slm_pcolor_part jh_slm_pcolor_p_{n}",
+            f"alias jh_slm_pcolor_log echo jh_slm_pcolor_{n}", "jh_slm_new")
         add(f"jh_slm_pcolor_p_{n}", *([""] if c == START_COLOR else
                                       alpha(f"SprayPaintPicked_{START_COLOR}", 0) + alpha(f"SprayPaintPicked_{c}", 255)))
     for mode, suffix in [("none", ""), *((key, suffix) for key, suffix, _ in SPRAY_MODES)]:
         add(f"jh_slm_pset_{mode}", f"alias +jh_spraypaint +jh_slm_paint{'_' + mode if suffix else ''}",
             *(f"alias jh_slm_pmode_{key} jh_slm_pset_{'none' if key == mode else key}" for key, _, _ in SPRAY_MODES),
             f"alias jh_slm_pmode_anim testhudanim SprayPaintMenu_Mode_{suffix or 'None'}", f"alias jh_slm_pmode_part jh_slm_pmode_p_{mode}",
-            "jh_slm_new")
+            f"alias jh_slm_pmode_log echo jh_slm_pset_{mode}", "jh_slm_new")
         add(f"jh_slm_pmode_p_{mode}", *(alpha(f"SprayPaint{suffix}_On", 255) + alpha(f"SprayPaint{suffix}_Off", 0) if suffix else [""]))
+
+    note("Saves both when one is picked. cfg/jh/core/state.cfg runs the saved ones at startup, and reset.cfg resets them")
+    add("jh_slm_psave_clear", "sixense_clear_bindings", "sixense_write_bindings jumphud/jh_spraypaint_color.txt")
+    add("jh_slm_psave", "jh_slm_psave_clear", "con_logfile cfg/jumphud/jh_spraypaint_color.txt", "jh_slm_pcolor_log", "jh_slm_pmode_log",
+        "console_unlog")
+    add("jh_slm_psave_state", "exec jumphud/jh_spraypaint_color.txt")
+    add("jh_slm_psave_reset", f"jh_slm_pcolor_{START_COLOR.lower()}", "jh_slm_pset_none", "jh_slm_psave_clear")
 
     note("Speedo Position takes the movement keys while it's open. Only the presses, so a key held when it opens doesn't get stuck.",
          "Jump Mode picks jh_slm_moves_side (cfg/jh/modes/keys.cfg, keys_mirror.cfg)")
