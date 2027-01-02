@@ -23,7 +23,7 @@ For binds and config files, see the [config guide](CONFIG_GUIDE.md).
 
 ## Jump Mode and Casual Mode
 
-Click the JumpHUD logo at the top of the menu to switch to Casual Mode. Click the TF2 logo to switch back to Jump Mode. Switching to Casual Mode turns off the HUD speedos. The hotbar then only has the HUD speedo buttons, so you can turn them back on, and the input display button.
+Click the JumpHUD logo at the top of the menu to switch to Casual Mode. Click the TF2 logo to switch back to Jump Mode. Your HUD speedos and input display stay as they are when you switch. In Casual Mode the hotbar only has the HUD speedo buttons and the input display button.
 
 Each mode has its own config files. See the [config guide](CONFIG_GUIDE.md).
 
