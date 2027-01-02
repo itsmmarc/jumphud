@@ -8,7 +8,7 @@ import re
 from PIL import Image, ImageDraw
 
 from make_menu_textures import LINEAR_LIGHT
-from vtf import MATERIALS, texture
+from vtf import MATERIALS, texture, write_vtf
 
 FOLDER = "logos/jh/scoreboard"
 COMMENT = "made by tools/make_scoreboard_textures.py"
@@ -27,7 +27,6 @@ MVM_H, SOLID, SOLID_END, MVM_SOFT, SOFT_TOP = 344, 140, 190, 0.65, 274
 # the slant is
 BAND_H, RADIUS = 46, 8
 BAND, BAND_SPLIT = (311, 153.5), (618, 309)
-SEAM = (14, 14, 14)
 BLUE = ((104, 138, 161), (74, 101, 119))
 RED = ((201, 74, 75), (152, 45, 48))
 
@@ -91,10 +90,10 @@ def band(units, mid, round_left=False, width=1024, height=128, scale=4):
         ImageDraw.Draw(im).polygon([(x * sx, y * sy) for x, y in points], fill=255)
         return im
 
-    im = Image.new("RGB", (w, h), SEAM)
-    im.paste(gradient(*BLUE), mask=mask((0, 0), (mid + 15, 0), (mid - 17, BAND_H), (0, BAND_H)))
-    im.paste(gradient(*RED), mask=mask((mid + 17, 0), (units, 0), (units, BAND_H), (mid - 15, BAND_H)))
+    im = gradient(*RED)
+    im.paste(gradient(*BLUE), mask=mask((0, 0), (mid + 16, 0), (mid - 16, BAND_H), (0, BAND_H)))
     im = im.resize((width, height), Image.LANCZOS)
+    gap = mask((mid + 15, 0), (mid + 17, 0), (mid - 15, BAND_H), (mid - 17, BAND_H)).resize((width, height), Image.LANCZOS)
     rows = []
     for y in range(height):
         row = []
@@ -105,9 +104,27 @@ def band(units, mid, round_left=False, width=1024, height=128, scale=4):
                 dx = max(dx, RADIUS - ux)
             out = math.hypot(dx, dy) - RADIUS if dx > 0 and dy > 0 else -1
             alpha = max(0, min(1, 0.5 - out * width / units))
-            row.append((*im.getpixel((x, y)), round(255 * alpha)))
+            row.append((*im.getpixel((x, y)), round((255 - gap.getpixel((x, y))) * alpha)))
         rows.append(row)
     return rows
+
+
+def band_gap():
+    """GapCover in scoreboard_stacked_casual.res: the game without the HUD, as dark as fade_left.vmt makes it there."""
+    dark = float(re.search(r'"\$alpha"\s+"?([\d.]+)', (MATERIALS / FOLDER / "fade_left.vmt").read_text())[1])
+    tint = " ".join([f"{(1 - dark) ** (1 / LINEAR_LIGHT):.3f}"] * 3)
+    write_vtf(MATERIALS / FOLDER / "band_gap.vtf", 4, 4, [[(128, 128, 255, 255)] * 4] * 4)    # flat. Its alpha is the cover's opacity
+    (MATERIALS / FOLDER / "band_gap.vmt").write_text(f"""// {COMMENT}
+"Refract"
+{{
+	"$normalmap" "vgui/{FOLDER}/band_gap"
+	"$refractamount" 0
+	"$bluramount" 0
+	"$fadeoutonsilhouette" 0
+	"$refracttint" "[{tint}]"
+	"$ignorez" 1
+}}
+""")
 
 
 if __name__ == "__main__":
@@ -117,3 +134,4 @@ if __name__ == "__main__":
     fade("fade_mvm", 256, 256, fade_mvm())
     texture("band", 1024, 128, band(*BAND), COMMENT, FOLDER)
     texture("band_split", 2048, 128, band(*BAND_SPLIT, round_left=True, width=2048), COMMENT, FOLDER)
+    band_gap()    # after fade_left

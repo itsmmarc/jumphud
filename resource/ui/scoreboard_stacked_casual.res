@@ -12,6 +12,7 @@
     {
         "XPos"                          "-2"
         "YPos"                          "245"
+        "ZPos"                          "19" // under GapCover
         "Wide"                          "308"
     }
     "Dim"
@@ -38,6 +39,24 @@
         "YPos"                          "212"
         "Wide"                          "311" // any shorter, and the end of RED's white line shows at the rounded corner
         "image"                         "logos/jh/scoreboard/band"
+    }
+    "GapCover"    // behind the foot of the gap in the band: shows the game without the HUD, so RED's white line doesn't show there
+    {
+        "ControlName"                   "ImagePanel"
+        "FieldName"                     "GapCover"
+        "XPos"                          "134"
+        "YPos"                          "253"
+        "ZPos"                          "20"
+        "Wide"                          "10"
+        "Tall"                          "5"
+        "Visible"                       "1"
+        "Enabled"                       "1"
+        "image"                         "logos/jh/scoreboard/band_gap"
+        "scaleImage"                    "1"
+        "if_mvm"
+        {
+            "Visible"                   "0"
+        }
     }
     "BlueTeamName"
     {

@@ -1,0 +1,10 @@
+// made by tools/make_scoreboard_textures.py
+"Refract"
+{
+	"$normalmap" "vgui/logos/jh/scoreboard/band_gap"
+	"$refractamount" 0
+	"$bluramount" 0
+	"$fadeoutonsilhouette" 0
+	"$refracttint" "[0.674 0.674 0.674]"
+	"$ignorez" 1
+}
