@@ -1,4 +1,4 @@
-// The scoreboard in MvM, in the Stacked layout (jh_scoreboard_stacked): what differs from mvmscoreboard_base.res.
+// The scoreboard in MvM, in the Screen Edge layout (jh_scoreboard_stacked): what differs from mvmscoreboard_base.res.
 // Loaded by mvmscoreboard.res. The list's columns are in scoreboard_stacked.res (MvMScoreboard).
 "Resource/UI/MvMScoreboard_Stacked.res"
 {

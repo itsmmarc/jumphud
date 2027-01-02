@@ -68,7 +68,7 @@
     }
 
     // DARK FADES BEHIND THE TEXT (tools/make_scoreboard_textures.py)
-    "ListsFade"    // only for the Stacked layout. Starts to fade at 70% of its width, the lists' right edge
+    "ListsFade"    // only for the Screen Edge layout. Starts to fade at 70% of its width, the lists' right edge
     {
         "ControlName"                       "ImagePanel"
         "FieldName"                         "ListsFade"
@@ -104,7 +104,7 @@
             "Visible"                       "0"
         }
     }
-    "Dim" // the Left to Right layout's, over the whole screen
+    "Dim" // the Centered layout's, over the whole screen
     {
         "ControlName"                       "EditablePanel"
         "FieldName"                         "Dim"

@@ -1,5 +1,5 @@
-// The scoreboard in Casual Mode, in the Left to Right layout: what differs from scoreboard_base.res. Loaded by scoreboard_casual.res.
-// It also sets every key that scoreboard_stacked.res does, as that's loaded below it in the Stacked layout.
+// The scoreboard in Casual Mode, in the Centered layout: what differs from scoreboard_base.res. Loaded by scoreboard_casual.res.
+// It also sets every key that scoreboard_stacked.res does, as that's loaded below it in the Screen Edge layout.
 "Resource/UI/Scoreboard_Casual_Base.res"
 {
     "Scores"
@@ -26,7 +26,7 @@
         "Wide"                              "302"
         "Tall"                              "209"
     }
-    "ListsFade"    // only for the Stacked layout. Starts to fade at 70% of its width, the lists' right edge
+    "ListsFade"    // only for the Screen Edge layout. Starts to fade at 70% of its width, the lists' right edge
     {
         "Wide"                              "434"
         "XPos"                              "0"

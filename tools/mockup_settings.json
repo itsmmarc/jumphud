@@ -160,10 +160,10 @@
                   "id": "scoreboardLayout",
                   "label": "Layout",
                   "options": [
-                    "Stacked",
-                    "Left to Right"
+                    "Screen Edge",
+                    "Centered"
                   ],
-                  "default": "Left to Right"
+                  "default": "Centered"
                 },
                 {
                   "type": "toggle",

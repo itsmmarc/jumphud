@@ -1,8 +1,8 @@
-// The scoreboard in MvM, in the Left to Right layout, over scoreboard_base.res. Loaded by mvmscoreboard.res.
+// The scoreboard in MvM, in the Centered layout, over scoreboard_base.res. Loaded by mvmscoreboard.res.
 // The list's columns are in scoreboard_base.res (MvMScoreboard).
 "Resource/UI/MvMScoreboard_Base.res"
 {
-    // DARK FADES BEHIND THE TEXT, only for the Stacked layout (tools/make_scoreboard_textures.py)
+    // DARK FADES BEHIND THE TEXT, only for the Screen Edge layout (tools/make_scoreboard_textures.py)
     "ListsFade"
     {
         "ControlName"                       "ImagePanel"

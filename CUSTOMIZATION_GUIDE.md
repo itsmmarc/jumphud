@@ -83,7 +83,7 @@ On Linux, install the fonts in `resource/scheme/fonts/` first.
 
 | Option                             | Choices                                                                       | Default       |
 | ---------------------------------- | ----------------------------------------------------------------------------- | ------------- |
-| Scoreboard > Layout                | Stacked, Left to Right                                                        | Left to Right |
+| Scoreboard > Layout                | Screen Edge, Centered                                                         | Centered      |
 | Scoreboard > Detailed Player Stats | On, off. Off only leaves kills, assists and deaths (Casual and MvM)           | On            |
 | Scoreboard > Allow Mouse Input     | On, off (TF2 setting)                                                         |               |
 | Scoreboard > Show Ping As Text     | On, off (TF2 setting)                                                         |               |

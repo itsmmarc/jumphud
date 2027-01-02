@@ -142,7 +142,7 @@ def apply_specs(mono_fonts, main_fonts, spray_names=()):
         "chatPosition": choices(["Top", "Bottom"], ["jh_chat_position_top", "jh_chat_position_bot"]),
         "chatStyle": choices(["Default", "Minimal"], ["jh_chat_style_default", "jh_chat_style_minimal"]),
         "teamStyle": choices(["Large", "Small"], ["jh_teamstatus_large", "jh_teamstatus_small"]),
-        "scoreboardLayout": choices(["Stacked", "Left to Right"], ["jh_scoreboard_stacked", "jh_scoreboard_split"]),
+        "scoreboardLayout": choices(["Screen Edge", "Centered"], ["jh_scoreboard_stacked", "jh_scoreboard_split"]),
         "scoreboardDetails": toggle("jh_scoreboard_details_on", "jh_scoreboard_details_off"),
         "classModels": toggle("jh_classmodels_on", "jh_classmodels_off"),
         "scoreboardMouse": cvar("tf_scoreboard_mouse_mode"),

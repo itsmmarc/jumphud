@@ -1,7 +1,7 @@
 // made by tools/build_settings_menu.py
 "UnlitGeneric"
 {
-	"$basetexture" "vgui/logos/jh/settings/previews/scoreboardlayout_left_to_right"
+	"$basetexture" "vgui/logos/jh/settings/previews/scoreboardlayout_screen_edge"
 	"$vertexcolor" 1
 	"$vertexalpha" 1
 	"$no_fullbright" 1

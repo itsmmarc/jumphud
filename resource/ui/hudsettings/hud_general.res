@@ -3143,7 +3143,7 @@
 											"Wide"	"68"
 											"Tall"	"52"
 											"MouseInputEnabled"	"0"
-											"Image"	"logos/jh/settings/previews/scoreboardlayout_stacked"
+											"Image"	"logos/jh/settings/previews/scoreboardlayout_screen_edge"
 											"ScaleImage"	"1"
 										}
 										"Bar"
@@ -3278,7 +3278,7 @@
 											"Tall"	"16"
 											"MouseInputEnabled"	"0"
 											"Font"	"Menu_Option"
-											"LabelText"	"Stacked"
+											"LabelText"	"Screen Edge"
 											"TextAlignment"	"center"
 											"FGColor"	"Button_Icon"
 										}
@@ -3320,7 +3320,7 @@
 													"Wide"	"f0"
 													"Tall"	"f0"
 													"Font"	"Menu_Option"
-													"LabelText"	"Stacked"
+													"LabelText"	"Screen Edge"
 													"TextAlignment"	"center"
 													"Command"	"engine jh_scoreboard_stacked; jh_m_scoreboardlayout_o0; jh_m_pending_on; testhudanim JH_M_scoreboardlayout_o0; jh_m_pop_clear; jh_m_refresh"
 													"ActionSignalLevel"	"11"
@@ -3418,7 +3418,7 @@
 											"Wide"	"68"
 											"Tall"	"52"
 											"MouseInputEnabled"	"0"
-											"Image"	"logos/jh/settings/previews/scoreboardlayout_left_to_right"
+											"Image"	"logos/jh/settings/previews/scoreboardlayout_centered"
 											"ScaleImage"	"1"
 										}
 										"Bar"
@@ -3553,7 +3553,7 @@
 											"Tall"	"16"
 											"MouseInputEnabled"	"0"
 											"Font"	"Menu_Option"
-											"LabelText"	"Left to Right"
+											"LabelText"	"Centered"
 											"TextAlignment"	"center"
 											"FGColor"	"Button_Icon"
 										}
@@ -3594,7 +3594,7 @@
 													"Wide"	"f0"
 													"Tall"	"f0"
 													"Font"	"Menu_Option"
-													"LabelText"	"Left to Right"
+													"LabelText"	"Centered"
 													"TextAlignment"	"center"
 													"Command"	"engine jh_scoreboard_split; jh_m_scoreboardlayout_o1; jh_m_pending_on; testhudanim JH_M_scoreboardlayout_o1; jh_m_pop_clear; jh_m_refresh"
 													"ActionSignalLevel"	"11"

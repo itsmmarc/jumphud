@@ -1,4 +1,4 @@
-// The scoreboard in Jump Mode, in the Stacked layout (jh_scoreboard_stacked): what differs from scoreboard_base.res.
+// The scoreboard in Jump Mode, in the Screen Edge layout (jh_scoreboard_stacked): what differs from scoreboard_base.res.
 // In Casual Mode it's loaded too, below scoreboard_casual.res. So a key added here also has to be in scoreboard_casual_base.res,
 // other than the MvM ones.
 "Resource/UI/Scoreboard_Stacked.res"

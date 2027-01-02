@@ -1,4 +1,4 @@
-// The scoreboard in Casual Mode, in the Stacked layout (jh_scoreboard_stacked): what differs from scoreboard_casual_base.res.
+// The scoreboard in Casual Mode, in the Screen Edge layout (jh_scoreboard_stacked): what differs from scoreboard_casual_base.res.
 // Loaded by scoreboard_casual.res.
 "Resource/UI/Scoreboard_Stacked_Casual.res"
 {
